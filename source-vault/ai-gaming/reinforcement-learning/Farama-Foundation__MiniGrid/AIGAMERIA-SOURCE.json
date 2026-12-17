@@ -34,9 +34,9 @@
   "local_directory": "source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__MiniGrid",
   "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
   "source_completeness_notes": [],
-  "build_status": "NOT_TESTED",
+  "build_status": "PASSED",
   "build_probe_configured": true,
-  "health_status": "HEALTHY_VERIFIED",
+  "health_status": "BUILD_VERIFIED",
   "license": {
     "identifier": "UNVERIFIED",
     "spdx_identifier": "NOASSERTION",
@@ -357,5 +357,28 @@
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [
     "AIGAMERIA-SOURCE.json"
-  ]
+  ],
+  "build_result": {
+    "status": "PASSED",
+    "probe_kind": "python",
+    "commit_sha": "78ee96393b30c072fbedc5495797457cde788b70",
+    "finished_at": "2026-12-17T23:10:31.037Z",
+    "duration_ms": 7577,
+    "log_path": "source-vault/source-manifests/build-logs/farama-minigrid.log",
+    "failure_or_note": "All configured stages completed successfully.",
+    "stages": [
+      {
+        "name": "install",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 5111
+      },
+      {
+        "name": "import",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 234
+      }
+    ]
+  }
 }

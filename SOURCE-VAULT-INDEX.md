@@ -1,6 +1,6 @@
 # AIGAMERIA Universal Gaming Source Vault — Index
 
-Generated 2026-12-17T23:04:24.820Z. Import date 2026-12-17.
+Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
 
 This index links to locally stored upstream source snapshots. A link to a project directory is a real directory in this repository, not an external URL. Upstream links are provenance references only.
 
@@ -10,16 +10,16 @@ This index links to locally stored upstream source snapshots. A link to a projec
 | --- | --- |
 | Discovered projects (catalog + GitHub discovery) | 269 |
 | Catalog candidates | 178 |
-| Imported source repositories | 105 |
-| Imported emulator cores | 22 |
+| Imported source repositories | 101 |
+| Imported emulator cores | 21 |
 | Imported game ports | 12 |
 | Imported game engines | 11 |
-| Imported modding projects | 15 |
-| Imported AI Gaming tools | 16 |
-| Build verified / partial / not buildable | 2 / 0 / 3 |
-| Source storage (uncompressed) | 3.72 GB (3999453091 bytes) |
-| Imported source files / code files | 222978 / 134657 |
-| Catalog candidates not imported | 73 |
+| Imported modding projects | 14 |
+| Imported AI Gaming tools | 15 |
+| Build verified / partial / not buildable | 7 / 0 / 1 |
+| Source storage (uncompressed) | 3.69 GB (3960076013 bytes) |
+| Imported source files / code files | 218429 / 130765 |
+| Catalog candidates not imported | 77 |
 
 
 ## Required reports
@@ -40,12 +40,12 @@ This index links to locally stored upstream source snapshots. A link to a projec
 
 | Bucket | Local directory | Imported | Not imported |
 | --- | --- | --- | --- |
-| ai-gaming | [source-vault/ai-gaming](source-vault/ai-gaming/) | 16 | 11 |
-| emulator-cores | [source-vault/emulator-cores](source-vault/emulator-cores/) | 22 | 0 |
-| emulators | [source-vault/emulators](source-vault/emulators/) | 14 | 37 |
+| ai-gaming | [source-vault/ai-gaming](source-vault/ai-gaming/) | 15 | 12 |
+| emulator-cores | [source-vault/emulator-cores](source-vault/emulator-cores/) | 21 | 1 |
+| emulators | [source-vault/emulators](source-vault/emulators/) | 13 | 38 |
 | game-engines | [source-vault/game-engines](source-vault/game-engines/) | 11 | 8 |
 | game-ports | [source-vault/game-ports](source-vault/game-ports/) | 12 | 9 |
-| modding | [source-vault/modding](source-vault/modding/) | 15 | 7 |
+| modding | [source-vault/modding](source-vault/modding/) | 14 | 8 |
 | multi-system | [source-vault/multi-system](source-vault/multi-system/) | 8 | 1 |
 | pc-compatibility | [source-vault/pc-compatibility](source-vault/pc-compatibility/) | 7 | 0 |
 
@@ -61,7 +61,6 @@ This index links to locally stored upstream source snapshots. A link to a projec
 | **PlayStation Web Emulator launcher** | [source](source-vault/emulators/browser-wasm/timmysmathwork__playstation-web-emulator/) | [timmysmathwork/playstation-web-emulator](https://github.com/timmysmathwork/playstation-web-emulator) | PlayStation 1, PlayStation 2, PlayStation Portable, PlayStation 3, Browser | MIT | EXPERIMENTAL | NOT_PROBED | 27/100 |
 | **js-dos** | [source](source-vault/emulators/dos/caiiiycuk__js-dos/) | [caiiiycuk/js-dos](https://github.com/caiiiycuk/js-dos) | DOS | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 68/100 |
 | **v86** | [source](source-vault/emulators/dos/copy__v86/) | [copy/v86](https://github.com/copy/v86) | x86 PC, DOS, Windows compatibility | BSD-2-Clause | HEALTHY_VERIFIED | NOT_PROBED | 59/100 |
-| **ares** | [source](source-vault/emulators/nintendo/ares-emulator__ares/) | [ares-emulator/ares](https://github.com/ares-emulator/ares) | NES, SNES, Nintendo 64, Game Boy, Game Boy Advance, Sega Genesis, PlayStation 1 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **bsnes** | [source](source-vault/emulators/nintendo/bsnes-emu__bsnes/) | [bsnes-emu/bsnes](https://github.com/bsnes-emu/bsnes) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **Cemu** | [source](source-vault/emulators/nintendo/cemu-project__Cemu/) | [cemu-project/Cemu](https://github.com/cemu-project/Cemu) | Wii U | MPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 | **Dolphin** | [source](source-vault/emulators/nintendo/dolphin-emu__dolphin/) | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | GameCube, Wii | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
@@ -75,7 +74,7 @@ This index links to locally stored upstream source snapshots. A link to a projec
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | HEALTHY_VERIFIED | NOT_TESTED | 100/100 |
+| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | HEALTHY_VERIFIED | FAILED | 100/100 |
 | **Nostalgist.js** | [source](source-vault/multi-system/frameworks/arianrhodsandlot__nostalgist/) | [arianrhodsandlot/nostalgist](https://github.com/arianrhodsandlot/nostalgist) | Browser, WebAssembly | MIT | HEALTHY_VERIFIED | NOT_PROBED | 68/100 |
 | **BizHawk** | [source](source-vault/multi-system/frontends/TASEmulators__BizHawk/) | [TASEmulators/BizHawk](https://github.com/TASEmulators/BizHawk) | SNES, NES, Game Boy, Nintendo 64, PlayStation 1, Sega Genesis, Atari 2600, Arcade | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **EmulatorJS** | [source](source-vault/multi-system/frontends/EmulatorJS__EmulatorJS/) | [EmulatorJS/EmulatorJS](https://github.com/EmulatorJS/EmulatorJS) | Browser, WebAssembly | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
@@ -103,12 +102,11 @@ This index links to locally stored upstream source snapshots. A link to a projec
 | **MAME 2003-Plus libretro core** | [source](source-vault/emulator-cores/libretro/libretro__mame2003-plus-libretro/) | [libretro/mame2003-plus-libretro](https://github.com/libretro/mame2003-plus-libretro) | Arcade, MAME 0.78-era systems | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 | **melonDS libretro core** | [source](source-vault/emulator-cores/libretro/libretro__melonDS/) | [libretro/melonDS](https://github.com/libretro/melonDS) | Nintendo DS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **Mupen64Plus-Next libretro core** | [source](source-vault/emulator-cores/libretro/libretro__mupen64plus-libretro-nx/) | [libretro/mupen64plus-libretro-nx](https://github.com/libretro/mupen64plus-libretro-nx) | Nintendo 64 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
-| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | [libretro/nestopia](https://github.com/libretro/nestopia) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | FAILED | 77/100 |
+| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | [libretro/nestopia](https://github.com/libretro/nestopia) | NES, Famicom | GPL-2.0 | BUILD_VERIFIED | PASSED | 77/100 |
 | **PCSX-ReARMed libretro core** | [source](source-vault/emulator-cores/libretro/libretro__pcsx_rearmed/) | [libretro/pcsx_rearmed](https://github.com/libretro/pcsx_rearmed) | PlayStation 1 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 | **PicoDrive libretro core** | [source](source-vault/emulator-cores/libretro/libretro__picodrive/) | [libretro/picodrive](https://github.com/libretro/picodrive) | Sega Genesis / Mega Drive, Sega CD, Sega 32X | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
-| **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | Atari 7800 | GPL-2.0 | HEALTHY_VERIFIED | FAILED | 68/100 |
+| **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | Atari 7800 | GPL-2.0 | BUILD_VERIFIED | PASSED | 68/100 |
 | **Snes9x libretro core** | [source](source-vault/emulator-cores/libretro/libretro__snes9x/) | [libretro/snes9x](https://github.com/libretro/snes9x) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
-| **Stella 2014 libretro core** | [source](source-vault/emulator-cores/libretro/libretro__stella2014-libretro/) | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | Atari 2600 | UNVERIFIED | HEALTHY_VERIFIED | NOT_TESTED | 77/100 |
 | **Virtual Jaguar libretro core** | [source](source-vault/emulator-cores/libretro/libretro__virtualjaguar-libretro/) | [libretro/virtualjaguar-libretro](https://github.com/libretro/virtualjaguar-libretro) | Atari Jaguar, Atari Jaguar CD | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 
 ### pc-compatibility
@@ -165,7 +163,6 @@ This index links to locally stored upstream source snapshots. A link to a projec
 | **TES3MP** | [source](source-vault/modding/game-modifications/TES3MP__TES3MP/) | [TES3MP/TES3MP](https://github.com/TES3MP/TES3MP) | PC, OpenMW | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **VulkanMod** | [source](source-vault/modding/game-modifications/xCollateral__VulkanMod/) | [xCollateral/VulkanMod](https://github.com/xCollateral/VulkanMod) | Minecraft Java Edition, Android | LGPL-3.0 | EXPERIMENTAL | NOT_PROBED | 45/100 |
 | **BepInEx** | [source](source-vault/modding/mod-loaders/BepInEx__BepInEx/) | [BepInEx/BepInEx](https://github.com/BepInEx/BepInEx) | Unity, IL2CPP, Windows, Linux, macOS | LGPL-2.1 | HEALTHY_VERIFIED | NOT_PROBED | 45/100 |
-| **Fabric Loader** | [source](source-vault/modding/mod-loaders/FabricMC__fabric-loader/) | [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-loader) | Minecraft Java Edition | Apache-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 27/100 |
 | **MelonLoader** | [source](source-vault/modding/mod-loaders/LavaGang__MelonLoader/) | [LavaGang/MelonLoader](https://github.com/LavaGang/MelonLoader) | Unity, Windows | Apache-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 50/100 |
 | **Minecraft Forge** | [source](source-vault/modding/mod-loaders/MinecraftForge__MinecraftForge/) | [MinecraftForge/MinecraftForge](https://github.com/MinecraftForge/MinecraftForge) | Minecraft Java Edition | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 41/100 |
 | **NeoForge** | [source](source-vault/modding/mod-loaders/neoforged__NeoForge/) | [neoforged/NeoForge](https://github.com/neoforged/NeoForge) | Minecraft Java Edition | LGPL-2.1 | HEALTHY_VERIFIED | NOT_PROBED | 45/100 |
@@ -180,12 +177,11 @@ This index links to locally stored upstream source snapshots. A link to a projec
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **YOLOv5** | [source](source-vault/ai-gaming/computer-vision/ultralytics__yolov5/) | [ultralytics/yolov5](https://github.com/ultralytics/yolov5) | Python | AGPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 27/100 |
 | **SerpentAI** | [source](source-vault/ai-gaming/input-automation/SerpentAI__SerpentAI/) | [SerpentAI/SerpentAI](https://github.com/SerpentAI/SerpentAI) | Windows, Python | MIT | ARCHIVED_BUT_USABLE | NOT_PROBED | 55/100 |
-| **Gymnasium** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium/) | [Farama-Foundation/Gymnasium](https://github.com/Farama-Foundation/Gymnasium) | Python | MIT | HEALTHY_VERIFIED | NOT_TESTED | 45/100 |
-| **MiniGrid** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__MiniGrid/) | [Farama-Foundation/Minigrid](https://github.com/Farama-Foundation/Minigrid) | Python | UNVERIFIED | HEALTHY_VERIFIED | NOT_TESTED | 14/100 |
+| **Gymnasium** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium/) | [Farama-Foundation/Gymnasium](https://github.com/Farama-Foundation/Gymnasium) | Python | MIT | BUILD_VERIFIED | PASSED | 45/100 |
+| **MiniGrid** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__MiniGrid/) | [Farama-Foundation/Minigrid](https://github.com/Farama-Foundation/Minigrid) | Python | UNVERIFIED | BUILD_VERIFIED | PASSED | 14/100 |
 | **OpenAI Gym** | [source](source-vault/ai-gaming/reinforcement-learning/openai__gym/) | [openai/gym](https://github.com/openai/gym) | Python | UNVERIFIED | ARCHIVED_BUT_USABLE | NOT_PROBED | 32/100 |
-| **PettingZoo** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__PettingZoo/) | [Farama-Foundation/PettingZoo](https://github.com/Farama-Foundation/PettingZoo) | Python | MIT | HEALTHY_VERIFIED | NOT_TESTED | 41/100 |
+| **PettingZoo** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__PettingZoo/) | [Farama-Foundation/PettingZoo](https://github.com/Farama-Foundation/PettingZoo) | Python | MIT | BUILD_VERIFIED | PASSED | 41/100 |
 | **Stable-Baselines3** | [source](source-vault/ai-gaming/reinforcement-learning/DLR-RM__stable-baselines3/) | [DLR-RM/stable-baselines3](https://github.com/DLR-RM/stable-baselines3) | Python | MIT | HEALTHY_VERIFIED | NOT_PROBED | 27/100 |
 | **Unity ML-Agents** | [source](source-vault/ai-gaming/reinforcement-learning/Unity-Technologies__ml-agents/) | [Unity-Technologies/ml-agents](https://github.com/Unity-Technologies/ml-agents) | Unity, Python | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
 | **Arcade Learning Environment** | [source](source-vault/ai-gaming/runtime-adapters/Farama-Foundation__Arcade-Learning-Environment/) | [Farama-Foundation/Arcade-Learning-Environment](https://github.com/Farama-Foundation/Arcade-Learning-Environment) | Atari 2600, Python, C++ | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 59/100 |

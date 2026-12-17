@@ -35,9 +35,9 @@
   "local_directory": "source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium",
   "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
   "source_completeness_notes": [],
-  "build_status": "NOT_TESTED",
+  "build_status": "PASSED",
   "build_probe_configured": true,
-  "health_status": "HEALTHY_VERIFIED",
+  "health_status": "BUILD_VERIFIED",
   "license": {
     "identifier": "MIT",
     "spdx_identifier": "MIT",
@@ -435,5 +435,28 @@
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [
     "AIGAMERIA-SOURCE.json"
-  ]
+  ],
+  "build_result": {
+    "status": "PASSED",
+    "probe_kind": "python",
+    "commit_sha": "87e6a07ddda432501f58c50c830cd0c6bb68f19b",
+    "finished_at": "2026-12-17T23:10:16.382Z",
+    "duration_ms": 7237,
+    "log_path": "source-vault/source-manifests/build-logs/farama-gymnasium.log",
+    "failure_or_note": "All configured stages completed successfully.",
+    "stages": [
+      {
+        "name": "install",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 4252
+      },
+      {
+        "name": "import",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 244
+      }
+    ]
+  }
 }

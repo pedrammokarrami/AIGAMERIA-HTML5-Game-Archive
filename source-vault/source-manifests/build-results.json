@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-17T22:11:36.476Z",
+  "generated_at": "2026-12-17T23:10:31.039Z",
   "policy": {
     "lightweight_probes_only": true,
     "heavy_native_builds_recorded_as_not_run": true,
@@ -16,11 +16,11 @@
     "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
     "bash": "GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)"
   },
-  "attempted": 5,
-  "passed": 2,
+  "attempted": 8,
+  "passed": 7,
   "partial": 0,
-  "failed": 3,
-  "skipped": 9,
+  "failed": 1,
+  "skipped": 6,
   "probes": [
     {
       "id": "libretro-libretro-fceumm",
@@ -37,16 +37,16 @@
       "language": "C/C++",
       "timeout_minutes": 12,
       "environment": "system environment",
-      "started_at": "2026-12-17T22:11:00.528Z",
-      "finished_at": "2026-12-17T22:11:17.431Z",
-      "duration_ms": 16903,
+      "started_at": "2026-12-17T23:08:47.222Z",
+      "finished_at": "2026-12-17T23:09:07.511Z",
+      "duration_ms": 20289,
       "stages": [
         {
           "name": "build-libretro-core",
-          "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else echo 'No Makefile found'; exit 2; fi",
+          "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else mf=$(find . -maxdepth 3 -type f \\( -name 'Makefile.libretro' -o -name 'Makefile' \\) | head -1); if [ -z \"$mf\" ]; then echo 'No Makefile found'; exit 2; fi; make -C \"$(dirname \"$mf\")\" -f \"$(basename \"$mf\")\" -j2 platform=unix; fi",
           "exit_code": 0,
           "timed_out": false,
-          "duration_ms": 14769,
+          "duration_ms": 19997,
           "output_tail": "ic_vrc6.o src/boards/asic_vrc7.o src/boards/bandai.o src/boards/bb.o src/boards/bj56.o src/boards/bmc42in1r.o src/boards/bmc60311c.o src/boards/bmc64in1nr.o src/boards/bmc80013b.o src/boards/bmc830425C4391t.o src/boards/bmcctc09.o src/boards/bmcgamecard.o src/boards/bmck3006.o src/boards/bmck3033.o src/boards/bmcl6in1.o src/boards/bonza.o src/boards/bs-5.o src/boards/cartram.o src/boards/cheapocabra.o src/boards/coolgirl.o src/boards/datalatch.o src/boards/dream.o src/boards/edu2000.o src/boards/eeprom_24C0x.o src/boards/eeprom_93Cx6.o src/boards/eh8813a.o src/boards/emu2413.o src/boards/et-100.o src/boards/et-4320.o src/boards/f-15.o src/boards/famicombox.o src/boards/faridunrom.o src/boards/fifo.o src/boards/fk23c.o src/boards/flashrom.o src/boards/gn26.o src/boards/h2288.o src/boards/hp10xx_hp20xx.o src/boards/hp898f.o src/boards/inx007t.o src/boards/jyasic.o src/boards/karaoke.o src/boards/kof97.o src/boards/latch.o src/boards/le05.o src/boards/lh32.o src/boards/lh51.o src/boards/lh53.o src/boards/malee.o src/boards/mihunche.o src/boards/mmc1.o src/boards/mmc2and4.o src/boards/mmc3.o src/boards/mmc5.o src/boards/msm6585.o src/boards/n106.o src/boards/n625092.o src/boards/novel.o src/boards/onebus.o src/boards/pec-586.o src/boards/pic16c5x.o src/boards/resetnromxin1.o src/boards/resettxrom.o src/boards/rt-01.o src/boards/sachen.o src/boards/sheroes.o src/boards/subor.o src/boards/super40in1.o src/boards/supervision.o src/boards/t-227-1.o src/boards/t-262.o src/boards/tengen.o src/boards/transformer.o src/boards/txcchip.o src/boards/unrom512.o src/boards/vrc1.o src/boards/vrc3.o src/boards/vrc6.o src/boards/vrc7.o src/boards/vrc7p.o src/boards/vrcirq.o src/input/arkanoid.o src/input/bbox.o src/input/bworld.o src/input/cursor.o src/input/fkb.o src/input/ftrainer.o src/input/hypershot.o src/input/mahjong.o src/input/mouse.o src/input/oekakids.o src/input/pec586kb.o src/input/powerpad.o src/input/quiz.o src/input/shadow.o src/input/suborkb.o src/input/toprider.o src/input/zapper.o src/ntsc/nes_ntsc.o src/drivers/libretro/libretro.o src/drivers/libretro/libretro_dipswitch.o src/cart.o src/cheat.o src/crc32.o src/fceu-endian.o src/fceu-memory.o src/fceu.o src/fds.o src/fds_apu.o src/file.o src/filter.o src/general.o src/input.o src/md5.o src/nsf.o src/palette.o src/ppu.o src/sound.o src/state.o src/video.o src/vsuni.o src/ines.o src/unif.o src/x6502.o src/hdpack/hdpack_load.o src/hdpack/hdpack_image.o src/hdpack/hdpack_ppu.o src/hdpack/hdpack_render.o src/hdpack/hdpack_audio.o src/hdpack/hdpack_patch.o src/drivers/libretro/libretro-common/formats/png/rpng.o src/drivers/libretro/libretro-common/formats/dds/rdds.o src/drivers/libretro/libretro-common/formats/webp/rwebp.o src/drivers/libretro/libretro-common/formats/vp8/rvp8.o src/drivers/libretro/libretro-common/formats/vorbis/rvorbis.o src/drivers/libretro/libretro-common/formats/wav/rwav.o src/drivers/libretro/libretro-common/streams/trans_stream.o src/drivers/libretro/libretro-common/streams/trans_stream_pipe.o src/drivers/libretro/libretro-common/streams/trans_stream_deflate.o src/drivers/libretro/libretro-common/encodings/encoding_deflate.o src/drivers/libretro/libretro-common/compat/compat_posix_string.o src/drivers/libretro/libretro-common/compat/compat_snprintf.o src/drivers/libretro/libretro-common/compat/compat_strcasestr.o src/drivers/libretro/libretro-common/compat/compat_strl.o src/drivers/libretro/libretro-common/compat/fopen_utf8.o src/drivers/libretro/libretro-common/encodings/encoding_utf.o src/drivers/libretro/libretro-common/file/file_path.o src/drivers/libretro/libretro-common/file/file_path_io.o src/drivers/libretro/libretro-common/streams/file_stream.o src/drivers/libretro/libretro-common/streams/file_stream_transforms.o src/drivers/libretro/libretro-common/string/stdstring.o src/drivers/libretro/libretro-common/time/rtime.o src/drivers/libretro/libretro-common/vfs/vfs_implementation.o -lm \n\nfatal: not a git repository (or any of the parent directories): .git\n"
         }
       ],
@@ -77,16 +77,16 @@
       "language": "C/C++",
       "timeout_minutes": 12,
       "environment": "system environment",
-      "started_at": "2026-12-17T22:11:17.434Z",
-      "finished_at": "2026-12-17T22:11:22.854Z",
-      "duration_ms": 5420,
+      "started_at": "2026-12-17T23:09:07.514Z",
+      "finished_at": "2026-12-17T23:09:16.285Z",
+      "duration_ms": 8771,
       "stages": [
         {
           "name": "build-libretro-core",
-          "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else echo 'No Makefile found'; exit 2; fi",
+          "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else mf=$(find . -maxdepth 3 -type f \\( -name 'Makefile.libretro' -o -name 'Makefile' \\) | head -1); if [ -z \"$mf\" ]; then echo 'No Makefile found'; exit 2; fi; make -C \"$(dirname \"$mf\")\" -f \"$(basename \"$mf\")\" -j2 platform=unix; fi",
           "exit_code": 0,
           "timed_out": false,
-          "duration_ms": 5346,
+          "duration_ms": 8691,
           "output_tail": "-fPIC -D__LIBRETRO__  -DHAVE_STDINT_H -DHAVE_INTTYPES_H -DCC_RESAMPLER_NO_HIGHPASS -DVIDEO_RGB565 -DHAVE_NETWORK -Ilibgambatte/src -Ilibgambatte/src/../include -Ilibgambatte/src/../../common -Ilibgambatte/src/../../common/resample -Ilibgambatte/src/../libretro -Ilibgambatte/src/../libretro-common/include -c -olibgambatte/src/../libretro-common/streams/file_stream_transforms.o libgambatte/src/../libretro-common/streams/file_stream_transforms.c\ncc -O2 -DNDEBUG -DHAVE_STDINT_H -fPIC -D__LIBRETRO__  -DHAVE_STDINT_H -DHAVE_INTTYPES_H -DCC_RESAMPLER_NO_HIGHPASS -DVIDEO_RGB565 -DHAVE_NETWORK -Ilibgambatte/src -Ilibgambatte/src/../include -Ilibgambatte/src/../../common -Ilibgambatte/src/../../common/resample -Ilibgambatte/src/../libretro -Ilibgambatte/src/../libretro-common/include -c -olibgambatte/src/../libretro-common/string/stdstring.o libgambatte/src/../libretro-common/string/stdstring.c\ncc -O2 -DNDEBUG -DHAVE_STDINT_H -fPIC -D__LIBRETRO__  -DHAVE_STDINT_H -DHAVE_INTTYPES_H -DCC_RESAMPLER_NO_HIGHPASS -DVIDEO_RGB565 -DHAVE_NETWORK -Ilibgambatte/src -Ilibgambatte/src/../include -Ilibgambatte/src/../../common -Ilibgambatte/src/../../common/resample -Ilibgambatte/src/../libretro -Ilibgambatte/src/../libretro-common/include -c -olibgambatte/src/../libretro-common/time/rtime.o libgambatte/src/../libretro-common/time/rtime.c\ncc -O2 -DNDEBUG -DHAVE_STDINT_H -fPIC -D__LIBRETRO__  -DHAVE_STDINT_H -DHAVE_INTTYPES_H -DCC_RESAMPLER_NO_HIGHPASS -DVIDEO_RGB565 -DHAVE_NETWORK -Ilibgambatte/src -Ilibgambatte/src/../include -Ilibgambatte/src/../../common -Ilibgambatte/src/../../common/resample -Ilibgambatte/src/../libretro -Ilibgambatte/src/../libretro-common/include -c -olibgambatte/src/../libretro-common/vfs/vfs_implementation.o libgambatte/src/../libretro-common/vfs/vfs_implementation.c\ng++ -fPIC -shared -Wl,-version-script=libgambatte/libretro/link.T   -o gambatte_libretro.so libgambatte/src/bootloader.o libgambatte/src/cpu.o libgambatte/src/gambatte.o libgambatte/src/initstate.o libgambatte/src/interrupter.o libgambatte/src/interruptrequester.o libgambatte/src/gambatte-memory.o libgambatte/src/sound.o libgambatte/src/statesaver.o libgambatte/src/tima.o libgambatte/src/video.o libgambatte/src/video_libretro.o libgambatte/src/mem/cartridge.o libgambatte/src/mem/cartridge_libretro.o libgambatte/src/mem/huc3.o libgambatte/src/mem/memptrs.o libgambatte/src/mem/rtc.o libgambatte/src/sound/channel1.o libgambatte/src/sound/channel2.o libgambatte/src/sound/channel3.o libgambatte/src/sound/channel4.o libgambatte/src/sound/duty_unit.o libgambatte/src/sound/envelope_unit.o libgambatte/src/sound/length_counter.o libgambatte/src/video/ly_counter.o libgambatte/src/video/lyc_irq.o libgambatte/src/video/next_m0_time.o libgambatte/src/video/ppu.o libgambatte/src/video/sprite_mapper.o libgambatte/src/../libretro/libretro.o libgambatte/src/../libretro/net_serial.o libgambatte/src/../libretro/link_ports.o libgambatte/src/../libretro/link_port_base.o libgambatte/src/../libretro/link_serial.o libgambatte/src/../libretro/link_infrared.o libgambatte/src/../libretro/gambatte_log.o libgambatte/src/../libretro/blipper.o libgambatte/src/../libretro/cc_resampler.o libgambatte/src/../libretro-common/compat/compat_posix_string.o libgambatte/src/../libretro-common/compat/compat_snprintf.o libgambatte/src/../libretro-common/compat/compat_strcasestr.o libgambatte/src/../libretro-common/compat/compat_strl.o libgambatte/src/../libretro-common/compat/fopen_utf8.o libgambatte/src/../libretro-common/encodings/encoding_utf.o libgambatte/src/../libretro-common/file/file_path.o libgambatte/src/../libretro-common/file/file_path_io.o libgambatte/src/../libretro-common/streams/file_stream.o libgambatte/src/../libretro-common/streams/file_stream_transforms.o libgambatte/src/../libretro-common/string/stdstring.o libgambatte/src/../libretro-common/time/rtime.o libgambatte/src/../libretro-common/vfs/vfs_implementation.o  \n\nfatal: not a git repository (or any of the parent directories): .git\n"
         }
       ],
@@ -112,26 +112,26 @@
       "commit_sha": "8a88014287c7a01cd568067e5a557d0a2b2a051f",
       "commit_short": "8a88014287c7",
       "local_directory": "source-vault/emulator-cores/libretro/libretro__prosystem-libretro",
-      "status": "FAILED",
+      "status": "PASSED",
       "probe_kind": "shell",
       "language": "C/C++",
       "timeout_minutes": 12,
       "environment": "system environment",
-      "started_at": "2026-12-17T22:11:22.856Z",
-      "finished_at": "2026-12-17T22:11:23.076Z",
-      "duration_ms": 220,
+      "started_at": "2026-12-17T23:09:16.286Z",
+      "finished_at": "2026-12-17T23:09:17.688Z",
+      "duration_ms": 1402,
       "stages": [
         {
           "name": "build-libretro-core",
-          "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else echo 'No Makefile found'; exit 2; fi",
-          "exit_code": 2,
+          "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else mf=$(find . -maxdepth 3 -type f \\( -name 'Makefile.libretro' -o -name 'Makefile' \\) | head -1); if [ -z \"$mf\" ]; then echo 'No Makefile found'; exit 2; fi; make -C \"$(dirname \"$mf\")\" -f \"$(basename \"$mf\")\" -j2 platform=unix; fi",
+          "exit_code": 0,
           "timed_out": false,
-          "duration_ms": 183,
-          "output_tail": "cc -c -ocore/libretro.o core/libretro.c -fsigned-char -O2 -DNDEBUG -fPIC  -Icore -Icore/../libretro-common/include    -D__LIBRETRO__ -Wall -Wno-sign-compare -Wno-unused-variable -Wno-unused-function -Wno-uninitialized -Wno-strict-aliasing -Wno-overflow -fno-strict-overflow\n\nfatal: not a git repository (or any of the parent directories): .git\nmake: *** No rule to make target 'core/Bios.o', needed by 'prosystem_libretro.so'.  Stop.\nmake: *** Waiting for unfinished jobs....\ncore/libretro.c:20:10: fatal error: Bios.h: No such file or directory\n   20 | #include \"Bios.h\"\n      |          ^~~~~~~~\ncompilation terminated.\nmake: *** [Makefile:736: core/libretro.o] Error 1\n"
+          "duration_ms": 1355,
+          "output_tail": "-strict-aliasing -Wno-overflow -fno-strict-overflow\ncc -c -ocore/../libretro-common/file/file_path_io.o core/../libretro-common/file/file_path_io.c -fsigned-char -O2 -DNDEBUG -fPIC  -Icore -Icore/../libretro-common/include    -D__LIBRETRO__ -Wall -Wno-sign-compare -Wno-unused-variable -Wno-unused-function -Wno-uninitialized -Wno-strict-aliasing -Wno-overflow -fno-strict-overflow\ncc -c -ocore/../libretro-common/streams/file_stream.o core/../libretro-common/streams/file_stream.c -fsigned-char -O2 -DNDEBUG -fPIC  -Icore -Icore/../libretro-common/include    -D__LIBRETRO__ -Wall -Wno-sign-compare -Wno-unused-variable -Wno-unused-function -Wno-uninitialized -Wno-strict-aliasing -Wno-overflow -fno-strict-overflow\ncc -c -ocore/../libretro-common/streams/file_stream_transforms.o core/../libretro-common/streams/file_stream_transforms.c -fsigned-char -O2 -DNDEBUG -fPIC  -Icore -Icore/../libretro-common/include    -D__LIBRETRO__ -Wall -Wno-sign-compare -Wno-unused-variable -Wno-unused-function -Wno-uninitialized -Wno-strict-aliasing -Wno-overflow -fno-strict-overflow\ncc -c -ocore/../libretro-common/string/stdstring.o core/../libretro-common/string/stdstring.c -fsigned-char -O2 -DNDEBUG -fPIC  -Icore -Icore/../libretro-common/include    -D__LIBRETRO__ -Wall -Wno-sign-compare -Wno-unused-variable -Wno-unused-function -Wno-uninitialized -Wno-strict-aliasing -Wno-overflow -fno-strict-overflow\ncc -c -ocore/../libretro-common/time/rtime.o core/../libretro-common/time/rtime.c -fsigned-char -O2 -DNDEBUG -fPIC  -Icore -Icore/../libretro-common/include    -D__LIBRETRO__ -Wall -Wno-sign-compare -Wno-unused-variable -Wno-unused-function -Wno-uninitialized -Wno-strict-aliasing -Wno-overflow -fno-strict-overflow\ncc -c -ocore/../libretro-common/vfs/vfs_implementation.o core/../libretro-common/vfs/vfs_implementation.c -fsigned-char -O2 -DNDEBUG -fPIC  -Icore -Icore/../libretro-common/include    -D__LIBRETRO__ -Wall -Wno-sign-compare -Wno-unused-variable -Wno-unused-function -Wno-uninitialized -Wno-strict-aliasing -Wno-overflow -fno-strict-overflow\ncc -o prosystem_libretro.so core/libretro.o core/Bios.o core/BupChip.o core/Cartridge.o core/Database.o core/Hash.o core/Maria.o core/Memory.o core/Palette.o core/Pokey.o core/ProSystem.o core/Region.o core/Riot.o core/Sally.o core/Tia.o core/../bupboop/coretone/channel.o core/../bupboop/coretone/coretone.o core/../bupboop/coretone/music.o core/../bupboop/coretone/sample.o core/../libretro-common/compat/compat_posix_string.o core/../libretro-common/compat/compat_strcasestr.o core/../libretro-common/compat/compat_snprintf.o core/../libretro-common/compat/compat_strl.o core/../libretro-common/compat/fopen_utf8.o core/../libretro-common/encodings/encoding_utf.o core/../libretro-common/file/file_path.o core/../libretro-common/file/file_path_io.o core/../libretro-common/streams/file_stream.o core/../libretro-common/streams/file_stream_transforms.o core/../libretro-common/string/stdstring.o core/../libretro-common/time/rtime.o core/../libretro-common/vfs/vfs_implementation.o -fPIC -shared -Wl,--no-undefined -Wl,--version-script=link.T -lm -lm\n\nfatal: not a git repository (or any of the parent directories): .git\ncore/libretro.c: In function ‘retro_load_game’:\ncore/libretro.c:560:25: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]\n  560 |       char* lastSlash = strrchr(info->path, slash);\n      |                         ^~~~~~~\ncore/ProSystem.c: In function ‘prosystem_Load’:\ncore/ProSystem.c:272:10: warning: value computed is not used [-Wunused-value]\n  272 |    buffer[offset++];\n      |    ~~~~~~^~~~~~~~~~\ncore/../libretro-common/file/file_path.c: In function ‘path_get_extension_mutable’:\ncore/../libretro-common/file/file_path.c:231:40: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]\n  231 |    if (!string_is_empty(path) && ((ext = strrchr(path_basename(path), '.'))))\n      |                                        ^\n"
         }
       ],
       "log_path": "source-vault/source-manifests/build-logs/libretro-prosystem-libretro.log",
-      "failure_or_note": "Stage \"build-libretro-core\" failed with exit code 2.",
+      "failure_or_note": "All configured stages completed successfully.",
       "tool_versions": {
         "node": "v22.24.0",
         "python3": "Python 3.14.4",
@@ -163,26 +163,26 @@
       "commit_sha": "d071ee07c39b5501bb7de5122beae05e11649fc6",
       "commit_short": "d071ee07c39b",
       "local_directory": "source-vault/emulator-cores/libretro/libretro__nestopia",
-      "status": "FAILED",
+      "status": "PASSED",
       "probe_kind": "shell",
       "language": "C/C++",
       "timeout_minutes": 12,
       "environment": "system environment",
-      "started_at": "2026-12-17T22:11:23.077Z",
-      "finished_at": "2026-12-17T22:11:23.430Z",
-      "duration_ms": 353,
+      "started_at": "2026-12-17T23:09:17.690Z",
+      "finished_at": "2026-12-17T23:09:50.273Z",
+      "duration_ms": 32583,
       "stages": [
         {
           "name": "build-libretro-core",
-          "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else echo 'No Makefile found'; exit 2; fi",
-          "exit_code": 2,
+          "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else mf=$(find . -maxdepth 3 -type f \\( -name 'Makefile.libretro' -o -name 'Makefile' \\) | head -1); if [ -z \"$mf\" ]; then echo 'No Makefile found'; exit 2; fi; make -C \"$(dirname \"$mf\")\" -f \"$(basename \"$mf\")\" -j2 platform=unix; fi",
+          "exit_code": 0,
           "timed_out": false,
-          "duration_ms": 145,
-          "output_tail": "No Makefile found\n"
+          "duration_ms": 32318,
+          "output_tail": "                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../libretro/libretro_core_options_intl.h:33257:7: note: in expansion of macro ‘NESTOPIA_DMC_POP_REDUCER_INFO_0_SV’\n33257 |       NESTOPIA_DMC_POP_REDUCER_INFO_0_SV,\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../libretro/libretro_core_options_intl.h:36114:44: warning: unknown escape sequence: ‘\\321’\n36114 | #define NESTOPIA_DMC_POP_REDUCER_INFO_0_UK \"<U+0417><U+043C><U+0435><U+043D><U+0448><U+0443><U+0454> <U+0432><U+0434><U+0432><U+0456><U+0447><U+0456> <U+0432><U+0435><U+043B><U+0438><U+043A><U+0456> <U+043F><U+0440><U+044F><U+043C><U+0456> <U+0437><U+0430><U+043F><U+0438><U+0441><U+0438> <U+043D><U+0430> <U+0440><U+0456><U+0432><U+043D><U+0456> DMC, <U+044F><U+043A><U+0456> <U+0432> <U+0456><U+043D><U+0448><U+043E><U+043C><U+0443> <U+0432><U+0438><U+043F><U+0430><U+0434><U+043A><U+0443> \\<U+0441><U+043F><U+0440><U+0438><U+0439><U+043C><U+0430><U+044E><U+0442><U+044C><U+0441><U+044F> <U+044F><U+043A> <U+043A><U+043B><U+0430><U+0446><U+0430><U+043D><U+043D><U+044F>. <U+041D><U+0435><U+0442><U+043E><U+0447><U+043D><U+0430> <U+043E><U+0431><U+0440><U+043E><U+0431><U+043A><U+0430>, <U+043F><U+0440><U+0438><U+0433><U+043B><U+0443><U+0448><U+0443><U+0454> <U+0441><U+0435><U+043C><U+043F><U+043B><U+0438>, <U+0449><U+043E> <U+043F><U+0440><U+043E><U+0445><U+043E><U+0434><U+044F><U+0442><U+044C> <U+0447><U+0435><U+0440><U+0435><U+0437> \\$4011, <U+0443> <U+0432><U+0438><U+0433><U+043B><U+044F><U+0434><U+0456> <U+0432><U+0435><U+043B><U+0438><U+043A><U+0438><U+0445> <U+043A><U+043E><U+043B><U+0438><U+0432><U+0430><U+043D><U+044C>.\"\n      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../libretro/libretro_core_options_intl.h:36853:7: note: in expansion of macro ‘NESTOPIA_DMC_POP_REDUCER_INFO_0_UK’\n36853 |       NESTOPIA_DMC_POP_REDUCER_INFO_0_UK,\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../libretro/libretro_core_options_intl.h:36114:44: warning: unknown escape sequence: ‘\\$’\n36114 | #define NESTOPIA_DMC_POP_REDUCER_INFO_0_UK \"Зменшує вдвічі великі прямі записи на рівні DMC, які в іншому випадку \\сприймаються як клацання. Неточна обробка, приглушує семпли, що проходять через \\$4011, у вигляді великих коливань.\"\n      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../libretro/libretro_core_options_intl.h:36853:7: note: in expansion of macro ‘NESTOPIA_DMC_POP_REDUCER_INFO_0_UK’\n36853 |       NESTOPIA_DMC_POP_REDUCER_INFO_0_UK,\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
         }
       ],
       "log_path": "source-vault/source-manifests/build-logs/libretro-nestopia.log",
-      "failure_or_note": "Stage \"build-libretro-core\" failed with exit code 2.",
+      "failure_or_note": "All configured stages completed successfully.",
       "tool_versions": {
         "node": "v22.24.0",
         "python3": "Python 3.14.4",
@@ -200,25 +200,25 @@
       "category": "multi-system",
       "subcategory": "controllers",
       "kind": "input_controller_library",
-      "commit_sha": "56831f824433098be1e598f885781d1751d53cfd",
-      "commit_short": "56831f824433",
+      "commit_sha": "9123792e239e3a9ba45096e5d35c10d10ba78a55",
+      "commit_short": "9123792e239e",
       "local_directory": "source-vault/multi-system/controllers/libsdl-org__SDL",
       "status": "FAILED",
       "probe_kind": "shell",
       "language": "C",
       "timeout_minutes": 15,
       "environment": "system environment",
-      "started_at": "2026-12-17T22:11:23.432Z",
-      "finished_at": "2026-12-17T22:11:36.474Z",
-      "duration_ms": 13042,
+      "started_at": "2026-12-17T23:09:50.275Z",
+      "finished_at": "2026-12-17T23:10:09.144Z",
+      "duration_ms": 18869,
       "stages": [
         {
           "name": "configure",
-          "command": "cmake -S . -B build -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF -DCMAKE_BUILD_TYPE=Release",
+          "command": "cmake -S . -B build -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF -DSDL_X11_XSCRNSAVER=OFF -DCMAKE_BUILD_TYPE=Release",
           "exit_code": 1,
           "timed_out": false,
-          "duration_ms": 12142,
-          "output_tail": "hostname - found\n-- Looking for getpagesize\n-- Looking for getpagesize - found\n-- Looking for getresgid\n-- Looking for getresgid - found\n-- Looking for getresuid\n-- Looking for getresuid - found\n-- Looking for sigaction\n-- Looking for sigaction - found\n-- Looking for sigtimedwait\n-- Looking for sigtimedwait - found\n-- Looking for setjmp\n-- Looking for setjmp - found\n-- Looking for nanosleep\n-- Looking for nanosleep - found\n-- Looking for gmtime_r\n-- Looking for gmtime_r - found\n-- Looking for localtime_r\n-- Looking for localtime_r - found\n-- Looking for nl_langinfo\n-- Looking for nl_langinfo - found\n-- Looking for sysconf\n-- Looking for sysconf - found\n-- Looking for sysctlbyname\n-- Looking for sysctlbyname - not found\n-- Looking for getauxval\n-- Looking for getauxval - found\n-- Looking for elf_aux_info\n-- Looking for elf_aux_info - not found\n-- Looking for ppoll\n-- Looking for ppoll - found\n-- Looking for memfd_create\n-- Looking for memfd_create - found\n-- Looking for posix_fallocate\n-- Looking for posix_fallocate - found\n-- Looking for posix_spawn_file_actions_addchdir\n-- Looking for posix_spawn_file_actions_addchdir - not found\n-- Looking for posix_spawn_file_actions_addchdir_np\n-- Looking for posix_spawn_file_actions_addchdir_np - found\n-- Performing Test ICONV_IN_LIBC\n-- Performing Test ICONV_IN_LIBC - Success\n-- Performing Test ICONV_IN_LIBICONV\n-- Performing Test ICONV_IN_LIBICONV - Failed\n-- Performing Test HAVE_SA_SIGACTION\n-- Performing Test HAVE_SA_SIGACTION - Success\n-- Performing Test HAVE_ST_MTIM\n-- Performing Test HAVE_ST_MTIM - Success\n-- Looking for dlopen\n-- Looking for dlopen - found\n-- Performing Test HAVE_O_CLOEXEC\n-- Performing Test HAVE_O_CLOEXEC - Success\n-- Performing Test COMPILER_SUPPORTS_ELFNOTES\n-- Performing Test COMPILER_SUPPORTS_ELFNOTES - Success\n-- Found ALSA: /usr/lib/x86_64-linux-gnu/libasound.so (found version \"1.2.15.3\")\n-- dynamic libasound -> libasound.so.2\n-- Checking for module 'jack'\n--   Package 'jack' not found\n-- Checking for module 'libpipewire-0.3>=0.3.44'\n--   Package 'libpipewire-0.3' not found\n-- Checking for module 'libpulse>=0.9.15'\n--   Found libpulse, version 17.0\n-- dynamic libpulse -> libpulse.so.0\n-- Checking for module 'sndio'\n--   Package 'sndio' not found\n-- Found X11: /usr/include\n-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so\n-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so - found\n-- Looking for gethostbyname\n-- Looking for gethostbyname - found\n-- Looking for connect\n-- Looking for connect - found\n-- Looking for remove\n-- Looking for remove - found\n-- Looking for shmat\n-- Looking for shmat - found\n-- dynamic libX11 -> libX11.so.6\n-- dynamic libXext -> libXext.so.6\n-- dynamic libXcursor -> libXcursor.so.1\n-- dynamic libXi -> libXi.so.6\n-- dynamic libXfixes -> libXfixes.so.3\n-- dynamic libXrandr -> libXrandr.so.2\n-- dynamic libXrender -> libXrender.so.1\n-- Looking for shmat\n-- Looking for shmat - found\n-- Performing Test HAVE_XGENERICEVENT\n-- Performing Test HAVE_XGENERICEVENT - Success\n-- Looking for X11/XKBlib.h\n-- Looking for X11/XKBlib.h - found\n-- Performing Test HAVE_XINPUT2_SCROLLINFO\n-- Performing Test HAVE_XINPUT2_SCROLLINFO - Success\n-- Performing Test HAVE_XINPUT2_MULTITOUCH\n-- Performing Test HAVE_XINPUT2_MULTITOUCH - Success\n-- Performing Test HAVE_XINPUT2_GESTURE\n-- Performing Test HAVE_XINPUT2_GESTURE - Success\n-- Performing Test HAVE_XFIXES_H\n-- Performing Test HAVE_XFIXES_H - Success\n-- Configuring incomplete, errors occurred!\n\nCMake Error at cmake/macros.cmake:449 (message):\n  Couldn't find dependency package for XSCRNSAVER.  Please install the needed\n  packages or configure with -DSDL_X11_XSCRNSAVER=OFF\n\n  The full set of dependencies is available at\n  https://wiki.libsdl.org/SDL3/README-linux#build-dependencies\n\nCall Stack (most recent call first):\n  cmake/sdlchecks.cmake:535 (SDL_missing_dependency)\n  CMakeLists.txt:2083 (CheckX11)\n\n\n"
+          "duration_ms": 17804,
+          "output_tail": "ng for gethostname - found\n-- Looking for getpagesize\n-- Looking for getpagesize - found\n-- Looking for getresgid\n-- Looking for getresgid - found\n-- Looking for getresuid\n-- Looking for getresuid - found\n-- Looking for sigaction\n-- Looking for sigaction - found\n-- Looking for sigtimedwait\n-- Looking for sigtimedwait - found\n-- Looking for setjmp\n-- Looking for setjmp - found\n-- Looking for nanosleep\n-- Looking for nanosleep - found\n-- Looking for gmtime_r\n-- Looking for gmtime_r - found\n-- Looking for localtime_r\n-- Looking for localtime_r - found\n-- Looking for nl_langinfo\n-- Looking for nl_langinfo - found\n-- Looking for sysconf\n-- Looking for sysconf - found\n-- Looking for sysctlbyname\n-- Looking for sysctlbyname - not found\n-- Looking for getauxval\n-- Looking for getauxval - found\n-- Looking for elf_aux_info\n-- Looking for elf_aux_info - not found\n-- Looking for ppoll\n-- Looking for ppoll - found\n-- Looking for memfd_create\n-- Looking for memfd_create - found\n-- Looking for posix_fallocate\n-- Looking for posix_fallocate - found\n-- Looking for posix_spawn_file_actions_addchdir\n-- Looking for posix_spawn_file_actions_addchdir - not found\n-- Looking for posix_spawn_file_actions_addchdir_np\n-- Looking for posix_spawn_file_actions_addchdir_np - found\n-- Performing Test ICONV_IN_LIBC\n-- Performing Test ICONV_IN_LIBC - Success\n-- Performing Test ICONV_IN_LIBICONV\n-- Performing Test ICONV_IN_LIBICONV - Failed\n-- Performing Test HAVE_SA_SIGACTION\n-- Performing Test HAVE_SA_SIGACTION - Success\n-- Performing Test HAVE_ST_MTIM\n-- Performing Test HAVE_ST_MTIM - Success\n-- Looking for dlopen\n-- Looking for dlopen - found\n-- Performing Test HAVE_O_CLOEXEC\n-- Performing Test HAVE_O_CLOEXEC - Success\n-- Performing Test COMPILER_SUPPORTS_ELFNOTES\n-- Performing Test COMPILER_SUPPORTS_ELFNOTES - Success\n-- Found ALSA: /usr/lib/x86_64-linux-gnu/libasound.so (found version \"1.2.15.3\")\n-- dynamic libasound -> libasound.so.2\n-- Checking for module 'jack'\n--   Package 'jack' not found\n-- Checking for module 'libpipewire-0.3>=0.3.44'\n--   Package 'libpipewire-0.3' not found\n-- Checking for module 'libpulse>=0.9.15'\n--   Found libpulse, version 17.0\n-- dynamic libpulse -> libpulse.so.0\n-- Checking for module 'sndio'\n--   Package 'sndio' not found\n-- Found X11: /usr/include\n-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so\n-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so - found\n-- Looking for gethostbyname\n-- Looking for gethostbyname - found\n-- Looking for connect\n-- Looking for connect - found\n-- Looking for remove\n-- Looking for remove - found\n-- Looking for shmat\n-- Looking for shmat - found\n-- dynamic libX11 -> libX11.so.6\n-- dynamic libXext -> libXext.so.6\n-- dynamic libXcursor -> libXcursor.so.1\n-- dynamic libXi -> libXi.so.6\n-- dynamic libXfixes -> libXfixes.so.3\n-- dynamic libXrandr -> libXrandr.so.2\n-- dynamic libXrender -> libXrender.so.1\n-- Looking for shmat\n-- Looking for shmat - found\n-- Performing Test HAVE_XGENERICEVENT\n-- Performing Test HAVE_XGENERICEVENT - Success\n-- Looking for X11/XKBlib.h\n-- Looking for X11/XKBlib.h - found\n-- Performing Test HAVE_XINPUT2_SCROLLINFO\n-- Performing Test HAVE_XINPUT2_SCROLLINFO - Success\n-- Performing Test HAVE_XINPUT2_MULTITOUCH\n-- Performing Test HAVE_XINPUT2_MULTITOUCH - Success\n-- Performing Test HAVE_XINPUT2_GESTURE\n-- Performing Test HAVE_XINPUT2_GESTURE - Success\n-- Performing Test HAVE_XFIXES_H\n-- Performing Test HAVE_XFIXES_H - Success\n-- Configuring incomplete, errors occurred!\n\nCMake Error at cmake/macros.cmake:449 (message):\n  Couldn't find dependency package for XTEST.  Please install the needed\n  packages or configure with -DSDL_X11_XTEST=OFF\n\n  The full set of dependencies is available at\n  https://wiki.libsdl.org/SDL3/README-linux#build-dependencies\n\nCall Stack (most recent call first):\n  cmake/sdlchecks.cmake:558 (SDL_missing_dependency)\n  CMakeLists.txt:2083 (CheckX11)\n\n\n"
         }
       ],
       "log_path": "source-vault/source-manifests/build-logs/libsdl-org-sdl.log",
@@ -240,9 +240,46 @@
       "category": "ai-gaming",
       "subcategory": "reinforcement-learning",
       "kind": "rl_environment_api",
-      "status": "SKIPPED",
-      "note": "No imported metadata; project was not imported.",
-      "log_path": null
+      "commit_sha": "87e6a07ddda432501f58c50c830cd0c6bb68f19b",
+      "commit_short": "87e6a07ddda4",
+      "local_directory": "source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium",
+      "status": "PASSED",
+      "probe_kind": "python",
+      "language": "Python",
+      "timeout_minutes": 10,
+      "environment": "Python virtual environment: /tmp/aigameria-build-l3vba7/venv",
+      "started_at": "2026-12-17T23:10:09.145Z",
+      "finished_at": "2026-12-17T23:10:16.382Z",
+      "duration_ms": 7237,
+      "stages": [
+        {
+          "name": "install",
+          "command": "python -m pip install --no-cache-dir .",
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 4252,
+          "output_tail": "Processing /tmp/aigameria-build-l3vba7/project\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting numpy>=1.23.2 (from gymnasium==1.4.0)\n  Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nCollecting cloudpickle>=1.2.0 (from gymnasium==1.4.0)\n  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)\nCollecting typing-extensions>=4.12.0 (from gymnasium==1.4.0)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting farama-notifications>=0.0.1 (from gymnasium==1.4.0)\n  Downloading farama_notifications-0.0.6-py3-none-any.whl.metadata (729 bytes)\nDownloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)\nDownloading farama_notifications-0.0.6-py3-none-any.whl (2.9 kB)\nDownloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 393.5 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nBuilding wheels for collected packages: gymnasium\n  Building wheel for gymnasium (pyproject.toml): started\n  Building wheel for gymnasium (pyproject.toml): finished with status 'done'\n  Created wheel for gymnasium: filename=gymnasium-1.4.0-py3-none-any.whl size=487582 sha256=278a18e3193dcbae263b91b844dfad0e39a087d4fed400d98db3a1a80f9426e3\n  Stored in directory: /tmp/pip-ephem-wheel-cache-0cxdzmh0/wheels/83/0c/4b/35e7bc6499bc68597933f697f25eb47e3405d46581b6dbb1aa\nSuccessfully built gymnasium\nInstalling collected packages: farama-notifications, typing-extensions, numpy, cloudpickle, gymnasium\n\nSuccessfully installed cloudpickle-3.1.3 farama-notifications-0.0.6 gymnasium-1.4.0 numpy-2.5.5 typing-extensions-4.16.0\n"
+        },
+        {
+          "name": "import",
+          "command": "python -c \"import gymnasium\"",
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 244,
+          "output_tail": ""
+        }
+      ],
+      "log_path": "source-vault/source-manifests/build-logs/farama-gymnasium.log",
+      "failure_or_note": "All configured stages completed successfully.",
+      "tool_versions": {
+        "node": "v22.24.0",
+        "python3": "Python 3.14.4",
+        "cmake": "cmake version 4.5.1",
+        "make": "GNU Make 4.4.1",
+        "git": "git version 2.56.1",
+        "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "bash": "GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)"
+      }
     },
     {
       "id": "farama-pettingzoo",
@@ -251,9 +288,46 @@
       "category": "ai-gaming",
       "subcategory": "reinforcement-learning",
       "kind": "rl_environment_api",
-      "status": "SKIPPED",
-      "note": "No imported metadata; project was not imported.",
-      "log_path": null
+      "commit_sha": "2df703f66cf202eecba768d3fb6aa07ff9b523db",
+      "commit_short": "2df703f66cf2",
+      "local_directory": "source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__PettingZoo",
+      "status": "PASSED",
+      "probe_kind": "python",
+      "language": "Python",
+      "timeout_minutes": 10,
+      "environment": "Python virtual environment: /tmp/aigameria-build-Al1vKx/venv",
+      "started_at": "2026-12-17T23:10:16.383Z",
+      "finished_at": "2026-12-17T23:10:23.458Z",
+      "duration_ms": 7075,
+      "stages": [
+        {
+          "name": "install",
+          "command": "python -m pip install --no-cache-dir .",
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 4431,
+          "output_tail": "Processing /tmp/aigameria-build-Al1vKx/project\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting numpy>=1.21.0 (from pettingzoo==1.28.0)\n  Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nCollecting gymnasium>=1.0.0 (from pettingzoo==1.28.0)\n  Downloading gymnasium-1.4.0-py3-none-any.whl.metadata (9.0 kB)\nCollecting typing-extensions>=4.4.0 (from pettingzoo==1.28.0)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting cloudpickle>=1.2.0 (from gymnasium>=1.0.0->pettingzoo==1.28.0)\n  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)\nCollecting farama-notifications>=0.0.1 (from gymnasium>=1.0.0->pettingzoo==1.28.0)\n  Downloading farama_notifications-0.0.6-py3-none-any.whl.metadata (729 bytes)\nDownloading gymnasium-1.4.0-py3-none-any.whl (476 kB)\nDownloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)\nDownloading farama_notifications-0.0.6-py3-none-any.whl (2.9 kB)\nDownloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 679.2 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nBuilding wheels for collected packages: pettingzoo\n  Building wheel for pettingzoo (pyproject.toml): started\n  Building wheel for pettingzoo (pyproject.toml): finished with status 'done'\n  Created wheel for pettingzoo: filename=pettingzoo-1.28.0-py3-none-any.whl size=712926 sha256=aa54be644614b93fd17f6075b5848c71b25e03a3b86af8a4e3cea0a476208301\n  Stored in directory: /tmp/pip-ephem-wheel-cache-g5l4zugt/wheels/a6/a8/ee/bdafcb3c1808547b310de825121ed9db1f802feb91342342ae\nSuccessfully built pettingzoo\nInstalling collected packages: farama-notifications, typing-extensions, numpy, cloudpickle, gymnasium, pettingzoo\n\nSuccessfully installed cloudpickle-3.1.3 farama-notifications-0.0.6 gymnasium-1.4.0 numpy-2.5.5 pettingzoo-1.28.0 typing-extensions-4.16.0\n"
+        },
+        {
+          "name": "import",
+          "command": "python -c \"import pettingzoo\"",
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 225,
+          "output_tail": ""
+        }
+      ],
+      "log_path": "source-vault/source-manifests/build-logs/farama-pettingzoo.log",
+      "failure_or_note": "All configured stages completed successfully.",
+      "tool_versions": {
+        "node": "v22.24.0",
+        "python3": "Python 3.14.4",
+        "cmake": "cmake version 4.5.1",
+        "make": "GNU Make 4.4.1",
+        "git": "git version 2.56.1",
+        "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "bash": "GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)"
+      }
     },
     {
       "id": "farama-minigrid",
@@ -262,13 +336,50 @@
       "category": "ai-gaming",
       "subcategory": "reinforcement-learning",
       "kind": "rl_environment_suite",
-      "status": "SKIPPED",
-      "note": "No imported metadata; project was not imported.",
-      "log_path": null
+      "commit_sha": "78ee96393b30c072fbedc5495797457cde788b70",
+      "commit_short": "78ee96393b30",
+      "local_directory": "source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__MiniGrid",
+      "status": "PASSED",
+      "probe_kind": "python",
+      "language": "Python",
+      "timeout_minutes": 10,
+      "environment": "Python virtual environment: /tmp/aigameria-build-nue27j/venv",
+      "started_at": "2026-12-17T23:10:23.460Z",
+      "finished_at": "2026-12-17T23:10:31.037Z",
+      "duration_ms": 7577,
+      "stages": [
+        {
+          "name": "install",
+          "command": "python -m pip install --no-cache-dir .",
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 5111,
+          "output_tail": "Processing /tmp/aigameria-build-nue27j/project\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting numpy>=1.18.0 (from minigrid==3.3.0)\n  Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nCollecting gymnasium>=0.28.1 (from minigrid==3.3.0)\n  Downloading gymnasium-1.4.0-py3-none-any.whl.metadata (9.0 kB)\nCollecting pygame-ce>=2.4.0 (from minigrid==3.3.0)\n  Downloading pygame_ce-2.5.8-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)\nCollecting cloudpickle>=1.2.0 (from gymnasium>=0.28.1->minigrid==3.3.0)\n  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)\nCollecting typing-extensions>=4.12.0 (from gymnasium>=0.28.1->minigrid==3.3.0)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting farama-notifications>=0.0.1 (from gymnasium>=0.28.1->minigrid==3.3.0)\n  Downloading farama_notifications-0.0.6-py3-none-any.whl.metadata (729 bytes)\nDownloading gymnasium-1.4.0-py3-none-any.whl (476 kB)\nDownloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)\nDownloading farama_notifications-0.0.6-py3-none-any.whl (2.9 kB)\nDownloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 331.6 MB/s eta 0:00:00\nDownloading pygame_ce-2.5.8-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (12.1 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 113.7 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nBuilding wheels for collected packages: minigrid\n  Building wheel for minigrid (pyproject.toml): started\n  Building wheel for minigrid (pyproject.toml): finished with status 'done'\n  Created wheel for minigrid: filename=minigrid-3.3.0-py3-none-any.whl size=146885 sha256=98c7d292a0c558e99443fbbb1083b8ab28180c280674c79ac48ca0784f4e04ae\n  Stored in directory: /tmp/pip-ephem-wheel-cache-elb13vhg/wheels/a4/c4/ae/c5ba57fa7f270a9651a1efebc4ece6fe4457c54aa992accfc9\nSuccessfully built minigrid\nInstalling collected packages: farama-notifications, typing-extensions, pygame-ce, numpy, cloudpickle, gymnasium, minigrid\n\nSuccessfully installed cloudpickle-3.1.3 farama-notifications-0.0.6 gymnasium-1.4.0 minigrid-3.3.0 numpy-2.5.5 pygame-ce-2.5.8 typing-extensions-4.16.0\n"
+        },
+        {
+          "name": "import",
+          "command": "python -c \"import minigrid\"",
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 234,
+          "output_tail": ""
+        }
+      ],
+      "log_path": "source-vault/source-manifests/build-logs/farama-minigrid.log",
+      "failure_or_note": "All configured stages completed successfully.",
+      "tool_versions": {
+        "node": "v22.24.0",
+        "python3": "Python 3.14.4",
+        "cmake": "cmake version 4.5.1",
+        "make": "GNU Make 4.4.1",
+        "git": "git version 2.56.1",
+        "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "bash": "GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)"
+      }
     },
     {
       "id": "python-mss-mss",
-      "repo": "python-mss/mss",
+      "repo": "BoboTiG/python-mss",
       "title": "mss (screen capture)",
       "category": "ai-gaming",
       "subcategory": "game-observation",
