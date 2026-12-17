@@ -64,7 +64,7 @@ Checked **51** repository candidates; **45** found, **6** missing; **39** have a
 | libretro/pcsx_rearmed | yes | GPL-2.0 | no | 2026-12-14T00:22:35Z | 199 | ARM optimized PCSX fork |
 | libretro/picodrive | yes | NOASSERTION | no | 2026-12-16T18:50:16Z | 58 | Fast MegaDrive/MegaCD/32X emulator |
 | libretro/prosystem-libretro | yes | GPL-2.0 | no | 2026-08-22T13:45:00Z | 18 | Port of ProSystem to the libretro API. |
-| libretro/RetroArch | yes | GPL-3.0 | no | 2026-12-17T18:29:29Z | 14864 | Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. |
+| libretro/RetroArch | yes | GPL-3.0 | no | 2026-12-17T18:36:07Z | 14864 | Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. |
 | libretro/snes9x | yes | NOASSERTION | no | 2026-12-13T20:34:49Z | 62 | Snes9x - Portable Super Nintendo Entertainment System (TM) emulator |
 | libretro/stella2014-libretro | yes | none | no | 2026-09-04T12:28:37Z | 29 | Port of Stella to libretro. |
 | libretro/virtualjaguar-libretro | yes | GPL-3.0 | no | 2026-12-17T14:49:35Z | 64 | Atari Jaguar and Jaguar CD emulator for libretro/RetroArch — the actively maintained continuation of Virtual Jaguar. Embedded BIOS, save states, netplay link cable, RetroAchievements. |

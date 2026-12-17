@@ -6,16 +6,7 @@ Generated: 2026-12-17
 
 | Game | Port | Kind | License | Legal status | Verification | Asset requirements | Source repository |
 |---|---|---|---|---|---|---|---|
-| 2048 | w4-2048 (WASM-4 port) | added web port to existing game | MIT | OPEN_LICENSE | PLAYABLE | none | https://github.com/peterhellberg/w4-2048 |
-| floppy-bird | GitHub Pages build | added web port to existing game | Apache-2.0 | OPEN_LICENSE | PLAYABLE | none | https://github.com/nebez/floppybird |
-| pac-man | Pacman Canvas (platzhersh) | added web port to existing game | CC0-1.0 | PARTIAL_OPEN_LICENSE | PLAYABLE | none | https://github.com/platzhersh/pacman-canvas |
 | hexgl | Official HexGL build | updated existing web port | MIT | OPEN_LICENSE | PLAYABLE | none | https://github.com/BKcore/HexGL |
-| skifree-js | Skifree.js GitHub Pages build | new native browser game | MIT (code; sprite credit noted in README) | PARTIAL_OPEN_LICENSE | PLAYABLE | none | https://github.com/basicallydan/skifree.js |
-| clumsy-bird | Official GitHub Pages build | new native browser game | GPL-3.0 | OPEN_LICENSE | PLAYABLE | none | https://github.com/ellisonleao/clumsy-bird |
-| blockly-games-maze | Official Blockly Games page (Maze) | new native browser game | Apache-2.0 | OPEN_LICENSE | PLAYABLE | none | https://github.com/blockly-games/blockly-games |
-| blockly-games-bird | Official Blockly Games page (Bird) | new native browser game | Apache-2.0 | OPEN_LICENSE | PLAYABLE | none | https://github.com/blockly-games/blockly-games |
-| formula-1-wasm4 | Official GitHub Pages build | new native browser game | MIT | OPEN_LICENSE | PLAYABLE | none | https://github.com/joyrider3774/formula1_wasm4 |
-| sapper-wasm4 | Official GitHub Pages build | new native browser game | MIT | OPEN_LICENSE | PLAYABLE | none | https://github.com/ov7a/sapper |
 
 ## Repository review (GitHub API, 2026-12-17)
 

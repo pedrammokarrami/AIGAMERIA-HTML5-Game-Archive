@@ -116,16 +116,7 @@ Generated: 2026-12-17
 
 | Game | Port | Kind | Status | License | Launch URL |
 |---|---|---|---|---|---|
-| 2048 | w4-2048 (WASM-4 port) | added web port to existing game | PLAYABLE | MIT | https://peter.tilde.team/games/w4-2048/ |
-| floppy-bird | GitHub Pages build | added web port to existing game | PLAYABLE | Apache-2.0 | https://nebez.github.io/floppybird/ |
-| pac-man | Pacman Canvas (platzhersh) | added web port to existing game | PLAYABLE | CC0-1.0 | https://pacman.platzh1rsch.ch/ |
 | hexgl | Official HexGL build | updated existing web port | PLAYABLE | MIT | https://hexgl.bkcore.com/play/ |
-| skifree-js | Skifree.js GitHub Pages build | new native browser game | PLAYABLE | MIT (code; sprite credit noted in README) | https://basicallydan.github.io/skifree.js/ |
-| clumsy-bird | Official GitHub Pages build | new native browser game | PLAYABLE | GPL-3.0 | https://ellisonleao.github.io/clumsy-bird/ |
-| blockly-games-maze | Official Blockly Games page (Maze) | new native browser game | PLAYABLE | Apache-2.0 | https://blockly.games/maze?lang=en |
-| blockly-games-bird | Official Blockly Games page (Bird) | new native browser game | PLAYABLE | Apache-2.0 | https://blockly.games/bird?lang=en |
-| formula-1-wasm4 | Official GitHub Pages build | new native browser game | PLAYABLE | MIT | https://joyrider3774.github.io/formula1_wasm4/ |
-| sapper-wasm4 | Official GitHub Pages build | new native browser game | PLAYABLE | MIT | https://ov7a.github.io/sapper/ |
 
 ## Boundaries
 

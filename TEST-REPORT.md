@@ -4,8 +4,8 @@ Generated: 2026-12-17
 
 ## Latest committed Playwright summary
 
-- Run: Catalog validation and Playwright probes #17 (50126595226)
-- Commit: 15ee3f24d0d69db5ab0341a94ca94b8250030a1a
+- Run: Catalog validation and Playwright probes #18 (50127885672)
+- Commit: e97652aaaaea3982a7e21aa0d6dad3bac4cd173b
 - Branch/ref: feature/universal-playability-expansion
 - Probes: 16 total; 16 passed; 0 failed; 0 missing
 - Additional Playwright tests: 1 total; 1 passed
@@ -27,22 +27,22 @@ Generated: 2026-12-17
 
 | Game | Port | Test | Verification before | Verification after | Playability class after | Duration (ms) | URL |
 |---|---|---|---|---|---|---|---|
-| a-dark-room | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 6798 | https://adarkroom.doublespeakgames.com/ |
-| hextris | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9349 | https://hextris.io/ |
-| astray | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 36926 | https://wwwtyro.github.io/Astray/ |
-| chrome-dino | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 10582 | https://chromedino.com/ |
-| battle-city | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9684 | https://battle-city.berrry.app/ |
-| river-raid | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9768 | https://plicerin.github.io/riverraid-rom-port/ |
-| hexgl | 0 | passed | BROKEN | PLAYABLE | PLAYABLE | 86884 | https://hexgl.bkcore.com/play/ |
-| 2048 | 1 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | PLAYABLE | 9957 | https://peter.tilde.team/games/w4-2048/ |
-| floppy-bird | 1 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | PLAYABLE | 8678 | https://nebez.github.io/floppybird/ |
-| pac-man | 1 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | PLAYABLE | 14291 | https://pacman.platzh1rsch.ch/ |
-| skifree-js | 0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | PLAYABLE | 9499 | https://basicallydan.github.io/skifree.js/ |
-| clumsy-bird | 0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | PLAYABLE | 8937 | https://ellisonleao.github.io/clumsy-bird/ |
-| blockly-games-maze | 0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | PLAYABLE | 10903 | https://blockly.games/maze?lang=en |
-| blockly-games-bird | 0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | PLAYABLE | 10856 | https://blockly.games/bird?lang=en |
-| formula-1-wasm4 | 0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | PLAYABLE | 9730 | https://joyrider3774.github.io/formula1_wasm4/ |
-| sapper-wasm4 | 0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | PLAYABLE | 9242 | https://ov7a.github.io/sapper/ |
+| a-dark-room | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 6759 | https://adarkroom.doublespeakgames.com/ |
+| hextris | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9213 | https://hextris.io/ |
+| astray | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 56443 | https://wwwtyro.github.io/Astray/ |
+| chrome-dino | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 15086 | https://chromedino.com/ |
+| battle-city | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9740 | https://battle-city.berrry.app/ |
+| river-raid | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9600 | https://plicerin.github.io/riverraid-rom-port/ |
+| hexgl | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 125560 | https://hexgl.bkcore.com/play/ |
+| 2048 | 1 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 10229 | https://peter.tilde.team/games/w4-2048/ |
+| floppy-bird | 1 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 8911 | https://nebez.github.io/floppybird/ |
+| pac-man | 1 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 14454 | https://pacman.platzh1rsch.ch/ |
+| skifree-js | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9559 | https://basicallydan.github.io/skifree.js/ |
+| clumsy-bird | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9105 | https://ellisonleao.github.io/clumsy-bird/ |
+| blockly-games-maze | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 11128 | https://blockly.games/maze?lang=en |
+| blockly-games-bird | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 11110 | https://blockly.games/bird?lang=en |
+| formula-1-wasm4 | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9815 | https://joyrider3774.github.io/formula1_wasm4/ |
+| sapper-wasm4 | 0 | passed | PLAYABLE | PLAYABLE | PLAYABLE | 9769 | https://ov7a.github.io/sapper/ |
 
 ## Desktop and mobile evidence
 
@@ -54,10 +54,10 @@ Generated: 2026-12-17
 | battle-city | 0 | mobile_emulation | 200 | canvas | yes | yes | 0 | — |
 | blockly-games-bird | 0 | mobile_emulation | 200 | #svgBird | yes | no | 0 | — |
 | blockly-games-maze | 0 | mobile_emulation | 200 | #svgMaze | yes | no | 0 | — |
-| chrome-dino | 0 | mobile_emulation | 200 | canvas | yes | yes | 0 | — |
+| chrome-dino | 0 | mobile_emulation | 200 | canvas | yes | no | 0 | — |
 | clumsy-bird | 0 | mobile_emulation | 200 | canvas | yes | yes | 0 | — |
 | floppy-bird | 1 | mobile_emulation | 200 | #gamecontainer | yes | yes | 1 | — |
-| formula-1-wasm4 | 0 | mobile_emulation | 200 | canvas | yes | yes | 0 | — |
+| formula-1-wasm4 | 0 | mobile_emulation | 200 | canvas | yes | no | 0 | — |
 | hexgl | 0 | mobile_emulation | 200 | canvas | yes | yes | 0 | — |
 | hextris | 0 | mobile_emulation | 200 | canvas | yes | yes | 0 | — |
 | pac-man | 1 | mobile_emulation | 200 | canvas | yes | yes | 0 | — |
@@ -69,7 +69,7 @@ Generated: 2026-12-17
 
 | Test | Status | Duration (ms) | Error |
 |---|---|---|---|
-| BYO local file import detects synthetic fixtures without uploading | passed | 195 | — |
+| BYO local file import detects synthetic fixtures without uploading | passed | 235 | — |
 
 ## Link validation
 

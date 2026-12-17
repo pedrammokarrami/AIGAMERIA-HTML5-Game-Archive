@@ -19,13 +19,13 @@ Generated: 2026-12-17
 
 ## Multi-port games
 
-- **2048** — 2 web ports: Official web build (UNVERIFIED); w4-2048 (WASM-4 port) (NEEDS_COMPATIBILITY_TEST)
-- **Floppy Bird** — 2 web ports: Project web build (UNAVAILABLE); GitHub Pages build (NEEDS_COMPATIBILITY_TEST)
+- **2048** — 2 web ports: Official web build (UNVERIFIED); w4-2048 (WASM-4 port) (PLAYABLE)
+- **Floppy Bird** — 2 web ports: Project web build (UNAVAILABLE); GitHub Pages build (PLAYABLE)
 - **Doom** — 2 web ports: Silent Space Marine multiplayer build (UNVERIFIED); wasm-doom source port (NEEDS_ASSETS)
 - **Counter-Strike 1.6** — 2 web ports: CSJS browser port (EXTERNAL_ONLY); WebXash (browser GoldSrc build) (NEEDS_ASSETS)
 - **Quake III Arena** — 2 web ports: Q3JS (BROKEN); q3.pieter.com (EXTERNAL_ONLY)
 - **The Simpsons: Hit & Run** — 2 web ports: shar-wasm (UNVERIFIED); Vheissu Three.js reconstruction (NEEDS_ASSETS)
-- **Pac-Man** — 2 web ports: mumuy/pacman HTML5 (EXTERNAL_ONLY); Pacman Canvas (platzhersh) (NEEDS_COMPATIBILITY_TEST)
+- **Pac-Man** — 2 web ports: mumuy/pacman HTML5 (EXTERNAL_ONLY); Pacman Canvas (platzhersh) (PLAYABLE)
 - **Choukaiten Sushi Striker: The Way of Sushido** — 2 web ports: No verified browser route (research only) (RESEARCH_ONLY); No verified browser route (research only) (RESEARCH_ONLY)
 
 ## Deduplication method
