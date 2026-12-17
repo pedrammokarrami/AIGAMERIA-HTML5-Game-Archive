@@ -7,6 +7,7 @@ const probePath = path.join(process.cwd(), 'validation', 'probes.json');
 const probes = JSON.parse(fs.readFileSync(probePath, 'utf8')).probes;
 const loadingPattern = 'loading|initializing';
 const reportDir = path.join(process.cwd(), 'validation', 'reports', 'screenshots');
+const mobileEvidenceDir = path.join(process.cwd(), 'validation', 'reports', 'mobile-evidence');
 
 function escapeRegExp(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -17,10 +18,10 @@ function normalizeKey(key) {
   return key;
 }
 
-async function detectSurface(page, probe) {
+async function detectSurface(page, probe, timeoutMs = 75_000) {
   const minWidth = probe.surface_min?.width ?? 100;
   const minHeight = probe.surface_min?.height ?? 80;
-  const deadline = Date.now() + 75_000;
+  const deadline = Date.now() + timeoutMs;
   let best = null;
 
   while (Date.now() < deadline) {
@@ -204,8 +205,122 @@ async function findClickableByText(frame, text) {
   return frame.getByText(regex).first();
 }
 
+async function findClickableInPage(page, text) {
+  for (const frame of page.frames()) {
+    if (frame.isDetached()) continue;
+    try {
+      const locator = await findClickableByText(frame, text);
+      if ((await locator.count()) > 0) return locator;
+    } catch {
+      // A frame can navigate while searching.
+    }
+  }
+  return null;
+}
+
+async function performPreSurfaceClicks(page, probe) {
+  for (const text of probe.pre_surface_click_texts || []) {
+    const target = await findClickableInPage(page, text);
+    if (!target) throw new Error(`Pre-surface clickable text "${text}" not found`);
+    await target.waitFor({ state: 'visible', timeout: 25_000 });
+    try {
+      await target.click({ timeout: 6_000 });
+    } catch {
+      const box = await target.boundingBox();
+      if (!box) throw new Error(`Pre-surface text "${text}" has no bounding box`);
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    }
+    await page.waitForTimeout(probe.pre_surface_click_wait_ms ?? 1_200);
+  }
+}
+
+async function collectMobileEvidence(browser, probe) {
+  const evidence = {
+    game_id: probe.game_id,
+    port_index: probe.port_index,
+    url: probe.url,
+    mode: 'mobile_emulation',
+    viewport: { width: 390, height: 844 },
+    has_touch: true,
+    collected_at: new Date().toISOString(),
+    http_status: null,
+    final_url: null,
+    surface_selector: null,
+    surface_mode: null,
+    non_blank: false,
+    input_performed: false,
+    input_effect_observed: false,
+    screenshot_changed: false,
+    text_changed: false,
+    page_errors: [],
+    console_error_count: 0,
+    error: null,
+    duration_ms: null
+  };
+  const startedAt = Date.now();
+  let context = null;
+  try {
+    context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+      locale: 'en-US',
+      ignoreHTTPSErrors: true
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(30_000);
+    page.on('pageerror', (error) => {
+      evidence.page_errors.push(String(error.message || error).slice(0, 300));
+    });
+    page.on('console', (message) => {
+      if (message.type() === 'error') evidence.console_error_count += 1;
+    });
+    const response = await page.goto(probe.url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    evidence.http_status = response?.status() ?? null;
+    if (evidence.http_status !== null && evidence.http_status >= 400) {
+      throw new Error(`Mobile HTTP ${evidence.http_status} from ${probe.url}`);
+    }
+    await page.waitForTimeout(1_500);
+    await performPreSurfaceClicks(page, probe);
+    const surface = await detectSurface(page, probe, 30_000);
+    if (!surface) throw new Error(`No mobile game surface matched ${JSON.stringify(probe.surface_selectors)}`);
+    evidence.surface_selector = surface.selector;
+    let visual = await surfaceVisual(surface);
+    for (let attempt = 0; attempt < 8 && !visual.non_blank; attempt += 1) {
+      await page.waitForTimeout(800);
+      visual = await surfaceVisual(surface);
+    }
+    evidence.surface_mode = visual.mode;
+    evidence.non_blank = visual.non_blank;
+    const before = await captureState(page, surface, {});
+    const centerX = surface.box.x + surface.box.width / 2;
+    const centerY = surface.box.y + surface.box.height / 2;
+    await page.touchscreen.tap(centerX, centerY);
+    evidence.input_performed = true;
+    await page.waitForTimeout(1_500);
+    const after = await captureState(page, surface, {});
+    evidence.screenshot_changed = Boolean(before.shot && after.shot && !before.shot.equals(after.shot));
+    evidence.text_changed = before.bodyText !== after.bodyText;
+    evidence.input_effect_observed = evidence.screenshot_changed || evidence.text_changed;
+    evidence.final_url = page.url();
+  } catch (error) {
+    evidence.error = String(error.message || error).split('\n')[0].slice(0, 500);
+  } finally {
+    evidence.duration_ms = Date.now() - startedAt;
+    if (context) await context.close().catch(() => {});
+    try {
+      fs.mkdirSync(mobileEvidenceDir, { recursive: true });
+      fs.writeFileSync(path.join(mobileEvidenceDir, `${evidence.game_id}__${evidence.port_index}.json`), `${JSON.stringify(evidence, null, 2)}\n`, 'utf8');
+    } catch {
+      // Mobile evidence is supplemental; the desktop probe result remains authoritative for verification status.
+    }
+  }
+  return evidence;
+}
+
 for (const probe of probes) {
-  test(`${probe.game_id}::${probe.port_index}`, async ({ page }, testInfo) => {
+  test(`${probe.game_id}::${probe.port_index}`, async ({ page, browser }, testInfo) => {
     test.setTimeout(180_000);
     const title = `${probe.game_id}::${probe.port_index}`;
     const pageErrors = [];
@@ -232,6 +347,7 @@ for (const probe of probes) {
       }
 
       await page.waitForTimeout(1_200);
+      await performPreSurfaceClicks(page, probe);
       const surface = await detectSurface(page, probe);
       expect(surface, `No visible game surface matched ${JSON.stringify(probe.surface_selectors)} at ${probe.url}`).toBeTruthy();
       expect(pageErrors, `Fatal page errors while loading ${probe.url}`).toEqual([]);
@@ -366,6 +482,22 @@ for (const probe of probes) {
 
       testInfo.annotations.push({ type: 'probe-result', description: JSON.stringify(result) });
       console.log(`PROBE_RESULT ${JSON.stringify(result)}`);
+
+      if (probe.mobile_check !== false) {
+        const mobile = await collectMobileEvidence(browser, probe);
+        testInfo.annotations.push({
+          type: 'mobile-evidence',
+          description: JSON.stringify({
+            game_id: mobile.game_id,
+            port_index: mobile.port_index,
+            non_blank: mobile.non_blank,
+            input_effect_observed: mobile.input_effect_observed,
+            http_status: mobile.http_status,
+            error: mobile.error
+          })
+        });
+        console.log(`MOBILE_EVIDENCE ${JSON.stringify({ game_id: mobile.game_id, port_index: mobile.port_index, non_blank: mobile.non_blank, input_effect_observed: mobile.input_effect_observed, error: mobile.error })}`);
+      }
     } catch (error) {
       const message = String(error.message || error).split('\n')[0].slice(0, 700);
       console.error(`PROBE_FAIL ${title}: ${message}`);

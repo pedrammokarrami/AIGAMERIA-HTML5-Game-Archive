@@ -1,5 +1,5 @@
-import { readJson, writeJson, isHttpUrl, isDate, todayUTC } from './lib.mjs';
-import { VERIFICATION_STATUSES, LEGAL_STATUSES, launchMethods, browserTracks, computeMetrics } from './catalog-metrics.mjs';
+import { readJson, writeJson, isHttpUrl, isDate, todayUTC, normalizeUrl } from './lib.mjs';
+import { VERIFICATION_STATUSES, LEGAL_STATUSES, launchMethods, browserTracks, PLAYABILITY_CLASSES, playabilityClassForStatus, playabilityClassForGame, computeMetrics } from './catalog-metrics.mjs';
 
 const errors = [];
 const warnings = [];
@@ -120,8 +120,14 @@ for (const game of games) {
   if (!LEGAL_STATUSES.includes(game.legal_status)) fail(`${prefix}: invalid legal_status ${game.legal_status}`);
   if (!Array.isArray(game.artwork)) fail(`${prefix}: artwork must be an array`);
   if (!isStringArray(game.notes)) fail(`${prefix}: notes must be a string array`);
-  if (game.execution_status !== undefined && !['PLAYABLE', 'PARTIALLY_PLAYABLE', 'NEEDS_USER_ASSETS', 'EXTERNAL_ONLY', 'NEEDS_COMPATIBILITY_TEST', 'BROKEN', 'UNAVAILABLE', 'RESEARCH_ONLY'].includes(game.execution_status)) {
+  if (game.execution_status !== undefined && !['PLAYABLE', 'PLAYABLE_WITH_USER_FILES', 'PARTIALLY_PLAYABLE', 'NEEDS_USER_ASSETS', 'EXTERNAL_ONLY', 'NEEDS_COMPATIBILITY_TEST', 'BROKEN', 'UNAVAILABLE', 'RESEARCH_ONLY'].includes(game.execution_status)) {
     fail(`${prefix}: invalid execution_status ${game.execution_status}`);
+  }
+  if (game.playability_class !== undefined && !PLAYABILITY_CLASSES.includes(game.playability_class)) {
+    fail(`${prefix}: invalid playability_class ${game.playability_class}`);
+  }
+  if (game.playability_class !== undefined && game.playability_class !== playabilityClassForGame(game)) {
+    fail(`${prefix}: playability_class ${game.playability_class} does not match derived class ${playabilityClassForGame(game)}`);
   }
   if (game.graphics_type !== undefined && game.graphics_type !== null && !['2D', '3D', '2D/3D'].includes(game.graphics_type)) fail(`${prefix}: invalid graphics_type ${game.graphics_type}`);
   if (game.description !== undefined && game.description !== null && typeof game.description !== 'string') fail(`${prefix}: description must be string or null`);
@@ -152,6 +158,12 @@ for (const game of games) {
     if (!isStringArray(port.controller_support)) fail(`${pp}: controller_support must be a string array`);
     if (!Array.isArray(port.asset_requirements)) fail(`${pp}: asset_requirements must be an array`);
     if (!VERIFICATION_STATUSES.includes(port.verification_status)) fail(`${pp}: invalid verification_status ${port.verification_status}`);
+    if (port.playability_class !== undefined && !PLAYABILITY_CLASSES.includes(port.playability_class)) {
+      fail(`${pp}: invalid playability_class ${port.playability_class}`);
+    }
+    if (port.playability_class !== undefined && port.playability_class !== playabilityClassForStatus(port.verification_status)) {
+      fail(`${pp}: playability_class ${port.playability_class} does not match mapped class ${playabilityClassForStatus(port.verification_status)} for ${port.verification_status}`);
+    }
     if (!LEGAL_STATUSES.includes(port.legal_status)) fail(`${pp}: invalid legal_status ${port.legal_status}`);
     if (!isStringArray(port.known_issues)) fail(`${pp}: known_issues must be a string array`);
     if (!isStringArray(port.notes)) fail(`${pp}: notes must be a string array`);
@@ -163,6 +175,12 @@ for (const game of games) {
       if (!port.launch_url) fail(`${pp}: ${port.verification_status} needs a launch_url`);
       if (!isDate(port.last_verified)) fail(`${pp}: ${port.verification_status} needs last_verified`);
       if (!port.test_report) fail(`${pp}: ${port.verification_status} needs a test_report`);
+    }
+    if (port.verification_status === 'PLAYABLE_WITH_USER_FILES') {
+      if (!port.launch_url) fail(`${pp}: PLAYABLE_WITH_USER_FILES needs a launch_url`);
+      if (!isDate(port.last_verified)) fail(`${pp}: PLAYABLE_WITH_USER_FILES needs last_verified`);
+      if (!port.test_report) fail(`${pp}: PLAYABLE_WITH_USER_FILES needs a test_report`);
+      if (port.asset_requirements.length === 0) fail(`${pp}: PLAYABLE_WITH_USER_FILES needs asset_requirements`);
     }
     if (port.verification_status === 'EXTERNAL_ONLY' && (!port.launch_url || port.launch_method !== 'external')) {
       fail(`${pp}: EXTERNAL_ONLY must have an external launch_url`);
@@ -179,6 +197,43 @@ for (const game of games) {
     if (port.verification_status === 'UNAVAILABLE' && !port.last_verified) {
       warn(`${pp}: UNAVAILABLE has no last_verified date`);
     }
+  }
+}
+
+let probesData = { probes: [] };
+try {
+  probesData = await readJson('validation/probes.json');
+} catch (error) {
+  fail(`validation/probes.json could not be parsed: ${error.message}`);
+}
+const probeTitles = new Set();
+for (const [index, probe] of (Array.isArray(probesData.probes) ? probesData.probes : []).entries()) {
+  const pp = `probe[${index}] ${probe.game_id ?? '(missing game_id)'}::${probe.port_index}`;
+  if (!isHttpUrl(probe.url)) fail(`${pp}: invalid url`);
+  if (!['PLAYABLE', 'PLAYABLE_WITH_USER_FILES', 'PARTIALLY_PLAYABLE'].includes(probe.classification_on_pass)) {
+    fail(`${pp}: invalid classification_on_pass ${probe.classification_on_pass}`);
+  }
+  const title = `${probe.game_id}::${probe.port_index}`;
+  if (probeTitles.has(title)) fail(`${pp}: duplicate probe title`);
+  probeTitles.add(title);
+  const game = games.find((entry) => entry.id === probe.game_id);
+  if (!game) {
+    fail(`${pp}: unknown game_id`);
+    continue;
+  }
+  if (!Number.isInteger(probe.port_index) || probe.port_index < 0 || probe.port_index >= game.web_ports.length) {
+    fail(`${pp}: unknown port_index`);
+    continue;
+  }
+  const port = game.web_ports[probe.port_index];
+  if (port.launch_url && normalizeUrl(port.launch_url) !== normalizeUrl(probe.url)) {
+    warn(`${pp}: probe url ${probe.url} differs from web port launch_url ${port.launch_url}`);
+  }
+  if (probe.classification_on_pass === 'PLAYABLE_WITH_USER_FILES' && port.asset_requirements.length === 0) {
+    fail(`${pp}: PLAYABLE_WITH_USER_FILES probe requires asset_requirements on the web port`);
+  }
+  if (!Array.isArray(probe.surface_selectors) || probe.surface_selectors.length === 0) {
+    fail(`${pp}: surface_selectors must be a non-empty array`);
   }
 }
 

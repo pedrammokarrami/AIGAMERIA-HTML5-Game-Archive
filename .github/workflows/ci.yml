@@ -9,6 +9,7 @@ on:
   pull_request:
     branches:
       - main
+      - feature/universal-console-archive-expansion
 
 permissions:
   contents: write
@@ -45,6 +46,9 @@ jobs:
 
       - name: Apply verified repository licenses
         run: npm run apply:research
+
+      - name: Apply curated playability expansion metadata and probes
+        run: npm run apply:playability
 
       - name: Validate catalog schema and deduplication
         run: npm run validate
@@ -86,6 +90,8 @@ jobs:
           name: validation-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             validation/reports
+            validation/playability-expansion.json
+            validation/playability-research.json
             validation/catalog-validation.json
             validation/duplicate-report.json
             validation/broken-links.json
@@ -93,6 +99,7 @@ jobs:
             validation/expansion-summary.json
             test-results
             playwright-report
+            api/v1
             EXPANSION-REPORT.md
             CONSOLE-COVERAGE.md
             EMULATOR-REGISTRY.md
@@ -102,6 +109,13 @@ jobs:
             DUPLICATE-REPORT.md
             TEST-REPORT.md
             UNSUPPORTED-PLATFORMS.md
+            PLAYABILITY-EXPANSION-REPORT.md
+            NATIVE-BROWSER-GAMES.md
+            EMULATOR-INTEGRATION-REPORT.md
+            PLATFORM-COMPATIBILITY-MATRIX.md
+            LICENSE-AND-ASSET-AUDIT.md
+            PLAYWRIGHT-EVIDENCE-REPORT.md
+            UPDATED-API-DOCUMENTATION.md
           if-no-files-found: ignore
           retention-days: 30
 
@@ -123,7 +137,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json validation/source-verification.json validation/expansion-summary.json
+          git add validation/reports validation/playability-expansion.json validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json validation/source-verification.json validation/expansion-summary.json
           if git diff --cached --quiet; then
             echo "No diagnostic report changes to commit."
           else

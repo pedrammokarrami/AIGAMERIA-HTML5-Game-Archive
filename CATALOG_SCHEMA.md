@@ -71,11 +71,12 @@ Canonical files:
   ],
   "artwork": [],
   "legal_status": "UNVERIFIED",
-  "notes": []
+  "notes": [],
+  "playability_class": "NEEDS_COMPATIBILITY_TEST"
 }
 ```
 
-Required fields in each game record: `id`, `title`, `developer`, `publisher`, `original_release_year`, `genre`, `original_platform`, `platform_releases`, `web_ports`, `artwork`, `legal_status`, `notes`. `aliases` must be an array. Unknown scalar values are `null`.
+Required fields in each game record: `id`, `title`, `developer`, `publisher`, `original_release_year`, `genre`, `original_platform`, `platform_releases`, `web_ports`, `artwork`, `legal_status`, `notes`. `aliases` must be an array. Unknown scalar values are `null`. `playability_class` is additive; legacy records without it derive the same value from their ports.
 
 ## Web port fields
 
@@ -95,23 +96,35 @@ Required fields in each game record: `id`, `title`, `developer`, `publisher`, `o
 | `license` | License of the port/engine or an explicit unclear value; not a license for the original game |
 | `legal_status` | `OPEN_LICENSE`, `PARTIAL_OPEN_LICENSE` or `UNVERIFIED` |
 | `asset_requirements` | Array of files/assets the user must supply; empty only when no requirement is known |
-| `verification_status` | One of the seven statuses below |
+| `verification_status` | One of the statuses below; legacy values remain supported |
+| `playability_class` | Additive seven-value taxonomy class mapped from `verification_status` |
 | `last_verified` | ISO date of the last real probe, else `null` |
 | `known_issues` | Array of concrete limitations or failures |
 | `test_report` | Path to the real Playwright report for a tested port, else `null` |
 | `web_port_release_year` | Browser release year or `null` |
 | `notes` | Array of source-backed notes |
 
-## Verification statuses
+## Verification statuses and the seven-value taxonomy
 
-`PLAYABLE`, `PARTIALLY_PLAYABLE`, `EXTERNAL_ONLY`, `NEEDS_ASSETS`, `BROKEN`, `UNVERIFIED`, `UNAVAILABLE`.
+Legacy `verification_status` values are preserved for backward compatibility:
+
+`PLAYABLE`, `PLAYABLE_WITH_USER_FILES`, `PARTIALLY_PLAYABLE`, `EXTERNAL_ONLY`, `NEEDS_ASSETS`, `BROKEN`, `UNVERIFIED`, `UNAVAILABLE`, `NEEDS_USER_ASSETS`, `RESEARCH_ONLY`, `NEEDS_COMPATIBILITY_TEST`.
+
+The additive `playability_class` uses exactly seven classes:
+
+`PLAYABLE`, `PLAYABLE_WITH_USER_FILES`, `PARTIALLY_PLAYABLE`, `NEEDS_COMPATIBILITY_TEST`, `RESEARCH_ONLY`, `BROKEN`, `UNAVAILABLE`.
+
+Legacy `NEEDS_USER_ASSETS`, `NEEDS_ASSETS`, `EXTERNAL_ONLY` and `UNVERIFIED` map to `NEEDS_COMPATIBILITY_TEST`; they are never promoted by the mapping. A game's class is the best class among its web ports. `PLAYABLE_WITH_USER_FILES` is not merged into the asset-free `PLAYABLE` count.
 
 Validation rules enforced by `scripts/validate-games.mjs`:
 
-- `PLAYABLE` and `PARTIALLY_PLAYABLE` require a launch URL, `last_verified` and `test_report`.
+- `PLAYABLE`, `PLAYABLE_WITH_USER_FILES` and `PARTIALLY_PLAYABLE` require a launch URL, `last_verified` and `test_report`.
+- `PLAYABLE_WITH_USER_FILES` additionally requires at least one `asset_requirements` entry.
 - `EXTERNAL_ONLY` requires an external launch URL.
-- `NEEDS_ASSETS` requires at least one `asset_requirements` entry.
+- `NEEDS_ASSETS` and `NEEDS_USER_ASSETS` require at least one `asset_requirements` entry.
 - A web port with no test is `UNVERIFIED`; it is never a playable claim.
+- If `playability_class` is present it must be one of the seven values and must match the class mapped from `verification_status`.
+- A probe's `classification_on_pass` must be `PLAYABLE`, `PLAYABLE_WITH_USER_FILES` or `PARTIALLY_PLAYABLE`; a `PLAYABLE_WITH_USER_FILES` probe requires `asset_requirements` on the port.
 
 ## Platform taxonomy
 
@@ -130,11 +143,15 @@ A platform is never described as supported merely because an emulator exists. Th
 `validation/probes.json` contains real Playwright probes:
 
 - `game_id`, `port_index`, `url`.
-- `classification_on_pass`: `PLAYABLE` or `PARTIALLY_PLAYABLE`.
+- `classification_on_pass`: `PLAYABLE`, `PLAYABLE_WITH_USER_FILES` or `PARTIALLY_PLAYABLE`.
 - `surface_selectors` and `surface_min`.
 - `allow_loading_overlay`.
-- `input`: click actions, keys, `expect_effect`, optional `dom_effect` (for example, a tile-count increase for 2048).
+- `pre_surface_click_texts` and `pre_surface_click_wait_ms` (optional): real clicks needed before the game surface exists, for example START or Click to Play.
+- `input`: click actions, keys, `expect_effect`, optional `dom_effect` (for example, a tile-count increase for 2048), optional wait timings.
+- `mobile_check`: set to `false` only to skip the supplemental mobile-viewport observation.
 - `partial_note` for a partial classification.
+
+The Playwright test also writes supplemental mobile-viewport observations to `validation/reports/mobile-evidence/{game_id}__{port_index}.json`. Those observations never promote or demote a port.
 
 A probe that passes updates the matching web port only. A probe that fails makes the workflow fail and does not produce a `PLAYABLE` claim. The application script writes failed ports as `BROKEN` in its workspace summary; a failed workflow does not commit those changes.
 
@@ -151,8 +168,15 @@ A probe that passes updates the matching web port only. A probe that fails makes
 - `api/v1/sources.json`
 - `api/v1/search-index.json`
 - `api/v1/stats.json`
+- `api/v1/playability.json` (new taxonomy and per-port evidence)
+- `api/v1/playable-with-user-files.json` (new class, separate from asset-free playable)
+- `api/v1/native-browser-games.json`
+- `api/v1/emulator-integration.json`
+- `api/v1/platform-compatibility.json`
+- `api/v1/user-file-requirements.json`
+- `api/v1/playwright-evidence.json`
 
-The API is deterministic and emulator-independent. `playable-games.json` includes only tested `PLAYABLE`/`PARTIALLY_PLAYABLE` ports; `UNVERIFIED`, `EXTERNAL_ONLY`, `NEEDS_ASSETS`, `BROKEN` and `UNAVAILABLE` entries are excluded from that endpoint but remain in `games.json`.
+The API is deterministic and emulator-independent. `playable-games.json` includes only tested `PLAYABLE`/`PARTIALLY_PLAYABLE` ports; `UNVERIFIED`, `EXTERNAL_ONLY`, `NEEDS_ASSETS`, `NEEDS_USER_ASSETS` and `PLAYABLE_WITH_USER_FILES` entries are excluded from that file and remain in `games.json`; the last class has its own endpoint.
 
 ## Validation report files
 

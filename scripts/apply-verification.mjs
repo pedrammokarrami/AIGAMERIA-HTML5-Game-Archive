@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { readJson, writeJson, writeText, todayUTC, nowISO, ROOT } from './lib.mjs';
-import { computeMetrics } from './catalog-metrics.mjs';
+import { readJson, writeJson, writeText, todayUTC, nowISO, unique, ROOT } from './lib.mjs';
+import { computeMetrics, playabilityClassForStatus, executionStatusFromPorts, playabilityClassForGame } from './catalog-metrics.mjs';
 
 const date = todayUTC();
 const runMeta = {
@@ -53,12 +53,22 @@ function getOutcome(spec) {
   const last = results[results.length - 1];
   const passed = Boolean(last && last.status === 'passed' && ['expected', 'flaky'].includes(test.status));
   const errorMessage = results.map((entry) => entry.error?.message).filter(Boolean).join('\n') || null;
+  const annotations = [
+    ...(test.annotations || []),
+    ...results.flatMap((entry) => entry.annotations || [])
+  ];
+  let evidence = null;
+  const probeAnnotation = annotations.find((annotation) => annotation.type === 'probe-result');
+  if (probeAnnotation?.description) {
+    try { evidence = JSON.parse(probeAnnotation.description); } catch { evidence = null; }
+  }
   return {
     test_status: passed ? 'passed' : (test.status || last?.status || 'unknown'),
     result_status: last?.status || null,
     duration_ms: results.reduce((sum, entry) => sum + (entry.duration || 0), 0),
     error: errorMessage ? errorMessage.split('\n').slice(0, 4).join(' ').slice(0, 600) : null,
-    retries: results.length > 1 ? results.length - 1 : 0
+    retries: results.length > 1 ? results.length - 1 : 0,
+    evidence
   };
 }
 
@@ -70,6 +80,7 @@ for (const probe of probes) {
   const game = games.find((entry) => entry.id === probe.game_id);
   const port = game?.web_ports?.[probe.port_index] || null;
   const statusBefore = port?.verification_status ?? null;
+  const classBefore = port ? (port.playability_class ?? playabilityClassForStatus(statusBefore)) : null;
 
   if (!outcome) {
     testEntries.push({
@@ -88,6 +99,7 @@ for (const probe of probes) {
   }
 
   let statusAfter = statusBefore;
+  let classAfter = classBefore;
   if (port && game) {
     port.last_verified = date;
     port.test_report = 'validation/reports/playwright-results.json';
@@ -96,16 +108,45 @@ for (const probe of probes) {
     if (outcome.test_status === 'passed') {
       statusAfter = probe.classification_on_pass;
       port.verification_status = statusAfter;
+      classAfter = playabilityClassForStatus(statusAfter);
+      port.playability_class = classAfter;
       if (probe.classification_on_pass === 'PARTIALLY_PLAYABLE' && probe.partial_note && !port.known_issues.includes(probe.partial_note)) {
         port.known_issues.push(probe.partial_note);
       }
+      if (probe.classification_on_pass === 'PARTIALLY_PLAYABLE' && probe.partial_note && !(game.known_issues || []).includes(probe.partial_note)) {
+        game.known_issues = [...(game.known_issues || []), probe.partial_note];
+      }
     } else {
       statusAfter = 'BROKEN';
+      classAfter = playabilityClassForStatus(statusAfter);
       port.verification_status = statusAfter;
+      port.playability_class = classAfter;
       const failureNote = `Playwright probe failed on ${date}: ${outcome.error || outcome.test_status}`;
       port.known_issues.push(failureNote);
+      if (!(game.known_issues || []).includes(failureNote)) {
+        game.known_issues = [...(game.known_issues || []), failureNote];
+      }
     }
-    updates.push({ game_id: game.id, port_index: probe.port_index, before: statusBefore, after: statusAfter, test_status: outcome.test_status });
+    game.execution_status = executionStatusFromPorts(game.web_ports);
+    game.playability_class = playabilityClassForGame(game);
+    const portStatusByName = new Map(game.web_ports.map((entry) => [entry.name, entry.verification_status]));
+    game.emulator_requirements = (game.emulator_requirements || []).map((requirement) => (
+      portStatusByName.has(requirement.name) ? { ...requirement, status: portStatusByName.get(requirement.name) } : requirement
+    ));
+    game.verification_date = game.verification_date && game.verification_date > date ? game.verification_date : date;
+    game.verification_evidence = unique([...(game.verification_evidence || []), 'validation/reports/playwright-results.json']);
+    updates.push({
+      game_id: game.id,
+      game_title: game.title,
+      port_index: probe.port_index,
+      before: statusBefore,
+      after: statusAfter,
+      playability_class_before: classBefore,
+      playability_class_after: classAfter,
+      game_execution_status_after: game.execution_status,
+      game_playability_class_after: game.playability_class,
+      test_status: outcome.test_status
+    });
   }
 
   testEntries.push({
@@ -116,9 +157,12 @@ for (const probe of probes) {
     test_status: outcome.test_status,
     verification_status_before: statusBefore,
     verification_status_after: statusAfter,
+    playability_class_before: classBefore,
+    playability_class_after: classAfter,
     classification_on_pass: probe.classification_on_pass,
     duration_ms: outcome.duration_ms,
-    error: outcome.error
+    error: outcome.error,
+    evidence: outcome.evidence
   });
 }
 
@@ -162,8 +206,11 @@ const summary = {
   catalog_after_run: {
     games_total: metrics.games.total,
     games_with_playable_web_port: metrics.games.with_playable_web_port,
+    games_with_playable_with_user_files_web_port: metrics.games.with_playable_with_user_files_web_port,
     games_with_partial_web_port_only: metrics.games.with_partial_web_port_only,
     games_by_execution_status: metrics.games.by_execution_status,
+    games_by_playability_class: metrics.games.by_playability_class,
+    playability: metrics.playability,
     games_by_graphics_type: metrics.games.by_graphics_type,
     games_requiring_user_files: metrics.games.requiring_user_files,
     external_only_games: metrics.games.external_only,
@@ -172,6 +219,7 @@ const summary = {
     tested_games: metrics.games.tested,
     web_ports_total: metrics.web_ports.total,
     web_ports_by_status: metrics.web_ports.by_status,
+    web_ports_by_playability_class: metrics.web_ports.by_playability_class,
     platforms_with_playable_browser_game: metrics.platforms.with_playable_browser_game,
     platforms_with_playable_browser_game_ids: Object.values(metrics.platforms.stats).filter((stats) => stats.browser_playable_games > 0).map((stats) => stats.id).sort(),
     sources_reviewed: metrics.sources.reviewed,
@@ -210,7 +258,9 @@ const lines = [
   '',
   `- Games: ${summary.catalog_after_run.games_total}`,
   `- Games with a PLAYABLE web port: ${summary.catalog_after_run.games_with_playable_web_port}`,
+  `- Games with a PLAYABLE_WITH_USER_FILES web port: ${summary.catalog_after_run.games_with_playable_with_user_files_web_port}`,
   `- Games with PARTIALLY_PLAYABLE web port only: ${summary.catalog_after_run.games_with_partial_web_port_only}`,
+  `- Games by playability class: \`${JSON.stringify(summary.catalog_after_run.games_by_playability_class)}\``,
   `- Web ports: ${summary.catalog_after_run.web_ports_total}`,
   `- Web port statuses: \`${JSON.stringify(summary.catalog_after_run.web_ports_by_status)}\``,
   `- Platforms with a PLAYABLE browser game: ${summary.catalog_after_run.platforms_with_playable_browser_game}`,
