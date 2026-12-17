@@ -8,31 +8,31 @@ Generated: 2026-12-17
 |---|---|
 | PLAYABLE | 6 |
 | PARTIALLY_PLAYABLE | 0 |
-| NEEDS_USER_ASSETS | 394 |
+| NEEDS_USER_ASSETS | 744 |
 | EXTERNAL_ONLY | 20 |
 | NEEDS_COMPATIBILITY_TEST | 6 |
 | BROKEN | 2 |
 | UNAVAILABLE | 1 |
-| RESEARCH_ONLY | 279 |
+| RESEARCH_ONLY | 559 |
 
 | Web-port status | Web ports |
 |---|---|
 | PLAYABLE | 6 |
 | PARTIALLY_PLAYABLE | 0 |
-| NEEDS_USER_ASSETS | 381 |
+| NEEDS_USER_ASSETS | 731 |
 | EXTERNAL_ONLY | 21 |
 | NEEDS_COMPATIBILITY_TEST | 0 |
 | BROKEN | 3 |
 | UNVERIFIED | 8 |
 | UNAVAILABLE | 1 |
-| RESEARCH_ONLY | 280 |
+| RESEARCH_ONLY | 560 |
 | NEEDS_ASSETS | 13 |
 
 | Graphics type | Games |
 |---|---|
-| 2D | 96 |
-| 3D | 304 |
-| 2D/3D | 308 |
+| 2D | 146 |
+| 3D | 584 |
+| 2D/3D | 608 |
 | unknown | 0 |
 
 ## Per-platform compatibility snapshot
@@ -41,14 +41,14 @@ Generated: 2026-12-17
 |---|---|---|---|---|---|
 | nintendo-arcade-classics | research_only | 0 | 0 | 0 | 0 |
 | nes | browser_candidate | 26 | 1 | 25 | 0 |
-| snes | research_only | 15 | 0 | 15 | 0 |
+| snes | research_only | 25 | 0 | 25 | 0 |
 | game-boy | research_only | 0 | 0 | 0 | 0 |
 | game-boy-color | research_only | 0 | 0 | 0 | 0 |
 | game-boy-advance | research_only | 0 | 0 | 0 | 0 |
 | nintendo-64 | browser_candidate | 4 | 0 | 3 | 0 |
-| nintendo-ds | research_only | 80 | 0 | 80 | 0 |
-| nintendo-3ds | research_only | 70 | 0 | 0 | 70 |
-| playstation | browser_candidate | 222 | 0 | 220 | 0 |
+| nintendo-ds | research_only | 160 | 0 | 160 | 0 |
+| nintendo-3ds | research_only | 140 | 0 | 0 | 140 |
+| playstation | browser_candidate | 442 | 0 | 440 | 0 |
 | playstation-2 | browser_candidate | 5 | 0 | 1 | 0 |
 | psp | browser_candidate | 1 | 0 | 1 | 0 |
 | playstation-vita | research_only | 0 | 0 | 0 | 0 |
@@ -71,16 +71,16 @@ Generated: 2026-12-17
 | xbox-360 | research_only | 0 | 0 | 0 | 0 |
 | arcade | browser_candidate | 2 | 0 | 0 | 0 |
 | mame | research_only | 0 | 0 | 0 | 0 |
-| neo-geo | research_only | 40 | 0 | 40 | 0 |
+| neo-geo | research_only | 80 | 0 | 80 | 0 |
 | cps1 | research_only | 0 | 0 | 0 | 0 |
 | cps2 | research_only | 0 | 0 | 0 | 0 |
 | cps3 | research_only | 0 | 0 | 0 | 0 |
 | arcade-other | research_only | 0 | 0 | 0 | 0 |
 | browser-html5 | browser_candidate | 8 | 4 | 0 | 0 |
-| gamecube | research_only | 70 | 0 | 0 | 70 |
-| wii | research_only | 40 | 0 | 0 | 40 |
-| wii-u | research_only | 20 | 0 | 0 | 20 |
-| nintendo-switch | research_only | 80 | 0 | 0 | 80 |
+| gamecube | research_only | 140 | 0 | 0 | 140 |
+| wii | research_only | 80 | 0 | 0 | 80 |
+| wii-u | research_only | 40 | 0 | 0 | 40 |
+| nintendo-switch | research_only | 160 | 0 | 0 | 160 |
 | sega-32x | browser_candidate | 0 | 0 | 0 | 0 |
 | dreamcast | research_only | 0 | 0 | 0 | 0 |
 | pc-engine | browser_candidate | 0 | 0 | 0 | 0 |
@@ -102,7 +102,7 @@ Generated: 2026-12-17
 
 ## Games requiring user files
 
-Total: **394**. These are not BROKEN and not PLAYABLE. They require a user-owned ROM/ISO/BIOS and, for generated emulator routes, have `compatibility_status: NEEDS_COMPATIBILITY_TEST`.
+Total: **744**. These are not BROKEN and not PLAYABLE. They require a user-owned ROM/ISO/BIOS and, for generated emulator routes, have `compatibility_status: NEEDS_COMPATIBILITY_TEST`.
 
 ## External-only games
 

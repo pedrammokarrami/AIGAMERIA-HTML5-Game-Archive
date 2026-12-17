@@ -27,7 +27,7 @@ Generated: 2026-12-17
 
 ## GitHub repository verification
 
-Checked **51** repository candidates; **45** found, **6** missing; **39** have a detected license and **6** do not. Search queries: 8 (8 succeeded); top search results: 20.
+Checked **51** repository candidates; **45** found, **6** missing; **39** have a detected license and **6** do not. Search queries: 8 (4 succeeded); top search results: 12.
 
 ### Repository candidates
 
@@ -64,7 +64,7 @@ Checked **51** repository candidates; **45** found, **6** missing; **39** have a
 | libretro/pcsx_rearmed | yes | GPL-2.0 | no | 2026-12-14T00:22:35Z | 199 | ARM optimized PCSX fork |
 | libretro/picodrive | yes | NOASSERTION | no | 2026-12-16T18:50:16Z | 58 | Fast MegaDrive/MegaCD/32X emulator |
 | libretro/prosystem-libretro | yes | GPL-2.0 | no | 2026-08-22T13:45:00Z | 18 | Port of ProSystem to the libretro API. |
-| libretro/RetroArch | yes | GPL-3.0 | no | 2026-12-17T15:40:47Z | 14862 | Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. |
+| libretro/RetroArch | yes | GPL-3.0 | no | 2026-12-17T15:47:53Z | 14862 | Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. |
 | libretro/snes9x | yes | NOASSERTION | no | 2026-12-13T20:34:49Z | 62 | Snes9x - Portable Super Nintendo Entertainment System (TM) emulator |
 | libretro/stella2014-libretro | yes | none | no | 2026-09-04T12:28:37Z | 29 | Port of Stella to libretro. |
 | libretro/virtualjaguar-libretro | yes | GPL-3.0 | no | 2026-12-17T14:49:35Z | 64 | Atari Jaguar and Jaguar CD emulator for libretro/RetroArch — the actively maintained continuation of Virtual Jaguar. Embedded BIOS, save states, netplay link cable, RetroAchievements. |
@@ -72,7 +72,7 @@ Checked **51** repository candidates; **45** found, **6** missing; **39** have a
 | no7z/awesome-rebuilt-games | yes | CC-BY-4.0 | no | 2026-12-17T01:08:29Z | 6 | Curated game decompilations, recompilations, engine reimplementations and ports, with screenshots, browser links and launch instructions. |
 | nostalgist/nostalgist | no | none | — | — | — | Not Found |
 | OpenVGDB/OpenVGDB | yes | none | no | 2021-11-11T03:45:45Z | 74 | OpenVGDB |
-| PCSX2/pcsx2 | yes | GPL-3.0 | no | 2026-12-17T08:12:59Z | 16289 | PCSX2 - The Playstation 2 Emulator |
+| PCSX2/pcsx2 | yes | GPL-3.0 | no | 2026-12-17T08:12:59Z | 16288 | PCSX2 - The Playstation 2 Emulator |
 | RobLoach/libretro-database-gametdb | yes | none | no | 2026-11-21T19:14:55Z | 2 | Builds libretro-database GameCube and Wii DATs |
 | RPCS3/rpcs3 | yes | GPL-2.0 | no | 2026-12-17T14:49:36Z | 20648 | PlayStation 3 emulator and debugger |
 | snuri00/psp-web-recomp | yes | MIT | no | 2026-10-15T09:21:04Z | 444 | PSP games in the browser, static recompilation to WebAssembly, an HLE kernel and a WebGL2 renderer |
@@ -121,47 +121,35 @@ Checked **51** repository candidates; **45** found, **6** missing; **39** have a
 
 #### ps3 wasm emulator in:name,description
 
-| Repository | Stars | License | Archived | Last push |
-|---|---|---|---|---|
-| Undertaker-afk/RustyPS3 | 0 | none | no | 2026-06-17T08:18:05Z |
-| shayderrr/midnight | 0 | none | no | 2026-09-07T13:32:33Z |
-| timmysmathwork/playstation-web-emulator | 0 | MIT | no | 2026-08-30T20:48:41Z |
+Search failed: API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)
 
 #### xbox wasm emulator in:name,description
 
-| Repository | Stars | License | Archived | Last push |
-|---|---|---|---|---|
+Search failed: API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)
 
 #### psp browser emulator in:name,description
 
-| Repository | Stars | License | Archived | Last push |
-|---|---|---|---|---|
-| coooooooooooops/coops_emulator_backbone | 1 | none | no | 2026-09-10T20:24:56Z |
-| VRTX-JASPER/browser-arcade | 0 | none | no | 2026-10-23T17:15:09Z |
-| JarsonFreakabob/pocket-psp | 0 | GPL-3.0 | no | 2026-11-20T15:08:40Z |
-| HenriqZimer/ppsspp-helm-chart | 0 | MIT | no | 2026-10-19T12:49:54Z |
-| lordkelvinabellana/portably | 0 | none | no | 2026-10-20T13:13:51Z |
+Search failed: API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)
 
 #### sega saturn emulator wasm in:name,description
 
-| Repository | Stars | License | Archived | Last push |
-|---|---|---|---|---|
+Search failed: API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)
 
 ## Expansion metadata fetch log
 
 | Platform | Dataset | OK | Parsed | Unique | Selected |
 |---|---|---|---|---|---|
-| playstation | libretro-database ps1.idlst | yes | 9241 | 5282 | 220 |
-| nes | libretro-database NES DAT | yes | 1041 | 24 | 24 |
-| snes | libretro-database SNES Virtual Console DAT | yes | 25 | 25 | 15 |
-| sega-saturn | libretro-database Sega Saturn DAT | yes | 5 | 2 | 2 |
-| neo-geo | libretro-database Neo Geo DAT | yes | 278 | 180 | 40 |
-| nintendo-ds | libretro-database Nintendo DS DAT | yes | 7237 | 5031 | 80 |
-| gamecube | libretro-database GameCube DAT | yes | 1828 | 902 | 70 |
-| nintendo-3ds | libretro-database Nintendo 3DS DAT | yes | 1591 | 1032 | 70 |
-| nintendo-switch | libretro-database Nintendo Switch DAT | yes | 5056 | 3816 | 80 |
-| wii | libretro-database Nintendo Wii DAT | yes | 3671 | 2153 | 40 |
-| wii-u | libretro-database Nintendo Wii U DAT | yes | 492 | 252 | 20 |
+| playstation | libretro-database ps1.idlst | yes | 9241 | 5059 | 220 |
+| nes | libretro-database NES DAT | yes | 1041 | 0 | 0 |
+| snes | libretro-database SNES Virtual Console DAT | yes | 25 | 10 | 10 |
+| sega-saturn | libretro-database Sega Saturn DAT | yes | 5 | 0 | 0 |
+| neo-geo | libretro-database Neo Geo DAT | yes | 278 | 140 | 40 |
+| nintendo-ds | libretro-database Nintendo DS DAT | yes | 7237 | 4927 | 80 |
+| gamecube | libretro-database GameCube DAT | yes | 1828 | 826 | 70 |
+| nintendo-3ds | libretro-database Nintendo 3DS DAT | yes | 1591 | 945 | 70 |
+| nintendo-switch | libretro-database Nintendo Switch DAT | yes | 5056 | 3732 | 80 |
+| wii | libretro-database Nintendo Wii DAT | yes | 3671 | 2091 | 40 |
+| wii-u | libretro-database Nintendo Wii U DAT | yes | 492 | 226 | 20 |
 
 ## Web research findings
 

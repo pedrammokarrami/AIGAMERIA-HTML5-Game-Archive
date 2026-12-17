@@ -5,12 +5,12 @@ Generated: 2026-12-17
 ## Baseline and result
 
 - Baseline preserved: **48** existing game records (no existing record deleted).
-- New unique game records added from libretro-database metadata: **660**.
-- Total unique games: **708**.
-- Total web-port/emulator-route entries: **713**.
+- New unique game records added from libretro-database metadata: **1290**.
+- Total unique games: **1338**.
+- Total web-port/emulator-route entries: **1343**.
 - Total platforms/consoles: **47** (21 have at least one cataloged game).
 - Total genres: **31**.
-- Emulators: **10**; cores: **26**.
+- Emulators: **15**; cores: **26**.
 - Sources reviewed: **18**; sources with clear license: **9**.
 
 ## Execution status of games
@@ -19,20 +19,20 @@ Generated: 2026-12-17
 |---|---|
 | PLAYABLE | 6 |
 | PARTIALLY_PLAYABLE | 0 |
-| NEEDS_USER_ASSETS | 394 |
+| NEEDS_USER_ASSETS | 744 |
 | EXTERNAL_ONLY | 20 |
 | NEEDS_COMPATIBILITY_TEST | 6 |
 | BROKEN | 2 |
 | UNAVAILABLE | 1 |
-| RESEARCH_ONLY | 279 |
+| RESEARCH_ONLY | 559 |
 
 ## Graphics type
 
 | Graphics type | Games |
 |---|---|
-| 2D | 96 |
-| 3D | 304 |
-| 2D/3D | 308 |
+| 2D | 146 |
+| 3D | 584 |
+| 2D/3D | 608 |
 | unknown | 0 |
 
 Note: for metadata-generated records `graphics_type` is a platform default (NES/SNES/Neo Geo = 2D; PS1/Saturn/DS = 2D/3D; GameCube/3DS/Switch/Wii/Wii U = 3D) and is labeled `graphics_type_source: platform_default`. Individual titles may differ.
@@ -43,42 +43,42 @@ Note: for metadata-generated records `graphics_type` is a platform default (NES/
 |---|---|
 | PLAYABLE | 6 |
 | PARTIALLY_PLAYABLE | 0 |
-| NEEDS_USER_ASSETS | 381 |
+| NEEDS_USER_ASSETS | 731 |
 | EXTERNAL_ONLY | 21 |
 | NEEDS_COMPATIBILITY_TEST | 0 |
 | BROKEN | 3 |
 | UNVERIFIED | 8 |
 | UNAVAILABLE | 1 |
-| RESEARCH_ONLY | 280 |
+| RESEARCH_ONLY | 560 |
 | NEEDS_ASSETS | 13 |
 
 ## Key metrics
 
 - Games with a PLAYABLE web port: **6**.
 - Games with PARTIALLY_PLAYABLE web port only: **0**.
-- Games requiring user files: **394**.
+- Games requiring user files: **744**.
 - External-only games: **20**.
-- Research-only games: **279**.
-- Games with an emulator route: **381**.
+- Research-only games: **559**.
+- Games with an emulator route: **731**.
 - Games with any recorded verification date: **12**.
 - Integrated browser ports (non-external, non-research launch URL): **26**.
-- Emulator-route ports: **381**.
+- Emulator-route ports: **731**.
 
 ## Source fetch log
 
 | Platform | Source | OK | Parsed | Unique | Selected |
 |---|---|---|---|---|---|
-| playstation | libretro-database ps1.idlst | yes | 9241 | 5282 | 220 |
-| nes | libretro-database NES DAT | yes | 1041 | 24 | 24 |
-| snes | libretro-database SNES Virtual Console DAT | yes | 25 | 25 | 15 |
-| sega-saturn | libretro-database Sega Saturn DAT | yes | 5 | 2 | 2 |
-| neo-geo | libretro-database Neo Geo DAT | yes | 278 | 180 | 40 |
-| nintendo-ds | libretro-database Nintendo DS DAT | yes | 7237 | 5031 | 80 |
-| gamecube | libretro-database GameCube DAT | yes | 1828 | 902 | 70 |
-| nintendo-3ds | libretro-database Nintendo 3DS DAT | yes | 1591 | 1032 | 70 |
-| nintendo-switch | libretro-database Nintendo Switch DAT | yes | 5056 | 3816 | 80 |
-| wii | libretro-database Nintendo Wii DAT | yes | 3671 | 2153 | 40 |
-| wii-u | libretro-database Nintendo Wii U DAT | yes | 492 | 252 | 20 |
+| playstation | libretro-database ps1.idlst | yes | 9241 | 5059 | 220 |
+| nes | libretro-database NES DAT | yes | 1041 | 0 | 0 |
+| snes | libretro-database SNES Virtual Console DAT | yes | 25 | 10 | 10 |
+| sega-saturn | libretro-database Sega Saturn DAT | yes | 5 | 0 | 0 |
+| neo-geo | libretro-database Neo Geo DAT | yes | 278 | 140 | 40 |
+| nintendo-ds | libretro-database Nintendo DS DAT | yes | 7237 | 4927 | 80 |
+| gamecube | libretro-database GameCube DAT | yes | 1828 | 826 | 70 |
+| nintendo-3ds | libretro-database Nintendo 3DS DAT | yes | 1591 | 945 | 70 |
+| nintendo-switch | libretro-database Nintendo Switch DAT | yes | 5056 | 3732 | 80 |
+| wii | libretro-database Nintendo Wii DAT | yes | 3671 | 2091 | 40 |
+| wii-u | libretro-database Nintendo Wii U DAT | yes | 492 | 226 | 20 |
 
 ## Tests and validation
 

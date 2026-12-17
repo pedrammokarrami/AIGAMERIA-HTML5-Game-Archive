@@ -7,7 +7,7 @@ Generated: 2026-12-17
 | Legal status | Games |
 |---|---|
 | OPEN_LICENSE | 5 |
-| UNVERIFIED | 698 |
+| UNVERIFIED | 1328 |
 | PARTIAL_OPEN_LICENSE | 5 |
 
 ## Source licenses
@@ -37,58 +37,63 @@ Generated: 2026-12-17
 
 | Emulator | License | Status | Evidence |
 |---|---|---|---|
-| emulatorjs | GPL-3.0 | CLEAR | GitHub API on 2026-12-17 reported GPL-3.0. |
-| webretro | MIT | CLEAR | GitHub API on 2026-12-17 reported MIT. |
-| nostalgist | MIT | CLEAR | GitHub API on 2026-12-17 reported MIT. |
-| webrcade | Apache-2.0 | CLEAR | GitHub API on 2026-12-17 reported Apache-2.0. |
-| retroarch-web | GPL-3.0 | CLEAR | RetroArch is distributed under GPL-3.0; the browser build is a frontend over libretro cores. |
-| js-dos | unclear | UNCLEAR | GitHub API reported license=null on 2026-12-17; LICENSE raw probes on 8.xx returned 404. |
-| v86 | BSD-2-Clause | CLEAR | GitHub API on 2026-12-17 reported BSD-2-Clause. |
-| openlara | BSD-2-Clause | CLEAR | GitHub API on 2026-12-17 reported BSD-2-Clause. |
-| psp-web-recomp | MIT | CLEAR | GitHub API on 2026-12-17 reported MIT. |
-| webstationx | MIT | CLEAR | GitHub API on 2026-12-17 reported MIT; created 2026-10-04, 5 open issues. |
+| emulatorjs | GPL-3.0 | CLEAR | GitHub API research on 2026-12-17 reported GPL-3.0 for EmulatorJS/EmulatorJS. |
+| webretro | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for BinBashBanana/webretro. |
+| nostalgist | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for arianrhodsandlot/nostalgist. |
+| webrcade | Apache-2.0 | CLEAR | GitHub API research on 2026-12-17 reported Apache-2.0 for webrcade/webrcade. |
+| retroarch-web | GPL-3.0 | CLEAR | GitHub API research on 2026-12-17 reported GPL-3.0 for libretro/RetroArch. |
+| js-dos | unclear | UNCLEAR | GitHub API research on 2026-12-17 reported no detected license for caiiiycuk/js-dos. |
+| v86 | BSD-2-Clause | CLEAR | GitHub API research on 2026-12-17 reported BSD-2-Clause for copy/v86. |
+| openlara | BSD-2-Clause | CLEAR | GitHub API research on 2026-12-17 reported BSD-2-Clause for XProger/OpenLara. |
+| psp-web-recomp | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for snuri00/psp-web-recomp. |
+| webstationx | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for ultimatejeeves/WebstationX. |
+| rs1emulator | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for CodingChar/RS1Emulator. |
+| ps1-web-emulator | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for Mpcsj/ps1-web-emulator. |
+| ps2-web | BSD-2-Clause | CLEAR | GitHub API research on 2026-12-17 reported BSD-2-Clause for brayanspagnol/ps2-web. |
+| ps2web | unclear | UNCLEAR | GitHub API research on 2026-12-17 reported no detected license for alvaro-zamorano/ps2web. |
+| tabstationtoo | GPL-3.0 | CLEAR | GitHub API research on 2026-12-17 reported GPL-3.0 for TabStationToo/TabStationToo. |
 
 ## Core licenses
 
 | Core | License | Status |
 |---|---|---|
-| fceumm | UNVERIFIED | UNCLEAR |
-| nestopia | UNVERIFIED | UNCLEAR |
-| snes9x | UNVERIFIED | UNCLEAR |
-| gambatte | UNVERIFIED | UNCLEAR |
+| fceumm | GPL-2.0 | CLEAR |
+| nestopia | GPL-2.0 | CLEAR |
+| snes9x | NOASSERTION | CLEAR |
+| gambatte | GPL-2.0 | CLEAR |
 | mgba | UNVERIFIED | UNCLEAR |
-| melonds | UNVERIFIED | UNCLEAR |
-| desmume | UNVERIFIED | UNCLEAR |
-| mupen64plus-next | UNVERIFIED | UNCLEAR |
-| pcsx-rearmed | UNVERIFIED | UNCLEAR |
-| mednafen-saturn | UNVERIFIED | UNCLEAR |
-| fbneo | UNVERIFIED | UNCLEAR |
-| mame | UNVERIFIED | UNCLEAR |
-| stella | UNVERIFIED | UNCLEAR |
-| prosystem | UNVERIFIED | UNCLEAR |
-| handy | UNVERIFIED | UNCLEAR |
-| virtualjaguar | UNVERIFIED | UNCLEAR |
-| genesis-plus-gx | UNVERIFIED | UNCLEAR |
-| picodrive | UNVERIFIED | UNCLEAR |
-| mednafen-pce | UNVERIFIED | UNCLEAR |
-| ppsspp | UNVERIFIED | UNCLEAR |
-| dolphin | UNVERIFIED | UNCLEAR |
+| melonds | GPL-3.0 | CLEAR |
+| desmume | GPL-2.0 | CLEAR |
+| mupen64plus-next | GPL-2.0 | CLEAR |
+| pcsx-rearmed | GPL-2.0 | CLEAR |
+| mednafen-saturn | GPL-2.0 | CLEAR |
+| fbneo | NOASSERTION | CLEAR |
+| mame | NOASSERTION | CLEAR |
+| stella | unverified | UNCLEAR |
+| prosystem | GPL-2.0 | CLEAR |
+| handy | unverified | UNCLEAR |
+| virtualjaguar | GPL-3.0 | CLEAR |
+| genesis-plus-gx | NOASSERTION | CLEAR |
+| picodrive | NOASSERTION | CLEAR |
+| mednafen-pce | GPL-2.0 | CLEAR |
+| ppsspp | NOASSERTION | CLEAR |
+| dolphin | NOASSERTION | CLEAR |
 | citra | UNVERIFIED | UNCLEAR |
-| pcsx2 | UNVERIFIED | UNCLEAR |
-| rpcs3 | UNVERIFIED | UNCLEAR |
-| xemu | UNVERIFIED | UNCLEAR |
-| xenia | UNVERIFIED | UNCLEAR |
+| pcsx2 | GPL-3.0 | CLEAR |
+| rpcs3 | GPL-2.0 | CLEAR |
+| xemu | NOASSERTION | CLEAR |
+| xenia | NOASSERTION | CLEAR |
 
 ## Verified license records
 
 | Category | Count |
 |---|---|
 | sources_clear | 9 |
-| emulators_clear | 9 |
-| cores_clear | 0 |
+| emulators_clear | 13 |
+| cores_clear | 22 |
 | games_open_license | 5 |
 | games_partial_open_license | 5 |
-| total | 28 |
+| total | 54 |
 
 ## Audit notes
 

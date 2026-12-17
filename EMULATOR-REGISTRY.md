@@ -16,37 +16,42 @@ Generated: 2026-12-17
 | openlara | game_engine | BSD-2-Clause | CLEAR | true | 0 | ENGINE_ONLY |
 | psp-web-recomp | static_recompilation_framework | MIT | CLEAR | true | 0 | FRAMEWORK_RESEARCH_ONLY |
 | webstationx | experimental_browser_emulator | MIT | CLEAR | true | 0 | EXPERIMENTAL_RESEARCH_ONLY |
+| rs1emulator | experimental_browser_emulator | MIT | CLEAR | true | 0 | EXPERIMENTAL_RESEARCH_ONLY |
+| ps1-web-emulator | experimental_browser_emulator | MIT | CLEAR | true | 0 | EXPERIMENTAL_RESEARCH_ONLY |
+| ps2-web | experimental_browser_emulator | BSD-2-Clause | CLEAR | true | 0 | EXPERIMENTAL_RESEARCH_ONLY |
+| ps2web | experimental_browser_emulator | unclear | UNCLEAR | true | 0 | EXPERIMENTAL_RESEARCH_ONLY |
+| tabstationtoo | experimental_browser_emulator | GPL-3.0 | CLEAR | true | 0 | EXPERIMENTAL_RESEARCH_ONLY |
 
 ## Reusable cores
 
 | Core | Platforms | Emulators | Browser WASM | License status | Registry status |
 |---|---|---|---|---|---|
-| fceumm | nes | emulatorjs, webretro, nostalgist, webrcade, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| nestopia | nes | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| snes9x | snes | emulatorjs, webretro, nostalgist, webrcade, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| gambatte | game-boy, game-boy-color | emulatorjs, webretro, nostalgist, webrcade, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
+| fceumm | nes | emulatorjs, webretro, nostalgist, webrcade, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| nestopia | nes | emulatorjs, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| snes9x | snes | emulatorjs, webretro, nostalgist, webrcade, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| gambatte | game-boy, game-boy-color | emulatorjs, webretro, nostalgist, webrcade, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
 | mgba | game-boy-advance, game-boy, game-boy-color | emulatorjs, webretro, nostalgist, webrcade, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| melonds | nintendo-ds | emulatorjs, webretro, webrcade, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| desmume | nintendo-ds | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| mupen64plus-next | nintendo-64 | emulatorjs, webretro, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| pcsx-rearmed | playstation | emulatorjs, webretro, webrcade, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| mednafen-saturn | sega-saturn | emulatorjs, webrcade, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| fbneo | neo-geo, cps1, cps2, cps3, arcade | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| mame | mame, arcade, arcade-other | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
+| melonds | nintendo-ds | emulatorjs, webretro, webrcade, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| desmume | nintendo-ds | emulatorjs, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| mupen64plus-next | nintendo-64 | emulatorjs, webretro, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| pcsx-rearmed | playstation | emulatorjs, webretro, webrcade, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| mednafen-saturn | sega-saturn | emulatorjs, webrcade, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| fbneo | neo-geo, cps1, cps2, cps3, arcade | emulatorjs, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| mame | mame, arcade, arcade-other | emulatorjs, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
 | stella | atari-2600 | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| prosystem | atari-7800 | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
+| prosystem | atari-7800 | emulatorjs, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
 | handy | atari-lynx | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| virtualjaguar | atari-jaguar | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| genesis-plus-gx | mega-drive, master-system, game-gear, sega-cd | emulatorjs, nostalgist, webrcade, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| picodrive | mega-drive, sega-cd, sega-32x, master-system | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| mednafen-pce | pc-engine | emulatorjs, retroarch-web | yes | UNCLEAR | CORE_ROUTE_PLAUSIBLE |
-| ppsspp | psp | — | no | UNCLEAR | NO_VERIFIED_BROWSER_ROUTE |
-| dolphin | gamecube, wii | — | no | UNCLEAR | NO_VERIFIED_BROWSER_ROUTE |
+| virtualjaguar | atari-jaguar | emulatorjs, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| genesis-plus-gx | mega-drive, master-system, game-gear, sega-cd | emulatorjs, nostalgist, webrcade, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| picodrive | mega-drive, sega-cd, sega-32x, master-system | emulatorjs, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| mednafen-pce | pc-engine | emulatorjs, retroarch-web | yes | CLEAR | CORE_ROUTE_PLAUSIBLE |
+| ppsspp | psp | — | no | CLEAR | NO_VERIFIED_BROWSER_ROUTE |
+| dolphin | gamecube, wii | — | no | CLEAR | NO_VERIFIED_BROWSER_ROUTE |
 | citra | nintendo-3ds | — | no | UNCLEAR | NO_VERIFIED_BROWSER_ROUTE |
-| pcsx2 | playstation-2 | — | no | UNCLEAR | NO_VERIFIED_BROWSER_ROUTE |
-| rpcs3 | playstation-3 | — | no | UNCLEAR | NO_VERIFIED_BROWSER_ROUTE |
-| xemu | xbox-classic | — | no | UNCLEAR | NO_VERIFIED_BROWSER_ROUTE |
-| xenia | xbox-360 | — | no | UNCLEAR | NO_VERIFIED_BROWSER_ROUTE |
+| pcsx2 | playstation-2 | — | no | CLEAR | NO_VERIFIED_BROWSER_ROUTE |
+| rpcs3 | playstation-3 | — | no | CLEAR | NO_VERIFIED_BROWSER_ROUTE |
+| xemu | xbox-classic | — | no | CLEAR | NO_VERIFIED_BROWSER_ROUTE |
+| xenia | xbox-360 | — | no | CLEAR | NO_VERIFIED_BROWSER_ROUTE |
 
 ## Registry notes
 

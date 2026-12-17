@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "checked_at": "2026-12-17T15:43:40.093Z",
+  "checked_at": "2026-12-17T15:49:53.826Z",
   "method": "GitHub REST API /repos/{owner}/{repo} and /search/repositories; existence, archived flag, license SPDX and last push date are recorded as returned.",
   "summary": {
     "repos_checked": 51,
@@ -9,8 +9,8 @@
     "repos_with_license": 39,
     "repos_without_license": 6,
     "search_queries": 8,
-    "search_queries_ok": 8,
-    "search_results": 20,
+    "search_queries_ok": 4,
+    "search_results": 12,
     "token_used": false
   },
   "repository_results": [
@@ -544,7 +544,7 @@
       "license": "GPL-2.0",
       "license_name": "GNU General Public License v2.0",
       "stargazers_count": 18,
-      "forks_count": 50,
+      "forks_count": 51,
       "open_issues_count": 12,
       "created_at": "2014-08-08T08:49:56Z",
       "pushed_at": "2026-08-22T13:45:00Z",
@@ -566,7 +566,7 @@
       "forks_count": 2425,
       "open_issues_count": 2995,
       "created_at": "2010-05-27T14:47:40Z",
-      "pushed_at": "2026-12-17T15:40:47Z",
+      "pushed_at": "2026-12-17T15:47:53Z",
       "language": "C",
       "size_kb": 858570
     },
@@ -701,7 +701,7 @@
       "default_branch": "master",
       "license": "GPL-3.0",
       "license_name": "GNU General Public License v3.0",
-      "stargazers_count": 16289,
+      "stargazers_count": 16288,
       "forks_count": 2575,
       "open_issues_count": 820,
       "created_at": "2013-12-22T17:56:48Z",
@@ -1049,104 +1049,30 @@
     },
     {
       "query": "ps3 wasm emulator in:name,description",
-      "ok": true,
-      "status": 200,
-      "total_count": 3,
-      "items": [
-        {
-          "full_name": "Undertaker-afk/RustyPS3",
-          "html_url": "https://github.com/Undertaker-afk/RustyPS3",
-          "description": "Webgl + Wasm PS3 emulator",
-          "license": null,
-          "stargazers_count": 0,
-          "archived": false,
-          "pushed_at": "2026-06-17T08:18:05Z"
-        },
-        {
-          "full_name": "shayderrr/midnight",
-          "html_url": "https://github.com/shayderrr/midnight",
-          "description": "A ps2 & ps3 heavily optimized emulator, with WASM support, no threads (diff from play.js)",
-          "license": null,
-          "stargazers_count": 0,
-          "archived": false,
-          "pushed_at": "2026-09-07T13:32:33Z"
-        },
-        {
-          "full_name": "timmysmathwork/playstation-web-emulator",
-          "html_url": "https://github.com/timmysmathwork/playstation-web-emulator",
-          "description": "PlayStation Web Emulator launcher — Chromebook-first web launcher for PS1/PS2/PSP/PS3 with modular WASM cores, glassmorphism UI, build-to-single-file tooling.",
-          "license": "MIT",
-          "stargazers_count": 0,
-          "archived": false,
-          "pushed_at": "2026-08-30T20:48:41Z"
-        }
-      ]
+      "ok": false,
+      "status": 403,
+      "error": "API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)",
+      "items": []
     },
     {
       "query": "xbox wasm emulator in:name,description",
-      "ok": true,
-      "status": 200,
-      "total_count": 0,
+      "ok": false,
+      "status": 403,
+      "error": "API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)",
       "items": []
     },
     {
       "query": "psp browser emulator in:name,description",
-      "ok": true,
-      "status": 200,
-      "total_count": 6,
-      "items": [
-        {
-          "full_name": "coooooooooooops/coops_emulator_backbone",
-          "html_url": "https://github.com/coooooooooooops/coops_emulator_backbone",
-          "description": "A clean, promise-based JavaScript wrapper around EmulatorJS for building multi-console web browser emulator apps. Features per-system rewind profiles, state saving (IndexedDB/cloud ready), TypeScript types, and COOP/COEP header configs for PSP.",
-          "license": null,
-          "stargazers_count": 1,
-          "archived": false,
-          "pushed_at": "2026-09-10T20:24:56Z"
-        },
-        {
-          "full_name": "VRTX-JASPER/browser-arcade",
-          "html_url": "https://github.com/VRTX-JASPER/browser-arcade",
-          "description": "A BROWSER BASED PSP Emulator",
-          "license": null,
-          "stargazers_count": 0,
-          "archived": false,
-          "pushed_at": "2026-10-23T17:15:09Z"
-        },
-        {
-          "full_name": "JarsonFreakabob/pocket-psp",
-          "html_url": "https://github.com/JarsonFreakabob/pocket-psp",
-          "description": "Browser PSP emulator with local games, persistent saves, and Chromebook-friendly graphics profiles.",
-          "license": "GPL-3.0",
-          "stargazers_count": 0,
-          "archived": false,
-          "pushed_at": "2026-11-20T15:08:40Z"
-        },
-        {
-          "full_name": "HenriqZimer/ppsspp-helm-chart",
-          "html_url": "https://github.com/HenriqZimer/ppsspp-helm-chart",
-          "description": "Helm chart for PPSSPP, the PSP emulator, deployed as a full desktop over the browser via KasmVNC.",
-          "license": "MIT",
-          "stargazers_count": 0,
-          "archived": false,
-          "pushed_at": "2026-10-19T12:49:54Z"
-        },
-        {
-          "full_name": "lordkelvinabellana/portably",
-          "html_url": "https://github.com/lordkelvinabellana/portably",
-          "description": "PSP emulator in the browser with a private cloud library and synced saves (EmulatorJS + PPSSPP, Supabase, Vercel)",
-          "license": null,
-          "stargazers_count": 0,
-          "archived": false,
-          "pushed_at": "2026-10-20T13:13:51Z"
-        }
-      ]
+      "ok": false,
+      "status": 403,
+      "error": "API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)",
+      "items": []
     },
     {
       "query": "sega saturn emulator wasm in:name,description",
-      "ok": true,
-      "status": 200,
-      "total_count": 0,
+      "ok": false,
+      "status": 403,
+      "error": "API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)",
       "items": []
     }
   ]
