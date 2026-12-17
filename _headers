@@ -1,0 +1,8 @@
+# Netlify / Cloudflare Pages style headers for a future hosted player.
+# GitHub Pages does not support custom response headers; use Cloudflare Pages or a reverse proxy
+# when an emulator core requires SharedArrayBuffer/cross-origin isolation.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: cross-origin-isolated=(self)
