@@ -1,8 +1,8 @@
 # Latest Playwright verification summary
 
-- Run at: 2026-12-17T15:32:44.110Z
-- Workflow run: Catalog validation and Playwright probes #11
-- Commit SHA: 63113773129edfd042727b52f4b7921025ce5d96
+- Run at: 2026-12-17T15:37:48.758Z
+- Workflow run: Catalog validation and Playwright probes #12
+- Commit SHA: bfcd32632ae2ce279747ed4e0cc00ac34446c668
 - Branch/ref: feature/universal-console-archive-expansion
 - Playwright report: `validation/reports/playwright-results.json`
 - Probes: 6 total, 6 passed, 0 failed, 0 missing
