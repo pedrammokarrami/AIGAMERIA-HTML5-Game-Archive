@@ -412,10 +412,10 @@ const PROBE_SPECS = [
       surface_selectors: ['canvas'],
       surface_min: { width: 120, height: 100 },
       allow_loading_overlay: false,
-      input: { click_surface_first: true, keys: ['KeyW', 'KeyA', 'KeyD', 'KeyS'], key_hold_ms: 350, expect_effect: true, post_click_wait_ms: 1500, post_input_wait_ms: 2500 },
+      input: { click_surface_first: true, keys: ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'], key_hold_ms: 300, expect_effect: true, post_click_wait_ms: 1500, post_input_wait_ms: 2500 },
       partial_note: null,
       notes: [
-        'WebGL maze game. The probe clicks the canvas to focus/enter it, holds real WASD keys longer and requires a changing WebGL screenshot; up to four measured attempts are allowed.'
+        'WebGL maze game. Source inspection on 2026-12-17 shows KeyboardJS.bind.axis maps the four arrow keys (and vim h/j/k/l); W/A/S/D are not mapped. The probe holds real arrow keys for 300ms each, requires a changing WebGL screenshot and allows four measured attempts.'
       ]
     }
   },
