@@ -27,7 +27,7 @@ Generated: 2026-12-17
 
 ## GitHub repository verification
 
-Checked **51** repository candidates; **45** found, **6** missing; **39** have a detected license and **6** do not. Search queries: 8 (4 succeeded); top search results: 12.
+Checked **51** repository candidates; **45** found, **6** missing; **39** have a detected license and **6** do not. Search queries: 8 (8 succeeded); top search results: 20.
 
 ### Repository candidates
 
@@ -46,7 +46,7 @@ Checked **51** repository candidates; **45** found, **6** missing; **39** have a
 | dolphin-emu/dolphin | yes | NOASSERTION | no | 2026-12-14T20:16:10Z | 15981 | Dolphin is a GameCube / Wii emulator, allowing you to play games for these two platforms on PC with improvements. |
 | EmulatorJS/EmulatorJS | yes | GPL-3.0 | no | 2026-12-01T01:41:53Z | 4409 | A web-based frontend for RetroArch |
 | ethanaobrien/EmulatorJS | yes | GPL-3.0 | no | 2026-05-26T22:00:38Z | 29 | The official home of the EmulatorJS project |
-| hrydgard/ppsspp | yes | NOASSERTION | no | 2026-12-17T14:09:24Z | 15308 | A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C++. Want to contribute? Join us on Discord at https://discord.gg/5NJB6dD or just send pull requests / issues. |
+| hrydgard/ppsspp | yes | NOASSERTION | no | 2026-12-17T15:49:52Z | 15308 | A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C++. Want to contribute? Join us on Discord at https://discord.gg/5NJB6dD or just send pull requests / issues. |
 | libretro/beetle-pce-fast-libretro | yes | GPL-2.0 | no | 2026-11-27T11:15:08Z | 35 | Standalone fork of Mednafen PCE Fast to libretro |
 | libretro/beetle-saturn-libretro | yes | GPL-2.0 | no | 2026-12-17T10:41:06Z | 39 | Standalone hard fork of Mednafen Saturn to the libretro API. |
 | libretro/desmume | yes | GPL-2.0 | no | 2026-09-20T15:17:14Z | 37 | DeSmuME is a Nintendo DS emulator |
@@ -64,7 +64,7 @@ Checked **51** repository candidates; **45** found, **6** missing; **39** have a
 | libretro/pcsx_rearmed | yes | GPL-2.0 | no | 2026-12-14T00:22:35Z | 199 | ARM optimized PCSX fork |
 | libretro/picodrive | yes | NOASSERTION | no | 2026-12-16T18:50:16Z | 58 | Fast MegaDrive/MegaCD/32X emulator |
 | libretro/prosystem-libretro | yes | GPL-2.0 | no | 2026-08-22T13:45:00Z | 18 | Port of ProSystem to the libretro API. |
-| libretro/RetroArch | yes | GPL-3.0 | no | 2026-12-17T15:47:53Z | 14862 | Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. |
+| libretro/RetroArch | yes | GPL-3.0 | no | 2026-12-17T15:53:02Z | 14862 | Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. |
 | libretro/snes9x | yes | NOASSERTION | no | 2026-12-13T20:34:49Z | 62 | Snes9x - Portable Super Nintendo Entertainment System (TM) emulator |
 | libretro/stella2014-libretro | yes | none | no | 2026-09-04T12:28:37Z | 29 | Port of Stella to libretro. |
 | libretro/virtualjaguar-libretro | yes | GPL-3.0 | no | 2026-12-17T14:49:35Z | 64 | Atari Jaguar and Jaguar CD emulator for libretro/RetroArch — the actively maintained continuation of Virtual Jaguar. Embedded BIOS, save states, netplay link cable, RetroAchievements. |
@@ -121,35 +121,37 @@ Checked **51** repository candidates; **45** found, **6** missing; **39** have a
 
 #### ps3 wasm emulator in:name,description
 
-Search failed: API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)
+| Repository | Stars | License | Archived | Last push |
+|---|---|---|---|---|
+| Undertaker-afk/RustyPS3 | 0 | none | no | 2026-06-17T08:18:05Z |
+| shayderrr/midnight | 0 | none | no | 2026-09-07T13:32:33Z |
+| timmysmathwork/playstation-web-emulator | 0 | MIT | no | 2026-08-30T20:48:41Z |
 
 #### xbox wasm emulator in:name,description
 
-Search failed: API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)
+| Repository | Stars | License | Archived | Last push |
+|---|---|---|---|---|
 
 #### psp browser emulator in:name,description
 
-Search failed: API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)
+| Repository | Stars | License | Archived | Last push |
+|---|---|---|---|---|
+| coooooooooooops/coops_emulator_backbone | 1 | none | no | 2026-09-10T20:24:56Z |
+| VRTX-JASPER/browser-arcade | 0 | none | no | 2026-10-23T17:15:09Z |
+| JarsonFreakabob/pocket-psp | 0 | GPL-3.0 | no | 2026-11-20T15:08:40Z |
+| HenriqZimer/ppsspp-helm-chart | 0 | MIT | no | 2026-10-19T12:49:54Z |
+| lordkelvinabellana/portably | 0 | none | no | 2026-10-20T13:13:51Z |
 
 #### sega saturn emulator wasm in:name,description
 
-Search failed: API rate limit exceeded for 68.220.59.214. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)
+| Repository | Stars | License | Archived | Last push |
+|---|---|---|---|---|
 
 ## Expansion metadata fetch log
 
 | Platform | Dataset | OK | Parsed | Unique | Selected |
 |---|---|---|---|---|---|
-| playstation | libretro-database ps1.idlst | yes | 9241 | 5059 | 220 |
-| nes | libretro-database NES DAT | yes | 1041 | 0 | 0 |
-| snes | libretro-database SNES Virtual Console DAT | yes | 25 | 10 | 10 |
-| sega-saturn | libretro-database Sega Saturn DAT | yes | 5 | 0 | 0 |
-| neo-geo | libretro-database Neo Geo DAT | yes | 278 | 140 | 40 |
-| nintendo-ds | libretro-database Nintendo DS DAT | yes | 7237 | 4927 | 80 |
-| gamecube | libretro-database GameCube DAT | yes | 1828 | 826 | 70 |
-| nintendo-3ds | libretro-database Nintendo 3DS DAT | yes | 1591 | 945 | 70 |
-| nintendo-switch | libretro-database Nintendo Switch DAT | yes | 5056 | 3732 | 80 |
-| wii | libretro-database Nintendo Wii DAT | yes | 3671 | 2091 | 40 |
-| wii-u | libretro-database Nintendo Wii U DAT | yes | 492 | 226 | 20 |
+| all | Expansion threshold reached (1000+ unique games); source fetch skipped to keep runs idempotent | yes | 0 | 0 | 0 |
 
 ## Web research findings
 

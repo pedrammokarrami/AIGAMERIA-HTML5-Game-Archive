@@ -4,8 +4,8 @@ Generated: 2026-12-17
 
 ## Latest committed Playwright summary
 
-- Run: Catalog validation and Playwright probes #14 (50093163799)
-- Commit: 40c263d91b433e0be8c0ed778325824c9618f6b0
+- Run: Catalog validation and Playwright probes #15 (50094273684)
+- Commit: 49111963022273a89b3f985e167f24565f6fd52b
 - Branch/ref: feature/universal-console-archive-expansion
 - Probes: 6 total; 6 passed; 0 failed; 0 missing
 - Additional Playwright tests: 1 total; 1 passed
@@ -15,18 +15,18 @@ Generated: 2026-12-17
 
 | Game | Port | Test | Verification | Duration (ms) | URL |
 |---|---|---|---|---|---|
-| a-dark-room | 0 | passed | PLAYABLE | 3337 | https://adarkroom.doublespeakgames.com/ |
-| hextris | 0 | passed | PLAYABLE | 5229 | https://hextris.io/ |
-| astray | 0 | passed | PLAYABLE | 32326 | https://wwwtyro.github.io/Astray/ |
-| chrome-dino | 0 | passed | PLAYABLE | 6345 | https://chromedino.com/ |
-| battle-city | 0 | passed | PLAYABLE | 5454 | https://battle-city.berrry.app/ |
-| river-raid | 0 | passed | PLAYABLE | 5677 | https://plicerin.github.io/riverraid-rom-port/ |
+| a-dark-room | 0 | passed | PLAYABLE | 3268 | https://adarkroom.doublespeakgames.com/ |
+| hextris | 0 | passed | PLAYABLE | 5178 | https://hextris.io/ |
+| astray | 0 | passed | PLAYABLE | 13060 | https://wwwtyro.github.io/Astray/ |
+| chrome-dino | 0 | passed | PLAYABLE | 5674 | https://chromedino.com/ |
+| battle-city | 0 | passed | PLAYABLE | 5361 | https://battle-city.berrry.app/ |
+| river-raid | 0 | passed | PLAYABLE | 5103 | https://plicerin.github.io/riverraid-rom-port/ |
 
 ## Additional Playwright tests
 
 | Test | Status | Duration (ms) | Error |
 |---|---|---|---|
-| BYO local file import detects synthetic fixtures without uploading | passed | 291 | — |
+| BYO local file import detects synthetic fixtures without uploading | passed | 238 | — |
 
 ## Link validation
 

@@ -68,17 +68,7 @@ Note: for metadata-generated records `graphics_type` is a platform default (NES/
 
 | Platform | Source | OK | Parsed | Unique | Selected |
 |---|---|---|---|---|---|
-| playstation | libretro-database ps1.idlst | yes | 9241 | 5059 | 220 |
-| nes | libretro-database NES DAT | yes | 1041 | 0 | 0 |
-| snes | libretro-database SNES Virtual Console DAT | yes | 25 | 10 | 10 |
-| sega-saturn | libretro-database Sega Saturn DAT | yes | 5 | 0 | 0 |
-| neo-geo | libretro-database Neo Geo DAT | yes | 278 | 140 | 40 |
-| nintendo-ds | libretro-database Nintendo DS DAT | yes | 7237 | 4927 | 80 |
-| gamecube | libretro-database GameCube DAT | yes | 1828 | 826 | 70 |
-| nintendo-3ds | libretro-database Nintendo 3DS DAT | yes | 1591 | 945 | 70 |
-| nintendo-switch | libretro-database Nintendo Switch DAT | yes | 5056 | 3732 | 80 |
-| wii | libretro-database Nintendo Wii DAT | yes | 3671 | 2091 | 40 |
-| wii-u | libretro-database Nintendo Wii U DAT | yes | 492 | 226 | 20 |
+| all | Expansion threshold reached (1000+ unique games); source fetch skipped to keep runs idempotent | yes | 0 | 0 | 0 |
 
 ## Tests and validation
 
