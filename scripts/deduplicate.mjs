@@ -2,7 +2,7 @@ import { readJson, writeJson, normalizeUrl, todayUTC, nowISO } from './lib.mjs';
 
 const sharedLauncherExceptions = new Map([
   [
-    'https://x8bitrain.github.io/webxash/',
+    'https://x8bitrain.github.io/webxash',
     'WebXash is a shared GoldSrc browser launcher that can start both Half-Life and Counter-Strike 1.6; it is not two duplicate games.'
   ]
 ]);
