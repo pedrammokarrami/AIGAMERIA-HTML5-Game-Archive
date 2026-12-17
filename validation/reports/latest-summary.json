@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
   "run": {
-    "run_at": "2026-12-17T12:22:24.742Z",
-    "github_sha": "c0753fae6e7038bc432a8ba338c176b76a21d57c",
-    "github_run_id": "50051604149",
-    "github_run_number": "7",
+    "run_at": "2026-12-17T15:32:44.110Z",
+    "github_sha": "63113773129edfd042727b52f4b7921025ce5d96",
+    "github_run_id": "50089442574",
+    "github_run_number": "11",
     "github_workflow": "Catalog validation and Playwright probes",
-    "github_ref": "refs/heads/mission/catalog",
-    "github_ref_name": "mission/catalog",
+    "github_ref": "refs/heads/feature/universal-console-archive-expansion",
+    "github_ref_name": "feature/universal-console-archive-expansion",
     "github_event_name": "push",
     "github_actor": "pedrammokarrami"
   },
@@ -18,8 +18,15 @@
     "probes": 6,
     "passed": 6,
     "failed": 0,
-    "missing": 0
+    "missing": 0,
+    "additional_playwright_tests": 0,
+    "additional_passed": 0,
+    "additional_failed": 0,
+    "all_playwright_tests": 6,
+    "all_playwright_passed": 6,
+    "all_playwright_failed": 0
   },
+  "additional_tests": [],
   "status_updates": [
     {
       "game_id": "a-dark-room",
@@ -65,18 +72,42 @@
     }
   ],
   "catalog_after_run": {
-    "games_total": 48,
+    "games_total": 708,
     "games_with_playable_web_port": 6,
     "games_with_partial_web_port_only": 0,
-    "web_ports_total": 52,
+    "games_by_execution_status": {
+      "PLAYABLE": 6,
+      "PARTIALLY_PLAYABLE": 0,
+      "NEEDS_USER_ASSETS": 394,
+      "EXTERNAL_ONLY": 20,
+      "NEEDS_COMPATIBILITY_TEST": 6,
+      "BROKEN": 2,
+      "UNAVAILABLE": 1,
+      "RESEARCH_ONLY": 279
+    },
+    "games_by_graphics_type": {
+      "2D": 96,
+      "3D": 304,
+      "2D/3D": 308,
+      "unknown": 0
+    },
+    "games_requiring_user_files": 394,
+    "external_only_games": 20,
+    "research_only_games": 279,
+    "games_with_emulator_route": 381,
+    "tested_games": 12,
+    "web_ports_total": 713,
     "web_ports_by_status": {
       "PLAYABLE": 6,
       "PARTIALLY_PLAYABLE": 0,
+      "NEEDS_USER_ASSETS": 381,
       "EXTERNAL_ONLY": 21,
-      "NEEDS_ASSETS": 13,
+      "NEEDS_COMPATIBILITY_TEST": 0,
       "BROKEN": 3,
       "UNVERIFIED": 8,
-      "UNAVAILABLE": 1
+      "UNAVAILABLE": 1,
+      "RESEARCH_ONLY": 280,
+      "NEEDS_ASSETS": 13
     },
     "platforms_with_playable_browser_game": 3,
     "platforms_with_playable_browser_game_ids": [
@@ -84,10 +115,23 @@
       "browser-html5",
       "nes"
     ],
-    "sources_reviewed": 15,
-    "sources_with_clear_license": 8,
+    "sources_reviewed": 18,
+    "sources_with_clear_license": 9,
     "games_with_open_license": 5,
-    "games_with_partial_open_license": 5
+    "games_with_partial_open_license": 5,
+    "emulators": {
+      "total": 10,
+      "clear_license": 9,
+      "unclear_license": 1,
+      "browser_wasm": 10
+    },
+    "cores": {
+      "total": 26,
+      "clear_license": 0,
+      "unclear_license": 26,
+      "browser_wasm": 19,
+      "no_verified_browser_route": 7
+    }
   },
   "tests": [
     {
