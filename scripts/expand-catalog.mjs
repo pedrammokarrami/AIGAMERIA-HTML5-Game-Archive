@@ -131,7 +131,7 @@ function baseTitle(value) {
 }
 
 function slugify(value) {
-  return normalizeTitle(value).replace(/\s+/g, '-').slice(0, 60) || 'game';
+  return normalizeTitle(value).replace(/\s+/g, '-').slice(0, 60).replace(/-+$/g, '') || 'game';
 }
 
 function regionRank(region) {

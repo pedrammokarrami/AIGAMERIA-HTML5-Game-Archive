@@ -213,7 +213,7 @@ ${table(['Platform', 'Dataset', 'OK', 'Parsed', 'Unique', 'Selected'], (expansio
 - **WebRetro (BinBashBanana)** is MIT; **Nostalgist.js** is MIT; **webЯcade** is Apache-2.0; **v86** is BSD-2-Clause; **OpenLara** is BSD-2-Clause; **PSP Web Recomp** is MIT; **WebstationX** is MIT but experimental (created 2026-10-04; PS2 execution not verified).
 - **js-dos** has no clearly established license in this review; **OpenVGDB** has no detected license and its root has no current data file; **libretro-database-gametdb** has no detected license. They are not treated as open asset sources.
 - **libretro-database** is CC-BY-SA-4.0 and supplies the expansion metadata (PS1 id list, NES/SNES/Saturn/Neo Geo/DS/GameCube/3DS/Switch/Wii/Wii U DATs). It does not supply ROMs or BIOS.
-- Some repositories named in the mission prompt do not exist at the guessed paths (`webretro/webretro`, `nostalgist/nostalgist`, `ethanaobrien/emulatorjs`, `awesome-decomp/awesome-decomp-games`, `awesome-rebuilt/awesome-rebuilt-games`). The verified alternatives are recorded above; the mission prompt names are preserved as research targets, not as working sources.
+- Some repositories named in the mission prompt do not exist at the guessed paths (webretro/webretro, nostalgist/nostalgist, ethanaobrien/emulatorjs, awesome-decomp/awesome-decomp-games, awesome-rebuilt/awesome-rebuilt-games). The verified alternatives are recorded above; the mission prompt names are preserved as research targets, not as working sources.
 - No README claim is treated as proof of game compatibility. Read the compatibility report for what was actually tested.
 `;
 
