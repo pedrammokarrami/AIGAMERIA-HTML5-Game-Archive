@@ -125,7 +125,8 @@ async function importCandidate(candidate, config, existingMetadata, existingDir,
     };
   }
 
-  if (data.size && data.size > config.maxRepoApiSizeKb) {
+  const apiLimit = candidate.allow_api_size_over_guard ? Number.POSITIVE_INFINITY : config.maxRepoApiSizeKb;
+  if (data.size && data.size > apiLimit) {
     return {
       result: attemptRecord(candidate, 'DEFERRED_SIZE_LIMIT', {
         reason: `Upstream GitHub repository size ${data.size} KB exceeds maxRepoApiSizeKb=${config.maxRepoApiSizeKb}.`,
@@ -138,8 +139,15 @@ async function importCandidate(candidate, config, existingMetadata, existingDir,
   const metadataAbs = path.join(ROOT, metadataRelPath(candidate));
   const dirAbs = path.join(ROOT, relDir);
   const existingOnDisk = await pathExists(dirAbs);
+  const policyTag = config.source_policy_reimport_tag || null;
+  const requiredReimportTags = [...new Set([
+    ...(candidate.force_reimport_tags || []),
+    ...(policyTag ? [policyTag] : []),
+  ])];
+  const appliedReimportTags = existingMetadata?.policy_reimport_tags || [];
+  const needsForcedReimport = requiredReimportTags.some((tag) => !appliedReimportTags.includes(tag));
 
-  if (existingMetadata && existingOnDisk && commitSha && existingMetadata.upstream_commit_sha === commitSha) {
+  if (!needsForcedReimport && existingMetadata && existingOnDisk && commitSha && existingMetadata.upstream_commit_sha === commitSha) {
     return {
       result: attemptRecord(candidate, 'UNCHANGED', {
         reason: 'Local snapshot already records the current upstream default-branch commit.',
@@ -150,7 +158,7 @@ async function importCandidate(candidate, config, existingMetadata, existingDir,
     };
   }
 
-  if (existingOnDisk && existingMetadata) {
+  if (!needsForcedReimport && existingOnDisk && existingMetadata) {
     const currentHash = await computeTreeHash(dirAbs);
     if (!existingMetadata.local_content_hash) {
       return {
@@ -172,6 +180,26 @@ async function importCandidate(candidate, config, existingMetadata, existingDir,
         }),
       };
     }
+  }
+
+  const maxTotalBytes = config.maxTotalSourceBytes || 4000000000;
+  if (!existingOnDisk && totalBytes >= maxTotalBytes) {
+    return {
+      result: attemptRecord(candidate, 'DEFERRED_TOTAL_BUDGET', {
+        reason: `Source budget is already full at ${totalBytes} bytes (maxTotalSourceBytes=${maxTotalBytes}); candidate was not cloned.`,
+        upstream_commit_sha: commitSha,
+        upstream,
+      }),
+    };
+  }
+  if (!existingOnDisk && (maxTotalBytes - totalBytes) < 1024 * 1024) {
+    return {
+      result: attemptRecord(candidate, 'DEFERRED_TOTAL_BUDGET', {
+        reason: `Less than 1 MB remains in the source budget (already ${totalBytes} of ${maxTotalBytes} bytes).`,
+        upstream_commit_sha: commitSha,
+        upstream,
+      }),
+    };
   }
 
   const stagingRoot = path.join(VAULT_ROOT, '.staging');
@@ -454,6 +482,7 @@ async function importCandidate(candidate, config, existingMetadata, existingDir,
       ai_integration: aiIntegration,
       suspicious_code_scan: suspicious,
       local_content_hash: localHash,
+      policy_reimport_tags: [...new Set([...(existingMetadata?.policy_reimport_tags || []), ...requiredReimportTags])],
       git_history_included: false,
       upstream_history_note: 'Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.',
       aigameria_specific_files: [METADATA_FILE],
@@ -544,7 +573,55 @@ async function main() {
     throw new Error(`No catalog candidate matched --repo ${only}`);
   }
 
-  for (const candidate of filtered) {
+  const canonicalByRepoKey = new Map();
+  const invalidCandidates = [];
+  for (const candidate of candidates) {
+    try {
+      const key = normalizeRepo(candidate.repo).key;
+      if (!canonicalByRepoKey.has(key)) canonicalByRepoKey.set(key, candidate);
+    } catch {
+      invalidCandidates.push(candidate);
+    }
+  }
+
+  let ordered = filtered;
+  if (!only) {
+    const groups = new Map();
+    const duplicateCandidates = [];
+    for (const candidate of candidates) {
+      let key;
+      try { key = normalizeRepo(candidate.repo).key; } catch { continue; }
+      if (canonicalByRepoKey.get(key) !== candidate) {
+        duplicateCandidates.push(candidate);
+        continue;
+      }
+      const bucket = candidate.bucket || 'other';
+      if (!groups.has(bucket)) groups.set(bucket, []);
+      groups.get(bucket).push(candidate);
+    }
+    const bucketOrder = [...new Set([
+      ...(config.roundRobinImportOrder || [
+        'pc-compatibility', 'game-ports', 'game-engines', 'ai-gaming', 'modding',
+        'emulators', 'multi-system', 'emulator-cores',
+      ]),
+      ...groups.keys(),
+    ])];
+    ordered = [...invalidCandidates];
+    let added = true;
+    while (added) {
+      added = false;
+      for (const bucket of bucketOrder) {
+        const group = groups.get(bucket);
+        if (group && group.length) {
+          ordered.push(group.shift());
+          added = true;
+        }
+      }
+    }
+    ordered.push(...duplicateCandidates);
+  }
+
+  for (const candidate of ordered) {
     let repoKey;
     try {
       repoKey = normalizeRepo(candidate.repo).key;

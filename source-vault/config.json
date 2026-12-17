@@ -9,10 +9,15 @@
   "local_modification_policy": "Existing snapshots are updated only when the local content hash still matches the recorded hash. If local modifications are detected, the update is skipped and reported; upstream source is never overwritten automatically.",
   "integration_separation": "Upstream files stay unchanged in source-vault/<bucket>/<subdir>/<owner>__<repo>/. AIGAMERIA-specific metadata is stored only in AIGAMERIA-SOURCE.json in that directory and in root/source-manifests reports.",
   "maxRepoApiSizeKb": 1500000,
-  "maxSingleRepoBytes": 230000000,
-  "maxTotalSourceBytes": 900000000,
-  "maxFilesPerRepo": 120000,
+  "maxSingleRepoBytes": 500000000,
+  "maxTotalSourceBytes": 4000000000,
+  "maxFilesPerRepo": 160000,
   "maxFileBytes": 20000000,
+  "source_policy_reimport_tag": "bios-source-filter-fix-v2",
+  "roundRobinImportOrder": [
+    "pc-compatibility", "game-ports", "game-engines", "ai-gaming", "modding",
+    "emulators", "multi-system", "emulator-cores"
+  ],
   "gitCloneTimeoutMinutes": 15,
   "submoduleTimeoutMinutes": 10,
   "excludeGeneratedDirectories": [

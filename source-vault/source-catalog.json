@@ -19,7 +19,7 @@
         "language": "C/C++",
         "timeout_minutes": 12,
         "stages": [
-          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else echo 'No Makefile found'; exit 2; fi" }
+          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else mf=$(find . -maxdepth 3 -type f \\( -name 'Makefile.libretro' -o -name 'Makefile' \\) | head -1); if [ -z \"$mf\" ]; then echo 'No Makefile found'; exit 2; fi; make -C \"$(dirname \"$mf\")\" -f \"$(basename \"$mf\")\" -j2 platform=unix; fi" }
         ]
       }
     },
@@ -39,7 +39,7 @@
         "language": "C/C++",
         "timeout_minutes": 12,
         "stages": [
-          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else echo 'No Makefile found'; exit 2; fi" }
+          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else mf=$(find . -maxdepth 3 -type f \\( -name 'Makefile.libretro' -o -name 'Makefile' \\) | head -1); if [ -z \"$mf\" ]; then echo 'No Makefile found'; exit 2; fi; make -C \"$(dirname \"$mf\")\" -f \"$(basename \"$mf\")\" -j2 platform=unix; fi" }
         ]
       }
     },
@@ -59,7 +59,7 @@
         "language": "C/C++",
         "timeout_minutes": 12,
         "stages": [
-          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else echo 'No Makefile found'; exit 2; fi" }
+          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else mf=$(find . -maxdepth 3 -type f \\( -name 'Makefile.libretro' -o -name 'Makefile' \\) | head -1); if [ -z \"$mf\" ]; then echo 'No Makefile found'; exit 2; fi; make -C \"$(dirname \"$mf\")\" -f \"$(basename \"$mf\")\" -j2 platform=unix; fi" }
         ]
       }
     },
@@ -79,7 +79,7 @@
         "language": "C/C++",
         "timeout_minutes": 12,
         "stages": [
-          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else echo 'No Makefile found'; exit 2; fi" }
+          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else mf=$(find . -maxdepth 3 -type f \\( -name 'Makefile.libretro' -o -name 'Makefile' \\) | head -1); if [ -z \"$mf\" ]; then echo 'No Makefile found'; exit 2; fi; make -C \"$(dirname \"$mf\")\" -f \"$(basename \"$mf\")\" -j2 platform=unix; fi" }
         ]
       }
     },
@@ -99,7 +99,7 @@
         "language": "C/C++",
         "timeout_minutes": 12,
         "stages": [
-          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else echo 'No Makefile found'; exit 2; fi" }
+          { "name": "build-libretro-core", "command": "if [ -f Makefile.libretro ]; then make -f Makefile.libretro -j2 platform=unix; elif [ -f Makefile ]; then make -j2 platform=unix; else mf=$(find . -maxdepth 3 -type f \\( -name 'Makefile.libretro' -o -name 'Makefile' \\) | head -1); if [ -z \"$mf\" ]; then echo 'No Makefile found'; exit 2; fi; make -C \"$(dirname \"$mf\")\" -f \"$(basename \"$mf\")\" -j2 platform=unix; fi" }
         ]
       }
     },
@@ -305,7 +305,8 @@
       "platforms": ["Cross-platform"],
       "execution_targets": ["Native", "libretro", "WebAssembly"],
       "maturity": "stable",
-      "notes": "Cross-platform libretro frontend. Large repository; imported as a shallow source snapshot under the size policy."
+      "notes": "Cross-platform libretro frontend. Large repository; imported as a shallow source snapshot under the size policy with submodules intentionally not fetched.",
+      "fetch_submodules": false
     },
     {
       "id": "emulatorjs-emulatorjs",
@@ -383,7 +384,7 @@
         "language": "C",
         "timeout_minutes": 15,
         "stages": [
-          { "name": "configure", "command": "cmake -S . -B build -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF -DCMAKE_BUILD_TYPE=Release" },
+          { "name": "configure", "command": "cmake -S . -B build -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF -DSDL_X11_XSCRNSAVER=OFF -DCMAKE_BUILD_TYPE=Release" },
           { "name": "build", "command": "cmake --build build -j2" }
         ]
       }
@@ -410,8 +411,10 @@
       "platforms": ["SNES", "NES", "Game Boy", "Nintendo 64", "PlayStation 1", "Sega Genesis", "Atari 2600", "Arcade"],
       "execution_targets": ["Native", "TAS", "Lua scripting"],
       "maturity": "stable",
-      "notes": "Multi-system emulator and TAS tooling with scripting/replay interfaces. Heavy .NET build; source only in the default workflow.",
-      "source_type": "emulator_tooling"
+      "notes": "Multi-system emulator and TAS tooling with scripting/replay interfaces. Heavy .NET build; source only in the default workflow. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "source_type": "emulator_tooling",
+      "fetch_submodules": false,
+      "allow_api_size_over_guard": true
     },
     {
       "id": "copy-v86",
@@ -447,9 +450,9 @@
       "platforms": ["Arcade", "MAME-supported systems"],
       "execution_targets": ["Native", "MAME"],
       "maturity": "stable",
-      "notes": "Full MAME repository is approximately 1.9 GB in upstream repository size and is deferred by policy. Arcade coverage uses FBNeo and MAME 2003-Plus libretro cores instead.",
-      "defer_import": true,
-      "defer_reason": "Upstream repository size exceeds the configured API-size guard; avoids making the source vault impractical."
+      "notes": "Full MAME source snapshot imported on a shallow clone with submodules intentionally not fetched (size policy). GitHub API size is about 1.96 GB, above the default guard; allow_api_size_over_guard permits this flagship arcade import. Arcade coverage also includes FBNeo and MAME 2003-Plus libretro cores.",
+      "allow_api_size_over_guard": true,
+      "fetch_submodules": false
     },
     {
       "id": "tasemulators-fceux",
@@ -473,7 +476,8 @@
       "platforms": ["SNES", "Super Famicom"],
       "execution_targets": ["Native"],
       "maturity": "stable",
-      "notes": "Portable Super Nintendo Entertainment System emulator."
+      "notes": "Portable Super Nintendo Entertainment System emulator. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "bsnes-emu-bsnes",
@@ -545,7 +549,8 @@
       "platforms": ["GameCube", "Wii"],
       "execution_targets": ["Native", "Android"],
       "maturity": "stable",
-      "notes": "GameCube / Wii emulator. Build is heavy; source-only in default workflow."
+      "notes": "GameCube / Wii emulator. Build is heavy; source-only in default workflow. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "cemu-project-cemu",
@@ -557,7 +562,8 @@
       "platforms": ["Wii U"],
       "execution_targets": ["Native"],
       "maturity": "stable",
-      "notes": "Wii U emulator and debugger."
+      "notes": "Wii U emulator and debugger. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "decaf-emu-decaf-emu",
@@ -617,7 +623,8 @@
       "platforms": ["Nintendo 3DS"],
       "execution_targets": ["Native", "Android"],
       "maturity": "stable",
-      "notes": "Active Nintendo 3DS emulator community fork. User must provide own system files and games."
+      "notes": "Active Nintendo 3DS emulator community fork. User must provide own system files and games. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "citra-emu-citra",
@@ -717,7 +724,8 @@
       "platforms": ["Sega Dreamcast", "Sega NAOMI", "Sega Atomiswave"],
       "execution_targets": ["Native", "libretro"],
       "maturity": "stable",
-      "notes": "Multi-platform Sega Dreamcast emulator."
+      "notes": "Multi-platform Sega Dreamcast emulator. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "nasomers-flycast-wasm",
@@ -753,7 +761,8 @@
       "platforms": ["PlayStation 2"],
       "execution_targets": ["Native"],
       "maturity": "stable",
-      "notes": "PlayStation 2 emulator. User BIOS/discs are required; none are bundled."
+      "notes": "PlayStation 2 emulator. User BIOS/discs are required; none are bundled. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "rpcs3-rpcs3",
@@ -765,7 +774,8 @@
       "platforms": ["PlayStation 3"],
       "execution_targets": ["Native"],
       "maturity": "stable",
-      "notes": "PlayStation 3 emulator and debugger. Firmware is not imported."
+      "notes": "PlayStation 3 emulator and debugger. Firmware is not imported. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "hrydgard-ppsspp",
@@ -777,7 +787,8 @@
       "platforms": ["PlayStation Portable"],
       "execution_targets": ["Native", "Android", "iOS"],
       "maturity": "stable",
-      "notes": "PSP emulator for Android, Windows, macOS, Linux and iOS."
+      "notes": "PSP emulator for Android, Windows, macOS, Linux and iOS. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "vita3k-vita3k",
@@ -789,7 +800,8 @@
       "platforms": ["PlayStation Vita"],
       "execution_targets": ["Native", "Android"],
       "maturity": "experimental",
-      "notes": "Experimental PlayStation Vita emulator. Firmware/game dumps are user-supplied."
+      "notes": "Experimental PlayStation Vita emulator. Firmware/game dumps are user-supplied. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "rpcsx-rpcsx",
@@ -801,7 +813,8 @@
       "platforms": ["PlayStation 4"],
       "execution_targets": ["Native"],
       "maturity": "research",
-      "notes": "Experimental PS4 emulator research project. Not a verified playable emulator."
+      "notes": "Experimental PS4 emulator research project. Not a verified playable emulator. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "alexaltea-orbital",
@@ -825,7 +838,8 @@
       "platforms": ["Xbox"],
       "execution_targets": ["Native"],
       "maturity": "stable",
-      "notes": "Original Xbox emulator for Windows, macOS and Linux. User BIOS/HDD images are required."
+      "notes": "Original Xbox emulator for Windows, macOS and Linux. User BIOS/HDD images are required. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "xenia-project-xenia",
@@ -837,7 +851,8 @@
       "platforms": ["Xbox 360"],
       "execution_targets": ["Native"],
       "maturity": "experimental",
-      "notes": "Xbox 360 emulator research project."
+      "notes": "Xbox 360 emulator research project. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "cxbx-reloaded-cxbx-reloaded",
@@ -1053,7 +1068,9 @@
       "platforms": ["Linux", "Steam Deck", "Windows games"],
       "execution_targets": ["Native", "Steam runtime"],
       "maturity": "stable",
-      "notes": "Steam Play compatibility tool built on Wine and related subprojects."
+      "notes": "Steam Play compatibility tool built on Wine and related subprojects. Submodules (including the Wine tree) are not fetched so the snapshot remains bounded.",
+      "fetch_submodules": false,
+      "allow_api_size_over_guard": true
     },
     {
       "id": "doitsujin-dxvk",
@@ -1089,7 +1106,9 @@
       "platforms": ["Linux ARM64", "x86/x86_64 games on ARM64"],
       "execution_targets": ["Linux", "Android"],
       "maturity": "stable",
-      "notes": "Fast emulation of x86/x86_64 on ARM64 for Linux and Android."
+      "notes": "Fast emulation of x86/x86_64 on ARM64 for Linux and Android. Large upstream repo; submodules are not fetched so the source snapshot remains bounded.",
+      "fetch_submodules": false,
+      "allow_api_size_over_guard": true
     },
     {
       "id": "openmw-openmw",
@@ -1142,7 +1161,7 @@
     {
       "id": "fheroes2-fheroes2",
       "title": "fheroes2",
-      "repo": "fheroes2/fheroes2",
+      "repo": "ihhub/fheroes2",
       "bucket": "game-ports",
       "subdir": "pc-ports",
       "kind": "engine_reimplementation",
@@ -1221,7 +1240,8 @@
       "platforms": ["PC", "Linux", "Windows", "macOS", "Nintendo Switch"],
       "execution_targets": ["Native"],
       "maturity": "stable",
-      "notes": "Ocarina of Time PC port. Requires user-supplied ROM for extraction."
+      "notes": "Ocarina of Time PC port. Requires user-supplied ROM for extraction. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "sm64pc-sm64ex",
@@ -1310,7 +1330,7 @@
     {
       "id": "corsix-corsix-th",
       "title": "CorsixTH",
-      "repo": "corsix/corsix-th",
+      "repo": "CorsixTH/CorsixTH",
       "bucket": "game-engines",
       "subdir": "reimplementations",
       "kind": "engine_reimplementation",
@@ -1341,7 +1361,8 @@
       "platforms": ["Android", "Nintendo Switch games"],
       "execution_targets": ["Android", "Touch controls"],
       "maturity": "experimental",
-      "notes": "Compatibility layer for porting Switch games to Android. Requires user-owned game files; license is UNVERIFIED upstream."
+      "notes": "Compatibility layer for porting Switch games to Android. Requires user-owned game files; license is UNVERIFIED upstream. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "brandon04gonzalez-p5r-android",
@@ -1389,7 +1410,8 @@
       "platforms": ["Android", "Minecraft Java Edition"],
       "execution_targets": ["Android", "Touch controls"],
       "maturity": "stable",
-      "notes": "Minecraft Java Edition launcher for Android."
+      "notes": "Minecraft Java Edition launcher for Android. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "fcl-team-foldcraftlauncher",
@@ -1401,7 +1423,9 @@
       "platforms": ["Android", "Minecraft Java Edition"],
       "execution_targets": ["Android", "Touch controls"],
       "maturity": "stable",
-      "notes": "Minecraft Java Edition launcher for Android."
+      "notes": "Minecraft Java Edition launcher for Android. Large upstream repo; allow_api_size_over_guard permits the snapshot and submodules are not fetched to keep it bounded.",
+      "fetch_submodules": false,
+      "allow_api_size_over_guard": true
     },
     {
       "id": "mcpelauncher-mcpelauncher-manifest",
@@ -1829,7 +1853,7 @@
     {
       "id": "farama-arcadelearningenvironment",
       "title": "Arcade Learning Environment",
-      "repo": "Farama-Foundation/ArcadeLearningEnvironment",
+      "repo": "Farama-Foundation/Arcade-Learning-Environment",
       "bucket": "ai-gaming",
       "subdir": "runtime-adapters",
       "kind": "rl_game_environment",
@@ -1872,7 +1896,8 @@
       "platforms": ["Sega Genesis", "NES", "SNES", "Game Boy", "Python"],
       "execution_targets": ["Emulator environment", "Replay/state APIs"],
       "maturity": "legacy",
-      "notes": "Retro game reinforcement learning environments with emulator integration and replay support. Archived upstream but technically useful."
+      "notes": "Retro game reinforcement learning environments with emulator integration and replay support. Archived upstream but technically useful. Upstream submodules are not fetched to keep the snapshot bounded.",
+      "fetch_submodules": false
     },
     {
       "id": "openai-gym",
@@ -1896,12 +1921,14 @@
       "platforms": ["Unity", "Python"],
       "execution_targets": ["RL toolkit", "Unity environments"],
       "maturity": "stable",
-      "notes": "Toolkit for training agents in Unity environments."
+      "notes": "Toolkit for training agents in Unity environments. Large upstream repo; allow_api_size_over_guard permits the snapshot and submodules are not fetched to keep it bounded.",
+      "fetch_submodules": false,
+      "allow_api_size_over_guard": true
     },
     {
       "id": "minerl-minerl",
       "title": "MineRL",
-      "repo": "minerl/minerl",
+      "repo": "minerllabs/minerl",
       "bucket": "ai-gaming",
       "subdir": "runtime-adapters",
       "kind": "rl_game_environment",
@@ -1997,7 +2024,7 @@
     {
       "id": "python-mss-mss",
       "title": "mss (screen capture)",
-      "repo": "python-mss/mss",
+      "repo": "BoboTiG/python-mss",
       "bucket": "ai-gaming",
       "subdir": "game-observation",
       "kind": "screen_capture_library",
@@ -2141,7 +2168,7 @@
     {
       "id": "geckos-io-geckos-io",
       "title": "geckos.io",
-      "repo": "geckos.io/geckos.io",
+      "repo": "geckosio/geckos.io",
       "bucket": "game-engines",
       "subdir": "browser-multiplayer",
       "kind": "multiplayer_framework",
@@ -2184,7 +2211,9 @@
       "platforms": ["PC", "Linux", "Windows", "macOS", "Android", "iOS", "Browser", "WebAssembly"],
       "execution_targets": ["Native", "WebAssembly"],
       "maturity": "stable",
-      "notes": "Open-source game engine with WebAssembly export support. Large repository; imported under the size policy if within budget."
+      "notes": "Open-source game engine with WebAssembly export support. Upstream repo is large; allow_api_size_over_guard permits the snapshot and submodules are not fetched to keep it bounded.",
+      "fetch_submodules": false,
+      "allow_api_size_over_guard": true
     },
     {
       "id": "raysan5-raylib",

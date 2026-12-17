@@ -288,7 +288,21 @@ export async function ensureDir(target) {
 }
 
 export async function removePath(target) {
-  await fs.rm(target, { recursive: true, force: true });
+  if (!target) return;
+  try {
+    await fs.rm(target, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 });
+    return;
+  } catch (firstError) {
+    try {
+      await runCommand('chmod', ['-R', 'u+w', target], { cwd: ROOT, timeoutMs: 120000 });
+    } catch { /* ignore */ }
+    try {
+      await fs.rm(target, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+      return;
+    } catch { /* fall through to rm -rf */ }
+    const fallback = await runCommand('rm', ['-rf', '--', target], { cwd: ROOT, timeoutMs: 300000 });
+    if (fallback.exitCode !== 0) throw firstError;
+  }
 }
 
 export async function removeGitMetadata(rootDir) {
@@ -338,7 +352,8 @@ export const BLOCKED_FILENAMES = new Set([
 export function isBlockedFile(relPath, name, size) {
   const lower = name.toLowerCase();
   if (BLOCKED_FILENAMES.has(lower)) return 'credential_or_key_file';
-  if (/(^|[._-])(bios|firmware|nand|emmc|boot0|boot1|sysnand|prod\.keys|title\.keys)([._-]|$)/i.test(lower)) return 'bios_or_firmware_name';
+  const codeLike = /\.(c|h|cc|cpp|cxx|hpp|hh|cs|rs|go|js|mjs|cjs|ts|tsx|jsx|py|java|kt|kts|lua|gd|swift|m|mm|s|asm|inc|inl|sh|bash|zsh|ps1|bat|cmd|html|htm|css|scss|sass|less|vue|svelte|json|md|txt|cmake|mk|gradle|toml|ya?ml|xml|plist|pem|ini|cfg|properties|glsl|vert|frag|geom|comp|hlsl|wgsl|metal|wat|wast|dart|zig|nim|v|php|rb|pl|pm|r|jl|groovy)$/i.test(lower);
+  if (!codeLike && /(^|[._-])(bios|firmware|nand|emmc|boot0|boot1|sysnand|prod\.keys|title\.keys)([._-]|$)/i.test(lower)) return 'bios_or_firmware_name';
   if (lower.endsWith('.key') && /(prod|title|console|common|switch|ps3|ps4|xbox)/i.test(lower)) return 'encryption_key_file';
   for (const ext of BLOCKED_EXTENSIONS) {
     if (lower.endsWith(ext)) return `blocked_asset_extension:${ext}`;
