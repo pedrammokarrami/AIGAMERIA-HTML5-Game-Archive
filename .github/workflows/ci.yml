@@ -89,3 +89,16 @@ jobs:
             git commit -m "chore: record Playwright verification [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
+
+      - name: Commit diagnostic report after a failed run
+        if: failure() && github.event_name == 'push' && startsWith(github.ref_name, 'mission/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json
+          if git diff --cached --quiet; then
+            echo "No diagnostic report changes to commit."
+          else
+            git commit -m "chore: record failed verification report [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
