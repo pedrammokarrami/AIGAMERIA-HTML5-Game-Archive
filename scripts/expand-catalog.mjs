@@ -507,8 +507,13 @@ const existingTitles = new Set(existingGames.flatMap((game) => [game.title, ...(
 const usedIds = new Set(existingGames.map((game) => game.id));
 const fetchLog = [];
 const allCandidates = [];
+const expansionComplete = existingGames.length >= 1000;
+if (expansionComplete) {
+  fetchLog.push({ platform: 'all', label: 'Expansion threshold reached (1000+ unique games); source fetch skipped to keep runs idempotent', url: null, ok: true, status: null, parsed: 0, unique: 0, skipped_existing: existingGames.length, selected: 0 });
+  console.log(`EXPANSION_SKIPPED existing=${existingGames.length} threshold=1000`);
+}
 
-for (const config of SOURCE_CONFIGS) {
+for (const config of (expansionComplete ? [] : SOURCE_CONFIGS)) {
   const response = await fetchText(config.url);
   if (!response.ok) {
     fetchLog.push({ platform: config.platform, label: config.label, url: config.url, ok: false, status: response.status, error: response.error, parsed: 0, selected: 0 });
@@ -573,7 +578,8 @@ const expansionSummary = {
   generated_at: today,
   baseline_games: 48,
   total_games: allGames.length,
-  added_games: newGames.length,
+  added_games: Math.max(0, allGames.length - 48),
+  expansion_threshold_reached: expansionComplete,
   new_platforms: NEW_PLATFORMS.map((platform) => platform.id),
   new_genres: NEW_GENRES.map((genre) => genre.id),
   new_sources: NEW_SOURCES.map((source) => source.id),

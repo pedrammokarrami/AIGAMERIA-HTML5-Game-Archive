@@ -8,13 +8,13 @@ This repository is designed to be consumed by AIGAMERIA's Game Library without c
 
 ## What is in the archive
 
-- **Expanded catalog: 708 unique games** (the baseline 48 records are preserved, plus 660 discovered from libretro-database metadata). A game with several console releases has multiple `platform_releases`; a game with several browser/emulator routes has multiple `web_ports`, so a route is not counted as a second game.
-- **713 web-port/emulator-route entries** across browser-native titles, source ports, generic emulator routes and research-only console records.
+- **Expanded catalog: 1338 unique games** (the baseline 48 records are preserved, plus 1290 discovered from libretro-database metadata). A game with several console releases has multiple `platform_releases`; a game with several browser/emulator routes has multiple `web_ports`, so a route is not counted as a second game.
+- **1343 web-port/emulator-route entries** across browser-native titles, source ports, generic emulator routes and research-only console records.
 - **47 platforms/consoles**, **31 genres**, **15 emulators**, **26 cores**, and **18 reviewed research sources** (9 with a clear source license at review time).
 - **6 Playwright probes** in the current probe set, plus 1 separate Playwright BYO local-import test. The latest committed run (2026-12-17) passed **7 of 7 Playwright tests** (6/6 probes + 1/1 BYO import test).
-- Current game execution status: **6 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **394 NEEDS_USER_ASSETS**, **20 EXTERNAL_ONLY**, **6 NEEDS_COMPATIBILITY_TEST**, **2 BROKEN**, **1 UNAVAILABLE**, **279 RESEARCH_ONLY**.
-- Current web-port/emulator-route status: **6 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **381 NEEDS_USER_ASSETS**, **21 EXTERNAL_ONLY**, **3 BROKEN**, **8 UNVERIFIED**, **1 UNAVAILABLE**, **280 RESEARCH_ONLY**, **13 NEEDS_ASSETS** (legacy).
-- Graphics type: **96 2D**, **304 3D**, **308 2D/3D** (generated records use a documented platform default; see `graphics_type_source`).
+- Current game execution status: **6 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **744 NEEDS_USER_ASSETS**, **20 EXTERNAL_ONLY**, **6 NEEDS_COMPATIBILITY_TEST**, **2 BROKEN**, **1 UNAVAILABLE**, **559 RESEARCH_ONLY**.
+- Current web-port/emulator-route status: **6 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **731 NEEDS_USER_ASSETS**, **21 EXTERNAL_ONLY**, **3 BROKEN**, **8 UNVERIFIED**, **1 UNAVAILABLE**, **560 RESEARCH_ONLY**, **13 NEEDS_ASSETS** (legacy).
+- Graphics type: **146 2D**, **584 3D**, **608 2D/3D** (generated records use a documented platform default; see `graphics_type_source`).
 - Latest external-link check: **99 URLs checked, 93 OK, 6 non-OK** (3 blocked by the remote site, 3 network errors); no 404/410 dead link was detected in that run.
 - Full expansion report: [`EXPANSION-REPORT.md`](EXPANSION-REPORT.md); console coverage: [`CONSOLE-COVERAGE.md`](CONSOLE-COVERAGE.md); tests: [`TEST-REPORT.md`](TEST-REPORT.md); licenses: [`LICENSE-AUDIT.md`](LICENSE-AUDIT.md).
 - No ROMs, BIOS files, game assets, screenshots of copyrighted games or copied third-party code are stored in this repository.
