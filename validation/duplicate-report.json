@@ -1,0 +1,123 @@
+{
+  "checked_at": "2026-12-17",
+  "checked_at_iso": "2026-12-17T12:21:55.465Z",
+  "games_checked": 48,
+  "summary": {
+    "duplicate_game_candidates": 0,
+    "near_duplicate_game_candidates": 0,
+    "duplicate_web_port_candidates": 0,
+    "shared_launcher_exceptions": 1,
+    "duplicate_game_records_removed": 0,
+    "duplicate_web_port_records_consolidated_under_one_game": 4,
+    "multi_port_games": 4
+  },
+  "duplicate_game_candidates": [],
+  "near_duplicate_candidates": [],
+  "duplicate_web_port_candidates": [],
+  "shared_launcher_exceptions": [
+    {
+      "normalized_url": "https://x8bitrain.github.io/webxash",
+      "games": [
+        "counter-strike-1-6",
+        "half-life"
+      ],
+      "entries": [
+        {
+          "game_id": "half-life",
+          "port_index": 0,
+          "name": "WebXash (Xash3D-FWGS browser build)",
+          "url": "https://x8bitrain.github.io/webXash/"
+        },
+        {
+          "game_id": "counter-strike-1-6",
+          "port_index": 1,
+          "name": "WebXash (browser GoldSrc build)",
+          "url": "https://x8bitrain.github.io/webXash/"
+        }
+      ],
+      "exception": "WebXash is a shared GoldSrc browser launcher that can start both Half-Life and Counter-Strike 1.6; it is not two duplicate games."
+    }
+  ],
+  "multi_port_games": [
+    {
+      "id": "doom",
+      "title": "Doom",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Silent Space Marine multiplayer build",
+          "url": "https://silentspacemarine.com/",
+          "verification_status": "UNVERIFIED"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm-doom source port",
+          "url": null,
+          "verification_status": "NEEDS_ASSETS"
+        }
+      ]
+    },
+    {
+      "id": "counter-strike-1-6",
+      "title": "Counter-Strike 1.6",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "CSJS browser port",
+          "url": "https://csjs.live/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "WebXash (browser GoldSrc build)",
+          "url": "https://x8bitrain.github.io/webXash/",
+          "verification_status": "NEEDS_ASSETS"
+        }
+      ]
+    },
+    {
+      "id": "quake-iii-arena",
+      "title": "Quake III Arena",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Q3JS",
+          "url": "https://q3js.com/",
+          "verification_status": "BROKEN"
+        },
+        {
+          "port_index": 1,
+          "name": "q3.pieter.com",
+          "url": "https://q3.pieter.com/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "the-simpsons-hit-and-run",
+      "title": "The Simpsons: Hit & Run",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "shar-wasm",
+          "url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie",
+          "verification_status": "UNVERIFIED"
+        },
+        {
+          "port_index": 1,
+          "name": "Vheissu Three.js reconstruction",
+          "url": "https://vheissu.github.io/hit-and-run-web/",
+          "verification_status": "NEEDS_ASSETS"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "A game with several web_ports is one entity, not a duplicate. The deduplication script verifies that alternative browser ports are stored inside one game record.",
+    "No duplicate game records were found in the final catalog; duplicate_game_records_removed is therefore 0."
+  ]
+}

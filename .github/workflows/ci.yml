@@ -1,0 +1,104 @@
+name: Catalog validation and Playwright probes
+
+on:
+  push:
+    branches:
+      - main
+      - 'mission/**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Node dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Validate catalog schema and deduplication
+        run: npm run validate
+
+      - name: Validate external links
+        run: npm run validate:links
+
+      - name: Build static catalog API
+        run: npm run build:catalog
+
+      - name: Run real Playwright game probes
+        run: npm test
+
+      - name: Summarize verification and update catalog statuses
+        if: always()
+        run: npm run apply:verification
+
+      - name: Rebuild static catalog API after verification
+        if: always()
+        run: npm run build:catalog
+
+      - name: Add report to GitHub job summary
+        if: always()
+        run: |
+          if [ -f validation/reports/latest-summary.md ]; then
+            cat validation/reports/latest-summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No validation summary file was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload real validation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            validation/reports
+            validation/catalog-validation.json
+            validation/duplicate-report.json
+            validation/broken-links.json
+            test-results
+            playwright-report
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit verification results on a mission branch
+        if: success() && github.event_name == 'push' && startsWith(github.ref_name, 'mission/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/games.json validation api
+          if git diff --cached --quiet; then
+            echo "No verification changes to commit."
+          else
+            git commit -m "chore: record Playwright verification [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Commit diagnostic report after a failed run
+        if: failure() && github.event_name == 'push' && startsWith(github.ref_name, 'mission/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json
+          if git diff --cached --quiet; then
+            echo "No diagnostic report changes to commit."
+          else
+            git commit -m "chore: record failed verification report [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

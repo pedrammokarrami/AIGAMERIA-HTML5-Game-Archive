@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Playwright probes. A probe only changes a web port from UNVERIFIED to classification_on_pass when the real Chromium test passes. Failed probes are never marked PLAYABLE.",
+  "probes": [
+    {
+      "game_id": "a-dark-room", "port_index": 0, "url": "https://adarkroom.doublespeakgames.com/", "classification_on_pass": "PLAYABLE",
+      "surface_selectors": ["canvas", "#game", "#main", "main", ".game", ".game-container"], "surface_min": {"width": 120, "height": 100},
+      "allow_loading_overlay": false,
+      "input": {"click_surface_first": false, "click_text": "light fire", "keys": [], "expect_effect": true},
+      "partial_note": null, "notes": ["The desktop game starts with a dark screen and a light fire action; the probe clicks it and requires a visible state/text change."]
+    },
+    {
+      "game_id": "hextris", "port_index": 0, "url": "https://hextris.io/", "classification_on_pass": "PLAYABLE",
+      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
+      "input": {"click_surface_first": true, "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"], "expect_effect": true},
+      "partial_note": null, "notes": ["Canvas game; probe checks live surface, fatal errors, loading overlay and response to key input."]
+    },
+    {
+      "game_id": "astray", "port_index": 0, "url": "https://wwwtyro.github.io/Astray/", "classification_on_pass": "PLAYABLE",
+      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
+      "input": {"click_surface_first": true, "keys": ["ArrowUp", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyD"], "expect_effect": true},
+      "partial_note": null, "notes": ["WebGL maze game; the click focuses/enters the canvas for the keyboard probe."]
+    },
+    {
+      "game_id": "chrome-dino", "port_index": 0, "url": "https://chromedino.com/", "classification_on_pass": "PLAYABLE",
+      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
+      "input": {"click_surface_first": true, "keys": ["Space", "ArrowUp"], "expect_effect": true},
+      "partial_note": null, "notes": ["Extracted T-Rex Runner port; keyboard input starts/advances the run. The visual check retries while the first frame renders."]
+    },
+    {
+      "game_id": "battle-city", "port_index": 0, "url": "https://battle-city.berrry.app/", "classification_on_pass": "PLAYABLE",
+      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
+      "input": {"click_surface_first": true, "keys": ["Enter", "ArrowUp", "ArrowLeft", "ArrowRight", "Space"], "expect_effect": true},
+      "partial_note": null, "notes": ["Browser reimplementation; the probe dispatches real keyboard input and requires a changing game surface."]
+    },
+    {
+      "game_id": "river-raid", "port_index": 0, "url": "https://plicerin.github.io/riverraid-rom-port/", "classification_on_pass": "PLAYABLE",
+      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
+      "input": {"click_surface_first": true, "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"], "expect_effect": true},
+      "partial_note": null, "notes": ["Atari 2600 browser port; the probe checks the canvas and real keyboard input."]
+    }
+  ]
+}

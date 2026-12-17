@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "generated_from": [
+    "catalog/games.json",
+    "catalog/platforms.json",
+    "catalog/genres.json",
+    "catalog/sources.json"
+  ],
+  "endpoints": {
+    "all_games": "api/v1/games.json",
+    "playable_games": "api/v1/playable-games.json",
+    "platforms": "api/v1/platforms.json",
+    "platform_games": "api/v1/platforms/{platform-id}.json",
+    "genres": "api/v1/genres.json",
+    "sources": "api/v1/sources.json",
+    "search_index": "api/v1/search-index.json",
+    "stats": "api/v1/stats.json"
+  },
+  "filters": {
+    "name": "title, aliases",
+    "year": "original_release_year, web_ports[].web_port_release_year, platform_releases[].release_year",
+    "genre": "genre[]",
+    "verification_status": "web_ports[].verification_status",
+    "technology": "web_ports[].technology[]",
+    "license": "web_ports[].license, legal_status",
+    "platform": "original_platform, platform_releases[].platform"
+  },
+  "notes": [
+    "The static API is independent of any emulator. AIGAMERIA may fetch these files directly from GitHub or GitHub Pages.",
+    "Only web ports with verification_status PLAYABLE have passed an automated Playwright probe. UNVERIFIED entries are explicitly not playable claims."
+  ]
+}

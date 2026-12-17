@@ -1,0 +1,21 @@
+{
+  "name": "aigameria-html5-game-archive",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Structured, verified catalog of browser-runnable games for AIGAMERIA.",
+  "license": "MIT",
+  "scripts": {
+    "discover": "node scripts/discover-sources.mjs",
+    "validate": "node scripts/validate-games.mjs && node scripts/deduplicate.mjs",
+    "validate:links": "node scripts/validate-links.mjs",
+    "build:catalog": "node scripts/build-catalog.mjs",
+    "test": "playwright test",
+    "verify": "npm run validate && npm run test",
+    "apply:verification": "node scripts/apply-verification.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "pngjs": "^7.0.0"
+  }
+}

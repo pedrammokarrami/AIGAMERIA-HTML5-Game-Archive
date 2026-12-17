@@ -1,0 +1,172 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { readJson, writeJson, ROOT } from './lib.mjs';
+import { computeMetrics, VERIFICATION_STATUSES, LEGAL_STATUSES } from './catalog-metrics.mjs';
+
+const [gamesData, platformsData, genresData, sourcesData] = await Promise.all([
+  readJson('catalog/games.json'),
+  readJson('catalog/platforms.json'),
+  readJson('catalog/genres.json'),
+  readJson('catalog/sources.json')
+]);
+
+const games = gamesData.games;
+const platforms = platformsData.platforms;
+const genres = genresData.genres;
+const sources = sourcesData.sources;
+const metrics = computeMetrics({ games, platforms, sources });
+
+const statusDescriptions = {
+  PLAYABLE: 'Real Chromium/Playwright probe passed: game surface visible, no fatal page error, non-blank surface, loading overlay cleared, and input effect observed (or documented DOM input effect).',
+  PARTIALLY_PLAYABLE: 'Real probe passed the limited checks recorded in the probe; the probe notes state what was not verified.',
+  EXTERNAL_ONLY: 'Playable on the source website; this archive links to that page and did not copy the game.',
+  NEEDS_ASSETS: 'The web build requires external game files/assets that are not included in this archive.',
+  BROKEN: 'A real test attempted the page and failed; see known_issues/test_report.',
+  UNVERIFIED: 'Identified from a source, but no independent Playwright verification has passed yet.',
+  UNAVAILABLE: 'The source or launch page is unavailable.'
+};
+const statusLegend = Object.fromEntries(VERIFICATION_STATUSES.map((status) => [status, statusDescriptions[status]]));
+
+const platformStats = platforms.map((platform) => ({
+  ...platform,
+  stats: metrics.platforms.stats[platform.id]
+}));
+
+const publicGames = games;
+const searchIndex = games.map((game) => ({
+  id: game.id,
+  title: game.title,
+  aliases: game.aliases,
+  developer: game.developer,
+  original_release_year: game.original_release_year,
+  platforms: [...new Set([game.original_platform, ...game.platform_releases.map((release) => release.platform)])],
+  genres: game.genre,
+  web_port_statuses: game.web_ports.map((port) => port.verification_status),
+  best_status: game.web_ports.map((port) => port.verification_status).sort((a, b) => {
+    const order = ['PLAYABLE', 'PARTIALLY_PLAYABLE', 'NEEDS_ASSETS', 'EXTERNAL_ONLY', 'UNVERIFIED', 'UNAVAILABLE', 'BROKEN'];
+    return order.indexOf(a) - order.indexOf(b);
+  })[0],
+  launch_urls: game.web_ports.map((port) => port.launch_url).filter(Boolean),
+  legal_status: game.legal_status
+}));
+
+function relatedGamesForPlatform(platformId) {
+  return games
+    .filter((game) => game.original_platform === platformId || game.platform_releases.some((release) => release.platform === platformId))
+    .slice()
+    .sort((a, b) => a.title.localeCompare(b.title));
+}
+
+const playableGames = games.filter((game) =>
+  game.web_ports.some((port) => ['PLAYABLE', 'PARTIALLY_PLAYABLE'].includes(port.verification_status))
+);
+
+const apiRoot = 'api/v1';
+
+await writeJson(`${apiRoot}/index.json`, {
+  schema_version: '1.0.0',
+  generated_from: ['catalog/games.json', 'catalog/platforms.json', 'catalog/genres.json', 'catalog/sources.json'],
+  endpoints: {
+    all_games: 'api/v1/games.json',
+    playable_games: 'api/v1/playable-games.json',
+    platforms: 'api/v1/platforms.json',
+    platform_games: 'api/v1/platforms/{platform-id}.json',
+    genres: 'api/v1/genres.json',
+    sources: 'api/v1/sources.json',
+    search_index: 'api/v1/search-index.json',
+    stats: 'api/v1/stats.json'
+  },
+  filters: {
+    name: 'title, aliases',
+    year: 'original_release_year, web_ports[].web_port_release_year, platform_releases[].release_year',
+    genre: 'genre[]',
+    verification_status: 'web_ports[].verification_status',
+    technology: 'web_ports[].technology[]',
+    license: 'web_ports[].license, legal_status',
+    platform: 'original_platform, platform_releases[].platform'
+  },
+  notes: [
+    'The static API is independent of any emulator. AIGAMERIA may fetch these files directly from GitHub or GitHub Pages.',
+    'Only web ports with verification_status PLAYABLE have passed an automated Playwright probe. UNVERIFIED entries are explicitly not playable claims.'
+  ]
+});
+
+await writeJson(`${apiRoot}/games.json`, {
+  schema_version: '1.0.0',
+  source_file: 'catalog/games.json',
+  count: publicGames.length,
+  status_legend: statusLegend,
+  legal_status_legend: {
+    OPEN_LICENSE: 'The game or its web port has a clear open license covering the cataloged game code; see each web port license and notes.',
+    PARTIAL_OPEN_LICENSE: 'Some components (for example the engine or port code) are open, while original game assets/names remain under separate rights; see notes.',
+    UNVERIFIED: 'The rights status was not clearly established in this review.'
+  },
+  games: publicGames
+});
+
+await writeJson(`${apiRoot}/playable-games.json`, {
+  schema_version: '1.0.0',
+  source_file: 'catalog/games.json',
+  included_statuses: ['PLAYABLE', 'PARTIALLY_PLAYABLE'],
+  count: playableGames.length,
+  note: 'This file only contains games with a web port that passed a real Playwright probe (PLAYABLE) or the limited checks documented for PARTIALLY_PLAYABLE. UNVERIFIED, EXTERNAL_ONLY and NEEDS_ASSETS entries are excluded.',
+  games: playableGames
+});
+
+await writeJson(`${apiRoot}/platforms.json`, {
+  schema_version: '1.0.0',
+  source_file: 'catalog/platforms.json',
+  count: platformStats.length,
+  platforms: platformStats
+});
+
+await writeJson(`${apiRoot}/genres.json`, {
+  schema_version: '1.0.0',
+  count: genres.length,
+  genres: genres.map((genre) => ({ ...genre, game_count: metrics.genres.counts[genre.id] || 0 }))
+});
+
+await writeJson(`${apiRoot}/sources.json`, {
+  schema_version: '1.0.0',
+  source_file: 'catalog/sources.json',
+  count: sources.length,
+  license_summary: metrics.sources,
+  sources
+});
+
+await writeJson(`${apiRoot}/search-index.json`, {
+  schema_version: '1.0.0',
+  count: searchIndex.length,
+  entries: searchIndex
+});
+
+await writeJson(`${apiRoot}/stats.json`, {
+  schema_version: '1.0.0',
+  computed_from: ['catalog/games.json', 'catalog/platforms.json', 'catalog/sources.json', 'catalog/genres.json'],
+  metrics,
+  status_legend: statusLegend
+});
+
+const platformApiDir = path.join(ROOT, 'api/v1/platforms');
+await fs.rm(platformApiDir, { recursive: true, force: true });
+await fs.mkdir(platformApiDir, { recursive: true });
+for (const platform of platformStats) {
+  const relatedGames = relatedGamesForPlatform(platform.id);
+  await writeJson(`${apiRoot}/platforms/${platform.id}.json`, {
+    schema_version: '1.0.0',
+    platform,
+    count: relatedGames.length,
+    browser_playable_games: relatedGames.filter((game) => game.web_ports.some((port) => port.verification_status === 'PLAYABLE')).map((game) => game.id),
+    browser_partial_games: relatedGames.filter((game) => game.web_ports.some((port) => port.verification_status === 'PARTIALLY_PLAYABLE')).map((game) => game.id),
+    games: relatedGames
+  });
+}
+
+console.log(JSON.stringify({
+  games: metrics.games.total,
+  web_ports: metrics.web_ports.total,
+  playable_web_ports: metrics.web_ports.playable,
+  partially_playable_web_ports: metrics.web_ports.partially_playable,
+  platform_files: platformStats.length,
+  api_root: apiRoot
+}, null, 2));
