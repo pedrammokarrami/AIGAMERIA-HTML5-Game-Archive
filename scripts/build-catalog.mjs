@@ -411,7 +411,8 @@ for (const route of emulatorRoutes) {
 }
 
 const userFileRoutes = portsFlat.filter((port) =>
-  port.asset_requirements.length > 0 ||
+  port.emulator_id ||
+  port.core_id ||
   ['NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'PLAYABLE_WITH_USER_FILES'].includes(port.verification_status)
 );
 const userFileRequirements = {
@@ -419,7 +420,7 @@ const userFileRequirements = {
   generated_from: ['catalog/games.json', 'catalog/platforms.json', 'catalog/emulators.json', 'catalog/cores.json'],
   count: userFileRoutes.length,
   classified_playable_with_user_files: userFileRoutes.filter((route) => route.playability_class === 'PLAYABLE_WITH_USER_FILES').length,
-  note: 'Every route listed here requires user-supplied legal game files or BIOS. A route is not PLAYABLE_WITH_USER_FILES until a real Playwright run with those files passes; generic emulator routes remain NEEDS_COMPATIBILITY_TEST. No ROM, ISO or BIOS is bundled.',
+  note: 'Every route listed here requires user-supplied legal game files or BIOS. Research-only metadata entries without an emulator/core route are excluded. A route is not PLAYABLE_WITH_USER_FILES until a real Playwright run with those files passes; generic emulator routes remain NEEDS_COMPATIBILITY_TEST. No ROM, ISO or BIOS is bundled.',
   platforms: Object.fromEntries([...new Set(userFileRoutes.map((route) => route.platform))].sort().map((platform) => {
     const routes = userFileRoutes.filter((route) => route.platform === platform);
     return [platform, {

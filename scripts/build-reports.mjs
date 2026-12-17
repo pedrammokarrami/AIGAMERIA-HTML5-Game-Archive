@@ -97,7 +97,8 @@ const coreRouteCounts = {};
 const emulatorPlayableWithUserFilesCounts = {};
 const corePlayableWithUserFilesCounts = {};
 const userFileRoutes = allPorts.filter(({ port }) => (
-  (port.asset_requirements || []).length > 0 ||
+  port.emulator_id ||
+  port.core_id ||
   ['NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'PLAYABLE_WITH_USER_FILES'].includes(port.verification_status)
 ));
 for (const { port } of allPorts) {
