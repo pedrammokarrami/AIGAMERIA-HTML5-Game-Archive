@@ -1,0 +1,733 @@
+{
+  "schema_version": "1.0.0",
+  "source_file": "catalog/emulators.json",
+  "count": 15,
+  "license_summary": {
+    "total": 15,
+    "clear_license": 13,
+    "unclear_license": 2,
+    "browser_wasm": 15
+  },
+  "emulators": [
+    {
+      "id": "emulatorjs",
+      "name": "EmulatorJS",
+      "homepage": "https://emulatorjs.org/",
+      "repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "license": "GPL-3.0",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported GPL-3.0 for EmulatorJS/EmulatorJS.",
+      "kind": "browser_frontend",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "WebAssembly-capable desktop browsers; cross-browser behavior is not individually tested"
+      ],
+      "technology": [
+        "WebAssembly",
+        "JavaScript",
+        "RetroArch"
+      ],
+      "core_ids": [
+        "fceumm",
+        "nestopia",
+        "snes9x",
+        "gambatte",
+        "mgba",
+        "melonds",
+        "desmume",
+        "mupen64plus-next",
+        "pcsx-rearmed",
+        "mednafen-saturn",
+        "fbneo",
+        "mame",
+        "stella",
+        "prosystem",
+        "handy",
+        "virtualjaguar",
+        "genesis-plus-gx",
+        "picodrive",
+        "mednafen-pce"
+      ],
+      "supported_platforms": [
+        "nes",
+        "snes",
+        "game-boy",
+        "game-boy-color",
+        "game-boy-advance",
+        "nintendo-ds",
+        "nintendo-64",
+        "playstation",
+        "sega-saturn",
+        "sega-cd",
+        "mega-drive",
+        "master-system",
+        "game-gear",
+        "atari-2600",
+        "atari-7800",
+        "atari-lynx",
+        "atari-jaguar",
+        "arcade",
+        "neo-geo",
+        "pc-engine"
+      ],
+      "file_formats": [
+        "depends on the selected core; see cores.json",
+        "zip archives must be extracted when a core cannot read them directly"
+      ],
+      "bios_requirements": [
+        "Core/game dependent; see cores.json"
+      ],
+      "controller_support": [
+        "keyboard",
+        "gamepad"
+      ],
+      "save_state_support": "core dependent; not individually tested",
+      "known_limitations": [
+        "Frontend is not a game source and does not supply ROMs/BIOS.",
+        "Performance and compatibility vary by core, device and browser."
+      ],
+      "build_instructions": "See repository README; use the published frontend or build from source under GPL-3.0.",
+      "verified_status": "RESEARCH_VERIFIED_FRONTEND; no bulk per-game compatibility claim",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "webretro",
+      "name": "WebRetro (BinBashBanana)",
+      "homepage": "https://binbashbanana.github.io/webretro/",
+      "repository": "https://github.com/BinBashBanana/webretro",
+      "license": "MIT",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported MIT for BinBashBanana/webretro.",
+      "kind": "browser_frontend",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "WebAssembly-capable browsers; not individually tested"
+      ],
+      "technology": [
+        "WebAssembly",
+        "JavaScript",
+        "WebGL"
+      ],
+      "core_ids": [
+        "fceumm",
+        "snes9x",
+        "gambatte",
+        "mgba",
+        "melonds",
+        "mupen64plus-next",
+        "pcsx-rearmed"
+      ],
+      "supported_platforms": [
+        "nes",
+        "snes",
+        "game-boy",
+        "game-boy-color",
+        "game-boy-advance",
+        "nintendo-ds",
+        "nintendo-64",
+        "playstation"
+      ],
+      "file_formats": [
+        "depends on core"
+      ],
+      "bios_requirements": [
+        "core/game dependent; user supplies legal files"
+      ],
+      "controller_support": [
+        "keyboard",
+        "gamepad"
+      ],
+      "save_state_support": "core dependent",
+      "known_limitations": [
+        "No game data bundled.",
+        "WebRetro is a front-end, not a legal ROM source."
+      ],
+      "build_instructions": "See repository README.",
+      "verified_status": "RESEARCH_VERIFIED_FRONTEND",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "nostalgist",
+      "name": "Nostalgist.js",
+      "homepage": "https://nostalgist.js.org/",
+      "repository": "https://github.com/arianrhodsandlot/nostalgist",
+      "license": "MIT",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported MIT for arianrhodsandlot/nostalgist.",
+      "kind": "browser_library",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Modern browsers with WebAssembly; host page must provide its own UI"
+      ],
+      "technology": [
+        "TypeScript",
+        "WebAssembly",
+        "RetroArch"
+      ],
+      "core_ids": [
+        "fceumm",
+        "snes9x",
+        "gambatte",
+        "mgba",
+        "genesis-plus-gx",
+        "stella"
+      ],
+      "supported_platforms": [
+        "nes",
+        "snes",
+        "game-boy",
+        "game-boy-color",
+        "game-boy-advance",
+        "mega-drive",
+        "atari-2600"
+      ],
+      "file_formats": [
+        "depends on core"
+      ],
+      "bios_requirements": [
+        "Mostly not required for the listed cores; check each core"
+      ],
+      "controller_support": [
+        "keyboard",
+        "gamepad"
+      ],
+      "save_state_support": "library/core dependent",
+      "known_limitations": [
+        "Library only; no game content."
+      ],
+      "build_instructions": "Install the library and mount it in a host page.",
+      "verified_status": "RESEARCH_VERIFIED_LIBRARY",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "webrcade",
+      "name": "webЯcade",
+      "homepage": "https://www.webrcade.com/",
+      "repository": "https://github.com/webrcade/webrcade",
+      "license": "Apache-2.0",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported Apache-2.0 for webrcade/webrcade.",
+      "kind": "browser_frontend",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Progressive web app in modern browsers"
+      ],
+      "technology": [
+        "JavaScript",
+        "WebAssembly",
+        "Progressive Web App"
+      ],
+      "core_ids": [
+        "fceumm",
+        "snes9x",
+        "gambatte",
+        "mgba",
+        "genesis-plus-gx",
+        "pcsx-rearmed",
+        "mednafen-saturn"
+      ],
+      "supported_platforms": [
+        "nes",
+        "snes",
+        "game-boy",
+        "game-boy-color",
+        "game-boy-advance",
+        "mega-drive",
+        "playstation",
+        "sega-saturn"
+      ],
+      "file_formats": [
+        "feed-defined; depends on core"
+      ],
+      "bios_requirements": [
+        "feed/core dependent; user supplies legal files"
+      ],
+      "controller_support": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "save_state_support": "core dependent",
+      "known_limitations": [
+        "Feed-driven; no bundled ROM rights."
+      ],
+      "build_instructions": "See project README.",
+      "verified_status": "RESEARCH_VERIFIED_FRONTEND",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "retroarch-web",
+      "name": "RetroArch Web Player",
+      "homepage": "https://web.libretro.com/",
+      "repository": "https://github.com/libretro/RetroArch",
+      "license": "GPL-3.0",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported GPL-3.0 for libretro/RetroArch.",
+      "kind": "browser_frontend",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "WebAssembly-capable browsers; SharedArrayBuffer may need COOP/COEP"
+      ],
+      "technology": [
+        "WebAssembly",
+        "Emscripten",
+        "libretro"
+      ],
+      "core_ids": [
+        "fceumm",
+        "nestopia",
+        "snes9x",
+        "gambatte",
+        "mgba",
+        "melonds",
+        "desmume",
+        "mupen64plus-next",
+        "pcsx-rearmed",
+        "mednafen-saturn",
+        "fbneo",
+        "mame",
+        "stella",
+        "prosystem",
+        "handy",
+        "virtualjaguar",
+        "genesis-plus-gx",
+        "picodrive",
+        "mednafen-pce"
+      ],
+      "supported_platforms": [
+        "nes",
+        "snes",
+        "game-boy",
+        "game-boy-color",
+        "game-boy-advance",
+        "nintendo-ds",
+        "nintendo-64",
+        "playstation",
+        "sega-saturn",
+        "sega-cd",
+        "mega-drive",
+        "master-system",
+        "game-gear",
+        "atari-2600",
+        "atari-7800",
+        "atari-lynx",
+        "atari-jaguar",
+        "arcade",
+        "neo-geo",
+        "pc-engine"
+      ],
+      "file_formats": [
+        "core dependent"
+      ],
+      "bios_requirements": [
+        "core dependent; user supplies legal files"
+      ],
+      "controller_support": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "save_state_support": "core dependent",
+      "known_limitations": [
+        "No ROM/BIOS content.",
+        "SharedArrayBuffer and COOP/COEP requirements depend on the deployment."
+      ],
+      "build_instructions": "See RetroArch web player build documentation.",
+      "verified_status": "RESEARCH_VERIFIED_FRONTEND",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "js-dos",
+      "name": "js-dos",
+      "homepage": "https://js-dos.com/",
+      "repository": "https://github.com/caiiiycuk/js-dos",
+      "license": null,
+      "license_status": "UNCLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported no detected license for caiiiycuk/js-dos.",
+      "kind": "browser_frontend",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Modern browsers; WASM"
+      ],
+      "technology": [
+        "WebAssembly",
+        "JavaScript",
+        "WebGL"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "ms-dos"
+      ],
+      "file_formats": [
+        "dos bundles/disk images; see js-dos docs"
+      ],
+      "bios_requirements": [
+        "DOS/Win9x system images depend on the bundle"
+      ],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_state_support": "supported by js-dos player features",
+      "known_limitations": [
+        "License of js-dos itself is unclear in this review; not used as a redistributed dependency."
+      ],
+      "build_instructions": "Do not redistribute until the js-dos license is clarified.",
+      "verified_status": "LICENSE_UNCLEAR",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "v86",
+      "name": "v86",
+      "homepage": "https://copy.sh/v86/",
+      "repository": "https://github.com/copy/v86",
+      "license": "BSD-2-Clause",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported BSD-2-Clause for copy/v86.",
+      "kind": "browser_emulator",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Modern WebAssembly browsers"
+      ],
+      "technology": [
+        "WebAssembly",
+        "JavaScript"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "ms-dos",
+        "windows-classic"
+      ],
+      "file_formats": [
+        "x86 disk images; not console ROM formats"
+      ],
+      "bios_requirements": [
+        "User-provided OS images; not a console BIOS source"
+      ],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_state_support": "emulator state features; see project",
+      "known_limitations": [
+        "Not a console emulator; not used as a console game route."
+      ],
+      "build_instructions": "See project README.",
+      "verified_status": "RESEARCH_VERIFIED_EMULATOR",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "openlara",
+      "name": "OpenLara",
+      "homepage": "http://xproger.info/projects/OpenLara/",
+      "repository": "https://github.com/XProger/OpenLara",
+      "license": "BSD-2-Clause",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported BSD-2-Clause for XProger/OpenLara.",
+      "kind": "game_engine",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "WebGL-capable browsers"
+      ],
+      "technology": [
+        "WebGL",
+        "JavaScript",
+        "C++/Emscripten"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "playstation"
+      ],
+      "file_formats": [
+        "Tomb Raider engine data; demo build"
+      ],
+      "bios_requirements": [
+        "No generic BIOS; original Tomb Raider assets are proprietary"
+      ],
+      "controller_support": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "save_state_support": "engine dependent",
+      "known_limitations": [
+        "Engine license does not relicense Tomb Raider assets; the archive probe saw a blank canvas in headless Chromium."
+      ],
+      "build_instructions": "See project README.",
+      "verified_status": "ENGINE_ONLY",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "psp-web-recomp",
+      "name": "PSP Web Recomp",
+      "homepage": "https://github.com/snuri00/psp-web-recomp",
+      "repository": "https://github.com/snuri00/psp-web-recomp",
+      "license": "MIT",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported MIT for snuri00/psp-web-recomp.",
+      "kind": "static_recompilation_framework",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "WebAssembly + WebGL2 browsers"
+      ],
+      "technology": [
+        "WebAssembly",
+        "WebGL2",
+        "Emscripten"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "psp"
+      ],
+      "file_formats": [
+        "user-supplied PSP game files (ISO/ELF) after building a game-specific port"
+      ],
+      "bios_requirements": [
+        "HLE kernel; game files still required"
+      ],
+      "controller_support": [
+        "keyboard",
+        "gamepad"
+      ],
+      "save_state_support": "not verified",
+      "known_limitations": [
+        "Not a generic drop-in PSP emulator; a per-game port must be built. Not a bulk PSP compatibility claim."
+      ],
+      "build_instructions": "See repository README and 'port a game of your own' section.",
+      "verified_status": "FRAMEWORK_RESEARCH_ONLY",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "webstationx",
+      "name": "WebstationX",
+      "homepage": "https://github.com/ultimatejeeves/WebstationX",
+      "repository": "https://github.com/ultimatejeeves/WebstationX",
+      "license": "MIT",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported MIT for ultimatejeeves/WebstationX.",
+      "kind": "experimental_browser_emulator",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Not independently tested"
+      ],
+      "technology": [
+        "TypeScript",
+        "WebAssembly (claimed PSX/PS2 support; not verified)"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "playstation",
+        "playstation-2"
+      ],
+      "file_formats": [
+        "not verified"
+      ],
+      "bios_requirements": [
+        "not verified"
+      ],
+      "controller_support": [
+        "not verified"
+      ],
+      "save_state_support": "not verified",
+      "known_limitations": [
+        "README describes a web-based PSX/PS2 console emulator, but this review did not verify PS2 execution; treated as experimental research only."
+      ],
+      "build_instructions": "See repository; do not present as a confirmed PS2 browser emulator.",
+      "verified_status": "EXPERIMENTAL_RESEARCH_ONLY",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "rs1emulator",
+      "name": "RS1Emulator",
+      "homepage": "https://github.com/CodingChar/RS1Emulator",
+      "repository": "https://github.com/CodingChar/RS1Emulator",
+      "license": "MIT",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported MIT for CodingChar/RS1Emulator.",
+      "kind": "experimental_browser_emulator",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Not independently tested"
+      ],
+      "technology": [
+        "Rust",
+        "WebAssembly"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "playstation"
+      ],
+      "file_formats": [
+        "not verified"
+      ],
+      "bios_requirements": [
+        "not verified"
+      ],
+      "controller_support": [
+        "not verified"
+      ],
+      "save_state_support": "not verified",
+      "known_limitations": [
+        "README describes a PlayStation 1 emulator written in Rust and compiled to WebAssembly; this review did not test it and does not claim per-game compatibility."
+      ],
+      "build_instructions": "See repository README.",
+      "verified_status": "EXPERIMENTAL_RESEARCH_ONLY",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "ps1-web-emulator",
+      "name": "PS1 Web Emulator (Mpcsj)",
+      "homepage": "https://github.com/Mpcsj/ps1-web-emulator",
+      "repository": "https://github.com/Mpcsj/ps1-web-emulator",
+      "license": "MIT",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported MIT for Mpcsj/ps1-web-emulator.",
+      "kind": "experimental_browser_emulator",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Not independently tested"
+      ],
+      "technology": [
+        "WebAssembly (browser emulator; details not verified)"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "playstation"
+      ],
+      "file_formats": [
+        "not verified"
+      ],
+      "bios_requirements": [
+        "not verified"
+      ],
+      "controller_support": [
+        "not verified"
+      ],
+      "save_state_support": "not verified",
+      "known_limitations": [
+        "Repository describes a browser emulator for PlayStation 1 games; this review did not run it and does not claim compatibility."
+      ],
+      "build_instructions": "See repository README.",
+      "verified_status": "EXPERIMENTAL_RESEARCH_ONLY",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "ps2-web",
+      "name": "PS2 Web (Play! in WebAssembly)",
+      "homepage": "https://github.com/brayanspagnol/ps2-web",
+      "repository": "https://github.com/brayanspagnol/ps2-web",
+      "license": "BSD-2-Clause",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported BSD-2-Clause for brayanspagnol/ps2-web.",
+      "kind": "experimental_browser_emulator",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Not independently tested"
+      ],
+      "technology": [
+        "WebAssembly",
+        "Play! emulator",
+        "WebGPU/3D launcher (claimed)"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "playstation-2"
+      ],
+      "file_formats": [
+        "not verified"
+      ],
+      "bios_requirements": [
+        "not verified"
+      ],
+      "controller_support": [
+        "not verified"
+      ],
+      "save_state_support": "not verified",
+      "known_limitations": [
+        "README describes PS2 games in the browser with a 3D launcher and Play! emulator in WebAssembly; this review did not verify execution, performance or compatibility."
+      ],
+      "build_instructions": "See repository README; do not present as a proven PS2 browser emulator.",
+      "verified_status": "EXPERIMENTAL_RESEARCH_ONLY",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "ps2web",
+      "name": "PS2Web (alvaro-zamorano)",
+      "homepage": "https://github.com/alvaro-zamorano/ps2web",
+      "repository": "https://github.com/alvaro-zamorano/ps2web",
+      "license": null,
+      "license_status": "UNCLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported no detected license for alvaro-zamorano/ps2web.",
+      "kind": "experimental_browser_emulator",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Requires SharedArrayBuffer / COOP-COEP for threads; not tested"
+      ],
+      "technology": [
+        "WebAssembly",
+        "JIT-to-WASM",
+        "SIMD",
+        "WebGPU",
+        "OPFS"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "playstation-2"
+      ],
+      "file_formats": [
+        "not verified"
+      ],
+      "bios_requirements": [
+        "not verified"
+      ],
+      "controller_support": [
+        "not verified"
+      ],
+      "save_state_support": "OPFS persistence claimed; not tested",
+      "known_limitations": [
+        "Repository claims a PlayStation 2 browser emulator with JIT-to-WASM, SharedArrayBuffer threads, SIMD, WebGPU rendering and OPFS persistence; no detected license and no independent execution test."
+      ],
+      "build_instructions": "See repository; verify license before any redistribution or hosted integration.",
+      "verified_status": "EXPERIMENTAL_RESEARCH_ONLY",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "tabstationtoo",
+      "name": "TabStationToo",
+      "homepage": "https://github.com/TabStationToo/TabStationToo",
+      "repository": "https://github.com/TabStationToo/TabStationToo",
+      "license": "GPL-3.0",
+      "license_status": "CLEAR",
+      "license_evidence": "GitHub API research on 2026-12-17 reported GPL-3.0 for TabStationToo/TabStationToo.",
+      "kind": "experimental_browser_emulator",
+      "browser_wasm": true,
+      "supported_browsers": [
+        "Not independently tested; SharedArrayBuffer may be required"
+      ],
+      "technology": [
+        "WebAssembly",
+        "PCSX2 compiled to WebAssembly"
+      ],
+      "core_ids": [],
+      "supported_platforms": [
+        "playstation-2"
+      ],
+      "file_formats": [
+        "not verified"
+      ],
+      "bios_requirements": [
+        "PS2 BIOS may be required; not verified"
+      ],
+      "controller_support": [
+        "not verified"
+      ],
+      "save_state_support": "not verified",
+      "known_limitations": [
+        "Repository describes PS2 emulation in the browser with PCSX2 compiled to WebAssembly; this review did not run it or claim game compatibility."
+      ],
+      "build_instructions": "See repository README.",
+      "verified_status": "EXPERIMENTAL_RESEARCH_ONLY",
+      "last_verified": "2026-12-17"
+    }
+  ]
+}

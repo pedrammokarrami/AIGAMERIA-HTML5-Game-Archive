@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - 'mission/**'
+      - 'feature/**'
   pull_request:
     branches:
       - main
@@ -33,6 +34,18 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
 
+      - name: Expand catalog from libretro-database sources
+        if: github.event_name == 'push' && startsWith(github.ref_name, 'feature/')
+        run: |
+          npm run expand
+          npm run research
+
+      - name: Ensure legal BYO test fixtures
+        run: npm run fixtures
+
+      - name: Apply verified repository licenses
+        run: npm run apply:research
+
       - name: Validate catalog schema and deduplication
         run: npm run validate
 
@@ -53,6 +66,10 @@ jobs:
         if: always()
         run: npm run build:catalog
 
+      - name: Build research and audit reports
+        if: always()
+        run: npm run build:reports
+
       - name: Add report to GitHub job summary
         if: always()
         run: |
@@ -72,8 +89,19 @@ jobs:
             validation/catalog-validation.json
             validation/duplicate-report.json
             validation/broken-links.json
+            validation/source-verification.json
+            validation/expansion-summary.json
             test-results
             playwright-report
+            EXPANSION-REPORT.md
+            CONSOLE-COVERAGE.md
+            EMULATOR-REGISTRY.md
+            COMPATIBILITY-REPORT.md
+            SOURCE-RESEARCH.md
+            LICENSE-AUDIT.md
+            DUPLICATE-REPORT.md
+            TEST-REPORT.md
+            UNSUPPORTED-PLATFORMS.md
           if-no-files-found: ignore
           retention-days: 30
 
@@ -91,14 +119,27 @@ jobs:
           fi
 
       - name: Commit diagnostic report after a failed run
-        if: failure() && github.event_name == 'push' && startsWith(github.ref_name, 'mission/')
+        if: failure() && github.event_name == 'push' && (startsWith(github.ref_name, 'mission/') || startsWith(github.ref_name, 'feature/'))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json
+          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json validation/source-verification.json validation/expansion-summary.json
           if git diff --cached --quiet; then
             echo "No diagnostic report changes to commit."
           else
             git commit -m "chore: record failed verification report [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Commit expansion results on a feature branch
+        if: success() && github.event_name == 'push' && startsWith(github.ref_name, 'feature/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No expansion changes to commit."
+          else
+            git commit -m "chore: expand universal console archive [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

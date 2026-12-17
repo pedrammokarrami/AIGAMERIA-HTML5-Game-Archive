@@ -18,6 +18,8 @@
       "id": "browser-html5",
       "name": "Browser (HTML5) Native",
       "family": "PC & Browser Native",
+      "manufacturer": "Web platform",
+      "generation": "Web",
       "release_year": 2014,
       "browser_track": "browser_candidate",
       "game_count": 8,
@@ -25,7 +27,20 @@
       "browser_playable_games": 4,
       "browser_playable_web_ports": 4,
       "browser_partial_games": 0,
-      "browser_partial_web_ports": 0
+      "browser_partial_web_ports": 0,
+      "needs_user_assets_games": 0,
+      "external_only_games": 0,
+      "research_only_games": 0,
+      "execution_status": {
+        "PLAYABLE": 4,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_USER_ASSETS": 0,
+        "EXTERNAL_ONLY": 0,
+        "NEEDS_COMPATIBILITY_TEST": 2,
+        "BROKEN": 1,
+        "UNAVAILABLE": 1,
+        "RESEARCH_ONLY": 0
+      }
     }
   },
   "count": 8,
@@ -101,7 +116,50 @@
       "legal_status": "OPEN_LICENSE",
       "notes": [
         "GitHub API on 2026-12-17 reports MIT."
-      ]
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "emulator_requirements": [
+        {
+          "name": "Official web build",
+          "engine": "custom DOM/CSS implementation",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/gabrielecirulli/2048"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "MIT"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663"
+      ],
+      "known_issues": [
+        "A real Playwright probe on 2026-12-17 failed because the official site no longer exposed the legacy .tile-container/.tile DOM; it now presents a tutorial/canvas flow. Not counted as playable until a new probe passes."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "a-dark-room",
@@ -167,7 +225,49 @@
       ],
       "artwork": [],
       "legal_status": "OPEN_LICENSE",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official web build",
+          "engine": "custom DOM game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "mouse",
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/doublespeakgames/adarkroom"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "MPL-2.0"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "astray",
@@ -230,7 +330,48 @@
       ],
       "artwork": [],
       "legal_status": "OPEN_LICENSE",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official GitHub Pages build",
+          "engine": "Three.js + Box2DWeb",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/wwwtyro/Astray"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "Unlicense"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "browserquest",
@@ -297,7 +438,48 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "emulator_requirements": [
+        {
+          "name": "Official BrowserQuest demo",
+          "engine": "custom HTML5 multiplayer client/server",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/mozilla/BrowserQuest"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "NOASSERTION (see repository LICENSE)"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "GitHub API on 2026-12-17 marks the repository archived and its description starts with DEPRECATED; availability of the launch URL is not assumed."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "chrome-dino",
@@ -364,7 +546,48 @@
       ],
       "artwork": [],
       "legal_status": "PARTIAL_OPEN_LICENSE",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "t-rex-runner extracted port",
+          "engine": "extracted Chromium game code",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/wayou/t-rex-runner"
+      ],
+      "license_information": {
+        "game": "PARTIAL_OPEN_LICENSE",
+        "web_ports": [
+          "BSD-3-Clause (extracted source)"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "floppy-bird",
@@ -432,7 +655,51 @@
       "legal_status": "OPEN_LICENSE",
       "notes": [
         "Included as its own title, not merged with Flappy Bird."
-      ]
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "UNAVAILABLE",
+      "emulator_requirements": [
+        {
+          "name": "Project web build",
+          "engine": "custom canvas game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/nebez/floppybird"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "Apache-2.0"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663"
+      ],
+      "known_issues": [
+        "A real Playwright probe on 2026-12-17 found no canvas or game surface; the launch page now serves a credits landing page only."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "hexgl",
@@ -496,7 +763,50 @@
       ],
       "artwork": [],
       "legal_status": "OPEN_LICENSE",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "BROKEN",
+      "emulator_requirements": [
+        {
+          "name": "Official HexGL build",
+          "engine": "Three.js",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "BROKEN"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/BKcore/HexGL"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "MIT"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663"
+      ],
+      "known_issues": [
+        "A real Playwright probe on 2026-12-17 saw no visible canvas after 75 seconds at http://hexgl.bkcore.com/play/; it is not counted as playable."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "hextris",
@@ -561,7 +871,48 @@
       "legal_status": "UNVERIFIED",
       "notes": [
         "Code is publicly available, but the game's license was not clear enough to mark OPEN_LICENSE."
-      ]
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official web build",
+          "engine": "custom canvas game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/Hextris/hextris"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "NOASSERTION (see repository LICENSE)"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     }
   ]
 }

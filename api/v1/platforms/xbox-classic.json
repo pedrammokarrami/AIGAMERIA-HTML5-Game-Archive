@@ -18,6 +18,8 @@
       "id": "xbox-classic",
       "name": "Xbox (Classic)",
       "family": "Microsoft",
+      "manufacturer": "Microsoft",
+      "generation": 6,
       "release_year": 2001,
       "browser_track": "browser_candidate",
       "game_count": 2,
@@ -25,7 +27,20 @@
       "browser_playable_games": 0,
       "browser_playable_web_ports": 0,
       "browser_partial_games": 0,
-      "browser_partial_web_ports": 0
+      "browser_partial_web_ports": 0,
+      "needs_user_assets_games": 2,
+      "external_only_games": 0,
+      "research_only_games": 0,
+      "execution_status": {
+        "PLAYABLE": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_USER_ASSETS": 2,
+        "EXTERNAL_ONLY": 0,
+        "NEEDS_COMPATIBILITY_TEST": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0,
+        "RESEARCH_ONLY": 0
+      }
     }
   },
   "count": 2,
@@ -98,7 +113,48 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [
+        {
+          "name": "Halo: Combat Evolved browser port",
+          "engine": "browser port (engine not stated)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "NEEDS_ASSETS"
+        }
+      ],
+      "required_user_assets": [
+        "Original Halo: Combat Evolved Xbox game files (curated source says needs your game files)"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists multiplayer support; not tested in this archive."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "the-simpsons-hit-and-run",
@@ -218,7 +274,59 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [
+        {
+          "name": "shar-wasm",
+          "engine": "recompiled RenderWare game build (details in source)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "name": "Vheissu Three.js reconstruction",
+          "engine": "Three.js",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "NEEDS_ASSETS"
+        }
+      ],
+      "required_user_assets": [
+        "Not stated by the curated listing; original game assets may be required.",
+        "Original map data (curated source says the Three.js reconstruction uses original map data)"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/Vheissu/hit-and-run-web"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source calls it a WebAssembly version for desktop browsers; asset requirements are not stated.",
+        "Source describes a reconstruction, not a direct port of the original engine."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     }
   ]
 }

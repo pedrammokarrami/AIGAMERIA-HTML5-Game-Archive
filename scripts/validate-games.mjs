@@ -120,6 +120,20 @@ for (const game of games) {
   if (!LEGAL_STATUSES.includes(game.legal_status)) fail(`${prefix}: invalid legal_status ${game.legal_status}`);
   if (!Array.isArray(game.artwork)) fail(`${prefix}: artwork must be an array`);
   if (!isStringArray(game.notes)) fail(`${prefix}: notes must be a string array`);
+  if (game.execution_status !== undefined && !['PLAYABLE', 'PARTIALLY_PLAYABLE', 'NEEDS_USER_ASSETS', 'EXTERNAL_ONLY', 'NEEDS_COMPATIBILITY_TEST', 'BROKEN', 'UNAVAILABLE', 'RESEARCH_ONLY'].includes(game.execution_status)) {
+    fail(`${prefix}: invalid execution_status ${game.execution_status}`);
+  }
+  if (game.graphics_type !== undefined && game.graphics_type !== null && !['2D', '3D', '2D/3D'].includes(game.graphics_type)) fail(`${prefix}: invalid graphics_type ${game.graphics_type}`);
+  if (game.description !== undefined && game.description !== null && typeof game.description !== 'string') fail(`${prefix}: description must be string or null`);
+  if (game.cover_image_source !== undefined && game.cover_image_source !== null && typeof game.cover_image_source !== 'string') fail(`${prefix}: cover_image_source must be string or null`);
+  if (game.gameplay_screenshot_sources !== undefined && !isStringArray(game.gameplay_screenshot_sources)) fail(`${prefix}: gameplay_screenshot_sources must be a string array`);
+  if (game.required_user_assets !== undefined && !isStringArray(game.required_user_assets)) fail(`${prefix}: required_user_assets must be a string array`);
+  if (game.bios_requirements !== undefined && !isStringArray(game.bios_requirements)) fail(`${prefix}: bios_requirements must be a string array`);
+  if (game.supported_file_formats !== undefined && !isStringArray(game.supported_file_formats)) fail(`${prefix}: supported_file_formats must be a string array`);
+  if (game.controller_support !== undefined && !isStringArray(game.controller_support)) fail(`${prefix}: controller_support must be a string array`);
+  if (game.source_repositories !== undefined && !isStringArray(game.source_repositories)) fail(`${prefix}: source_repositories must be a string array`);
+  if (game.verification_evidence !== undefined && !isStringArray(game.verification_evidence)) fail(`${prefix}: verification_evidence must be a string array`);
+  if (game.known_issues !== undefined && !isStringArray(game.known_issues)) fail(`${prefix}: known_issues must be a string array`);
   if (!Array.isArray(game.web_ports) || game.web_ports.length === 0) fail(`${prefix}: web_ports must be a non-empty array`);
 
   for (const [index, port] of (game.web_ports || []).entries()) {
@@ -127,7 +141,11 @@ for (const game of games) {
     if (!port.name) fail(`${pp}: name is required`);
     if (!isHttpUrl(port.source_url)) fail(`${pp}: invalid source_url`);
     if (port.source_repository !== null && port.source_repository !== undefined && !isHttpUrl(port.source_repository)) fail(`${pp}: invalid source_repository`);
-    if (!Array.isArray(port.technology) || port.technology.length === 0) fail(`${pp}: technology must be a non-empty array`);
+    if (!Array.isArray(port.technology)) fail(`${pp}: technology must be an array`);
+    if (port.verification_status !== 'RESEARCH_ONLY' && port.technology.length === 0) fail(`${pp}: technology must be a non-empty array unless RESEARCH_ONLY`);
+    if (port.source_metadata_url !== undefined && port.source_metadata_url !== null && !isHttpUrl(port.source_metadata_url)) fail(`${pp}: invalid source_metadata_url`);
+    if (port.emulator_id !== undefined && port.emulator_id !== null && typeof port.emulator_id !== 'string') fail(`${pp}: emulator_id must be string or null`);
+    if (port.core_id !== undefined && port.core_id !== null && typeof port.core_id !== 'string') fail(`${pp}: core_id must be string or null`);
     if (port.engine !== null && typeof port.engine !== 'string') fail(`${pp}: engine must be string or null`);
     if (port.launch_url !== null && port.launch_url !== undefined && !isHttpUrl(port.launch_url)) fail(`${pp}: invalid launch_url`);
     if (!launchMethods.includes(port.launch_method)) fail(`${pp}: invalid launch_method ${port.launch_method}`);
@@ -152,6 +170,12 @@ for (const game of games) {
     if (port.verification_status === 'NEEDS_ASSETS' && port.asset_requirements.length === 0) {
       fail(`${pp}: NEEDS_ASSETS must list asset_requirements`);
     }
+    if (port.verification_status === 'NEEDS_USER_ASSETS' && port.asset_requirements.length === 0) {
+      fail(`${pp}: NEEDS_USER_ASSETS must list asset_requirements`);
+    }
+    if (port.verification_status === 'UNVERIFIED') {
+      warn(`${pp}: legacy UNVERIFIED status is preserved for backward compatibility; new records use NEEDS_COMPATIBILITY_TEST or RESEARCH_ONLY`);
+    }
     if (port.verification_status === 'UNAVAILABLE' && !port.last_verified) {
       warn(`${pp}: UNAVAILABLE has no last_verified date`);
     }
@@ -174,8 +198,11 @@ const report = {
     games: metrics.games.total,
     web_ports: metrics.web_ports.total,
     web_ports_by_status: metrics.web_ports.by_status,
+    games_by_execution_status: metrics.games.by_execution_status,
+    games_by_graphics_type: metrics.games.by_graphics_type,
     games_with_playable_web_port: metrics.games.with_playable_web_port,
     games_with_partial_web_port_only: metrics.games.with_partial_web_port_only,
+    games_requiring_user_files: metrics.games.requiring_user_files,
     games_by_legal_status: metrics.games.by_legal_status,
     sources_reviewed: metrics.sources.reviewed,
     sources_with_clear_license: metrics.sources.clear_license,

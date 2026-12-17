@@ -1,0 +1,62 @@
+# Console coverage
+
+Generated: 2026-12-17
+
+Total unique games: **1338**. Total platforms/consoles: **47**. The per-platform `game_count` below counts game-platform releases, so a game released on multiple platforms appears in each platform's count.
+
+| Platform | Family | Release year | Browser track | Game-platform releases | PLAYABLE games | Needs user assets | External only | Research only |
+|---|---|---|---|---|---|---|---|---|
+| nintendo-arcade-classics | Nintendo | — | research_only | 0 | 0 | 0 | 0 | 0 |
+| nes | Nintendo | 1983 | browser_candidate | 26 | 1 | 25 | 0 | 0 |
+| snes | Nintendo | 1990 | research_only | 25 | 0 | 25 | 0 | 0 |
+| game-boy | Nintendo | 1989 | research_only | 0 | 0 | 0 | 0 | 0 |
+| game-boy-color | Nintendo | 1998 | research_only | 0 | 0 | 0 | 0 | 0 |
+| game-boy-advance | Nintendo | 2001 | research_only | 0 | 0 | 0 | 0 | 0 |
+| nintendo-64 | Nintendo | 1996 | browser_candidate | 4 | 0 | 3 | 0 | 0 |
+| nintendo-ds | Nintendo | 2004 | research_only | 160 | 0 | 160 | 0 | 0 |
+| nintendo-3ds | Nintendo | 2011 | research_only | 140 | 0 | 0 | 0 | 140 |
+| playstation | Sony | 1994 | browser_candidate | 442 | 0 | 440 | 1 | 0 |
+| playstation-2 | Sony | 2000 | browser_candidate | 5 | 0 | 1 | 4 | 0 |
+| psp | Sony | 2004 | browser_candidate | 1 | 0 | 1 | 0 | 0 |
+| playstation-vita | Sony | 2011 | research_only | 0 | 0 | 0 | 0 | 0 |
+| playstation-3 | Sony | 2006 | unsupported_research | 0 | 0 | 0 | 0 | 0 |
+| playstation-4 | Sony | 2013 | unsupported_research | 0 | 0 | 0 | 0 | 0 |
+| sg-1000 | Sega | 1983 | research_only | 0 | 0 | 0 | 0 | 0 |
+| master-system | Sega | 1985 | browser_candidate | 1 | 0 | 1 | 0 | 0 |
+| mega-drive | Sega | 1988 | research_only | 0 | 0 | 0 | 0 | 0 |
+| sega-cd | Sega | 1991 | research_only | 0 | 0 | 0 | 0 | 0 |
+| game-gear | Sega | 1990 | research_only | 0 | 0 | 0 | 0 | 0 |
+| sega-saturn | Sega | 1994 | research_only | 3 | 0 | 2 | 0 | 0 |
+| atari-2600 | Atari | 1977 | browser_candidate | 1 | 1 | 0 | 0 | 0 |
+| atari-5200 | Atari | 1982 | research_only | 0 | 0 | 0 | 0 | 0 |
+| atari-7800 | Atari | 1984 | research_only | 0 | 0 | 0 | 0 | 0 |
+| atari-lynx | Atari | 1989 | research_only | 0 | 0 | 0 | 0 | 0 |
+| atari-jaguar | Atari | 1993 | research_only | 0 | 0 | 0 | 0 | 0 |
+| ms-dos | Microsoft | 1981 | browser_candidate | 9 | 0 | 1 | 8 | 0 |
+| windows-classic | Microsoft | 1995 | browser_candidate | 16 | 0 | 5 | 8 | 0 |
+| xbox-classic | Microsoft | 2001 | browser_candidate | 2 | 0 | 2 | 0 | 0 |
+| xbox-360 | Microsoft | 2005 | research_only | 0 | 0 | 0 | 0 | 0 |
+| arcade | Arcade | — | browser_candidate | 2 | 0 | 0 | 2 | 0 |
+| mame | Arcade | 1997 | research_only | 0 | 0 | 0 | 0 | 0 |
+| neo-geo | Arcade | 1990 | research_only | 80 | 0 | 80 | 0 | 0 |
+| cps1 | Arcade | 1988 | research_only | 0 | 0 | 0 | 0 | 0 |
+| cps2 | Arcade | 1993 | research_only | 0 | 0 | 0 | 0 | 0 |
+| cps3 | Arcade | 1996 | research_only | 0 | 0 | 0 | 0 | 0 |
+| arcade-other | Arcade | — | research_only | 0 | 0 | 0 | 0 | 0 |
+| browser-html5 | PC & Browser Native | 2014 | browser_candidate | 8 | 4 | 0 | 0 | 0 |
+| gamecube | Nintendo | 2001 | research_only | 140 | 0 | 0 | 0 | 140 |
+| wii | Nintendo | 2006 | research_only | 80 | 0 | 0 | 0 | 80 |
+| wii-u | Nintendo | 2012 | research_only | 40 | 0 | 0 | 0 | 40 |
+| nintendo-switch | Nintendo | 2017 | research_only | 160 | 0 | 0 | 0 | 160 |
+| sega-32x | Sega | 1994 | browser_candidate | 0 | 0 | 0 | 0 | 0 |
+| dreamcast | Sega | 1998 | research_only | 0 | 0 | 0 | 0 | 0 |
+| pc-engine | Other | 1987 | browser_candidate | 0 | 0 | 0 | 0 | 0 |
+| xbox-one | Microsoft | 2013 | unsupported_research | 0 | 0 | 0 | 0 | 0 |
+| xbox-series | Microsoft | 2020 | unsupported_research | 0 | 0 | 0 | 0 | 0 |
+
+## Coverage notes
+
+- **Verified browser-playable lines**: atari-2600, browser-html5, nes.
+- **Lines with user-asset emulator routes**: master-system, ms-dos, neo-geo, nes, nintendo-64, nintendo-ds, playstation, playstation-2, psp, sega-saturn, snes, windows-classic, xbox-classic.
+- **Research-only / unsupported lines** include PS3, PS4, Xbox One, Xbox Series X/S, Xbox 360, GameCube, Wii, Wii U, Nintendo Switch, Nintendo 3DS, PS Vita, Dreamcast, Sega Saturn, Atari Jaguar, MAME and other arcade systems where no verified general browser emulator exists.
+- No entire console is declared browser-supported merely because an emulator or a recompilation project exists.

@@ -17,6 +17,8 @@
       "id": "atari-2600",
       "name": "Atari 2600",
       "family": "Atari",
+      "manufacturer": "Atari",
+      "generation": 2,
       "release_year": 1977,
       "browser_track": "browser_candidate",
       "game_count": 1,
@@ -24,7 +26,20 @@
       "browser_playable_games": 1,
       "browser_playable_web_ports": 1,
       "browser_partial_games": 0,
-      "browser_partial_web_ports": 0
+      "browser_partial_web_ports": 0,
+      "needs_user_assets_games": 0,
+      "external_only_games": 0,
+      "research_only_games": 0,
+      "execution_status": {
+        "PLAYABLE": 1,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_USER_ASSETS": 0,
+        "EXTERNAL_ONLY": 0,
+        "NEEDS_COMPATIBILITY_TEST": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0,
+        "RESEARCH_ONLY": 0
+      }
     }
   },
   "count": 1,
@@ -94,7 +109,49 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "River Raid ROM Port",
+          "engine": "instruction-by-instruction port with 6502 core",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/Plicerin/riverraid-rom-port"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED (GitHub API reports no license)"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [
+        "Repository has no detected license; the port is linked, not copied."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     }
   ]
 }

@@ -18,6 +18,8 @@
       "id": "windows-classic",
       "name": "Windows Classic Games",
       "family": "Microsoft",
+      "manufacturer": "Microsoft",
+      "generation": "OS/PC",
       "release_year": 1995,
       "browser_track": "browser_candidate",
       "game_count": 16,
@@ -25,7 +27,20 @@
       "browser_playable_games": 0,
       "browser_playable_web_ports": 0,
       "browser_partial_games": 0,
-      "browser_partial_web_ports": 0
+      "browser_partial_web_ports": 0,
+      "needs_user_assets_games": 5,
+      "external_only_games": 8,
+      "research_only_games": 0,
+      "execution_status": {
+        "PLAYABLE": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_USER_ASSETS": 5,
+        "EXTERNAL_ONLY": 8,
+        "NEEDS_COMPATIBILITY_TEST": 3,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0,
+        "RESEARCH_ONLY": 0
+      }
     }
   },
   "count": 16,
@@ -96,7 +111,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "Chrono Divide",
+          "engine": "custom browser recreation",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source calls it a full browser recreation with multiplayer; not tested in this archive."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "counter-strike-1-6",
@@ -202,7 +256,59 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [
+        {
+          "name": "CSJS browser port",
+          "engine": "Xash3D-based browser port",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        },
+        {
+          "name": "WebXash (browser GoldSrc build)",
+          "engine": "Xash3D-FWGS",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "NEEDS_ASSETS"
+        }
+      ],
+      "required_user_assets": [
+        "Curated listings conflict: one says original assets are supported; another says a free demo needs no game files"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/FWGS/xash3d-fwgs"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED",
+          "GPL-3.0 (Xash3D-FWGS engine); web build license not separately verified"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as plays instantly and multiplayer; no Playwright probe was added for this first pass.",
+        "Asset-free demo status is contradictory across curated sources and was not tested."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "diablo",
@@ -270,7 +376,48 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [
+        {
+          "name": "DiabloWeb",
+          "engine": "DevilutionX",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "NEEDS_ASSETS"
+        }
+      ],
+      "required_user_assets": [
+        "DIABDAT.MPQ; curated sources say shareware data works"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "The curated browser entry and the SubmitGame entry point to different DiabloWeb URLs; this record uses the one from the main curated list."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "freeciv",
@@ -339,7 +486,47 @@
       ],
       "artwork": [],
       "legal_status": "PARTIAL_OPEN_LICENSE",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "emulator_requirements": [
+        {
+          "name": "Freeciv-web",
+          "engine": "Freeciv-web (C server + HTML5/WebGL client)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "mouse",
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/freeciv/freeciv-web"
+      ],
+      "license_information": {
+        "game": "PARTIAL_OPEN_LICENSE",
+        "web_ports": [
+          "NOASSERTION (see repository LICENSE)"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "grand-theft-auto-iii",
@@ -412,7 +599,48 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "wasmarcade.com/gta3",
+          "engine": "re3 (reverse-engineered GTA III)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [
+        "Not stated by the curated listing; re3-based builds normally need original game files supplied legally."
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated listing does not state whether files are bundled; not Playwright-tested in this first pass."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "half-life",
@@ -478,7 +706,50 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [
+        {
+          "name": "WebXash (Xash3D-FWGS browser build)",
+          "engine": "Xash3D-FWGS",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "NEEDS_ASSETS"
+        }
+      ],
+      "required_user_assets": [
+        "Original Half-Life game assets (owned copy); some curated listings also describe a free demo"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/FWGS/xash3d-fwgs"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "GPL-3.0 (Xash3D-FWGS engine); web build license not separately verified"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated listings disagree on whether the browser demo is asset-free; this archive does not assume a free complete game."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "lego-island",
@@ -542,7 +813,50 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [
+        {
+          "name": "isle.pizza",
+          "engine": "isle-portable (decompilation-based)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "NEEDS_ASSETS"
+        }
+      ],
+      "required_user_assets": [
+        "Original LEGO Island game files (expected by isle-portable; the curated page does not state this clearly)"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/isledecomp/isle-portable"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "No user-facing upload flow was verified by an automated test; the page is linked only."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "marble-blast-gold",
@@ -609,7 +923,50 @@
       ],
       "artwork": [],
       "legal_status": "PARTIAL_OPEN_LICENSE",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "emulator_requirements": [
+        {
+          "name": "MBHaxe",
+          "engine": "Heaps.io",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "required_user_assets": [
+        "Curated source lists it as playable in browser; asset inclusion/licensing was not independently established."
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/RandomityGuy/MBHaxe"
+      ],
+      "license_information": {
+        "game": "PARTIAL_OPEN_LICENSE",
+        "web_ports": [
+          "MIT (MBHaxe repository); game asset rights separate"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "This is a port of the game; the MIT code license does not automatically cover original game assets."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "minecraft-1-8-8",
@@ -676,7 +1033,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "EaglercraftX 1.8.8",
+          "engine": "EaglercraftX",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as plays instantly; EaglercraftX and Minecraft assets have separate terms, not resolved here."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "need-for-speed-most-wanted",
@@ -740,7 +1136,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "NFSMW Online",
+          "engine": "browser multiplayer build (engine not stated)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as plays instantly and multiplayer; not tested in this archive."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "quake",
@@ -811,7 +1246,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "NetQuake.io",
+          "engine": "Quake engine (NetQuake)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as free demo and multiplayer; not Playwright-tested in this first pass."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "quake-ii",
@@ -873,7 +1347,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "q2.pieter.com browser edition",
+          "engine": "FTE-based browser multiplayer edition",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated list calls this an unofficial FTE-based browser multiplayer edition; not tested in this archive."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "quake-iii-arena",
@@ -972,7 +1485,57 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "Q3JS",
+          "engine": "ioquake3",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "BROKEN"
+        },
+        {
+          "name": "q3.pieter.com",
+          "engine": "ioquake3-based browser build",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "GPL-3.0 (ioquake3 engine); game data rights not independently verified",
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663"
+      ],
+      "known_issues": [
+        "Curated source states demo data included and online servers; a real Playwright probe on 2026-12-17 saw no visible canvas after 75 seconds at https://q3js.com/, so it is not counted as playable.",
+        "Curated source lists a second browser build; kept as another web port of the same game."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "return-to-castle-wolfenstein",
@@ -1036,7 +1599,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "rtcw.pieter.com browser port",
+          "engine": "iortcw-based browser build",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as plays instantly and multiplayer; not Playwright-tested in this first pass."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "the-binding-of-isaac-repentance-plus",
@@ -1105,7 +1707,49 @@
       ],
       "artwork": [],
       "legal_status": "PARTIAL_OPEN_LICENSE",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "emulator_requirements": [
+        {
+          "name": "The Browsing of Isaac",
+          "engine": "static recompilation to WebAssembly",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/chiikabu/the-browsing-of-isaac"
+      ],
+      "license_information": {
+        "game": "PARTIAL_OPEN_LICENSE",
+        "web_ports": [
+          "GPL-3.0"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Repository is GPL-3.0; the original game's assets and trademarks remain with their owners."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "the-simpsons-hit-and-run",
@@ -1225,7 +1869,59 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [
+        {
+          "name": "shar-wasm",
+          "engine": "recompiled RenderWare game build (details in source)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "name": "Vheissu Three.js reconstruction",
+          "engine": "Three.js",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "NEEDS_ASSETS"
+        }
+      ],
+      "required_user_assets": [
+        "Not stated by the curated listing; original game assets may be required.",
+        "Original map data (curated source says the Three.js reconstruction uses original map data)"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/Vheissu/hit-and-run-web"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source calls it a WebAssembly version for desktop browsers; asset requirements are not stated.",
+        "Source describes a reconstruction, not a direct port of the original engine."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     }
   ]
 }

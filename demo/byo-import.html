@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIGAMERIA BYO file check (local only)</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1020; color: #e9eefb; }
+    body { margin: 0; padding: 28px; }
+    main { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 1.45rem; margin: 0 0 8px; }
+    p { color: #b6c2dc; line-height: 1.5; }
+    .drop { border: 1px dashed #5c7cfa; border-radius: 16px; padding: 26px; background: #121a33; text-align: center; margin: 18px 0; }
+    input[type=file] { color: #e9eefb; }
+    .badge { display: inline-block; padding: 5px 10px; border-radius: 999px; background: #173a2a; color: #9ef0b8; font-size: .8rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: .92rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #253050; vertical-align: top; }
+    th { color: #9fb0d0; font-weight: 600; }
+    code { color: #d6e0ff; }
+    .valid { color: #9ef0b8; }
+    .invalid { color: #ffb3b3; }
+    .empty { color: #9fb0d0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>AIGAMERIA BYO file check</h1>
+  <p><span class="badge">LOCAL ONLY — files never leave this browser</span></p>
+  <p>Drop or choose a legally owned ROM/ISO/BIOS file. This page detects the format locally with FileReader and does not upload, fetch or store the file. It is a format check, not a compatibility promise.</p>
+  <div class="drop" id="dropZone">
+    <input id="fileInput" type="file" multiple accept="*/*">
+    <p>Allowed test fixtures: synthetic <code>.nes</code>, <code>.sfc</code>, <code>.gb</code>, <code>.gbc</code>, <code>.gba</code>, <code>.nds</code>, <code>.z64</code>, <code>.v64</code>, <code>.md</code>, <code>.32x</code>, <code>.pce</code>, <code>.cue</code>, <code>.bin</code>, <code>.chd</code>, <code>.pbp</code>, <code>.iso</code>, <code>.zip</code>, <code>.3ds</code>, <code>.a26</code>.</p>
+  </div>
+  <div id="status" class="empty">No files checked yet.</div>
+  <table id="results" hidden>
+    <thead><tr><th>File</th><th>Format</th><th>Console</th><th>Valid</th><th>Cores</th><th>Notes</th></tr></thead>
+    <tbody id="resultBody"></tbody>
+  </table>
+</main>
+<script type="module">
+  import { detectByoFile } from '../scripts/byo-file-detector.mjs';
+
+  const input = document.getElementById('fileInput');
+  const dropZone = document.getElementById('dropZone');
+  const status = document.getElementById('status');
+  const table = document.getElementById('results');
+  const body = document.getElementById('resultBody');
+
+  async function handleFiles(fileList) {
+    const files = [...fileList];
+    body.innerHTML = '';
+    if (files.length === 0) return;
+    for (const file of files) {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const result = detectByoFile(file.name, bytes);
+      const row = document.createElement('tr');
+      const cells = [
+        result.file_name,
+        result.format ?? 'unknown',
+        result.console_id ?? 'unknown',
+        result.valid ? 'yes' : 'no',
+        result.recommended_cores.join(', ') || 'none',
+        result.reasons.join(' ')
+      ];
+      for (const [index, value] of cells.entries()) {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        if (index === 3) cell.className = result.valid ? 'valid' : 'invalid';
+        row.appendChild(cell);
+      }
+      body.appendChild(row);
+    }
+    table.hidden = false;
+    status.textContent = `${files.length} local file(s) checked. No network request was made.`;
+  }
+
+  input.addEventListener('change', () => handleFiles(input.files));
+  dropZone.addEventListener('dragover', (event) => { event.preventDefault(); });
+  dropZone.addEventListener('drop', (event) => {
+    event.preventDefault();
+    handleFiles(event.dataTransfer.files);
+  });
+</script>
+</body>
+</html>

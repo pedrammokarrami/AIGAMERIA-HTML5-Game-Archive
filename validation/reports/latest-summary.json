@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
   "run": {
-    "run_at": "2026-12-17T12:22:24.742Z",
-    "github_sha": "c0753fae6e7038bc432a8ba338c176b76a21d57c",
-    "github_run_id": "50051604149",
-    "github_run_number": "7",
+    "run_at": "2026-12-17T15:55:37.543Z",
+    "github_sha": "49111963022273a89b3f985e167f24565f6fd52b",
+    "github_run_id": "50094273684",
+    "github_run_number": "15",
     "github_workflow": "Catalog validation and Playwright probes",
-    "github_ref": "refs/heads/mission/catalog",
-    "github_ref_name": "mission/catalog",
+    "github_ref": "refs/heads/feature/universal-console-archive-expansion",
+    "github_ref_name": "feature/universal-console-archive-expansion",
     "github_event_name": "push",
     "github_actor": "pedrammokarrami"
   },
@@ -18,8 +18,22 @@
     "probes": 6,
     "passed": 6,
     "failed": 0,
-    "missing": 0
+    "missing": 0,
+    "additional_playwright_tests": 1,
+    "additional_passed": 1,
+    "additional_failed": 0,
+    "all_playwright_tests": 7,
+    "all_playwright_passed": 7,
+    "all_playwright_failed": 0
   },
+  "additional_tests": [
+    {
+      "title": "BYO local file import detects synthetic fixtures without uploading",
+      "test_status": "passed",
+      "duration_ms": 238,
+      "error": null
+    }
+  ],
   "status_updates": [
     {
       "game_id": "a-dark-room",
@@ -65,18 +79,42 @@
     }
   ],
   "catalog_after_run": {
-    "games_total": 48,
+    "games_total": 1338,
     "games_with_playable_web_port": 6,
     "games_with_partial_web_port_only": 0,
-    "web_ports_total": 52,
+    "games_by_execution_status": {
+      "PLAYABLE": 6,
+      "PARTIALLY_PLAYABLE": 0,
+      "NEEDS_USER_ASSETS": 744,
+      "EXTERNAL_ONLY": 20,
+      "NEEDS_COMPATIBILITY_TEST": 6,
+      "BROKEN": 2,
+      "UNAVAILABLE": 1,
+      "RESEARCH_ONLY": 559
+    },
+    "games_by_graphics_type": {
+      "2D": 146,
+      "3D": 584,
+      "2D/3D": 608,
+      "unknown": 0
+    },
+    "games_requiring_user_files": 744,
+    "external_only_games": 20,
+    "research_only_games": 559,
+    "games_with_emulator_route": 731,
+    "tested_games": 12,
+    "web_ports_total": 1343,
     "web_ports_by_status": {
       "PLAYABLE": 6,
       "PARTIALLY_PLAYABLE": 0,
+      "NEEDS_USER_ASSETS": 731,
       "EXTERNAL_ONLY": 21,
-      "NEEDS_ASSETS": 13,
+      "NEEDS_COMPATIBILITY_TEST": 0,
       "BROKEN": 3,
       "UNVERIFIED": 8,
-      "UNAVAILABLE": 1
+      "UNAVAILABLE": 1,
+      "RESEARCH_ONLY": 560,
+      "NEEDS_ASSETS": 13
     },
     "platforms_with_playable_browser_game": 3,
     "platforms_with_playable_browser_game_ids": [
@@ -84,10 +122,23 @@
       "browser-html5",
       "nes"
     ],
-    "sources_reviewed": 15,
-    "sources_with_clear_license": 8,
+    "sources_reviewed": 18,
+    "sources_with_clear_license": 9,
     "games_with_open_license": 5,
-    "games_with_partial_open_license": 5
+    "games_with_partial_open_license": 5,
+    "emulators": {
+      "total": 15,
+      "clear_license": 13,
+      "unclear_license": 2,
+      "browser_wasm": 15
+    },
+    "cores": {
+      "total": 26,
+      "clear_license": 22,
+      "unclear_license": 4,
+      "browser_wasm": 19,
+      "no_verified_browser_route": 7
+    }
   },
   "tests": [
     {
@@ -99,7 +150,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 3043,
+      "duration_ms": 3268,
       "error": null
     },
     {
@@ -111,7 +162,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 4652,
+      "duration_ms": 5178,
       "error": null
     },
     {
@@ -123,7 +174,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 10729,
+      "duration_ms": 13060,
       "error": null
     },
     {
@@ -135,7 +186,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 5029,
+      "duration_ms": 5674,
       "error": null
     },
     {
@@ -147,7 +198,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 4756,
+      "duration_ms": 5361,
       "error": null
     },
     {
@@ -159,7 +210,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 4728,
+      "duration_ms": 5103,
       "error": null
     }
   ]
