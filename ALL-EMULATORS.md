@@ -1,6 +1,6 @@
 # All Imported Console Emulators
 
-Generated 2026-12-17T22:09:32.671Z. Import date 2026-12-17.
+Generated 2026-12-17T22:11:36.550Z. Import date 2026-12-17.
 
 Includes standalone emulators and browser/WebAssembly emulator experiments imported under `source-vault/emulators/`. Multi-system frontends, libretro cores and controller libraries are listed in [ALL-EMULATOR-CORES.md](ALL-EMULATOR-CORES.md). Browser/WASM entries are research snapshots, not verified playable browser claims.
 
@@ -22,7 +22,6 @@ Local directory: [source-vault/emulators/nintendo](source-vault/emulators/ninten
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score | Notes / BYO |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **ares** | [source](source-vault/emulators/nintendo/ares-emulator__ares/) | [ares-emulator/ares](https://github.com/ares-emulator/ares) | NES, SNES, Nintendo 64, Game Boy, Game Boy Advance, Sega Genesis, PlayStation 1 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 | Multi-system emulator focused on accuracy and clean design. |
 | **bsnes** | [source](source-vault/emulators/nintendo/bsnes-emu__bsnes/) | [bsnes-emu/bsnes](https://github.com/bsnes-emu/bsnes) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 | Accuracy-focused SNES emulator. |
 | **FCEUX** | [source](source-vault/emulators/nintendo/TASEmulators__fceux/) | [TASEmulators/fceux](https://github.com/TASEmulators/fceux) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 | NES/Famicom emulator and TAS tooling. |
 | **melonDS** | [source](source-vault/emulators/nintendo/melonDS-emu__melonDS/) | [melonDS-emu/melonDS](https://github.com/melonDS-emu/melonDS) | Nintendo DS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 77/100 | Fast and accurate Nintendo DS emulator. |
@@ -58,6 +57,7 @@ Local directory: [source-vault/emulators/dos](source-vault/emulators/dos/)
 | --- | --- | --- | --- |
 | **MAME (full upstream, deferred)** | [mamedev/mame](https://github.com/mamedev/mame) | DEFERRED_POLICY | Upstream repository size exceeds the configured API-size guard; avoids making the source vault impractical. |
 | **Snes9x** | [snes9xgit/snes9x](https://github.com/snes9xgit/snes9x) | IMPORT_FAILED | Import exception: ENOTEMPTY: directory not empty, rmdir '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/snes9xgit-snes9x-1797543356892/.git/modules/win32/zlib/src' |
+| **ares** | [ares-emulator/ares](https://github.com/ares-emulator/ares) | IMPORTED | Imported upstream snapshot. |
 | **Dolphin** | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | DEFERRED_SINGLE_REPO_LIMIT | Snapshot is 350833336 bytes, above maxSingleRepoBytes=230000000. |
 | **Cemu** | [cemu-project/Cemu](https://github.com/cemu-project/Cemu) | DEFERRED_TOTAL_BUDGET | Adding 133235714 bytes would exceed maxTotalSourceBytes=900000000 (already 878252583). |
 | **decaf-emu** | [decaf-emu/decaf-emu](https://github.com/decaf-emu/decaf-emu) | DEFERRED_TOTAL_BUDGET | Adding 170845789 bytes would exceed maxTotalSourceBytes=900000000 (already 878252583). |

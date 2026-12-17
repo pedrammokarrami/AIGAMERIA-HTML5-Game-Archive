@@ -1,6 +1,6 @@
 # AI Gaming Tools and Runtime Adapters
 
-Generated 2026-12-17T22:09:32.671Z. Import date 2026-12-17.
+Generated 2026-12-17T22:11:36.550Z. Import date 2026-12-17.
 
 AI Gaming compatibility metadata is derived only from literal API/keyword evidence in imported source files. No capability score is invented from repository descriptions, and no score is runtime-verified. The full per-project evidence is in `AIGAMERIA-SOURCE.json` inside each local source directory.
 
@@ -51,7 +51,7 @@ AI Gaming compatibility metadata is derived only from literal API/keyword eviden
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Virtual Jaguar libretro core** | [source](source-vault/emulator-cores/libretro/libretro__virtualjaguar-libretro/) | [libretro/virtualjaguar-libretro](https://github.com/libretro/virtualjaguar-libretro) | Atari Jaguar, Atari Jaguar CD | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **FinalBurn Neo libretro core** | [source](source-vault/emulator-cores/libretro/libretro__FBNeo/) | [libretro/FBNeo](https://github.com/libretro/FBNeo) | Arcade, Neo Geo, CPS1, CPS2, CPS3 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
-| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | HEALTHY_VERIFIED | NOT_TESTED | 100/100 |
+| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | HEALTHY_VERIFIED | FAILED | 100/100 |
 | **Mupen64Plus-Next libretro core** | [source](source-vault/emulator-cores/libretro/libretro__mupen64plus-libretro-nx/) | [libretro/mupen64plus-libretro-nx](https://github.com/libretro/mupen64plus-libretro-nx) | Nintendo 64 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **PCSX-ReARMed libretro core** | [source](source-vault/emulator-cores/libretro/libretro__pcsx_rearmed/) | [libretro/pcsx_rearmed](https://github.com/libretro/pcsx_rearmed) | PlayStation 1 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 | **Beetle PSX libretro core** | [source](source-vault/emulator-cores/libretro/libretro__beetle-psx-libretro/) | [libretro/beetle-psx-libretro](https://github.com/libretro/beetle-psx-libretro) | PlayStation 1 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
@@ -62,23 +62,23 @@ AI Gaming compatibility metadata is derived only from literal API/keyword eviden
 | **Beetle Saturn libretro core** | [source](source-vault/emulator-cores/libretro/libretro__beetle-saturn-libretro/) | [libretro/beetle-saturn-libretro](https://github.com/libretro/beetle-saturn-libretro) | Sega Saturn | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **libretro-common API libraries** | [source](source-vault/emulator-cores/libretro/libretro__libretro-common/) | [libretro/libretro-common](https://github.com/libretro/libretro-common) | Cross-platform | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **Mesen 2** | [source](source-vault/emulators/nintendo/SourMesen__Mesen2/) | [SourMesen/Mesen2](https://github.com/SourMesen/Mesen2) | NES, SNES, Game Boy, Game Boy Advance, PC Engine | GPL-3.0 | ARCHIVED_BUT_USABLE | NOT_PROBED | 91/100 |
-| **ares** | [source](source-vault/emulators/nintendo/ares-emulator__ares/) | [ares-emulator/ares](https://github.com/ares-emulator/ares) | NES, SNES, Nintendo 64, Game Boy, Game Boy Advance, Sega Genesis, PlayStation 1 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **melonDS libretro core** | [source](source-vault/emulator-cores/libretro/libretro__melonDS/) | [libretro/melonDS](https://github.com/libretro/melonDS) | Nintendo DS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **Snes9x libretro core** | [source](source-vault/emulator-cores/libretro/libretro__snes9x/) | [libretro/snes9x](https://github.com/libretro/snes9x) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **Beetle SuperGrafx libretro core** | [source](source-vault/emulator-cores/libretro/libretro__beetle-supergrafx-libretro/) | [libretro/beetle-supergrafx-libretro](https://github.com/libretro/beetle-supergrafx-libretro) | PC Engine, SuperGrafx | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **bsnes** | [source](source-vault/emulators/nintendo/bsnes-emu__bsnes/) | [bsnes-emu/bsnes](https://github.com/bsnes-emu/bsnes) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **Genesis Plus GX libretro core** | [source](source-vault/emulator-cores/libretro/libretro__Genesis-Plus-GX/) | [libretro/Genesis-Plus-GX](https://github.com/libretro/Genesis-Plus-GX) | Sega Master System, Sega Genesis / Mega Drive, Sega CD, Sega Game Gear, Sega 32X | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 82/100 |
-| **FCEUmm libretro core** | [source](source-vault/emulator-cores/libretro/libretro__libretro-fceumm/) | [libretro/libretro-fceumm](https://github.com/libretro/libretro-fceumm) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | NOT_TESTED | 77/100 |
-| **Stella 2014 libretro core** | [source](source-vault/emulator-cores/libretro/libretro__stella2014-libretro/) | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | Atari 2600 | UNVERIFIED | HEALTHY_VERIFIED | NOT_TESTED | 77/100 |
-| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | [libretro/nestopia](https://github.com/libretro/nestopia) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | NOT_TESTED | 77/100 |
+| **FCEUmm libretro core** | [source](source-vault/emulator-cores/libretro/libretro__libretro-fceumm/) | [libretro/libretro-fceumm](https://github.com/libretro/libretro-fceumm) | NES, Famicom | GPL-2.0 | BUILD_VERIFIED | PASSED | 77/100 |
+| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | [libretro/nestopia](https://github.com/libretro/nestopia) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | FAILED | 77/100 |
 | **Beetle PCE Fast libretro core** | [source](source-vault/emulator-cores/libretro/libretro__beetle-pce-fast-libretro/) | [libretro/beetle-pce-fast-libretro](https://github.com/libretro/beetle-pce-fast-libretro) | PC Engine, TurboGrafx-16, SuperGrafx | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 77/100 |
 | **melonDS** | [source](source-vault/emulators/nintendo/melonDS-emu__melonDS/) | [melonDS-emu/melonDS](https://github.com/melonDS-emu/melonDS) | Nintendo DS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 77/100 |
 | **Atari800** | [source](source-vault/emulators/atari/atari800__atari800/) | [atari800/atari800](https://github.com/atari800/atari800) | Atari 8-bit | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 77/100 |
 | **mupen64plus-core** | [source](source-vault/emulators/nintendo/mupen64plus__mupen64plus-core/) | [mupen64plus/mupen64plus-core](https://github.com/mupen64plus/mupen64plus-core) | Nintendo 64 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 73/100 |
-| **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | Atari 7800 | GPL-2.0 | HEALTHY_VERIFIED | NOT_TESTED | 68/100 |
+| **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | Atari 7800 | GPL-2.0 | HEALTHY_VERIFIED | FAILED | 68/100 |
 | **Nostalgist.js** | [source](source-vault/multi-system/frameworks/arianrhodsandlot__nostalgist/) | [arianrhodsandlot/nostalgist](https://github.com/arianrhodsandlot/nostalgist) | Browser, WebAssembly | MIT | HEALTHY_VERIFIED | NOT_PROBED | 68/100 |
 | **js-dos** | [source](source-vault/emulators/dos/caiiiycuk__js-dos/) | [caiiiycuk/js-dos](https://github.com/caiiiycuk/js-dos) | DOS | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 68/100 |
 | **Handy libretro core (Atari Lynx)** | [source](source-vault/emulator-cores/libretro/libretro__libretro-handy/) | [libretro/libretro-handy](https://github.com/libretro/libretro-handy) | Atari Lynx | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
+| **EmulatorJS** | [source](source-vault/multi-system/frontends/EmulatorJS__EmulatorJS/) | [EmulatorJS/EmulatorJS](https://github.com/EmulatorJS/EmulatorJS) | Browser, WebAssembly | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
+| **EmulatorJS (ethanaobrien)** | [source](source-vault/multi-system/frontends/ethanaobrien__EmulatorJS/) | [ethanaobrien/EmulatorJS](https://github.com/ethanaobrien/EmulatorJS) | Browser, WebAssembly | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
 
 
 ## Detailed capability evidence

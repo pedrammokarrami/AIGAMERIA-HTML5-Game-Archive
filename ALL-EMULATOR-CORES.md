@@ -1,6 +1,6 @@
 # All Imported Emulator Cores and Multi-System Frameworks
 
-Generated 2026-12-17T22:09:32.671Z. Import date 2026-12-17.
+Generated 2026-12-17T22:11:36.550Z. Import date 2026-12-17.
 
 This file is deliberately not frontend-only: actual libretro cores and the libretro API support library are imported under `source-vault/emulator-cores/`, separately from RetroArch, EmulatorJS, webЯcade, WebRetro and Nostalgist frontends.
 
@@ -17,22 +17,27 @@ Local directory: [source-vault/emulator-cores/libretro](source-vault/emulator-co
 | **Beetle Saturn libretro core** | [source](source-vault/emulator-cores/libretro/libretro__beetle-saturn-libretro/) | [libretro/beetle-saturn-libretro](https://github.com/libretro/beetle-saturn-libretro) | Sega Saturn | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **Beetle SuperGrafx libretro core** | [source](source-vault/emulator-cores/libretro/libretro__beetle-supergrafx-libretro/) | [libretro/beetle-supergrafx-libretro](https://github.com/libretro/beetle-supergrafx-libretro) | PC Engine, SuperGrafx | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **DeSmuME libretro core** | [source](source-vault/emulator-cores/libretro/libretro__desmume/) | [libretro/desmume](https://github.com/libretro/desmume) | Nintendo DS | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
-| **FCEUmm libretro core** | [source](source-vault/emulator-cores/libretro/libretro__libretro-fceumm/) | [libretro/libretro-fceumm](https://github.com/libretro/libretro-fceumm) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | NOT_TESTED | 77/100 |
+| **FCEUmm libretro core** | [source](source-vault/emulator-cores/libretro/libretro__libretro-fceumm/) | [libretro/libretro-fceumm](https://github.com/libretro/libretro-fceumm) | NES, Famicom | GPL-2.0 | BUILD_VERIFIED | PASSED | 77/100 |
 | **FinalBurn Neo libretro core** | [source](source-vault/emulator-cores/libretro/libretro__FBNeo/) | [libretro/FBNeo](https://github.com/libretro/FBNeo) | Arcade, Neo Geo, CPS1, CPS2, CPS3 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
-| **Gambatte libretro core** | [source](source-vault/emulator-cores/libretro/libretro__gambatte-libretro/) | [libretro/gambatte-libretro](https://github.com/libretro/gambatte-libretro) | Game Boy, Game Boy Color | GPL-2.0 | HEALTHY_VERIFIED | NOT_TESTED | 59/100 |
+| **Gambatte libretro core** | [source](source-vault/emulator-cores/libretro/libretro__gambatte-libretro/) | [libretro/gambatte-libretro](https://github.com/libretro/gambatte-libretro) | Game Boy, Game Boy Color | GPL-2.0 | BUILD_VERIFIED | PASSED | 59/100 |
 | **Genesis Plus GX libretro core** | [source](source-vault/emulator-cores/libretro/libretro__Genesis-Plus-GX/) | [libretro/Genesis-Plus-GX](https://github.com/libretro/Genesis-Plus-GX) | Sega Master System, Sega Genesis / Mega Drive, Sega CD, Sega Game Gear, Sega 32X | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 82/100 |
 | **Handy libretro core (Atari Lynx)** | [source](source-vault/emulator-cores/libretro/libretro__libretro-handy/) | [libretro/libretro-handy](https://github.com/libretro/libretro-handy) | Atari Lynx | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
 | **libretro-common API libraries** | [source](source-vault/emulator-cores/libretro/libretro__libretro-common/) | [libretro/libretro-common](https://github.com/libretro/libretro-common) | Cross-platform | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **MAME 2003-Plus libretro core** | [source](source-vault/emulator-cores/libretro/libretro__mame2003-plus-libretro/) | [libretro/mame2003-plus-libretro](https://github.com/libretro/mame2003-plus-libretro) | Arcade, MAME 0.78-era systems | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 | **melonDS libretro core** | [source](source-vault/emulator-cores/libretro/libretro__melonDS/) | [libretro/melonDS](https://github.com/libretro/melonDS) | Nintendo DS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **Mupen64Plus-Next libretro core** | [source](source-vault/emulator-cores/libretro/libretro__mupen64plus-libretro-nx/) | [libretro/mupen64plus-libretro-nx](https://github.com/libretro/mupen64plus-libretro-nx) | Nintendo 64 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
-| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | [libretro/nestopia](https://github.com/libretro/nestopia) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | NOT_TESTED | 77/100 |
+| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | [libretro/nestopia](https://github.com/libretro/nestopia) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | FAILED | 77/100 |
 | **PCSX-ReARMed libretro core** | [source](source-vault/emulator-cores/libretro/libretro__pcsx_rearmed/) | [libretro/pcsx_rearmed](https://github.com/libretro/pcsx_rearmed) | PlayStation 1 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 | **PicoDrive libretro core** | [source](source-vault/emulator-cores/libretro/libretro__picodrive/) | [libretro/picodrive](https://github.com/libretro/picodrive) | Sega Genesis / Mega Drive, Sega CD, Sega 32X | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
-| **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | Atari 7800 | GPL-2.0 | HEALTHY_VERIFIED | NOT_TESTED | 68/100 |
+| **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | Atari 7800 | GPL-2.0 | HEALTHY_VERIFIED | FAILED | 68/100 |
 | **Snes9x libretro core** | [source](source-vault/emulator-cores/libretro/libretro__snes9x/) | [libretro/snes9x](https://github.com/libretro/snes9x) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
-| **Stella 2014 libretro core** | [source](source-vault/emulator-cores/libretro/libretro__stella2014-libretro/) | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | Atari 2600 | UNVERIFIED | HEALTHY_VERIFIED | NOT_TESTED | 77/100 |
 | **Virtual Jaguar libretro core** | [source](source-vault/emulator-cores/libretro/libretro__virtualjaguar-libretro/) | [libretro/virtualjaguar-libretro](https://github.com/libretro/virtualjaguar-libretro) | Atari Jaguar, Atari Jaguar CD | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
+
+### Catalog candidates not imported
+
+| Project | Upstream | Availability | Reason |
+| --- | --- | --- | --- |
+| **Stella 2014 libretro core** | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | IMPORTED | Imported upstream snapshot. |
 
 
 ## Multi-system frontends, frameworks, controllers and TAS tooling
@@ -59,7 +64,7 @@ Local directory: [source-vault/multi-system/controllers](source-vault/multi-syst
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score | Notes / BYO |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | HEALTHY_VERIFIED | NOT_TESTED | 100/100 | Cross-platform input, controller, audio and video layer used by emulators and source ports. Build probe compiles the library with CMake without tests. |
+| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | HEALTHY_VERIFIED | FAILED | 100/100 | Cross-platform input, controller, audio and video layer used by emulators and source ports. Build probe compiles the library with CMake without tests. |
 
 ### Catalog candidates not imported
 

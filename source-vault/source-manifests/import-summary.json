@@ -1,34 +1,35 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-17T22:09:32.671Z",
+  "generated_at": "2026-12-17T22:11:36.550Z",
   "totals": {
     "discovered_projects_total": 269,
     "catalog_candidates": 178,
     "catalog_unique_repositories": 173,
     "discovery_extra_unique_repositories": 96,
-    "imported_source_repositories": 40,
-    "not_imported_catalog_candidates": 138,
-    "imported_emulators": 11,
+    "imported_source_repositories": 38,
+    "not_imported_catalog_candidates": 140,
+    "imported_emulators": 10,
     "imported_multi_system_projects": 6,
-    "imported_emulator_cores": 22,
+    "imported_emulator_cores": 21,
     "imported_pc_compatibility_projects": 0,
     "imported_game_ports": 0,
     "imported_game_engines": 0,
     "imported_modding_projects": 1,
     "imported_ai_gaming_tools": 0,
-    "build_verified_projects": 0,
+    "build_verified_projects": 2,
     "partially_buildable_projects": 0,
-    "not_buildable_projects": 0,
-    "build_probes_skipped": 0,
-    "build_not_tested_projects": 40,
-    "source_bytes_total": 899942913,
-    "source_bytes_total_human": "858 MB",
-    "source_files_total": 40391,
-    "source_code_files_total": 31820,
-    "excluded_files_total": 332,
-    "excluded_bytes_total": 212965172,
-    "license_unverified_imported": 12,
+    "not_buildable_projects": 3,
+    "build_probes_skipped": 9,
+    "build_not_tested_projects": 33,
+    "source_bytes_total": 863781604,
+    "source_bytes_total_human": "824 MB",
+    "source_files_total": 36267,
+    "source_code_files_total": 28203,
+    "excluded_files_total": 276,
+    "excluded_bytes_total": 211573399,
+    "license_unverified_imported": 10,
     "catalog_candidates_by_availability": {
+      "IMPORTED": 2,
       "DEFERRED_SINGLE_REPO_LIMIT": 15,
       "MISSING_UPSTREAM_REPOSITORY": 15,
       "DEFERRED_SIZE_LIMIT": 4,
@@ -39,23 +40,25 @@
       "DUPLICATE": 5
     },
     "imported_by_bucket": {
-      "emulator-cores": 22,
+      "emulator-cores": 21,
       "multi-system": 6,
-      "emulators": 11,
+      "emulators": 10,
       "modding": 1
     },
     "imported_by_health": {
-      "HEALTHY_VERIFIED": 37,
+      "BUILD_VERIFIED": 2,
+      "HEALTHY_VERIFIED": 33,
       "ARCHIVED_BUT_USABLE": 1,
       "EXPERIMENTAL": 2
     },
     "imported_by_build_status": {
-      "NOT_TESTED": 6,
-      "NOT_PROBED": 34
+      "PASSED": 2,
+      "FAILED": 3,
+      "NOT_PROBED": 33
     },
     "imported_by_license": {
       "GPL-2.0": 15,
-      "UNVERIFIED": 12,
+      "UNVERIFIED": 10,
       "GPL-3.0": 6,
       "Apache-2.0": 1,
       "MIT": 3,
@@ -64,19 +67,28 @@
       "LGPL-2.1": 1
     },
     "imported_by_completeness": {
-      "COMPLETE_SOURCE_SNAPSHOT": 9,
-      "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS": 31
+      "COMPLETE_SOURCE_SNAPSHOT": 8,
+      "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS": 30
     }
   },
   "build_results": {
-    "attempted": 0,
-    "passed": 0,
+    "attempted": 5,
+    "passed": 2,
     "partial": 0,
-    "failed": 0,
-    "skipped": 0,
-    "tool_versions": {}
+    "failed": 3,
+    "skipped": 9,
+    "tool_versions": {
+      "node": "v22.24.0",
+      "python3": "Python 3.14.4",
+      "cmake": "cmake version 4.5.1",
+      "make": "GNU Make 4.4.1",
+      "git": "git version 2.56.1",
+      "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "bash": "GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)"
+    }
   },
   "not_imported_by_result": {
+    "IMPORTED": 2,
     "DEFERRED_SINGLE_REPO_LIMIT": 15,
     "MISSING_UPSTREAM_REPOSITORY": 15,
     "DEFERRED_SIZE_LIMIT": 4,

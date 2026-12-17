@@ -1,36 +1,36 @@
 # Source Health, Integrity and License Report
 
-Generated 2026-12-17T22:09:32.671Z. Import date 2026-12-17.
+Generated 2026-12-17T22:11:36.550Z. Import date 2026-12-17.
 
 ## Totals
 
 | Metric | Value |
 | --- | --- |
 | Total discovered projects | 269 |
-| Total imported source repositories | 40 |
-| Total imported emulator cores | 22 |
+| Total imported source repositories | 38 |
+| Total imported emulator cores | 21 |
 | Total imported game ports | 0 |
 | Total imported game engines | 0 |
 | Total imported modding projects | 1 |
 | Total imported AI Gaming tools | 0 |
-| Build-verified projects | 0 |
+| Build-verified projects | 2 |
 | Partially buildable projects | 0 |
-| Projects not buildable (failed probes) | 0 |
-| Build probes skipped | 0 |
-| Imported projects not build-tested | 40 |
-| Extracted source storage | 858 MB (899942913 bytes) |
-| Source files / code files | 40391 / 31820 |
-| Excluded asset/generated files | 332 files (203 MB) |
-| License UNVERIFIED (imported) | 12 |
-| Catalog candidates not imported | 138 |
+| Projects not buildable (failed probes) | 3 |
+| Build probes skipped | 9 |
+| Imported projects not build-tested | 33 |
+| Extracted source storage | 824 MB (863781604 bytes) |
+| Source files / code files | 36267 / 28203 |
+| Excluded asset/generated files | 276 files (202 MB) |
+| License UNVERIFIED (imported) | 10 |
+| Catalog candidates not imported | 140 |
 
 
 ### Imported by bucket
 
 | Key | Count |
 | --- | --- |
-| emulator-cores | 22 |
-| emulators | 11 |
+| emulator-cores | 21 |
+| emulators | 10 |
 | multi-system | 6 |
 | modding | 1 |
 
@@ -39,7 +39,8 @@ Generated 2026-12-17T22:09:32.671Z. Import date 2026-12-17.
 
 | Key | Count |
 | --- | --- |
-| HEALTHY_VERIFIED | 37 |
+| HEALTHY_VERIFIED | 33 |
+| BUILD_VERIFIED | 2 |
 | EXPERIMENTAL | 2 |
 | ARCHIVED_BUT_USABLE | 1 |
 
@@ -48,16 +49,17 @@ Generated 2026-12-17T22:09:32.671Z. Import date 2026-12-17.
 
 | Key | Count |
 | --- | --- |
-| NOT_PROBED | 34 |
-| NOT_TESTED | 6 |
+| NOT_PROBED | 33 |
+| FAILED | 3 |
+| PASSED | 2 |
 
 
 ### Imported by source completeness
 
 | Key | Count |
 | --- | --- |
-| SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS | 31 |
-| COMPLETE_SOURCE_SNAPSHOT | 9 |
+| SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS | 30 |
+| COMPLETE_SOURCE_SNAPSHOT | 8 |
 
 
 ### Imported by license identifier
@@ -65,7 +67,7 @@ Generated 2026-12-17T22:09:32.671Z. Import date 2026-12-17.
 | Key | Count |
 | --- | --- |
 | GPL-2.0 | 15 |
-| UNVERIFIED | 12 |
+| UNVERIFIED | 10 |
 | GPL-3.0 | 6 |
 | MIT | 3 |
 | Apache-2.0 | 1 |
@@ -86,6 +88,7 @@ Missing, deferred, duplicate and failed candidates are recorded honestly. A miss
 | DUPLICATE | 5 |
 | DEFERRED_SIZE_LIMIT | 4 |
 | IMPORT_FAILED | 3 |
+| IMPORTED | 2 |
 | DEFERRED_POLICY | 1 |
 | REJECTED_NO_IMPLEMENTATION_CODE | 1 |
 
@@ -214,6 +217,8 @@ Missing, deferred, duplicate and failed candidates are recorded honestly. A miss
 | **re3** | [GTAmodding/re3](https://github.com/GTAmodding/re3) | IMPORT_FAILED | GitHub metadata request failed: Repository access blocked |
 | **Snes9x** | [snes9xgit/snes9x](https://github.com/snes9xgit/snes9x) | IMPORT_FAILED | Import exception: ENOTEMPTY: directory not empty, rmdir '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/snes9xgit-snes9x-1797543356892/.git/modules/win32/zlib/src' |
 | **Vita3K** | [Vita3K/Vita3K](https://github.com/Vita3K/Vita3K) | IMPORT_FAILED | Import exception: ENOTEMPTY: directory not empty, rmdir '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/vita3k-vita3k-1797543956631/.git/modules/external/yaml-cpp/objec… |
+| **ares** | [ares-emulator/ares](https://github.com/ares-emulator/ares) | IMPORTED | Imported upstream snapshot. |
+| **Stella 2014 libretro core** | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | IMPORTED | Imported upstream snapshot. |
 | **Arcade Learning Environment** | [Farama-Foundation/ArcadeLearningEnvironment](https://github.com/Farama-Foundation/ArcadeLearningEnvironment) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **Citra (availability check)** | [citra-emu/citra](https://github.com/citra-emu/citra) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **CorsixTH** | [corsix/corsix-th](https://github.com/corsix/corsix-th) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
@@ -236,11 +241,10 @@ Missing, deferred, duplicate and failed candidates are recorded honestly. A miss
 
 License review is not a selection gate. Upstream LICENSE/NOTICE files and copyright headers are preserved. Missing or unclear upstream license metadata is marked `UNVERIFIED`; it does not mean the project is rejected or that every snapshot is commercially reusable.
 
-Imported projects with UNVERIFIED license metadata (12):
+Imported projects with UNVERIFIED license metadata (10):
 
 | Project | Local source | Upstream license field | License files present |
 | --- | --- | --- | --- |
-| **Stella 2014 libretro core** | [source](source-vault/emulator-cores/libretro/libretro__stella2014-libretro/) | UNKNOWN | stella/license.txt |
 | **Handy libretro core (Atari Lynx)** | [source](source-vault/emulator-cores/libretro/libretro__libretro-handy/) | UNKNOWN | lynx/license.txt |
 | **Snes9x libretro core** | [source](source-vault/emulator-cores/libretro/libretro__snes9x/) | Other | LICENSE |
 | **Genesis Plus GX libretro core** | [source](source-vault/emulator-cores/libretro/libretro__Genesis-Plus-GX/) | Other | LICENSE.txt, core/cd_hw/libchdr/LICENSE.txt, core/cd_hw/libchdr/deps/libFLAC/COPYING.Xiph, core/ntsc/license.txt, core/sound/minimp3/LICENSE.txt, core/sound/tremor/COPYING, gcw0/opk-data/LICENSE.txt, gx/utils/wiidrc/LICENSE, libretro/deps/libchdr/LICENSE.txt, libretro/deps/lzma-19.00/LICENSE, libretro/deps/zstd/COPYING, libretro/deps/zstd/LICENSE |
@@ -251,14 +255,13 @@ Imported projects with UNVERIFIED license metadata (12):
 | **js-dos** | [source](source-vault/emulators/dos/caiiiycuk__js-dos/) | UNKNOWN | none detected |
 | **bsnes** | [source](source-vault/emulators/nintendo/bsnes-emu__bsnes/) | Other | LICENSE.txt, bsnes/gb/.github/actions/LICENSE, bsnes/gb/Cocoa/License.html, bsnes/gb/HexFiend/License.txt, bsnes/gb/LICENSE, bsnes/gb/iOS/License.html, libco/LICENSE |
 | **mupen64plus-core** | [source](source-vault/emulators/nintendo/mupen64plus__mupen64plus-core/) | UNKNOWN | none detected |
-| **ares** | [source](source-vault/emulators/nintendo/ares-emulator__ares/) | Other | LICENSE, ares/n64/vulkan/parallel-rdp/LICENSE, thirdparty/TZXFile/LICENSE, thirdparty/libchdr/LICENSE.txt, thirdparty/libchdr/deps/lzma-25.01/LICENSE, thirdparty/sljit/LICENSE, thirdparty/ymfm/LICENSE |
 
 
 ## Suspicious-code and asset review
 
 - High-confidence suspicious candidates not imported: 0.
 - Imported projects with medium-confidence download-pipe-shell findings: 4. These are heuristic findings, not malware verdicts.
-- Excluded non-source/asset files across imported snapshots: 332 files (203 MB).
+- Excluded non-source/asset files across imported snapshots: 276 files (202 MB).
 - ROM/ISO/BIOS/firmware/key/prebuilt-binary exclusions are heuristic. Any remaining user-supplied game files are not stored in this repository.
 
 ### Medium-confidence findings in imported projects
@@ -278,7 +281,7 @@ Imported projects with UNVERIFIED license metadata (12):
 
 ## Storage and build limitations
 
-- Extracted source storage: 858 MB. Git storage on GitHub includes compressed objects and is reported separately in the final PR summary.
+- Extracted source storage: 824 MB. Git storage on GitHub includes compressed objects and is reported separately in the final PR summary.
 - The full MAME repository is deferred by the size guard; arcade coverage uses FBNeo and MAME 2003-Plus libretro cores.
 - Heavy native emulator builds (for example Dolphin, PCSX2, RPCS3, RetroArch, Cemu and forks) are source-only in the default workflow, not falsely marked build-verified.
 - Build logs: [source-vault/source-manifests/build-logs/](source-vault/source-manifests/build-logs/). Build matrix: [BUILD-COMPATIBILITY-MATRIX.md](BUILD-COMPATIBILITY-MATRIX.md).
@@ -288,7 +291,6 @@ Imported projects with UNVERIFIED license metadata (12):
 | Project | Known limitation |
 | --- | --- |
 | **ProSystem libretro core** | 2 non-source/asset files were excluded by the AIGAMERIA asset policy. |
-| **Stella 2014 libretro core** | License identifier is UNVERIFIED upstream; review before redistribution. |
 | **Nestopia libretro core** | 3 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **Handy libretro core (Atari Lynx)** | License identifier is UNVERIFIED upstream; review before redistribution. |
 | **Handy libretro core (Atari Lynx)** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
@@ -358,9 +360,6 @@ Imported projects with UNVERIFIED license metadata (12):
 | **mupen64plus-core** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
 | **Mupen64Plus-Next libretro core** | 22 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **Mupen64Plus-Next libretro core** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
-| **ares** | License identifier is UNVERIFIED upstream; review before redistribution. |
-| **ares** | 56 non-source/asset files were excluded by the AIGAMERIA asset policy. |
-| **ares** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
 | **melonDS** | 9 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **melonDS** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
 | **Atari800** | 4 non-source/asset files were excluded by the AIGAMERIA asset policy. |
