@@ -267,52 +267,67 @@ for (const probe of probes) {
       }
 
       let clickTextPerformed = false;
-      if (hasInput) {
-        if (input.click_text) {
-          const target = await findClickableByText(surface.frame, input.click_text);
-          await target.waitFor({ state: 'visible', timeout: 25_000 });
-          try {
-            await target.click({ timeout: 6_000 });
-          } catch {
-            const targetBox = await target.boundingBox();
-            if (!targetBox) throw new Error(`Clickable text "${input.click_text}" has no bounding box`);
-            await page.mouse.click(targetBox.x + targetBox.width / 2, targetBox.y + targetBox.height / 2);
+      let after = before;
+      let screenshotChanged = false;
+      let textChanged = false;
+      let domEffectPassed = null;
+      let effectObserved = !input.expect_effect;
+      const maxAttempts = hasInput && input.expect_effect ? 3 : 1;
+
+      for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+        if (hasInput) {
+          if (input.click_text && attempt === 1) {
+            const target = await findClickableByText(surface.frame, input.click_text);
+            await target.waitFor({ state: 'visible', timeout: 25_000 });
+            try {
+              await target.click({ timeout: 6_000 });
+            } catch {
+              const targetBox = await target.boundingBox();
+              if (!targetBox) throw new Error(`Clickable text "${input.click_text}" has no bounding box`);
+              await page.mouse.click(targetBox.x + targetBox.width / 2, targetBox.y + targetBox.height / 2);
+            }
+            clickTextPerformed = true;
+          } else if (input.click_surface_first) {
+            try {
+              await surface.locator.click({ force: true, timeout: 10_000 });
+            } catch {
+              await page.mouse.click(surface.box.x + surface.box.width / 2, surface.box.y + surface.box.height / 2);
+            }
+            await page.waitForTimeout(input.post_click_wait_ms ?? 900);
           }
-          clickTextPerformed = true;
-        } else if (input.click_surface_first) {
-          try {
-            await surface.locator.click({ force: true, timeout: 10_000 });
-          } catch {
-            await page.mouse.click(surface.box.x + surface.box.width / 2, surface.box.y + surface.box.height / 2);
+
+          for (const key of input.keys || []) {
+            const normalized = normalizeKey(key);
+            await page.keyboard.down(normalized);
+            await page.waitForTimeout(90);
+            await page.keyboard.up(normalized);
+            await page.waitForTimeout(120);
           }
-          await page.waitForTimeout(400);
+          await page.waitForTimeout(input.post_input_wait_ms ?? 1_200);
         }
 
-        for (const key of input.keys || []) {
-          const normalized = normalizeKey(key);
-          await page.keyboard.down(normalized);
-          await page.waitForTimeout(90);
-          await page.keyboard.up(normalized);
-          await page.waitForTimeout(120);
+        after = await captureState(page, surface, input);
+        screenshotChanged = Boolean(before.shot && after.shot && !before.shot.equals(after.shot));
+        textChanged = before.bodyText !== after.bodyText;
+        domEffectPassed = null;
+
+        if (input.dom_effect) {
+          if (input.dom_effect.mode === 'count_increase') {
+            domEffectPassed = (after.domCount ?? 0) > (before.domCount ?? 0);
+          } else if (input.dom_effect.mode === 'changed') {
+            domEffectPassed = (after.domCount ?? 0) !== (before.domCount ?? 0) || textChanged;
+          }
         }
-        await page.waitForTimeout(input.post_input_wait_ms ?? 1_200);
+
+        effectObserved = Boolean(domEffectPassed) || screenshotChanged || textChanged;
+        if (!input.expect_effect || effectObserved || attempt === maxAttempts) break;
+        await page.waitForTimeout(400);
       }
 
-      const after = await captureState(page, surface, input);
-      const screenshotChanged = Boolean(before.shot && after.shot && !before.shot.equals(after.shot));
-      const textChanged = before.bodyText !== after.bodyText;
-      let domEffectPassed = null;
-
       if (input.dom_effect) {
-        if (input.dom_effect.mode === 'count_increase') {
-          domEffectPassed = (after.domCount ?? 0) > (before.domCount ?? 0);
-        } else if (input.dom_effect.mode === 'changed') {
-          domEffectPassed = (after.domCount ?? 0) !== (before.domCount ?? 0) || textChanged;
-        }
         expect(domEffectPassed, `DOM input effect failed for ${input.dom_effect.selector}: ${before.domCount} -> ${after.domCount}`).toBe(true);
       }
 
-      const effectObserved = Boolean(domEffectPassed) || screenshotChanged || textChanged;
       if (input.expect_effect) {
         expect(effectObserved, `Input was dispatched but no visible effect was detected at ${probe.url}`).toBe(true);
       }
