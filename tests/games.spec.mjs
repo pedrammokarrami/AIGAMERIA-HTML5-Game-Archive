@@ -161,7 +161,11 @@ async function surfaceVisual(surface) {
     } catch {
       pixelStats = null;
     }
-    const nonBlank = Boolean(pixelStats && (pixelStats.unique_colors >= 15 || pixelStats.non_dominant_fraction >= 0.02));
+    const nonBlank = Boolean(pixelStats && (
+      (pixelStats.unique_colors >= 3 && pixelStats.non_dominant_fraction >= 0.0005) ||
+      pixelStats.unique_colors >= 15 ||
+      pixelStats.non_dominant_fraction >= 0.02
+    ));
     return { info, non_blank: nonBlank, mode: 'canvas', pixel_stats: pixelStats, screenshot };
   }
 
