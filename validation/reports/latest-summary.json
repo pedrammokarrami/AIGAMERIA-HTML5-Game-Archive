@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "run": {
-    "run_at": "2026-12-17T18:39:38.989Z",
-    "github_sha": "e97652aaaaea3982a7e21aa0d6dad3bac4cd173b",
-    "github_run_id": "50127885672",
-    "github_run_number": "18",
+    "run_at": "2026-12-17T18:45:15.894Z",
+    "github_sha": "c36f4a778858d3a8006a4a8d2cb44163fe54fc7b",
+    "github_run_id": "50128918877",
+    "github_run_number": "19",
     "github_workflow": "Catalog validation and Playwright probes",
     "github_ref": "refs/heads/feature/universal-playability-expansion",
     "github_ref_name": "feature/universal-playability-expansion",
@@ -16,21 +16,21 @@
   "results_error": null,
   "test_totals": {
     "probes": 16,
-    "passed": 16,
-    "failed": 0,
+    "passed": 15,
+    "failed": 1,
     "missing": 0,
     "additional_playwright_tests": 1,
     "additional_passed": 1,
     "additional_failed": 0,
     "all_playwright_tests": 17,
-    "all_playwright_passed": 17,
-    "all_playwright_failed": 0
+    "all_playwright_passed": 16,
+    "all_playwright_failed": 1
   },
   "additional_tests": [
     {
       "title": "BYO local file import detects synthetic fixtures without uploading",
       "test_status": "passed",
-      "duration_ms": 235,
+      "duration_ms": 335,
       "error": null
     }
   ],
@@ -64,12 +64,12 @@
       "game_title": "Astray",
       "port_index": 0,
       "before": "PLAYABLE",
-      "after": "PLAYABLE",
+      "after": "BROKEN",
       "playability_class_before": "PLAYABLE",
-      "playability_class_after": "PLAYABLE",
-      "game_execution_status_after": "PLAYABLE",
-      "game_playability_class_after": "PLAYABLE",
-      "test_status": "passed"
+      "playability_class_after": "BROKEN",
+      "game_execution_status_after": "BROKEN",
+      "game_playability_class_after": "BROKEN",
+      "test_status": "unexpected"
     },
     {
       "game_id": "chrome-dino",
@@ -230,27 +230,27 @@
   ],
   "catalog_after_run": {
     "games_total": 1344,
-    "games_with_playable_web_port": 16,
+    "games_with_playable_web_port": 15,
     "games_with_playable_with_user_files_web_port": 0,
     "games_with_partial_web_port_only": 0,
     "games_by_execution_status": {
-      "PLAYABLE": 16,
+      "PLAYABLE": 15,
       "PLAYABLE_WITH_USER_FILES": 0,
       "PARTIALLY_PLAYABLE": 0,
       "NEEDS_USER_ASSETS": 744,
       "EXTERNAL_ONLY": 19,
       "NEEDS_COMPATIBILITY_TEST": 5,
-      "BROKEN": 1,
+      "BROKEN": 2,
       "UNAVAILABLE": 0,
       "RESEARCH_ONLY": 559
     },
     "games_by_playability_class": {
-      "PLAYABLE": 16,
+      "PLAYABLE": 15,
       "PLAYABLE_WITH_USER_FILES": 0,
       "PARTIALLY_PLAYABLE": 0,
       "NEEDS_COMPATIBILITY_TEST": 768,
       "RESEARCH_ONLY": 559,
-      "BROKEN": 1,
+      "BROKEN": 2,
       "UNAVAILABLE": 0
     },
     "playability": {
@@ -277,31 +277,31 @@
         "UNAVAILABLE": "UNAVAILABLE"
       },
       "games_by_class": {
-        "PLAYABLE": 16,
+        "PLAYABLE": 15,
         "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
         "NEEDS_COMPATIBILITY_TEST": 768,
         "RESEARCH_ONLY": 559,
-        "BROKEN": 1,
+        "BROKEN": 2,
         "UNAVAILABLE": 0
       },
       "web_ports_by_class": {
-        "PLAYABLE": 16,
+        "PLAYABLE": 15,
         "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
         "NEEDS_COMPATIBILITY_TEST": 773,
         "RESEARCH_ONLY": 560,
-        "BROKEN": 2,
+        "BROKEN": 3,
         "UNAVAILABLE": 1
       },
-      "playable_games": 16,
+      "playable_games": 15,
       "playable_with_user_files_games": 0,
       "partially_playable_games": 0,
       "needs_compatibility_test_games": 768,
       "research_only_games": 559,
-      "broken_games": 1,
+      "broken_games": 2,
       "unavailable_games": 0,
-      "playable_web_ports": 16,
+      "playable_web_ports": 15,
       "playable_with_user_files_web_ports": 0,
       "legacy_status_preserved": true
     },
@@ -318,25 +318,25 @@
     "tested_games": 18,
     "web_ports_total": 1352,
     "web_ports_by_status": {
-      "PLAYABLE": 16,
+      "PLAYABLE": 15,
       "PLAYABLE_WITH_USER_FILES": 0,
       "PARTIALLY_PLAYABLE": 0,
       "NEEDS_USER_ASSETS": 731,
       "EXTERNAL_ONLY": 21,
       "NEEDS_COMPATIBILITY_TEST": 0,
-      "BROKEN": 2,
+      "BROKEN": 3,
       "UNVERIFIED": 8,
       "UNAVAILABLE": 1,
       "RESEARCH_ONLY": 560,
       "NEEDS_ASSETS": 13
     },
     "web_ports_by_playability_class": {
-      "PLAYABLE": 16,
+      "PLAYABLE": 15,
       "PLAYABLE_WITH_USER_FILES": 0,
       "PARTIALLY_PLAYABLE": 0,
       "NEEDS_COMPATIBILITY_TEST": 773,
       "RESEARCH_ONLY": 560,
-      "BROKEN": 2,
+      "BROKEN": 3,
       "UNAVAILABLE": 1
     },
     "platforms_with_playable_browser_game": 5,
@@ -377,7 +377,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 6759,
+      "duration_ms": 7073,
       "error": null,
       "evidence": {
         "game_id": "a-dark-room",
@@ -416,7 +416,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 3131
+        "duration_ms": 3143
       }
     },
     {
@@ -430,7 +430,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9213,
+      "duration_ms": 9153,
       "error": null,
       "evidence": {
         "game_id": "hextris",
@@ -485,7 +485,7 @@
           "Permissions policy violation: unload is not allowed in this document."
         ],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 5067
+        "duration_ms": 5139
       }
     },
     {
@@ -493,67 +493,15 @@
       "port_index": 0,
       "title": "astray::0",
       "url": "https://wwwtyro.github.io/Astray/",
-      "test_status": "passed",
+      "test_status": "unexpected",
       "verification_status_before": "PLAYABLE",
-      "verification_status_after": "PLAYABLE",
+      "verification_status_after": "BROKEN",
       "playability_class_before": "PLAYABLE",
-      "playability_class_after": "PLAYABLE",
+      "playability_class_after": "BROKEN",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 56443,
-      "error": null,
-      "evidence": {
-        "game_id": "astray",
-        "port_index": 0,
-        "url": "https://wwwtyro.github.io/Astray/",
-        "final_url": "https://wwwtyro.github.io/Astray/",
-        "http_status": 200,
-        "surface_selector": "canvas",
-        "surface_info": {
-          "tag_name": "CANVAS",
-          "id": null,
-          "class_name": "",
-          "canvas_width": 1280,
-          "canvas_height": 720,
-          "text_length": 0,
-          "child_count": 0,
-          "width": 1280,
-          "height": 720
-        },
-        "surface_mode": "canvas",
-        "pixel_stats": {
-          "width": 1280,
-          "height": 720,
-          "sampled_pixels": 25680,
-          "unique_colors": 4212,
-          "dominant_fraction": 0.0604,
-          "non_dominant_fraction": 0.9396
-        },
-        "non_blank": true,
-        "loading_cleared": true,
-        "loading_overlay_allowed": false,
-        "input_performed": true,
-        "input_click_text_performed": false,
-        "input_keys": [
-          "ArrowUp",
-          "ArrowLeft",
-          "ArrowRight",
-          "KeyW",
-          "KeyA",
-          "KeyD"
-        ],
-        "screenshot_changed": true,
-        "text_changed": false,
-        "dom_effect": null,
-        "dom_effect_passed": null,
-        "effect_observed": true,
-        "page_errors": [],
-        "fatal_page_errors": [],
-        "allowed_page_error_patterns": [],
-        "console_error_count": 0,
-        "console_error_samples": [],
-        "classification_on_pass": "PLAYABLE",
-        "duration_ms": 14675
-      }
+      "duration_ms": 34843,
+      "error": "Error: Input was dispatched but no visible effect was detected at https://wwwtyro.github.io/Astray/",
+      "evidence": null
     },
     {
       "game_id": "chrome-dino",
@@ -566,7 +514,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 15086,
+      "duration_ms": 14958,
       "error": null,
       "evidence": {
         "game_id": "chrome-dino",
@@ -592,8 +540,8 @@
           "height": 150,
           "sampled_pixels": 22500,
           "unique_colors": 3,
-          "dominant_fraction": 0.9876,
-          "non_dominant_fraction": 0.0124
+          "dominant_fraction": 0.987,
+          "non_dominant_fraction": 0.013
         },
         "non_blank": true,
         "loading_cleared": true,
@@ -615,7 +563,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 6540
+        "duration_ms": 5980
       }
     },
     {
@@ -629,7 +577,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9740,
+      "duration_ms": 9521,
       "error": null,
       "evidence": {
         "game_id": "battle-city",
@@ -681,7 +629,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 5656
+        "duration_ms": 5378
       }
     },
     {
@@ -695,7 +643,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9600,
+      "duration_ms": 9871,
       "error": null,
       "evidence": {
         "game_id": "river-raid",
@@ -747,7 +695,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 5341
+        "duration_ms": 5644
       }
     },
     {
@@ -761,7 +709,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 125560,
+      "duration_ms": 142088,
       "error": null,
       "evidence": {
         "game_id": "hexgl",
@@ -786,7 +734,7 @@
           "width": 1280,
           "height": 720,
           "sampled_pixels": 25680,
-          "unique_colors": 16113,
+          "unique_colors": 16456,
           "dominant_fraction": 0.0009,
           "non_dominant_fraction": 0.9991
         },
@@ -812,7 +760,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 57795
+        "duration_ms": 62506
       }
     },
     {
@@ -826,7 +774,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 10229,
+      "duration_ms": 10177,
       "error": null,
       "evidence": {
         "game_id": "2048",
@@ -878,7 +826,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 5893
+        "duration_ms": 5766
       }
     },
     {
@@ -892,7 +840,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 8911,
+      "duration_ms": 9367,
       "error": null,
       "evidence": {
         "game_id": "floppy-bird",
@@ -939,7 +887,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 4971
+        "duration_ms": 5131
       }
     },
     {
@@ -953,7 +901,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 14454,
+      "duration_ms": 15304,
       "error": null,
       "evidence": {
         "game_id": "pac-man",
@@ -978,9 +926,9 @@
           "width": 540,
           "height": 390,
           "sampled_pixels": 23400,
-          "unique_colors": 113,
-          "dominant_fraction": 0.7064,
-          "non_dominant_fraction": 0.2936
+          "unique_colors": 94,
+          "dominant_fraction": 0.7065,
+          "non_dominant_fraction": 0.2935
         },
         "non_blank": true,
         "loading_cleared": true,
@@ -1004,7 +952,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 8221
+        "duration_ms": 8721
       }
     },
     {
@@ -1018,7 +966,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9559,
+      "duration_ms": 10032,
       "error": null,
       "evidence": {
         "game_id": "skifree-js",
@@ -1069,7 +1017,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 5559
+        "duration_ms": 5743
       }
     },
     {
@@ -1083,7 +1031,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9105,
+      "duration_ms": 9275,
       "error": null,
       "evidence": {
         "game_id": "clumsy-bird",
@@ -1132,7 +1080,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 5347
+        "duration_ms": 5375
       }
     },
     {
@@ -1146,7 +1094,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 11128,
+      "duration_ms": 11545,
       "error": null,
       "evidence": {
         "game_id": "blockly-games-maze",
@@ -1185,7 +1133,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 6869
+        "duration_ms": 7013
       }
     },
     {
@@ -1199,7 +1147,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 11110,
+      "duration_ms": 11602,
       "error": null,
       "evidence": {
         "game_id": "blockly-games-bird",
@@ -1238,7 +1186,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 6903
+        "duration_ms": 7094
       }
     },
     {
@@ -1252,7 +1200,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9815,
+      "duration_ms": 10040,
       "error": null,
       "evidence": {
         "game_id": "formula-1-wasm4",
@@ -1305,7 +1253,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 5916
+        "duration_ms": 5996
       }
     },
     {
@@ -1319,7 +1267,7 @@
       "playability_class_before": "PLAYABLE",
       "playability_class_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9769,
+      "duration_ms": 10138,
       "error": null,
       "evidence": {
         "game_id": "sapper-wasm4",
@@ -1372,7 +1320,7 @@
         "console_error_count": 0,
         "console_error_samples": [],
         "classification_on_pass": "PLAYABLE",
-        "duration_ms": 5859
+        "duration_ms": 6018
       }
     }
   ]
