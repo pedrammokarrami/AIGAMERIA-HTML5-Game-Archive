@@ -663,9 +663,9 @@ Generated: ${todayUTC()}
 
 ## Probe evidence
 
-${latest?.tests?.length ? table(['Game', 'Port', 'Result', 'URL', 'HTTP', 'Surface', 'Mode', 'Non-blank', 'Screenshot changed', 'Text changed', 'Verification after', 'Duration (ms)', 'Error'], latest.tests.map((test) => {
+${latest?.tests?.length ? table(['Game', 'Port', 'Result', 'URL', 'HTTP', 'Surface', 'Mode', 'Non-blank', 'Screenshot changed', 'Text changed', 'Page errors (recorded)', 'Fatal page errors', 'Verification after', 'Duration (ms)', 'Error'], latest.tests.map((test) => {
   const evidence = test.evidence || {};
-  return [test.game_id, test.port_index, test.test_status, test.url, evidence.http_status ?? '—', evidence.surface_selector ?? '—', evidence.surface_mode ?? '—', evidence.non_blank === true ? 'yes' : evidence.non_blank === false ? 'no' : '—', evidence.screenshot_changed === true ? 'yes' : evidence.screenshot_changed === false ? 'no' : '—', evidence.text_changed === true ? 'yes' : evidence.text_changed === false ? 'no' : '—', test.verification_status_after, test.duration_ms ?? '—', test.error ?? '—'];
+  return [test.game_id, test.port_index, test.test_status, test.url, evidence.http_status ?? '—', evidence.surface_selector ?? '—', evidence.surface_mode ?? '—', evidence.non_blank === true ? 'yes' : evidence.non_blank === false ? 'no' : '—', evidence.screenshot_changed === true ? 'yes' : evidence.screenshot_changed === false ? 'no' : '—', evidence.text_changed === true ? 'yes' : evidence.text_changed === false ? 'no' : '—', (evidence.page_errors || []).join(' | ') || 'none', (evidence.fatal_page_errors || []).join(' | ') || 'none', test.verification_status_after, test.duration_ms ?? '—', test.error ?? '—'];
 })) : 'No probe evidence is present in the latest summary.'}
 
 ## Passing probes
@@ -681,6 +681,8 @@ ${failingTests.length ? table(['Game', 'Port', 'Result', 'Error'], failingTests.
 ${mobileEvidence.length ? table(['Game', 'Port', 'Surface', 'Non-blank', 'Tap effect observed', 'Page errors', 'Error'], mobileEvidence.map((item) => [item.game_id, item.port_index, item.surface_selector ?? '—', item.non_blank ? 'yes' : 'no', item.input_effect_observed ? 'yes' : 'no', (item.page_errors || []).length, item.error ?? '—'])) : 'No mobile evidence files were produced in this run.'}
 
 Mobile observations use a real Chromium context at 390x844 with touch enabled. They are supplemental: they do not promote or demote a port, and a failed mobile observation is reported here rather than hidden.
+
+The Floppy Bird GitHub Pages build fires a \`play() failed because the user didn't interact with the document first\` autoplay rejection on load. It is kept in \`page_errors\`, matched only by the probe's explicit autoplay allowlist, and excluded from \`fatal_page_errors\`; no other probe error is ignored.
 
 ## Additional Playwright tests
 
