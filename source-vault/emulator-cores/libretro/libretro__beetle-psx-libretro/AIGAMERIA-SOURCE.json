@@ -1,0 +1,808 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-beetle-psx-libretro",
+  "title": "Beetle PSX libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "PlayStation 1"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/beetle-psx-libretro",
+  "repository_owner": "libretro",
+  "repository_name": "beetle-psx-libretro",
+  "repository_full_name": "libretro/beetle-psx-libretro",
+  "original_repository_input": "libretro/beetle-psx-libretro",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "21860ce65b9a8f50412769273cf19cfd32b3df22",
+  "upstream_commit_url": "https://github.com/libretro/beetle-psx-libretro/commit/21860ce65b9a8f50412769273cf19cfd32b3df22",
+  "upstream_version": "master@21860ce65b9a",
+  "upstream_description": "Standalone port/fork of Mednafen PSX to the Libretro API.",
+  "upstream_stars": 356,
+  "upstream_forks": 166,
+  "upstream_pushed_at": "2026-12-17T13:33:19Z",
+  "upstream_size_kb": 120153,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:34:48.168Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__beetle-psx-libretro",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "1 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING",
+      "deps/lightning/COPYING",
+      "deps/lightning/COPYING.DOC",
+      "deps/lightning/COPYING.LESSER",
+      "deps/lightrec/COPYING",
+      "deps/openbios/LICENSE.txt",
+      "rhi/COPYING.parallel-psx"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "1 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Mednafen PSX port for libretro. User must supply BIOS/disc files.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1450,
+    "directory_count": 137,
+    "total_bytes": 38697408,
+    "source_file_count": 987,
+    "source_bytes": 27294683,
+    "license_files": [
+      "COPYING",
+      "deps/lightning/COPYING",
+      "deps/lightning/COPYING.DOC",
+      "deps/lightning/COPYING.LESSER",
+      "deps/lightrec/COPYING",
+      "deps/openbios/LICENSE.txt",
+      "rhi/COPYING.parallel-psx"
+    ],
+    "readme_files": [
+      "README.md",
+      "database/README.md",
+      "deps/lightning/README",
+      "deps/lightrec/README.md",
+      "deps/lightrec/tlsf/README.md",
+      "deps/openbios/README.md",
+      "patch_manager/burning_road/README.md",
+      "patch_manager/ff7/README.md",
+      "patch_manager/rr/README.md",
+      "patch_manager/rrr/README.md"
+    ],
+    "build_files": [
+      "Makefile",
+      "deps/lightrec/CMakeLists.txt",
+      "rhi/shaders_vulkan/Makefile",
+      "tools/game_database/Makefile",
+      "tools/glhost/Makefile",
+      "tools/pgxp_color/Makefile",
+      "tools/rhi_interpolation/Makefile",
+      "tools/vkhost/Makefile"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE.md",
+      "AGENTS.md",
+      "HD_TEXTURE_CACHE.md",
+      "PAGE_ALIGN.md",
+      "README.md",
+      "TT_RELIABILITY_AUDIT.md",
+      "database/README.md",
+      "deps/lightning/doc/.cvsignore",
+      "deps/lightning/doc/.gitignore",
+      "deps/lightning/doc/Makefile.am"
+    ],
+    "ci_markers": [
+      ".github/workflows/analog-cable.yml",
+      ".github/workflows/core-options-intl.yml",
+      ".github/workflows/crowdin_prep.yml",
+      ".github/workflows/crowdin_translate.yml",
+      ".github/workflows/gpu-bench.yml",
+      ".github/workflows/gpu-thread.yml",
+      ".github/workflows/gte-state.yml",
+      ".github/workflows/hd-replacement.yml",
+      ".github/workflows/hdr-transform.yml",
+      ".github/workflows/lightrec-threaded.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".el": 1,
+      ".md": 25,
+      ".yml": 31,
+      "(no extension)": 41,
+      ".common": 1,
+      ".h": 384,
+      ".inc": 190,
+      ".doc": 1,
+      ".lesser": 1,
+      ".am": 6,
+      ".conf": 1,
+      ".ok": 69,
+      ".tst": 70,
+      ".c": 340,
+      ".sh": 97,
+      ".ac": 1,
+      ".texi": 2,
+      ".in": 2,
+      ".m4": 1,
+      ".txt": 3,
+      ".cmakein": 1,
+      ".py": 83,
+      ".yaml": 1,
+      ".mk": 2,
+      ".def": 1,
+      ".t": 1,
+      ".cpp": 1,
+      ".s": 41,
+      ".ld": 18,
+      ".parallel-psx": 1,
+      ".vert": 5,
+      ".frag": 17,
+      ".comp": 9,
+      ".scn": 1,
+      ".supp": 1
+    },
+    "top_level_entries": [
+      ".dir-locals.el",
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".travis.yml",
+      "AGENTS.md",
+      "COPYING",
+      "HD_TEXTURE_CACHE.md",
+      "Makefile",
+      "Makefile.common",
+      "PAGE_ALIGN.md",
+      "README.md",
+      "TT_RELIABILITY_AUDIT.md",
+      "appveyor.yml",
+      "beetle_psx_globals.h",
+      "database",
+      "deps",
+      "include",
+      "input.c",
+      "input.h",
+      "input_compatibility.c",
+      "input_compatibility.h",
+      "intl",
+      "jni",
+      "libretro-common",
+      "libretro.c",
+      "libretro.osx.def",
+      "libretro_cbs.h",
+      "libretro_core_options.h",
+      "libretro_core_options_intl.h",
+      "libretro_core_options_intl_z.h",
+      "libretro_game_database.c",
+      "libretro_game_database.h",
+      "libretro_options.h",
+      "link.T",
+      "mc_async.c",
+      "mc_async.h",
+      "mednafen",
+      "osd_message.h",
+      "patch_manager",
+      "pgxp",
+      "rhi",
+      "tools"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 1,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 524288,
+    "removed_files_examples": [
+      {
+        "path": "deps/openbios/openbios.bin",
+        "bytes": 524288,
+        "reason": "bios_or_rom_binary"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 95,
+    "present_count": 21,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/formats/chd/rchd.c",
+            "line": 3117,
+            "pattern": "av_frame",
+            "excerpt": "int rchd_av_parse(const uint8_t *data, size_t len, rchd_av_frame_t *out)"
+          },
+          {
+            "path": "libretro-common/glsym/glsym_gl.c",
+            "line": 288,
+            "pattern": "readPixels",
+            "excerpt": "SYM(ReadPixels),"
+          },
+          {
+            "path": "libretro-common/include/formats/rchd.h",
+            "line": 635,
+            "pattern": "av_frame",
+            "excerpt": "* rchd_av_frame_t:"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/encodings/encoding_deflate.c",
+            "line": 2524,
+            "pattern": "screenshot",
+            "excerpt": "* screenshots hold is nearly every position.  The fourth byte read"
+          },
+          {
+            "path": "libretro-common/formats/png/rpng.c",
+            "line": 3275,
+            "pattern": "screenshot",
+            "excerpt": "* policy number - a 320 MiB screenshot or scan is a real file, not a"
+          },
+          {
+            "path": "libretro-common/formats/png/rpng_encode.c",
+            "line": 318,
+            "pattern": "screenshot",
+            "excerpt": "/* The raw-framebuffer screenshot path - a core's own XRGB8888 or RGB565"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/features/features_cpu.c",
+            "line": 1424,
+            "pattern": "ffmpeg",
+            "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
+          },
+          {
+            "path": "libretro-common/formats/mpeg1/rmpeg1_ps.c",
+            "line": 329,
+            "pattern": "ffmpeg",
+            "excerpt": "* ffmpeg's VCD muxer does this on every audio pack -- and that fill is"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "input.c",
+            "line": 1381,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device( unsigned in_port, unsigned device )"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 136,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* @see retro_set_controller_port_device"
+          },
+          {
+            "path": "tools/allocwatch/report.py",
+            "line": 13,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "r'retro_set_controller_port_device|retro_cheat_set|retro_cheat_reset|'"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "input.c",
+            "line": 50,
+            "pattern": "gamepad",
+            "excerpt": "/*         peripherals, not recommended for standard gamepads */"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 213,
+            "pattern": "gamepad",
+            "excerpt": "* Cores that emulate gamepads should use \\c RETRO_DEVICE_JOYPAD or \\c RETRO_DEVICE_ANALOG,"
+          },
+          {
+            "path": "mednafen/psx/frontio.c",
+            "line": 46,
+            "pattern": "gamepad",
+            "excerpt": "static InputDevice *Device_Gamepad_Create(void);"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "input.c",
+            "line": 27,
+            "pattern": "mouse",
+            "excerpt": "static int32_t mouse_sensitivity_q16 = (1 << 16); /* 1.0 in Q16 */"
+          },
+          {
+            "path": "input.h",
+            "line": 14,
+            "pattern": "mouse",
+            "excerpt": "#define RETRO_DEVICE_PS_MOUSE              RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_MOUSE, 0)"
+          },
+          {
+            "path": "input_compatibility.c",
+            "line": 23,
+            "pattern": "mouse",
+            "excerpt": "{ RETRO_DEVICE_PS_MOUSE,               BEETLE_DB_CTRL_MOUSE },"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro.c",
+            "line": 2316,
+            "pattern": "readMemory",
+            "excerpt": "* cpu.c calls these from its ReadMemory_uN helpers. */"
+          },
+          {
+            "path": "mednafen/psx/cpu.c",
+            "line": 220,
+            "pattern": "readMemory",
+            "excerpt": "uint8_t  fudge;      /* a load's, as ReadMemory times it */"
+          },
+          {
+            "path": "mednafen/psx/cpu_run.h",
+            "line": 39,
+            "pattern": "readMemory",
+            "excerpt": "#define CPU_READ_u8(a)  (CPU_FREE_READ((a), 1), ReadMemory_u8(&timestamp, (a)))"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "input.c",
+            "line": 203,
+            "pattern": "savestate",
+            "excerpt": "*  serialized into a savestate - so no state-format compatibility is"
+          },
+          {
+            "path": "libretro-common/encodings/encoding_deflate.c",
+            "line": 3325,
+            "pattern": "savestate",
+            "excerpt": "* on a savestate-like corpus)."
+          },
+          {
+            "path": "libretro-common/encodings/encoding_rzstd.c",
+            "line": 3617,
+            "pattern": "savestate",
+            "excerpt": "* the replay checkpoints and the savestate writer run on the frame's"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/lightrec/lightrec.c",
+            "line": 2781,
+            "pattern": "state_size",
+            "excerpt": "size_t lut_size, lut_entries, walk_size, pages_size, state_size;"
+          },
+          {
+            "path": "input.c",
+            "line": 203,
+            "pattern": "savestate",
+            "excerpt": "*  serialized into a savestate - so no state-format compatibility is"
+          },
+          {
+            "path": "libretro-common/encodings/encoding_deflate.c",
+            "line": 3325,
+            "pattern": "savestate",
+            "excerpt": "* on a savestate-like corpus)."
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/encodings/encoding_rzstd.c",
+            "line": 138,
+            "pattern": "replay",
+            "excerpt": "* replay, and 0.8x on long runs of one value, where it wins. That"
+          },
+          {
+            "path": "libretro-common/formats/flac/rflac_internal.h",
+            "line": 28,
+            "pattern": "replay",
+            "excerpt": "* geometry, for the read cursor, and in one case replayed the bitstream"
+          },
+          {
+            "path": "libretro-common/formats/image_transfer.c",
+            "line": 1752,
+            "pattern": "movie",
+            "excerpt": "return rmp4_video_stream_seek_movie_begin_ns((rmp4_video_stream_t*)stream,"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/formats/vorbis/rvorbis.c",
+            "line": 442,
+            "pattern": "breakpoint",
+            "excerpt": "f->error=e; /* breakpoint for debugging */"
+          },
+          {
+            "path": "libretro-common/include/rthreads/rthreads.h",
+            "line": 176,
+            "pattern": "debugger",
+            "excerpt": "* Labels the calling thread for debuggers, crash dumps and system"
+          },
+          {
+            "path": "libretro.c",
+            "line": 4827,
+            "pattern": "debugger",
+            "excerpt": "ForceEventUpdates(0); // FIXME to work with debugger step mode."
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "input.c",
+            "line": 197,
+            "pattern": "netplay",
+            "excerpt": "*  two netplay peers could derive different controller bytes from"
+          },
+          {
+            "path": "libretro-common/formats/data_transfer.c",
+            "line": 457,
+            "pattern": "rollback",
+            "excerpt": "* rollback that is right in one case and wrong in the other is worse"
+          },
+          {
+            "path": "libretro-common/include/formats/rflac.h",
+            "line": 164,
+            "pattern": "rollback",
+            "excerpt": "* rflac_process keeps its usual input, one-coded-frame work and rollback"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 363,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Emscripten"
+          },
+          {
+            "path": "libretro-common/encodings/encoding_crc32.c",
+            "line": 84,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* every Clang build, which is every Apple, Android NDK, Emscripten and"
+          },
+          {
+            "path": "libretro-common/features/features_cpu.c",
+            "line": 178,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#ifdef __EMSCRIPTEN__"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/lightrec/lightrec.h",
+            "line": 124,
+            "pattern": "android",
+            "excerpt": "#if defined(__ANDROID__) && defined(__aarch64__)"
+          },
+          {
+            "path": "include/vulkan/vk_platform.h",
+            "line": 54,
+            "pattern": "android",
+            "excerpt": "#elif defined(__ANDROID__) && defined(__ARM_ARCH) && __ARM_ARCH < 7"
+          },
+          {
+            "path": "include/vulkan/vulkan.h",
+            "line": 23,
+            "pattern": "android",
+            "excerpt": "#ifdef VK_USE_PLATFORM_ANDROID_KHR"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 266,
+            "pattern": "WIN32",
+            "excerpt": "CC      = $(CELL_SDK)/host-win32/ppu/bin/ppu-lv2-gcc.exe"
+          },
+          {
+            "path": "deps/lightning/check/gen_cbit.c",
+            "line": 32,
+            "pattern": "_WIN32",
+            "excerpt": "#  if __WORDSIZE == 64 && _WIN32\\n\\"
+          },
+          {
+            "path": "deps/lightning/check/lightning.c",
+            "line": 2811,
+            "pattern": "_WIN32",
+            "excerpt": "#if _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 68,
+            "pattern": "pthread",
+            "excerpt": "PTHREAD_FLAGS = -lpthread"
+          },
+          {
+            "path": "deps/lightning/check/catomic.c",
+            "line": 2,
+            "pattern": "pthread",
+            "excerpt": "#include <pthread.h>"
+          },
+          {
+            "path": "deps/lightning/check/ccall.c",
+            "line": 815,
+            "pattern": "X11",
+            "excerpt": "#define calx11(X,T)\tcalx10(X,T)\t\tcal##X##n(T,11)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 166,
+            "pattern": "macOS",
+            "excerpt": "fpic += -mmacosx-version-min=10.5"
+          },
+          {
+            "path": "deps/lightning/check/riprel.c",
+            "line": 53,
+            "pattern": "__APPLE__",
+            "excerpt": "#if !(__OpenBSD__ || __APPLE__)"
+          },
+          {
+            "path": "deps/lightning/check/setcode.c",
+            "line": 41,
+            "pattern": "__APPLE__",
+            "excerpt": "#if !(__OpenBSD__ || __APPLE__)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 190,
+            "pattern": "ios",
+            "excerpt": "# iOS"
+          },
+          {
+            "path": "deps/lightrec/blockcache.c",
+            "line": 95,
+            "pattern": "ios",
+            "excerpt": "* that we track here; skip BIOS and other maps. */"
+          },
+          {
+            "path": "deps/lightrec/disassembler.c",
+            "line": 43,
+            "pattern": "ios",
+            "excerpt": "[OP_META_BIOS]\t\t= \"bios    \","
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/lightning/check/lightning.c",
+            "line": 4654,
+            "pattern": "dlopen",
+            "excerpt": "DL_HANDLE = dlopen(NULL, RTLD_LAZY);"
+          },
+          {
+            "path": "libretro-common/cdrom/cdrom.c",
+            "line": 70,
+            "pattern": "plugin",
+            "excerpt": "#include <IOKit/IOCFPlugIn.h>"
+          },
+          {
+            "path": "libretro-common/include/vfs/vfs.h",
+            "line": 261,
+            "pattern": "plugin",
+            "excerpt": "void *iokit_plugin;   /* IOCFPlugInInterface ** */"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/encodings/encoding_utf.c",
+            "line": 850,
+            "pattern": "headless",
+            "excerpt": "* (headless machines, containers, any process that never calls"
+          },
+          {
+            "path": "tools/glhost/color_lanes.sh",
+            "line": 2,
+            "pattern": "headless",
+            "excerpt": "# Hardware color lanes for the OpenGL renderer, run headless through glhost"
+          },
+          {
+            "path": "tools/glhost/copy_lanes.sh",
+            "line": 46,
+            "pattern": "headless",
+            "excerpt": "# $1 name, $2 VKHOST_VARS. Headless Vulkan uses the v1 device callback."
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "beetle_psx_globals.h",
+            "line": 33,
+            "pattern": "bot",
+            "excerpt": "* both halves of VRAM are populated with current-frame content"
+          },
+          {
+            "path": "deps/lightning/lib/aarch64-logical-immediates.c",
+            "line": 67,
+            "pattern": "bot",
+            "excerpt": "// trailing ones. (These will both be positive, as we already rejected 0"
+          },
+          {
+            "path": "deps/lightning/lib/jit_ia64-cpu.c",
+            "line": 44,
+            "pattern": "bot",
+            "excerpt": "* location. For data, modes for both big and little endian byte order are"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 987,
+    "scanned_bytes": 20264123,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1022,
+    "scanned_bytes": 19093135,
+    "scan_truncated": false
+  },
+  "local_content_hash": "614ac01c7867b169854ff45d4bb651b9f88bbfb5ef08b1cb9e0cf45b279364cc",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -1,0 +1,665 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "binbashbanana-webretro",
+  "title": "WebRetro",
+  "category": "multi-system",
+  "subcategory": "frontends",
+  "kind": "browser_emulator_frontend",
+  "platforms": [
+    "Browser",
+    "WebAssembly"
+  ],
+  "execution_targets": [
+    "Browser",
+    "WebAssembly",
+    "libretro cores"
+  ],
+  "maturity": "legacy",
+  "original_url": "https://github.com/BinBashBanana/webretro",
+  "repository_owner": "BinBashBanana",
+  "repository_name": "webretro",
+  "repository_full_name": "BinBashBanana/webretro",
+  "original_repository_input": "BinBashBanana/webretro",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "ec294546ae4ce540c4704b009c457ced1124b4c2",
+  "upstream_commit_url": "https://github.com/BinBashBanana/webretro/commit/ec294546ae4ce540c4704b009c457ced1124b4c2",
+  "upstream_version": "master@ec294546ae4c",
+  "upstream_description": "RetroArch in your browser",
+  "upstream_stars": 369,
+  "upstream_forks": 496,
+  "upstream_pushed_at": "2023-03-31T14:30:20Z",
+  "upstream_size_kb": 35350,
+  "upstream_language": "GLSL",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:35:42.377Z",
+  "local_directory": "source-vault/multi-system/frontends/BinBashBanana__webretro",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "27 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "MIT",
+    "spdx_identifier": "MIT",
+    "name": "MIT License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "embed/roms/LICENSE.txt"
+    ],
+    "upstream_license_api": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "27 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "RetroArch-in-the-browser frontend; works with libretro cores. Upstream maintenance is older.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 372,
+    "directory_count": 51,
+    "total_bytes": 12751658,
+    "source_file_count": 127,
+    "source_bytes": 5839749,
+    "license_files": [
+      "LICENSE",
+      "embed/roms/LICENSE.txt"
+    ],
+    "readme_files": [
+      "readme.md",
+      "source/readme.md"
+    ],
+    "build_files": [
+      "utils/package.json"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "readme.md",
+      "source/readme.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 3,
+      ".png": 152,
+      ".css": 2,
+      ".js": 34,
+      ".xcf": 1,
+      ".json": 3,
+      ".svg": 1,
+      ".ttf": 2,
+      ".txt": 3,
+      ".py": 1,
+      ".glslp": 54,
+      ".glsl": 75,
+      ".html": 14,
+      ".md": 2,
+      ".patch": 25
+    },
+    "top_level_entries": [
+      ".gitattributes",
+      ".gitignore",
+      "LICENSE",
+      "assets",
+      "bundle",
+      "cores",
+      "embed",
+      "index.html",
+      "info",
+      "manifest.json",
+      "pwa-sw.js",
+      "pwa.js",
+      "readme.md",
+      "source",
+      "uauth",
+      "utils"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 27,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 68423674,
+    "removed_files_examples": [
+      {
+        "path": "cores/mupen64plus_next_libretro.wasm",
+        "bytes": 6154600,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/mednafen_psx_hw_libretro.wasm",
+        "bytes": 5074868,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/genesis_plus_gx_libretro.wasm",
+        "bytes": 4370575,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/snes9x_libretro.wasm",
+        "bytes": 4214155,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/parallel_n64_libretro.wasm",
+        "bytes": 3993836,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/nestopia_libretro.wasm",
+        "bytes": 3817357,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/melonds_libretro.wasm",
+        "bytes": 3047134,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/neocd_libretro.wasm",
+        "bytes": 2917616,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/stella2014_libretro.wasm",
+        "bytes": 2841302,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/yabause_libretro.wasm",
+        "bytes": 2719316,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/mgba_libretro.wasm",
+        "bytes": 2716740,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/virtualjaguar_libretro.wasm",
+        "bytes": 2571989,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/gearcoleco_libretro.wasm",
+        "bytes": 2090611,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/mednafen_ngp_libretro.wasm",
+        "bytes": 2081996,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/o2em_libretro.wasm",
+        "bytes": 2047760,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/mednafen_wswan_libretro.wasm",
+        "bytes": 2027273,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/a5200_libretro.wasm",
+        "bytes": 2003624,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/handy_libretro.wasm",
+        "bytes": 2001335,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/mednafen_vb_libretro.wasm",
+        "bytes": 1971196,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/opera_libretro.wasm",
+        "bytes": 1959218,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/vecx_libretro.wasm",
+        "bytes": 1948083,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/freeintv_libretro.wasm",
+        "bytes": 1938479,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/prosystem_libretro.wasm",
+        "bytes": 1912524,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "cores/freechaf_libretro.wasm",
+        "bytes": 1898030,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "assets/zip-2.4.7.min.js",
+        "bytes": 83922,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "embed/roms/2048.nes",
+        "bytes": 16400,
+        "reason": "blocked_asset_extension:.nes"
+      },
+      {
+        "path": "assets/md5.min.js",
+        "bytes": 3735,
+        "reason": "blocked_asset_extension:.min.js"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 59,
+    "present_count": 13,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/a5200_libretro.js",
+            "line": 1,
+            "pattern": "glReadPixels",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          },
+          {
+            "path": "cores/freechaf_libretro.js",
+            "line": 1,
+            "pattern": "glReadPixels",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          },
+          {
+            "path": "cores/freeintv_libretro.js",
+            "line": 1,
+            "pattern": "glReadPixels",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.css",
+            "line": 723,
+            "pattern": "screenshot",
+            "excerpt": "#keybindmanager, #screenshotmanager, #savemanager, #romselector {"
+          },
+          {
+            "path": "assets/base.js",
+            "line": 18,
+            "pattern": "screenshot",
+            "excerpt": "var defaultKeybinds = 'input_player1_start = \"enter\"\\ninput_player1_select = \"space\"\\ninput_player1_l = \"e\"\\ninput_player1_l2 = \"r\"\\ninput_player1_r = \"p\"\\ninput_player1_r2 = \"o\"\\ninput_player1_a = \"h\"\\ninput_player1_b ="
+          },
+          {
+            "path": "index.html",
+            "line": 61,
+            "pattern": "screenshot",
+            "excerpt": "<li>Screenshots"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/a5200_libretro.js",
+            "line": 1,
+            "pattern": "gamepad",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          },
+          {
+            "path": "cores/freechaf_libretro.js",
+            "line": 1,
+            "pattern": "gamepad",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          },
+          {
+            "path": "cores/freeintv_libretro.js",
+            "line": 1,
+            "pattern": "gamepad",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.js",
+            "line": 250,
+            "pattern": "keyboard",
+            "excerpt": "var e = new KeyboardEvent(type, {code: info.code || undefined, key: info.key || undefined, shiftKey: info.shiftKey || undefined});"
+          },
+          {
+            "path": "assets/jswindow.js",
+            "line": 82,
+            "pattern": "mouse",
+            "excerpt": "vWindow.outerWindow.addEventListener(\"mousedown\", function(e) {"
+          },
+          {
+            "path": "cores/a5200_libretro.js",
+            "line": 1,
+            "pattern": "keyboard",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.js",
+            "line": 35,
+            "pattern": "savestate",
+            "excerpt": "var saveState = document.getElementById(\"savestate\");"
+          },
+          {
+            "path": "index.html",
+            "line": 51,
+            "pattern": "savestate",
+            "excerpt": "<li class=\"pointer disabled\" id=\"savestate\">Save State</li>"
+          },
+          {
+            "path": "utils/webretro-standalone.html",
+            "line": 51,
+            "pattern": "savestate",
+            "excerpt": "<li class=\"pointer disabled\" id=\"savestate\">Save State</li>"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.js",
+            "line": 18,
+            "pattern": "save_state",
+            "excerpt": "var defaultKeybinds = 'input_player1_start = \"enter\"\\ninput_player1_select = \"space\"\\ninput_player1_l = \"e\"\\ninput_player1_l2 = \"r\"\\ninput_player1_r = \"p\"\\ninput_player1_r2 = \"o\"\\ninput_player1_a = \"h\"\\ninput_player1_b ="
+          },
+          {
+            "path": "index.html",
+            "line": 51,
+            "pattern": "savestate",
+            "excerpt": "<li class=\"pointer disabled\" id=\"savestate\">Save State</li>"
+          },
+          {
+            "path": "utils/webretro-standalone.html",
+            "line": 51,
+            "pattern": "savestate",
+            "excerpt": "<li class=\"pointer disabled\" id=\"savestate\">Save State</li>"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.js",
+            "line": 19,
+            "pattern": "input_movie",
+            "excerpt": "var nulKeys = 'input_ai_service = \"nul\"\\ninput_ai_service_axis = \"nul\"\\ninput_ai_service_btn = \"nul\"\\ninput_ai_service_mbtn = \"nul\"\\ninput_audio_mute = \"nul\"\\ninput_audio_mute_axis = \"nul\"\\ninput_audio_mute_btn = \"nul\"\\n"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": false,
+        "evidence": []
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.js",
+            "line": 19,
+            "pattern": "netplay",
+            "excerpt": "var nulKeys = 'input_ai_service = \"nul\"\\ninput_ai_service_axis = \"nul\"\\ninput_ai_service_btn = \"nul\"\\ninput_ai_service_mbtn = \"nul\"\\ninput_audio_mute = \"nul\"\\ninput_audio_mute_axis = \"nul\"\\ninput_audio_mute_btn = \"nul\"\\n"
+          },
+          {
+            "path": "uauth/isolatedpicker.html",
+            "line": 67,
+            "pattern": "coop",
+            "excerpt": "if (e.data == \"acknowledged\") window.close(); // with coop, this window has \"ownership\" over itself"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.js",
+            "line": 398,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "// emscripten is stupid and removes css width and height properties from the canvas - https://github.com/emscripten-core/emscripten/issues/6353"
+          },
+          {
+            "path": "cores/a5200_libretro.js",
+            "line": 1,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          },
+          {
+            "path": "cores/freechaf_libretro.js",
+            "line": 1,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.js",
+            "line": 142,
+            "pattern": "android",
+            "excerpt": "(function(a){if(/(android|bb\\d+|meego).+mobile|avantgo|bada\\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": false,
+        "evidence": []
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": false,
+        "evidence": []
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": false,
+        "evidence": []
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.js",
+            "line": 9,
+            "pattern": "ios",
+            "excerpt": "var fsBundleDirs, fsBundleFiles, loadStatus, romName, isPaused, wasmReady, bundleReady, biosReady, romMode, core, wIdb, romUploadCallback, latestVersion, mainCompleted, currentManager, romUploadsReady, realRomExt, curren"
+          },
+          {
+            "path": "bundle/shaders/shaders_glsl/crt/shaders/crt-lottes-fast.glsl",
+            "line": 659,
+            "pattern": "ios",
+            "excerpt": "// Compute the ratios of {R,G,B}"
+          },
+          {
+            "path": "cores/a5200_libretro.js",
+            "line": 1,
+            "pattern": "ios",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.js",
+            "line": 89,
+            "pattern": "plugin",
+            "excerpt": "var coreOptions = {\"a5200\": {\"lowpass\": 'a5200_low_pass_filter = \"enabled\"\\n'}, \"mednafen_psx\": {\"highres\": 'beetle_psx_internal_resolution = \"2x\"\\n', \"ditherscaling\": 'beetle_psx_dither_mode = \"internal resolution\"\\n', "
+          },
+          {
+            "path": "cores/a5200_libretro.js",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          },
+          {
+            "path": "cores/freechaf_libretro.js",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "var Module=typeof Module!==\"undefined\"?Module:{};var moduleOverrides={};var key;for(key in Module){if(Module.hasOwnProperty(key)){moduleOverrides[key]=Module[key]}}var arguments_=[];var thisProgram=\"./this.program\";var q"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/base.css",
+            "line": 67,
+            "pattern": "bot",
+            "excerpt": "bottom: 0px;"
+          },
+          {
+            "path": "assets/jswindow.css",
+            "line": 6,
+            "pattern": "bot",
+            "excerpt": "resize: both;"
+          },
+          {
+            "path": "assets/jswindow.js",
+            "line": 10,
+            "pattern": "bot",
+            "excerpt": "var bottomClip = 24;"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 127,
+    "scanned_bytes": 4635354,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 132,
+    "scanned_bytes": 3676610,
+    "scan_truncated": false
+  },
+  "local_content_hash": "d9ebd383cfc7011d40ac46823e9f58af647f53ab6b813268234869d1ba2fa624",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

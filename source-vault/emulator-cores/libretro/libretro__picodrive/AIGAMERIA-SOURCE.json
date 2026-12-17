@@ -1,0 +1,895 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-picodrive",
+  "title": "PicoDrive libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Sega Genesis / Mega Drive",
+    "Sega CD",
+    "Sega 32X"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/picodrive",
+  "repository_owner": "libretro",
+  "repository_name": "picodrive",
+  "repository_full_name": "libretro/picodrive",
+  "original_repository_input": "libretro/picodrive",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "dbdec263599e9aed2a845899ee7e2c32ee74ef0c",
+  "upstream_commit_url": "https://github.com/libretro/picodrive/commit/dbdec263599e9aed2a845899ee7e2c32ee74ef0c",
+  "upstream_version": "master@dbdec263599e",
+  "upstream_description": "Fast MegaDrive/MegaCD/32X emulator",
+  "upstream_stars": 58,
+  "upstream_forks": 78,
+  "upstream_pushed_at": "2026-12-16T18:50:16Z",
+  "upstream_size_kb": 11763,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:34:38.538Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__picodrive",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "11 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING",
+      "cpu/cyclone/License.txt",
+      "pico/cd/libchdr/LICENSE.txt",
+      "pico/cd/libchdr/deps/lzma-24.05/LICENSE",
+      "pico/cd/libchdr/deps/zlib-1.3.1/LICENSE",
+      "pico/cd/libchdr/deps/zstd-1.5.6/COPYING",
+      "pico/cd/libchdr/deps/zstd-1.5.6/LICENSE",
+      "pico/cd/libchdr/deps/zstd-1.5.6/build/LICENSE",
+      "pico/sound/emu2413/LICENSE",
+      "platform/common/dr_libs/LICENSE",
+      "platform/common/dr_libs/tests/external/miniaudio/LICENSE",
+      "platform/common/tremor/COPYING"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "11 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Fast MegaDrive/MegaCD/32X libretro core.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1667,
+    "directory_count": 284,
+    "total_bytes": 28098695,
+    "source_file_count": 1141,
+    "source_bytes": 21992658,
+    "license_files": [
+      "COPYING",
+      "cpu/cyclone/License.txt",
+      "pico/cd/libchdr/LICENSE.txt",
+      "pico/cd/libchdr/deps/lzma-24.05/LICENSE",
+      "pico/cd/libchdr/deps/zlib-1.3.1/LICENSE",
+      "pico/cd/libchdr/deps/zstd-1.5.6/COPYING",
+      "pico/cd/libchdr/deps/zstd-1.5.6/LICENSE",
+      "pico/cd/libchdr/deps/zstd-1.5.6/build/LICENSE",
+      "pico/sound/emu2413/LICENSE",
+      "platform/common/dr_libs/LICENSE",
+      "platform/common/dr_libs/tests/external/miniaudio/LICENSE",
+      "platform/common/tremor/COPYING"
+    ],
+    "readme_files": [
+      "README.md",
+      "cpu/cz80/readme.txt",
+      "cpu/musashi/readme.txt",
+      "pico/cd/libchdr/README.md",
+      "pico/cd/libchdr/deps/zlib-1.3.1/README",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/README.contrib",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/ada/readme.txt",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/blast/README",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/delphi/readme.txt",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/dotzlib/readme.txt"
+    ],
+    "build_files": [
+      "Makefile",
+      "cpu/cyclone/Makefile",
+      "cpu/musashi/Makefile",
+      "pico/cd/libchdr/CMakeLists.txt",
+      "pico/cd/libchdr/deps/lzma-24.05/CMakeLists.txt",
+      "pico/cd/libchdr/deps/zlib-1.3.1/CMakeLists.txt",
+      "pico/cd/libchdr/deps/zlib-1.3.1/Makefile",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/blast/Makefile",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/dotzlib/DotZLib.sln",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/dotzlib/DotZLib/DotZLib.csproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/minizip/Makefile",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/nuget/nuget.csproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/nuget/nuget.sln",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/puff/Makefile",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/untgz/Makefile",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc10/miniunz.vcxproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc10/minizip.vcxproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc10/testzlib.vcxproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc10/testzlibdll.vcxproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc10/zlibstat.vcxproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc10/zlibvc.sln",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc10/zlibvc.vcxproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc11/miniunz.vcxproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc11/minizip.vcxproj",
+      "pico/cd/libchdr/deps/zlib-1.3.1/contrib/vstudio/vc11/testzlib.vcxproj"
+    ],
+    "test_markers": [
+      "cpu/cyclone/tests/crash_cyclone.bin",
+      "cpu/cyclone/tests/test_abcd.bin",
+      "cpu/cyclone/tests/test_cmpm.bin",
+      "cpu/cyclone/tests/test_div.bin",
+      "cpu/cyclone/tests/test_misc2_gen.c",
+      "cpu/cyclone/tests/test_negx.bin",
+      "cpu/cyclone/tests/test_rol.bin",
+      "cpu/cyclone/tests/test_shift.bin",
+      "cpu/cyclone/tests/test_trace.bin",
+      "cpu/cyclone/tests/test_trace.s"
+    ],
+    "example_markers": [
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/README.examples",
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/enough.c",
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/fitblk.c",
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/gun.c",
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/gzappend.c",
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/gzjoin.c",
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/gzlog.c",
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/gzlog.h",
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/gznorm.c",
+      "pico/cd/libchdr/deps/zlib-1.3.1/examples/zlib_how.html"
+    ],
+    "docs_markers": [
+      "README.md",
+      "pico/cd/libchdr/README.md",
+      "pico/cd/libchdr/deps/zlib-1.3.1/doc/algorithm.txt",
+      "pico/cd/libchdr/deps/zlib-1.3.1/doc/crc-doc.1.0.pdf",
+      "pico/cd/libchdr/deps/zlib-1.3.1/doc/rfc1950.txt",
+      "pico/cd/libchdr/deps/zlib-1.3.1/doc/rfc1951.txt",
+      "pico/cd/libchdr/deps/zlib-1.3.1/doc/rfc1952.txt",
+      "pico/cd/libchdr/deps/zlib-1.3.1/doc/txtvsbin.txt",
+      "pico/cd/libchdr/deps/zstd-1.5.6/.github/ISSUE_TEMPLATE/bug_report.md",
+      "pico/cd/libchdr/deps/zstd-1.5.6/.github/ISSUE_TEMPLATE/feature_request.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/prepare.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "platform/libpicofe",
+      "cpu/cyclone",
+      "pico/sound/emu2413",
+      "pico/cd/libchdr",
+      "platform/common/dr_libs"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 18,
+      "(no extension)": 149,
+      ".libretro": 1,
+      ".md": 58,
+      ".txt": 56,
+      ".s": 35,
+      ".h": 379,
+      ".c": 489,
+      ".cpp": 33,
+      ".bin": 11,
+      ".html": 4,
+      ".mk": 4,
+      ".cfg": 4,
+      ".asm": 2,
+      ".in": 9,
+      ".pup": 1,
+      ".sas": 1,
+      ".contrib": 1,
+      ".adb": 7,
+      ".ads": 3,
+      ".gpr": 1,
+      ".pk": 1,
+      ".pas": 4,
+      ".mak": 5,
+      ".cs": 9,
+      ".csproj": 2,
+      ".build": 8,
+      ".chm": 1,
+      ".sln": 13,
+      ".cc": 2,
+      ".am": 1,
+      ".ac": 1,
+      ".com": 2,
+      ".1": 5,
+      ".raw": 26,
+      ".msc": 3,
+      ".vcxproj": 39,
+      ".filters": 7,
+      ".rc": 10,
+      ".def": 9,
+      ".vcproj": 14,
+      ".pdf": 2,
+      ".examples": 1,
+      ".bor": 2,
+      ".dj2": 1,
+      ".emx": 2,
+      ".tc": 1,
+      ".riscos": 1,
+      ".mms": 1,
+      ".os2": 1,
+      ".sh": 84,
+      ".inc": 1,
+      ".qpg": 1,
+      ".xml": 1,
+      ".gcc": 1,
+      ".cmakein": 2,
+      ".3": 1,
+      ".swift": 1,
+      ".props": 1,
+      ".cmd": 9,
+      ".cmake": 4,
+      ".py": 13,
+      ".inl": 2,
+      ".png": 36,
+      ".lua": 2,
+      ".yaml": 1,
+      ".bat": 8,
+      ".modulemap": 1,
+      ".res": 2,
+      ".exit": 3,
+      ".glob": 10,
+      ".exact": 26,
+      ".ignore": 1,
+      ".csv": 1,
+      ".t": 2,
+      ".wav": 1,
+      ".gpe": 1,
+      ".ini": 1,
+      ".ko": 1,
+      ".sinc": 3,
+      ".dge": 1,
+      ".desktop": 4,
+      ".template": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".gitmodules",
+      "AUTHORS",
+      "COPYING",
+      "ChangeLog",
+      "Makefile",
+      "Makefile.libretro",
+      "README.md",
+      "configure",
+      "cpu",
+      "jni",
+      "pico",
+      "platform",
+      "tools",
+      "unzip",
+      "zlib"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 11,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 181311,
+    "removed_files_examples": [
+      {
+        "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/golden-decompression/block-128k.zst",
+        "bytes": 131081,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "tools/bin_to_cso_mp3/bin_to_cso_mp3.exe",
+        "bytes": 28672,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "platform/gp2x/warm_2.4.25.o",
+        "bytes": 10062,
+        "reason": "blocked_asset_extension:.o"
+      },
+      {
+        "path": "platform/gp2x/warm_2.4.26-open2x.o",
+        "bytes": 9493,
+        "reason": "blocked_asset_extension:.o"
+      },
+      {
+        "path": "pico/cd/libchdr/deps/zlib-1.3.1/zlib.map",
+        "bytes": 1453,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/gzip/hufts-segv.gz",
+        "bytes": 425,
+        "reason": "blocked_asset_extension:.gz"
+      },
+      {
+        "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/golden-decompression/rle-first-block.zst",
+        "bytes": 45,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/golden-decompression-errors/zeroSeq_extraneous.zst",
+        "bytes": 27,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/golden-decompression/zeroSeq_2B.zst",
+        "bytes": 25,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/golden-decompression-errors/off0.bin.zst",
+        "bytes": 17,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/golden-decompression/empty-block.zst",
+        "bytes": 11,
+        "reason": "blocked_asset_extension:.zst"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "platform/libpicofe",
+      "cpu/cyclone",
+      "pico/sound/emu2413",
+      "pico/cd/libchdr",
+      "platform/common/dr_libs"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 6573,
+      "output_tail": "d1a166c83ab445b1c14bc83d37c84e18d172e5f5'\nSubmodule path 'platform/libpicofe': checked out '9ed5822606dd7ff20a782a882e8fd611cb53ba88'\n\nSubmodule 'cpu/cyclone' (https://github.com/irixxxx/cyclone68000.git) registered for path 'cpu/cyclone'\nSubmodule 'pico/cd/libchdr' (https://github.com/irixxxx/libchdr.git) registered for path 'pico/cd/libchdr'\nSubmodule 'pico/sound/emu2413' (https://github.com/digital-sound-antiques/emu2413.git) registered for path 'pico/sound/emu2413'\nSubmodule 'platform/common/dr_libs' (https://github.com/mackron/dr_libs.git) registered for path 'platform/common/dr_libs'\nSubmodule 'platform/libpicofe' (https://github.com/irixxxx/libpicofe.git) registered for path 'platform/libpicofe'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/libretro-picodrive-1797543270166/cpu/cyclone'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/libretro-picodrive-1797543270166/pico/cd/libchdr'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/libretro-picodrive-1797543270166/pico/sound/emu2413'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/libretro-picodrive-1797543270166/platform/common/dr_libs'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/libretro-picodrive-1797543270166/platform/libpicofe'...\nFrom https://github.com/irixxxx/cyclone68000\n * branch            3ac7cf1bdeecb60e2414980e8dc72ff092f69769 -> FETCH_HEAD\nFrom https://github.com/digital-sound-antiques/emu2413\n * branch            a2dfc20ff507e4fd075cd325620bcea655e2c1f7 -> FETCH_HEAD\nFrom https://github.com/mackron/dr_libs\n * branch            dd762b861ecadf5ddd5fb03e9ca1db6707b54fbb -> FETCH_HEAD\nSubmodule 'tests/external/miniaudio' (https://github.com/dr-soft/miniaudio.git) registered for path 'platform/common/dr_libs/tests/external/miniaudio'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/libretro-picodrive-1797543270166/platform/common/dr_libs/tests/external/miniaudio'...\nFrom https://github.com/dr-soft/miniaudio\n * branch            d1a166c83ab445b1c14bc83d37c84e18d172e5f5 -> FETCH_HEAD\nFrom https://github.com/irixxxx/libpicofe\n * branch            9ed5822606dd7ff20a782a882e8fd611cb53ba88 -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 91,
+    "present_count": 20,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "platform/libretro/libretro-common/formats/png/rpng.c",
+            "line": 2871,
+            "pattern": "screenshot",
+            "excerpt": "* policy number - a 320 MiB screenshot or scan is a real file, not a"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "platform/common/mp3_libavcodec.c",
+            "line": 3,
+            "pattern": "ffmpeg",
+            "excerpt": "* Uses Libav/FFmpeg libavcodec"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "platform/libpicofe/in_sdl.c",
+            "line": 456,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(event);"
+          },
+          {
+            "path": "platform/libretro/libretro-common/include/libretro.h",
+            "line": 136,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* @see retro_set_controller_port_device"
+          },
+          {
+            "path": "platform/libretro/libretro.c",
+            "line": 683,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "pico/pico_int.h",
+            "line": 332,
+            "pattern": "gamepad",
+            "excerpt": "unsigned char padTHPhase[2]; // 02 phase of gamepad TH switches"
+          },
+          {
+            "path": "platform/common/input_pico.h",
+            "line": 4,
+            "pattern": "gamepad",
+            "excerpt": "/* gamepad - MXYZ SACB RLDU */"
+          },
+          {
+            "path": "platform/libpicofe/in_sdl.c",
+            "line": 28,
+            "pattern": "SDL_Joystick",
+            "excerpt": "SDL_Joystick *joy;"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 293,
+            "pattern": "keyboard",
+            "excerpt": "platform/common/menu_pico.o platform/common/keyboard.o platform/common/config_file.o"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/DEPRECATED-test-zstd-speed.py",
+            "line": 375,
+            "pattern": "keyboard",
+            "excerpt": "except KeyboardInterrupt:"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/rateLimiter.py",
+            "line": 40,
+            "pattern": "keyboard",
+            "excerpt": "except (KeyboardInterrupt, BrokenPipeError) as e:"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cpu/musashi/m68k.h",
+            "line": 152,
+            "pattern": "read_memory",
+            "excerpt": "unsigned int  m68k_read_memory_8(unsigned int address);"
+          },
+          {
+            "path": "cpu/musashi/m68kcpu.h",
+            "line": 1140,
+            "pattern": "read_memory",
+            "excerpt": "return m68k_read_memory_8(ADDRESS_68K(address));"
+          },
+          {
+            "path": "pico/cd/memory.c",
+            "line": 1341,
+            "pattern": "read_memory",
+            "excerpt": "extern unsigned int (*pm68k_read_memory_8) (unsigned int address);"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "pico/32x/pwm.c",
+            "line": 352,
+            "pattern": "savestate",
+            "excerpt": "// for old savestates"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/lzma-24.05/src/LzmaEnc.c",
+            "line": 33,
+            "pattern": "savestate",
+            "excerpt": "void LzmaEnc_SaveState(CLzmaEncHandle p);"
+          },
+          {
+            "path": "pico/cd/mcd.c",
+            "line": 453,
+            "pattern": "savestate",
+            "excerpt": "// old savestates.."
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cpu/sh2/sh2.h",
+            "line": 132,
+            "pattern": "state_size",
+            "excerpt": "#define SH2_STATE_SIZE ((24 + 2 + 2 + 12) * 4)"
+          },
+          {
+            "path": "pico/32x/pwm.c",
+            "line": 352,
+            "pattern": "savestate",
+            "excerpt": "// for old savestates"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/lzma-24.05/include/Delta.h",
+            "line": 11,
+            "pattern": "state_size",
+            "excerpt": "#define DELTA_STATE_SIZE 256"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "pico/pico_int.h",
+            "line": 350,
+            "pattern": "movie",
+            "excerpt": "unsigned int  frame_count;   // 1c for movies and idle det"
+          },
+          {
+            "path": "platform/common/emu.c",
+            "line": 81,
+            "pattern": "movie",
+            "excerpt": "unsigned char *movie_data = NULL;"
+          },
+          {
+            "path": "platform/common/emu.h",
+            "line": 111,
+            "pattern": "movie",
+            "excerpt": "extern unsigned char *movie_data;"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cpu/debug.c",
+            "line": 2,
+            "pattern": "debugger",
+            "excerpt": "* PDB, the PicoDrive debugger"
+          },
+          {
+            "path": "cpu/debug_net.c",
+            "line": 2,
+            "pattern": "debugger",
+            "excerpt": "* PDB, the PicoDrive debugger"
+          },
+          {
+            "path": "cpu/musashi/m68k.h",
+            "line": 211,
+            "pattern": "breakpoint",
+            "excerpt": "/* Set the callback for a breakpoint acknowledge (68010+)."
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/fuzz/dictionary_round_trip.c",
+            "line": 81,
+            "pattern": "rollback",
+            "excerpt": "FUZZ_dataProducer_rollBack(producer, remainingBytes);"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/fuzz/fuzz_data_producer.c",
+            "line": 70,
+            "pattern": "rollback",
+            "excerpt": "void FUZZ_dataProducer_rollBack(FUZZ_dataProducer_t *producer, size_t remainingBytes)"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/fuzz/fuzz_data_producer.h",
+            "line": 52,
+            "pattern": "rollback",
+            "excerpt": "void FUZZ_dataProducer_rollBack(FUZZ_dataProducer_t *producer, size_t remainingBytes);"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/build/single_file_libs/build_decoder_test.sh",
+            "line": 9,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Source files to compile using Emscripten."
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/build/single_file_libs/build_library_test.sh",
+            "line": 12,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Source files to compile using Emscripten."
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/build/single_file_libs/examples/emscripten.c",
+            "line": 2,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* \\file emscripten.c"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cpu/cyclone/Main.cpp",
+            "line": 375,
+            "pattern": "android",
+            "excerpt": "// offset table to avoid .text relocations (forbidden by Android and iOS)"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/build/cmake/CMakeLists.txt",
+            "line": 85,
+            "pattern": "android",
+            "excerpt": "if (ANDROID)"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/lib/common/xxhash.h",
+            "line": 3791,
+            "pattern": "android",
+            "excerpt": "* Android x86."
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 126,
+            "pattern": "WIN32",
+            "excerpt": "ifeq \"$(PLATFORM)\" \"win32\""
+          },
+          {
+            "path": "cpu/cyclone/Disa/Disa.h",
+            "line": 17,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(__GNUC__) || defined(_WIN32_WCE)"
+          },
+          {
+            "path": "cpu/drc/emit_x86.c",
+            "line": 996,
+            "pattern": "_WIN32",
+            "excerpt": "#ifndef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 176,
+            "pattern": "X11",
+            "excerpt": "CFLAGS += -DHAVE_GLES -DEGL_NO_X11 -DSDL_BUFFER_3X -DSDL_REDRAW_EVT"
+          },
+          {
+            "path": "cpu/DrZ80/drz80.S",
+            "line": 1646,
+            "pattern": "X11",
+            "excerpt": ".hword (0x11<<8)          |VBit     |HBit"
+          },
+          {
+            "path": "cpu/cyclone/Main.cpp",
+            "line": 66,
+            "pattern": "X11",
+            "excerpt": "0x1198, // move.b  (A0)+, (A0,D0.w)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "pico/cd/libchdr/deps/lzma-24.05/Asm/arm64/LzmaDecOpt.S",
+            "line": 21,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/lzma-24.05/include/CpuArch.h",
+            "line": 638,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__APPLE__)"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/lzma-24.05/src/CpuArch.c",
+            "line": 727,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__APPLE__)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cpu/cyclone/Main.cpp",
+            "line": 375,
+            "pattern": "ios",
+            "excerpt": "// offset table to avoid .text relocations (forbidden by Android and iOS)"
+          },
+          {
+            "path": "cpu/drc/emit_arm.c",
+            "line": 12,
+            "pattern": "ios",
+            "excerpt": "// SP,PC: r13,r15 must not be used. saved: r9 (for platform use, e.g. on ios)"
+          },
+          {
+            "path": "cpu/fame/fame.html",
+            "line": 689,
+            "pattern": "ios",
+            "excerpt": "target system tasks (system BIOS calls, for example).</p>"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/fuzz/fuzz.h",
+            "line": 35,
+            "pattern": "plugin",
+            "excerpt": "*        This flag allows sequence producer plugin authors to replace the built-in"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/fuzz/fuzz.py",
+            "line": 330,
+            "pattern": "plugin",
+            "excerpt": "help='Path to an object file with symbols for fuzzing your sequence producer plugin.')"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/zstd-1.5.6/tests/fuzz/fuzz_third_party_seq_prod.h",
+            "line": 23,
+            "pattern": "plugin",
+            "excerpt": "/* *** INTERFACE FOR FUZZING THIRD-PARTY SEQUENCE PRODUCER PLUGINS ***"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "pico/cd/libchdr/deps/lzma-24.05/include/7zWindows.h",
+            "line": 27,
+            "pattern": "no_window",
+            "excerpt": "#define RPC_NO_WINDOWS_H"
+          },
+          {
+            "path": "pico/cd/libchdr/deps/lzma-24.05/include/Compiler.h",
+            "line": 107,
+            "pattern": "no_window",
+            "excerpt": "#define RPC_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cpu/cyclone/Ea.cpp",
+            "line": 303,
+            "pattern": "bot",
+            "excerpt": "// 'a' and 'v' can be anything but 0 is generally best (for both)"
+          },
+          {
+            "path": "cpu/fame/fame.html",
+            "line": 236,
+            "pattern": "bot",
+            "excerpt": "- Faster memory access (both program code and data). Memory regions must"
+          },
+          {
+            "path": "pico/32x/32x.c",
+            "line": 270,
+            "pattern": "bot",
+            "excerpt": "else if (Pico32xDrawMode == PDM32X_BOTH)"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1141,
+    "scanned_bytes": 16866021,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1210,
+    "scanned_bytes": 16057360,
+    "scan_truncated": false
+  },
+  "local_content_hash": "9a747f777298b14c13592ad7f5b845b886a32d2062071d29fd16323e17127b24",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

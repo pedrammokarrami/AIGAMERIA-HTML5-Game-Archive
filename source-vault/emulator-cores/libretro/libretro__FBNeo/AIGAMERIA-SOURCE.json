@@ -1,0 +1,899 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-fbneo",
+  "title": "FinalBurn Neo libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Arcade",
+    "Neo Geo",
+    "CPS1",
+    "CPS2",
+    "CPS3"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/FBNeo",
+  "repository_owner": "libretro",
+  "repository_name": "FBNeo",
+  "repository_full_name": "libretro/FBNeo",
+  "original_repository_input": "libretro/FBNeo",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "88957b22ab9c7803c7452d2eed65f54cd359f8d4",
+  "upstream_commit_url": "https://github.com/libretro/FBNeo/commit/88957b22ab9c7803c7452d2eed65f54cd359f8d4",
+  "upstream_version": "master@88957b22ab9c",
+  "upstream_description": "FBNeo - We are Team FBNeo.",
+  "upstream_stars": 322,
+  "upstream_forks": 170,
+  "upstream_pushed_at": "2026-12-17T16:39:56Z",
+  "upstream_size_kb": 468987,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:35:01.909Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__FBNeo",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "2 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.md",
+      "projectfiles/xcode/Doc/License.rtf",
+      "src/burn/drv/gba/license.txt",
+      "src/burn/drv/snes/license.txt",
+      "src/burner/libretro/deps/ugui/LICENSE.md",
+      "src/dep/libs/dr_libs/LICENSE.txt",
+      "src/dep/libs/libchdr/LICENSE.txt",
+      "src/dep/libs/lzma/LICENSE",
+      "src/license.txt"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "2 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "FBNeo arcade/Neo Geo libretro core. Arcade ROMs are not included.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 3525,
+    "directory_count": 468,
+    "total_bytes": 167413008,
+    "source_file_count": 3098,
+    "source_bytes": 112145382,
+    "license_files": [
+      "LICENSE.md",
+      "projectfiles/xcode/Doc/License.rtf",
+      "src/burn/drv/gba/license.txt",
+      "src/burn/drv/snes/license.txt",
+      "src/burner/libretro/deps/ugui/LICENSE.md",
+      "src/dep/libs/dr_libs/LICENSE.txt",
+      "src/dep/libs/libchdr/LICENSE.txt",
+      "src/dep/libs/lzma/LICENSE",
+      "src/license.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "src/burner/libretro/README.md",
+      "src/burner/libretro/deps/ugui/README.md",
+      "src/burner/libretro/libretro-common/glsym/README.md",
+      "src/burner/libretro/libretro-common/samples/core_options/README.md",
+      "src/burner/libretro/libretro-common/tools/README.md",
+      "src/cpu/drc/README.md",
+      "src/dep/visualstudio/readme.txt"
+    ],
+    "build_files": [
+      "makefile",
+      "meson.build",
+      "projectfiles/visualstudio-2003-libretro-xbox1/fba_vs2003_libretro_xbox1.sln",
+      "projectfiles/visualstudio-2010-libretro-360/fba_vs2010_libretro_360.sln",
+      "projectfiles/visualstudio-2010-libretro-360/fba_vs2010_libretro_360.vcxproj",
+      "projectfiles/visualstudio-2010/fba_vs2010.sln",
+      "projectfiles/visualstudio-2010/fba_vs2010.vcxproj",
+      "projectfiles/visualstudio-2015/fbneo_vs2015.sln",
+      "projectfiles/visualstudio-2015/fbneo_vs2015.vcxproj",
+      "projectfiles/visualstudio-2019/fbneo_vs2019.sln",
+      "projectfiles/visualstudio-2019/fbneo_vs2019.vcxproj",
+      "projectfiles/visualstudio-2022/fbneo_vs2022.sln",
+      "projectfiles/visualstudio-2022/fbneo_vs2022.vcxproj",
+      "projectfiles/visualstudio-2026/fbneo_build_details_arm64.vcxproj",
+      "projectfiles/visualstudio-2026/fbneo_ctv_make.vcxproj",
+      "projectfiles/visualstudio-2026/fbneo_m68kmake.vcxproj",
+      "projectfiles/visualstudio-2026/fbneo_pgm_sprite_create.vcxproj",
+      "projectfiles/visualstudio-2026/fbneo_vs2026.sln",
+      "projectfiles/visualstudio-2026/fbneo_vs2026.vcxproj",
+      "src/burn/devices/meson.build",
+      "src/burn/drv/atari/meson.build",
+      "src/burn/drv/capcom/meson.build",
+      "src/burn/drv/cave/meson.build",
+      "src/burn/drv/channelf/meson.build",
+      "src/burn/drv/coleco/meson.build"
+    ],
+    "test_markers": [
+      "src/burner/libretro/libretro-common/audio/resampler/test/sinc_ref_float.c",
+      "src/burner/libretro/libretro-common/audio/resampler/test/sinc_ref_float.h",
+      "src/burner/libretro/libretro-common/audio/resampler/test/test_cc_int16.c",
+      "src/burner/libretro/libretro-common/audio/resampler/test/test_nearest_int16.c",
+      "src/burner/libretro/libretro-common/audio/resampler/test/test_sinc_int16.c",
+      "src/burner/libretro/libretro-common/test/formats/test_rjpeg.c",
+      "src/burner/libretro/libretro-common/test/formats/test_rpng.c",
+      "src/burner/libretro/libretro-common/test/formats/test_rwav.c",
+      "src/burner/libretro/libretro-common/test/formats/test_rwebm_audio.c",
+      "src/burner/libretro/libretro-common/test/hash/test_hash.c"
+    ],
+    "example_markers": [
+      "src/burner/libretro/libretro-common/samples/atomic/retro_atomic_extern_c_linkage/Makefile",
+      "src/burner/libretro/libretro-common/samples/atomic/retro_atomic_extern_c_linkage/retro_atomic_extern_c_linkage_test.cpp",
+      "src/burner/libretro/libretro-common/samples/atomic/retro_atomic_test/Makefile",
+      "src/burner/libretro/libretro-common/samples/atomic/retro_atomic_test/retro_atomic_test.c",
+      "src/burner/libretro/libretro-common/samples/audio/audio_mixer_loop/Makefile",
+      "src/burner/libretro/libretro-common/samples/audio/audio_mixer_loop/audio_mixer_loop_test.c",
+      "src/burner/libretro/libretro-common/samples/audio/audio_mixer_loop/ogg_fixture.h",
+      "src/burner/libretro/libretro-common/samples/compat/fnmatch/Makefile",
+      "src/burner/libretro/libretro-common/samples/compat/fnmatch/compat_fnmatch_test.c",
+      "src/burner/libretro/libretro-common/samples/compat/snprintf/Makefile"
+    ],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/bug_report.md",
+      "LICENSE.md",
+      "README-PI.md",
+      "README-SDL.md",
+      "README-macOS.md",
+      "README.md",
+      "projectfiles/xcode/Doc/License.rtf",
+      "src/burner/libretro/README.md",
+      "src/burner/libretro/deps/ugui/LICENSE.md",
+      "src/burner/libretro/deps/ugui/README.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 56,
+      ".md": 15,
+      ".yml": 5,
+      ".ignore": 1,
+      ".dat": 22,
+      ".chm": 2,
+      ".hhc": 1,
+      ".htm": 28,
+      ".hhk": 1,
+      ".hhp": 1,
+      ".bmp": 5,
+      ".ico": 13,
+      ".txt": 20,
+      ".burn_rules": 1,
+      ".template": 1,
+      ".burner_win32_rules": 1,
+      ".headless": 1,
+      ".mamemingw": 1,
+      ".mingw": 1,
+      ".pi": 1,
+      ".sdl": 1,
+      ".sdl2": 1,
+      ".vc": 1,
+      ".vc18": 1,
+      ".build": 48,
+      ".pro": 2,
+      ".sln": 7,
+      ".vcproj": 1,
+      ".h": 1021,
+      ".vcxproj": 10,
+      ".filters": 6,
+      ".props": 5,
+      ".targets": 2,
+      ".xml": 2,
+      ".rtf": 1,
+      ".m": 18,
+      ".json": 5,
+      ".png": 16,
+      ".xib": 6,
+      ".mm": 8,
+      ".plist": 5,
+      ".entitlements": 2,
+      ".pem": 1,
+      ".pbxproj": 1,
+      ".xcscheme": 1,
+      ".modulemap": 1,
+      ".icns": 1,
+      ".nib": 92,
+      ".strings": 64,
+      ".css": 1,
+      ".cpp": 1366,
+      ".asm": 3,
+      ".inc": 30,
+      ".in": 1,
+      ".c": 513,
+      ".ipp": 1,
+      ".all": 1,
+      ".common": 1,
+      ".cps12": 1,
+      ".neogeo": 1,
+      ".pre68k": 1,
+      ".mk": 2,
+      ".test": 1,
+      ".s": 9,
+      ".dsp": 18,
+      ".t": 2,
+      ".py": 29,
+      ".yaml": 1,
+      ".java": 1,
+      ".rc": 5,
+      ".bat": 6,
+      ".hxx": 4,
+      ".inl": 2,
+      ".pl": 8,
+      ".fx": 1,
+      ".html": 1
+    },
+    "top_level_entries": [
+      ".editorconfig",
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      "LICENSE.md",
+      "README-PI.md",
+      "README-SDL.md",
+      "README-macOS.md",
+      "README.md",
+      "appveyor.yml.ignore",
+      "dats",
+      "fba.chm",
+      "fbahelpfilesrc",
+      "gamelist.txt",
+      "makefile",
+      "makefile.burn_rules",
+      "makefile.burn_rules_dev.template",
+      "makefile.burner_win32_rules",
+      "makefile.headless",
+      "makefile.mamemingw",
+      "makefile.mingw",
+      "makefile.pi",
+      "makefile.sdl",
+      "makefile.sdl2",
+      "makefile.vc",
+      "makefile.vc18",
+      "meson.build",
+      "meson_options.txt",
+      "metadata",
+      "projectfiles",
+      "src",
+      "tools",
+      "whatsnew.html"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 2,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 24611394,
+    "removed_files_examples": [
+      {
+        "path": "src/burner/libretro/deps/ugui/SourceHanSansCN_Medium_13X17.c",
+        "bytes": 24300079,
+        "reason": "file_over_20mb"
+      },
+      {
+        "path": "src/dep/mingw/dxsdk.7z",
+        "bytes": 311315,
+        "reason": "blocked_asset_extension:.7z"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 100,
+    "present_count": 22,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/burner/libretro/libretro-common/formats/chd/rchd.c",
+            "line": 2908,
+            "pattern": "av_frame",
+            "excerpt": "int rchd_av_parse(const uint8_t *data, size_t len, rchd_av_frame_t *out)"
+          },
+          {
+            "path": "src/burner/libretro/libretro-common/formats/wav/rwav.c",
+            "line": 826,
+            "pattern": "av_frame",
+            "excerpt": "int rwav_frame_extent(const rwav_t *wav, size_t frame, size_t frames,"
+          },
+          {
+            "path": "src/burner/libretro/libretro-common/glsym/glsym_gl.c",
+            "line": 288,
+            "pattern": "readPixels",
+            "excerpt": "SYM(ReadPixels),"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fbahelpfilesrc/dialog_game_select.htm",
+            "line": 20,
+            "pattern": "screenshot",
+            "excerpt": "<P>The purpose of this dialog is to choose a game to play. When you click on a game in the list the dialog will display a preview image of the game if you have a PNG file in the folder you have defined as your previews f"
+          },
+          {
+            "path": "fbahelpfilesrc/dialog_shot_factory.htm",
+            "line": 20,
+            "pattern": "screenshot",
+            "excerpt": "<P>This dialog can be used to enable/disable parts of the games layers and then take a screenshot. This can be useful for sprite capture or similar tasks.</P>"
+          },
+          {
+            "path": "fbahelpfilesrc/keys.htm",
+            "line": 101,
+            "pattern": "screenshot",
+            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Save screenshot.</FONT></TD></TR>"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/burner/libretro/libretro-common/features/features_cpu.c",
+            "line": 770,
+            "pattern": "ffmpeg",
+            "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
+          },
+          {
+            "path": "src/burner/libretro/libretro-common/formats/h265/rh265.c",
+            "line": 100,
+            "pattern": "ffmpeg",
+            "excerpt": "* FFmpeg's libavcodec/hevc (which carries the initValue entries of"
+          },
+          {
+            "path": "src/burner/libretro/libretro-common/formats/mpeg1/rmpeg1_ps.c",
+            "line": 304,
+            "pattern": "ffmpeg",
+            "excerpt": "* ffmpeg's VCD muxer does this on every audio pack -- and that fill is"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/burner/libretro/libretro-common/include/libretro.h",
+            "line": 136,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* @see retro_set_controller_port_device"
+          },
+          {
+            "path": "src/burner/libretro/retro_input.cpp",
+            "line": 3371,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "projectfiles/xcode/Emulator/Controllers/FBPreferencesController.h",
+            "line": 18,
+            "pattern": "gamepad",
+            "excerpt": "#import \"AKGamepadManager.h\""
+          },
+          {
+            "path": "projectfiles/xcode/Emulator/Controllers/FBPreferencesController.mm",
+            "line": 57,
+            "pattern": "gamepad",
+            "excerpt": "AKGamepadManager *gm = AKGamepadManager.sharedInstance;"
+          },
+          {
+            "path": "projectfiles/xcode/Emulator/Views/FBJoyCaptureView.m",
+            "line": 38,
+            "pattern": "gamepad",
+            "excerpt": "NSDictionary *dict = @{ @\"Up\": @(FBGamepadUp),"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fbahelpfilesrc/dialog_multislot.htm",
+            "line": 22,
+            "pattern": "keyboard",
+            "excerpt": "<P>When you have made your selections, click the <B>OK</B> button to start the MVS Multislot driver with your games loaded. Once you enter a credit, before starting a game you can select which game to play by pressing th"
+          },
+          {
+            "path": "fbahelpfilesrc/menu_misc.htm",
+            "line": 25,
+            "pattern": "keyboard",
+            "excerpt": "<TR><TD WIDTH=\"200\" VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\"><B>Always process keyboard input</B></FONT></TD>"
+          },
+          {
+            "path": "fbahelpfilesrc/sysreq.htm",
+            "line": 50,
+            "pattern": "keyboard",
+            "excerpt": "<P>The keyboard and system mouse will always work. There is preliminary support for additional mice, and devices such as the X Arcade joystick\twhich act as a keyboard are supported. All standard or DirectInput8 compatibl"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/burn/cheat.cpp",
+            "line": 866,
+            "pattern": "readMemory",
+            "excerpt": "unsigned int ReadMemoryRange(HWAddressType address, unsigned char *buffer, unsigned int length)"
+          },
+          {
+            "path": "src/burn/cheat.h",
+            "line": 88,
+            "pattern": "readMemory",
+            "excerpt": "unsigned int ReadMemoryRange(HWAddressType address, unsigned char *buffer, unsigned int length);"
+          },
+          {
+            "path": "src/burn/devices/ds2404.cpp",
+            "line": 14,
+            "pattern": "read_memory",
+            "excerpt": "DS2404_STATE_READ_MEMORY,\t\t\t/* Read Memory command active */"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fbahelpfilesrc/command.htm",
+            "line": 24,
+            "pattern": "savestate",
+            "excerpt": "<P>&lt;game&gt; = The game's romname. You can specify the filename of a savestate or input recording instead.<BR />"
+          },
+          {
+            "path": "fbahelpfilesrc/keys.htm",
+            "line": 80,
+            "pattern": "savestate",
+            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Load savestate.</FONT></TD></TR>"
+          },
+          {
+            "path": "fbahelpfilesrc/menu_game.htm",
+            "line": 77,
+            "pattern": "savestate",
+            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Prompt for a savestate file (.FS) to load from disc.</FONT></TD></TR>"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fbahelpfilesrc/command.htm",
+            "line": 24,
+            "pattern": "savestate",
+            "excerpt": "<P>&lt;game&gt; = The game's romname. You can specify the filename of a savestate or input recording instead.<BR />"
+          },
+          {
+            "path": "fbahelpfilesrc/keys.htm",
+            "line": 80,
+            "pattern": "savestate",
+            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Load savestate.</FONT></TD></TR>"
+          },
+          {
+            "path": "fbahelpfilesrc/menu_game.htm",
+            "line": 77,
+            "pattern": "savestate",
+            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Prompt for a savestate file (.FS) to load from disc.</FONT></TD></TR>"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fbahelpfilesrc/menu_game.htm",
+            "line": 67,
+            "pattern": "replay",
+            "excerpt": "<TR><TD WIDTH=\"200\" VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\"><B>Replay Input</B></FONT></TD>"
+          },
+          {
+            "path": "src/burn/burn.cpp",
+            "line": 1566,
+            "pattern": "replay",
+            "excerpt": "// exported from replay.cpp"
+          },
+          {
+            "path": "src/burn/cheat.cpp",
+            "line": 8,
+            "pattern": "replay",
+            "excerpt": "// any system that uses Game Genie/Pro Action Replay codes can be defined as HW_NES..."
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/burner/luaengine.cpp",
+            "line": 54,
+            "pattern": "LuaScript",
+            "excerpt": "extern INT_PTR CALLBACK DlgLuaScriptDialog(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);"
+          },
+          {
+            "path": "src/burner/luaengine.h",
+            "line": 58,
+            "pattern": "LuaScript",
+            "excerpt": "char* FBA_GetLuaScriptName();"
+          },
+          {
+            "path": "src/burner/win32/luaconsole.cpp",
+            "line": 95,
+            "pattern": "LuaScript",
+            "excerpt": "INT_PTR CALLBACK DlgLuaScriptDialog(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fbahelpfilesrc/keys.htm",
+            "line": 107,
+            "pattern": "debugger",
+            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Invoke debugger (debug builds only).</FONT></TD></TR>"
+          },
+          {
+            "path": "src/burn/devices/seibucop.cpp",
+            "line": 30,
+            "pattern": "debugger",
+            "excerpt": "- debugger break on pre-setted commands;"
+          },
+          {
+            "path": "src/burn/drv/gba/gba.cpp",
+            "line": 58,
+            "pattern": "breakpoint",
+            "excerpt": "void gba_cpu_trigger_breakpoint(void* data);"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fbahelpfilesrc/keys.htm",
+            "line": 26,
+            "pattern": "netplay",
+            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Start a game via netplay.</FONT></TD></TR>"
+          },
+          {
+            "path": "fbahelpfilesrc/menu_game.htm",
+            "line": 26,
+            "pattern": "netplay",
+            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Opens the <A HREF=\"dialog_game_select.htm\">Game Select Dialog</A> to choose a game to load for netplay.</FONT></TD></TR>"
+          },
+          {
+            "path": "src/burn/burnint.h",
+            "line": 55,
+            "pattern": "netplay",
+            "excerpt": "INT32 Players;\t\t// Max number of players a game supports (so we can remove single player games from netplay)"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/burn/drv/gba/gbappu_worker.h",
+            "line": 23,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#  elif (defined(__unix__) || defined(__linux__) || defined(__APPLE__) || defined(__ANDROID__)) && !defined(__EMSCRIPTEN__)"
+          },
+          {
+            "path": "src/burner/libretro/Makefile",
+            "line": 431,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Emscripten"
+          },
+          {
+            "path": "src/burner/libretro/libretro-common/encodings/encoding_crc32.c",
+            "line": 69,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* every Clang build, which is every Apple, Android NDK, Emscripten and"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/burn/devices/thready.h",
+            "line": 6,
+            "pattern": "android",
+            "excerpt": "#define THREADY_PTHREAD\t\t3 // anything that supports pthreads (linux, android, not apple)"
+          },
+          {
+            "path": "src/burn/drv/gba/gbappu_worker.h",
+            "line": 23,
+            "pattern": "android",
+            "excerpt": "#  elif (defined(__unix__) || defined(__linux__) || defined(__APPLE__) || defined(__ANDROID__)) && !defined(__EMSCRIPTEN__)"
+          },
+          {
+            "path": "src/burn/drv/pre90s/d_himesiki.cpp",
+            "line": 1,
+            "pattern": "android",
+            "excerpt": "// FB Alpha Himeshikibu & Android driver module"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "meson.build",
+            "line": 40,
+            "pattern": "WIN32",
+            "excerpt": "frontend = 'win32'"
+          },
+          {
+            "path": "projectfiles/visualstudio-2003-libretro-xbox1/stdint.h",
+            "line": 35,
+            "pattern": "MSVC",
+            "excerpt": "//pre-MSVC 2010 needs an implementation of stdint.h"
+          },
+          {
+            "path": "projectfiles/visualstudio-2003-libretro-xbox1/zconf.h",
+            "line": 74,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32) || defined(_WIN32_WCE) || defined(__WIN32__)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/burn/burn.h",
+            "line": 648,
+            "pattern": "X11",
+            "excerpt": "#define HARDWARE_PREFIX_IREM\t\t\t\t\t\t\t(0x11000000)"
+          },
+          {
+            "path": "src/burn/devices/atariic.cpp",
+            "line": 263,
+            "pattern": "X11",
+            "excerpt": "0x0, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9,\t0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11"
+          },
+          {
+            "path": "src/burn/devices/atarivad.cpp",
+            "line": 142,
+            "pattern": "X11",
+            "excerpt": "case 0x11:"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "meson.build",
+            "line": 42,
+            "pattern": "macOS",
+            "excerpt": "frontend = 'macos'"
+          },
+          {
+            "path": "projectfiles/xcode/Emulator/AppDelegate.h",
+            "line": 15,
+            "pattern": "Cocoa",
+            "excerpt": "#import <Cocoa/Cocoa.h>"
+          },
+          {
+            "path": "projectfiles/xcode/Emulator/Controllers/FBAboutController.h",
+            "line": 15,
+            "pattern": "Cocoa",
+            "excerpt": "#import <Cocoa/Cocoa.h>"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fbahelpfilesrc/dialog_rom_paths.htm",
+            "line": 22,
+            "pattern": "ios",
+            "excerpt": "<P>The last 15 folders (numbers 6 to 20) are special supplementary cases. Usually FB Neo will take the first file for a rom it finds and ignore any in the later folders. Any files placed in the last 15 folders will be se"
+          },
+          {
+            "path": "src/burn/burn.cpp",
+            "line": 226,
+            "pattern": "ios",
+            "excerpt": "// Try BIOS/board ROMs first"
+          },
+          {
+            "path": "src/burn/burn.h",
+            "line": 178,
+            "pattern": "ios",
+            "excerpt": "#define BRF_BIOS\t\t\t(1 << 25)"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fbahelpfilesrc/menu_audio.htm",
+            "line": 22,
+            "pattern": "plugin",
+            "excerpt": "<TR><TD WIDTH=\"200\" VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\"><B>Select plugin</B></FONT></TD>"
+          },
+          {
+            "path": "fbahelpfilesrc/menu_input.htm",
+            "line": 22,
+            "pattern": "plugin",
+            "excerpt": "<TR><TD WIDTH=\"200\" VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\"><B>Select plugin</B></FONT></TD>"
+          },
+          {
+            "path": "src/burner/headless/headless_input.cpp",
+            "line": 10,
+            "pattern": "plugin",
+            "excerpt": "// a private switch code the headless input plugin reads from its state table."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/burn/burn.cpp",
+            "line": 1871,
+            "pattern": "headless",
+            "excerpt": "#if !defined(BUILD_SDL) && !defined(BUILD_SDL2) && !defined(BUILD_MACOS) && !defined(BUILD_HEADLESS) && !defined(__LIBRETRO__)"
+          },
+          {
+            "path": "src/burn/cheat.cpp",
+            "line": 849,
+            "pattern": "headless",
+            "excerpt": "#ifdef BUILD_HEADLESS"
+          },
+          {
+            "path": "src/burn/cheat.h",
+            "line": 85,
+            "pattern": "headless",
+            "excerpt": "#ifdef BUILD_HEADLESS"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "projectfiles/visualstudio-2003-libretro-xbox1/zlib.h",
+            "line": 249,
+            "pattern": "bot",
+            "excerpt": "The detailed semantics are as follows. deflate performs one or both of the"
+          },
+          {
+            "path": "projectfiles/xcode/Sparkle.framework/Versions/A/Headers/SUVersionDisplayProtocol.h",
+            "line": 24,
+            "pattern": "bot",
+            "excerpt": "Both versions are provided so that important distinguishing information"
+          },
+          {
+            "path": "src/burn/burn_artwork.cpp",
+            "line": 6,
+            "pattern": "bot",
+            "excerpt": "//    (x/y/width/height, left/top/right/bottom, xc/yc)"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 3098,
+    "scanned_bytes": 74791896,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1589,
+    "scanned_bytes": 41947975,
+    "scan_truncated": true
+  },
+  "local_content_hash": "9a10f4138d52a233b8286f115b1563741cbf24298d8246a83f628720c90ef0d6",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

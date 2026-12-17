@@ -1,0 +1,498 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-libretro-handy",
+  "title": "Handy libretro core (Atari Lynx)",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Atari Lynx"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/libretro-handy",
+  "repository_owner": "libretro",
+  "repository_name": "libretro-handy",
+  "repository_full_name": "libretro/libretro-handy",
+  "original_repository_input": "libretro/libretro-handy",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "bc55d462f0b2d6b073ea93dc552ebd73cec60fd1",
+  "upstream_commit_url": "https://github.com/libretro/libretro-handy/commit/bc55d462f0b2d6b073ea93dc552ebd73cec60fd1",
+  "upstream_version": "master@bc55d462f0b2",
+  "upstream_description": "K. Wilkins' Atari Lynx emulator Handy (http://handy.sourceforge.net/) for libretro",
+  "upstream_stars": 16,
+  "upstream_forks": 48,
+  "upstream_pushed_at": "2026-04-20T17:30:56Z",
+  "upstream_size_kb": 1097,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:34:16.777Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__libretro-handy",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": null,
+    "name": "UNKNOWN",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "lynx/license.txt"
+    ],
+    "upstream_license_api": null,
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "K. Wilkins' Handy Atari Lynx emulator ported to libretro.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 95,
+    "directory_count": 24,
+    "total_bytes": 1212312,
+    "source_file_count": 83,
+    "source_bytes": 1197510,
+    "license_files": [
+      "lynx/license.txt"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [
+      "Makefile"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/compilation.yml",
+      ".github/workflows/crowdin_prep.yml",
+      ".github/workflows/crowdin_translate.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 5,
+      "(no extension)": 3,
+      ".common": 1,
+      ".md": 1,
+      ".cpp": 12,
+      ".h": 44,
+      ".py": 11,
+      ".yaml": 1,
+      ".mk": 2,
+      ".t": 1,
+      ".c": 13,
+      ".txt": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".travis.yml",
+      "Makefile",
+      "Makefile.common",
+      "README.md",
+      "blip",
+      "intl",
+      "jni",
+      "libretro",
+      "libretro-common",
+      "lynx"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 64,
+    "present_count": 14,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "input_injection",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/libretro.cpp",
+            "line": 969,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned, unsigned) { }"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 887,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 90,
+            "pattern": "keyboard",
+            "excerpt": "* such as a joypad (with/without analog), mouse, keyboard, lightgun"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/libretro.cpp",
+            "line": 1103,
+            "pattern": "retro_serialize",
+            "excerpt": "size_t retro_serialize_size(void)"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2017,
+            "pattern": "retro_serialize",
+            "excerpt": "* supported. retro_serialize() will initially fail; retro_unserialize()"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 1060,
+            "pattern": "savestate",
+            "excerpt": "* Bit 2 (value 4): Use Fast Savestates."
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lynx/c65c02.h",
+            "line": 58,
+            "pattern": "breakpoint",
+            "excerpt": "#define MAX_CPU_BREAKPOINTS\t8"
+          },
+          {
+            "path": "lynx/system.cpp",
+            "line": 182,
+            "pattern": "breakpoint",
+            "excerpt": "mCycleCountBreakpoint=0xffffffff;"
+          },
+          {
+            "path": "lynx/system.h",
+            "line": 83,
+            "pattern": "breakpoint",
+            "excerpt": "ULONG   gBreakpointHit=FALSE;"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2013,
+            "pattern": "netplay",
+            "excerpt": "* implement frame-sensitive frontend features such as netplay or"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 371,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Emscripten"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "jni/Android.mk",
+            "line": 7,
+            "pattern": "android",
+            "excerpt": "COREFLAGS := -DANDROID -D__LIBRETRO__ -DHAVE_STRINGS_H -DHAVE_STDINT_H -DWANT_CRC32 $(INCFLAGS)"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 647,
+            "pattern": "android",
+            "excerpt": "*       e.g. on Android it is \"/\""
+          },
+          {
+            "path": "libretro-common/include/file/file_path.h",
+            "line": 163,
+            "pattern": "android",
+            "excerpt": "*       e.g. on Android it is \"/\""
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 530,
+            "pattern": "windows.h",
+            "excerpt": "WindowsSDKVersion ?= $(firstword $(foreach folder,$(subst $(subst \\,/,$(WindowsSdkDir)Include/),,$(wildcard $(call fix_path,$(WindowsSdkDir)Include\\*))),$(if $(wildcard $(call fix_path,$(WindowsSdkDir)Include/$(folder)/u"
+          },
+          {
+            "path": "intl/v1_to_v2_converter.py",
+            "line": 35,
+            "pattern": "MSVC",
+            "excerpt": "' *          fix for MSVC 2010-2013\\n' \\"
+          },
+          {
+            "path": "libretro/libretro_core_options.h",
+            "line": 22,
+            "pattern": "MSVC",
+            "excerpt": "*          fix for MSVC 2010-2013"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 278,
+            "pattern": "__linux__",
+            "excerpt": "DEFINES := -DSWITCH=1 -U__linux__ -U__linux -DRARCH_INTERNAL"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 553,
+            "pattern": "linux",
+            "excerpt": "* On Linux, this goes from \"/\" to an empty string and everything works fine,"
+          },
+          {
+            "path": "lynx/c65c02.h",
+            "line": 353,
+            "pattern": "X11",
+            "excerpt": "case 0x11:"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 72,
+            "pattern": "macOS",
+            "excerpt": "MINVERSION += -mmacosx-version-min=10.7"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 38,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          },
+          {
+            "path": "libretro-common/vfs/vfs_implementation.c",
+            "line": 96,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 91,
+            "pattern": "Xcode",
+            "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
+          },
+          {
+            "path": "blip/Blip_Buffer.cpp",
+            "line": 131,
+            "pattern": "ios",
+            "excerpt": "// When using a 'fake' internal BIOS, core"
+          },
+          {
+            "path": "libretro/libretro.cpp",
+            "line": 1096,
+            "pattern": "ios",
+            "excerpt": "lynx->FetchAudioSamples();"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 303,
+            "pattern": "plugin",
+            "excerpt": "-flto=4 -fwhole-program -fuse-linker-plugin \\"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2291,
+            "pattern": "dlsym",
+            "excerpt": "* libretro entry points (static linking or dlsym)."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "intl/core_option_translation.py",
+            "line": 8,
+            "pattern": "bot",
+            "excerpt": "Both v1 and v2 structs are supported. It is, however, recommended to convert v1 files to v2 using the included"
+          },
+          {
+            "path": "libretro/libretro_core_options.h",
+            "line": 86,
+            "pattern": "bot",
+            "excerpt": "{ \"180\",  \"Bottom\" },"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 787,
+            "pattern": "bot",
+            "excerpt": "* Both @path and @base are assumed to be absolute paths without \".\" or \"..\"."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 83,
+    "scanned_bytes": 1139946,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 90,
+    "scanned_bytes": 1060955,
+    "scan_truncated": false
+  },
+  "local_content_hash": "1f3df625aba6a59cdf55032b144036738fbc76e4c4d41f63f76ff9f45119b0e5",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

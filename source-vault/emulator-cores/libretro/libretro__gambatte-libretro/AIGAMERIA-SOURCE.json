@@ -1,0 +1,528 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-gambatte-libretro",
+  "title": "Gambatte libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Game Boy",
+    "Game Boy Color"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS",
+    "WebRetro"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/gambatte-libretro",
+  "repository_owner": "libretro",
+  "repository_name": "gambatte-libretro",
+  "repository_full_name": "libretro/gambatte-libretro",
+  "original_repository_input": "libretro/gambatte-libretro",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "c29be25df4e65241cb91830f138e2ef93a4cbdbd",
+  "upstream_commit_url": "https://github.com/libretro/gambatte-libretro/commit/c29be25df4e65241cb91830f138e2ef93a4cbdbd",
+  "upstream_version": "master@c29be25df4e6",
+  "upstream_description": "Hard fork of Gambatte to the libretro API.",
+  "upstream_stars": 129,
+  "upstream_forks": 113,
+  "upstream_pushed_at": "2026-12-15T01:17:29Z",
+  "upstream_size_kb": 7031,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:34:10.804Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__gambatte-libretro",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_TESTED",
+  "build_probe_configured": true,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [],
+  "catalog_notes": "Accurate Game Boy / Game Boy Color core. Build probe runs the libretro Makefile.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 165,
+    "directory_count": 32,
+    "total_bytes": 5617983,
+    "source_file_count": 142,
+    "source_bytes": 5518741,
+    "license_files": [
+      "COPYING"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [
+      "Makefile"
+    ],
+    "test_markers": [
+      "test/link/answers.inp",
+      "test/link/clocks.inp",
+      "test/link/mkrom.py",
+      "test/link/run.sh",
+      "test/link/serial_gb.scn",
+      "test/link/serial_gbc.scn",
+      "test/link/tight_fast.scn",
+      "test/link/tight_normal.scn"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/crowdin_prep.yml",
+      ".github/workflows/crowdin_translate.yml",
+      ".github/workflows/link.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 7,
+      "(no extension)": 6,
+      ".common": 1,
+      ".libretro": 1,
+      ".md": 1,
+      ".h": 76,
+      ".py": 11,
+      ".yaml": 1,
+      ".c": 16,
+      ".mk": 2,
+      ".cpp": 35,
+      ".t": 1,
+      ".inp": 2,
+      ".sh": 1,
+      ".scn": 4
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".travis.yml",
+      "COPYING",
+      "Makefile",
+      "Makefile.common",
+      "Makefile.libretro",
+      "README.md",
+      "appveyor.yml",
+      "changelog",
+      "common",
+      "crowdin.yml",
+      "intl",
+      "libgambatte",
+      "test"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 59,
+    "present_count": 13,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro/libretro.cpp",
+            "line": 1964,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned, unsigned) {}"
+          },
+          {
+            "path": "libgambatte/libretro-common/include/libretro.h",
+            "line": 136,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* @see retro_set_controller_port_device"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro-common/include/libretro.h",
+            "line": 213,
+            "pattern": "gamepad",
+            "excerpt": "* Cores that emulate gamepads should use \\c RETRO_DEVICE_JOYPAD or \\c RETRO_DEVICE_ANALOG,"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro-common/include/libretro.h",
+            "line": 104,
+            "pattern": "keyboard",
+            "excerpt": "* such as a joypad (with or without analog), mouse, keyboard, light gun, or an abstract pointer."
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/include/gambatte.h",
+            "line": 118,
+            "pattern": "savestate",
+            "excerpt": "void saveState(void *data);"
+          },
+          {
+            "path": "libgambatte/libretro/libretro.cpp",
+            "line": 2003,
+            "pattern": "retro_serialize",
+            "excerpt": "* retro_serialize_size once per frame; that previously meant one"
+          },
+          {
+            "path": "libgambatte/libretro/link_infrared.cpp",
+            "line": 288,
+            "pattern": "savestate",
+            "excerpt": "void LinkInfrared::saveState(LinkStateOut &out) const"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/include/gambatte.h",
+            "line": 118,
+            "pattern": "savestate",
+            "excerpt": "void saveState(void *data);"
+          },
+          {
+            "path": "libgambatte/libretro/blipper.c",
+            "line": 270,
+            "pattern": "save_state",
+            "excerpt": "void blipper_save_state(const blipper_t *blip, uint8_t *out)"
+          },
+          {
+            "path": "libgambatte/libretro/blipper.h",
+            "line": 142,
+            "pattern": "save_state",
+            "excerpt": "void blipper_save_state(const blipper_t *blip, uint8_t *out);"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro/link_infrared.cpp",
+            "line": 207,
+            "pattern": "replay",
+            "excerpt": "* grants, so even this is the same on two peers replaying it. */"
+          },
+          {
+            "path": "libgambatte/libretro/link_serial.h",
+            "line": 23,
+            "pattern": "replay",
+            "excerpt": "* session replaying the same inputs on two peers has to reach the same answer"
+          },
+          {
+            "path": "libgambatte/libretro-common/include/libretro.h",
+            "line": 3759,
+            "pattern": "replay",
+            "excerpt": "* input replays, which start from a savestate, see the same clock. After"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": false,
+        "evidence": []
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro/libretro.cpp",
+            "line": 2246,
+            "pattern": "netplay",
+            "excerpt": "* during runahead/rewind/netplay rollbacks. Reset all of"
+          },
+          {
+            "path": "libgambatte/libretro/libretro_core_options.h",
+            "line": 56,
+            "pattern": "multiplayer",
+            "excerpt": "\"Change Game Link (multiplayer) settings.\""
+          },
+          {
+            "path": "libgambatte/libretro/link_serial.h",
+            "line": 22,
+            "pattern": "netplay",
+            "excerpt": "* into one frame cannot afford one of them stalling on a socket, and a netplay"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro/gbcpalettes.h",
+            "line": 907,
+            "pattern": "android",
+            "excerpt": "static const unsigned short twb64_055_android_green[] = {"
+          },
+          {
+            "path": "libgambatte/libretro/libretro_core_options.h",
+            "line": 209,
+            "pattern": "android",
+            "excerpt": "{ \"TWB64 055 - Android Green\",             NULL },"
+          },
+          {
+            "path": "libgambatte/libretro/libretro_core_options_intl.h",
+            "line": 164,
+            "pattern": "android",
+            "excerpt": "#define OPTION_VAL_TWB64_055_ANDROID_GREEN_AR NULL"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro/libretro_core_options.h",
+            "line": 22,
+            "pattern": "MSVC",
+            "excerpt": "*          fix for MSVC 2010-2013"
+          },
+          {
+            "path": "libgambatte/libretro/libretro_core_options_intl.h",
+            "line": 20,
+            "pattern": "MSVC",
+            "excerpt": "*          fix for MSVC 2010-2013"
+          },
+          {
+            "path": "libgambatte/libretro/net_serial.cpp",
+            "line": 9,
+            "pattern": "_WIN32",
+            "excerpt": "#ifdef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro/gbcpalettes.h",
+            "line": 1166,
+            "pattern": "X11",
+            "excerpt": "PACK15_4(0x39AD9E, 0x2D8A7E, 0x1C564F, 0x11332F),"
+          },
+          {
+            "path": "libgambatte/libretro-common/file/file_path.c",
+            "line": 553,
+            "pattern": "linux",
+            "excerpt": "* On Linux, this goes from \"/\" to an empty string and everything works fine,"
+          },
+          {
+            "path": "libgambatte/src/cpu.cpp",
+            "line": 615,
+            "pattern": "X11",
+            "excerpt": "case 0x11:"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro-common/file/file_path.c",
+            "line": 38,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          },
+          {
+            "path": "libgambatte/libretro-common/vfs/vfs_implementation.c",
+            "line": 96,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libgambatte/libretro/gbcpalettes.h",
+            "line": 2083,
+            "pattern": "ios",
+            "excerpt": "static const unsigned short twb64_251_universal_studios_blue[] = {"
+          },
+          {
+            "path": "libgambatte/libretro/libretro.cpp",
+            "line": 1479,
+            "pattern": "ios",
+            "excerpt": "const char *bios_name  = NULL;"
+          },
+          {
+            "path": "libgambatte/libretro/libretro_core_options.h",
+            "line": 429,
+            "pattern": "ios",
+            "excerpt": "{ \"TWB64 251 - Universal Studios Blue\",    NULL },"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": false,
+        "evidence": []
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "intl/core_option_translation.py",
+            "line": 8,
+            "pattern": "bot",
+            "excerpt": "Both v1 and v2 structs are supported. It is, however, recommended to convert v1 files to v2 using the included"
+          },
+          {
+            "path": "libgambatte/libretro/blipper.c",
+            "line": 226,
+            "pattern": "bot",
+            "excerpt": "* In both cases, top 16-bits will have a uniform bit pattern which can be exploited. */"
+          },
+          {
+            "path": "libgambatte/libretro/gbcpalettes.h",
+            "line": 985,
+            "pattern": "bot",
+            "excerpt": "static const unsigned short twb64_068_bikini_bottom_ver[] = {"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 142,
+    "scanned_bytes": 1576789,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 150,
+    "scanned_bytes": 1502309,
+    "scan_truncated": false
+  },
+  "local_content_hash": "07dfb2cc7d4c540072fa9007bd40f54d44888ae7d421a98cac1c3f1975c0dd7b",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "mupen64plus-mupen64plus-core",
+  "title": "mupen64plus-core",
+  "category": "emulators",
+  "subcategory": "nintendo",
+  "kind": "emulator_core_library",
+  "platforms": [
+    "Nintendo 64"
+  ],
+  "execution_targets": [
+    "Native",
+    "Frontend library"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/mupen64plus/mupen64plus-core",
+  "repository_owner": "mupen64plus",
+  "repository_name": "mupen64plus-core",
+  "repository_full_name": "mupen64plus/mupen64plus-core",
+  "original_repository_input": "mupen64plus/mupen64plus-core",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "eb403312affbf1e17ad3338367e9a998b2dc90a0",
+  "upstream_commit_url": "https://github.com/mupen64plus/mupen64plus-core/commit/eb403312affbf1e17ad3338367e9a998b2dc90a0",
+  "upstream_version": "master@eb403312affb",
+  "upstream_description": "Core module of the Mupen64Plus project",
+  "upstream_stars": 1584,
+  "upstream_forks": 293,
+  "upstream_pushed_at": "2026-12-07T10:05:21Z",
+  "upstream_size_kb": 14936,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:36:20.995Z",
+  "local_directory": "source-vault/emulators/nintendo/mupen64plus__mupen64plus-core",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "1 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": null,
+    "name": "UNKNOWN",
+    "status": "UNVERIFIED",
+    "license_files_present": false,
+    "license_files": [],
+    "upstream_license_api": null,
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "1 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Core library for the Mupen64Plus Nintendo 64 emulator.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 297,
+    "directory_count": 53,
+    "total_bytes": 6955022,
+    "source_file_count": 253,
+    "source_bytes": 3959994,
+    "license_files": [],
+    "readme_files": [
+      "README",
+      "README.md"
+    ],
+    "build_files": [
+      "projects/msvc/mupen64plus-core.vcxproj",
+      "projects/unix/Makefile"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md",
+      "doc/emuwiki-api-doc/Home.mediawiki",
+      "doc/emuwiki-api-doc/Mupen64Plus-Core-Parameters.mediawiki",
+      "doc/emuwiki-api-doc/Mupen64Plus-Plugin-Parameters.mediawiki",
+      "doc/emuwiki-api-doc/Mupen64Plus-v2.0-API-Versioning.mediawiki",
+      "doc/emuwiki-api-doc/Mupen64Plus-v2.0-Core-API-v1.0.mediawiki",
+      "doc/emuwiki-api-doc/Mupen64Plus-v2.0-Core-Basic.mediawiki",
+      "doc/emuwiki-api-doc/Mupen64Plus-v2.0-Core-Config.mediawiki",
+      "doc/emuwiki-api-doc/Mupen64Plus-v2.0-Core-Debugger.mediawiki",
+      "doc/emuwiki-api-doc/Mupen64Plus-v2.0-Core-Front-End.mediawiki"
+    ],
+    "ci_markers": [
+      ".github/workflows/build.yml",
+      ".github/workflows/schedule.yml",
+      ".github/workflows/scripts/ci_backup_mingw_deps.sh",
+      ".github/workflows/scripts/ci_backup_msvc_deps.cmd",
+      ".github/workflows/scripts/ci_build.sh",
+      ".github/workflows/scripts/ci_get_libglew_i386.sh",
+      ".github/workflows/scripts/ci_install_ubuntu_deps.sh",
+      ".github/workflows/scripts/ci_msvc_build.cmd",
+      ".github/workflows/scripts/ci_nightly_artifacts.sh"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 11,
+      ".yml": 4,
+      ".sh": 12,
+      ".cmd": 3,
+      ".md": 2,
+      ".ttf": 1,
+      ".ini": 1,
+      ".txt": 4,
+      ".mediawiki": 15,
+      ".vcxproj": 1,
+      ".filters": 1,
+      ".ver": 1,
+      ".c": 106,
+      ".h": 120,
+      ".cpp": 3,
+      ".def": 1,
+      ".s": 2,
+      ".asm": 4,
+      ".py": 2,
+      ".awk": 1,
+      ".png": 1,
+      ".cfg": 1
+    },
+    "top_level_entries": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".travis.yml",
+      "CREDITS",
+      "INSTALL",
+      "LICENSES",
+      "README",
+      "README.md",
+      "RELEASE",
+      "appveyor.yml",
+      "data",
+      "doc",
+      "projects",
+      "src",
+      "subprojects",
+      "tools"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 1,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 1765,
+    "removed_files_examples": [
+      {
+        "path": "tools/m64p_helper_scripts.tar.gz",
+        "bytes": 1765,
+        "reason": "blocked_asset_extension:.gz"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 73,
+    "present_count": 16,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "projects/unix/Makefile",
+            "line": 555,
+            "pattern": "video_capture",
+            "excerpt": "$(SRCDIR)/backends/api/video_capture_backend.c \\"
+          },
+          {
+            "path": "src/backends/api/video_capture_backend.c",
+            "line": 2,
+            "pattern": "video_capture",
+            "excerpt": "*   Mupen64plus - video_capture_backend.c                                 *"
+          },
+          {
+            "path": "src/backends/api/video_capture_backend.h",
+            "line": 2,
+            "pattern": "video_capture",
+            "excerpt": "*   Mupen64plus - video_capture_backend.h                                 *"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "projects/unix/Makefile",
+            "line": 610,
+            "pattern": "screenshot",
+            "excerpt": "$(SRCDIR)/main/screenshot.c \\"
+          },
+          {
+            "path": "src/api/frontend.c",
+            "line": 47,
+            "pattern": "screenshot",
+            "excerpt": "#include \"main/screenshot.h\""
+          },
+          {
+            "path": "src/api/m64p_config.h",
+            "line": 227,
+            "pattern": "screenshot",
+            "excerpt": "* files such as screenshots, saved game states, or hi-res textures."
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/main/eventloop.c",
+            "line": 28,
+            "pattern": "SDL_Joystick",
+            "excerpt": "SDL_JoystickID l_iJoyInstanceID[10];"
+          },
+          {
+            "path": "tools/joymodel.c",
+            "line": 77,
+            "pattern": "SDL_Joystick",
+            "excerpt": "void WatchJoystick(SDL_Joystick *joystick)"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/api/frontend.c",
+            "line": 310,
+            "pattern": "SDL_KEYDOWN",
+            "excerpt": "case M64CMD_SEND_SDL_KEYDOWN:"
+          },
+          {
+            "path": "src/api/m64p_plugin.h",
+            "line": 265,
+            "pattern": "SDL_KEYDOWN",
+            "excerpt": "typedef void (*ptr_SDL_KeyDown)(int keymod, int keysym);"
+          },
+          {
+            "path": "src/api/m64p_types.h",
+            "line": 158,
+            "pattern": "SDL_KEYDOWN",
+            "excerpt": "M64CMD_SEND_SDL_KEYDOWN,"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/api/debugger.c",
+            "line": 255,
+            "pattern": "read_memory",
+            "excerpt": "return read_memory_64(dev, address);"
+          },
+          {
+            "path": "src/debugger/dbg_memory.c",
+            "line": 88,
+            "pattern": "read_memory",
+            "excerpt": "// bytes to disassemble ('read_memory_func' member of 'disassemble_info')."
+          },
+          {
+            "path": "src/debugger/dbg_memory.h",
+            "line": 41,
+            "pattern": "read_memory",
+            "excerpt": "uint64_t read_memory_64(struct device* dev, uint32_t addr);"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "projects/unix/Makefile",
+            "line": 609,
+            "pattern": "savestate",
+            "excerpt": "$(SRCDIR)/main/savestates.c \\"
+          },
+          {
+            "path": "src/api/frontend.c",
+            "line": 43,
+            "pattern": "savestate",
+            "excerpt": "#include \"main/savestates.h\""
+          },
+          {
+            "path": "src/api/m64p_types.h",
+            "line": 132,
+            "pattern": "savestate",
+            "excerpt": "M64CORE_SAVESTATE_SLOT,"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "projects/unix/Makefile",
+            "line": 609,
+            "pattern": "savestate",
+            "excerpt": "$(SRCDIR)/main/savestates.c \\"
+          },
+          {
+            "path": "src/api/frontend.c",
+            "line": 43,
+            "pattern": "savestate",
+            "excerpt": "#include \"main/savestates.h\""
+          },
+          {
+            "path": "src/api/m64p_types.h",
+            "line": 132,
+            "pattern": "savestate",
+            "excerpt": "M64CORE_SAVESTATE_SLOT,"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "projects/unix/Makefile",
+            "line": 515,
+            "pattern": "debugger",
+            "excerpt": "ifeq ($(DEBUGGER), 1)"
+          },
+          {
+            "path": "src/api/common.c",
+            "line": 53,
+            "pattern": "debugger",
+            "excerpt": "*Capabilities |= M64CAPS_DEBUGGER;"
+          },
+          {
+            "path": "src/api/debugger.c",
+            "line": 2,
+            "pattern": "debugger",
+            "excerpt": "*   Mupen64plus-core - api/debugger.c                                     *"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "projects/unix/Makefile",
+            "line": 375,
+            "pattern": "netplay",
+            "excerpt": "ifeq ($(NETPLAY), 1)"
+          },
+          {
+            "path": "src/api/config.c",
+            "line": 38,
+            "pattern": "netplay",
+            "excerpt": "#include \"main/netplay.h\""
+          },
+          {
+            "path": "src/api/frontend.c",
+            "line": 48,
+            "pattern": "netplay",
+            "excerpt": "#include \"main/netplay.h\""
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "subprojects/xxhash/xxhash.h",
+            "line": 4443,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* Despite being a 32-bit platform, Clang (and emscripten) define this type"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": false,
+        "evidence": []
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/ci_backup_msvc_deps.cmd",
+            "line": 29,
+            "pattern": "WIN32",
+            "excerpt": "cd ..\\mupen64plus-win32-deps"
+          },
+          {
+            "path": ".github/workflows/scripts/ci_msvc_build.cmd",
+            "line": 10,
+            "pattern": "WIN32",
+            "excerpt": "if /i \"%%P\" == \"x86\" set ARCH_ARG=x86& set ARCH=Win32"
+          },
+          {
+            "path": ".github/workflows/scripts/ci_nightly_artifacts.sh",
+            "line": 12,
+            "pattern": "MSVC",
+            "excerpt": "*msvc* | *msys2* )"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/ci_build.sh",
+            "line": 51,
+            "pattern": "linux",
+            "excerpt": "if [[ \"${ENV_NAME}\" == *\"Linux\"* ]]; then"
+          },
+          {
+            "path": ".github/workflows/scripts/ci_install_ubuntu_deps.sh",
+            "line": 7,
+            "pattern": "linux",
+            "excerpt": "export BUILD_DEPS_I386=\"crossbuild-essential-i386 g++${C_GCC_SUFFIX}-i686-linux-gnu gcc${C_GCC_SUFFIX}-i686-linux-gnu\""
+          },
+          {
+            "path": "projects/unix/Makefile",
+            "line": 272,
+            "pattern": "pthread",
+            "excerpt": "LDLIBS += -lpthread"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "projects/unix/Makefile",
+            "line": 236,
+            "pattern": "macOS",
+            "excerpt": "OSX_SDK_PATH = $(shell xcrun --sdk macosx --show-sdk-path)"
+          },
+          {
+            "path": "src/device/r4300/new_dynarec/arm64/assem_arm64.c",
+            "line": 264,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__APPLE__)"
+          },
+          {
+            "path": "src/device/r4300/new_dynarec/arm64/assem_arm64.h",
+            "line": 8,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__APPLE__)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/api/m64p_vidext.h",
+            "line": 185,
+            "pattern": "ios",
+            "excerpt": "* On some platforms (for instance, iOS) the default framebuffer object"
+          },
+          {
+            "path": "src/main/sdl_key_converter.c",
+            "line": 624,
+            "pattern": "ios",
+            "excerpt": "0x0000u, /* SDL_SCANCODE_AUDIOSTOP -> SDLK_UNKNOWN */"
+          },
+          {
+            "path": "subprojects/oglft/OGLFT.cpp",
+            "line": 25,
+            "pattern": "ios",
+            "excerpt": "#include <iostream>"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/ci_build.sh",
+            "line": 61,
+            "pattern": "plugin",
+            "excerpt": "export INSTALL_OVERRIDE=\"PLUGINDIR=\"\" SHAREDIR=\"\" BINDIR=\"\" MANDIR=\"\" LIBDIR=\"\" APPSDIR=\"\" ICONSDIR=\"icons\" INCDIR=\"api\"\""
+          },
+          {
+            "path": "projects/unix/Makefile",
+            "line": 399,
+            "pattern": "plugin",
+            "excerpt": "# OSD uses non-ES code and breaks attribs of video plugins"
+          },
+          {
+            "path": "src/api/common.c",
+            "line": 34,
+            "pattern": "plugin",
+            "excerpt": "EXPORT m64p_error CALL PluginGetVersion(m64p_plugin_type *PluginType, int *PluginVersion, int *APIVersion, const char **PluginNamePtr, int *Capabilities)"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/backends/opencv_video_capture.cpp",
+            "line": 128,
+            "pattern": "bot",
+            "excerpt": "/* open device (we support both device number or path */"
+          },
+          {
+            "path": "src/device/dd/dd_controller.c",
+            "line": 550,
+            "pattern": "bot",
+            "excerpt": "/* both commands do the exact same thing */"
+          },
+          {
+            "path": "src/device/r4300/new_dynarec/arm/assem_arm.c",
+            "line": 485,
+            "pattern": "bot",
+            "excerpt": "// Evict both parts of a 64-bit register"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 253,
+    "scanned_bytes": 3544314,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 263,
+    "scanned_bytes": 3598421,
+    "scan_truncated": false
+  },
+  "local_content_hash": "e95510e0a7da39894ac22bbaaa92df77bd33fc7c842de75dc85bd2cff52d9377",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

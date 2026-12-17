@@ -1,0 +1,733 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "melonds-emu-melonds",
+  "title": "melonDS",
+  "category": "emulators",
+  "subcategory": "nintendo",
+  "kind": "standalone_emulator",
+  "platforms": [
+    "Nintendo DS"
+  ],
+  "execution_targets": [
+    "Native",
+    "libretro"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/melonDS-emu/melonDS",
+  "repository_owner": "melonDS-emu",
+  "repository_name": "melonDS",
+  "repository_full_name": "melonDS-emu/melonDS",
+  "original_repository_input": "melonDS-emu/melonDS",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "068ef39083b4983819ee4ee25c748ff4be59f049",
+  "upstream_commit_url": "https://github.com/melonDS-emu/melonDS/commit/068ef39083b4983819ee4ee25c748ff4be59f049",
+  "upstream_version": "master@068ef39083b4",
+  "upstream_description": "DS emulator, sorta",
+  "upstream_stars": 5303,
+  "upstream_forks": 996,
+  "upstream_pushed_at": "2026-12-10T15:34:22Z",
+  "upstream_size_kb": 12403,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:38:40.259Z",
+  "local_directory": "source-vault/emulators/nintendo/melonDS-emu__melonDS",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "9 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "src/blip-buf/license.txt",
+      "src/fatfs/LICENSE.txt",
+      "src/frontend/qt_sdl/InputConfig/resources/LICENSE.md",
+      "src/teakra/LICENSE",
+      "src/tiny-AES-c/unlicense.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "9 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Fast and accurate Nintendo DS emulator.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 770,
+    "directory_count": 75,
+    "total_bytes": 12213007,
+    "source_file_count": 607,
+    "source_bytes": 9914232,
+    "license_files": [
+      "LICENSE",
+      "src/blip-buf/license.txt",
+      "src/fatfs/LICENSE.txt",
+      "src/frontend/qt_sdl/InputConfig/resources/LICENSE.md",
+      "src/teakra/LICENSE",
+      "src/tiny-AES-c/unlicense.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "src/blip-buf/readme.txt",
+      "src/net/libslirp/README.md",
+      "src/net/libslirp/fuzzing/README.md",
+      "src/teakra/README.md",
+      "src/teakra/src/README.md",
+      "src/tiny-AES-c/README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "freebios/Makefile",
+      "melonDLDI/Makefile",
+      "src/CMakeLists.txt",
+      "src/OpenGL_shaders/CMakeLists.txt",
+      "src/debug/gdb_test/Makefile",
+      "src/frontend/qt_sdl/CMakeLists.txt",
+      "src/net/CMakeLists.txt",
+      "src/net/libslirp/CMakeLists.txt",
+      "src/net/libslirp/fuzzing/meson.build",
+      "src/net/libslirp/meson.build",
+      "src/teakra/CMakeLists.txt",
+      "src/teakra/externals/CMakeLists.txt",
+      "src/teakra/src/CMakeLists.txt",
+      "src/teakra/src/coff_reader/CMakeLists.txt",
+      "src/teakra/src/dsp1_reader/CMakeLists.txt",
+      "src/teakra/src/makedsp1/CMakeLists.txt",
+      "src/teakra/src/mod_test_generator/CMakeLists.txt",
+      "src/teakra/src/step2_test_generator/CMakeLists.txt",
+      "src/teakra/src/test_generator/CMakeLists.txt",
+      "src/teakra/src/test_verifier/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "src/net/libslirp/test/ncsitest.c",
+      "src/net/libslirp/test/pingtest.c"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "AGENTS.md",
+      "BUILD.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "src/frontend/qt_sdl/InputConfig/resources/LICENSE.md",
+      "src/net/libslirp/CHANGELOG.md",
+      "src/net/libslirp/README.md",
+      "src/net/libslirp/fuzzing/README.md",
+      "src/teakra/README.md",
+      "src/teakra/src/README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/build-bsd.yml",
+      ".github/workflows/build-macos.yml",
+      ".github/workflows/build-ubuntu.yml",
+      ".github/workflows/build-windows.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 20,
+      ".yml": 8,
+      ".md": 26,
+      ".txt": 24,
+      ".json": 3,
+      ".cmake": 18,
+      ".patch": 1,
+      ".lock": 1,
+      ".nix": 1,
+      ".s": 3,
+      ".png": 9,
+      ".icns": 1,
+      ".ico": 1,
+      ".in": 5,
+      ".qrc": 3,
+      ".svg": 8,
+      ".desktop": 1,
+      ".cpp": 159,
+      ".h": 250,
+      ".glsl": 23,
+      ".c": 65,
+      ".mm": 1,
+      ".ui": 25,
+      ".hpp": 62,
+      ".pcap": 38,
+      ".pkt": 6,
+      ".py": 2,
+      ".options": 1,
+      ".build": 2,
+      ".sh": 2,
+      ".rb": 1
+    },
+    "top_level_entries": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "AGENTS.md",
+      "BUILD.md",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "cmake",
+      "flake.lock",
+      "flake.nix",
+      "freebios",
+      "melonDLDI",
+      "res",
+      "src",
+      "tools",
+      "vcpkg.json"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 9,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 113954,
+    "removed_files_examples": [
+      {
+        "path": "freebios/src/bios_common.s",
+        "bytes": 37892,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "src/DSi_NAND.cpp",
+        "bytes": 31882,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "src/SPI_Firmware.h",
+        "bytes": 17586,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "src/SPI_Firmware.cpp",
+        "bytes": 12877,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "src/DSi_NAND.h",
+        "bytes": 8592,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "freebios/Makefile.bios",
+        "bytes": 2590,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "freebios/drastic_bios_readme.txt",
+        "bytes": 1794,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "src/net/libslirp/src/libslirp.map",
+        "bytes": 668,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "src/net/libslirp/src/libslirp.test.map",
+        "bytes": 73,
+        "reason": "blocked_asset_extension:.map"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 77,
+    "present_count": 17,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "video_output_access",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/DSi_Camera.cpp",
+            "line": 559,
+            "pattern": "captureFrame",
+            "excerpt": "Platform::Camera_CaptureFrame(Num, FrameBuffer, 640, 480, true, DSi.UserData);"
+          },
+          {
+            "path": "src/GPU_OpenGL.cpp",
+            "line": 882,
+            "pattern": "glReadPixels",
+            "excerpt": "glReadPixels(0, 0, 128, 128,"
+          },
+          {
+            "path": "src/Platform.h",
+            "line": 324,
+            "pattern": "captureFrame",
+            "excerpt": "void Camera_CaptureFrame(int num, u32* frame, int width, int height, bool yuv, void* userdata);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/frontend/glad/glad_wgl.c",
+            "line": 65,
+            "pattern": "video_output",
+            "excerpt": "WGL_NV_video_output,"
+          },
+          {
+            "path": "src/frontend/glad/glad_wgl.h",
+            "line": 65,
+            "pattern": "video_output",
+            "excerpt": "WGL_NV_video_output,"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/frontend/qt_sdl/EmuInstance.h",
+            "line": 362,
+            "pattern": "SDL_GameController",
+            "excerpt": "SDL_GameController* controller;"
+          },
+          {
+            "path": "src/frontend/qt_sdl/EmuInstanceInput.cpp",
+            "line": 23,
+            "pattern": "SDL_GameController",
+            "excerpt": "#include \"SDL_gamecontroller.h\""
+          },
+          {
+            "path": "src/frontend/qt_sdl/InputConfig/InputConfigDialog.cpp",
+            "line": 86,
+            "pattern": "SDL_Joystick",
+            "excerpt": "const char* name = SDL_JoystickNameForIndex(i);"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/frontend/qt_sdl/Config.cpp",
+            "line": 51,
+            "pattern": "keyboard",
+            "excerpt": "{\"Instance*.Keyboard\", -1},"
+          },
+          {
+            "path": "src/frontend/qt_sdl/EmuInstanceInput.cpp",
+            "line": 119,
+            "pattern": "keyboard",
+            "excerpt": "Config::Table keycfg = localCfg.GetTable(\"Keyboard\");"
+          },
+          {
+            "path": "src/frontend/qt_sdl/InputConfig/InputConfigDialog.cpp",
+            "line": 48,
+            "pattern": "keyboard",
+            "excerpt": "Config::Table keycfg = instcfg.GetTable(\"Keyboard\");"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ARM.cpp",
+            "line": 212,
+            "pattern": "savestate",
+            "excerpt": "void ARM::DoSavestate(Savestate* file)"
+          },
+          {
+            "path": "src/ARM.h",
+            "line": 60,
+            "pattern": "savestate",
+            "excerpt": "class Savestate;"
+          },
+          {
+            "path": "src/CMakeLists.txt",
+            "line": 53,
+            "pattern": "savestate",
+            "excerpt": "Savestate.cpp"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ARM.cpp",
+            "line": 212,
+            "pattern": "savestate",
+            "excerpt": "void ARM::DoSavestate(Savestate* file)"
+          },
+          {
+            "path": "src/ARM.h",
+            "line": 60,
+            "pattern": "savestate",
+            "excerpt": "class Savestate;"
+          },
+          {
+            "path": "src/CMakeLists.txt",
+            "line": 53,
+            "pattern": "savestate",
+            "excerpt": "Savestate.cpp"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 101,
+            "pattern": "gdbstub",
+            "excerpt": "option(ENABLE_GDBSTUB \"Enable GDB stub\" ON)"
+          },
+          {
+            "path": "src/ARM.cpp",
+            "line": 37,
+            "pattern": "gdbstub",
+            "excerpt": "#ifdef GDBSTUB_ENABLED"
+          },
+          {
+            "path": "src/ARM.h",
+            "line": 29,
+            "pattern": "gdbstub",
+            "excerpt": "#ifdef GDBSTUB_ENABLED"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Platform.h",
+            "line": 297,
+            "pattern": "multiplayer",
+            "excerpt": "// local multiplayer comm interface"
+          },
+          {
+            "path": "src/Wifi.cpp",
+            "line": 46,
+            "pattern": "multiplayer",
+            "excerpt": "// multiplayer host TX sequence:"
+          },
+          {
+            "path": "src/Wifi.h",
+            "line": 246,
+            "pattern": "multiplayer",
+            "excerpt": "// MULTIPLAYER SYNC APPARATUS"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/FindEGL.cmake",
+            "line": 133,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "if(NOT EMSCRIPTEN)"
+          },
+          {
+            "path": "src/frontend/glad/eglplatform.h",
+            "line": 67,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#elif defined(__EMSCRIPTEN__)"
+          },
+          {
+            "path": "src/teakra/externals/catch/catch.hpp",
+            "line": 194,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#if defined(__CYGWIN__) || defined(__QNX__) || defined(__EMSCRIPTEN__) || defined(__DJGPP__)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ARMJIT_Memory.cpp",
+            "line": 31,
+            "pattern": "android",
+            "excerpt": "#if defined(__ANDROID__)"
+          },
+          {
+            "path": "src/ARMJIT_Memory.h",
+            "line": 193,
+            "pattern": "android",
+            "excerpt": "#if defined(__ANDROID__)"
+          },
+          {
+            "path": "src/dolphin/CommonFuncs.cpp",
+            "line": 32,
+            "pattern": "android",
+            "excerpt": "#if (defined(__GLIBC__) || __ANDROID_API__ >= 23) &&                                               \\"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 90,
+            "pattern": "_WIN32",
+            "excerpt": "add_definitions(-D__WIN32__ -D_CRT_SECURE_NO_WARNINGS -D_USE_MATH_DEFINES)"
+          },
+          {
+            "path": "cmake/ConfigureVcpkg.cmake",
+            "line": 87,
+            "pattern": "_WIN32",
+            "excerpt": "set(_WIN32_ENV mingw)"
+          },
+          {
+            "path": "cmake/FindENet.cmake",
+            "line": 40,
+            "pattern": "WIN32",
+            "excerpt": "IF(WIN32)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/ConfigureVcpkg.cmake",
+            "line": 39,
+            "pattern": "linux",
+            "excerpt": "# Since the Linux build pulls in glib anyway, we can just use upstream libslirp"
+          },
+          {
+            "path": "src/ARM.cpp",
+            "line": 412,
+            "pattern": "X11",
+            "excerpt": "case 0x11:"
+          },
+          {
+            "path": "src/ARMInterpreter.cpp",
+            "line": 81,
+            "pattern": "X11",
+            "excerpt": "case 0x11: psr = &cpu->R_FIQ[7]; break;"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/ConfigureVcpkg.cmake",
+            "line": 50,
+            "pattern": "macOS",
+            "excerpt": "message(FATAL_ERROR \"macOS universal builds are not supported. Build them individually and combine afterwards instead.\")"
+          },
+          {
+            "path": "cmake/Toolchain-Homebrew-LLVM.cmake",
+            "line": 1,
+            "pattern": "macOS",
+            "excerpt": "# Toolchain file for building with Homebrew's LLVM on macOS"
+          },
+          {
+            "path": "cmake/overlay-triplets/arm64-osx-11-release.cmake",
+            "line": 11,
+            "pattern": "macOS",
+            "excerpt": "set(VCPKG_C_FLAGS -mmacosx-version-min=11.0)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/Toolchain-Homebrew-LLVM.cmake",
+            "line": 9,
+            "pattern": "Xcode",
+            "excerpt": "# LLVM in Homebrew is built with latest Xcode which has a newer linker than"
+          },
+          {
+            "path": "freebios/Makefile",
+            "line": 5,
+            "pattern": "ios",
+            "excerpt": "BIOS_FILE_NTR_ARM9 = bios_ntr_arm9.bin"
+          },
+          {
+            "path": "src/ARMJIT.cpp",
+            "line": 67,
+            "pattern": "ios",
+            "excerpt": "ARM9BIOSSize,"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ARMJIT_Memory.cpp",
+            "line": 775,
+            "pattern": "LoadLibrary",
+            "excerpt": "KernelBaseDll = LoadLibrary(\"KernelBase.dll\");"
+          },
+          {
+            "path": "src/frontend/duckstation/gl/context_agl.mm",
+            "line": 11,
+            "pattern": "dlopen",
+            "excerpt": "m_opengl_module_handle = dlopen(\"/System/Library/Frameworks/OpenGL.framework/Versions/Current/OpenGL\", RTLD_NOW);"
+          },
+          {
+            "path": "src/frontend/duckstation/gl/context_egl_wayland.cpp",
+            "line": 65,
+            "pattern": "dlopen",
+            "excerpt": "m_wl_module = dlopen(WAYLAND_EGL_MODNAME, RTLD_NOW | RTLD_GLOBAL);"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/teakra/externals/catch/catch.hpp",
+            "line": 213,
+            "pattern": "no_window",
+            "excerpt": "#    define CATCH_INTERNAL_CONFIG_NO_WINDOWS_SEH"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/Toolchain-cross-MinGW-w64-x86_64.cmake",
+            "line": 22,
+            "pattern": "bot",
+            "excerpt": "set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM BOTH)"
+          },
+          {
+            "path": "src/DSi_Camera.cpp",
+            "line": 127,
+            "pattern": "bot",
+            "excerpt": "// activating both together will jumble the image data together"
+          },
+          {
+            "path": "src/DSi_I2C.h",
+            "line": 79,
+            "pattern": "bot",
+            "excerpt": "Both bits are never used by the official ARM7 libraries, but could have some undocumented hardware functionality (?)."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 607,
+    "scanned_bytes": 7068655,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 626,
+    "scanned_bytes": 6859586,
+    "scan_truncated": false
+  },
+  "local_content_hash": "4110a92a8202590f83e8b9d0aec5d1beeb90381f8034172f1fb02fd89f90d9d0",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

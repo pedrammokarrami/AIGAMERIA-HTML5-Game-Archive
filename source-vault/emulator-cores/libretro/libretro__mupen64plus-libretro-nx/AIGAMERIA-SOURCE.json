@@ -1,0 +1,967 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-mupen64plus-libretro-nx",
+  "title": "Mupen64Plus-Next libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Nintendo 64"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/mupen64plus-libretro-nx",
+  "repository_owner": "libretro",
+  "repository_name": "mupen64plus-libretro-nx",
+  "repository_full_name": "libretro/mupen64plus-libretro-nx",
+  "original_repository_input": "libretro/mupen64plus-libretro-nx",
+  "upstream_default_branch": "develop",
+  "upstream_commit_sha": "8623e490a8773fcb6c10f424cebbdb0ac44e88ea",
+  "upstream_commit_url": "https://github.com/libretro/mupen64plus-libretro-nx/commit/8623e490a8773fcb6c10f424cebbdb0ac44e88ea",
+  "upstream_version": "develop@8623e490a877",
+  "upstream_description": "Improved mupen64plus libretro core reimplementation",
+  "upstream_stars": 315,
+  "upstream_forks": 187,
+  "upstream_pushed_at": "2026-11-24T13:26:50Z",
+  "upstream_size_kb": 34503,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:36:24.740Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__mupen64plus-libretro-nx",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "22 files and 1 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "GLideN64/LICENSE",
+      "GLideN64/licenses/GLSL-FXAA/LICENSE.md",
+      "GLideN64/licenses/Glow/LICENSE",
+      "GLideN64/licenses/gles2n64/LICENSE",
+      "GLideN64/licenses/readerwriterqueue/LICENSE.md",
+      "LICENSE",
+      "mupen64plus-rsp-cxd4/COPYING",
+      "mupen64plus-rsp-paraLLEl/LICENSE",
+      "mupen64plus-rsp-paraLLEl/LICENSE.LESSER",
+      "mupen64plus-rsp-paraLLEl/LICENSE.MIT",
+      "mupen64plus-rsp-paraLLEl/lightning/COPYING",
+      "mupen64plus-rsp-paraLLEl/lightning/COPYING.DOC",
+      "mupen64plus-rsp-paraLLEl/lightning/COPYING.LESSER",
+      "mupen64plus-video-paraLLEl/parallel-rdp/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "22 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Improved Mupen64Plus libretro core.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 2252,
+    "directory_count": 303,
+    "total_bytes": 39630454,
+    "source_file_count": 1915,
+    "source_bytes": 34710789,
+    "license_files": [
+      "GLideN64/LICENSE",
+      "GLideN64/licenses/GLSL-FXAA/LICENSE.md",
+      "GLideN64/licenses/Glow/LICENSE",
+      "GLideN64/licenses/gles2n64/LICENSE",
+      "GLideN64/licenses/readerwriterqueue/LICENSE.md",
+      "LICENSE",
+      "mupen64plus-rsp-cxd4/COPYING",
+      "mupen64plus-rsp-paraLLEl/LICENSE",
+      "mupen64plus-rsp-paraLLEl/LICENSE.LESSER",
+      "mupen64plus-rsp-paraLLEl/LICENSE.MIT",
+      "mupen64plus-rsp-paraLLEl/lightning/COPYING",
+      "mupen64plus-rsp-paraLLEl/lightning/COPYING.DOC",
+      "mupen64plus-rsp-paraLLEl/lightning/COPYING.LESSER",
+      "mupen64plus-video-paraLLEl/parallel-rdp/LICENSE"
+    ],
+    "readme_files": [
+      "GLideN64/README.md",
+      "GLideN64/projects/cmake/Readme.txt",
+      "GLideN64/src/GLideNHQ/README.txt",
+      "README.md",
+      "libretro-common/glsym/README.md",
+      "libretro-common/samples/core_options/README.md",
+      "mupen64plus-core/README",
+      "mupen64plus-core/README.md",
+      "mupen64plus-rsp-cxd4/README.md",
+      "mupen64plus-rsp-paraLLEl/lightning/README"
+    ],
+    "build_files": [
+      "GLideN64/projects/msvc/GLideN64.sln",
+      "GLideN64/projects/msvc/GLideN64.vcxproj",
+      "GLideN64/projects/msvc/GLideNUI-wtl.vcxproj",
+      "GLideN64/projects/msvc/GLideNUI.vcxproj",
+      "GLideN64/projects/msvc/libGLideNHQ.vcxproj",
+      "GLideN64/projects/msvc/osal.vcxproj",
+      "GLideN64/projects/msvc/ticpp.vcxproj",
+      "GLideN64/projects/msvc/ts2lang.vcxproj",
+      "GLideN64/src/CMakeLists.txt",
+      "GLideN64/src/GLideNHQ/CMakeLists.txt",
+      "GLideN64/src/osal/CMakeLists.txt",
+      "Makefile",
+      "custom/dependencies/libzlib/Makefile",
+      "libretro-common/audio/dsp_filters/Makefile",
+      "libretro-common/formats/xml/test/Makefile",
+      "libretro-common/samples/compat/fnmatch/Makefile",
+      "libretro-common/samples/compat/snprintf/Makefile",
+      "libretro-common/samples/compat/strl/Makefile",
+      "libretro-common/samples/file/config_file/Makefile",
+      "libretro-common/samples/file/nbio/Makefile",
+      "libretro-common/samples/formats/png/Makefile",
+      "libretro-common/samples/formats/xml/Makefile",
+      "libretro-common/samples/net/Makefile",
+      "libretro-common/samples/streams/rzip/Makefile",
+      "libretro-common/samples/utils/Makefile"
+    ],
+    "test_markers": [
+      "libretro-common/formats/xml/test/Makefile",
+      "libretro-common/formats/xml/test/rxml_test.c",
+      "libretro-common/test/hash/test_hash.c",
+      "libretro-common/test/lists/test_linked_list.c",
+      "libretro-common/test/queues/test_generic_queue.c",
+      "libretro-common/test/string/test_stdstring.c",
+      "libretro-common/test/utils/test_utils.c"
+    ],
+    "example_markers": [
+      "libretro-common/samples/compat/fnmatch/Makefile",
+      "libretro-common/samples/compat/fnmatch/compat_fnmatch_test.c",
+      "libretro-common/samples/compat/snprintf/Makefile",
+      "libretro-common/samples/compat/snprintf/snprintf_test.c",
+      "libretro-common/samples/compat/strl/Makefile",
+      "libretro-common/samples/compat/strl/strl_test.c",
+      "libretro-common/samples/core_options/README.md",
+      "libretro-common/samples/core_options/example_categories/conversion_scripts/core_option_regex.py",
+      "libretro-common/samples/core_options/example_categories/conversion_scripts/v1_to_v2_converter.py",
+      "libretro-common/samples/core_options/example_categories/libretro_core_options.h"
+    ],
+    "docs_markers": [
+      "GLideN64/README.md",
+      "GLideN64/licenses/GLSL-FXAA/LICENSE.md",
+      "GLideN64/licenses/readerwriterqueue/LICENSE.md",
+      "README.md",
+      "libretro-common/glsym/README.md",
+      "libretro-common/samples/core_options/README.md",
+      "mupen64plus-core/README.md",
+      "mupen64plus-core/doc/emuwiki-api-doc/Home.mediawiki",
+      "mupen64plus-core/doc/emuwiki-api-doc/Mupen64Plus-Core-Parameters.mediawiki",
+      "mupen64plus-core/doc/emuwiki-api-doc/Mupen64Plus-Plugin-Parameters.mediawiki"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 79,
+      ".yml": 12,
+      ".md": 12,
+      ".ini": 3,
+      ".txt": 16,
+      ".sln": 2,
+      ".vcxproj": 10,
+      ".filters": 9,
+      ".cmd": 4,
+      ".pro": 3,
+      ".cpp": 258,
+      ".h": 962,
+      ".rc": 2,
+      ".ui": 2,
+      ".ico": 12,
+      ".qrc": 1,
+      ".mm": 2,
+      ".bat": 1,
+      ".sh": 28,
+      ".ver": 3,
+      ".c": 450,
+      ".ts": 8,
+      ".qm": 8,
+      ".common": 1,
+      ".s": 69,
+      ".pl": 1,
+      ".mk": 3,
+      ".t": 2,
+      ".test": 1,
+      ".dsp": 18,
+      ".py": 12,
+      ".in": 5,
+      ".ttf": 1,
+      ".mediawiki": 15,
+      ".def": 1,
+      ".asm": 4,
+      ".awk": 1,
+      ".png": 1,
+      ".cfg": 1,
+      ".lesser": 2,
+      ".mit": 1,
+      ".hpp": 68,
+      ".mips": 1,
+      ".ld": 1,
+      ".doc": 1,
+      ".am": 6,
+      ".conf": 1,
+      ".ok": 58,
+      ".tst": 59,
+      ".inc": 3,
+      ".ac": 1,
+      ".texi": 2,
+      ".m4": 1,
+      ".htm": 1,
+      ".user": 1,
+      ".comp": 14,
+      ".vert": 2,
+      ".json": 1,
+      ".frag": 5
+    },
+    "top_level_entries": [
+      ".gitignore",
+      ".gitlab-ci.yml",
+      "GLideN64",
+      "LICENSE",
+      "Makefile",
+      "Makefile.common",
+      "README.md",
+      "custom",
+      "generate-ini-headers.sh",
+      "libretro",
+      "libretro-common",
+      "mupen64plus-core",
+      "mupen64plus-rsp-cxd4",
+      "mupen64plus-rsp-hle",
+      "mupen64plus-rsp-paraLLEl",
+      "mupen64plus-video-angrylion",
+      "mupen64plus-video-paraLLEl",
+      "switch",
+      "xxHash"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 22,
+    "removed_generated_dirs_count": 1,
+    "removed_bytes": 20974133,
+    "removed_files_examples": [
+      {
+        "path": "GLideN64/projects/msvc/lib/x64/dbg/freetype253MT_D.lib",
+        "bytes": 2944976,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/msvc12/dbg/freetype253MT_D.lib",
+        "bytes": 2705496,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/dbg/freetype253MT_D.lib",
+        "bytes": 2589874,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/x64/rel/freetype253MT.lib",
+        "bytes": 1562252,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/rel/libpng.lib",
+        "bytes": 1370056,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/msvc12/dbg/libpngd.lib",
+        "bytes": 1272494,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/dbg/libpngd.lib",
+        "bytes": 1253102,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/x64/rel/libpng.lib",
+        "bytes": 1228744,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/x64/dbg/libpngd.lib",
+        "bytes": 1143044,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/msvc12/rel/libpng.lib",
+        "bytes": 1099370,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/msvc12/rel/freetype253MT.lib",
+        "bytes": 825244,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/rel/freetype253MT.lib",
+        "bytes": 824176,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/src/GLideNHQ/lib/libpng.a",
+        "bytes": 326110,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/msvc12/dbg/zlibd.lib",
+        "bytes": 301676,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/dbg/zlibd.lib",
+        "bytes": 293994,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/rel/zlib.lib",
+        "bytes": 288236,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/x64/dbg/zlibd.lib",
+        "bytes": 284904,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/x64/rel/zlib.lib",
+        "bytes": 276676,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/projects/msvc/lib/msvc12/rel/zlib.lib",
+        "bytes": 232456,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "GLideN64/src/GLideNHQ/lib/libz.a",
+        "bytes": 91136,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "GLideN64/src/GLideNHQ/lib/libdxtn.a",
+        "bytes": 32240,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "mupen64plus-core/tools/m64p_helper_scripts.tar.gz",
+        "bytes": 1765,
+        "reason": "blocked_asset_extension:.gz"
+      }
+    ],
+    "removed_generated_dirs_examples": [
+      {
+        "path": "mupen64plus-rsp-paraLLEl/win32/mman/sys/.vs",
+        "files": 1,
+        "bytes": 26112
+      }
+    ]
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 100,
+    "present_count": 22,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/BufferCopy/ColorBufferToRDRAM.cpp",
+            "line": 204,
+            "pattern": "readPixels",
+            "excerpt": "const u8* pPixels = m_pCurFrameBuffer->readPixels(x0, y0, width, height, m_pCurFrameBuffer->m_size, _sync);"
+          },
+          {
+            "path": "GLideN64/src/BufferCopy/ColorBufferToRDRAMStub.h",
+            "line": 13,
+            "pattern": "readPixels",
+            "excerpt": "bool _readPixels(GLint _x0, GLint _y0, GLsizei _width, GLsizei _height, u32 _size, bool _sync)  override {}"
+          },
+          {
+            "path": "GLideN64/src/BufferCopy/DepthBufferToRDRAM.cpp",
+            "line": 245,
+            "pattern": "readPixels",
+            "excerpt": "m_pbuf->readPixels(x0, y0, width, height, fbTexFormats.depthFormat, fbTexFormats.depthType);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/CMakeLists.txt",
+            "line": 283,
+            "pattern": "screenshot",
+            "excerpt": "windows/ScreenShot.cpp"
+          },
+          {
+            "path": "GLideN64/src/DisplayWindow.cpp",
+            "line": 79,
+            "pattern": "screenshot",
+            "excerpt": "void DisplayWindow::saveScreenshot()"
+          },
+          {
+            "path": "GLideN64/src/DisplayWindow.h",
+            "line": 16,
+            "pattern": "screenshot",
+            "excerpt": "void saveScreenshot();"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/inc/GL/wglext.h",
+            "line": 793,
+            "pattern": "video_output",
+            "excerpt": "#ifndef WGL_NV_video_output"
+          },
+          {
+            "path": "custom/tools/gas-preprocessor.pl",
+            "line": 10,
+            "pattern": "ffmpeg",
+            "excerpt": "# implements the subset of the gas preprocessor used by x264 and ffmpeg"
+          },
+          {
+            "path": "libretro-common/features/features_cpu.c",
+            "line": 724,
+            "pattern": "ffmpeg",
+            "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/sdl2_compat.h",
+            "line": 529,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(&fake);"
+          },
+          {
+            "path": "libretro/libretro.c",
+            "line": 2206,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned in_port, unsigned device) {"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 888,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "mupen64plus-core/src/main/eventloop.c",
+            "line": 428,
+            "pattern": "SDL_Joystick",
+            "excerpt": "SDL_Joystick *thisJoy = SDL_JoystickOpen(device);"
+          },
+          {
+            "path": "mupen64plus-core/tools/joymodel.c",
+            "line": 77,
+            "pattern": "SDL_Joystick",
+            "excerpt": "void WatchJoystick(SDL_Joystick *joystick)"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/Debugger.cpp",
+            "line": 1151,
+            "pattern": "mouse",
+            "excerpt": "void Debugger::_drawMouseCursor()"
+          },
+          {
+            "path": "GLideN64/src/Debugger.h",
+            "line": 160,
+            "pattern": "mouse",
+            "excerpt": "void _drawMouseCursor();"
+          },
+          {
+            "path": "GLideN64/src/GLideNUI-wtl/WTL/atlapp.h",
+            "line": 479,
+            "pattern": "mouse",
+            "excerpt": "#ifndef WM_MOUSEHWHEEL"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "mupen64plus-core/src/api/debugger.c",
+            "line": 255,
+            "pattern": "read_memory",
+            "excerpt": "return read_memory_64(dev, address);"
+          },
+          {
+            "path": "mupen64plus-core/src/debugger/dbg_memory.c",
+            "line": 88,
+            "pattern": "read_memory",
+            "excerpt": "// bytes to disassemble ('read_memory_func' member of 'disassemble_info')."
+          },
+          {
+            "path": "mupen64plus-core/src/debugger/dbg_memory.h",
+            "line": 41,
+            "pattern": "read_memory",
+            "excerpt": "uint64_t read_memory_64(struct device* dev, uint32_t addr);"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/GLideNUI-wtl/WTL/atlctrls.h",
+            "line": 5927,
+            "pattern": "savestate",
+            "excerpt": "void SaveState(HKEY hKeyRoot, LPCTSTR lpszSubKey, LPCTSTR lpszValueName)"
+          },
+          {
+            "path": "GLideN64/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.cpp",
+            "line": 91,
+            "pattern": "savestate",
+            "excerpt": "if(!retro_savestate_complete)"
+          },
+          {
+            "path": "GLideN64/src/inc/m64p_types.h",
+            "line": 132,
+            "pattern": "savestate",
+            "excerpt": "M64CORE_SAVESTATE_SLOT,"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/GLideNUI-wtl/WTL/atlctrls.h",
+            "line": 5927,
+            "pattern": "savestate",
+            "excerpt": "void SaveState(HKEY hKeyRoot, LPCTSTR lpszSubKey, LPCTSTR lpszValueName)"
+          },
+          {
+            "path": "GLideN64/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.cpp",
+            "line": 91,
+            "pattern": "savestate",
+            "excerpt": "if(!retro_savestate_complete)"
+          },
+          {
+            "path": "GLideN64/src/inc/m64p_types.h",
+            "line": 132,
+            "pattern": "savestate",
+            "excerpt": "M64CORE_SAVESTATE_SLOT,"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "custom/mupen64plus-core/main/mupen64plus.ini.h",
+            "line": 388,
+            "pattern": "replay",
+            "excerpt": "\"GoodName=Action Replay Pro 64 V3.0 (Unl)\\n\""
+          },
+          {
+            "path": "libretro-common/audio/audio_mixer.c",
+            "line": 182,
+            "pattern": "replay",
+            "excerpt": "struct replay*    stream;"
+          },
+          {
+            "path": "mupen64plus-rsp-hle/src/re2.c",
+            "line": 126,
+            "pattern": "movie",
+            "excerpt": "int nMovieWidth = *dram_u32(hle, data_ptr + 16);"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/GLideNUI-wtl/WTL/atlwince.h",
+            "line": 1935,
+            "pattern": "scripting",
+            "excerpt": "void EnableScripting(BOOL bEnable = TRUE)"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/CMakeLists.txt",
+            "line": 49,
+            "pattern": "debugger",
+            "excerpt": "Debugger.cpp"
+          },
+          {
+            "path": "GLideN64/src/Debugger.cpp",
+            "line": 13,
+            "pattern": "debugger",
+            "excerpt": "#include \"Debugger.h\""
+          },
+          {
+            "path": "GLideN64/src/Debugger.h",
+            "line": 1,
+            "pattern": "debugger",
+            "excerpt": "#ifndef DEBUGGER_H"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/Config.h",
+            "line": 265,
+            "pattern": "multiplayer",
+            "excerpt": "#define hack_clearAloneDepthBuffer\t(1<<3)  //Force clear depth buffer if there is no frame buffer for it. Multiplayer in GE and PD."
+          },
+          {
+            "path": "GLideN64/src/Graphics/OpenGLContext/mupen64plus/mupen64plus_DisplayWindow.cpp",
+            "line": 26,
+            "pattern": "netplay",
+            "excerpt": "#include <main/netplay.h>"
+          },
+          {
+            "path": "GLideN64/src/inc/m64p_config.h",
+            "line": 276,
+            "pattern": "netplay",
+            "excerpt": "/* ConfigSendNetplayConfig()"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/Graphics/OpenGLContext/opengl_TextureManipulationObjectFactory.cpp",
+            "line": 285,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#if !defined(IOS) && !defined(EMSCRIPTEN)"
+          },
+          {
+            "path": "GLideN64/src/xxHash/xxhash.h",
+            "line": 4443,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* Despite being a 32-bit platform, Clang (and emscripten) define this type"
+          },
+          {
+            "path": "Makefile",
+            "line": 543,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# emscripten"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/CMakeLists.txt",
+            "line": 11,
+            "pattern": "android",
+            "excerpt": "option(ANDROID \"Set to ON if targeting an Android device\" ${ANDROID})"
+          },
+          {
+            "path": "GLideN64/src/Config.cpp",
+            "line": 54,
+            "pattern": "android",
+            "excerpt": "#if defined(OS_ANDROID) || defined(OS_IOS)"
+          },
+          {
+            "path": "GLideN64/src/Config.h",
+            "line": 73,
+            "pattern": "android",
+            "excerpt": "#if defined(OS_ANDROID) || defined(OS_IOS)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/projects/msvc/GLideN64_Builder.cmd",
+            "line": 95,
+            "pattern": "WIN32",
+            "excerpt": "if \"%ARCH%\"==\"x86\" set TARCH=Win32"
+          },
+          {
+            "path": "GLideN64/src/3DMath.cpp",
+            "line": 47,
+            "pattern": "WIN32",
+            "excerpt": "#ifdef WIN32_ASM"
+          },
+          {
+            "path": "GLideN64/src/3DMath.h",
+            "line": 21,
+            "pattern": "WIN32",
+            "excerpt": "#ifdef WIN32_ASM"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/CMakeLists.txt",
+            "line": 229,
+            "pattern": "pthread",
+            "excerpt": "\"${CMAKE_FIND_ROOT_PATH}/opt/vc/include/interface/vcos/pthreads\""
+          },
+          {
+            "path": "GLideN64/src/GLideNHQ/CMakeLists.txt",
+            "line": 38,
+            "pattern": "linux",
+            "excerpt": "elseif(${CMAKE_SYSTEM_NAME} MATCHES \"Linux\")"
+          },
+          {
+            "path": "GLideN64/src/GLideNHQ/TextureFilters_2xsai.cpp",
+            "line": 58,
+            "pattern": "X11",
+            "excerpt": "#define SAI_INTERPOLATE_4444(A, B) ((A & 0xEEEE) >> 1) + ((B & 0xEEEE) >> 1) + (A & B & 0x1111)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/CMakeLists.txt",
+            "line": 310,
+            "pattern": "macOS",
+            "excerpt": "set(CMAKE_MACOSX_RPATH 0)"
+          },
+          {
+            "path": "GLideN64/src/GLideNHQ/CMakeLists.txt",
+            "line": 33,
+            "pattern": "darwin",
+            "excerpt": "if(${CMAKE_SYSTEM_NAME} MATCHES \"Darwin\")"
+          },
+          {
+            "path": "GLideN64/src/Graphics/OpenGLContext/ThreadedOpenGl/atomicops.h",
+            "line": 469,
+            "pattern": "macOS",
+            "excerpt": "// added in OSX 10.10: https://developer.apple.com/library/prerelease/mac/documentation/General/Reference/APIDiffsMacOSX10_10SeedDiff/modules/Darwin.html"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/BufferCopy/RDRAMtoColorBuffer.cpp",
+            "line": 48,
+            "pattern": "ios",
+            "excerpt": "m_pTexture->hdRatioS = 1.0f;"
+          },
+          {
+            "path": "GLideN64/src/Config.cpp",
+            "line": 54,
+            "pattern": "ios",
+            "excerpt": "#if defined(OS_ANDROID) || defined(OS_IOS)"
+          },
+          {
+            "path": "GLideN64/src/Config.h",
+            "line": 73,
+            "pattern": "ios",
+            "excerpt": "#if defined(OS_ANDROID) || defined(OS_IOS)"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/projects/msvc/GLideN64_Builder.cmd",
+            "line": 143,
+            "pattern": "plugin",
+            "excerpt": "set \"PJ64PluginsDirQT%MOD%=%PJ64QT%\""
+          },
+          {
+            "path": "GLideN64/src/CMakeLists.txt",
+            "line": 6,
+            "pattern": "plugin",
+            "excerpt": "option(MUPENPLUSAPI \"Set to ON for Mupen64Plus plugin\" ${MUPENPLUSAPI})"
+          },
+          {
+            "path": "GLideN64/src/Combiner.cpp",
+            "line": 11,
+            "pattern": "plugin",
+            "excerpt": "#include \"PluginAPI.h\""
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "mupen64plus-video-paraLLEl/parallel-rdp/volk/volk.c",
+            "line": 224,
+            "pattern": "headless",
+            "excerpt": "#if defined(VK_EXT_headless_surface)"
+          },
+          {
+            "path": "mupen64plus-video-paraLLEl/parallel-rdp/volk/volk.h",
+            "line": 1247,
+            "pattern": "headless",
+            "excerpt": "#if defined(VK_EXT_headless_surface)"
+          },
+          {
+            "path": "mupen64plus-video-paraLLEl/parallel-rdp/vulkan/device.hpp",
+            "line": 844,
+            "pattern": "headless",
+            "excerpt": "// Typically used for things like headless backend which emulates WSI through readbacks + encode."
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "GLideN64/src/Combiner.cpp",
+            "line": 176,
+            "pattern": "bot",
+            "excerpt": "// Don't bother adding zero"
+          },
+          {
+            "path": "GLideN64/src/Config.cpp",
+            "line": 147,
+            "pattern": "bot",
+            "excerpt": "onScreenDisplay.pos = posBottomLeft;"
+          },
+          {
+            "path": "GLideN64/src/Config.h",
+            "line": 160,
+            "pattern": "bot",
+            "excerpt": "s32 bottom = 0;"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1915,
+    "scanned_bytes": 26101223,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1944,
+    "scanned_bytes": 25405583,
+    "scan_truncated": false
+  },
+  "local_content_hash": "e38c5afb1576347da4ce4982b874bc6cfd1cd73eaac8a416581c8762ce1ee5ed",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}
