@@ -34,13 +34,13 @@
   "upstream_language": "C",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:10.804Z",
+  "imported_at": "2026-12-17T22:53:51.128Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__gambatte-libretro",
   "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
   "source_completeness_notes": [],
-  "build_status": "PASSED",
+  "build_status": "NOT_TESTED",
   "build_probe_configured": true,
-  "health_status": "BUILD_VERIFIED",
+  "health_status": "HEALTHY_VERIFIED",
   "license": {
     "identifier": "GPL-2.0",
     "spdx_identifier": "GPL-2.0",
@@ -63,8 +63,8 @@
   "catalog_notes": "Accurate Game Boy / Game Boy Color core. Build probe runs the libretro Makefile.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -256,12 +256,6 @@
             "line": 2003,
             "pattern": "retro_serialize",
             "excerpt": "* retro_serialize_size once per frame; that previously meant one"
-          },
-          {
-            "path": "libgambatte/libretro/link_infrared.cpp",
-            "line": 288,
-            "pattern": "savestate",
-            "excerpt": "void LinkInfrared::saveState(LinkStateOut &out) const"
           }
         ]
       },
@@ -280,12 +274,6 @@
             "line": 270,
             "pattern": "save_state",
             "excerpt": "void blipper_save_state(const blipper_t *blip, uint8_t *out)"
-          },
-          {
-            "path": "libgambatte/libretro/blipper.h",
-            "line": 142,
-            "pattern": "save_state",
-            "excerpt": "void blipper_save_state(const blipper_t *blip, uint8_t *out);"
           }
         ]
       },
@@ -304,12 +292,6 @@
             "line": 23,
             "pattern": "replay",
             "excerpt": "* session replaying the same inputs on two peers has to reach the same answer"
-          },
-          {
-            "path": "libgambatte/libretro-common/include/libretro.h",
-            "line": 3759,
-            "pattern": "replay",
-            "excerpt": "* input replays, which start from a savestate, see the same clock. After"
           }
         ]
       },
@@ -338,12 +320,6 @@
             "line": 56,
             "pattern": "multiplayer",
             "excerpt": "\"Change Game Link (multiplayer) settings.\""
-          },
-          {
-            "path": "libgambatte/libretro/link_serial.h",
-            "line": 22,
-            "pattern": "netplay",
-            "excerpt": "* into one frame cannot afford one of them stalling on a socket, and a netplay"
           }
         ]
       },
@@ -367,12 +343,6 @@
             "line": 209,
             "pattern": "android",
             "excerpt": "{ \"TWB64 055 - Android Green\",             NULL },"
-          },
-          {
-            "path": "libgambatte/libretro/libretro_core_options_intl.h",
-            "line": 164,
-            "pattern": "android",
-            "excerpt": "#define OPTION_VAL_TWB64_055_ANDROID_GREEN_AR NULL"
           }
         ]
       },
@@ -391,12 +361,6 @@
             "line": 20,
             "pattern": "MSVC",
             "excerpt": "*          fix for MSVC 2010-2013"
-          },
-          {
-            "path": "libgambatte/libretro/net_serial.cpp",
-            "line": 9,
-            "pattern": "_WIN32",
-            "excerpt": "#ifdef _WIN32"
           }
         ]
       },
@@ -415,12 +379,6 @@
             "line": 553,
             "pattern": "linux",
             "excerpt": "* On Linux, this goes from \"/\" to an empty string and everything works fine,"
-          },
-          {
-            "path": "libgambatte/src/cpu.cpp",
-            "line": 615,
-            "pattern": "X11",
-            "excerpt": "case 0x11:"
           }
         ]
       },
@@ -457,12 +415,6 @@
             "line": 1479,
             "pattern": "ios",
             "excerpt": "const char *bios_name  = NULL;"
-          },
-          {
-            "path": "libgambatte/libretro/libretro_core_options.h",
-            "line": 429,
-            "pattern": "ios",
-            "excerpt": "{ \"TWB64 251 - Universal Studios Blue\",    NULL },"
           }
         ]
       },
@@ -491,12 +443,6 @@
             "line": 226,
             "pattern": "bot",
             "excerpt": "* In both cases, top 16-bits will have a uniform bit pattern which can be exploited. */"
-          },
-          {
-            "path": "libgambatte/libretro/gbcpalettes.h",
-            "line": 985,
-            "pattern": "bot",
-            "excerpt": "static const unsigned short twb64_068_bikini_bottom_ver[] = {"
           }
         ]
       }
@@ -520,26 +466,12 @@
     "scan_truncated": false
   },
   "local_content_hash": "07dfb2cc7d4c540072fa9007bd40f54d44888ae7d421a98cac1c3f1975c0dd7b",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [
     "AIGAMERIA-SOURCE.json"
-  ],
-  "build_result": {
-    "status": "PASSED",
-    "probe_kind": "shell",
-    "commit_sha": "c29be25df4e65241cb91830f138e2ef93a4cbdbd",
-    "finished_at": "2026-12-17T22:11:22.854Z",
-    "duration_ms": 5420,
-    "log_path": "source-vault/source-manifests/build-logs/libretro-gambatte-libretro.log",
-    "failure_or_note": "All configured stages completed successfully.",
-    "stages": [
-      {
-        "name": "build-libretro-core",
-        "exit_code": 0,
-        "timed_out": false,
-        "duration_ms": 5346
-      }
-    ]
-  }
+  ]
 }

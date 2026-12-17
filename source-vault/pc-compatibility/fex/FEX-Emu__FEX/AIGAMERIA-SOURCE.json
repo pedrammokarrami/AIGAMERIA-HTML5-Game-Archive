@@ -1,0 +1,605 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "fex-emu-fex",
+  "title": "FEX",
+  "category": "pc-compatibility",
+  "subcategory": "fex",
+  "kind": "pc_compatibility_layer",
+  "platforms": [
+    "Linux ARM64",
+    "x86/x86_64 games on ARM64"
+  ],
+  "execution_targets": [
+    "Linux",
+    "Android"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/FEX-Emu/FEX",
+  "repository_owner": "FEX-Emu",
+  "repository_name": "FEX",
+  "repository_full_name": "FEX-Emu/FEX",
+  "original_repository_input": "FEX-Emu/FEX",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "9e48af430ede0a47ed31fad0d76e1aebe8e1549e",
+  "upstream_commit_url": "https://github.com/FEX-Emu/FEX/commit/9e48af430ede0a47ed31fad0d76e1aebe8e1549e",
+  "upstream_version": "main@9e48af430ede",
+  "upstream_description": "A fast usermode x86 and x86-64 emulator for Arm64 Linux",
+  "upstream_stars": 8543,
+  "upstream_forks": 504,
+  "upstream_pushed_at": "2026-12-17T03:23:43Z",
+  "upstream_size_kb": 44847,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:57:00.412Z",
+  "local_directory": "source-vault/pc-compatibility/fex/FEX-Emu__FEX",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "MIT",
+    "spdx_identifier": "MIT",
+    "name": "MIT License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "External/cephes/LICENSE",
+      "External/tiny-json/LICENSE",
+      "FEXCore/LICENSE",
+      "LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Fast emulation of x86/x86_64 on ARM64 for Linux and Android. Large upstream repo; submodules are not fetched so the source snapshot remains bounded.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 3697,
+    "directory_count": 228,
+    "total_bytes": 23795802,
+    "source_file_count": 3400,
+    "source_bytes": 14817105,
+    "license_files": [
+      "External/cephes/LICENSE",
+      "External/tiny-json/LICENSE",
+      "FEXCore/LICENSE",
+      "LICENSE"
+    ],
+    "readme_files": [
+      "FEXCore/Readme.md",
+      "Readme.md",
+      "Source/Steam/AppConfig/Readme.md",
+      "ThunkLibs/README.md",
+      "unittests/ASM/SSELanePreservation/README.md",
+      "unittests/Readme.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "CodeEmitter/CMakeLists.txt",
+      "Data/AppConfig/CMakeLists.txt",
+      "Data/binfmts/CMakeLists.txt",
+      "External/SoftFloat-3e/CMakeLists.txt",
+      "External/cephes/CMakeLists.txt",
+      "External/tiny-json/CMakeLists.txt",
+      "FEXCore/CMakeLists.txt",
+      "FEXCore/Source/CMakeLists.txt",
+      "FEXCore/unittests/APITests/CMakeLists.txt",
+      "FEXCore/unittests/CMakeLists.txt",
+      "FEXCore/unittests/Emitter/CMakeLists.txt",
+      "FEXHeaderUtils/CMakeLists.txt",
+      "Source/CMakeLists.txt",
+      "Source/Common/CMakeLists.txt",
+      "Source/Steam/AppConfig/CMakeLists.txt",
+      "Source/Steam/CMakeLists.txt",
+      "Source/Tools/CMakeLists.txt",
+      "Source/Tools/CodeSizeValidation/CMakeLists.txt",
+      "Source/Tools/CommonTools/CMakeLists.txt",
+      "Source/Tools/FEXBash/CMakeLists.txt",
+      "Source/Tools/FEXConfig/CMakeLists.txt",
+      "Source/Tools/FEXGDBReader/CMakeLists.txt",
+      "Source/Tools/FEXGetConfig/CMakeLists.txt",
+      "Source/Tools/FEXInterpreter/CMakeLists.txt"
+    ],
+    "test_markers": [
+      ".github/workflows/test/action.yml",
+      "unittests/FEXLinuxTests/tests/CMakeLists.txt",
+      "unittests/FEXLinuxTests/tests/cpu/cpu_count.cpp",
+      "unittests/FEXLinuxTests/tests/cpu/fex_feature_flags.cpp",
+      "unittests/FEXLinuxTests/tests/cpu/rdrand.cpp",
+      "unittests/FEXLinuxTests/tests/exec_fd_chain.c",
+      "unittests/FEXLinuxTests/tests/fd/test_close_range.cpp",
+      "unittests/FEXLinuxTests/tests/fs/self_symlink.cpp",
+      "unittests/FEXLinuxTests/tests/include/fpstate.h",
+      "unittests/FEXLinuxTests/tests/include/simple_x86.h"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "FEXCore/Readme.md",
+      "FEXCore/docs/CPUBackends.md",
+      "FEXCore/docs/CustomCPUBackend.md",
+      "FEXCore/docs/Frontend.md",
+      "FEXCore/docs/IR.md",
+      "FEXCore/docs/MemoryModelEmulation.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/ccpp.yml",
+      ".github/workflows/glibc_fault.yml",
+      ".github/workflows/hostrunner.yml",
+      ".github/workflows/instcountci.yml",
+      ".github/workflows/mingw_build.yml",
+      ".github/workflows/pr-code-format.yml",
+      ".github/workflows/setup-env/action.yml",
+      ".github/workflows/steamrt4.yml",
+      ".github/workflows/test/action.yml",
+      ".github/workflows/vixl_simulator.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "External/vixl",
+      "Source/Common/cpp-optparse",
+      "External/fex-posixtest-bins",
+      "External/fex-gvisor-tests-bins",
+      "External/fex-gcc-target-tests-bins",
+      "External/fmt",
+      "External/drm-headers",
+      "External/xxhash",
+      "External/Catch2",
+      "External/Vulkan-Headers",
+      "External/jemalloc_glibc",
+      "External/tracy",
+      "External/range-v3",
+      "External/zydis",
+      "External/unordered_dense",
+      "External/rpmalloc"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 41,
+      ".yml": 16,
+      ".toml": 1,
+      ".md": 23,
+      ".txt": 59,
+      ".inl": 49,
+      ".h": 271,
+      ".json": 124,
+      ".cmake": 11,
+      ".in": 9,
+      ".nix": 5,
+      ".sh": 11,
+      ".c": 123,
+      ".cpp": 331,
+      ".py": 22,
+      ".inc": 1,
+      ".vdf": 1,
+      ".png": 1,
+      ".qml": 7,
+      ".qrc": 2,
+      ".s": 2,
+      ".def": 4,
+      ".bin": 1,
+      ".lds": 2,
+      ".lock": 1,
+      ".asm": 2570,
+      ".mac": 6,
+      ".0": 1,
+      ".2": 1,
+      ".4": 1
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".clang-format-ignore",
+      ".git-blame-ignore-revs",
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".gitmodules",
+      ".neocmake.toml",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CMakeLists.txt",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "CodeEmitter",
+      "Data",
+      "External",
+      "FEXCore",
+      "FEXHeaderUtils",
+      "LICENSE",
+      "Readme.md",
+      "Scripts",
+      "Source",
+      "ThunkLibs",
+      "default.nix",
+      "docs",
+      "flake.lock",
+      "flake.nix",
+      "unittests"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "External/vixl",
+      "Source/Common/cpp-optparse",
+      "External/fex-posixtest-bins",
+      "External/fex-gvisor-tests-bins",
+      "External/fex-gcc-target-tests-bins",
+      "External/fmt",
+      "External/drm-headers",
+      "External/xxhash",
+      "External/Catch2",
+      "External/Vulkan-Headers",
+      "External/jemalloc_glibc",
+      "External/tracy",
+      "External/range-v3",
+      "External/zydis",
+      "External/unordered_dense",
+      "External/rpmalloc"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "fetch_submodules=false in catalog",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 64,
+    "present_count": 14,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "video_output_access",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Tools/LinuxEmulation/LinuxSyscalls/x32/Ioctl/v4l2.h",
+            "line": 68,
+            "pattern": "video_capture",
+            "excerpt": "case V4L2_BUF_TYPE_VIDEO_CAPTURE: memcpy(&val.fmt, &fmt, sizeof(struct v4l2_pix_format)); break;"
+          },
+          {
+            "path": "ThunkLibs/libGL/glcorearb.h",
+            "line": 299,
+            "pattern": "glReadPixels",
+            "excerpt": "typedef void(APIENTRYP PFNGLREADPIXELSPROC)(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void* pixels);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Tools/LinuxEmulation/LinuxSyscalls/x32/IoctlEmulation.cpp",
+            "line": 52,
+            "pattern": "video_output",
+            "excerpt": "if (Host_format.type == V4L2_BUF_TYPE_VIDEO_OVERLAY || Host_format.type == V4L2_BUF_TYPE_VIDEO_OUTPUT_OVERLAY) {"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Scripts/InstallFEX.py",
+            "line": 166,
+            "pattern": "keyboard",
+            "excerpt": "except KeyboardInterrupt:"
+          },
+          {
+            "path": "ThunkLibs/libwayland-client/Guest.cpp",
+            "line": 26,
+            "pattern": "keyboard",
+            "excerpt": "extern \"C\" const wl_interface wl_keyboard_interface {};"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "FEXCore/Source/Interface/Core/CPUID.cpp",
+            "line": 944,
+            "pattern": "savestate",
+            "excerpt": "Res.eax = SupportsAVX() ? 0x0000'0100 : 0; // YmmSaveStateSize"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "FEXCore/Source/Interface/Core/CPUID.cpp",
+            "line": 944,
+            "pattern": "savestate",
+            "excerpt": "Res.eax = SupportsAVX() ? 0x0000'0100 : 0; // YmmSaveStateSize"
+          },
+          {
+            "path": "Source/Tools/LinuxEmulation/ArchHelpers/UContext.h",
+            "line": 84,
+            "pattern": "state_size",
+            "excerpt": "uint32_t xstate_size;"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "FEXCore/Source/Interface/Context/Context.h",
+            "line": 345,
+            "pattern": "debugger",
+            "excerpt": "TrackingStructure BlockDebuggerTracker {};"
+          },
+          {
+            "path": "FEXCore/Source/Interface/Core/CPUID.cpp",
+            "line": 1146,
+            "pattern": "breakpoint",
+            "excerpt": "(0 << 26) |                              // Data breakpoints extensions"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "FEXCore/Source/Interface/Core/Frontend.cpp",
+            "line": 138,
+            "pattern": "rollback",
+            "excerpt": "// Pretend we read 0, the main decode loop will see HitNonExecutableRange and rollback the instruction."
+          },
+          {
+            "path": "FEXCore/Source/Interface/Core/OpcodeDispatcher.h",
+            "line": 265,
+            "pattern": "coop",
+            "excerpt": "// Cooperative suspend interrupts can be triggered at any back-edge, the RIP must be reconstructed correctly in such cases"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": false,
+        "evidence": []
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 93,
+            "pattern": "WIN32",
+            "excerpt": "elseif (NOT (WIN32 OR CMAKE_SYSTEM_NAME STREQUAL \"Linux\"))"
+          },
+          {
+            "path": "FEXCore/Source/Interface/Context/Context.h",
+            "line": 196,
+            "pattern": "_WIN32",
+            "excerpt": "#ifndef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 317,
+            "pattern": "pthread",
+            "excerpt": "set(THREADS_PREFER_PTHREAD_FLAG ON)"
+          },
+          {
+            "path": "CodeEmitter/CodeEmitter/Registers.h",
+            "line": 175,
+            "pattern": "X11",
+            "excerpt": "constexpr static XRegister x11(11);"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Common/HostFeatures.h",
+            "line": 1180,
+            "pattern": "macOS",
+            "excerpt": "// On Windows, CTR_EL0 comes from the registry instead: macOS traps EL0 reads of it"
+          },
+          {
+            "path": "unittests/ASM/FEX_bugs/VectorLoadCrash.asm",
+            "line": 13,
+            "pattern": "darwin",
+            "excerpt": "; Original bug came from the Darwinia Linux binary from function `HUF_readDTableX1_wksp`"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "FEXCore/Source/Interface/Core/CPUID.cpp",
+            "line": 842,
+            "pattern": "ios",
+            "excerpt": "(0U << 30) |              // INVD_DISABLE_POST_BIOS_DONE"
+          },
+          {
+            "path": "FEXCore/Source/Interface/Core/JIT/JIT.cpp",
+            "line": 924,
+            "pattern": "ios",
+            "excerpt": "// r18      = Platform Register (Matters if we target Windows or iOS)"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Tools/FEXInterpreter/ELFCodeLoader.h",
+            "line": 434,
+            "pattern": "dlopen",
+            "excerpt": "// On dlopen glibc will check its current stack allocation permission bits (using internal expectations of allocation, not"
+          },
+          {
+            "path": "Source/Tools/LinuxEmulation/Thunks.cpp",
+            "line": 221,
+            "pattern": "dlopen",
+            "excerpt": "auto Handle = dlopen(SOName.c_str(), RTLD_LOCAL | RTLD_NOW);"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "ThunkLibs/libvulkan/Host.cpp",
+            "line": 1220,
+            "pattern": "headless",
+            "excerpt": "VULKAN_DEFAULT_CUSTOM_REPACK(VkHeadlessSurfaceCreateInfoEXT)"
+          },
+          {
+            "path": "ThunkLibs/libvulkan/libvulkan_interface.cpp",
+            "line": 687,
+            "pattern": "headless",
+            "excerpt": "struct fex_gen_config<&VkHeadlessSurfaceCreateInfoEXT::pNext> : fexgen::custom_repack {};"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 137,
+            "pattern": "bot",
+            "excerpt": "# arm64ec needs to define both arm64 and arm64ec"
+          },
+          {
+            "path": "CodeEmitter/CodeEmitter/Emitter.h",
+            "line": 647,
+            "pattern": "bot",
+            "excerpt": "// would both be considered sequential sequences, and some instructions in particular"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 3400,
+    "scanned_bytes": 13876261,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 3542,
+    "scanned_bytes": 17145562,
+    "scan_truncated": false
+  },
+  "local_content_hash": "e10a5b32b8915e058323e525d4806d8409051430f742f72ea69269b6b5e7b8ea",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

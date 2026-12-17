@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "xcollateral-vulkanmod",
+  "title": "VulkanMod",
+  "category": "modding",
+  "subcategory": "game-modifications",
+  "kind": "game_modification",
+  "platforms": [
+    "Minecraft Java Edition",
+    "Android"
+  ],
+  "execution_targets": [
+    "Java",
+    "Android",
+    "Rendering modification"
+  ],
+  "maturity": "experimental",
+  "original_url": "https://github.com/xCollateral/VulkanMod",
+  "repository_owner": "xCollateral",
+  "repository_name": "VulkanMod",
+  "repository_full_name": "xCollateral/VulkanMod",
+  "original_repository_input": "xCollateral/VulkanMod",
+  "upstream_default_branch": "dev",
+  "upstream_commit_sha": "087ef24e58e5522dec5ccb44f279768786bfb6da",
+  "upstream_commit_url": "https://github.com/xCollateral/VulkanMod/commit/087ef24e58e5522dec5ccb44f279768786bfb6da",
+  "upstream_version": "dev@087ef24e58e5",
+  "upstream_description": "Vulkan renderer mod for Minecraft.",
+  "upstream_stars": 2370,
+  "upstream_forks": 339,
+  "upstream_pushed_at": "2026-08-13T21:43:40Z",
+  "upstream_size_kb": 9122,
+  "upstream_language": "Java",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:58:38.474Z",
+  "local_directory": "source-vault/modding/game-modifications/xCollateral__VulkanMod",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "1 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "EXPERIMENTAL",
+  "license": {
+    "identifier": "LGPL-3.0",
+    "spdx_identifier": "LGPL-3.0",
+    "name": "GNU Lesser General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "lgpl-3.0",
+      "name": "GNU Lesser General Public License v3.0",
+      "spdx_id": "LGPL-3.0",
+      "url": "https://api.github.com/licenses/lgpl-3.0",
+      "node_id": "MDc6TGljZW5zZTEy"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "1 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Minecraft Fabric rendering modification using Vulkan.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 356,
+    "directory_count": 119,
+    "total_bytes": 1581634,
+    "source_file_count": 324,
+    "source_bytes": 1374312,
+    "license_files": [
+      "LICENSE"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [
+      "build.gradle"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/build.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 4,
+      "(no extension)": 3,
+      ".md": 1,
+      ".gradle": 2,
+      ".properties": 2,
+      ".bat": 1,
+      ".java": 317,
+      ".json": 6,
+      ".fsh": 5,
+      ".vsh": 8,
+      ".glsl": 4,
+      ".png": 2,
+      ".accesswidener": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "build.gradle",
+      "gradle",
+      "gradle.properties",
+      "gradlew",
+      "gradlew.bat",
+      "settings.gradle",
+      "src"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 1,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 45633,
+    "removed_files_examples": [
+      {
+        "path": "gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 45633,
+        "reason": "blocked_asset_extension:.jar"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 45,
+    "present_count": 10,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "keyboard_mouse_api",
+      "replay_support",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/main/java/net/vulkanmod/mixin/util/ScreenshotMixin.java",
+            "line": 5,
+            "pattern": "screenshot",
+            "excerpt": "import net.minecraft.client.Screenshot;"
+          },
+          {
+            "path": "src/main/java/net/vulkanmod/vulkan/util/ScreenshotUtil.java",
+            "line": 17,
+            "pattern": "screenshot",
+            "excerpt": "public abstract class ScreenshotUtil {"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/main/java/net/vulkanmod/config/gui/GuiElement.java",
+            "line": 62,
+            "pattern": "mouse",
+            "excerpt": "if (isMouseOver(mX, mY)) {"
+          },
+          {
+            "path": "src/main/java/net/vulkanmod/config/gui/VOptionList.java",
+            "line": 7,
+            "pattern": "mouse",
+            "excerpt": "import net.minecraft.client.input.MouseButtonEvent;"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/main/java/net/vulkanmod/mixin/compatibility/gl/GL11M.java",
+            "line": 21,
+            "pattern": "replay",
+            "excerpt": "* @reason ideally Scissor should be used. but using vkCmdSetScissor() caused glitches with invisible menus with replay mod, so disabled for now as temp fix"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": false,
+        "evidence": []
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/main/java/net/vulkanmod/mixin/chunk/ClientChunkCacheM.java",
+            "line": 3,
+            "pattern": "multiplayer",
+            "excerpt": "import net.minecraft.client.multiplayer.ClientChunkCache;"
+          },
+          {
+            "path": "src/main/java/net/vulkanmod/mixin/chunk/ClientPacketListenerM.java",
+            "line": 3,
+            "pattern": "multiplayer",
+            "excerpt": "import net.minecraft.client.multiplayer.ClientPacketListener;"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/main/java/net/vulkanmod/config/Platform.java",
+            "line": 30,
+            "pattern": "android",
+            "excerpt": "if (xdgSessionType == null) return GLFW_ANY_PLATFORM; // Likely Android"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/main/java/net/vulkanmod/config/Platform.java",
+            "line": 47,
+            "pattern": "_WIN32",
+            "excerpt": "if (SystemUtils.IS_OS_WINDOWS) return GLFW_PLATFORM_WIN32;"
+          },
+          {
+            "path": "src/main/java/net/vulkanmod/vulkan/device/Device.java",
+            "line": 12,
+            "pattern": "_WIN32",
+            "excerpt": "import static org.lwjgl.glfw.GLFW.GLFW_PLATFORM_WIN32;"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build.gradle",
+            "line": 46,
+            "pattern": "linux",
+            "excerpt": "project.ext.linuxNatives = \"natives-linux\""
+          },
+          {
+            "path": "src/main/java/net/vulkanmod/config/Config.java",
+            "line": 24,
+            "pattern": "wayland",
+            "excerpt": "public boolean useWayland = false;"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build.gradle",
+            "line": 47,
+            "pattern": "macOS",
+            "excerpt": "project.ext.macosNatives = \"natives-macos\""
+          },
+          {
+            "path": "src/main/java/net/vulkanmod/config/Platform.java",
+            "line": 59,
+            "pattern": "macOS",
+            "excerpt": "case GLFW_PLATFORM_COCOA -> \"MACOS\";"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": false,
+        "evidence": []
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build.gradle",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "plugins {"
+          },
+          {
+            "path": "settings.gradle",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "pluginManagement {"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/main/java/net/vulkanmod/config/Platform.java",
+            "line": 26,
+            "pattern": "bot",
+            "excerpt": "// Actually detect the currently active Display Server (if both Wayland and X11 are present on the system and/or GLFW is compiled to support both)"
+          },
+          {
+            "path": "src/main/java/net/vulkanmod/config/gui/VOptionList.java",
+            "line": 155,
+            "pattern": "bot",
+            "excerpt": "} else if (event.y() > this.getBottom()) {"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 324,
+    "scanned_bytes": 1374312,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 336,
+    "scanned_bytes": 1387633,
+    "scan_truncated": false
+  },
+  "local_content_hash": "d1f4b97d7c48d6a8a631d5a4e7dfdfbfdfea8f96dbcac98a0cb9f9b81aac6d39",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

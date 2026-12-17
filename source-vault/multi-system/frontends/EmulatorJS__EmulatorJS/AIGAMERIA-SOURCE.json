@@ -33,7 +33,7 @@
   "upstream_language": "JavaScript",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:35:35.456Z",
+  "imported_at": "2026-12-17T22:53:49.593Z",
   "local_directory": "source-vault/multi-system/frontends/EmulatorJS__EmulatorJS",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -68,8 +68,8 @@
   "catalog_notes": "Web-based RetroArch-derived frontend. Frontend only: pair with real libretro cores imported separately.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -228,12 +228,6 @@
             "line": 10,
             "pattern": "screenshot",
             "excerpt": "screenshot: this.Module.cwrap(\"cmd_take_screenshot\", \"\", []),"
-          },
-          {
-            "path": "data/src/emulator.js",
-            "line": 1258,
-            "pattern": "screenshot",
-            "excerpt": "screenshot: {"
           }
         ]
       },
@@ -269,12 +263,6 @@
             "line": 159,
             "pattern": "gamepad",
             "excerpt": "VirtualGamepadSettings: window.EJS_VirtualGamepadSettings,"
-          },
-          {
-            "path": "data/src/emulator.js",
-            "line": 4,
-            "pattern": "gamepad",
-            "excerpt": "import { GamepadHandler } from \"./gamepad.js\";"
           }
         ]
       },
@@ -293,12 +281,6 @@
             "line": 1686,
             "pattern": "keyboard",
             "excerpt": "if (this.frontend.isSettingsMenuOpen() || this.frontend.isPopupOpen() || this.getSettingValue(\"keyboardInput\") === \"enabled\") return;"
-          },
-          {
-            "path": "data/src/frontend.js",
-            "line": 2059,
-            "pattern": "keyboard",
-            "excerpt": "const keyboard = this.ejs.createElement(\"div\");"
           }
         ]
       },
@@ -322,12 +304,6 @@
             "line": 8,
             "pattern": "savestate",
             "excerpt": "//saveStateInfo: this.Module.cwrap(\"save_state_info\", \"string\", []),"
-          },
-          {
-            "path": "data/src/emulator.js",
-            "line": 1216,
-            "pattern": "savestate",
-            "excerpt": "saveState: {"
           }
         ]
       },
@@ -346,12 +322,6 @@
             "line": 8,
             "pattern": "save_state",
             "excerpt": "//saveStateInfo: this.Module.cwrap(\"save_state_info\", \"string\", []),"
-          },
-          {
-            "path": "data/src/emulator.js",
-            "line": 1216,
-            "pattern": "savestate",
-            "excerpt": "saveState: {"
           }
         ]
       },
@@ -385,12 +355,6 @@
             "line": 174,
             "pattern": "netplay",
             "excerpt": "netplayUrl: window.EJS_netplayServer,"
-          },
-          {
-            "path": "data/src/GameManager.js",
-            "line": 280,
-            "pattern": "netplay",
-            "excerpt": "if (this.EJS.isNetplay) {"
           }
         ]
       },
@@ -409,12 +373,6 @@
             "line": 1,
             "pattern": "EMSCRIPTEN",
             "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
-          },
-          {
-            "path": "data/compression/libunrar.js",
-            "line": 2,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "if(ea)p=m?require(\"path\").dirname(p)+\"/\":__dirname+\"/\",r=function(a,b){ia||(ia=require(\"fs\"));ja||(ja=require(\"path\"));a=ja.normalize(a);return ia.readFileSync(a,b?null:\"utf8\")},ha=function(a){a=r(a,!0);a.buffer||(a=new "
           }
         ]
       },
@@ -480,12 +438,6 @@
             "line": 1,
             "pattern": "ios",
             "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
-          },
-          {
-            "path": "data/compression/libunrar.js",
-            "line": 11,
-            "pattern": "ios",
-            "excerpt": "function Ma(){K--;c.monitorRunDependencies&&c.monitorRunDependencies(K);if(0==K&&(null!==Ja&&(clearInterval(Ja),Ja=null),Ka)){var a=Ka;Ka=null;a()}}c.preloadedImages={};c.preloadedAudios={};function u(a){if(c.onAbort)c.o"
           }
         ]
       },
@@ -504,12 +456,6 @@
             "line": 1,
             "pattern": "plugin",
             "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
-          },
-          {
-            "path": "data/compression/libunrar.js",
-            "line": 68,
-            "pattern": "plugin",
-            "excerpt": "return l},Xb:function(a,b,d,e,f,h,k,l,q,n){function t(B){function A(J){n&&n();l||S.hb(a,b,J,e,f,q);h&&h();Ma(C)}var I=!1;c.preloadPlugins.forEach(function(J){!I&&J.canHandle(w)&&(J.handle(B,w,A,function(){k&&k();Ma(C)}),"
           }
         ]
       },
@@ -533,12 +479,6 @@
             "line": 65,
             "pattern": "bot",
             "excerpt": "border-bottom: 20px solid transparent;"
-          },
-          {
-            "path": "data/src/cache.js",
-            "line": 95,
-            "pattern": "bot",
-            "excerpt": "* Automatically detects and handles both http(s) and non-http(s) URLs (blob:, data:, etc.)"
           }
         ]
       }
@@ -562,6 +502,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "05dd3fca30e22ed021da90623bbdac333237767de8f19c01d0ef437de302ad99",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

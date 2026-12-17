@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "hanskristian-work-vkd3d-proton",
+  "title": "VKD3D-Proton",
+  "category": "pc-compatibility",
+  "subcategory": "dxvk",
+  "kind": "graphics_translation_layer",
+  "platforms": [
+    "Linux",
+    "Windows",
+    "Direct3D 12 over Vulkan"
+  ],
+  "execution_targets": [
+    "Native",
+    "Proton"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/HansKristian-Work/vkd3d-proton",
+  "repository_owner": "HansKristian-Work",
+  "repository_name": "vkd3d-proton",
+  "repository_full_name": "HansKristian-Work/vkd3d-proton",
+  "original_repository_input": "HansKristian-Work/vkd3d-proton",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "f5210c14b390d2d8000f5d234a3e4d97b3e6d415",
+  "upstream_commit_url": "https://github.com/HansKristian-Work/vkd3d-proton/commit/f5210c14b390d2d8000f5d234a3e4d97b3e6d415",
+  "upstream_version": "master@f5210c14b390",
+  "upstream_description": "Fork of VKD3D. Development branches for Proton's Direct3D 12 implementation.",
+  "upstream_stars": 3110,
+  "upstream_forks": 422,
+  "upstream_pushed_at": "2026-12-16T17:44:26Z",
+  "upstream_size_kb": 47565,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:56:20.000Z",
+  "local_directory": "source-vault/pc-compatibility/dxvk/HansKristian-Work__vkd3d-proton",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "15 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "LGPL-2.1",
+    "spdx_identifier": "LGPL-2.1",
+    "name": "GNU Lesser General Public License v2.1",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING",
+      "LICENSE",
+      "khronos/SPIRV-Headers/LICENSE",
+      "khronos/Vulkan-Headers/LICENSE.md",
+      "subprojects/dxil-spirv/LICENSE.MIT",
+      "subprojects/dxil-spirv/subprojects/dxbc-spirv/LICENSE",
+      "subprojects/dxil-spirv/subprojects/dxbc-spirv/submodules/spirv_headers/LICENSE",
+      "subprojects/dxil-spirv/third_party/SPIRV-Cross/LICENSE",
+      "subprojects/dxil-spirv/third_party/SPIRV-Tools/LICENSE",
+      "subprojects/dxil-spirv/third_party/SPIRV-Tools/utils/vscode/src/lsp/LICENSE",
+      "subprojects/dxil-spirv/third_party/spirv-headers/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "lgpl-2.1",
+      "name": "GNU Lesser General Public License v2.1",
+      "spdx_id": "LGPL-2.1",
+      "url": "https://api.github.com/licenses/lgpl-2.1",
+      "node_id": "MDc6TGljZW5zZTEx"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "15 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Direct3D 12 over Vulkan implementation for Proton.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 11925,
+    "directory_count": 757,
+    "total_bytes": 145224788,
+    "source_file_count": 10148,
+    "source_bytes": 96659090,
+    "license_files": [
+      "COPYING",
+      "LICENSE",
+      "khronos/SPIRV-Headers/LICENSE",
+      "khronos/Vulkan-Headers/LICENSE.md",
+      "subprojects/dxil-spirv/LICENSE.MIT",
+      "subprojects/dxil-spirv/subprojects/dxbc-spirv/LICENSE",
+      "subprojects/dxil-spirv/subprojects/dxbc-spirv/submodules/spirv_headers/LICENSE",
+      "subprojects/dxil-spirv/third_party/SPIRV-Cross/LICENSE",
+      "subprojects/dxil-spirv/third_party/SPIRV-Tools/LICENSE",
+      "subprojects/dxil-spirv/third_party/SPIRV-Tools/utils/vscode/src/lsp/LICENSE",
+      "subprojects/dxil-spirv/third_party/spirv-headers/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "khronos/SPIRV-Headers/README.md",
+      "khronos/Vulkan-Headers/README.md",
+      "libs/vkd3d-shader/3rdparty/md5/README.md",
+      "subprojects/dxil-spirv/README.md",
+      "subprojects/dxil-spirv/subprojects/dxbc-spirv/README.md",
+      "subprojects/dxil-spirv/subprojects/dxbc-spirv/submodules/spirv_headers/README.md",
+      "subprojects/dxil-spirv/third_party/SPIRV-Cross/README.md",
+      "subprojects/dxil-spirv/third_party/SPIRV-Cross/shaders-other/README.md",
+      "subprojects/dxil-spirv/third_party/SPIRV-Tools/README.md"
+    ],
+    "build_files": [
+      "demos/meson.build",
+      "include/meson.build",
+      "include/shader-debug/GNUmakefile",
+      "khronos/SPIRV-Headers/CMakeLists.txt",
+      "khronos/SPIRV-Headers/tests/CMakeLists.txt",
+      "khronos/SPIRV-Headers/tests/find_package/CMakeLists.txt",
+      "khronos/SPIRV-Headers/tests/pkg_config/CMakeLists.txt",
+      "khronos/SPIRV-Headers/tools/buildHeaders/CMakeLists.txt",
+      "khronos/Vulkan-Headers/CMakeLists.txt",
+      "khronos/Vulkan-Headers/tests/CMakeLists.txt",
+      "khronos/Vulkan-Headers/tests/integration/CMakeLists.txt",
+      "libs/d3d12/meson.build",
+      "libs/d3d12core/meson.build",
+      "libs/meson.build",
+      "libs/vkd3d-common/meson.build",
+      "libs/vkd3d-shader/meson.build",
+      "libs/vkd3d/meson.build",
+      "meson.build",
+      "programs/meson.build",
+      "programs/vkd3d-compiler/meson.build",
+      "programs/vkd3d-hlsl-build/meson.build",
+      "programs/vkd3d-rs-parse/meson.build",
+      "subprojects/dxil-spirv/CMakeLists.txt",
+      "subprojects/dxil-spirv/bc/CMakeLists.txt",
+      "subprojects/dxil-spirv/external/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "khronos/SPIRV-Headers/tests/CMakeLists.txt",
+      "khronos/SPIRV-Headers/tests/example.c",
+      "khronos/SPIRV-Headers/tests/example.cpp",
+      "khronos/SPIRV-Headers/tests/example11.cpp",
+      "khronos/SPIRV-Headers/tests/find_package/CMakeLists.txt",
+      "khronos/SPIRV-Headers/tests/pkg_config/CMakeLists.txt",
+      "khronos/Vulkan-Headers/tests/CMakeLists.txt",
+      "khronos/Vulkan-Headers/tests/integration/CMakeLists.txt",
+      "khronos/Vulkan-Headers/tests/vk_hpp.cpp",
+      "khronos/Vulkan-Headers/tests/vk_hpp_module.cpp"
+    ],
+    "example_markers": [
+      "demos/.gitignore",
+      "demos/demo.h",
+      "demos/demo_win32.h",
+      "demos/demo_xcb.h",
+      "demos/gears.c",
+      "demos/gears.hlsl",
+      "demos/gears_ps_flat.h",
+      "demos/gears_ps_smooth.h",
+      "demos/gears_vs.h",
+      "demos/meson.build"
+    ],
+    "docs_markers": [
+      ".github/pull_request_template.md",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "README.md",
+      "docs/aftermath-folders.png",
+      "docs/aftermath-monitor.png",
+      "docs/aftermath-nsight.png",
+      "docs/aftermath.md",
+      "docs/sampler_feedback.md",
+      "docs/single_dispatch_capture/dispatch_viewer.png"
+    ],
+    "ci_markers": [
+      ".github/workflows/artifacts.yml",
+      ".github/workflows/test-build-linux.yml",
+      ".github/workflows/test-build-windows.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "subprojects/dxil-spirv",
+      "khronos/Vulkan-Headers",
+      "khronos/SPIRV-Headers"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 26,
+      ".md": 49,
+      "(no extension)": 52,
+      ".json": 126,
+      ".txt": 73,
+      ".h": 1562,
+      ".c": 98,
+      ".hlsl": 832,
+      ".build": 19,
+      ".png": 46,
+      ".idl": 18,
+      ".bazel": 8,
+      ".gn": 7,
+      ".toml": 4,
+      ".in": 10,
+      ".cs": 12,
+      ".hpp": 95,
+      ".hpp11": 12,
+      ".lua": 12,
+      ".py": 73,
+      ".xml": 5,
+      ".bf": 3,
+      ".d": 3,
+      ".cpp": 1121,
+      ".adoc": 2,
+      ".release": 1,
+      ".cppm": 2,
+      ".def": 2,
+      ".rc": 2,
+      ".comp": 2065,
+      ".frag": 2721,
+      ".geom": 105,
+      ".vert": 789,
+      ".sh": 49,
+      ".mit": 1,
+      ".t": 1,
+      ".rgen": 103,
+      ".dxil": 16,
+      ".rany": 38,
+      ".task": 27,
+      ".rint": 6,
+      ".rclosest": 4,
+      ".rmiss": 21,
+      ".rcall": 5,
+      ".tese": 179,
+      ".tesc": 276,
+      ".mesh": 93,
+      ".asm": 244,
+      ".glsl": 243,
+      ".inc": 1,
+      ".swift": 1,
+      ".vk": 365,
+      ".bash": 1,
+      ".rahit": 3,
+      ".rchit": 42,
+      ".multi": 1,
+      ".natvis": 1,
+      ".spv": 96,
+      ".mk": 3,
+      ".bzl": 1,
+      ".gni": 3,
+      ".cmake": 2,
+      ".settings": 1,
+      ".cfg": 36,
+      ".bat": 4,
+      ".proto": 1,
+      ".ts": 1,
+      ".spvasm": 66,
+      ".csv": 1,
+      ".js": 2,
+      ".el": 1,
+      ".gclient": 1,
+      ".mod": 1,
+      ".sum": 1,
+      ".tmpl": 2,
+      ".go": 25,
+      ".java": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      ".mailmap",
+      "AGENTS.md",
+      "AUTHORS",
+      "CHANGELOG.md",
+      "COPYING",
+      "LICENSE",
+      "README.md",
+      "VP_D3D12_VKD3D_PROTON_profile.json",
+      "build-arm64x.txt",
+      "build-widl.txt",
+      "build-win32.txt",
+      "build-win64.txt",
+      "demos",
+      "docs",
+      "include",
+      "khronos",
+      "libs",
+      "meson.build",
+      "meson_options.txt",
+      "package-release.sh",
+      "profiles",
+      "programs",
+      "setup_vkd3d_proton.sh",
+      "subprojects",
+      "tests",
+      "vkd3d-proton-app-db-example.txt",
+      "vkd3d_build.h.in",
+      "vkd3d_version.h.in"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 15,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 10473,
+    "removed_files_examples": [
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/shaders-hlsl/asm/lib/export-calls-export.asm.lib",
+        "bytes": 2257,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/shaders/asm/lib/multi-export.asm.lib",
+        "bytes": 1973,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/shaders-hlsl/asm/lib/multi-export.asm.lib",
+        "bytes": 1973,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/shaders/asm/lib/global-array.asm.lib",
+        "bytes": 1371,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/shaders-hlsl/asm/lib/global-array.asm.lib",
+        "bytes": 1371,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/shaders/asm/lib/multi-export.asm.lib",
+        "bytes": 251,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/shaders-hlsl/asm/lib/export-calls-export.asm.lib",
+        "bytes": 221,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/shaders-hlsl/asm/lib/multi-export.asm.lib",
+        "bytes": 196,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/opt/shaders/asm/lib/global-array.asm.lib",
+        "bytes": 148,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/shaders/asm/lib/global-array.asm.lib",
+        "bytes": 148,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/opt/shaders/asm/lib/multi-export.asm.lib",
+        "bytes": 145,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/opt/shaders-hlsl/asm/lib/export-calls-export.asm.lib",
+        "bytes": 137,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/opt/shaders-hlsl/asm/lib/global-array.asm.lib",
+        "bytes": 96,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/shaders-hlsl/asm/lib/global-array.asm.lib",
+        "bytes": 96,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "subprojects/dxil-spirv/third_party/SPIRV-Cross/reference/opt/shaders-hlsl/asm/lib/multi-export.asm.lib",
+        "bytes": 90,
+        "reason": "blocked_asset_extension:.lib"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "subprojects/dxil-spirv",
+      "khronos/Vulkan-Headers",
+      "khronos/SPIRV-Headers"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 13946,
+      "output_tail": "fa0668af0 -> FETCH_HEAD\nSubmodule 'third_party/dxbc-spirv' (https://github.com/doitsujin/dxbc-spirv) registered for path 'subprojects/dxil-spirv/subprojects/dxbc-spirv'\nSubmodule 'third_party/SPIRV-Cross' (https://github.com/KhronosGroup/SPIRV-Cross) registered for path 'subprojects/dxil-spirv/third_party/SPIRV-Cross'\nSubmodule 'third_party/SPIRV-Tools' (https://github.com/KhronosGroup/SPIRV-Tools) registered for path 'subprojects/dxil-spirv/third_party/SPIRV-Tools'\nSubmodule 'third_party/spirv-headers' (https://github.com/KhronosGroup/SPIRV-Headers) registered for path 'subprojects/dxil-spirv/third_party/spirv-headers'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/hanskristian-work-vkd3d-proton-1797548159365/subprojects/dxil-spirv/subprojects/dxbc-spirv'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/hanskristian-work-vkd3d-proton-1797548159365/subprojects/dxil-spirv/third_party/SPIRV-Cross'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/hanskristian-work-vkd3d-proton-1797548159365/subprojects/dxil-spirv/third_party/SPIRV-Tools'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/hanskristian-work-vkd3d-proton-1797548159365/subprojects/dxil-spirv/third_party/spirv-headers'...\nFrom https://github.com/doitsujin/dxbc-spirv\n * branch            ffb2ce3d07acbeebcc0599a6de97c6972a5cea4e -> FETCH_HEAD\nSubmodule 'submodules/spirv_headers' (https://github.com/KhronosGroup/SPIRV-Headers.git) registered for path 'subprojects/dxil-spirv/subprojects/dxbc-spirv/submodules/spirv_headers'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/hanskristian-work-vkd3d-proton-1797548159365/subprojects/dxil-spirv/subprojects/dxbc-spirv/submodules/spirv_headers'...\nFrom https://github.com/KhronosGroup/SPIRV-Headers\n * branch            c8ad050fcb29e42a2f57d9f59e97488f465c436d -> FETCH_HEAD\nFrom https://github.com/KhronosGroup/SPIRV-Cross\n * branch            c8eacd0f807daa80d7c80762eda6343b03f50c9b -> FETCH_HEAD\nFrom https://github.com/KhronosGroup/SPIRV-Tools\n * branch            ce1291d6b94ff29a7421c8bb9a67c3c2bc224f79 -> FETCH_HEAD\nFrom https://github.com/KhronosGroup/SPIRV-Headers\n * branch            f6f78c717057ac7f5f3ea021f3f962aaf9d4da7e -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 59,
+    "present_count": 13,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "keyboard_mouse_api",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "subprojects/dxil-spirv/third_party/SPIRV-Tools/utils/vscode/src/lsp/protocol/tsprotocol.go",
+            "line": 1794,
+            "pattern": "keyboard",
+            "excerpt": "* it using a keyboard shortcut (e.g. Ctrl+Space). Typically they do so when the user"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/private/renderdoc_app.h",
+            "line": 97,
+            "pattern": "replay",
+            "excerpt": "//     the capture, which is matched up with events on replay"
+          },
+          {
+            "path": "khronos/Vulkan-Headers/include/vulkan/vulkan.hpp",
+            "line": 1908,
+            "pattern": "replay",
+            "excerpt": "DECLARE_IS_DISPATCHED( vkGetRayTracingCaptureReplayShaderGroupHandlesKHR )"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/private/renderdoc_app.h",
+            "line": 120,
+            "pattern": "debugger",
+            "excerpt": "// Specify a delay in seconds to wait for a debugger to attach, after"
+          },
+          {
+            "path": "khronos/SPIRV-Headers/tools/buildHeaders/jsoncpp/dist/json/json.h",
+            "line": 1991,
+            "pattern": "debugger",
+            "excerpt": "// release builds we abort, for a core-dump or debugger."
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/vkd3d_shader.h",
+            "line": 83,
+            "pattern": "coop",
+            "excerpt": "#define VKD3D_SHADER_META_FLAG_USES_COOPERATIVE_MATRIX (1ull << 24)"
+          },
+          {
+            "path": "khronos/SPIRV-Headers/include/spirv/unified1/spirv.cs",
+            "line": 1177,
+            "pattern": "coop",
+            "excerpt": "CooperativeMatrixLayoutsARM = 4201,"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "subprojects/dxil-spirv/third_party/SPIRV-Tools/source/wasm/spirv-tools.cpp",
+            "line": 21,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#include <emscripten/bind.h>"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/meson.build",
+            "line": 30,
+            "pattern": "android",
+            "excerpt": "if vkd3d_platform == 'linux' or vkd3d_platform == 'android'"
+          },
+          {
+            "path": "include/vkd3d_sonames.h",
+            "line": 27,
+            "pattern": "android",
+            "excerpt": "#elif defined(__ANDROID__)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "demos/demo.h",
+            "line": 19,
+            "pattern": "_WIN32",
+            "excerpt": "#ifdef _WIN32"
+          },
+          {
+            "path": "demos/gears.c",
+            "line": 44,
+            "pattern": "_WIN32",
+            "excerpt": "#ifndef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/meson.build",
+            "line": 30,
+            "pattern": "linux",
+            "excerpt": "if vkd3d_platform == 'linux' or vkd3d_platform == 'android'"
+          },
+          {
+            "path": "include/private/dxcore_interface.h",
+            "line": 114,
+            "pattern": "X11",
+            "excerpt": "DEFINE_GUID(IID_IDXCoreAdapterList, 0x526c7776, 0x40e9, 0x459b, 0xb7, 0x11, 0xf3, 0x2a, 0xd7, 0x6d, 0xfc, 0x28);"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/private/renderdoc_app.h",
+            "line": 40,
+            "pattern": "__APPLE__",
+            "excerpt": "#elif defined(__APPLE__)"
+          },
+          {
+            "path": "include/vkd3d_sonames.h",
+            "line": 33,
+            "pattern": "__APPLE__",
+            "excerpt": "#elif defined(__APPLE__)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/shader-debug/debug_channel.h",
+            "line": 54,
+            "pattern": "ios",
+            "excerpt": "const uint DEBUG_CHANNEL_WORD_COOKIE = 0xdeadca70u; /* Let host fish for this cookie in device lost scenarios. */"
+          },
+          {
+            "path": "khronos/SPIRV-Headers/tools/buildHeaders/header.cpp",
+            "line": 872,
+            "pattern": "ios",
+            "excerpt": "std::ofstream out(lang.second, std::ios::out);"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "demos/demo_xcb.h",
+            "line": 137,
+            "pattern": "dlopen",
+            "excerpt": "libvulkan = dlopen(SONAME_LIBVULKAN, RTLD_LAZY);"
+          },
+          {
+            "path": "include/private/renderdoc_app.h",
+            "line": 665,
+            "pattern": "dlsym",
+            "excerpt": "// This entry point can be obtained via GetProcAddress/dlsym if RenderDoc is available."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/private/renderdoc_app.h",
+            "line": 496,
+            "pattern": "headless",
+            "excerpt": "// Note: for headless rendering you can pass NULL for the window handle and either specify"
+          },
+          {
+            "path": "include/vkd3d_windows.h",
+            "line": 171,
+            "pattern": "no_window",
+            "excerpt": "# define COM_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "demos/demo_win32.h",
+            "line": 78,
+            "pattern": "bot",
+            "excerpt": "rect.right - rect.left, rect.bottom - rect.top, NULL, NULL, window->instance, NULL);"
+          },
+          {
+            "path": "demos/gears.c",
+            "line": 876,
+            "pattern": "bot",
+            "excerpt": "cxg.scissor_rect.bottom = height;"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 10148,
+    "scanned_bytes": 66410248,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 8000,
+    "scanned_bytes": 40419220,
+    "scan_truncated": true
+  },
+  "local_content_hash": "78fea072a57a364e3c0b58992d108b178ab2ba2f71c8acf4575f8e0b31f5314c",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -32,7 +32,7 @@
   "upstream_language": "C",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:36:24.740Z",
+  "imported_at": "2026-12-17T23:03:28.660Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__mupen64plus-libretro-nx",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -79,8 +79,8 @@
   "catalog_notes": "Improved Mupen64Plus libretro core.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -444,12 +444,6 @@
             "line": 13,
             "pattern": "readPixels",
             "excerpt": "bool _readPixels(GLint _x0, GLint _y0, GLsizei _width, GLsizei _height, u32 _size, bool _sync)  override {}"
-          },
-          {
-            "path": "GLideN64/src/BufferCopy/DepthBufferToRDRAM.cpp",
-            "line": 245,
-            "pattern": "readPixels",
-            "excerpt": "m_pbuf->readPixels(x0, y0, width, height, fbTexFormats.depthFormat, fbTexFormats.depthType);"
           }
         ]
       },
@@ -468,12 +462,6 @@
             "line": 79,
             "pattern": "screenshot",
             "excerpt": "void DisplayWindow::saveScreenshot()"
-          },
-          {
-            "path": "GLideN64/src/DisplayWindow.h",
-            "line": 16,
-            "pattern": "screenshot",
-            "excerpt": "void saveScreenshot();"
           }
         ]
       },
@@ -492,12 +480,6 @@
             "line": 10,
             "pattern": "ffmpeg",
             "excerpt": "# implements the subset of the gas preprocessor used by x264 and ffmpeg"
-          },
-          {
-            "path": "libretro-common/features/features_cpu.c",
-            "line": 724,
-            "pattern": "ffmpeg",
-            "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
           }
         ]
       },
@@ -516,12 +498,6 @@
             "line": 2206,
             "pattern": "retro_set_controller_port_device",
             "excerpt": "void retro_set_controller_port_device(unsigned in_port, unsigned device) {"
-          },
-          {
-            "path": "libretro-common/include/libretro.h",
-            "line": 888,
-            "pattern": "retro_set_controller_port_device",
-            "excerpt": "* retro_set_controller_port_device()."
           }
         ]
       },
@@ -558,12 +534,6 @@
             "line": 160,
             "pattern": "mouse",
             "excerpt": "void _drawMouseCursor();"
-          },
-          {
-            "path": "GLideN64/src/GLideNUI-wtl/WTL/atlapp.h",
-            "line": 479,
-            "pattern": "mouse",
-            "excerpt": "#ifndef WM_MOUSEHWHEEL"
           }
         ]
       },
@@ -582,12 +552,6 @@
             "line": 88,
             "pattern": "read_memory",
             "excerpt": "// bytes to disassemble ('read_memory_func' member of 'disassemble_info')."
-          },
-          {
-            "path": "mupen64plus-core/src/debugger/dbg_memory.h",
-            "line": 41,
-            "pattern": "read_memory",
-            "excerpt": "uint64_t read_memory_64(struct device* dev, uint32_t addr);"
           }
         ]
       },
@@ -606,12 +570,6 @@
             "line": 91,
             "pattern": "savestate",
             "excerpt": "if(!retro_savestate_complete)"
-          },
-          {
-            "path": "GLideN64/src/inc/m64p_types.h",
-            "line": 132,
-            "pattern": "savestate",
-            "excerpt": "M64CORE_SAVESTATE_SLOT,"
           }
         ]
       },
@@ -630,12 +588,6 @@
             "line": 91,
             "pattern": "savestate",
             "excerpt": "if(!retro_savestate_complete)"
-          },
-          {
-            "path": "GLideN64/src/inc/m64p_types.h",
-            "line": 132,
-            "pattern": "savestate",
-            "excerpt": "M64CORE_SAVESTATE_SLOT,"
           }
         ]
       },
@@ -654,12 +606,6 @@
             "line": 182,
             "pattern": "replay",
             "excerpt": "struct replay*    stream;"
-          },
-          {
-            "path": "mupen64plus-rsp-hle/src/re2.c",
-            "line": 126,
-            "pattern": "movie",
-            "excerpt": "int nMovieWidth = *dram_u32(hle, data_ptr + 16);"
           }
         ]
       },
@@ -690,12 +636,6 @@
             "line": 13,
             "pattern": "debugger",
             "excerpt": "#include \"Debugger.h\""
-          },
-          {
-            "path": "GLideN64/src/Debugger.h",
-            "line": 1,
-            "pattern": "debugger",
-            "excerpt": "#ifndef DEBUGGER_H"
           }
         ]
       },
@@ -714,12 +654,6 @@
             "line": 26,
             "pattern": "netplay",
             "excerpt": "#include <main/netplay.h>"
-          },
-          {
-            "path": "GLideN64/src/inc/m64p_config.h",
-            "line": 276,
-            "pattern": "netplay",
-            "excerpt": "/* ConfigSendNetplayConfig()"
           }
         ]
       },
@@ -738,12 +672,6 @@
             "line": 4443,
             "pattern": "EMSCRIPTEN",
             "excerpt": "* Despite being a 32-bit platform, Clang (and emscripten) define this type"
-          },
-          {
-            "path": "Makefile",
-            "line": 543,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "# emscripten"
           }
         ]
       },
@@ -760,12 +688,6 @@
           {
             "path": "GLideN64/src/Config.cpp",
             "line": 54,
-            "pattern": "android",
-            "excerpt": "#if defined(OS_ANDROID) || defined(OS_IOS)"
-          },
-          {
-            "path": "GLideN64/src/Config.h",
-            "line": 73,
             "pattern": "android",
             "excerpt": "#if defined(OS_ANDROID) || defined(OS_IOS)"
           }
@@ -786,12 +708,6 @@
             "line": 47,
             "pattern": "WIN32",
             "excerpt": "#ifdef WIN32_ASM"
-          },
-          {
-            "path": "GLideN64/src/3DMath.h",
-            "line": 21,
-            "pattern": "WIN32",
-            "excerpt": "#ifdef WIN32_ASM"
           }
         ]
       },
@@ -810,12 +726,6 @@
             "line": 38,
             "pattern": "linux",
             "excerpt": "elseif(${CMAKE_SYSTEM_NAME} MATCHES \"Linux\")"
-          },
-          {
-            "path": "GLideN64/src/GLideNHQ/TextureFilters_2xsai.cpp",
-            "line": 58,
-            "pattern": "X11",
-            "excerpt": "#define SAI_INTERPOLATE_4444(A, B) ((A & 0xEEEE) >> 1) + ((B & 0xEEEE) >> 1) + (A & B & 0x1111)"
           }
         ]
       },
@@ -834,12 +744,6 @@
             "line": 33,
             "pattern": "darwin",
             "excerpt": "if(${CMAKE_SYSTEM_NAME} MATCHES \"Darwin\")"
-          },
-          {
-            "path": "GLideN64/src/Graphics/OpenGLContext/ThreadedOpenGl/atomicops.h",
-            "line": 469,
-            "pattern": "macOS",
-            "excerpt": "// added in OSX 10.10: https://developer.apple.com/library/prerelease/mac/documentation/General/Reference/APIDiffsMacOSX10_10SeedDiff/modules/Darwin.html"
           }
         ]
       },
@@ -856,12 +760,6 @@
           {
             "path": "GLideN64/src/Config.cpp",
             "line": 54,
-            "pattern": "ios",
-            "excerpt": "#if defined(OS_ANDROID) || defined(OS_IOS)"
-          },
-          {
-            "path": "GLideN64/src/Config.h",
-            "line": 73,
             "pattern": "ios",
             "excerpt": "#if defined(OS_ANDROID) || defined(OS_IOS)"
           }
@@ -882,12 +780,6 @@
             "line": 6,
             "pattern": "plugin",
             "excerpt": "option(MUPENPLUSAPI \"Set to ON for Mupen64Plus plugin\" ${MUPENPLUSAPI})"
-          },
-          {
-            "path": "GLideN64/src/Combiner.cpp",
-            "line": 11,
-            "pattern": "plugin",
-            "excerpt": "#include \"PluginAPI.h\""
           }
         ]
       },
@@ -906,12 +798,6 @@
             "line": 1247,
             "pattern": "headless",
             "excerpt": "#if defined(VK_EXT_headless_surface)"
-          },
-          {
-            "path": "mupen64plus-video-paraLLEl/parallel-rdp/vulkan/device.hpp",
-            "line": 844,
-            "pattern": "headless",
-            "excerpt": "// Typically used for things like headless backend which emulates WSI through readbacks + encode."
           }
         ]
       },
@@ -930,12 +816,6 @@
             "line": 147,
             "pattern": "bot",
             "excerpt": "onScreenDisplay.pos = posBottomLeft;"
-          },
-          {
-            "path": "GLideN64/src/Config.h",
-            "line": 160,
-            "pattern": "bot",
-            "excerpt": "s32 bottom = 0;"
           }
         ]
       }
@@ -959,6 +839,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "e38c5afb1576347da4ce4982b874bc6cfd1cd73eaac8a416581c8762ce1ee5ed",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

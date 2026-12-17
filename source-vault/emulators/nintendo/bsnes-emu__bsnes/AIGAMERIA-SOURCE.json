@@ -25,13 +25,13 @@
   "upstream_version": "master@11fa5e7608b6",
   "upstream_description": "bsnes is a Super Nintendo (SNES) emulator focused on performance, features, and ease of use.",
   "upstream_stars": 2028,
-  "upstream_forks": 212,
+  "upstream_forks": 211,
   "upstream_pushed_at": "2026-12-09T03:07:29Z",
   "upstream_size_kb": 69514,
   "upstream_language": "C++",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:36:16.528Z",
+  "imported_at": "2026-12-17T22:56:54.139Z",
   "local_directory": "source-vault/emulators/nintendo/bsnes-emu__bsnes",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -72,8 +72,8 @@
   "catalog_notes": "Accuracy-focused SNES emulator.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -305,12 +305,6 @@
             "line": 34,
             "pattern": "screenshot",
             "excerpt": "/* Convert the screenshot to a CGImageRef */"
-          },
-          {
-            "path": "bsnes/gb/Tester/main.c",
-            "line": 67,
-            "pattern": "screenshot",
-            "excerpt": "screenshot to be taken while the LCD is off if the press makes the game"
           }
         ]
       },
@@ -334,12 +328,6 @@
             "line": 1248,
             "pattern": "retro_set_controller_port_device",
             "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
-          },
-          {
-            "path": "bsnes/gb/libretro/libretro.h",
-            "line": 879,
-            "pattern": "retro_set_controller_port_device",
-            "excerpt": "* retro_set_controller_port_device()."
           }
         ]
       },
@@ -358,12 +346,6 @@
             "line": 311,
             "pattern": "GameController",
             "excerpt": "LDFLAGS += -lobjc -framework UIKit -framework Foundation -framework CoreGraphics -framework Metal -framework MetalKit -framework AudioToolbox -framework AVFoundation -framework QuartzCore -framework CoreMotion -framework"
-          },
-          {
-            "path": "bsnes/gb/SDL/gui.c",
-            "line": 1947,
-            "pattern": "SDL_GameController",
-            "excerpt": "static SDL_GameController *controller = NULL;"
           }
         ]
       },
@@ -382,12 +364,6 @@
             "line": 59,
             "pattern": "keyboard",
             "excerpt": "for (unsigned i = 0; i < GBKeyboardButtonCount; i++) {"
-          },
-          {
-            "path": "bsnes/gb/Cocoa/GBButtons.h",
-            "line": 18,
-            "pattern": "keyboard",
-            "excerpt": "GBKeyboardButtonCount =  GBUnderclock + 1,"
           }
         ]
       },
@@ -406,12 +382,6 @@
             "line": 99,
             "pattern": "read_memory",
             "excerpt": "dst[i] = GB_safe_read_memory(gb, range.location + i);"
-          },
-          {
-            "path": "bsnes/gb/Core/cheat_search.c",
-            "line": 3,
-            "pattern": "cheat_search",
-            "excerpt": "void GB_cheat_search_reset(GB_gameboy_t *gb)"
           }
         ]
       },
@@ -430,12 +400,6 @@
             "line": 585,
             "pattern": "savestate",
             "excerpt": "[self.viewController saveStateToFile:self.swipeStateFile];"
-          },
-          {
-            "path": "bsnes/gb/iOS/GBROMManager.h",
-            "line": 11,
-            "pattern": "savestate",
-            "excerpt": "@property (readonly) NSString *autosaveStateFile;"
           }
         ]
       },
@@ -454,12 +418,6 @@
             "line": 932,
             "pattern": "save_state",
             "excerpt": "if (GB_is_save_state(fileURL.fileSystemRepresentation)) {"
-          },
-          {
-            "path": "bsnes/gb/Core/debugger.c",
-            "line": 2129,
-            "pattern": "save_state",
-            "excerpt": "GB_load_state_from_buffer(gb, gb->undo_state, GB_get_save_state_size_no_bess(gb));"
           }
         ]
       },
@@ -478,12 +436,6 @@
             "line": 109,
             "pattern": "movie",
             "excerpt": "Menu movieMenu{&toolsMenu};"
-          },
-          {
-            "path": "bsnes/target-bsnes/program/game.cpp",
-            "line": 64,
-            "pattern": "movie",
-            "excerpt": "movieMode(Movie::Mode::Inactive);  //to set initial movie menu state"
           }
         ]
       },
@@ -507,12 +459,6 @@
             "line": 62,
             "pattern": "debugger",
             "excerpt": "NSConditionLock *_hasDebuggerInput;"
-          },
-          {
-            "path": "bsnes/gb/Cocoa/GBApp.m",
-            "line": 106,
-            "pattern": "debugger",
-            "excerpt": "@\"GBDebuggerFont\": hasSFMono? @\"SF Mono\" : @\"Menlo\","
           }
         ]
       },
@@ -531,12 +477,6 @@
             "line": 92,
             "pattern": "multiplayer",
             "excerpt": "uint8_t multiplayer_state;"
-          },
-          {
-            "path": "bsnes/gb/Core/sgb.h",
-            "line": 38,
-            "pattern": "multiplayer",
-            "excerpt": "/* Multiplayer Input */"
           }
         ]
       },
@@ -567,12 +507,6 @@
             "line": 7,
             "pattern": "android",
             "excerpt": "COREFLAGS += -DGB_INTERNAL -DDISABLE_DEBUGGER -DPLATFORM_ANDROID"
-          },
-          {
-            "path": "nall/intrinsics.hpp",
-            "line": 7,
-            "pattern": "android",
-            "excerpt": "enum class Platform : uint { Windows, MacOS, Linux, BSD, Haiku, Android, Unknown };"
           }
         ]
       },
@@ -591,12 +525,6 @@
             "line": 8,
             "pattern": "_WIN32",
             "excerpt": "#ifndef _WIN32"
-          },
-          {
-            "path": "bsnes/gb/Core/timing.c",
-            "line": 2,
-            "pattern": "_WIN32",
-            "excerpt": "#ifdef _WIN32"
           }
         ]
       },
@@ -615,12 +543,6 @@
             "line": 60,
             "pattern": "X11",
             "excerpt": "rotate[n] = ((n >> 2) & 0x11) | ((n << 2) & 0x88)"
-          },
-          {
-            "path": "bsnes/gb/Core/gb.c",
-            "line": 451,
-            "pattern": "X11",
-            "excerpt": "gb->cartridge_type = &GB_cart_defs[0x11];"
           }
         ]
       },
@@ -639,12 +561,6 @@
             "line": 29,
             "pattern": "macOS",
             "excerpt": "macos)"
-          },
-          {
-            "path": "bsnes/gb/AppleCommon/GBViewBase.h",
-            "line": 7,
-            "pattern": "Cocoa",
-            "excerpt": "#import <Cocoa/Cocoa.h>"
           }
         ]
       },
@@ -663,12 +579,6 @@
             "line": 3,
             "pattern": "TARGET_OS_IPHONE",
             "excerpt": "#if TARGET_OS_IPHONE"
-          },
-          {
-            "path": "bsnes/gb/AppleCommon/GBViewBase.m",
-            "line": 97,
-            "pattern": "TARGET_OS_IPHONE",
-            "excerpt": "#if !TARGET_OS_IPHONE"
           }
         ]
       },
@@ -687,12 +597,6 @@
             "line": 51,
             "pattern": "dlopen",
             "excerpt": "#define TRY_DLOPEN(name) handle = handle? handle : dlopen(name, RTLD_NOW)"
-          },
-          {
-            "path": "bsnes/gb/QuickLook/main.c",
-            "line": 4,
-            "pattern": "plugin",
-            "excerpt": "#include <CoreFoundation/CFPlugInCOM.h>"
           }
         ]
       },
@@ -729,12 +633,6 @@
             "line": 54,
             "pattern": "bot",
             "excerpt": "; Tiles are ordered left to right, top to bottom."
-          },
-          {
-            "path": "bsnes/gb/BootROMs/dmg_boot.asm",
-            "line": 36,
-            "pattern": "bot",
-            "excerpt": "; Tiles are ordered left to right, top to bottom."
           }
         ]
       }
@@ -758,6 +656,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "f4c7f778014f13e5e7958d0ce25fd5c5b7af78ec72250cd65f51345dbc681cfb",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

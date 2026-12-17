@@ -32,11 +32,11 @@
   "upstream_language": "C",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:24.598Z",
+  "imported_at": "2026-12-17T22:58:00.745Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__melonDS",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
-    "6 files and 0 generated directories were excluded by policy."
+    "2 files and 0 generated directories were excluded by policy."
   ],
   "build_status": "NOT_PROBED",
   "build_probe_configured": false,
@@ -63,22 +63,22 @@
     "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
   },
   "known_limitations": [
-    "6 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "2 non-source/asset files were excluded by the AIGAMERIA asset policy.",
     "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
   ],
   "catalog_notes": "melonDS core for the libretro API.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
-    "file_count": 688,
+    "file_count": 692,
     "directory_count": 123,
-    "total_bytes": 11375256,
-    "source_file_count": 597,
-    "source_bytes": 10276635,
+    "total_bytes": 11438848,
+    "source_file_count": 600,
+    "source_bytes": 10338433,
     "license_files": [
       "LICENSE",
       "src/fatfs/LICENSE.txt",
@@ -155,10 +155,11 @@
     "extension_histogram": {
       ".yml": 9,
       "(no extension)": 16,
-      ".txt": 18,
+      ".txt": 19,
       ".common": 1,
       ".md": 22,
       ".cmake": 3,
+      ".s": 6,
       ".png": 6,
       ".mk": 2,
       ".icns": 1,
@@ -167,9 +168,8 @@
       ".qrc": 1,
       ".xml": 1,
       ".desktop": 1,
-      ".cpp": 109,
-      ".h": 302,
-      ".s": 5,
+      ".cpp": 110,
+      ".h": 303,
       ".c": 147,
       ".ui": 11,
       ".dsp": 17,
@@ -207,20 +207,10 @@
     ]
   },
   "exclusions": {
-    "removed_files_count": 6,
+    "removed_files_count": 2,
     "removed_generated_dirs_count": 0,
-    "removed_bytes": 84072,
+    "removed_bytes": 20480,
     "removed_files_examples": [
-      {
-        "path": "freebios/bios_common.S",
-        "bytes": 34338,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "src/DSi_NAND.cpp",
-        "bytes": 25797,
-        "reason": "bios_or_firmware_name"
-      },
       {
         "path": "freebios/drastic_bios_arm7.bin",
         "bytes": 16384,
@@ -229,16 +219,6 @@
       {
         "path": "freebios/drastic_bios_arm9.bin",
         "bytes": 4096,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "freebios/drastic_bios_readme.txt",
-        "bytes": 1794,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "src/DSi_NAND.h",
-        "bytes": 1663,
         "reason": "bios_or_firmware_name"
       }
     ],
@@ -297,12 +277,6 @@
             "line": 1302,
             "pattern": "glReadPixels",
             "excerpt": "glReadPixels(0, 0, 256, 192, GL_BGRA, GL_UNSIGNED_BYTE, NULL);"
-          },
-          {
-            "path": "src/GPU3D_OpenGL.h",
-            "line": 44,
-            "pattern": "captureFrame",
-            "excerpt": "void PrepareCaptureFrame();"
           }
         ]
       },
@@ -356,12 +330,6 @@
             "line": 28,
             "pattern": "SDL_Joystick",
             "excerpt": "extern SDL_Joystick* Joystick;"
-          },
-          {
-            "path": "src/frontend/qt_sdl/InputConfigDialog.cpp",
-            "line": 110,
-            "pattern": "SDL_Joystick",
-            "excerpt": "const char* name = SDL_JoystickNameForIndex(i);"
           }
         ]
       },
@@ -380,12 +348,6 @@
             "line": 34,
             "pattern": "mouse",
             "excerpt": "ui->cbMouseHide->setChecked(Config::MouseHide != 0);"
-          },
-          {
-            "path": "src/frontend/qt_sdl/InterfaceSettingsDialog.h",
-            "line": 54,
-            "pattern": "mouse",
-            "excerpt": "void updateMouseTimer();"
           }
         ]
       },
@@ -409,12 +371,6 @@
             "line": 49,
             "pattern": "savestate",
             "excerpt": "virtual void DoSavestate(Savestate* file);"
-          },
-          {
-            "path": "src/CMakeLists.txt",
-            "line": 44,
-            "pattern": "savestate",
-            "excerpt": "Savestate.cpp"
           }
         ]
       },
@@ -433,12 +389,6 @@
             "line": 49,
             "pattern": "savestate",
             "excerpt": "virtual void DoSavestate(Savestate* file);"
-          },
-          {
-            "path": "src/CMakeLists.txt",
-            "line": 44,
-            "pattern": "savestate",
-            "excerpt": "Savestate.cpp"
           }
         ]
       },
@@ -464,22 +414,16 @@
         "present": true,
         "evidence": [
           {
+            "path": "freebios/bios_common.S",
+            "line": 138,
+            "pattern": "debugger",
+            "excerpt": "swi_label(swi_is_debugger)                                 // 0F"
+          },
+          {
             "path": "src/dolphin/CommonFuncs.h",
             "line": 20,
             "pattern": "debugger",
             "excerpt": "// go to debugger mode"
-          },
-          {
-            "path": "src/dolphin/x64Emitter.cpp",
-            "line": 1908,
-            "pattern": "debugger",
-            "excerpt": "// This does not display correctly in MSVC's debugger, it thinks it's a MOVD"
-          },
-          {
-            "path": "src/dolphin/x64Emitter.h",
-            "line": 407,
-            "pattern": "breakpoint",
-            "excerpt": "// Debug breakpoint"
           }
         ]
       },
@@ -498,12 +442,6 @@
             "line": 88,
             "pattern": "multiplayer",
             "excerpt": "// multiplayer host TX sequence:"
-          },
-          {
-            "path": "src/frontend/qt_sdl/pcap/dlt.h",
-            "line": 832,
-            "pattern": "coop",
-            "excerpt": "* transport - http://www.mostcooperation.com/ - as requested"
           }
         ]
       },
@@ -522,12 +460,6 @@
             "line": 131,
             "pattern": "EMSCRIPTEN",
             "excerpt": "#ifdef EMSCRIPTEN"
-          },
-          {
-            "path": "src/teakra/externals/catch/catch.hpp",
-            "line": 169,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "#if defined(__CYGWIN__) || defined(__QNX__) || defined(__EMSCRIPTEN__) || defined(__DJGPP__)"
           }
         ]
       },
@@ -546,12 +478,6 @@
             "line": 50,
             "pattern": "android",
             "excerpt": "#if defined(__linux__) && !defined(ANDROID)"
-          },
-          {
-            "path": "src/libretro/libretro-common/features/features_cpu.c",
-            "line": 48,
-            "pattern": "android",
-            "excerpt": "#elif defined(_POSIX_MONOTONIC_CLOCK) || defined(ANDROID) || defined(__QNX__) || defined(DJGPP)"
           }
         ]
       },
@@ -570,12 +496,6 @@
             "line": 353,
             "pattern": "windows.h",
             "excerpt": "WindowsSDKVersion ?= $(firstword $(foreach folder,$(subst $(subst \\,/,$(WindowsSdkDir)Include/),,$(wildcard $(call fix_path,$(WindowsSdkDir)Include\\*))),$(if $(wildcard $(call fix_path,$(WindowsSdkDir)Include/$(folder)/u"
-          },
-          {
-            "path": "src/ARMJIT_Memory.cpp",
-            "line": 21,
-            "pattern": "_WIN32",
-            "excerpt": "#elif defined(_WIN32)"
           }
         ]
       },
@@ -590,16 +510,10 @@
             "excerpt": "LIBS += -lpthread -lroot -lnetwork"
           },
           {
-            "path": "src/ARM.cpp",
-            "line": 366,
+            "path": "freebios/bios_common.S",
+            "line": 831,
             "pattern": "X11",
-            "excerpt": "case 0x11:"
-          },
-          {
-            "path": "src/ARMInterpreter.cpp",
-            "line": 69,
-            "pattern": "X11",
-            "excerpt": "case 0x11: psr = &cpu->R_FIQ[7]; break;"
+            "excerpt": ".hword 0x1130, 0x116F, 0x11AE, 0x11EE, 0x122D, 0x126C, 0x12AC, 0x12EB"
           }
         ]
       },
@@ -616,12 +530,6 @@
           {
             "path": "src/ARMJIT.cpp",
             "line": 1192,
-            "pattern": "__APPLE__",
-            "excerpt": "#if defined(__APPLE__) && defined(__aarch64__)"
-          },
-          {
-            "path": "src/ARMJIT.h",
-            "line": 27,
             "pattern": "__APPLE__",
             "excerpt": "#if defined(__APPLE__) && defined(__aarch64__)"
           }
@@ -642,12 +550,6 @@
             "line": 6,
             "pattern": "ios",
             "excerpt": "BIN_ARM7   = drastic_bios_arm7"
-          },
-          {
-            "path": "src/ARMJIT.cpp",
-            "line": 72,
-            "pattern": "ios",
-            "excerpt": "AddressRange CodeIndexARM9BIOS[sizeof(NDS::ARM9BIOS) / 512];"
           }
         ]
       },
@@ -666,12 +568,6 @@
             "line": 202,
             "pattern": "plugin",
             "excerpt": "-flto=4 -fwhole-program -fuse-linker-plugin \\"
-          },
-          {
-            "path": "src/ARMJIT_Memory.cpp",
-            "line": 755,
-            "pattern": "dlopen",
-            "excerpt": "static void* libandroid = dlopen(\"libandroid.so\", RTLD_LAZY | RTLD_LOCAL);"
           }
         ]
       },
@@ -702,20 +598,14 @@
             "line": 78,
             "pattern": "bot",
             "excerpt": "// TODO: check which camera has priority if both are activated"
-          },
-          {
-            "path": "src/GBACart.cpp",
-            "line": 691,
-            "pattern": "bot",
-            "excerpt": "// read directly from DS software. therefore, it is more practical, both"
           }
         ]
       }
     },
     "verification_method": "source_keyword_scan",
     "runtime_verified": false,
-    "scanned_files": 597,
-    "scanned_bytes": 7282407,
+    "scanned_files": 600,
+    "scanned_bytes": 7344205,
     "scan_truncated": false,
     "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
   },
@@ -726,11 +616,14 @@
     "medium_count": 0,
     "high_findings": [],
     "medium_findings": [],
-    "scanned_files": 612,
-    "scanned_bytes": 7017201,
+    "scanned_files": 616,
+    "scanned_bytes": 7080793,
     "scan_truncated": false
   },
-  "local_content_hash": "b7bbfd626463c06296f94a5235654bcc34856168086c079a737a7879439a24ae",
+  "local_content_hash": "97756f53ff13ecc20ec1a7477cf632be78bdeba5f127986eb1e7adfa05c8ad25",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

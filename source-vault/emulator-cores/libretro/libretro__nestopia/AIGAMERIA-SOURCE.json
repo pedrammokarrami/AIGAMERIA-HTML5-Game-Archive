@@ -27,19 +27,19 @@
   "upstream_version": "master@d071ee07c39b",
   "upstream_description": "Extremely high accuracy NES/Famicom emulator brought to the libretro ecosystem",
   "upstream_stars": 82,
-  "upstream_forks": 68,
+  "upstream_forks": 69,
   "upstream_pushed_at": "2026-12-13T22:52:24Z",
   "upstream_size_kb": 5278,
   "upstream_language": "C++",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:15.429Z",
+  "imported_at": "2026-12-17T22:55:58.637Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__nestopia",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
     "3 files and 0 generated directories were excluded by policy."
   ],
-  "build_status": "FAILED",
+  "build_status": "NOT_TESTED",
   "build_probe_configured": true,
   "health_status": "HEALTHY_VERIFIED",
   "license": {
@@ -67,8 +67,8 @@
   "catalog_notes": "Cycle-accurate NES/Famicom libretro core. Build probe runs the libretro Makefile.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -258,12 +258,6 @@
             "line": 42,
             "pattern": "mouse",
             "excerpt": "#define RETRO_DEVICE_ARKANOID RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_MOUSE, 0)"
-          },
-          {
-            "path": "libretro/libretro_core_options.h",
-            "line": 695,
-            "pattern": "mouse",
-            "excerpt": "{ \"mouse\", \"Mouse\" },"
           }
         ]
       },
@@ -287,12 +281,6 @@
             "line": 2341,
             "pattern": "retro_serialize",
             "excerpt": "size_t retro_serialize_size(void)"
-          },
-          {
-            "path": "source/core/NstApu.cpp",
-            "line": 508,
-            "pattern": "savestate",
-            "excerpt": "void Apu::SaveState(State::Saver& state,const dword baseChunk) const"
           }
         ]
       },
@@ -311,12 +299,6 @@
             "line": 2345,
             "pattern": "savestate",
             "excerpt": "if (machine->SaveState(ss, Api::Machine::NO_COMPRESSION))"
-          },
-          {
-            "path": "source/core/NstApu.cpp",
-            "line": 508,
-            "pattern": "savestate",
-            "excerpt": "void Apu::SaveState(State::Saver& state,const dword baseChunk) const"
           }
         ]
       },
@@ -406,12 +388,6 @@
             "line": 68,
             "pattern": "android",
             "excerpt": "#if !(defined(__linux__) && !defined(ANDROID))"
-          },
-          {
-            "path": "libretro/libretro-common/include/file/file_path.h",
-            "line": 220,
-            "pattern": "android",
-            "excerpt": "*       e.g. on Android it is \"/\""
           }
         ]
       },
@@ -430,12 +406,6 @@
             "line": 269,
             "pattern": "WIN32",
             "excerpt": "MSVCBINDIRPREFIX = $(XEDK)/bin/win32"
-          },
-          {
-            "path": "libretro/libretro-common/compat/compat_posix_string.c",
-            "line": 27,
-            "pattern": "_WIN32",
-            "excerpt": "#ifdef _WIN32"
           }
         ]
       },
@@ -454,12 +424,6 @@
             "line": 68,
             "pattern": "__linux__",
             "excerpt": "#if !(defined(__linux__) && !defined(ANDROID))"
-          },
-          {
-            "path": "libretro/libretro-common/include/compat/posix_string.h",
-            "line": 49,
-            "pattern": "linux",
-            "excerpt": "* @see https://man7.org/linux/man-pages/man3/strtok.3.html"
           }
         ]
       },
@@ -478,12 +442,6 @@
             "line": 27,
             "pattern": "__APPLE__",
             "excerpt": "#if !(defined(__MACH__) && defined(__APPLE__))"
-          },
-          {
-            "path": "libretro/libretro-common/file/file_path.c",
-            "line": 38,
-            "pattern": "__APPLE__",
-            "excerpt": "#ifdef __APPLE__"
           }
         ]
       },
@@ -502,12 +460,6 @@
             "line": 1377,
             "pattern": "ios",
             "excerpt": "* iOS bundle path */"
-          },
-          {
-            "path": "libretro/libretro-common/include/libretro.h",
-            "line": 841,
-            "pattern": "ios",
-            "excerpt": "* such as BIOS files or cached data."
           }
         ]
       },
@@ -526,12 +478,6 @@
             "line": 117,
             "pattern": "plugin",
             "excerpt": "void *iokit_plugin;   /* IOCFPlugInInterface ** */"
-          },
-          {
-            "path": "source/core/NstApu.hpp",
-            "line": 251,
-            "pattern": "plugin",
-            "excerpt": "* \"Designing Audio Effect Plugins in C++\", Will Pirkle, p182."
           }
         ]
       },
@@ -562,12 +508,6 @@
             "line": 509,
             "pattern": "bot",
             "excerpt": "* bit 6 clear. Both halves of the test stay inside their own"
-          },
-          {
-            "path": "libretro/libretro-common/file/file_path.c",
-            "line": 881,
-            "pattern": "bot",
-            "excerpt": "* Both @path and @base are assumed to be absolute paths without \".\" or \"..\"."
           }
         ]
       }
@@ -591,26 +531,12 @@
     "scan_truncated": false
   },
   "local_content_hash": "9b751c2b958ab66ddd5a267e8c845da91b04e3bcdf1e5a8a52ce906d4d153623",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [
     "AIGAMERIA-SOURCE.json"
-  ],
-  "build_result": {
-    "status": "FAILED",
-    "probe_kind": "shell",
-    "commit_sha": "d071ee07c39b5501bb7de5122beae05e11649fc6",
-    "finished_at": "2026-12-17T22:11:23.430Z",
-    "duration_ms": 353,
-    "log_path": "source-vault/source-manifests/build-logs/libretro-nestopia.log",
-    "failure_or_note": "Stage \"build-libretro-core\" failed with exit code 2.",
-    "stages": [
-      {
-        "name": "build-libretro-core",
-        "exit_code": 2,
-        "timed_out": false,
-        "duration_ms": 145
-      }
-    ]
-  }
+  ]
 }

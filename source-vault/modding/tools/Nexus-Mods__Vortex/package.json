@@ -1,0 +1,91 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "name": "@vortex/monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": "24.23.0",
+    "runtime": {
+      "name": "node",
+      "version": "24.23.0",
+      "onFail": "download"
+    }
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.23.0",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "prepare": "husky",
+    "preinstall": "node ./scripts/create-env-file.mjs",
+    "dev": "pnpm nx run @vortex/main:dev",
+    "start": "pnpm nx run @vortex/main:start",
+    "build": "pnpm run check:bluebird-alias && pnpm nx run-many -t build lint typecheck && pnpm run assets",
+    "assets": "node ./scripts/dependency-report.mjs",
+    "package": "pnpm cross-env NODE_ENV=production pnpm run build && pnpm cross-env NODE_ENV=production pnpm nx run @vortex/main:package",
+    "package:nosign": "pnpm cross-env NODE_ENV=production pnpm run build && pnpm cross-env NODE_ENV=production pnpm nx run @vortex/main:package:nosign",
+    "typecheck": "pnpm nx run-many -t typecheck",
+    "lint": "pnpm run check:bluebird-alias && pnpm nx run-many -t lint",
+    "check:bluebird-alias": "node ./scripts/check-bluebird-alias.mjs",
+    "lint:verbose": "pnpm nx run-many -t lint:verbose",
+    "test": "pnpm nx run-many -t test test:integration --exclude @vortex/e2e",
+    "verify": "echo pnpm run format && pnpm run format && echo pnpm run build && pnpm run build && echo pnpm run test && pnpm run test",
+    "api": "pnpm nx run @nexusmods/vortex-api:build",
+    "format": "pnpm oxfmt",
+    "format:check": "pnpm oxfmt --check",
+    "format:staged": "git diff --name-only --cached | xargs --no-run-if-empty pnpm oxfmt",
+    "e2e": "pnpm nx run @vortex/e2e:e2e",
+    "e2e:headed": "pnpm nx run @vortex/e2e:e2e:headed",
+    "e2e:debug": "pnpm nx run @vortex/e2e:e2e:debug",
+    "e2e:report": "pnpm nx run @vortex/e2e:e2e:report",
+    "generate:query-types": "pnpm tsx scripts/generate-query-types.ts"
+  },
+  "lint-staged": {
+    "*": "pnpm exec oxfmt --no-error-on-unmatched-pattern"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@tailwindcss/cli": "catalog:",
+    "@types/copyfiles": "catalog:",
+    "@types/minimist": "catalog:",
+    "@types/node": "catalog:",
+    "@types/webpack-node-externals": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vitest/ui": "catalog:",
+    "cli-table3": "catalog:",
+    "copyfiles": "catalog:",
+    "cross-env": "catalog:",
+    "fork-ts-checker-webpack-plugin": "catalog:",
+    "glob": "catalog:",
+    "husky": "catalog:",
+    "lint-staged": "catalog:",
+    "minimist": "catalog:",
+    "node-abi": "catalog:",
+    "nx": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "p-limit": "catalog:",
+    "rimraf": "catalog:",
+    "rolldown": "catalog:",
+    "sass": "catalog:",
+    "source-map-loader": "catalog:",
+    "tailwindcss": "catalog:",
+    "terser-webpack-plugin": "catalog:",
+    "ts-loader": "catalog:",
+    "tsconfig-paths-webpack-plugin": "catalog:",
+    "tsdown": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "webpack": "catalog:",
+    "webpack-cli": "catalog:",
+    "webpack-node-externals": "catalog:"
+  }
+}

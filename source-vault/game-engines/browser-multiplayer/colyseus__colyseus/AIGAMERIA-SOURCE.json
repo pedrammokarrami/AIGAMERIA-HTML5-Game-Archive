@@ -1,0 +1,586 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "colyseus-colyseus",
+  "title": "Colyseus",
+  "category": "game-engines",
+  "subcategory": "browser-multiplayer",
+  "kind": "multiplayer_framework",
+  "platforms": [
+    "Node.js",
+    "Browser"
+  ],
+  "execution_targets": [
+    "Multiplayer rooms",
+    "State sync"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/colyseus/colyseus",
+  "repository_owner": "colyseus",
+  "repository_name": "colyseus",
+  "repository_full_name": "colyseus/colyseus",
+  "original_repository_input": "colyseus/colyseus",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "f165c5ef59504f3cf2e6deed57ea61b3510d3cea",
+  "upstream_commit_url": "https://github.com/colyseus/colyseus/commit/f165c5ef59504f3cf2e6deed57ea61b3510d3cea",
+  "upstream_version": "master@f165c5ef5950",
+  "upstream_description": "⚔ Multiplayer Framework for Node.js",
+  "upstream_stars": 7667,
+  "upstream_forks": 698,
+  "upstream_pushed_at": "2026-12-12T10:32:22Z",
+  "upstream_size_kb": 14672,
+  "upstream_language": "TypeScript",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:57:40.440Z",
+  "local_directory": "source-vault/game-engines/browser-multiplayer/colyseus__colyseus",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "MIT",
+    "spdx_identifier": "MIT",
+    "name": "MIT License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "packages/better-call/LICENSE",
+      "packages/room-plugins/geoip/test/fixtures/NOTICE.md"
+    ],
+    "upstream_license_api": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Multiplayer game server framework for Node.js and browsers.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 793,
+    "directory_count": 190,
+    "total_bytes": 5806072,
+    "source_file_count": 658,
+    "source_bytes": 4530271,
+    "license_files": [
+      "LICENSE",
+      "packages/better-call/LICENSE",
+      "packages/room-plugins/geoip/test/fixtures/NOTICE.md"
+    ],
+    "readme_files": [
+      "README.md",
+      "packages/better-call/packages/better-call/README.md",
+      "packages/drivers/drizzle-driver/README.md",
+      "packages/loadtest/README.md",
+      "packages/monitor/README.md",
+      "packages/playground/README.md",
+      "packages/room-plugins/geoip/README.md",
+      "packages/sdk/README.md",
+      "packages/sdk/example/README.md",
+      "packages/serializer/legacy-schema-serializer/README.md"
+    ],
+    "build_files": [
+      "bundles/colyseus/package.json",
+      "package.json",
+      "packages/admin/package.json",
+      "packages/auth/package.json",
+      "packages/better-call/example/package.json",
+      "packages/better-call/package.json",
+      "packages/better-call/packages/better-call/package.json",
+      "packages/core/package.json",
+      "packages/database/package.json",
+      "packages/drivers/drizzle-driver/package.json",
+      "packages/drivers/mongoose-driver/package.json",
+      "packages/drivers/redis-driver/package.json",
+      "packages/example/package.json",
+      "packages/greeting-banner/package.json",
+      "packages/loadtest/package.json",
+      "packages/monitor/package.json",
+      "packages/playground/package.json",
+      "packages/presence/redis-presence/package.json",
+      "packages/room-plugins/geoip/package.json",
+      "packages/sdk/cocos-creator-3-extension/colyseus-sdk/package.json",
+      "packages/sdk/package.json",
+      "packages/serializer/legacy-schema-serializer/package.json",
+      "packages/shared-types/package.json",
+      "packages/testing/package.json",
+      "packages/tools/package.json"
+    ],
+    "test_markers": [
+      "bundles/colyseus/test/Auth.test.ts",
+      "bundles/colyseus/test/DefineServerDevMode.test.ts",
+      "bundles/colyseus/test/DevMode.test.ts",
+      "bundles/colyseus/test/Driver.test.ts",
+      "bundles/colyseus/test/ExceptionHandling.test.ts",
+      "bundles/colyseus/test/FullStackTypes.test.ts",
+      "bundles/colyseus/test/FullStateBuffer.test.ts",
+      "bundles/colyseus/test/GracefulShutdown.test.ts",
+      "bundles/colyseus/test/IPC.test.ts",
+      "bundles/colyseus/test/Integration.test.ts"
+    ],
+    "example_markers": [
+      "packages/better-call/example/bundle.ts",
+      "packages/better-call/example/hello.ts",
+      "packages/better-call/example/package.json",
+      "packages/better-call/example/tsconfig.json",
+      "packages/better-call/example/tsdown.config.ts",
+      "packages/example/ecosystem.config.cjs",
+      "packages/example/index.html",
+      "packages/example/package.json",
+      "packages/example/src/MyRoom.ts",
+      "packages/example/src/ServerExpress.ts"
+    ],
+    "docs_markers": [
+      ".github/CODE_OF_CONDUCT.md",
+      ".github/CONTRIBUTING.md",
+      "AGENTS.md",
+      "BACKERS.md",
+      "CLAUDE.md",
+      "PORTING.md",
+      "PREDICTION.md",
+      "README.md",
+      "bundles/colyseus/CHANGELOG.md",
+      "bundles/colyseus/test/manual/stalled-process.ts"
+    ],
+    "ci_markers": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/publish_and_release.yml",
+      ".github/workflows/stale.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "packages/better-call"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 17,
+      ".md": 47,
+      ".yml": 15,
+      ".json": 71,
+      ".ts": 496,
+      ".mjs": 9,
+      ".html": 12,
+      ".js": 3,
+      ".png": 5,
+      ".svg": 3,
+      ".tsx": 82,
+      ".css": 5,
+      ".jsonc": 2,
+      ".yaml": 4,
+      ".sh": 2,
+      ".sql": 1,
+      ".cjs": 13,
+      ".ico": 1,
+      ".txt": 1,
+      ".mmdb": 1,
+      ".meta": 2
+    },
+    "top_level_entries": [
+      ".all-contributorsrc",
+      ".editorconfig",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      ".vscode",
+      "AGENTS.md",
+      "BACKERS.md",
+      "CLAUDE.md",
+      "LICENSE",
+      "PORTING.md",
+      "PREDICTION.md",
+      "README.md",
+      "build.ts",
+      "bundles",
+      "jest.config.js",
+      "media",
+      "package.json",
+      "packages",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "scripts",
+      "tsconfig",
+      "tsconfig.json",
+      "tslint.json"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "packages/better-call"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 973,
+      "output_tail": "Submodule path 'packages/better-call': checked out 'f075d3b3c8e2b21211a6796fb2176174b741a857'\n\nSubmodule 'packages/better-call' (https://github.com/colyseus/better-call.git) registered for path 'packages/better-call'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/colyseus-colyseus-1797548258349/packages/better-call'...\nFrom https://github.com/colyseus/better-call\n * branch            f075d3b3c8e2b21211a6796fb2176174b741a857 -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 73,
+    "present_count": 16,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/admin/src/pages/show.tsx",
+            "line": 126,
+            "pattern": "screenshot",
+            "excerpt": "// one giant panel — see ProtectedShell screenshot."
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/admin/src/App.tsx",
+            "line": 150,
+            "pattern": "keyboard",
+            "excerpt": "const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setNavOpen(false); } };"
+          },
+          {
+            "path": "packages/admin/src/pages/users/audit-tab.tsx",
+            "line": 143,
+            "pattern": "keyboard",
+            "excerpt": "onKeyDown: (e: React.KeyboardEvent<HTMLLIElement>) => {"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/sdk/src/debug/state-inspector.ts",
+            "line": 64,
+            "pattern": "savestate",
+            "excerpt": "function saveStateInspectorPreferences() {"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/sdk/src/debug/state-inspector.ts",
+            "line": 64,
+            "pattern": "savestate",
+            "excerpt": "function saveStateInspectorPreferences() {"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "bundles/colyseus/test/RoomReconnection.test.ts",
+            "line": 959,
+            "pattern": "replay",
+            "excerpt": "// keep the JOIN_ROOM frame, to replay it as a late reconnection"
+          },
+          {
+            "path": "bundles/colyseus/test/input/InputIdle.test.ts",
+            "line": 152,
+            "pattern": "replay",
+            "excerpt": "// not replay its last-known buffered moves, while ctx.latest stays readable."
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/better-call/packages/better-call/src/cookies.ts",
+            "line": 38,
+            "pattern": "scripting",
+            "excerpt": "* This mitigates attacks against cross-site scripting"
+          },
+          {
+            "path": "packages/drivers/redis-driver/src/index.ts",
+            "line": 1,
+            "pattern": "LuaScript",
+            "excerpt": "// export { RedisDriver } from './experimental_luaScripts/RedisDriver.ts';"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/admin/src/App.tsx",
+            "line": 160,
+            "pattern": "breakpoint",
+            "excerpt": "breakpoint and we don't double-mount. */}"
+          },
+          {
+            "path": "packages/admin/src/pages/internals/split-layout.tsx",
+            "line": 17,
+            "pattern": "breakpoint",
+            "excerpt": "* Stacks to one column below the `lg` breakpoint so mobile/tablet"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "bundles/colyseus/package.json",
+            "line": 4,
+            "pattern": "multiplayer",
+            "excerpt": "\"description\": \"Multiplayer Framework for Node.js\","
+          },
+          {
+            "path": "bundles/colyseus/test/input/Input.test.ts",
+            "line": 580,
+            "pattern": "rollback",
+            "excerpt": "it(\"Tier 2 — at(seq) still resolves after the simulation has ticked past — rollback-friendly\", async () => {"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/sdk/src/legacy.ts",
+            "line": 6,
+            "pattern": "android",
+            "excerpt": "* Support Android 4.4.x"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "bundles/colyseus/src/vite-tunnel.ts",
+            "line": 195,
+            "pattern": "WIN32",
+            "excerpt": "const key = (file: string) => process.platform === 'win32' ? path.resolve(file).toLowerCase() : path.resolve(file);"
+          },
+          {
+            "path": "packages/tunnel/npm/win32-x64/package.json",
+            "line": 2,
+            "pattern": "WIN32",
+            "excerpt": "\"name\": \"@colyseus/tunnel-win32-x64\","
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/tools/pm2/shared.cjs",
+            "line": 75,
+            "pattern": "linux",
+            "excerpt": "// not Linux"
+          },
+          {
+            "path": "packages/tunnel/npm/linux-arm64/package.json",
+            "line": 2,
+            "pattern": "linux",
+            "excerpt": "\"name\": \"@colyseus/tunnel-linux-arm64\","
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/tunnel/npm/darwin-arm64/package.json",
+            "line": 2,
+            "pattern": "darwin",
+            "excerpt": "\"name\": \"@colyseus/tunnel-darwin-arm64\","
+          },
+          {
+            "path": "packages/tunnel/npm/darwin-x64/package.json",
+            "line": 2,
+            "pattern": "darwin",
+            "excerpt": "\"name\": \"@colyseus/tunnel-darwin-x64\","
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "bundles/colyseus/test/MetadataAPI.test.ts",
+            "line": 369,
+            "pattern": "ios",
+            "excerpt": "describe(\"Complex sorting scenarios\", () => {"
+          },
+          {
+            "path": "packages/admin/package.json",
+            "line": 85,
+            "pattern": "ios",
+            "excerpt": "\"axios\": \"^1.7.0\","
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build.ts",
+            "line": 168,
+            "pattern": "plugin",
+            "excerpt": "plugins: [{"
+          },
+          {
+            "path": "bundles/colyseus/package.json",
+            "line": 23,
+            "pattern": "plugin",
+            "excerpt": "\"./plugins/webrtc\": {"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/example/test/admin-e2e.test.ts",
+            "line": 72,
+            "pattern": "headless",
+            "excerpt": "headless: true,"
+          },
+          {
+            "path": "packages/sdk/src/debug/layout.ts",
+            "line": 50,
+            "pattern": "headless",
+            "excerpt": "// occluded window, headless). Whichever fires first wins — `pending` makes `run`"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "bundles/colyseus/src/plugins/unique-session.ts",
+            "line": 29,
+            "pattern": "bot",
+            "excerpt": "* both pass the check before either has written to the hash"
+          },
+          {
+            "path": "bundles/colyseus/src/vite.ts",
+            "line": 48,
+            "pattern": "bot",
+            "excerpt": "// Module scope, not plugin scope: `process` listeners outlive both the plugin"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 658,
+    "scanned_bytes": 4530271,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 713,
+    "scanned_bytes": 4790401,
+    "scan_truncated": false
+  },
+  "local_content_hash": "f14e99282b46abb5c39b82b13fad0748b8df1aae473e48c98be56403ec4c001f",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

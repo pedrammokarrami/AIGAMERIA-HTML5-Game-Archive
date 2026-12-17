@@ -32,12 +32,10 @@
   "upstream_language": "C",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:52.613Z",
+  "imported_at": "2026-12-17T23:02:54.850Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__beetle-ngp-libretro",
-  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
-  "source_completeness_notes": [
-    "2 files and 0 generated directories were excluded by policy."
-  ],
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
   "build_status": "NOT_PROBED",
   "build_probe_configured": false,
   "health_status": "HEALTHY_VERIFIED",
@@ -60,22 +58,21 @@
     "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
   },
   "known_limitations": [
-    "2 non-source/asset files were excluded by the AIGAMERIA asset policy.",
     "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
   ],
   "catalog_notes": "Neo Geo Pocket / Color libretro core.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
-    "file_count": 117,
+    "file_count": 119,
     "directory_count": 26,
-    "total_bytes": 1072502,
-    "source_file_count": 109,
-    "source_bytes": 1042752,
+    "total_bytes": 1086801,
+    "source_file_count": 111,
+    "source_bytes": 1057051,
     "license_files": [
       "COPYING"
     ],
@@ -99,8 +96,8 @@
       ".yml": 3,
       ".common": 1,
       ".mk": 2,
-      ".c": 36,
-      ".h": 65,
+      ".c": 37,
+      ".h": 66,
       ".t": 1,
       ".cpp": 5,
       ".md": 1
@@ -123,21 +120,10 @@
     ]
   },
   "exclusions": {
-    "removed_files_count": 2,
+    "removed_files_count": 0,
     "removed_generated_dirs_count": 0,
-    "removed_bytes": 14299,
-    "removed_files_examples": [
-      {
-        "path": "mednafen/ngp/bios.c",
-        "bytes": 13186,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "mednafen/ngp/bios.h",
-        "bytes": 1113,
-        "reason": "bios_or_firmware_name"
-      }
-    ],
+    "removed_bytes": 0,
+    "removed_files_examples": [],
     "removed_generated_dirs_examples": []
   },
   "submodules": {
@@ -260,12 +246,6 @@
             "line": 358,
             "pattern": "save_state",
             "excerpt": "void T6W28_Apu::save_state(T6W28_ApuState *ret)"
-          },
-          {
-            "path": "mednafen/ngp/T6W28_Apu.h",
-            "line": 58,
-            "pattern": "save_state",
-            "excerpt": "void save_state(T6W28_ApuState*);"
           }
         ]
       },
@@ -323,12 +303,6 @@
             "line": 85,
             "pattern": "android",
             "excerpt": "#if !(defined(__linux__) && !defined(ANDROID))"
-          },
-          {
-            "path": "libretro-common/include/file/file_path.h",
-            "line": 224,
-            "pattern": "android",
-            "excerpt": "*       e.g. on Android it is \"/\""
           }
         ]
       },
@@ -347,12 +321,6 @@
             "line": 27,
             "pattern": "_WIN32",
             "excerpt": "#ifdef _WIN32"
-          },
-          {
-            "path": "libretro-common/compat/compat_snprintf.c",
-            "line": 23,
-            "pattern": "MSVC",
-            "excerpt": "/* THIS FILE HAS NOT BEEN VALIDATED ON PLATFORMS BESIDES MSVC */"
           }
         ]
       },
@@ -371,12 +339,6 @@
             "line": 85,
             "pattern": "__linux__",
             "excerpt": "#if !(defined(__linux__) && !defined(ANDROID))"
-          },
-          {
-            "path": "libretro-common/include/file/file_path.h",
-            "line": 562,
-            "pattern": "linux",
-            "excerpt": "* So forward slash on linux and backslash on Windows"
           }
         ]
       },
@@ -393,12 +355,6 @@
           {
             "path": "libretro-common/file/file_path.c",
             "line": 38,
-            "pattern": "__APPLE__",
-            "excerpt": "#ifdef __APPLE__"
-          },
-          {
-            "path": "libretro-common/include/compat/apple_compat.h",
-            "line": 26,
             "pattern": "__APPLE__",
             "excerpt": "#ifdef __APPLE__"
           }
@@ -419,12 +375,6 @@
             "line": 1353,
             "pattern": "ios",
             "excerpt": "* is used consistently throughout for the iOS bundle path */"
-          },
-          {
-            "path": "libretro-common/include/compat/apple_compat.h",
-            "line": 72,
-            "pattern": "UIKit",
-            "excerpt": "#import <UIKit/UIKit.h>"
           }
         ]
       },
@@ -466,20 +416,14 @@
             "line": 53,
             "pattern": "bot",
             "excerpt": "#undef UNICODE /* Do not bother with UNICODE at this time. */"
-          },
-          {
-            "path": "libretro-common/include/file/file_path.h",
-            "line": 239,
-            "pattern": "bot",
-            "excerpt": "* Both @path and @base are assumed to be absolute paths without \".\" or \"..\"."
           }
         ]
       }
     },
     "verification_method": "source_keyword_scan",
     "runtime_verified": false,
-    "scanned_files": 109,
-    "scanned_bytes": 971615,
+    "scanned_files": 111,
+    "scanned_bytes": 985914,
     "scan_truncated": false,
     "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
   },
@@ -490,11 +434,14 @@
     "medium_count": 0,
     "high_findings": [],
     "medium_findings": [],
-    "scanned_files": 112,
-    "scanned_bytes": 939295,
+    "scanned_files": 114,
+    "scanned_bytes": 953594,
     "scan_truncated": false
   },
-  "local_content_hash": "18126ae75099ef4ae5a538c2fcee5ba16da2832e29210649d4c7271767bf62fa",
+  "local_content_hash": "421e09dc738719a7550cd8c0b0ec555b772f64044f000a2074efffb92d43701b",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

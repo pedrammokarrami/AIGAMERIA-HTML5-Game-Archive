@@ -32,7 +32,7 @@
   "upstream_language": "C",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:35:12.698Z",
+  "imported_at": "2026-12-17T23:03:16.027Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__mame2003-plus-libretro",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -70,8 +70,8 @@
   "catalog_notes": "Lightweight MAME-derived arcade core; practical alternative to importing the huge full MAME repository.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -299,12 +299,6 @@
             "line": 288,
             "pattern": "readPixels",
             "excerpt": "SYM(ReadPixels),"
-          },
-          {
-            "path": "src/libretro-common/include/formats/rwav.h",
-            "line": 235,
-            "pattern": "av_frame",
-            "excerpt": "* rwav_frame_extent:"
           }
         ]
       },
@@ -323,12 +317,6 @@
             "line": 168,
             "pattern": "screenshot",
             "excerpt": "void artwork_override_screenshot_params(struct mame_bitmap **bitmap, struct rectangle *rect, UINT32 *rgb_components);"
-          },
-          {
-            "path": "src/drivers/argus.c",
-            "line": 11,
-            "pattern": "screenshot",
-            "excerpt": "- Suzuki2go for screenshots of Argus and Valtric."
           }
         ]
       },
@@ -347,12 +335,6 @@
             "line": 1652,
             "pattern": "ffmpeg",
             "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
-          },
-          {
-            "path": "src/vidhrdw/gottlieb_vidhrdw.c",
-            "line": 91,
-            "pattern": "video_output",
-            "excerpt": "WRITE8_HANDLER( gottlieb_video_outputs_w )"
           }
         ]
       },
@@ -401,12 +383,6 @@
             "line": 2671,
             "pattern": "keyboard",
             "excerpt": "\"This game uses a musical 'keyboard' and Turntable. The keyboard is actually 5 trivia buttons rotated 90 degrees, arranged like a section of a piano.    This game has a 6th button next to the start buttons on the control"
-          },
-          {
-            "path": "src/cpu/tms34010/34010gfx.c",
-            "line": 13,
-            "pattern": "keyboard",
-            "excerpt": "#define LOGGFX(x) do { if (keyboard_pressed(KEYCODE_L)) logerror x ; } while (0)"
           }
         ]
       },
@@ -425,12 +401,6 @@
             "line": 1063,
             "pattern": "read_memory",
             "excerpt": "return m68k_read_memory_8(ADDRESS_68K(address));"
-          },
-          {
-            "path": "src/cpu/m68000/m68kmame.h",
-            "line": 58,
-            "pattern": "read_memory",
-            "excerpt": "#define m68k_read_memory_8(address)          (*m68k_memory_intf.read8)(address)"
           }
         ]
       },
@@ -449,12 +419,6 @@
             "line": 295,
             "pattern": "savestate",
             "excerpt": "} CSaveState;"
-          },
-          {
-            "path": "src/libretro-common/encodings/encoding_deflate.c",
-            "line": 3325,
-            "pattern": "savestate",
-            "excerpt": "* on a savestate-like corpus)."
           }
         ]
       },
@@ -473,12 +437,6 @@
             "line": 1079,
             "pattern": "save_state",
             "excerpt": "static void m37710_save_state(void)"
-          },
-          {
-            "path": "src/cpu/tms34010/tms34010.c",
-            "line": 138,
-            "pattern": "state_size",
-            "excerpt": "#define TMS34010_STATE_SIZE\t\t(offsetof(tms34010_regs, IOregs) + 32 * sizeof(UINT16))"
           }
         ]
       },
@@ -497,12 +455,6 @@
             "line": 2605,
             "pattern": "replay",
             "excerpt": "PORT_DIPNAME( 0x60, 0x20, \"Replay\" )"
-          },
-          {
-            "path": "src/drivers/beathead.c",
-            "line": 508,
-            "pattern": "movie",
-            "excerpt": "static data32_t *movie_speedup_data;"
           }
         ]
       },
@@ -526,12 +478,6 @@
             "line": 1783,
             "pattern": "debugger",
             "excerpt": "**\tDEBUGGER DEFINITIONS"
-          },
-          {
-            "path": "src/cpu/asap/asap.c",
-            "line": 599,
-            "pattern": "debugger",
-            "excerpt": "**\tDEBUGGER DEFINITIONS"
           }
         ]
       },
@@ -550,12 +496,6 @@
             "line": 8,
             "pattern": "multiplayer",
             "excerpt": "/* By default we assume that multiplayer games use the same button names for the different"
-          },
-          {
-            "path": "src/drivers/gstriker.c",
-            "line": 389,
-            "pattern": "coop",
-            "excerpt": "PORT_DIPNAME( 0x0010, 0x0000, \"2 Players VS CPU Game\" )\t\t/* \"Cooperation Coin\"*/"
           }
         ]
       },
@@ -574,12 +514,6 @@
             "line": 97,
             "pattern": "EMSCRIPTEN",
             "excerpt": "* every Clang build, which is every Apple, Android NDK, Emscripten and"
-          },
-          {
-            "path": "src/libretro-common/features/features_cpu.c",
-            "line": 181,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "#ifdef __EMSCRIPTEN__"
           }
         ]
       },
@@ -598,12 +532,6 @@
             "line": 11,
             "pattern": "android",
             "excerpt": "COREFLAGS := $(DEFS) $(COREDEFINES) $(CPUDEFS) $(SOUNDDEFS) $(ASMDEFS) $(DBGDEFS) -ffast-math -funroll-loops -DANDROID -DHAVE_ZLIB -DHAVE_COMPRESSION $(INCFLAGS)"
-          },
-          {
-            "path": "src/lib/sljit/sljitConfigInternal.h",
-            "line": 328,
-            "pattern": "android",
-            "excerpt": "#elif defined __ANDROID__"
           }
         ]
       },
@@ -622,12 +550,6 @@
             "line": 320,
             "pattern": "MSVC",
             "excerpt": "otherwise (MSVC before 2013, strict C89 builds)."
-          },
-          {
-            "path": "src/drivers/jrcrypt.c",
-            "line": 29,
-            "pattern": "_WIN32",
-            "excerpt": "#ifndef _WIN32"
           }
         ]
       },
@@ -644,12 +566,6 @@
           {
             "path": "src/cpu/adsp2100/2100dasm.c",
             "line": 334,
-            "pattern": "X11",
-            "excerpt": "case 0x11:"
-          },
-          {
-            "path": "src/cpu/adsp2100/adsp2100.c",
-            "line": 1166,
             "pattern": "X11",
             "excerpt": "case 0x11:"
           }
@@ -670,12 +586,6 @@
             "line": 869,
             "pattern": "darwin",
             "excerpt": "DRIVER( darwin )\t/* (c) 1986 Data East Corporation (Japan) */"
-          },
-          {
-            "path": "src/drivers/brkthru.c",
-            "line": 74,
-            "pattern": "darwin",
-            "excerpt": "WRITE8_HANDLER( darwin_0803_w )"
           }
         ]
       },
@@ -694,12 +604,6 @@
             "line": 94,
             "pattern": "ios",
             "excerpt": "extern const struct bin2cFILE viostorm_bootstrap;"
-          },
-          {
-            "path": "src/common.c",
-            "line": 165,
-            "pattern": "ios",
-            "excerpt": "/* system BIOS */"
           }
         ]
       },
@@ -718,12 +622,6 @@
             "line": 1005,
             "pattern": "plugin",
             "excerpt": "/* Gradiation Gift Ver 2.0   99. 6.15 plugin sound board */"
-          },
-          {
-            "path": "src/libretro-common/audio/dsp_filter.c",
-            "line": 242,
-            "pattern": "plugin",
-            "excerpt": "/* Accept any supported ABI version. v1 plugins are float-only; v2 adds"
           }
         ]
       },
@@ -742,12 +640,6 @@
             "line": 985,
             "pattern": "headless",
             "excerpt": "* (headless machines, containers, any process that never calls"
-          },
-          {
-            "path": "src/libretro-common/include/vulkan/vulkan_symbol_wrapper.h",
-            "line": 792,
-            "pattern": "headless",
-            "excerpt": "#ifdef VK_EXT_headless_surface"
           }
         ]
       },
@@ -766,12 +658,6 @@
             "line": 52,
             "pattern": "bot",
             "excerpt": "position   = [left],[top],[right],[bottom]"
-          },
-          {
-            "path": "src/artwork.h",
-            "line": 42,
-            "pattern": "bot",
-            "excerpt": "The arguments are coordinates of the top left and bottom right."
           }
         ]
       }
@@ -795,6 +681,9 @@
     "scan_truncated": true
   },
   "local_content_hash": "6ea61aa9b236d7167e76b52223d1d0c6ecec82325953a5cbdb5de92a9698dfbc",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

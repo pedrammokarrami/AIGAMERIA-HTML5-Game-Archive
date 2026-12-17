@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "monomod-monomod",
+  "title": "MonoMod",
+  "category": "modding",
+  "subcategory": "patches",
+  "kind": "runtime_patching_framework",
+  "platforms": [
+    "C#",
+    ".NET",
+    "Unity"
+  ],
+  "execution_targets": [
+    "Runtime patching"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/MonoMod/MonoMod",
+  "repository_owner": "MonoMod",
+  "repository_name": "MonoMod",
+  "repository_full_name": "MonoMod/MonoMod",
+  "original_repository_input": "MonoMod/MonoMod",
+  "upstream_default_branch": "reorganize",
+  "upstream_commit_sha": "024979e3630a316ffd9711ec0790398363c6ac89",
+  "upstream_commit_url": "https://github.com/MonoMod/MonoMod/commit/024979e3630a316ffd9711ec0790398363c6ac89",
+  "upstream_version": "reorganize@024979e3630a",
+  "upstream_description": "C# modding swiss army knife, powered by cecil.",
+  "upstream_stars": 1007,
+  "upstream_forks": 159,
+  "upstream_pushed_at": "2026-12-13T19:03:55Z",
+  "upstream_size_kb": 15426,
+  "upstream_language": "C#",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:57:03.903Z",
+  "local_directory": "source-vault/modding/patches/MonoMod__MonoMod",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "6 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "MIT",
+    "spdx_identifier": "MIT",
+    "name": "MIT License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "6 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "General-purpose runtime patching framework for .NET.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 496,
+    "directory_count": 73,
+    "total_bytes": 4431735,
+    "source_file_count": 346,
+    "source_bytes": 2902314,
+    "license_files": [
+      "LICENSE"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [
+      ".github/.github.csproj",
+      "build/extract-corjit-vtable/extract-corjit-vtable.csproj",
+      "build/gen-test-matrix/gen-test-matrix.csproj",
+      "build/setup-mono/setup-mono.csproj",
+      "docfx/docfx.csproj",
+      "docs/docs.csproj",
+      "src/Common/Common.csproj",
+      "src/MonoMod.Core/MonoMod.Core.csproj",
+      "src/MonoMod.DebugIL/MonoMod.DebugIL.csproj",
+      "src/MonoMod.FrameworkTests/MonoMod.FrameworkTests.csproj",
+      "src/MonoMod.Patcher/MonoMod.Patcher.csproj",
+      "src/MonoMod.RuntimeDetour.HookGen/MonoMod.RuntimeDetour.HookGen.csproj",
+      "src/MonoMod.RuntimeDetour/MonoMod.RuntimeDetour.csproj",
+      "src/MonoMod.SourceGen.Internal/MonoMod.SourceGen.Internal.csproj",
+      "src/MonoMod.UnitTest/MonoMod.UnitTest.csproj",
+      "src/MonoMod.Utils/MonoMod.Utils.csproj",
+      "tools/tools.csproj"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/bug-report---general-issue.md",
+      ".github/ISSUE_TEMPLATE/feature_request.md",
+      "README.md",
+      "docfx/api/index.md",
+      "docfx/articles/intro.md",
+      "docfx/index.md",
+      "docs/Core/Architecture.md",
+      "docs/Core/CoreCLRJitHooks.md",
+      "docs/Core/NativeExceptionHandler.md",
+      "docs/Core/RuntimeAsync.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/build.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/containers.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/issue_agent.yml",
+      ".github/workflows/make_release.yml",
+      ".github/workflows/run-mono-tests.ps1",
+      ".github/workflows/run-with-dumps.ps1",
+      ".github/workflows/test.yml",
+      ".github/workflows/test_matrix_1.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".json": 23,
+      "(no extension)": 9,
+      ".csproj": 17,
+      ".yml": 20,
+      ".md": 29,
+      ".yaml": 1,
+      ".py": 1,
+      ".ps1": 4,
+      ".props": 15,
+      ".rsp": 1,
+      ".targets": 13,
+      ".slnx": 1,
+      ".snk": 1,
+      "._": 1,
+      ".dockerfile": 3,
+      ".dockerfile-disabled": 1,
+      ".cs": 323,
+      ".png": 3,
+      ".config": 1,
+      ".xml": 3,
+      ".i": 1,
+      ".s": 6,
+      ".sh": 1,
+      ".c": 1,
+      ".cpp": 2,
+      ".inc": 3,
+      ".asm": 7,
+      ".patch": 2,
+      ".txt": 2,
+      ".js": 1
+    },
+    "top_level_entries": [
+      ".config",
+      ".editorconfig",
+      ".git-blame-ignore-revs",
+      ".github",
+      ".gitignore",
+      ".vscode",
+      "Directory.Build.props",
+      "Directory.Build.rsp",
+      "Directory.Build.targets",
+      "LICENSE",
+      "MonoMod.slnx",
+      "MonoMod.snk",
+      "README.md",
+      "artifacts",
+      "build",
+      "docfx",
+      "docs",
+      "global.json",
+      "icon.png",
+      "nuget.config",
+      "src",
+      "tools"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 6,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 158841,
+    "removed_files_examples": [
+      {
+        "path": "src/MonoMod.UnitTest/lib/0Harmony.dll",
+        "bytes": 113152,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/MonoMod.Core/Platforms/Architectures/x86_64/exhelper_linux_x86_64.so",
+        "bytes": 21192,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "src/MonoMod.Core/Platforms/Architectures/x86_64/exhelper_macos_x86_64.dylib",
+        "bytes": 12888,
+        "reason": "blocked_asset_extension:.dylib"
+      },
+      {
+        "path": "src/MonoMod.Core/Platforms/Architectures/x86_64/libSystem.dylib",
+        "bytes": 4112,
+        "reason": "blocked_asset_extension:.dylib"
+      },
+      {
+        "path": "src/MonoMod.Core/Platforms/Architectures/x86/stubs_x86.map",
+        "bytes": 3770,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "src/MonoMod.Core/Platforms/Architectures/x86_64/stubs_x86_64.map",
+        "bytes": 3727,
+        "reason": "blocked_asset_extension:.map"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 50,
+    "present_count": 11,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "memory_inspection",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": false,
+        "evidence": []
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/windbg-memlog.js",
+            "line": 86,
+            "pattern": "readMemory",
+            "excerpt": "var memlogMaxLen = host.memory.readMemoryValues(memlogPtr.add(8), 1, 8)[0];"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/MonoMod.Utils/Logs/DebugLog.cs",
+            "line": 124,
+            "pattern": "replay",
+            "excerpt": "if (replayQueue is null && !IsFinalizing)"
+          },
+          {
+            "path": "src/MonoMod.Utils/_/Switches.cs",
+            "line": 141,
+            "pattern": "replay",
+            "excerpt": "/// Integer. Sets the length of the logger's replay queue, in log messages. If the value is zero (the default), the"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/lldb/run_with_dumps.py",
+            "line": 33,
+            "pattern": "debugger",
+            "excerpt": "# never returns), so a wedged debugger can never hang the job."
+          },
+          {
+            "path": "src/MonoMod.Core/Interop/CoreCLR.V110.cs",
+            "line": 628,
+            "pattern": "debugger",
+            "excerpt": "// These are set only for MethodDescs but every time we want to use the debugger"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/MonoMod.Core/Platforms/PlatformTripleDetourFactory.cs",
+            "line": 565,
+            "pattern": "coop",
+            "excerpt": "Justification = \"We don't want to bubble exceptions out of here, since we're running cooperatively with other handlers\")]"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/MonoMod.Core/Interop/CoreCLR.Defines.cs",
+            "line": 36,
+            "pattern": "android",
+            "excerpt": "// ARM, RISCV64 and LOONGARCH64 (except Android), and always on iOS, tvOS, Mac Catalyst and WASM. PlatformDetection"
+          },
+          {
+            "path": "src/MonoMod.Core/Platforms/PlatformTriple.cs",
+            "line": 89,
+            "pattern": "android",
+            "excerpt": "OSKind.Android => throw new NotImplementedException(),"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build/gen-test-matrix/Models/OS.cs",
+            "line": 43,
+            "pattern": "WIN32",
+            "excerpt": "new() { RidName = \"x86\", UnityName = \"win32\" },"
+          },
+          {
+            "path": "src/MonoMod.Core/Interop/Attributes/CppStructAttribute.cs",
+            "line": 31,
+            "pattern": "MSVC",
+            "excerpt": "/// Base class subobjects are laid out as the first member, as MSVC does. The Itanium ABI may place derived members in"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/run-with-dumps.ps1",
+            "line": 32,
+            "pattern": "linux",
+            "excerpt": "elseif ($IsLinux -or $IsMacOS)"
+          },
+          {
+            "path": "build/gen-test-matrix/Models/Dotnet.cs",
+            "line": 49,
+            "pattern": "linux",
+            "excerpt": "RIDs = [\"win-x86\", \"win-x64\", \"linux-x64\", \"osx-x64\"]"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/lldb/run_with_dumps.py",
+            "line": 11,
+            "pattern": "macOS",
+            "excerpt": "debugserver on macOS cannot follow forks. LLDB exits with the target's exit code, 128+signo"
+          },
+          {
+            "path": ".github/workflows/run-with-dumps.ps1",
+            "line": 32,
+            "pattern": "macOS",
+            "excerpt": "elseif ($IsLinux -or $IsMacOS)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/MonoMod.Core/Interop/CoreCLR.Defines.cs",
+            "line": 36,
+            "pattern": "ios",
+            "excerpt": "// ARM, RISCV64 and LOONGARCH64 (except Android), and always on iOS, tvOS, Mac Catalyst and WASM. PlatformDetection"
+          },
+          {
+            "path": "src/MonoMod.Core/Interop/CoreCLR.V110.cs",
+            "line": 601,
+            "pattern": "ios",
+            "excerpt": "// enum_flag3_HasPrecode implies that enum_flag3_HasStableEntryPoint is set in non-portable entrypoint scenarios."
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/lldb/run_with_dumps.py",
+            "line": 113,
+            "pattern": "plugin",
+            "excerpt": "cmd(\"settings set platform.plugin.darwin.ignored-exceptions EXC_BAD_ACCESS|EXC_BAD_INSTRUCTION|EXC_ARITHMETIC\")"
+          },
+          {
+            "path": "src/MonoMod.UnitTest/RuntimeDetour/NativeDetourTest.cs",
+            "line": 115,
+            "pattern": "dlopen",
+            "excerpt": "/* dl's dlopen doesn't follow ld, meaning that we need to..."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/MonoMod.Core/ICoreDetourBase.cs",
+            "line": 6,
+            "pattern": "bot",
+            "excerpt": "/// A single detour. This is the base type of both <see cref=\"ICoreDetour\"/> and <see cref=\"ICoreNativeDetour\"/>."
+          },
+          {
+            "path": "src/MonoMod.Core/Interop/CoreCLR.V110.cs",
+            "line": 419,
+            "pattern": "bot",
+            "excerpt": "// for both shared and unshared code (see InstantiatedMethodDesc)"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 346,
+    "scanned_bytes": 2902314,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 395,
+    "scanned_bytes": 3708143,
+    "scan_truncated": false
+  },
+  "local_content_hash": "e3f09068e0805d559b6717d6e5bf0eba98227ce338b8b5e4742b9c8030138106",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

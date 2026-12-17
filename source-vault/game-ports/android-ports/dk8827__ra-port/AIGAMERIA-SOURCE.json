@@ -1,0 +1,511 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "dk8827-ra-port",
+  "title": "ra-port (Red Alert native port)",
+  "category": "game-ports",
+  "subcategory": "android-ports",
+  "kind": "game_source_port",
+  "platforms": [
+    "Android",
+    "iOS",
+    "Linux",
+    "macOS"
+  ],
+  "execution_targets": [
+    "Native",
+    "SDL2",
+    "Touch controls"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/dk8827/ra-port",
+  "repository_owner": "dk8827",
+  "repository_name": "ra-port",
+  "repository_full_name": "dk8827/ra-port",
+  "original_repository_input": "dk8827/ra-port",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "9495a0865b7290a92d6592ac479dffb89667d14c",
+  "upstream_commit_url": "https://github.com/dk8827/ra-port/commit/9495a0865b7290a92d6592ac479dffb89667d14c",
+  "upstream_version": "main@9495a0865b72",
+  "upstream_description": "Unofficial working port of Command & Conquer: Red Alert running natively on iOS, Android, Linux and macOS. SDL2 video/audio/input. No game assets included.",
+  "upstream_stars": 255,
+  "upstream_forks": 32,
+  "upstream_pushed_at": "2026-10-31T16:56:07Z",
+  "upstream_size_kb": 4006,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:58:47.219Z",
+  "local_directory": "source-vault/game-ports/android-ports/dk8827__ra-port",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.md",
+      "NOTICE.md"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Unofficial native port of Command & Conquer: Red Alert for iOS, Android, Linux and macOS. No game assets included; BYO game files.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 946,
+    "directory_count": 79,
+    "total_bytes": 13813393,
+    "source_file_count": 871,
+    "source_bytes": 12186408,
+    "license_files": [
+      "LICENSE.md",
+      "NOTICE.md"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "android/app/CMakeLists.txt",
+      "android/app/build.gradle.kts",
+      "android/build.gradle.kts",
+      "ios/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "WIN32LIB/KEYBOARD/TEST/KEYBOARD.H",
+      "tests/aspect_viewport_test.cpp",
+      "tests/audio_shim_test.cpp",
+      "tests/combat_rng_test.cpp",
+      "tests/connection_test.cpp",
+      "tests/coord_cell_test.cpp",
+      "tests/cps_uncompress_test.cpp",
+      "tests/ddraw_shim_test.cpp",
+      "tests/dos_compat_test.cpp",
+      "tests/fixed_endian_test.cpp"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "LICENSE.md",
+      "NOTICE.md",
+      "README.md",
+      "docs/images/ra-port-macos-window.png"
+    ],
+    "ci_markers": [
+      ".github/workflows/android-build.yml",
+      ".github/workflows/linux-build.yml",
+      ".github/workflows/macos-build.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 3,
+      "(no extension)": 1,
+      ".txt": 3,
+      ".cpp": 288,
+      ".h": 559,
+      ".md": 3,
+      ".m": 1,
+      ".inc": 60,
+      ".kts": 3,
+      ".xml": 2,
+      ".java": 1,
+      ".properties": 1,
+      ".cmake": 2,
+      ".png": 2,
+      ".json": 2,
+      ".in": 1,
+      ".py": 2,
+      ".sh": 12
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      "CMakeLists.txt",
+      "CODE",
+      "LICENSE.md",
+      "NOTICE.md",
+      "PORT",
+      "README.md",
+      "VQ",
+      "WIN32LIB",
+      "WINVQ",
+      "WWFLAT32",
+      "android",
+      "cmake",
+      "docs",
+      "ios",
+      "scripts",
+      "tests"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 64,
+    "present_count": 14,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "input_injection",
+      "keyboard_mouse_api",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "scripts/smoke_linux_menu.sh",
+            "line": 7,
+            "pattern": "screenshot",
+            "excerpt": "SCREENSHOT=\"\""
+          },
+          {
+            "path": "scripts/smoke_mac_menu.sh",
+            "line": 7,
+            "pattern": "screenshot",
+            "excerpt": "SCREENSHOT=\"\""
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tests/mobile_zoom_input_test.cpp",
+            "line": 17,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "assert(SDL_PushEvent(&event) == 1);"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/AIRCRAFT.CPP",
+            "line": 2049,
+            "pattern": "mouse",
+            "excerpt": "*          object   -- The object over which the mouse was clicked.                           *"
+          },
+          {
+            "path": "CODE/BAR.CPP",
+            "line": 146,
+            "pattern": "mouse",
+            "excerpt": "Hide_Mouse();"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/AUDIO.CPP",
+            "line": 112,
+            "pattern": "movie",
+            "excerpt": "{\"RADARDN1\",\t10,\tIN_NOVAR},\t//\tVOC_RADAR_OFF\t\tB movie power down effect."
+          },
+          {
+            "path": "CODE/CCINI.CPP",
+            "line": 874,
+            "pattern": "movie",
+            "excerpt": "* CCINIClass::Get_VQType -- Fetch the VQ movie identifier from the INI database.              *"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/CONQUER.CPP",
+            "line": 2330,
+            "pattern": "debugger",
+            "excerpt": "Map.Validate();\t\t// give debugger a chance to catch it"
+          },
+          {
+            "path": "CODE/EXTERNS.H",
+            "line": 422,
+            "pattern": "debugger",
+            "excerpt": "extern bool InDebugger;\t\t\t\t\t\t\t//Are we being run from a debugger"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/BUILDING.CPP",
+            "line": 42,
+            "pattern": "coop",
+            "excerpt": "*    various cooperative ventures between buildings and units. This might include such        *"
+          },
+          {
+            "path": "CODE/BUILDING.H",
+            "line": 156,
+            "pattern": "multiplayer",
+            "excerpt": "** For multiplayer games, this keeps track of the last house to damage"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/INIT.CPP",
+            "line": 2817,
+            "pattern": "android",
+            "excerpt": "#if defined(__ANDROID__)"
+          },
+          {
+            "path": "PORT/ANDROID/src/android_main.cpp",
+            "line": 28,
+            "pattern": "android",
+            "excerpt": "char const *internal_path = SDL_AndroidGetInternalStoragePath();"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/CCDDE.H",
+            "line": 11,
+            "pattern": "WIN32",
+            "excerpt": "#ifdef WIN32"
+          },
+          {
+            "path": "CODE/CCFILE.CPP",
+            "line": 640,
+            "pattern": "WIN32",
+            "excerpt": "#ifdef WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 31,
+            "pattern": "linux",
+            "excerpt": "add_executable(redalert_linux"
+          },
+          {
+            "path": "CODE/BLOWFISH.CPP",
+            "line": 436,
+            "pattern": "X11",
+            "excerpt": "0x55CA396AU,0x2AAB10B6U,0xB4CC5C34U,0x1141E8CEU,0xA15486AFU,0x7C72E993U,0xB3EE1411U,0x636FBC2AU,"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 49,
+            "pattern": "macOS",
+            "excerpt": "message(FATAL_ERROR \"The desktop CMake target currently supports macOS and Linux only.\")"
+          },
+          {
+            "path": "CODE/2KEYFRAM.CPP",
+            "line": 7,
+            "pattern": "macOS",
+            "excerpt": "* Modified for the macOS port, 2026."
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/CONQUER.H",
+            "line": 233,
+            "pattern": "ios",
+            "excerpt": "#define TXT_SCENARIOS            \t222\t// Sc�narios"
+          },
+          {
+            "path": "CODE/EXPAND.CPP",
+            "line": 367,
+            "pattern": "ios",
+            "excerpt": "**\tAdd in all the expansion scenarios."
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/IPX95.CPP",
+            "line": 77,
+            "pattern": "LoadLibrary",
+            "excerpt": "IpxDllInstance = LoadLibrary ( \"THIPX32.DLL\" );"
+          },
+          {
+            "path": "PORT/MAC/include/windows.h",
+            "line": 1029,
+            "pattern": "LoadLibrary",
+            "excerpt": "static inline HMODULE LoadLibrary(LPCSTR) { return 0; }"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/WOLAPI/WOLAPI.H",
+            "line": 24,
+            "pattern": "no_window",
+            "excerpt": "#ifndef COM_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CODE/ABSTRACT.H",
+            "line": 84,
+            "pattern": "bot",
+            "excerpt": "**\tCoordinate inquiry functions. These are used for both display and"
+          },
+          {
+            "path": "CODE/AIRCRAFT.CPP",
+            "line": 219,
+            "pattern": "bot",
+            "excerpt": "**\tHack it so that aircraft that are both passenger and cargo carrying"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 871,
+    "scanned_bytes": 11611722,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 879,
+    "scanned_bytes": 11122834,
+    "scan_truncated": false
+  },
+  "local_content_hash": "209e3e6b7688207720e74921b907eeb74e9e32fab3498b8f06e1e6c0f1a41c44",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

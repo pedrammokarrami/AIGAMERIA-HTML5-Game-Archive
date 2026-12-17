@@ -31,7 +31,7 @@
   "upstream_language": "C",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:48.168Z",
+  "imported_at": "2026-12-17T23:01:25.840Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__beetle-psx-libretro",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -71,8 +71,8 @@
   "catalog_notes": "Mednafen PSX port for libretro. User must supply BIOS/disc files.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -292,12 +292,6 @@
             "line": 288,
             "pattern": "readPixels",
             "excerpt": "SYM(ReadPixels),"
-          },
-          {
-            "path": "libretro-common/include/formats/rchd.h",
-            "line": 635,
-            "pattern": "av_frame",
-            "excerpt": "* rchd_av_frame_t:"
           }
         ]
       },
@@ -316,12 +310,6 @@
             "line": 3275,
             "pattern": "screenshot",
             "excerpt": "* policy number - a 320 MiB screenshot or scan is a real file, not a"
-          },
-          {
-            "path": "libretro-common/formats/png/rpng_encode.c",
-            "line": 318,
-            "pattern": "screenshot",
-            "excerpt": "/* The raw-framebuffer screenshot path - a core's own XRGB8888 or RGB565"
           }
         ]
       },
@@ -358,12 +346,6 @@
             "line": 136,
             "pattern": "retro_set_controller_port_device",
             "excerpt": "* @see retro_set_controller_port_device"
-          },
-          {
-            "path": "tools/allocwatch/report.py",
-            "line": 13,
-            "pattern": "retro_set_controller_port_device",
-            "excerpt": "r'retro_set_controller_port_device|retro_cheat_set|retro_cheat_reset|'"
           }
         ]
       },
@@ -382,12 +364,6 @@
             "line": 213,
             "pattern": "gamepad",
             "excerpt": "* Cores that emulate gamepads should use \\c RETRO_DEVICE_JOYPAD or \\c RETRO_DEVICE_ANALOG,"
-          },
-          {
-            "path": "mednafen/psx/frontio.c",
-            "line": 46,
-            "pattern": "gamepad",
-            "excerpt": "static InputDevice *Device_Gamepad_Create(void);"
           }
         ]
       },
@@ -406,12 +382,6 @@
             "line": 14,
             "pattern": "mouse",
             "excerpt": "#define RETRO_DEVICE_PS_MOUSE              RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_MOUSE, 0)"
-          },
-          {
-            "path": "input_compatibility.c",
-            "line": 23,
-            "pattern": "mouse",
-            "excerpt": "{ RETRO_DEVICE_PS_MOUSE,               BEETLE_DB_CTRL_MOUSE },"
           }
         ]
       },
@@ -430,12 +400,6 @@
             "line": 220,
             "pattern": "readMemory",
             "excerpt": "uint8_t  fudge;      /* a load's, as ReadMemory times it */"
-          },
-          {
-            "path": "mednafen/psx/cpu_run.h",
-            "line": 39,
-            "pattern": "readMemory",
-            "excerpt": "#define CPU_READ_u8(a)  (CPU_FREE_READ((a), 1), ReadMemory_u8(&timestamp, (a)))"
           }
         ]
       },
@@ -454,12 +418,6 @@
             "line": 3325,
             "pattern": "savestate",
             "excerpt": "* on a savestate-like corpus)."
-          },
-          {
-            "path": "libretro-common/encodings/encoding_rzstd.c",
-            "line": 3617,
-            "pattern": "savestate",
-            "excerpt": "* the replay checkpoints and the savestate writer run on the frame's"
           }
         ]
       },
@@ -478,12 +436,6 @@
             "line": 203,
             "pattern": "savestate",
             "excerpt": "*  serialized into a savestate - so no state-format compatibility is"
-          },
-          {
-            "path": "libretro-common/encodings/encoding_deflate.c",
-            "line": 3325,
-            "pattern": "savestate",
-            "excerpt": "* on a savestate-like corpus)."
           }
         ]
       },
@@ -502,12 +454,6 @@
             "line": 28,
             "pattern": "replay",
             "excerpt": "* geometry, for the read cursor, and in one case replayed the bitstream"
-          },
-          {
-            "path": "libretro-common/formats/image_transfer.c",
-            "line": 1752,
-            "pattern": "movie",
-            "excerpt": "return rmp4_video_stream_seek_movie_begin_ns((rmp4_video_stream_t*)stream,"
           }
         ]
       },
@@ -531,12 +477,6 @@
             "line": 176,
             "pattern": "debugger",
             "excerpt": "* Labels the calling thread for debuggers, crash dumps and system"
-          },
-          {
-            "path": "libretro.c",
-            "line": 4827,
-            "pattern": "debugger",
-            "excerpt": "ForceEventUpdates(0); // FIXME to work with debugger step mode."
           }
         ]
       },
@@ -555,12 +495,6 @@
             "line": 457,
             "pattern": "rollback",
             "excerpt": "* rollback that is right in one case and wrong in the other is worse"
-          },
-          {
-            "path": "libretro-common/include/formats/rflac.h",
-            "line": 164,
-            "pattern": "rollback",
-            "excerpt": "* rflac_process keeps its usual input, one-coded-frame work and rollback"
           }
         ]
       },
@@ -579,12 +513,6 @@
             "line": 84,
             "pattern": "EMSCRIPTEN",
             "excerpt": "* every Clang build, which is every Apple, Android NDK, Emscripten and"
-          },
-          {
-            "path": "libretro-common/features/features_cpu.c",
-            "line": 178,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "#ifdef __EMSCRIPTEN__"
           }
         ]
       },
@@ -603,12 +531,6 @@
             "line": 54,
             "pattern": "android",
             "excerpt": "#elif defined(__ANDROID__) && defined(__ARM_ARCH) && __ARM_ARCH < 7"
-          },
-          {
-            "path": "include/vulkan/vulkan.h",
-            "line": 23,
-            "pattern": "android",
-            "excerpt": "#ifdef VK_USE_PLATFORM_ANDROID_KHR"
           }
         ]
       },
@@ -627,12 +549,6 @@
             "line": 32,
             "pattern": "_WIN32",
             "excerpt": "#  if __WORDSIZE == 64 && _WIN32\\n\\"
-          },
-          {
-            "path": "deps/lightning/check/lightning.c",
-            "line": 2811,
-            "pattern": "_WIN32",
-            "excerpt": "#if _WIN32"
           }
         ]
       },
@@ -651,12 +567,6 @@
             "line": 2,
             "pattern": "pthread",
             "excerpt": "#include <pthread.h>"
-          },
-          {
-            "path": "deps/lightning/check/ccall.c",
-            "line": 815,
-            "pattern": "X11",
-            "excerpt": "#define calx11(X,T)\tcalx10(X,T)\t\tcal##X##n(T,11)"
           }
         ]
       },
@@ -673,12 +583,6 @@
           {
             "path": "deps/lightning/check/riprel.c",
             "line": 53,
-            "pattern": "__APPLE__",
-            "excerpt": "#if !(__OpenBSD__ || __APPLE__)"
-          },
-          {
-            "path": "deps/lightning/check/setcode.c",
-            "line": 41,
             "pattern": "__APPLE__",
             "excerpt": "#if !(__OpenBSD__ || __APPLE__)"
           }
@@ -699,12 +603,6 @@
             "line": 95,
             "pattern": "ios",
             "excerpt": "* that we track here; skip BIOS and other maps. */"
-          },
-          {
-            "path": "deps/lightrec/disassembler.c",
-            "line": 43,
-            "pattern": "ios",
-            "excerpt": "[OP_META_BIOS]\t\t= \"bios    \","
           }
         ]
       },
@@ -723,12 +621,6 @@
             "line": 70,
             "pattern": "plugin",
             "excerpt": "#include <IOKit/IOCFPlugIn.h>"
-          },
-          {
-            "path": "libretro-common/include/vfs/vfs.h",
-            "line": 261,
-            "pattern": "plugin",
-            "excerpt": "void *iokit_plugin;   /* IOCFPlugInInterface ** */"
           }
         ]
       },
@@ -747,12 +639,6 @@
             "line": 2,
             "pattern": "headless",
             "excerpt": "# Hardware color lanes for the OpenGL renderer, run headless through glhost"
-          },
-          {
-            "path": "tools/glhost/copy_lanes.sh",
-            "line": 46,
-            "pattern": "headless",
-            "excerpt": "# $1 name, $2 VKHOST_VARS. Headless Vulkan uses the v1 device callback."
           }
         ]
       },
@@ -771,12 +657,6 @@
             "line": 67,
             "pattern": "bot",
             "excerpt": "// trailing ones. (These will both be positive, as we already rejected 0"
-          },
-          {
-            "path": "deps/lightning/lib/jit_ia64-cpu.c",
-            "line": 44,
-            "pattern": "bot",
-            "excerpt": "* location. For data, modes for both big and little endian byte order are"
           }
         ]
       }
@@ -800,6 +680,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "614ac01c7867b169854ff45d4bb651b9f88bbfb5ef08b1cb9e0cf45b279364cc",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

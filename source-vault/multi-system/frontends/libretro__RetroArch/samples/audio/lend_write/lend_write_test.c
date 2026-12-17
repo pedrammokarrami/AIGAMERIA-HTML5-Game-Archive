@@ -1,0 +1,750 @@
+/* The driver lend pair end to end: with write_begin/write_end on the
+ * driver, the pipeline - threaded, or inline on the core's thread -
+ * produces the resampler's output and
+ * the format conversion inside the driver's own buffer and publishes
+ * it, and write() is never called; the published stream is compared
+ * bit for bit against the same input through the same driver with the
+ * pair removed, so the lend changes where the bytes are produced and
+ * nothing about the bytes.  A driver that cuts the span short is fed
+ * the same input and must fall back to write() with the stream intact,
+ * and every begin must be balanced by an end. The same holds for a
+ * wider device, whose frames the upmix produces in the lent span, and
+ * for Headphone Virtual Surround, whose binaural render does. */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "../../../audio/audio_driver.c"
+
+#define FRAMES   800
+#define CAPTURE  (FRAMES * 2 + 256)
+static int16_t source_i[FRAMES * 2];
+static float source_f[FRAMES * 2];
+static bool core_float;
+static bool native_s16;
+static bool check_owned_float_bypass;
+static float game_gain = 1.0f;
+/* a core that sends its own 5.1, each channel its own signal */
+static int16_t source_51[FRAMES * 6];
+static bool    core_surround;
+/* room for a device of up to eight channels */
+static uint8_t captured[CAPTURE * 8 * sizeof(float)];
+static size_t  captured_bytes, device_bytes;
+static bool    device_float;
+static unsigned failures;
+#ifdef HAVE_PYROWAVE
+static bool pyrowave_test_active, pyrowave_test_complete;
+static size_t pyrowave_test_limit;
+static uint64_t pyrowave_test_played, pyrowave_test_epoch;
+#endif
+
+/* The scripted device: a flat capture area lent span by span. */
+static size_t  lent_at, lent_len;   /* outstanding lend */
+static bool    lending;
+static unsigned begin_calls, end_calls, write_calls;
+static size_t  span_cap;            /* 0: full spans; else cut to this */
+static size_t commit_limit;
+/* 0: a flat area; else the device is a ring of this many bytes, whose
+ * span stops where it wraps (the capture stays flat behind it) */
+static size_t  ring_bytes;
+/* ring_frames of the device's frames, plus ring_cut bytes: a ring set
+ * per case in frames, whatever the device's format */
+static size_t  ring_frames, ring_cut;
+/* the layout the device opens with, and Headphone Virtual Surround */
+static uint32_t dev_layout = AUDIO_LAYOUT_STEREO;
+static bool     virtual_surround;
+
+static uint32_t test_layout(void *data) { (void)data; return dev_layout; }
+
+static void *test_init(const char *device, unsigned rate, unsigned latency,
+      unsigned *new_rate)
+{
+   (void)device;
+   device_bytes = (size_t)latency * rate / 1000
+         * audio_layout_channels(dev_layout)
+         * (device_float ? sizeof(float) : sizeof(int16_t));
+   if (ring_frames)
+      ring_bytes = ring_frames * audio_layout_channels(dev_layout)
+            * (device_float ? sizeof(float) : sizeof(int16_t)) + ring_cut;
+   *new_rate = rate;
+   return &device_bytes;
+}
+
+static ssize_t test_write(void *data, const void *buf, size_t len)
+{
+   (void)data;
+   if (lending)
+      abort();          /* write() inside an outstanding lend */
+#ifdef HAVE_PYROWAVE
+   if (pyrowave_test_active && pyrowave_test_limit && len > pyrowave_test_limit)
+      len = pyrowave_test_limit;
+#endif
+   if (captured_bytes + len > sizeof(captured))
+      abort();
+   memcpy(captured + captured_bytes, buf, len);
+   captured_bytes += len;
+   write_calls++;
+   return len;
+}
+
+static size_t test_begin(void *data, size_t len, void **region)
+{
+   (void)data;
+   *region = NULL;
+   if (lending)
+      abort();
+   begin_calls++;
+   if (captured_bytes >= sizeof(captured))
+      return 0;
+   if (len > sizeof(captured) - captured_bytes)
+      len = sizeof(captured) - captured_bytes;
+   if (span_cap && len > span_cap)
+      len = span_cap;
+   if (ring_bytes && len > ring_bytes - captured_bytes % ring_bytes)
+      len = ring_bytes - captured_bytes % ring_bytes;
+   if (!len)
+      return 0;
+   lending = true;
+   lent_at = captured_bytes;
+   lent_len = len;
+   *region = captured + lent_at;
+   return len;
+}
+
+static ssize_t test_end(void *data, size_t len)
+{
+   (void)data;
+   if (!lending || len > lent_len)
+      abort();
+   if (core_float && !len)
+   {
+      puts("FAIL: abandoned a writable float-to-s16 span");
+      failures++;
+   }
+   lending = false;
+   end_calls++;
+   if (commit_limit && len > commit_limit)
+   {
+      memset(captured + lent_at + commit_limit, 0xab, len - commit_limit);
+      len = commit_limit;
+   }
+   captured_bytes = lent_at + len;
+   return (ssize_t)len;
+}
+
+static size_t test_avail(void *data) { (void)data; return device_bytes; }
+static size_t test_wait(void *data, size_t len)
+{ (void)data; (void)len; return device_bytes; }
+static bool test_float(void *data) { (void)data; return device_float; }
+static bool test_start(void *data, bool shutdown)
+{ (void)data; (void)shutdown; return true; }
+static void test_free(void *data) { (void)data; }
+
+static bool threaded = true;
+
+static void pause_tail_case(bool use_float)
+{
+   static audio_driver_state_t st;
+   uint8_t expected[AUDIO_PAUSE_TAIL_FRAMES * 2 * sizeof(float)];
+   size_t bytes = AUDIO_PAUSE_TAIL_FRAMES * 2 * (use_float ? sizeof(float) : sizeof(int16_t));
+   audio_driver_t driver = audio_null;
+   unsigned pass;
+   unsigned i;
+   memset(&st, 0, sizeof(st));
+   st.out_channels = 2;
+   for (i = 0; i < AUDIO_PAUSE_HIST_FRAMES; i++)
+      st.pause_hist[2 * i] = (float)(i % 128) / 128.0f;
+   st.pause_hist_fill = AUDIO_PAUSE_HIST_FRAMES;
+   if (audio_driver_pause_tail_period(&st) != 128)
+   {
+      puts("FAIL: pause fade did not select the shortest matching period");
+      failures++;
+   }
+   if (use_float)
+      AUDIO_FLAGS_SET(&st, AUDIO_FLAG_USE_FLOAT);
+   for (pass = 0; pass < (use_float ? 3u : 4u); pass++)
+   {
+      unsigned expected_begins = pass == 2 && !use_float ? 2 : (pass != 0);
+      unsigned expected_writes = !pass || (pass == 2 && use_float) || pass == 3;
+      driver.write_begin = pass ? test_begin : NULL;
+      driver.write_end = pass ? test_end : NULL;
+      driver.lend_complete = pass == 1 || pass == 2;
+      span_cap = pass == 2 ? bytes / 2 : 0;
+      commit_limit = pass == 3 ? 3 : 0;
+      st.last_out[0] = 0.5f;
+      st.last_out[1] = -0.75f;
+      captured_bytes = write_calls = begin_calls = end_calls = 0;
+      audio_driver_pause_tail(&st, &driver, true);
+      if (!pass)
+         memcpy(expected, captured, bytes);
+      if (captured_bytes != bytes || memcmp(expected, captured, bytes)
+            || write_calls != expected_writes || begin_calls != expected_begins
+            || begin_calls != end_calls)
+      {
+         puts("FAIL: stereo pause tail across full and short lends");
+         failures++;
+      }
+   }
+   commit_limit = span_cap = 0;
+   AUDIO_FLAGS_SET(&st, AUDIO_FLAG_NONBLOCK);
+   device_bytes = 0;
+   st.last_out[0] = 0.5f;
+   st.pause_mute_frames = 0;
+   captured_bytes = write_calls = begin_calls = 0;
+   audio_driver_pause_tail(&st, &driver, true);
+   if (captured_bytes || write_calls || begin_calls || st.last_out[0] != 0.0f
+         || st.pause_mute_frames != AUDIO_PAUSE_MUTE_FRAMES)
+   {
+      puts("FAIL: pause on a full nonblocking device");
+      failures++;
+   }
+   device_bytes = bytes / AUDIO_PAUSE_TAIL_FRAMES;
+   st.last_out[0] = 0.5f;
+   st.last_out[1] = 0.75f;
+   memset(captured, 0x7f, device_bytes + 1);
+   audio_driver_pause_tail(&st, &driver, true);
+   for (i = 0; i < device_bytes && !captured[i]; i++) {}
+   if (captured_bytes != device_bytes || i != device_bytes
+         || captured[device_bytes] != 0x7f)
+   {
+      puts("FAIL: single-frame pause tail ends at silence");
+      failures++;
+   }
+}
+
+static void resume_silence_case(void)
+{
+   static audio_driver_state_t st;
+   audio_driver_t driver = audio_null;
+   const size_t fb = 6 * sizeof(float);
+   size_t i;
+   st.current_audio = &driver;
+   st.context_audio_data = &device_bytes;
+   st.out_channels = 6;
+   AUDIO_FLAGS_SET(&st, AUDIO_FLAG_USE_FLOAT);
+   device_bytes = st.buffer_size = 1001 * fb;
+   driver.write_begin = test_begin;
+   driver.write_end = test_end;
+   for (i = 0; i < 3; i++)
+   {
+      size_t j;
+      memset(captured, 0x7f, device_bytes);
+      captured_bytes = write_calls = begin_calls = end_calls = 0;
+      span_cap = i == 1 ? fb - 1 : 0;
+      commit_limit = i == 2 ? 0 : 15 * fb;
+      audio_driver_resume_topup(&st);
+      for (j = 0; j < captured_bytes && !captured[j]; j++) {}
+      if (captured_bytes != 500 * fb || j != captured_bytes
+            || captured[captured_bytes] != 0x7f
+            || !end_calls || begin_calls != end_calls || (!!write_calls != (i == 1))
+            || (i == 2 && end_calls != 1))
+      {
+         puts("FAIL: six-channel resume silence");
+         failures++;
+      }
+   }
+   commit_limit = span_cap = 0;
+}
+
+static void narrow_commit_case(void)
+{
+   const float input[8] = { -1.0f, 0.1f, 0.2f, -0.3f, 0.4f, 0.5f, 0.6f, 1.0f };
+   int16_t expected[8], scratch[8] = {0}, untouched[8] = {0};
+   audio_driver_t driver = audio_null;
+   size_t pass;
+   driver.write_begin = test_begin;
+   driver.write_end = test_end;
+   driver.lend_complete = false;
+   convert_float_to_s16(expected, input, 8);
+   for (pass = 0; pass < 3; pass++)
+   {
+      ssize_t n;
+      captured_bytes = write_calls = 0;
+      memset(scratch, 0, sizeof(scratch));
+      commit_limit = pass ? 3 + pass : 0;
+      n = audio_driver_stage_write(&audio_driver_st, &driver, audio_stage_narrow,
+            input, 4, 4, (uint8_t*)scratch, false);
+      if (n != sizeof(expected) || captured_bytes != sizeof(expected)
+            || memcmp(captured, expected, sizeof(expected)) || write_calls != (pass != 0)
+            || memcmp(scratch, untouched, pass ? commit_limit & ~(size_t)1 : sizeof(scratch)))
+      {
+         puts("FAIL: narrowing across full and partial commits");
+         failures++;
+      }
+   }
+   commit_limit = 0;
+}
+
+static void run_stream(bool dev_float, bool with_lend, unsigned in_rate,
+      size_t cap, uint8_t *out, size_t *out_bytes)
+{
+   audio_driver_state_t *st = &audio_driver_st;
+   settings_t *settings     = config_get_ptr();
+   unsigned passes = 0;
+
+   device_float = dev_float;
+   span_cap     = cap;
+   audio_null.write_begin = with_lend ? test_begin : NULL;
+   audio_null.write_end   = with_lend ? test_end   : NULL;
+
+   memset(settings, 0, sizeof(*settings));
+   settings->bools.audio_enable             = true;
+   settings->bools.audio_fastpath_s16       = native_s16;
+   settings->bools.audio_sync               = true;
+   settings->bools.audio_threaded_pipeline  = threaded;
+   settings->uints.audio_output_sample_rate = 48000;
+   settings->uints.audio_latency            = 64;
+   settings->floats.slowmotion_ratio        = 1.0f;
+   strcpy(settings->arrays.audio_resampler, "sinc");
+   settings->uints.audio_resampler_quality  = RESAMPLER_QUALITY_NORMAL;
+   settings->bools.audio_headphone_virtual_surround = virtual_surround;
+
+   st->input       = in_rate;
+   st->volume_gain = game_gain;
+   audio_driver_set_core_float(core_float);
+   video_state_get_ptr()->av_info.timing.fps         = 60.0;
+   video_state_get_ptr()->av_info.timing.sample_rate = in_rate;
+   if (!audio_driver_init_internal(settings, false))
+      abort();
+   audio_driver_publish_runloop();
+   if (native_s16 && !audio_driver_mixer_use_s16(false))
+      abort();
+   st->pipe_priming = false;
+   /* the stage under test is the one running */
+   if (     st->out_channels != audio_layout_channels(dev_layout)
+         || st->virtualize != virtual_surround)
+   {
+      printf("FAIL: the device opened %u channels, virtual surround %s\n",
+            st->out_channels, st->virtualize ? "on" : "off");
+      failures++;
+   }
+
+   if (check_owned_float_bypass)
+   {
+      st->fade_in_frames = AUDIO_PAUSE_TAIL_FRAMES;
+      st->output_samples_buf[0] = 1234.0f;
+   }
+   captured_bytes = 0;
+   begin_calls = end_calls = write_calls = 0;
+   memset(captured, 0, sizeof(captured));
+   if (core_surround)
+      audio_driver_sample_batch_multi_int16(source_51, FRAMES, 6,
+            AUDIO_LAYOUT_5POINT1);
+   else if (core_float)
+      audio_driver_sample_batch_float_slot[0](source_f, FRAMES);
+   else
+      audio_driver_sample_batch(source_i, FRAMES);
+   if (threaded != st->pipe_threaded)
+   {
+      printf("FAIL: the pipeline is %s, %s asked for\n",
+            st->pipe_threaded ? "threaded" : "inline",
+            threaded ? "threaded" : "inline");
+      failures++;
+   }
+   /* Inline, the batch above was flushed as it came */
+   while (st->pipe_threaded && retro_spsc_read_avail(&st->pipe_ring))
+   {
+      if (++passes > FRAMES)
+         abort();
+      audio_driver_pipeline_consume(st);
+   }
+   if (check_owned_float_bypass && (st->fade_in_frames
+            || st->output_samples_buf[0] != 1234.0f))
+   {
+      puts("FAIL: gain and resume fade should finish in owned float input");
+      failures++;
+   }
+   if (lending)
+   {
+      printf("FAIL: a lend was left outstanding\n");
+      failures++;
+      lending = false;
+   }
+   if (begin_calls != end_calls)
+   {
+      printf("FAIL: %u begins against %u ends\n", begin_calls, end_calls);
+      failures++;
+   }
+   memcpy(out, captured, captured_bytes);
+   *out_bytes = captured_bytes;
+   audio_driver_deinit();
+}
+
+static uint8_t ref[sizeof(captured)], got[sizeof(captured)];
+
+static void compare_case(const char *what, bool dev_float, unsigned in_rate,
+      size_t cap, bool expect_writes)
+{
+   size_t ref_bytes = 0, got_bytes = 0;
+   run_stream(dev_float, false, in_rate, 0,  ref, &ref_bytes);
+   run_stream(dev_float, true,  in_rate, cap, got, &got_bytes);
+   if (     got_bytes != ref_bytes
+         || memcmp(got, ref, ref_bytes)
+         || (expect_writes ? 0 : write_calls))
+   {
+      printf("FAIL %s: bytes %u vs %u, %s, write() %u times\n",
+            what, (unsigned)got_bytes, (unsigned)ref_bytes,
+            memcmp(got, ref, ref_bytes) ? "streams differ" : "streams equal",
+            write_calls);
+      failures++;
+   }
+   else
+      printf("%s: the lent stream is the written stream, write() %u times\n",
+            what, write_calls);
+}
+
+/* Each resampler's fit() is exact: for a stream at any state, after any
+ * run, the input it names produces no more than the frames asked for,
+ * and one input frame more produces more - so a span is filled to
+ * within one frame's output, and the copy left at a wrap is that or
+ * nothing. Sinc at every quality, with and without HQ oversampling;
+ * nearest and cc made at one ratio and run at others, which takes cc
+ * from its downsampler to its upsampler mid-stream. Ratios above and
+ * below one, caps from one frame up. */
+static unsigned fit_bad, fit_checked;
+
+static void fit_backend(const char *ident, unsigned q, bool hq,
+      double made_at, const double *ratios, unsigned n_ratios)
+{
+   static float in[4096 * 2], out[8192 * 2];
+   static const unsigned caps[] = { 1, 2, 7, 25, 100, 999, 1200 };
+   unsigned r, k, c, warm;
+   for (k = 0; k < 4096 * 2; k++)
+      in[k] = (float)((int)(k % 777) - 388) / 400.0f;
+   for (r = 0; r < n_ratios; r++)
+   {
+      void *re = NULL;
+      const retro_resampler_t *backend = NULL;
+      struct resampler_data d;
+      if (!retro_resampler_realloc_hq(&re, &backend, ident,
+               (enum resampler_quality)q, made_at ? made_at : ratios[r], hq))
+         continue;
+      if (strcmp(backend->short_ident, ident))
+      {
+         printf("FAIL: asked for the %s resampler, got %s\n", ident,
+               backend->short_ident);
+         failures++;
+         backend->free(re);
+         return;
+      }
+      if (!backend->fit)
+      {
+         printf("FAIL: the %s resampler has no fit()\n", ident);
+         failures++;
+         backend->free(re);
+         return;
+      }
+      memset(&d, 0, sizeof(d));
+      d.ratio = ratios[r];
+      for (c = 0; c < sizeof(caps) / sizeof(caps[0]); c++)
+         for (warm = 0; warm < 4; warm++)
+         {
+            size_t fits, a, b;
+            /* a run of odd length first: the state is wherever it lands;
+             * none before the first fit, on the stream as made */
+            d.data_in = in; d.data_out = out;
+            d.input_frames = c || warm ? 131 + warm * 37 + c : 0;
+            if (d.input_frames)
+               backend->process(re, &d);
+            fits = backend->fit(re, d.ratio, caps[c], 800);
+            d.input_frames = fits;
+            d.output_frames = 0;
+            if (fits)
+               backend->process(re, &d);
+            a = d.output_frames;
+            d.input_frames = 1;
+            backend->process(re, &d);
+            b = a + d.output_frames;
+            fit_checked++;
+            if (a > caps[c] || (fits < 800 && b <= caps[c]))
+            {
+               if (fit_bad++ < 5)
+                  printf("FAIL fit: %s quality %u ratio %.4f cap %u: fit %u made %u, one more %u\n",
+                        ident, q, ratios[r], caps[c], (unsigned)fits,
+                        (unsigned)a, (unsigned)b);
+            }
+         }
+      backend->free(re);
+   }
+}
+
+static void fit_case(void)
+{
+   static const double ratios[] = { 1.5, 48000.0 / 44100.0, 0.98, 2.0 / 3.0, 1.0 / 1.1 };
+   static const double wide[]   = { 1.5, 48000.0 / 44100.0, 0.98, 2.0 / 3.0,
+      1.0 / 1.1, 0.5, 0.3, 3.7 };
+   unsigned q, hq, m;
+   static const double made_at[] = { 0.5, 1.0 };
+   for (hq = 0; hq < 2; hq++)
+      for (q = RESAMPLER_QUALITY_LOWEST; q <= RESAMPLER_QUALITY_HIGHEST; q++)
+         fit_backend("sinc", q, hq != 0, 0.0, ratios,
+               sizeof(ratios) / sizeof(ratios[0]));
+   for (m = 0; m < 2; m++)
+   {
+      fit_backend("nearest", RESAMPLER_QUALITY_NORMAL, false, made_at[m],
+            wide, sizeof(wide) / sizeof(wide[0]));
+      fit_backend("cc", RESAMPLER_QUALITY_NORMAL, false, made_at[m],
+            wide, sizeof(wide) / sizeof(wide[0]));
+   }
+   if (fit_bad)
+   {
+      printf("FAIL: %u of %u fits were not exact\n", fit_bad, fit_checked);
+      failures++;
+   }
+   else
+      printf("resampler fit: %u fits exact (sinc, nearest, cc), the span filled to within one frame's output\n",
+            fit_checked);
+}
+
+#ifdef HAVE_PYROWAVE
+#include "pyrowave_output_test.h"
+#endif
+
+int main(void)
+{
+   size_t i;
+   audio_null.init          = test_init;
+   audio_null.write         = test_write;
+   audio_null.free          = test_free;
+   audio_null.start         = test_start;
+   audio_null.use_float     = test_float;
+   audio_null.write_avail   = test_avail;
+   audio_null.buffer_size   = test_avail;
+   audio_null.wait_writable = test_wait;
+   audio_null.layout        = test_layout;
+   for (i = 0; i < FRAMES * 2; i++)
+   {
+      source_i[i] = (int16_t)((int)(i % 1000) - 500);
+      source_f[i] = source_i[i] / 400.0f;
+   }
+   for (i = 0; i < FRAMES * 6; i++)
+      source_51[i] = (int16_t)((int)((i * (7 + i % 6)) % 2000) - 1000);
+#ifdef HAVE_PYROWAVE
+   pyrowave_output_cases();
+#endif
+
+   fit_case();
+   narrow_commit_case();
+   resume_silence_case();
+   pause_tail_case(true);
+   pause_tail_case(false);
+
+   /* Real resampling into the lent span, float and int16 devices. */
+   compare_case("float device, 32k -> 48k", true,  32000, 0, false);
+   compare_case("s16 device, 32k -> 48k",   false, 32000, 0, false);
+   /* Rate-matched: the identity write abandons the lend and goes raw. */
+   compare_case("s16 device, unity",        false, 48000, 0, true);
+   /* A driver that cuts every span short: the staged write covers it. */
+   compare_case("short spans",              true,  32000, 64, true);
+
+   /* The same, inline: the flush on the core's thread borrows the
+    * driver's buffer too, after waiting for the room write() would
+    * have waited for. */
+   threaded = false;
+   core_float = true;
+   game_gain = 0.5f;
+   check_owned_float_bypass = true;
+   compare_case("owned float gain and fade to s16, short lend",
+         false, 48000, 508, true);
+   check_owned_float_bypass = false;
+   core_float = false;
+   native_s16 = true;
+   audio_null.lend_complete = true;
+   game_gain = 0.5f;
+   compare_case("native s16, unity rate with gain", false, 48000, 0, false);
+   if (!end_calls || captured_bytes != sizeof(source_i)
+         || !memcmp(got, source_i, captured_bytes))
+      failures++;
+   compare_case("native s16, unity rate with gain and short lend", false, 48000, 508, true);
+   if (!end_calls || !write_calls)
+      failures++;
+   game_gain = 1.0f;
+   compare_case("native s16 to float, full lend", true, 32000, 0, false);
+   if (!end_calls || !captured_bytes)
+      failures++;
+   compare_case("native s16 to float, short lend", true, 32000, 1012, true);
+   if (!end_calls || !write_calls)
+      failures++;
+   compare_case("native s16 to float, unity", true, 48000, 0, false);
+   compare_case("native s16, full lend", false, 32000, 0, false);
+   if (!end_calls || !captured_bytes)
+      failures++;
+   compare_case("native s16, short lend", false, 32000, 1012, true);
+   if (!end_calls || !write_calls)
+      failures++;
+   audio_null.lend_complete = false;
+   compare_case("native s16, partial commits possible", false, 32000, 0, true);
+   if (begin_calls || !write_calls)
+      failures++;
+   native_s16 = false;
+   compare_case("inline, float device, 32k -> 48k", true,  32000, 0, false);
+   compare_case("inline, s16 device, 32k -> 48k",   false, 32000, 0, false);
+   compare_case("inline, s16 device, unity",        false, 48000, 0, true);
+   core_float = true;
+   compare_case("inline, float input to short s16 spans", false, 48000, 508, false);
+   if (captured_bytes != sizeof(source_i) || end_calls < 2)
+   {
+      puts("FAIL: expected the complete float input across multiple s16 spans");
+      failures++;
+   }
+   compare_case("inline, resampled float input to short s16 spans",
+         false, 32000, 1012, false);
+   if (captured_bytes <= sizeof(source_i) || end_calls < 2)
+   {
+      puts("FAIL: expected upsampled output across multiple s16 spans");
+      failures++;
+   }
+   core_float = false;
+   compare_case("inline, short spans",              true,  32000, 64, true);
+
+   core_float = true;
+   commit_limit = 37; /* Cut inside a stereo frame and an int16 sample. */
+   for (i = 0; i < 2; i++)
+   {
+      threaded = i != 0;
+      compare_case(threaded ? "threaded stereo s16 short commit"
+                            : "inline stereo s16 short commit",
+            false, 32000, 508, true);
+      if (!write_calls || !end_calls)
+         failures++;
+      compare_case(threaded ? "threaded stereo float short commit"
+                            : "inline stereo float short commit",
+            true, 32000, 508, true);
+      if (!write_calls || !end_calls)
+         failures++;
+   }
+   commit_limit = 0;
+   core_float = false;
+
+   /* A wider device: the upmix produces its frames in the driver's
+    * buffer, and the core's stereo through the binaural render does on
+    * headphones - threaded and inline, float and int16 devices. */
+   for (i = 0; i < 2; i++)
+   {
+      char what[96];
+      threaded = i == 0;
+      dev_layout = AUDIO_LAYOUT_5POINT1;
+      snprintf(what, sizeof(what), "%s5.1 device, float", threaded ? "" : "inline, ");
+      compare_case(what, true,  32000, 0, false);
+      snprintf(what, sizeof(what), "%s5.1 device, s16", threaded ? "" : "inline, ");
+      compare_case(what, false, 32000, 0, false);
+      snprintf(what, sizeof(what), "%s5.1 device, s16, unity", threaded ? "" : "inline, ");
+      compare_case(what, false, 48000, 0, false);
+      snprintf(what, sizeof(what), "%s5.1 device, short spans", threaded ? "" : "inline, ");
+      compare_case(what, true,  32000, 64, true);
+      core_float = true;
+      commit_limit = 24;
+      compare_case("5.1 float mix to s16, partially committed span",
+            false, 32000, 480, true);
+      if (!write_calls || !end_calls)
+         failures++;
+      commit_limit = 0;
+      core_float = false;
+      dev_layout = AUDIO_LAYOUT_STEREO;
+      virtual_surround = true;
+      snprintf(what, sizeof(what), "%sheadphone surround, float", threaded ? "" : "inline, ");
+      compare_case(what, true,  32000, 0, false);
+      snprintf(what, sizeof(what), "%sheadphone surround, s16", threaded ? "" : "inline, ");
+      compare_case(what, false, 32000, 0, false);
+      snprintf(what, sizeof(what), "%sheadphone surround, short spans", threaded ? "" : "inline, ");
+      compare_case(what, false, 32000, 64, true);
+      commit_limit = 16;
+      compare_case("headphone surround, partially committed span", false, 32000, 512, true);
+      if (!write_calls || !end_calls)
+         failures++;
+      commit_limit = 0;
+      virtual_surround = false;
+   }
+
+   /* A device whose ring wraps inside the span: the stereo int16
+    * device's narrowing, the upmix and the binaural render are made
+    * span by span either side of the wrap, and a float stereo device's
+    * resampler takes the input that fills the first span and carries on
+    * in the next; write() is not called - and a ring that cuts a frame
+    * at its end sends that frame through write() with the stream
+    * intact. The flush is 800 frames resampled to 1200; the ring wraps
+    * 1000 frames in. */
+   {
+      size_t r;
+      for (r = 0; r < 2; r++)
+         for (i = 0; i < 2; i++)
+         {
+            char what[96];
+            bool whole  = r == 0;
+            threaded    = i == 0;
+            ring_frames = 1000;
+            ring_cut    = whole ? 0 : 2;
+            snprintf(what, sizeof(what), "%swrapping ring%s, s16 device",
+                  threaded ? "" : "inline, ", whole ? "" : " cutting a frame");
+            compare_case(what, false, 32000, 0, !whole);
+            snprintf(what, sizeof(what), "%swrapping ring%s, float device",
+                  threaded ? "" : "inline, ", whole ? "" : " cutting a frame");
+            compare_case(what, true,  32000, 0, !whole);
+            dev_layout = AUDIO_LAYOUT_5POINT1;
+            snprintf(what, sizeof(what), "%swrapping ring%s, 5.1 float",
+                  threaded ? "" : "inline, ", whole ? "" : " cutting a frame");
+            compare_case(what, true,  32000, 0, !whole);
+            snprintf(what, sizeof(what), "%swrapping ring%s, 5.1 s16",
+                  threaded ? "" : "inline, ", whole ? "" : " cutting a frame");
+            compare_case(what, false, 32000, 0, !whole);
+            dev_layout = AUDIO_LAYOUT_STEREO;
+            virtual_surround = true;
+            snprintf(what, sizeof(what), "%swrapping ring%s, headphones float",
+                  threaded ? "" : "inline, ", whole ? "" : " cutting a frame");
+            compare_case(what, true,  32000, 0, !whole);
+            snprintf(what, sizeof(what), "%swrapping ring%s, headphones s16",
+                  threaded ? "" : "inline, ", whole ? "" : " cutting a frame");
+            compare_case(what, false, 32000, 0, !whole);
+            virtual_surround = false;
+         }
+      /* The core's own surround channels, merged over the upmix span by
+       * span: each span takes its own frames of them */
+      core_surround = true;
+      ring_cut      = 0;
+      for (i = 0; i < 2; i++)
+      {
+         char what[96];
+         threaded   = i == 0;
+         dev_layout = AUDIO_LAYOUT_5POINT1;
+         snprintf(what, sizeof(what), "%swrapping ring, a 5.1 core, 5.1 float",
+               threaded ? "" : "inline, ");
+         compare_case(what, true,  32000, 0, false);
+         snprintf(what, sizeof(what), "%swrapping ring, a 5.1 core, 5.1 s16",
+               threaded ? "" : "inline, ");
+         compare_case(what, false, 32000, 0, false);
+         dev_layout = AUDIO_LAYOUT_STEREO;
+         virtual_surround = true;
+         snprintf(what, sizeof(what), "%swrapping ring, a 5.1 core, headphones",
+               threaded ? "" : "inline, ");
+         compare_case(what, true,  32000, 0, false);
+         virtual_surround = false;
+      }
+      core_surround = false;
+      /* A float stereo device at unity, the bypass's copy split likewise;
+       * and a ring wrapping twice inside the flush, three spans */
+      audio_null.lend_complete = true;
+      for (i = 0; i < 2; i++)
+      {
+         char what[96];
+         threaded    = i == 0;
+         ring_frames = 1000;
+         snprintf(what, sizeof(what), "%swrapping ring, float device, unity",
+               threaded ? "" : "inline, ");
+         compare_case(what, true, 48000, 0, false);
+         ring_frames = 500;
+         snprintf(what, sizeof(what), "%sring wrapping twice, float device",
+               threaded ? "" : "inline, ");
+         compare_case(what, true, 32000, 0, false);
+      }
+      ring_frames = 0;
+      ring_bytes  = 0;
+   }
+
+   if (failures)
+   {
+      printf("%u failure(s)\n", failures);
+      return 1;
+   }
+   printf("lend write: the driver's buffer takes the output directly, and the bytes do not change\n");
+   return 0;
+}

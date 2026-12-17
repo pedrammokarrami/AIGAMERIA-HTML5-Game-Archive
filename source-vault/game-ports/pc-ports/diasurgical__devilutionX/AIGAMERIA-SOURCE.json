@@ -1,0 +1,682 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "diasurgical-devilutionx",
+  "title": "DevilutionX",
+  "category": "game-ports",
+  "subcategory": "pc-ports",
+  "kind": "game_source_port",
+  "platforms": [
+    "PC",
+    "Linux",
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS",
+    "Nintendo Switch"
+  ],
+  "execution_targets": [
+    "Native",
+    "Android"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/diasurgical/DevilutionX",
+  "repository_owner": "diasurgical",
+  "repository_name": "DevilutionX",
+  "repository_full_name": "diasurgical/DevilutionX",
+  "original_repository_input": "diasurgical/devilutionX",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "080011e4c8ae82d07c943fa92561e26d920cae28",
+  "upstream_commit_url": "https://github.com/diasurgical/DevilutionX/commit/080011e4c8ae82d07c943fa92561e26d920cae28",
+  "upstream_version": "master@080011e4c8ae",
+  "upstream_description": "Diablo build for modern operating systems",
+  "upstream_stars": 10116,
+  "upstream_forks": 1132,
+  "upstream_pushed_at": "2026-12-11T04:54:39Z",
+  "upstream_size_kb": 97716,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:55:41.569Z",
+  "local_directory": "source-vault/game-ports/pc-ports/diasurgical__devilutionX",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "2 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.md",
+      "Packaging/resources/LICENSE.CC-BY.txt",
+      "Packaging/resources/LICENSE.OFL.txt",
+      "Packaging/resources/LICENSE.zlib.txt"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "2 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Diablo source port. Requires user-supplied DIABDAT.MPQ or shareware data.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1549,
+    "directory_count": 290,
+    "total_bytes": 29564533,
+    "source_file_count": 911,
+    "source_bytes": 7190628,
+    "license_files": [
+      "LICENSE.md",
+      "Packaging/resources/LICENSE.CC-BY.txt",
+      "Packaging/resources/LICENSE.OFL.txt",
+      "Packaging/resources/LICENSE.zlib.txt"
+    ],
+    "readme_files": [
+      "Packaging/OpenDingux/README.md",
+      "Packaging/cpi-gamesh/readme.md",
+      "Packaging/miyoo_mini/skeleton_MiniUI/Diablo/readme.txt",
+      "Packaging/miyoo_mini/skeleton_OnionOS/readme.txt",
+      "Packaging/nix/README.txt",
+      "Packaging/pi/README.txt",
+      "Packaging/ps4/README.md",
+      "Packaging/ps5/README.md",
+      "Packaging/switch/README.txt",
+      "Packaging/vita/README.txt"
+    ],
+    "build_files": [
+      "3rdParty/Lua/CMakeLists.txt",
+      "3rdParty/SDL2/CMakeLists.txt",
+      "3rdParty/SDL3/CMakeLists.txt",
+      "3rdParty/SDL3_image/CMakeLists.txt",
+      "3rdParty/SDL3_mixer/CMakeLists.txt",
+      "3rdParty/SDL_audiolib/CMakeLists.txt",
+      "3rdParty/SDL_image/CMakeLists.txt",
+      "3rdParty/SheenBidi/CMakeLists.txt",
+      "3rdParty/asio/CMakeLists.txt",
+      "3rdParty/benchmark/CMakeLists.txt",
+      "3rdParty/bzip2/CMakeLists.txt",
+      "3rdParty/discord/CMakeLists.txt",
+      "3rdParty/find_steam_game/CMakeLists.txt",
+      "3rdParty/googletest/CMakeLists.txt",
+      "3rdParty/libpng/CMakeLists.txt",
+      "3rdParty/libsmackerdec/CMakeLists.txt",
+      "3rdParty/libsodium/CMakeLists.txt",
+      "3rdParty/libzt/CMakeLists.txt",
+      "3rdParty/magic_enum/CMakeLists.txt",
+      "3rdParty/mpqfs/CMakeLists.txt",
+      "3rdParty/sol2/CMakeLists.txt",
+      "3rdParty/tl/CMakeLists.txt",
+      "3rdParty/tolk/CMakeLists.txt",
+      "3rdParty/unordered_dense/CMakeLists.txt",
+      "3rdParty/zlib/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "test/.clang-format",
+      "test/Fixtures.cmake",
+      "test/animationinfo_test.cpp",
+      "test/app_fatal_for_testing.cpp",
+      "test/appfat_test.cpp",
+      "test/assets_test.cpp",
+      "test/automap_test.cpp",
+      "test/char_panel_test.cpp",
+      "test/cl2_to_clx_test.cpp",
+      "test/clx_render_benchmark.cpp"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "GEMINI.md",
+      "LICENSE.md",
+      "Packaging/OpenDingux/README.md",
+      "Packaging/OpenDingux/rg99-pgo.md",
+      "Packaging/cpi-gamesh/readme.md",
+      "Packaging/ps4/README.md",
+      "Packaging/ps5/README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/3ds.yml",
+      ".github/workflows/Android.yml",
+      ".github/workflows/Linux_aarch64.yml",
+      ".github/workflows/Linux_x86.yml",
+      ".github/workflows/Linux_x86_64.yml",
+      ".github/workflows/Linux_x86_64_SDL1.yml",
+      ".github/workflows/Linux_x86_64_SDL3_test.yml",
+      ".github/workflows/Linux_x86_64_test.yml",
+      ".github/workflows/PS4.yml",
+      ".github/workflows/PS5.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 25,
+      ".json": 3,
+      ".yml": 38,
+      ".txt": 67,
+      ".h": 169,
+      ".cmake": 79,
+      ".c": 10,
+      ".cpp": 352,
+      ".hpp": 186,
+      ".patch": 3,
+      ".md": 41,
+      ".in": 4,
+      ".sh": 30,
+      ".desktop": 7,
+      ".info": 1,
+      ".icns": 2,
+      ".plist": 1,
+      ".storyboard": 1,
+      ".png": 87,
+      ".py": 15,
+      ".wav": 2,
+      ".bin": 1,
+      ".rsf": 1,
+      ".js": 3,
+      ".html": 1,
+      ".notfound": 1,
+      ".6": 1,
+      ".xml": 36,
+      ".jpg": 2,
+      ".manifest": 1,
+      ".rc": 1,
+      ".ico": 1,
+      ".bat": 2,
+      ".pgm": 1,
+      ".hint": 1,
+      ".m": 2,
+      ".po": 26,
+      ".pot": 1,
+      ".gradle": 3,
+      ".pro": 1,
+      ".webp": 25,
+      ".java": 13,
+      ".properties": 2,
+      ".dun": 72,
+      ".clx": 105,
+      ".trn": 20,
+      ".amp": 1,
+      ".lua": 9,
+      ".tsv": 73,
+      ".pal": 3,
+      ".config": 1,
+      ".ini": 2,
+      ".dmp": 1,
+      ".dmo": 1,
+      ".sv": 2,
+      ".s390x": 1,
+      ".ps1": 1,
+      ".appxmanifest": 1,
+      ".template": 1,
+      ".pfx": 1,
+      ".sln": 1,
+      ".vcxproj": 1
+    },
+    "top_level_entries": [
+      ".devcontainer",
+      ".editorconfig",
+      ".gdbinit",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      ".lldbinit",
+      "3rdParty",
+      "AGENTS.md",
+      "Brewfile",
+      "CLAUDE.md",
+      "CMake",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "CODE_OF_CONDUCT.md",
+      "GEMINI.md",
+      "LICENSE.md",
+      "Packaging",
+      "README.md",
+      "Source",
+      "Translations",
+      "VERSION",
+      "android-project",
+      "assets",
+      "codecov.yml",
+      "docs",
+      "doxygen.config",
+      "mods",
+      "test",
+      "tools",
+      "uwp-project",
+      "vcpkg.json"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 2,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 54222,
+    "removed_files_examples": [
+      {
+        "path": "android-project/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 54213,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "Packaging/miyoo_mini/skeleton_MiniUI/Diablo/Diablo.m3u",
+        "bytes": 9,
+        "reason": "blocked_asset_extension:.m3u"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 19,
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 77,
+    "present_count": 17,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/Definitions.cmake",
+            "line": 99,
+            "pattern": "screenshot",
+            "excerpt": "DEVILUTIONX_SCREENSHOT_FORMAT"
+          },
+          {
+            "path": "CMake/Tests.cmake",
+            "line": 243,
+            "pattern": "screenshot",
+            "excerpt": "if(DEVILUTIONX_SCREENSHOT_FORMAT STREQUAL DEVILUTIONX_SCREENSHOT_FORMAT_PNG AND NOT USE_SDL1)"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 628,
+            "pattern": "ffmpeg",
+            "excerpt": "find_program(FFMPEG ffmpeg)"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/panels/console.cpp",
+            "line": 167,
+            "pattern": "sendInput",
+            "excerpt": "void SendInput()"
+          },
+          {
+            "path": "Source/platform/switch/keyboard.cpp",
+            "line": 62,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(&event);"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/Definitions.cmake",
+            "line": 47,
+            "pattern": "gamepad",
+            "excerpt": "DEVILUTIONX_GAMEPAD_TYPE"
+          },
+          {
+            "path": "CMake/platforms/gkd350h.cmake",
+            "line": 20,
+            "pattern": "gamepad",
+            "excerpt": "set(DEVILUTIONX_GAMEPAD_TYPE Nintendo)"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/Definitions.cmake",
+            "line": 94,
+            "pattern": "keyboard",
+            "excerpt": "REMAP_KEYBOARD_KEYS"
+          },
+          {
+            "path": "CMake/platforms/gkd350h.cmake",
+            "line": 17,
+            "pattern": "keyboard",
+            "excerpt": "# so we have to use keyboard mode instead."
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/CMakeLists.txt",
+            "line": 25,
+            "pattern": "movie",
+            "excerpt": "movie.cpp"
+          },
+          {
+            "path": "Source/controls/game_controls.cpp",
+            "line": 350,
+            "pattern": "movie",
+            "excerpt": "bool SkipsMovie(ControllerButtonEvent ctrlEvent, bool userCanClose)"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/lldb/devilution_lldb/__init__.py",
+            "line": 7,
+            "pattern": "debugger",
+            "excerpt": "devilution_lldb.pretty_printers.utils.static_vector_pp.init(lldb.debugger)"
+          },
+          {
+            "path": "tools/lldb/devilution_lldb/pretty_printers/utils/static_vector_pp.py",
+            "line": 29,
+            "pattern": "debugger",
+            "excerpt": "def init(debugger: lldb.debugger):"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 114,
+            "pattern": "multiplayer",
+            "excerpt": "cmake_dependent_option(DISABLE_TCP \"Disable TCP multiplayer option\" OFF \"NOT NONET\" ON)"
+          },
+          {
+            "path": "Source/CMakeLists.txt",
+            "line": 699,
+            "pattern": "multiplayer",
+            "excerpt": "add_devilutionx_object_library(libdevilutionx_multiplayer"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "3rdParty/Lua/CMakeLists.txt",
+            "line": 39,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "elseif(EMSCRIPTEN)"
+          },
+          {
+            "path": "CMake/Dependencies.cmake",
+            "line": 4,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "include(functions/emscripten_system_library)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "3rdParty/Lua/CMakeLists.txt",
+            "line": 14,
+            "pattern": "android",
+            "excerpt": "if(ANDROID AND NOT CMAKE_CROSSCOMPILING)"
+          },
+          {
+            "path": "3rdParty/libzt/CMakeLists.txt",
+            "line": 11,
+            "pattern": "android",
+            "excerpt": "if(NOT ANDROID)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "3rdParty/discord/CMakeLists.txt",
+            "line": 9,
+            "pattern": "MSVC",
+            "excerpt": "if(CMAKE_CXX_COMPILER_ID MATCHES \"MSVC\")"
+          },
+          {
+            "path": "3rdParty/libzt/CMakeLists.txt",
+            "line": 43,
+            "pattern": "WIN32",
+            "excerpt": "if(WIN32)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "3rdParty/Lua/CMakeLists.txt",
+            "line": 40,
+            "pattern": "pthread",
+            "excerpt": "# Enable pthread support for Emscripten to match SDL2's USE_PTHREADS=1"
+          },
+          {
+            "path": "3rdParty/discord/CMakeLists.txt",
+            "line": 52,
+            "pattern": "linux",
+            "excerpt": "# than `_deps/discordsrc-src/lib/x86_64/discord_game_sdk.so` on Linux."
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "3rdParty/Lua/CMakeLists.txt",
+            "line": 34,
+            "pattern": "darwin",
+            "excerpt": "if(CMAKE_SYSTEM_NAME MATCHES \"Darwin\" AND DARWIN_MAJOR_VERSION VERSION_EQUAL 8)"
+          },
+          {
+            "path": "CMake/Assets.cmake",
+            "line": 33,
+            "pattern": "macOS",
+            "excerpt": "MACOSX_PACKAGE_LOCATION \"Resources/assets\""
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "3rdParty/Lua/CMakeLists.txt",
+            "line": 49,
+            "pattern": "ios",
+            "excerpt": "elseif(IOS)"
+          },
+          {
+            "path": "3rdParty/PicoSHA2/picosha2.h",
+            "line": 146,
+            "pattern": "ios",
+            "excerpt": "os.setf(std::ios::hex, std::ios::basefield);"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 492,
+            "pattern": "dlopen",
+            "excerpt": "# sdl2-compat (what Homebrew now installs as \"sdl2\") loads SDL3 with dlopen() at runtime,"
+          },
+          {
+            "path": "Source/utils/sdl2_to_1_2_backports.cpp",
+            "line": 554,
+            "pattern": "LoadLibrary",
+            "excerpt": "HMODULE psapi = LoadLibrary(L\"psapi.dll\");"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/CMakeLists.txt",
+            "line": 208,
+            "pattern": "headless",
+            "excerpt": "libdevilutionx_headless_mode"
+          },
+          {
+            "path": "Source/DiabloUI/diabloui.cpp",
+            "line": 48,
+            "pattern": "headless",
+            "excerpt": "#include \"headless_mode.hpp\""
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/platforms/ios.toolchain.cmake",
+            "line": 860,
+            "pattern": "bot",
+            "excerpt": "# SIMULATOR or SIMULATOR64 both use -mios-simulator-version-min."
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 185,
+            "pattern": "bot",
+            "excerpt": "# If both UNPACKED_MPQS and UNPACKED_SAVES are enabled, we completely remove MPQ support."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 911,
+    "scanned_bytes": 6367376,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1028,
+    "scanned_bytes": 6362991,
+    "scan_truncated": false
+  },
+  "local_content_hash": "536ea0668ed6e826b4e6f98739e42d0453bfbccc85fb566fb60b5c0828c3d57f",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

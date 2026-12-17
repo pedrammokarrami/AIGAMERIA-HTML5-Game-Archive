@@ -25,24 +25,24 @@
   "repository_full_name": "libsdl-org/SDL",
   "original_repository_input": "libsdl-org/SDL",
   "upstream_default_branch": "main",
-  "upstream_commit_sha": "56831f824433098be1e598f885781d1751d53cfd",
-  "upstream_commit_url": "https://github.com/libsdl-org/SDL/commit/56831f824433098be1e598f885781d1751d53cfd",
-  "upstream_version": "main@56831f824433",
+  "upstream_commit_sha": "9123792e239e3a9ba45096e5d35c10d10ba78a55",
+  "upstream_commit_url": "https://github.com/libsdl-org/SDL/commit/9123792e239e3a9ba45096e5d35c10d10ba78a55",
+  "upstream_version": "main@9123792e239e",
   "upstream_description": "Simple DirectMedia Layer",
   "upstream_stars": 17224,
-  "upstream_forks": 3246,
-  "upstream_pushed_at": "2026-12-17T21:18:56Z",
-  "upstream_size_kb": 142711,
+  "upstream_forks": 3245,
+  "upstream_pushed_at": "2026-12-17T22:20:05Z",
+  "upstream_size_kb": 142208,
   "upstream_language": "C",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:35:47.892Z",
+  "imported_at": "2026-12-17T22:57:09.425Z",
   "local_directory": "source-vault/multi-system/controllers/libsdl-org__SDL",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
     "1 files and 0 generated directories were excluded by policy."
   ],
-  "build_status": "FAILED",
+  "build_status": "NOT_TESTED",
   "build_probe_configured": true,
   "health_status": "HEALTHY_VERIFIED",
   "license": {
@@ -73,16 +73,16 @@
   "catalog_notes": "Cross-platform input, controller, audio and video layer used by emulators and source ports. Build probe compiles the library with CMake without tests.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
     "file_count": 2433,
     "directory_count": 568,
-    "total_bytes": 55787726,
+    "total_bytes": 55787853,
     "source_file_count": 1813,
-    "source_bytes": 38094093,
+    "source_bytes": 38094220,
     "license_files": [
       "LICENSE.txt",
       "src/hidapi/LICENSE.txt",
@@ -354,12 +354,6 @@
             "line": 31,
             "pattern": "readPixels",
             "excerpt": "SDL_Surface *surface = SDL_RenderReadPixels(renderer, NULL);"
-          },
-          {
-            "path": "include/SDL3/SDL_opengl.h",
-            "line": 1258,
-            "pattern": "glReadPixels",
-            "excerpt": "GLAPI void GLAPIENTRY glReadPixels( GLint x, GLint y,"
           }
         ]
       },
@@ -378,12 +372,6 @@
             "line": 664,
             "pattern": "screenshot",
             "excerpt": "/* 634, 0x27a */    SDL_SCANCODE_UNKNOWN,            // KEY_SELECTIVE_SCREENSHOT"
-          },
-          {
-            "path": "src/filesystem/cocoa/SDL_sysfilesystem.m",
-            "line": 226,
-            "pattern": "screenshot",
-            "excerpt": "case SDL_FOLDER_SCREENSHOTS:"
           }
         ]
       },
@@ -402,12 +390,6 @@
             "line": 103,
             "pattern": "libavformat",
             "excerpt": "find_component(AVFORMAT   libavformat   avformat libavformat/avformat.h)"
-          },
-          {
-            "path": "src/camera/openharmony/SDL_camera_openharmony.c",
-            "line": 59,
-            "pattern": "video_output",
-            "excerpt": "#include <ohcamera/video_output.h>"
           }
         ]
       },
@@ -426,12 +408,6 @@
             "line": 442,
             "pattern": "SDL_PushEvent",
             "excerpt": "* SDL_PushEvent. SDL itself will push events to the queue on the main thread."
-          },
-          {
-            "path": "src/audio/SDL_audio.c",
-            "line": 2808,
-            "pattern": "SDL_PushEvent",
-            "excerpt": "SDL_PushEvent(&event);"
           }
         ]
       },
@@ -450,12 +426,6 @@
             "line": 141,
             "pattern": "gamepad",
             "excerpt": "// back to the Android system gamepad functionality (and lose our paddles et al)."
-          },
-          {
-            "path": "android-project/app/src/main/java/org/libsdl/app/SDL.java",
-            "line": 18,
-            "pattern": "gamepad",
-            "excerpt": "public static final int SDL_INIT_GAMEPAD    = 0x00002000;"
           }
         ]
       },
@@ -472,12 +442,6 @@
           {
             "path": "Xcode/SDL/pkg-support/resources/CMake/SDL3Config.cmake",
             "line": 11,
-            "pattern": "keyboard",
-            "excerpt": "DESCRIPTION \"low level access to audio, keyboard, mouse, joystick, and graphics hardware\""
-          },
-          {
-            "path": "Xcode/SDL/pkg-support/share/cmake/SDL3/SDL3Config.cmake",
-            "line": 10,
             "pattern": "keyboard",
             "excerpt": "DESCRIPTION \"low level access to audio, keyboard, mouse, joystick, and graphics hardware\""
           }
@@ -534,12 +498,6 @@
             "line": 2725,
             "pattern": "state_size",
             "excerpt": "SDL_COMPILE_TIME_ASSERT(imuState_size, sizeof(imuState) == sizeof(packet->imuState));"
-          },
-          {
-            "path": "src/video/SDL_bmp.c",
-            "line": 609,
-            "pattern": "savestate",
-            "excerpt": "} BMPSaveState;"
           }
         ]
       },
@@ -558,12 +516,6 @@
             "line": 260,
             "pattern": "movie",
             "excerpt": "* Note that on macOS/iOS, the Videos folder is called \"Movies\"."
-          },
-          {
-            "path": "include/SDL3/SDL_haptic.h",
-            "line": 592,
-            "pattern": "replay",
-            "excerpt": "/* Replay */"
           }
         ]
       },
@@ -600,12 +552,6 @@
             "line": 40,
             "pattern": "debugger",
             "excerpt": "*   the debugger, abort the program, ignore the failure once, ignore it for"
-          },
-          {
-            "path": "include/SDL3/SDL_gpu.h",
-            "line": 399,
-            "pattern": "debugger",
-            "excerpt": "* are not traceable with regular debugger - for example, your code compiles"
           }
         ]
       },
@@ -624,12 +570,6 @@
             "line": 46,
             "pattern": "multiplayer",
             "excerpt": "* allowing for interesting input scenarios and multiplayer games. They can be"
-          },
-          {
-            "path": "include/SDL3/SDL_render.h",
-            "line": 2990,
-            "pattern": "coop",
-            "excerpt": "* SDL's render API and the low-level API you're using in cooperation."
           }
         ]
       },
@@ -648,12 +588,6 @@
             "line": 74,
             "pattern": "EMSCRIPTEN",
             "excerpt": "include(\"${SDL3_SOURCE_DIR}/cmake/PreseedEmscriptenCache.cmake\")"
-          },
-          {
-            "path": "build-scripts/rename_macros.py",
-            "line": 138,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "# \"__EMSCRIPTEN__\": \"SDL_PLATFORM_EMSCRIPTEN\","
           }
         ]
       },
@@ -672,12 +606,6 @@
             "line": 21,
             "pattern": "android",
             "excerpt": "$(wildcard $(LOCAL_PATH)/src/audio/android/*.c) \\"
-          },
-          {
-            "path": "CMakeLists.txt",
-            "line": 1727,
-            "pattern": "JNI_OnLoad",
-            "excerpt": "target_link_options(SDL3-static INTERFACE \"-Wl,-u,JNI_OnLoad\")"
           }
         ]
       },
@@ -696,12 +624,6 @@
             "line": 2430,
             "pattern": "_WIN32",
             "excerpt": "int main(int argc, char **argv) { return 0; }\" HAVE_WIN32_CC)"
-          },
-          {
-            "path": "VisualC/clean.sh",
-            "line": 4,
-            "pattern": "WIN32",
-            "excerpt": "find . -depth -type d \\( -name Win32 -o -name x64 -o name ARM64 \\) -exec rm -rv {} \\;"
           }
         ]
       },
@@ -720,12 +642,6 @@
             "line": 80,
             "pattern": "pthread",
             "excerpt": "$(wildcard $(LOCAL_PATH)/src/thread/pthread/*.c) \\"
-          },
-          {
-            "path": "CMakeLists.txt",
-            "line": 373,
-            "pattern": "wayland",
-            "excerpt": "dep_option(SDL_WAYLAND             \"Use Wayland video driver\" ${UNIX_SYS} \"SDL_VIDEO\" OFF)"
           }
         ]
       },
@@ -744,12 +660,6 @@
             "line": 129,
             "pattern": "macOS",
             "excerpt": "# Don't mistake macOS for unix"
-          },
-          {
-            "path": "Xcode/SDL/pkg-support/resources/CMake/SDL3Config.cmake",
-            "line": 2,
-            "pattern": "macOS",
-            "excerpt": "# This file is meant to be placed in Resources/CMake of a SDL3 framework for macOS,"
           }
         ]
       },
@@ -768,12 +678,6 @@
             "line": 2897,
             "pattern": "UIKit",
             "excerpt": "\"${SDL3_SOURCE_DIR}/src/power/uikit/*.m\""
-          },
-          {
-            "path": "VisualC-GDK/tests/testgdk/src/testgdk.cpp",
-            "line": 52,
-            "pattern": "ios",
-            "excerpt": "SDL_AudioSpec spec;"
           }
         ]
       },
@@ -792,12 +696,6 @@
             "line": 329,
             "pattern": "dlopen",
             "excerpt": "dep_option(SDL_DLOPEN_NOTES        \"Record dlopen dependencies in .note.dlopen section\" TRUE UNIX_SYS OFF)"
-          },
-          {
-            "path": "android-project/app/build.gradle",
-            "line": 1,
-            "pattern": "plugin",
-            "excerpt": "plugins {"
           }
         ]
       },
@@ -816,12 +714,6 @@
             "line": 928,
             "pattern": "no_window",
             "excerpt": "IDXGIFactory_MakeWindowAssociation(data->dxgiFactory, hwnd, DXGI_MWA_NO_WINDOW_CHANGES);"
-          },
-          {
-            "path": "src/render/direct3d12/SDL_render_d3d12.c",
-            "line": 1293,
-            "pattern": "no_window",
-            "excerpt": "IDXGIFactory6_MakeWindowAssociation(data->dxgiFactory, hwnd, DXGI_MWA_NO_WINDOW_CHANGES);"
           }
         ]
       },
@@ -840,12 +732,6 @@
             "line": 482,
             "pattern": "bot",
             "excerpt": "message(FATAL_ERROR \"SDL_SHARED and SDL_STATIC cannot both be disabled\")"
-          },
-          {
-            "path": "android-project/app/src/main/java/org/libsdl/app/SDLActivity.java",
-            "line": 1239,
-            "pattern": "bot",
-            "excerpt": "public static native void onNativeInsetsChanged(int left, int right, int top, int bottom);"
           }
         ]
       }
@@ -853,7 +739,7 @@
     "verification_method": "source_keyword_scan",
     "runtime_verified": false,
     "scanned_files": 1813,
-    "scanned_bytes": 29910475,
+    "scanned_bytes": 29910602,
     "scan_truncated": false,
     "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
   },
@@ -865,30 +751,16 @@
     "high_findings": [],
     "medium_findings": [],
     "scanned_files": 1944,
-    "scanned_bytes": 28909167,
+    "scanned_bytes": 28909294,
     "scan_truncated": false
   },
-  "local_content_hash": "64bf8341d65a8b8ee9cae35c1a42d26be8fd9ff203d9193bef885c4500393171",
+  "local_content_hash": "17a77c7ba8c838da10b29e50c9a6b89a587ec81ecfef0fc3ea332b5e5cff328b",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [
     "AIGAMERIA-SOURCE.json"
-  ],
-  "build_result": {
-    "status": "FAILED",
-    "probe_kind": "shell",
-    "commit_sha": "56831f824433098be1e598f885781d1751d53cfd",
-    "finished_at": "2026-12-17T22:11:36.474Z",
-    "duration_ms": 13042,
-    "log_path": "source-vault/source-manifests/build-logs/libsdl-org-sdl.log",
-    "failure_or_note": "Stage \"configure\" failed with exit code 1.",
-    "stages": [
-      {
-        "name": "configure",
-        "exit_code": 1,
-        "timed_out": false,
-        "duration_ms": 12142
-      }
-    ]
-  }
+  ]
 }

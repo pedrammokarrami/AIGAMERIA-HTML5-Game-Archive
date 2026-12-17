@@ -1,20 +1,54 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-17T22:09:32.586Z",
+  "generated_at": "2026-12-17T23:04:24.725Z",
   "policy_config": {
     "max_repo_api_size_kb": 1500000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_file_bytes": 20000000
   },
   "totals": {
-    "imported_projects": 40,
+    "imported_projects": 105,
     "modified_locally": 0,
-    "total_bytes": 900810522,
-    "total_files": 40431,
-    "issues": 0
+    "total_bytes": 4000776843,
+    "total_files": 223084,
+    "issues": 3
   },
-  "issues": [],
+  "issues": [
+    {
+      "id": "vcmi-vcmi",
+      "repo": "vcmi/vcmi",
+      "issue": "forbidden_generated_or_asset_files_present",
+      "examples": [
+        {
+          "path": ".git",
+          "reason": "git_metadata"
+        }
+      ]
+    },
+    {
+      "id": "farama-vizdoom",
+      "repo": "Farama-Foundation/ViZDoom",
+      "issue": "forbidden_generated_or_asset_files_present",
+      "examples": [
+        {
+          "path": ".git",
+          "reason": "git_metadata"
+        }
+      ]
+    },
+    {
+      "id": "facebookresearch-nle",
+      "repo": "facebookresearch/nle",
+      "issue": "forbidden_generated_or_asset_files_present",
+      "examples": [
+        {
+          "path": ".git",
+          "reason": "git_metadata"
+        }
+      ]
+    }
+  ],
   "projects": [
     {
       "id": "libretro-libretro-fceumm",
@@ -23,7 +57,7 @@
       "upstream_commit_sha": "fb919fb6fa881aaa6279b765d480220579e5c606",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_TESTED",
-      "bytes": 5476492,
+      "bytes": 5473375,
       "files": 716,
       "source_files": 674,
       "checks": {
@@ -42,7 +76,7 @@
       "upstream_commit_sha": "c29be25df4e65241cb91830f138e2ef93a4cbdbd",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_TESTED",
-      "bytes": 5634150,
+      "bytes": 5632238,
       "files": 166,
       "source_files": 142,
       "checks": {
@@ -61,9 +95,9 @@
       "upstream_commit_sha": "8a88014287c7a01cd568067e5a557d0a2b2a051f",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_TESTED",
-      "bytes": 940834,
-      "files": 89,
-      "source_files": 80,
+      "bytes": 943286,
+      "files": 91,
+      "source_files": 82,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -80,7 +114,7 @@
       "upstream_commit_sha": "7d1361e407e63f29e52892655069e5fb4096e691",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_TESTED",
-      "bytes": 3858234,
+      "bytes": 3855432,
       "files": 287,
       "source_files": 167,
       "checks": {
@@ -99,7 +133,7 @@
       "upstream_commit_sha": "d071ee07c39b5501bb7de5122beae05e11649fc6",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_TESTED",
-      "bytes": 11893288,
+      "bytes": 11891184,
       "files": 727,
       "source_files": 679,
       "checks": {
@@ -118,7 +152,7 @@
       "upstream_commit_sha": "bc55d462f0b2d6b073ea93dc552ebd73cec60fd1",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 1227118,
+      "bytes": 1225838,
       "files": 96,
       "source_files": 83,
       "checks": {
@@ -137,9 +171,9 @@
       "upstream_commit_sha": "128e158ea460cdf0ff76b1341b7ff12f1bc6c78e",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 59658468,
-      "files": 2049,
-      "source_files": 1414,
+      "bytes": 59955215,
+      "files": 2065,
+      "source_files": 1428,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -156,9 +190,9 @@
       "upstream_commit_sha": "95b4d798731caa809125b6c3c11d17cc332ff6ef",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 10585352,
-      "files": 677,
-      "source_files": 616,
+      "bytes": 10681485,
+      "files": 682,
+      "source_files": 621,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -175,9 +209,9 @@
       "upstream_commit_sha": "4081e8358e66f1ea11879560be6b813dfeaab75a",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 11398131,
-      "files": 689,
-      "source_files": 597,
+      "bytes": 11458253,
+      "files": 693,
+      "source_files": 600,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -194,7 +228,7 @@
       "upstream_commit_sha": "af870e0e46e02c64818d02db221040cc06d4aafc",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 4849612,
+      "bytes": 4846835,
       "files": 197,
       "source_files": 181,
       "checks": {
@@ -213,7 +247,7 @@
       "upstream_commit_sha": "51348f65738b0c75f4b8b4488fbc67645e3769af",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 22572693,
+      "bytes": 22569570,
       "files": 718,
       "source_files": 479,
       "checks": {
@@ -232,7 +266,7 @@
       "upstream_commit_sha": "dbdec263599e9aed2a845899ee7e2c32ee74ef0c",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 28129743,
+      "bytes": 28126208,
       "files": 1668,
       "source_files": 1141,
       "checks": {
@@ -251,9 +285,9 @@
       "upstream_commit_sha": "0094b49fc0c01acb6d6636506559ed6c7378ae1f",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 12078281,
-      "files": 424,
-      "source_files": 378,
+      "bytes": 12090294,
+      "files": 428,
+      "source_files": 382,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -270,7 +304,7 @@
       "upstream_commit_sha": "e18c57469424764a191275868fa292da5899cb42",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 26209924,
+      "bytes": 26205749,
       "files": 1469,
       "source_files": 1163,
       "checks": {
@@ -289,7 +323,7 @@
       "upstream_commit_sha": "21860ce65b9a8f50412769273cf19cfd32b3df22",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 38722483,
+      "bytes": 38718200,
       "files": 1451,
       "source_files": 987,
       "checks": {
@@ -308,7 +342,7 @@
       "upstream_commit_sha": "2e08e70fdb558ad865b738d48ffab5b03c4716e7",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 5642251,
+      "bytes": 5639799,
       "files": 321,
       "source_files": 271,
       "checks": {
@@ -327,7 +361,7 @@
       "upstream_commit_sha": "9c11dcd213a79d57d2c86313971631af801f2cdc",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 4272409,
+      "bytes": 4269060,
       "files": 239,
       "source_files": 220,
       "checks": {
@@ -346,9 +380,9 @@
       "upstream_commit_sha": "a50d5ac288a81f2104ddf43195a4efdd15c72227",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 1087451,
-      "files": 118,
-      "source_files": 109,
+      "bytes": 1099896,
+      "files": 120,
+      "source_files": 111,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -365,7 +399,7 @@
       "upstream_commit_sha": "88957b22ab9c7803c7452d2eed65f54cd359f8d4",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 167444189,
+      "bytes": 167439264,
       "files": 3526,
       "source_files": 3098,
       "checks": {
@@ -384,7 +418,7 @@
       "upstream_commit_sha": "069769fab33afa387b03978520a694afa349f94a",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 97462739,
+      "bytes": 97458897,
       "files": 3060,
       "source_files": 2987,
       "checks": {
@@ -403,9 +437,28 @@
       "upstream_commit_sha": "0dba3604873f41c37cd166dfb700a335743cc343",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 33149967,
+      "bytes": 33146244,
       "files": 1688,
       "source_files": 1518,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "libretro-retroarch",
+      "repo": "libretro/RetroArch",
+      "local_directory": "source-vault/multi-system/frontends/libretro__RetroArch",
+      "upstream_commit_sha": "cc675ec24935a59cde0d49dd7fd06b0ac7bae340",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 260216995,
+      "files": 9303,
+      "source_files": 7218,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -422,7 +475,7 @@
       "upstream_commit_sha": "2f5a156222ea6d2bbd4b49f4305ee8396a28d65e",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 2249537,
+      "bytes": 2247119,
       "files": 91,
       "source_files": 27,
       "checks": {
@@ -441,7 +494,7 @@
       "upstream_commit_sha": "5628818822054610a2f06e61a6dc802fd1a3681f",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 2213960,
+      "bytes": 2211260,
       "files": 84,
       "source_files": 25,
       "checks": {
@@ -460,7 +513,7 @@
       "upstream_commit_sha": "412c748d0ccc5f1ff3eeee960171af43037858af",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 86617146,
+      "bytes": 86616450,
       "files": 1100,
       "source_files": 54,
       "checks": {
@@ -479,7 +532,7 @@
       "upstream_commit_sha": "ec294546ae4ce540c4704b009c457ced1124b4c2",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 12774492,
+      "bytes": 12771484,
       "files": 373,
       "source_files": 127,
       "checks": {
@@ -498,7 +551,7 @@
       "upstream_commit_sha": "012896073fc4a1d88dd9b1efbf9380ebb05664b4",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 2417932,
+      "bytes": 2415999,
       "files": 140,
       "source_files": 57,
       "checks": {
@@ -514,12 +567,31 @@
       "id": "libsdl-org-sdl",
       "repo": "libsdl-org/SDL",
       "local_directory": "source-vault/multi-system/controllers/libsdl-org__SDL",
-      "upstream_commit_sha": "56831f824433098be1e598f885781d1751d53cfd",
+      "upstream_commit_sha": "9123792e239e3a9ba45096e5d35c10d10ba78a55",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_TESTED",
-      "bytes": 55815806,
+      "bytes": 55811759,
       "files": 2434,
       "source_files": 1813,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "tasemulators-bizhawk",
+      "repo": "TASEmulators/BizHawk",
+      "local_directory": "source-vault/multi-system/frontends/TASEmulators__BizHawk",
+      "upstream_commit_sha": "4a6fdedd3f786ec94a86003417a3d280525f1feb",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 92335927,
+      "files": 6625,
+      "source_files": 5490,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -536,7 +608,7 @@
       "upstream_commit_sha": "3d290f2fcdde31e41a70374fc87fc6ba19bc6849",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 6269582,
+      "bytes": 6267676,
       "files": 589,
       "source_files": 528,
       "checks": {
@@ -555,7 +627,7 @@
       "upstream_commit_sha": "f9ab5b3afc2f8bb748a8cd688d8d3603df270351",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 1380371,
+      "bytes": 1377992,
       "files": 179,
       "source_files": 142,
       "checks": {
@@ -574,9 +646,28 @@
       "upstream_commit_sha": "906dc84312dff734d602ea54d588a93bd388a7f0",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 35274462,
+      "bytes": 35270048,
       "files": 2677,
       "source_files": 1661,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "snes9xgit-snes9x",
+      "repo": "snes9xgit/snes9x",
+      "local_directory": "source-vault/emulators/nintendo/snes9xgit__snes9x",
+      "upstream_commit_sha": "e466fef5b122825090097eb78370638d554fd492",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 24924522,
+      "files": 855,
+      "source_files": 604,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -593,7 +684,7 @@
       "upstream_commit_sha": "11fa5e7608b6cc887d900541feef38a5947a8c6f",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 27669924,
+      "bytes": 27666460,
       "files": 2180,
       "source_files": 1731,
       "checks": {
@@ -612,7 +703,7 @@
       "upstream_commit_sha": "b9fa69ddc6d0a331fb103fdb5eef6904305703c2",
       "health_status": "ARCHIVED_BUT_USABLE",
       "build_status": "NOT_PROBED",
-      "bytes": 15073133,
+      "bytes": 15069723,
       "files": 2325,
       "source_files": 1927,
       "checks": {
@@ -631,7 +722,7 @@
       "upstream_commit_sha": "eb403312affbf1e17ad3338367e9a998b2dc90a0",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 6974251,
+      "bytes": 6971408,
       "files": 298,
       "source_files": 253,
       "checks": {
@@ -650,7 +741,7 @@
       "upstream_commit_sha": "8623e490a8773fcb6c10f424cebbdb0ac44e88ea",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 39661825,
+      "bytes": 39657622,
       "files": 2253,
       "source_files": 1915,
       "checks": {
@@ -669,9 +760,47 @@
       "upstream_commit_sha": "99a40a48677075c4b6b120ef69c656fe48fbed98",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 32351372,
-      "files": 3839,
-      "source_files": 3450,
+      "bytes": 32354310,
+      "files": 3842,
+      "source_files": 3453,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "dolphin-emu-dolphin",
+      "repo": "dolphin-emu/dolphin",
+      "local_directory": "source-vault/emulators/nintendo/dolphin-emu__dolphin",
+      "upstream_commit_sha": "a33da0457293a4eafff6f7f2aabd86c739f4b58c",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 61180365,
+      "files": 6658,
+      "source_files": 3441,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "cemu-project-cemu",
+      "repo": "cemu-project/Cemu",
+      "local_directory": "source-vault/emulators/nintendo/cemu-project__Cemu",
+      "upstream_commit_sha": "2a7f632d26fb1e3d02a07d6a8055c1bb2a391c13",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 50079668,
+      "files": 1574,
+      "source_files": 1203,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -688,9 +817,9 @@
       "upstream_commit_sha": "068ef39083b4983819ee4ee25c748ff4be59f049",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 12234844,
-      "files": 771,
-      "source_files": 607,
+      "bytes": 12341759,
+      "files": 777,
+      "source_files": 612,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -707,7 +836,7 @@
       "upstream_commit_sha": "c85992c782f0ba04133e437e7d676b9f409c9936",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 5945118,
+      "bytes": 5942239,
       "files": 513,
       "source_files": 362,
       "checks": {
@@ -726,7 +855,7 @@
       "upstream_commit_sha": "16e9c7b4b7065a4bd42e7490e8aab3e9283d5415",
       "health_status": "EXPERIMENTAL",
       "build_status": "NOT_PROBED",
-      "bytes": 2788671,
+      "bytes": 2788096,
       "files": 22,
       "source_files": 12,
       "checks": {
@@ -745,9 +874,508 @@
       "upstream_commit_sha": "171cd2010f986ed654ee296ee4ebcb575f9eaf91",
       "health_status": "EXPERIMENTAL",
       "build_status": "NOT_PROBED",
-      "bytes": 81853,
+      "bytes": 80650,
       "files": 24,
       "source_files": 19,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "ptitseb-box64",
+      "repo": "ptitSeb/box64",
+      "local_directory": "source-vault/pc-compatibility/box64/ptitSeb__box64",
+      "upstream_commit_sha": "860de4ad24be101b1870a272bca6b0bb662d15bb",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 52556541,
+      "files": 2685,
+      "source_files": 2416,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "ptitseb-box86",
+      "repo": "ptitSeb/box86",
+      "local_directory": "source-vault/pc-compatibility/box64/ptitSeb__box86",
+      "upstream_commit_sha": "bb716a2a6576cc06da811bf55e31e2f6f03b7596",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 14414162,
+      "files": 1232,
+      "source_files": 1118,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "wine-mirror-wine",
+      "repo": "wine-mirror/wine",
+      "local_directory": "source-vault/pc-compatibility/wine/wine-mirror__wine",
+      "upstream_commit_sha": "2ec53b8025b1e2575fa0a7e48c5e5626eedff337",
+      "health_status": "SOURCE_ONLY",
+      "build_status": "NOT_PROBED",
+      "bytes": 370423588,
+      "files": 12491,
+      "source_files": 7382,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "valvesoftware-proton",
+      "repo": "ValveSoftware/Proton",
+      "local_directory": "source-vault/pc-compatibility/proton/ValveSoftware__Proton",
+      "upstream_commit_sha": "e78e12322b45bb31e95420a98d41e9aa13c2c07f",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 114673936,
+      "files": 3580,
+      "source_files": 3440,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "doitsujin-dxvk",
+      "repo": "doitsujin/dxvk",
+      "local_directory": "source-vault/pc-compatibility/dxvk/doitsujin__dxvk",
+      "upstream_commit_sha": "882df4655e72c71a1a3da22405c86104b0357878",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 64410403,
+      "files": 1330,
+      "source_files": 1018,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "hanskristian-work-vkd3d-proton",
+      "repo": "HansKristian-Work/vkd3d-proton",
+      "local_directory": "source-vault/pc-compatibility/dxvk/HansKristian-Work__vkd3d-proton",
+      "upstream_commit_sha": "f5210c14b390d2d8000f5d234a3e4d97b3e6d415",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 145250139,
+      "files": 11926,
+      "source_files": 10148,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fex-emu-fex",
+      "repo": "FEX-Emu/FEX",
+      "local_directory": "source-vault/pc-compatibility/fex/FEX-Emu__FEX",
+      "upstream_commit_sha": "9e48af430ede0a47ed31fad0d76e1aebe8e1549e",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 23814653,
+      "files": 3698,
+      "source_files": 3400,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "openmw-openmw",
+      "repo": "OpenMW/openmw",
+      "local_directory": "source-vault/game-engines/reimplementations/OpenMW__openmw",
+      "upstream_commit_sha": "d805527562caa44480ce70e1320fc9fcccb58bcc",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 30124995,
+      "files": 3861,
+      "source_files": 3194,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "xproger-openlara",
+      "repo": "XProger/OpenLara",
+      "local_directory": "source-vault/game-ports/pc-ports/XProger__OpenLara",
+      "upstream_commit_sha": "3b268ca4bf986c380f44a26ffd9218bf6d376249",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 23773285,
+      "files": 596,
+      "source_files": 333,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "openxcom-openxcom",
+      "repo": "OpenXcom/OpenXcom",
+      "local_directory": "source-vault/game-ports/pc-ports/OpenXcom__OpenXcom",
+      "upstream_commit_sha": "4a4bae5fa2e5a09282928e84943fc84b093e34ff",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 8812323,
+      "files": 1070,
+      "source_files": 750,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "vcmi-vcmi",
+      "repo": "vcmi/vcmi",
+      "local_directory": "source-vault/game-ports/pc-ports/vcmi__vcmi",
+      "upstream_commit_sha": "a2c747f0e593b2ab4ba0ffda245de652f02ed330",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 57294143,
+      "files": 4450,
+      "source_files": 2924,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": [
+          {
+            "path": ".git",
+            "reason": "git_metadata"
+          }
+        ]
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fheroes2-fheroes2",
+      "repo": "ihhub/fheroes2",
+      "local_directory": "source-vault/game-ports/pc-ports/ihhub__fheroes2",
+      "upstream_commit_sha": "e591cc1e5480b975e97c5e28b97b1d623ff06dda",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 29681476,
+      "files": 971,
+      "source_files": 571,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "diasurgical-devilutionx",
+      "repo": "diasurgical/devilutionX",
+      "local_directory": "source-vault/game-ports/pc-ports/diasurgical__devilutionX",
+      "upstream_commit_sha": "080011e4c8ae82d07c943fa92561e26d920cae28",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 29584405,
+      "files": 1550,
+      "source_files": 911,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "rwengine-openrw",
+      "repo": "rwengine/openrw",
+      "local_directory": "source-vault/game-ports/pc-ports/rwengine__openrw",
+      "upstream_commit_sha": "5c5f266b71aa55aeec8cb4d823f19e7c4348f3bd",
+      "health_status": "EXPERIMENTAL",
+      "build_status": "NOT_PROBED",
+      "bytes": 14274815,
+      "files": 855,
+      "source_files": 628,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "screeny05-openrw-js",
+      "repo": "screeny05/openrw.js",
+      "local_directory": "source-vault/game-ports/browser-ports/screeny05__openrw.js",
+      "upstream_commit_sha": "b12b44b56260ca77be17874ef544b2268fb4a667",
+      "health_status": "EXPERIMENTAL",
+      "build_status": "NOT_PROBED",
+      "bytes": 2369753,
+      "files": 300,
+      "source_files": 274,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "harbourmasters-shipwright",
+      "repo": "HarbourMasters/Shipwright",
+      "local_directory": "source-vault/game-ports/pc-ports/HarbourMasters__Shipwright",
+      "upstream_commit_sha": "bc1cc0405ed10f12967b0753403eeb1a66d1ddbf",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 126705393,
+      "files": 24685,
+      "source_files": 3203,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "sm64pc-sm64ex",
+      "repo": "sm64pc/sm64ex",
+      "local_directory": "source-vault/game-ports/pc-ports/sm64pc__sm64ex",
+      "upstream_commit_sha": "d7ca2c04364a6dd0dac58b47151e04e26887e6f0",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 44747145,
+      "files": 3079,
+      "source_files": 2948,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "zeldaret-oot",
+      "repo": "zeldaret/oot",
+      "local_directory": "source-vault/game-engines/reverse-engineered-engines/zeldaret__oot",
+      "upstream_commit_sha": "9c488d1fc73b1706eeabaf6cda76798161ca1ede",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 42891920,
+      "files": 3312,
+      "source_files": 2340,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "n64decomp-sm64",
+      "repo": "n64decomp/sm64",
+      "local_directory": "source-vault/game-engines/reverse-engineered-engines/n64decomp__sm64",
+      "upstream_commit_sha": "9921382a68bb0c865e5e45eb594d9c64db59b1af",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 53319947,
+      "files": 3404,
+      "source_files": 3131,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "openrct2-openrct2",
+      "repo": "OpenRCT2/OpenRCT2",
+      "local_directory": "source-vault/game-engines/reimplementations/OpenRCT2__OpenRCT2",
+      "upstream_commit_sha": "0107e4fa9cb7a237f2fbdd806120b9cfe3c34c4c",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 91284784,
+      "files": 12036,
+      "source_files": 1695,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "openttd-openttd",
+      "repo": "OpenTTD/OpenTTD",
+      "local_directory": "source-vault/game-engines/reimplementations/OpenTTD__OpenTTD",
+      "upstream_commit_sha": "9df61d44903c1fba8e4c693da2e4e9e6742ce4f0",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 55695678,
+      "files": 1909,
+      "source_files": 1526,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "openra-openra",
+      "repo": "OpenRA/OpenRA",
+      "local_directory": "source-vault/game-engines/reimplementations/OpenRA__OpenRA",
+      "upstream_commit_sha": "b70cab2b43d831039b21528ac88f46180ae02b88",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 64135180,
+      "files": 4164,
+      "source_files": 1786,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "corsix-corsix-th",
+      "repo": "CorsixTH/CorsixTH",
+      "local_directory": "source-vault/game-engines/reimplementations/CorsixTH__CorsixTH",
+      "upstream_commit_sha": "2f98524c3b4bdd8911cf815d1bdb5af5083253f7",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 12319478,
+      "files": 666,
+      "source_files": 502,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "dk8827-ra-port",
+      "repo": "dk8827/ra-port",
+      "local_directory": "source-vault/game-ports/android-ports/dk8827__ra-port",
+      "upstream_commit_sha": "9495a0865b7290a92d6592ac479dffb89667d14c",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 13828080,
+      "files": 947,
+      "source_files": 871,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "brandon04gonzalez-p5r-android",
+      "repo": "Brandon04Gonzalez/p5r-android",
+      "local_directory": "source-vault/game-ports/android-ports/Brandon04Gonzalez__p5r-android",
+      "upstream_commit_sha": "6a0a13b9af5df3b5dc45d9d5b61bad7f78e3df4e",
+      "health_status": "EXPERIMENTAL",
+      "build_status": "NOT_PROBED",
+      "bytes": 4525772,
+      "files": 380,
+      "source_files": 296,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "pojavlauncherteam-pojavlauncher",
+      "repo": "PojavLauncherTeam/PojavLauncher",
+      "local_directory": "source-vault/game-ports/android-ports/PojavLauncherTeam__PojavLauncher",
+      "upstream_commit_sha": "b12ad048157b3aa255d078c235dd4571e1900309",
+      "health_status": "ARCHIVED_BUT_USABLE",
+      "build_status": "NOT_PROBED",
+      "bytes": 5774628,
+      "files": 571,
+      "source_files": 342,
       "checks": {
         "metadata_present": true,
         "directory_present": true,
@@ -764,9 +1392,665 @@
       "upstream_commit_sha": "dbc82f05b8ea34833de5b6a723eb60dd8398e0b1",
       "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "bytes": 722434,
+      "bytes": 720975,
       "files": 164,
       "source_files": 126,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "lavagang-melonloader",
+      "repo": "LavaGang/MelonLoader",
+      "local_directory": "source-vault/modding/mod-loaders/LavaGang__MelonLoader",
+      "upstream_commit_sha": "5aff4d9d7c16ae153aad2f1035114dbc2713bf99",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 4676854,
+      "files": 485,
+      "source_files": 416,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "minecraftforge-minecraftforge",
+      "repo": "MinecraftForge/MinecraftForge",
+      "local_directory": "source-vault/modding/mod-loaders/MinecraftForge__MinecraftForge",
+      "upstream_commit_sha": "24a5e2c8e3d5e8d9d72700c3bacb224ea51e4bb6",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 6761996,
+      "files": 2990,
+      "source_files": 997,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "fabricmc-fabric-loader",
+      "repo": "FabricMC/fabric-loader",
+      "local_directory": "source-vault/modding/mod-loaders/FabricMC__fabric-loader",
+      "upstream_commit_sha": "cb9523bc29ef775c50b6aef5e43bc56927cd8e67",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 1331141,
+      "files": 280,
+      "source_files": 211,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "neoforged-neoforge",
+      "repo": "neoforged/NeoForge",
+      "local_directory": "source-vault/modding/mod-loaders/neoforged__NeoForge",
+      "upstream_commit_sha": "2f7124d661cb437530ab39193d3b74149ff10ea7",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 10695933,
+      "files": 4196,
+      "source_files": 1585,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "tmodloader-tmodloader",
+      "repo": "tModLoader/tModLoader",
+      "local_directory": "source-vault/modding/mod-loaders/tModLoader__tModLoader",
+      "upstream_commit_sha": "446138667bea46c7c97a3cc7c35e71e18a771e2e",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 56875336,
+      "files": 4284,
+      "source_files": 2300,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "monomod-monomod",
+      "repo": "MonoMod/MonoMod",
+      "local_directory": "source-vault/modding/patches/MonoMod__MonoMod",
+      "upstream_commit_sha": "024979e3630a316ffd9711ec0790398363c6ac89",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 4448176,
+      "files": 497,
+      "source_files": 346,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "pardeike-harmony",
+      "repo": "pardeike/Harmony",
+      "local_directory": "source-vault/modding/patches/pardeike__Harmony",
+      "upstream_commit_sha": "77d29f71fcc6196027879702b83e9449224ffc1a",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 108056197,
+      "files": 2916,
+      "source_files": 2349,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "caffeinemc-sodium",
+      "repo": "CaffeineMC/sodium",
+      "local_directory": "source-vault/modding/game-modifications/CaffeineMC__sodium",
+      "upstream_commit_sha": "c31b8e664d2d2d9c34cd0180b0b02240a82e9f9d",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 2524740,
+      "files": 776,
+      "source_files": 665,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "irisshaders-iris",
+      "repo": "IrisShaders/Iris",
+      "local_directory": "source-vault/modding/game-modifications/IrisShaders__Iris",
+      "upstream_commit_sha": "a396565ebed5bf46c8156c64a720a7b0e5526dc6",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 3372856,
+      "files": 964,
+      "source_files": 817,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "xcollateral-vulkanmod",
+      "repo": "xCollateral/VulkanMod",
+      "local_directory": "source-vault/modding/game-modifications/xCollateral__VulkanMod",
+      "upstream_commit_sha": "087ef24e58e5522dec5ccb44f279768786bfb6da",
+      "health_status": "EXPERIMENTAL",
+      "build_status": "NOT_PROBED",
+      "bytes": 1594373,
+      "files": 357,
+      "source_files": 324,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "tes3mp-tes3mp",
+      "repo": "TES3MP/TES3MP",
+      "local_directory": "source-vault/modding/game-modifications/TES3MP__TES3MP",
+      "upstream_commit_sha": "49be5b6405d6ab427e06ed350cf76c715a1f3bdd",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 45758911,
+      "files": 4008,
+      "source_files": 3190,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "nexusmods-vortex",
+      "repo": "Nexus-Mods/Vortex",
+      "local_directory": "source-vault/modding/tools/Nexus-Mods__Vortex",
+      "upstream_commit_sha": "5e89845ceb5b760f1dfa13e69a827647a2cc0884",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 102682590,
+      "files": 5023,
+      "source_files": 3905,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "modorganizer2-modorganizer",
+      "repo": "ModOrganizer2/modorganizer",
+      "local_directory": "source-vault/modding/tools/ModOrganizer2__modorganizer",
+      "upstream_commit_sha": "4ba22f0d8b6f9e08e44008b8395cd774551b4ebe",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 4323657,
+      "files": 612,
+      "source_files": 347,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "loot-loot",
+      "repo": "loot/loot",
+      "local_directory": "source-vault/modding/tools/loot__loot",
+      "upstream_commit_sha": "b59f8fad47f06114f8836858ad25bb33bd2f391a",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 4480942,
+      "files": 358,
+      "source_files": 203,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "farama-gymnasium",
+      "repo": "Farama-Foundation/Gymnasium",
+      "local_directory": "source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium",
+      "upstream_commit_sha": "87e6a07ddda432501f58c50c830cd0c6bb68f19b",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_TESTED",
+      "bytes": 103534278,
+      "files": 749,
+      "source_files": 274,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "farama-pettingzoo",
+      "repo": "Farama-Foundation/PettingZoo",
+      "local_directory": "source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__PettingZoo",
+      "upstream_commit_sha": "2df703f66cf202eecba768d3fb6aa07ff9b523db",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_TESTED",
+      "bytes": 43632057,
+      "files": 690,
+      "source_files": 307,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "farama-minigrid",
+      "repo": "Farama-Foundation/MiniGrid",
+      "local_directory": "source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__MiniGrid",
+      "upstream_commit_sha": "78ee96393b30c072fbedc5495797457cde788b70",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_TESTED",
+      "bytes": 12568831,
+      "files": 310,
+      "source_files": 96,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "farama-arcadelearningenvironment",
+      "repo": "Farama-Foundation/Arcade-Learning-Environment",
+      "local_directory": "source-vault/ai-gaming/runtime-adapters/Farama-Foundation__Arcade-Learning-Environment",
+      "upstream_commit_sha": "9730633b83ae83cd68c4e0d200f00e4046bf15dc",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 21463232,
+      "files": 752,
+      "source_files": 365,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "farama-vizdoom",
+      "repo": "Farama-Foundation/ViZDoom",
+      "local_directory": "source-vault/ai-gaming/runtime-adapters/Farama-Foundation__ViZDoom",
+      "upstream_commit_sha": "53ad7c64e5b5806402e1fcaaed69b30662827d15",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 56910974,
+      "files": 2498,
+      "source_files": 1585,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": [
+          {
+            "path": ".git",
+            "reason": "git_metadata"
+          }
+        ]
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "dlr-rm-stable-baselines3",
+      "repo": "DLR-RM/stable-baselines3",
+      "local_directory": "source-vault/ai-gaming/reinforcement-learning/DLR-RM__stable-baselines3",
+      "upstream_commit_sha": "928637704bac7a3334a82c5f01b5f022d514384c",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 2650172,
+      "files": 184,
+      "source_files": 107,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "openai-retro",
+      "repo": "openai/retro",
+      "local_directory": "source-vault/ai-gaming/runtime-adapters/openai__retro",
+      "upstream_commit_sha": "094531b16221d9199c2e9b7913259ba448c57e37",
+      "health_status": "ARCHIVED_BUT_USABLE",
+      "build_status": "NOT_PROBED",
+      "bytes": 217219600,
+      "files": 11398,
+      "source_files": 3191,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "openai-gym",
+      "repo": "openai/gym",
+      "local_directory": "source-vault/ai-gaming/reinforcement-learning/openai__gym",
+      "upstream_commit_sha": "bc212954b6713d5db303b3ead124de6cba66063e",
+      "health_status": "ARCHIVED_BUT_USABLE",
+      "build_status": "NOT_PROBED",
+      "bytes": 1868075,
+      "files": 303,
+      "source_files": 188,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "unity-technologies-ml-agents",
+      "repo": "Unity-Technologies/ml-agents",
+      "local_directory": "source-vault/ai-gaming/reinforcement-learning/Unity-Technologies__ml-agents",
+      "upstream_commit_sha": "4649106d09088a6135397e0f8ed7015ec600834a",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 138187433,
+      "files": 2215,
+      "source_files": 586,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "minerl-minerl",
+      "repo": "minerllabs/minerl",
+      "local_directory": "source-vault/ai-gaming/runtime-adapters/minerllabs__minerl",
+      "upstream_commit_sha": "cdeae668c2f334e3c9117adf651b5a94436b45f8",
+      "health_status": "EXPERIMENTAL",
+      "build_status": "NOT_PROBED",
+      "bytes": 63715270,
+      "files": 460,
+      "source_files": 293,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "minedojo-minedojo",
+      "repo": "MineDojo/MineDojo",
+      "local_directory": "source-vault/ai-gaming/runtime-adapters/MineDojo__MineDojo",
+      "upstream_commit_sha": "2731bc27394269643b43828d9db8ab3a364601f0",
+      "health_status": "EXPERIMENTAL",
+      "build_status": "NOT_PROBED",
+      "bytes": 32248900,
+      "files": 372,
+      "source_files": 281,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "facebookresearch-nle",
+      "repo": "facebookresearch/nle",
+      "local_directory": "source-vault/ai-gaming/runtime-adapters/facebookresearch__nle",
+      "upstream_commit_sha": "862a439a84f52abca94d1f744d57061da12c5831",
+      "health_status": "ARCHIVED_BUT_USABLE",
+      "build_status": "NOT_PROBED",
+      "bytes": 26163236,
+      "files": 1476,
+      "source_files": 865,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": [
+          {
+            "path": ".git",
+            "reason": "git_metadata"
+          }
+        ]
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "microsoft-malmo",
+      "repo": "microsoft/malmo",
+      "local_directory": "source-vault/ai-gaming/runtime-adapters/microsoft__malmo",
+      "upstream_commit_sha": "2af08005411e78c79a44528e9da2f17a167e1f6b",
+      "health_status": "ARCHIVED_BUT_USABLE",
+      "build_status": "NOT_PROBED",
+      "bytes": 4462332,
+      "files": 484,
+      "source_files": 356,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "serpentai-serpentai",
+      "repo": "SerpentAI/SerpentAI",
+      "local_directory": "source-vault/ai-gaming/input-automation/SerpentAI__SerpentAI",
+      "upstream_commit_sha": "00a487dd088c6ca2528d025f3273c0a796efe210",
+      "health_status": "ARCHIVED_BUT_USABLE",
+      "build_status": "NOT_PROBED",
+      "bytes": 3830452,
+      "files": 137,
+      "source_files": 106,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "edbeeching-godot-rl-agents",
+      "repo": "edbeeching/godot_rl_agents",
+      "local_directory": "source-vault/ai-gaming/runtime-adapters/edbeeching__godot_rl_agents",
+      "upstream_commit_sha": "207b6f476f5846f33d08b92c7a350147e7b78bf5",
+      "health_status": "EXPERIMENTAL",
+      "build_status": "NOT_PROBED",
+      "bytes": 1913388,
+      "files": 77,
+      "source_files": 40,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "ultralytics-yolov5",
+      "repo": "ultralytics/yolov5",
+      "local_directory": "source-vault/ai-gaming/computer-vision/ultralytics__yolov5",
+      "upstream_commit_sha": "7b7e2590c33eae63b03e4207247ba28d2f1f8212",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 1903339,
+      "files": 144,
+      "source_files": 61,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "colyseus-colyseus",
+      "repo": "colyseus/colyseus",
+      "local_directory": "source-vault/game-engines/browser-multiplayer/colyseus__colyseus",
+      "upstream_commit_sha": "f165c5ef59504f3cf2e6deed57ea61b3510d3cea",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 5824701,
+      "files": 794,
+      "source_files": 658,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "geckos-io-geckos-io",
+      "repo": "geckosio/geckos.io",
+      "local_directory": "source-vault/game-engines/browser-multiplayer/geckosio__geckos.io",
+      "upstream_commit_sha": "d069b53049782bcf75dcc10e6f0891fb2a907db9",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 1026127,
+      "files": 110,
+      "source_files": 71,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "socketio-socket-io",
+      "repo": "socketio/socket.io",
+      "local_directory": "source-vault/game-engines/browser-multiplayer/socketio__socket.io",
+      "upstream_commit_sha": "be68fad6bd041cf0d7d1a10062e8eb421bacf147",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 16679005,
+      "files": 848,
+      "source_files": 544,
+      "checks": {
+        "metadata_present": true,
+        "directory_present": true,
+        "hash_match": true,
+        "required_fields": true,
+        "forbidden_files": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "id": "lance-gg-lance-gg",
+      "repo": "lance-gg/lance",
+      "local_directory": "source-vault/game-engines/browser-multiplayer/lance-gg__lance",
+      "upstream_commit_sha": "fd9bc5dce93f59684acc0c862a3a7849b993f65a",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_PROBED",
+      "bytes": 658289,
+      "files": 101,
+      "source_files": 67,
       "checks": {
         "metadata_present": true,
         "directory_present": true,

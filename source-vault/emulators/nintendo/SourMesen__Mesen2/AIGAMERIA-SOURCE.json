@@ -35,7 +35,7 @@
   "upstream_language": "C++",
   "upstream_archived": true,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:36:19.370Z",
+  "imported_at": "2026-12-17T22:57:06.520Z",
   "local_directory": "source-vault/emulators/nintendo/SourMesen__Mesen2",
   "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
   "source_completeness_notes": [],
@@ -67,8 +67,8 @@
   "catalog_notes": "Multi-system emulator with NES/SNES/GB/GBA/PCE support.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -247,12 +247,6 @@
             "line": 70,
             "pattern": "screenshot",
             "excerpt": "static int TakeScreenshot(lua_State *lua);"
-          },
-          {
-            "path": "Core/Shared/EmuSettings.cpp",
-            "line": 300,
-            "pattern": "screenshot",
-            "excerpt": "ProcessString(_screenshotFolder, &_preferences.ScreenshotFolderOverride);"
           }
         ]
       },
@@ -276,12 +270,6 @@
             "line": 235,
             "pattern": "sendInput",
             "excerpt": "void GameClientConnection::SendInput()"
-          },
-          {
-            "path": "Core/Netplay/GameClientConnection.h",
-            "line": 58,
-            "pattern": "sendInput",
-            "excerpt": "void SendInput();"
           }
         ]
       },
@@ -300,12 +288,6 @@
             "line": 39,
             "pattern": "gamepad",
             "excerpt": "if((libevdev_has_event_type(device, EV_KEY) && libevdev_has_event_code(device, EV_KEY, BTN_GAMEPAD)) ||"
-          },
-          {
-            "path": "Linux/LinuxGameController.h",
-            "line": 9,
-            "pattern": "GameController",
-            "excerpt": "class LinuxGameController"
           }
         ]
       },
@@ -324,12 +306,6 @@
             "line": 58,
             "pattern": "mouse",
             "excerpt": "static int GetMouseState(lua_State *lua);"
-          },
-          {
-            "path": "Core/GBA/Cart/GbaTiltSensor.h",
-            "line": 22,
-            "pattern": "mouse",
-            "excerpt": "MouseMovement mov = {};"
           }
         ]
       },
@@ -348,12 +324,6 @@
             "line": 29,
             "pattern": "readMemory",
             "excerpt": "static int ReadMemory(lua_State *lua);"
-          },
-          {
-            "path": "Core/Gameboy/GbCpu.cpp",
-            "line": 483,
-            "pattern": "readMemory",
-            "excerpt": "uint8_t value = ReadMemory<MemoryOperationType::ExecOpCode, GbOamCorruptionType::ReadIncDec>(_state.PC);"
           }
         ]
       },
@@ -372,12 +342,6 @@
             "line": 72,
             "pattern": "savestate",
             "excerpt": "static int CreateSavestate(lua_State *lua);"
-          },
-          {
-            "path": "Core/Debugger/ScriptingContext.cpp",
-            "line": 15,
-            "pattern": "savestate",
-            "excerpt": "#include \"Shared/SaveStateManager.h\""
           }
         ]
       },
@@ -396,12 +360,6 @@
             "line": 72,
             "pattern": "savestate",
             "excerpt": "static int CreateSavestate(lua_State *lua);"
-          },
-          {
-            "path": "Core/Debugger/ScriptingContext.cpp",
-            "line": 15,
-            "pattern": "savestate",
-            "excerpt": "#include \"Shared/SaveStateManager.h\""
           }
         ]
       },
@@ -420,12 +378,6 @@
             "line": 31,
             "pattern": "movie",
             "excerpt": "#include \"Shared/Movies/MovieManager.h\""
-          },
-          {
-            "path": "Core/Netplay/GameClientConnection.cpp",
-            "line": 5,
-            "pattern": "movie",
-            "excerpt": "#include \"Netplay/MovieDataMessage.h\""
           }
         ]
       },
@@ -444,12 +396,6 @@
             "line": 8,
             "pattern": "scripting",
             "excerpt": "class ScriptingContext;"
-          },
-          {
-            "path": "Core/Debugger/ScriptHost.cpp",
-            "line": 3,
-            "pattern": "scripting",
-            "excerpt": "#include \"Debugger/ScriptingContext.h\""
           }
         ]
       },
@@ -468,12 +414,6 @@
             "line": 4,
             "pattern": "debugger",
             "excerpt": "#include \"Debugger/IAssembler.h\""
-          },
-          {
-            "path": "Core/Debugger/BaseEventManager.cpp",
-            "line": 2,
-            "pattern": "debugger",
-            "excerpt": "#include \"Debugger/BaseEventManager.h\""
           }
         ]
       },
@@ -492,12 +432,6 @@
             "line": 3,
             "pattern": "netplay",
             "excerpt": "#include \"Netplay/NetMessage.h\""
-          },
-          {
-            "path": "Core/Netplay/GameClient.cpp",
-            "line": 2,
-            "pattern": "netplay",
-            "excerpt": "#include \"Netplay/GameClient.h\""
           }
         ]
       },
@@ -540,12 +474,6 @@
             "line": 202,
             "pattern": "_WIN32",
             "excerpt": "#if (defined(WIN32) || defined(_WIN32) || defined(__WIN32__))"
-          },
-          {
-            "path": "Core/Gameboy/Debugger/GbPpuTools.cpp",
-            "line": 48,
-            "pattern": "MSVC",
-            "excerpt": "//This is done manually to avoid a bug where MSVC calculates the tileStart value wrong."
           }
         ]
       },
@@ -564,12 +492,6 @@
             "line": 540,
             "pattern": "X11",
             "excerpt": "} else if(addr >= 0x100 && addr < 0x110) {"
-          },
-          {
-            "path": "Core/GBA/GbaPpu.cpp",
-            "line": 1339,
-            "pattern": "X11",
-            "excerpt": "case 0x11: case 0x15: case 0x19: case 0x1D:"
           }
         ]
       },
@@ -588,12 +510,6 @@
             "line": 17,
             "pattern": "__APPLE__",
             "excerpt": "#elif __APPLE__"
-          },
-          {
-            "path": "Lua/luaconf.h",
-            "line": 67,
-            "pattern": "macOS",
-            "excerpt": "#if defined(LUA_USE_MACOSX)"
           }
         ]
       },
@@ -612,12 +528,6 @@
             "line": 21,
             "pattern": "ios",
             "excerpt": "_outputFile.open(filename, ios::out | ios::binary);"
-          },
-          {
-            "path": "Core/GBA/Cart/GbaGpio.h",
-            "line": 12,
-            "pattern": "ios",
-            "excerpt": "GbaGpioState _state = {};"
           }
         ]
       },
@@ -636,12 +546,6 @@
             "line": 63,
             "pattern": "dlopen",
             "excerpt": "#define LUA_USE_DLOPEN\t\t/* needs an extra library: -ldl */"
-          },
-          {
-            "path": "Sdl/SdlRenderer.cpp",
-            "line": 70,
-            "pattern": "LoadLibrary",
-            "excerpt": "if(SDL_GL_LoadLibrary(NULL) != 0) {"
           }
         ]
       },
@@ -678,12 +582,6 @@
             "line": 380,
             "pattern": "bot",
             "excerpt": "Both = 3"
-          },
-          {
-            "path": "Core/Debugger/Debugger.cpp",
-            "line": 156,
-            "pattern": "bot",
-            "excerpt": "//Call twice to clear both current and previous frame"
           }
         ]
       }
@@ -707,6 +605,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "120aba0544573ae6f69fb8e3c8de8de8a9ebf1664359f14dd40bc59859555397",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

@@ -1,0 +1,22 @@
+--- a/net/minecraft/client/renderer/texture/TextureAtlas.java
++++ b/net/minecraft/client/renderer/texture/TextureAtlas.java
+@@ -139,6 +_,7 @@
+         }
+ 
+         this.uploadInitialContents();
++        net.minecraftforge.client.ForgeHooksClient.onTextureStitchedPost(this);
+         if (SharedConstants.DEBUG_DUMP_TEXTURE_ATLAS) {
+             Path dumpDir = TextureUtil.getDebugTexturePath();
+ 
+@@ -313,6 +_,11 @@
+ 
+     public int maxSupportedTextureSize() {
+         return this.maxSupportedTextureSize;
++    }
++
++    /** {@return the set of sprites in this atlas} */
++    public java.util.Set<Identifier> getTextureLocations() {
++        return java.util.Collections.unmodifiableSet(texturesByName.keySet());
+     }
+ 
+     public TextureResources getTexture() {

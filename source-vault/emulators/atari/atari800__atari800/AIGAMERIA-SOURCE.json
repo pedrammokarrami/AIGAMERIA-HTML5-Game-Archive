@@ -30,7 +30,7 @@
   "upstream_language": "C",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:40:10.639Z",
+  "imported_at": "2026-12-17T23:03:19.213Z",
   "local_directory": "source-vault/emulators/atari/atari800__atari800",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -66,8 +66,8 @@
   "catalog_notes": "Atari 8-bit computer emulator. Firmware/ROM requirements are documented upstream; no BIOS is imported.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -302,12 +302,6 @@
             "line": 1480,
             "pattern": "screenshot",
             "excerpt": "#ifdef SCREENSHOTS"
-          },
-          {
-            "path": "src/atari_curses.c",
-            "line": 725,
-            "pattern": "screenshot",
-            "excerpt": "keycode = AKEY_SCREENSHOT;"
           }
         ]
       },
@@ -326,12 +320,6 @@
             "line": 4,
             "pattern": "ffmpeg",
             "excerpt": "* This is a derivative work of code from the FFmpeg project. The FFmpeg code"
-          },
-          {
-            "path": "src/codecs/container_avi.c",
-            "line": 87,
-            "pattern": "avi_write",
-            "excerpt": "/* AVI_WriteHeader creates and writes out the file header. Note that this"
           }
         ]
       },
@@ -362,12 +350,6 @@
             "line": 191,
             "pattern": "gamepad",
             "excerpt": "// Joystick/gamepad axis and hat input"
-          },
-          {
-            "path": "src/sdl/input.c",
-            "line": 88,
-            "pattern": "SDL_Joystick",
-            "excerpt": "static SDL_Joystick *host_joys[MAX_HOST_JOYSTICKS];"
           }
         ]
       },
@@ -386,12 +368,6 @@
             "line": 28,
             "pattern": "keyboard",
             "excerpt": ";\t  effect of reusing the keyboard handler."
-          },
-          {
-            "path": "emuos/src/editor.s",
-            "line": 29,
-            "pattern": "keyboard",
-            "excerpt": "; mode. In forced read mode, no keyboard input is fetched and instead"
           }
         ]
       },
@@ -415,12 +391,6 @@
             "line": 15,
             "pattern": "savestate",
             "excerpt": "MEN_PROJECT_SAVESTATE,"
-          },
-          {
-            "path": "src/android/jni/jni.c",
-            "line": 148,
-            "pattern": "savestate",
-            "excerpt": "static jboolean JNICALL NativeSaveState(JNIEnv *env, jobject this, jstring fname)"
           }
         ]
       },
@@ -439,12 +409,6 @@
             "line": 15,
             "pattern": "savestate",
             "excerpt": "MEN_PROJECT_SAVESTATE,"
-          },
-          {
-            "path": "src/android/jni/jni.c",
-            "line": 148,
-            "pattern": "savestate",
-            "excerpt": "static jboolean JNICALL NativeSaveState(JNIEnv *env, jobject this, jstring fname)"
           }
         ]
       },
@@ -480,12 +444,6 @@
             "line": 31,
             "pattern": "breakpoint",
             "excerpt": "Define MONITOR_BREAK if you want code breakpoints and execution history."
-          },
-          {
-            "path": "src/dc/atari_dc.c",
-            "line": 1526,
-            "pattern": "breakpoint",
-            "excerpt": "//gdb_breakpoint();"
           }
         ]
       },
@@ -504,12 +462,6 @@
             "line": 47,
             "pattern": "rollback",
             "excerpt": "parPtrSav:\t\t\t\t\t;[6 bytes] VNTD/VVTP/STMTAB save area for parser rollback"
-          },
-          {
-            "path": "src/pbi.c",
-            "line": 167,
-            "pattern": "coop",
-            "excerpt": "/* Remaining PBI devices cooperate, following spec */"
           }
         ]
       },
@@ -533,12 +485,6 @@
             "line": 31,
             "pattern": "AndroidManifest",
             "excerpt": "manifest.srcFile(\"AndroidManifest.xml\")"
-          },
-          {
-            "path": "src/android/jni/Application.mk",
-            "line": 1,
-            "pattern": "android",
-            "excerpt": "APP_PLATFORM := android-9"
           }
         ]
       },
@@ -557,12 +503,6 @@
             "line": 7,
             "pattern": "windows.h",
             "excerpt": "#include <windows.h>"
-          },
-          {
-            "path": "src/devices.c",
-            "line": 54,
-            "pattern": "WIN32",
-            "excerpt": "/* WIN32 */"
           }
         ]
       },
@@ -581,12 +521,6 @@
             "line": 76,
             "pattern": "linux",
             "excerpt": "if test \"$TRAVIS_OS_NAME\" = linux; then"
-          },
-          {
-            "path": ".travis/install_prerequisities.sh",
-            "line": 6,
-            "pattern": "linux",
-            "excerpt": "linux)"
           }
         ]
       },
@@ -605,12 +539,6 @@
             "line": 27,
             "pattern": "macOS",
             "excerpt": "rm -rf src/macosx/SDL.Framework"
-          },
-          {
-            "path": ".travis/setup_env.sh",
-            "line": 28,
-            "pattern": "macOS",
-            "excerpt": "archive_tag=-macosx"
           }
         ]
       },
@@ -629,12 +557,6 @@
             "line": 15,
             "pattern": "ios",
             "excerpt": "SRC_BIOS_SHARED=\\"
-          },
-          {
-            "path": "emuos/src/bootscreen.s",
-            "line": 373,
-            "pattern": "ios",
-            "excerpt": "_KERNELSTR_BIOS_NAME_INTERNAL"
           }
         ]
       },
@@ -653,12 +575,6 @@
             "line": 137,
             "pattern": "dlopen",
             "excerpt": "osl_handle = dlopen(\"libOpenSLES.so\", RTLD_LAZY);"
-          },
-          {
-            "path": "src/android/settings.gradle.kts",
-            "line": 1,
-            "pattern": "plugin",
-            "excerpt": "pluginManagement {"
           }
         ]
       },
@@ -680,12 +596,6 @@
           {
             "path": "emuos/src/cio.s",
             "line": 503,
-            "pattern": "bot",
-            "excerpt": "; [OSManual p236] \"Although both the outer level IOCB and the Zero-page"
-          },
-          {
-            "path": "emuos/src/cio816.s",
-            "line": 513,
             "pattern": "bot",
             "excerpt": "; [OSManual p236] \"Although both the outer level IOCB and the Zero-page"
           }
@@ -711,6 +621,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "0c8e45c65459846a06ea952eec1d2afd34d37478318458541dc2ca886dd0507e",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

@@ -33,7 +33,7 @@
   "upstream_language": "TypeScript",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:35:43.832Z",
+  "imported_at": "2026-12-17T22:56:55.536Z",
   "local_directory": "source-vault/multi-system/frameworks/arianrhodsandlot__nostalgist",
   "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
   "source_completeness_notes": [],
@@ -64,8 +64,8 @@
   "catalog_notes": "JavaScript library for running retro console emulators in browsers using libretro cores.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -208,12 +208,6 @@
             "line": 240,
             "pattern": "screenshot",
             "excerpt": "async screenshot() {"
-          },
-          {
-            "path": "src/classes/emulator-file-system.ts",
-            "line": 14,
-            "pattern": "screenshot",
-            "excerpt": "const screenshotsDirectory = path.join(userdataDirectory, 'screenshots')"
           }
         ]
       },
@@ -267,12 +261,6 @@
             "line": 1,
             "pattern": "keyboard",
             "excerpt": "export const keyboardCodeMap: Record<string, string> = {"
-          },
-          {
-            "path": "src/libs/keyboard-events.ts",
-            "line": 14,
-            "pattern": "keyboard",
-            "excerpt": "/** Points Emscripten's keyboard handlers at the target that should be receiving them, and wraps them so that the"
           }
         ]
       },
@@ -296,12 +284,6 @@
             "line": 191,
             "pattern": "savestate",
             "excerpt": "async saveState() {"
-          },
-          {
-            "path": "src/classes/emulator.ts",
-            "line": 340,
-            "pattern": "savestate",
-            "excerpt": "async saveState() {"
           }
         ]
       },
@@ -320,12 +302,6 @@
             "line": 191,
             "pattern": "savestate",
             "excerpt": "async saveState() {"
-          },
-          {
-            "path": "src/classes/emulator.ts",
-            "line": 342,
-            "pattern": "save_state",
-            "excerpt": "this.callCommand('_cmd_save_state')"
           }
         ]
       },
@@ -344,12 +320,6 @@
             "line": 31,
             "pattern": "replay",
             "excerpt": "input_record_replay: RetroArchInputButton"
-          },
-          {
-            "path": "src/types/retroarch-config/quick-menu.ts",
-            "line": 10,
-            "pattern": "replay",
-            "excerpt": "quick_menu_show_replay: boolean"
           }
         ]
       },
@@ -378,12 +348,6 @@
             "line": 32,
             "pattern": "netplay",
             "excerpt": "input_netplay_game_watch: 'nul', // override default 'i',"
-          },
-          {
-            "path": "src/types/retroarch-config/input.ts",
-            "line": 22,
-            "pattern": "netplay",
-            "excerpt": "input_netplay_game_watch: RetroArchInputButton"
           }
         ]
       },
@@ -402,12 +366,6 @@
             "line": 6,
             "pattern": "EMSCRIPTEN",
             "excerpt": "\"emscripten\","
-          },
-          {
-            "path": "playground/activate.ts",
-            "line": 11,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "const coreRepo = 'arianrhodsandlot/retroarch-emscripten-build'"
           }
         ]
       },
@@ -466,12 +424,6 @@
             "line": 752,
             "pattern": "ios",
             "excerpt": "const { bios, rom, signal, sram, state } = this.options"
-          },
-          {
-            "path": "src/classes/nostalgist.ts",
-            "line": 109,
-            "pattern": "ios",
-            "excerpt": "*   bios: ['neogeo.zip'],"
           }
         ]
       },
@@ -514,12 +466,6 @@
             "line": 85,
             "pattern": "bot",
             "excerpt": "// both RetroArch and the core were heard from, which is only knowable by having parsed their level tags"
-          },
-          {
-            "path": "tests/integration/nostalgist.spec.ts",
-            "line": 8,
-            "pattern": "bot",
-            "excerpt": "'https://buildbot.libretro.com/assets/cores/Nintendo%20-%20Nintendo%20Entertainment%20System/Super%20Tilt%20Bro%20%28USA%29.nes'"
           }
         ]
       }
@@ -543,6 +489,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "15d6efdae2f2a79a75b246d5ad61bef75b2dec246a4695deb02bfd67f1bfe57e",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

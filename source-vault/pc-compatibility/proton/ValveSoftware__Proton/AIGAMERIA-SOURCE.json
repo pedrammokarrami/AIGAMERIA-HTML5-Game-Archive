@@ -1,0 +1,677 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "valvesoftware-proton",
+  "title": "Proton",
+  "category": "pc-compatibility",
+  "subcategory": "proton",
+  "kind": "pc_compatibility_layer",
+  "platforms": [
+    "Linux",
+    "Steam Deck",
+    "Windows games"
+  ],
+  "execution_targets": [
+    "Native",
+    "Steam runtime"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/ValveSoftware/Proton",
+  "repository_owner": "ValveSoftware",
+  "repository_name": "Proton",
+  "repository_full_name": "ValveSoftware/Proton",
+  "original_repository_input": "ValveSoftware/Proton",
+  "upstream_default_branch": "proton_11.0",
+  "upstream_commit_sha": "e78e12322b45bb31e95420a98d41e9aa13c2c07f",
+  "upstream_commit_url": "https://github.com/ValveSoftware/Proton/commit/e78e12322b45bb31e95420a98d41e9aa13c2c07f",
+  "upstream_version": "proton_11.0@e78e12322b45",
+  "upstream_description": "Compatibility tool for Steam Play based on Wine and additional components",
+  "upstream_stars": 33532,
+  "upstream_forks": 1833,
+  "upstream_pushed_at": "2026-12-17T17:57:06Z",
+  "upstream_size_kb": 207604,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:55:07.071Z",
+  "local_directory": "source-vault/pc-compatibility/proton/ValveSoftware__Proton",
+  "source_completeness_status": "SOURCE_SNAPSHOT_SUBMODULES_INCOMPLETE",
+  "source_completeness_notes": [
+    "Missing submodule paths: Vulkan-Loader, gst-libav"
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "LICENSE.proton",
+      "fonts/noto/LICENSE",
+      "fonts/source-han-sans/LICENSE.txt",
+      "fonts/ume/license.html",
+      "icu/LICENSE",
+      "lsteamclient/LICENSE",
+      "vrclient_x64/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "One or more upstream submodules are missing from this snapshot.",
+    "5 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Steam Play compatibility tool built on Wine and related subprojects. Submodules (including the Wine tree) are not fetched so the snapshot remains bounded.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 3579,
+    "directory_count": 203,
+    "total_bytes": 114653853,
+    "source_file_count": 3440,
+    "source_bytes": 88560804,
+    "license_files": [
+      "LICENSE",
+      "LICENSE.proton",
+      "fonts/noto/LICENSE",
+      "fonts/source-han-sans/LICENSE.txt",
+      "fonts/ume/license.html",
+      "icu/LICENSE",
+      "lsteamclient/LICENSE",
+      "vrclient_x64/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "docker/README.md",
+      "icu/README.md"
+    ],
+    "build_files": [
+      "Makefile",
+      "docker/Makefile",
+      "media/Makefile",
+      "symstore/Makefile"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/compatibility-report.md",
+      ".github/ISSUE_TEMPLATE/feature-request.md",
+      ".github/ISSUE_TEMPLATE/other.md",
+      ".github/ISSUE_TEMPLATE/whitelist-request.md",
+      "AGENTS.md",
+      "README.md",
+      "docker/README.md",
+      "docs/CONTROLLERS.md",
+      "docs/DEBUGGING-LINUX.md",
+      "docs/DEBUGGING-WINDOWS.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "wine",
+      "dxvk",
+      "openvr",
+      "fonts/liberation-fonts",
+      "gstreamer",
+      "gst-orc",
+      "vkd3d-proton",
+      "OpenXR-SDK",
+      "dxvk-nvapi",
+      "vkd3d",
+      "Vulkan-Headers",
+      "SPIRV-Headers",
+      "Vulkan-Loader",
+      "gst-libav",
+      "ffmpeg",
+      "dav1d",
+      "gst-plugins-rs",
+      "graphene",
+      "glslang",
+      "piper",
+      "openfst",
+      "kaldi",
+      "vosk-api",
+      "FEX",
+      "libsoup",
+      "piper-phonemize"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 26,
+      ".md": 18,
+      ".yml": 1,
+      ".json": 5,
+      ".proton": 1,
+      ".in": 8,
+      ".template": 1,
+      ".sh": 4,
+      ".py": 7,
+      ".license": 1,
+      ".patch": 19,
+      ".png": 8,
+      ".ttf": 34,
+      ".pe": 1,
+      ".sc": 4,
+      ".txt": 3,
+      ".k": 2,
+      ".html": 1,
+      ".cpp": 345,
+      ".h": 2985,
+      ".spec": 4,
+      ".c": 80,
+      ".cs": 2,
+      ".mk": 12,
+      ".mka": 1,
+      ".mkv": 1,
+      ".ptna": 1,
+      ".7_tracked_files": 1,
+      ".vdf": 2,
+      ".gudl": 1
+    },
+    "top_level_entries": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      "AGENTS.md",
+      "FEX",
+      "FEX_Config.json",
+      "LICENSE",
+      "LICENSE.proton",
+      "Makefile",
+      "Makefile.in",
+      "OpenXR-SDK",
+      "README.md",
+      "SPIRV-Headers",
+      "Vulkan-Headers",
+      "compatibilitytool.vdf.template",
+      "configure.sh",
+      "dav1d",
+      "default_pfx.py",
+      "dist.LICENSE",
+      "docker",
+      "docs",
+      "dxvk",
+      "dxvk-nvapi",
+      "ffmpeg",
+      "filelock.py",
+      "fonts",
+      "glslang",
+      "graphene",
+      "gst-orc",
+      "gst-plugins-rs",
+      "gstreamer",
+      "icu",
+      "kaldi",
+      "libsoup",
+      "lsteamclient",
+      "make",
+      "media",
+      "openfst",
+      "openvr",
+      "piper",
+      "piper-phonemize",
+      "proton",
+      "proton_3.7_tracked_files",
+      "steam_helper",
+      "steampipe_fixups.py",
+      "symstore",
+      "toolmanifest_arm64.vdf",
+      "toolmanifest_x86_64.vdf",
+      "user_settings.sample.py",
+      "vkd3d",
+      "vkd3d-proton",
+      "vosk-api",
+      "vrclient_x64",
+      "wine",
+      "wineopenxr",
+      "xalia-fixups.gudl"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 5,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 97325772,
+    "removed_files_examples": [
+      {
+        "path": "fonts/source-han-sans/Bold/cidfont.ps.OTC.SC",
+        "bytes": 27702343,
+        "reason": "file_over_20mb"
+      },
+      {
+        "path": "fonts/source-han-sans/Regular/cidfont.ps.OTC.SC",
+        "bytes": 26326163,
+        "reason": "file_over_20mb"
+      },
+      {
+        "path": "fonts/source-han-sans/Regular/cidfont.ps.OTC.K",
+        "bytes": 26326118,
+        "reason": "file_over_20mb"
+      },
+      {
+        "path": "icu/icu-6.8.2-x86_64.tar.xz",
+        "bytes": 8621804,
+        "reason": "blocked_asset_extension:.xz"
+      },
+      {
+        "path": "icu/icu-6.8.2-x86.tar.xz",
+        "bytes": 8349344,
+        "reason": "blocked_asset_extension:.xz"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "wine",
+      "dxvk",
+      "openvr",
+      "fonts/liberation-fonts",
+      "gstreamer",
+      "gst-orc",
+      "vkd3d-proton",
+      "OpenXR-SDK",
+      "dxvk-nvapi",
+      "vkd3d",
+      "Vulkan-Headers",
+      "SPIRV-Headers",
+      "Vulkan-Loader",
+      "gst-libav",
+      "ffmpeg",
+      "dav1d",
+      "gst-plugins-rs",
+      "graphene",
+      "glslang",
+      "piper",
+      "openfst",
+      "kaldi",
+      "vosk-api",
+      "FEX",
+      "libsoup",
+      "piper-phonemize"
+    ],
+    "missing": [
+      "Vulkan-Loader",
+      "gst-libav"
+    ],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "fetch_submodules=false in catalog",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 68,
+    "present_count": 15,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/cppISteamClient_SteamClient011.cpp",
+            "line": 350,
+            "pattern": "screenshot",
+            "excerpt": "NTSTATUS ISteamClient_SteamClient011_GetISteamScreenshots( void *args )"
+          },
+          {
+            "path": "lsteamclient/cppISteamClient_SteamClient012.cpp",
+            "line": 332,
+            "pattern": "screenshot",
+            "excerpt": "NTSTATUS ISteamClient_SteamClient012_GetISteamScreenshots( void *args )"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/cppISteamController_SteamController004.cpp",
+            "line": 314,
+            "pattern": "gamepad",
+            "excerpt": "NTSTATUS ISteamController_SteamController004_GetGamepadIndexForController( void *args )"
+          },
+          {
+            "path": "lsteamclient/cppISteamController_SteamController005.cpp",
+            "line": 350,
+            "pattern": "gamepad",
+            "excerpt": "NTSTATUS ISteamController_SteamController005_GetGamepadIndexForController( void *args )"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/cppISteamHTMLSurface_STEAMHTMLSURFACE_INTERFACE_VERSION_001.cpp",
+            "line": 228,
+            "pattern": "mouse",
+            "excerpt": "NTSTATUS ISteamHTMLSurface_STEAMHTMLSURFACE_INTERFACE_VERSION_001_MouseUp( void *args )"
+          },
+          {
+            "path": "lsteamclient/cppISteamHTMLSurface_STEAMHTMLSURFACE_INTERFACE_VERSION_002.cpp",
+            "line": 228,
+            "pattern": "mouse",
+            "excerpt": "NTSTATUS ISteamHTMLSurface_STEAMHTMLSURFACE_INTERFACE_VERSION_002_MouseUp( void *args )"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/steamworks_sdk_135a/steam_api.h",
+            "line": 135,
+            "pattern": "readMemory",
+            "excerpt": "// parameter storage. The SteamAPI_ReleaseCurrentThreadMemory() function"
+          },
+          {
+            "path": "lsteamclient/steamworks_sdk_136/steam_api.h",
+            "line": 135,
+            "pattern": "readMemory",
+            "excerpt": "// parameter storage. The SteamAPI_ReleaseCurrentThreadMemory() function"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/steamworks_sdk_130x/steamclientpublic.h",
+            "line": 265,
+            "pattern": "movie",
+            "excerpt": "k_EAppType_Film\t\t\t\t\t= 0x200,\t// A Movie (feature film)"
+          },
+          {
+            "path": "lsteamclient/steamworks_sdk_131/steamclientpublic.h",
+            "line": 265,
+            "pattern": "movie",
+            "excerpt": "k_EAppType_Film\t\t\t\t\t= 0x200,\t// A Movie (feature film)"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/steamworks_sdk_137/steam_api.h",
+            "line": 67,
+            "pattern": "debugger",
+            "excerpt": "// error message will be output to the debugger (or stderr) with further information."
+          },
+          {
+            "path": "lsteamclient/steamworks_sdk_138/steam_api.h",
+            "line": 67,
+            "pattern": "debugger",
+            "excerpt": "// error message will be output to the debugger (or stderr) with further information."
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/steamworks_sdk_099u/isteammatchmaking.h",
+            "line": 28,
+            "pattern": "multiplayer",
+            "excerpt": "// saves basic details about a multiplayer game server locally"
+          },
+          {
+            "path": "lsteamclient/steamworks_sdk_099v/isteammatchmaking.h",
+            "line": 28,
+            "pattern": "multiplayer",
+            "excerpt": "// saves basic details about a multiplayer game server locally"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/steamworks_sdk_143/isteamcontroller.h",
+            "line": 394,
+            "pattern": "android",
+            "excerpt": "k_ESteamInputType_AndroidController,\t// Unused"
+          },
+          {
+            "path": "lsteamclient/steamworks_sdk_143/isteaminput.h",
+            "line": 405,
+            "pattern": "android",
+            "excerpt": "k_ESteamInputType_AndroidController,\t// Unused"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "filelock.py",
+            "line": 43,
+            "pattern": "MSVC",
+            "excerpt": "import msvcrt"
+          },
+          {
+            "path": "lsteamclient/gen_wrapper.py",
+            "line": 1292,
+            "pattern": "_WIN32",
+            "excerpt": "args += [\"-D_WIN32\", \"-U__linux__\"]"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "configure.sh",
+            "line": 65,
+            "pattern": "linux",
+            "excerpt": "err \"The container cannot access files. Are you using SELinux?\""
+          },
+          {
+            "path": "default_pfx.py",
+            "line": 124,
+            "pattern": "linux",
+            "excerpt": "system_libdir = [\"/usr/aarch64-linux-gnu/lib\"] if arm64 else []"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/steamworks_sdk_123/isteamclient.h",
+            "line": 20,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__linux__) || defined(__APPLE__)"
+          },
+          {
+            "path": "lsteamclient/steamworks_sdk_123a/isteamclient.h",
+            "line": 20,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__linux__) || defined(__APPLE__)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/steamworks_sdk_099u/isteamclient.h",
+            "line": 45,
+            "pattern": "ios",
+            "excerpt": "//\t\t\tFor most scenarios this is all handled automatically via SteamAPI_Init()."
+          },
+          {
+            "path": "lsteamclient/steamworks_sdk_099v/isteamclient.h",
+            "line": 45,
+            "pattern": "ios",
+            "excerpt": "//\t\t\tFor most scenarios this is all handled automatically via SteamAPI_Init()."
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/steamworks_sdk_130x/steamclientpublic.h",
+            "line": 268,
+            "pattern": "plugin",
+            "excerpt": "k_EAppType_Plugin\t\t\t\t= 0x1000,\t// Plug-in types for other Apps"
+          },
+          {
+            "path": "lsteamclient/steamworks_sdk_131/steamclientpublic.h",
+            "line": 268,
+            "pattern": "plugin",
+            "excerpt": "k_EAppType_Plugin\t\t\t\t= 0x1000,\t// Plug-in types for other Apps"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "vrclient_x64/dxvk-interop.h",
+            "line": 10,
+            "pattern": "no_window",
+            "excerpt": "#ifndef COM_NO_WINDOWS_H"
+          },
+          {
+            "path": "wineopenxr/dxvk-interop.h",
+            "line": 10,
+            "pattern": "no_window",
+            "excerpt": "#ifndef COM_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "lsteamclient/cppISteamGameServer_SteamGameServer002.cpp",
+            "line": 192,
+            "pattern": "bot",
+            "excerpt": "params->_ret = iface->Obsolete_GSSetStatus( params->nAppIdServed, params->unServerFlags, params->cPlayers, params->cPlayersMax, params->cBotPlayers, params->unGamePort, params->pchServerName, params->pchGameDir, params->"
+          },
+          {
+            "path": "lsteamclient/cppISteamGameServer_SteamGameServer003.cpp",
+            "line": 210,
+            "pattern": "bot",
+            "excerpt": "params->_ret = iface->GSUpdateStatus( params->cPlayers, params->cPlayersMax, params->cBotPlayers, params->pchServerName, params->pSpectatorServerName, params->pchMapName );"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 3440,
+    "scanned_bytes": 69975950,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 2688,
+    "scanned_bytes": 41987791,
+    "scan_truncated": true
+  },
+  "local_content_hash": "277ba1ccadcc2aa6dac686809301b4900d3539c60b0d911a7d127fba9e9c050f",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

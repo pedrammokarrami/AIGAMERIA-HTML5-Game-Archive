@@ -1,0 +1,236 @@
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 155
+; Schema: 0
+OpCapability Shader
+OpCapability UniformBufferArrayDynamicIndexing
+OpCapability SampledImageArrayDynamicIndexing
+OpCapability StorageBufferArrayDynamicIndexing
+OpCapability StorageImageArrayDynamicIndexing
+OpCapability StorageImageWriteWithoutFormat
+OpCapability RayQueryKHR
+OpCapability RayTraversalPrimitiveCullingKHR
+OpCapability RayTracingKHR
+OpCapability RuntimeDescriptorArray
+OpCapability UniformBufferArrayNonUniformIndexing
+OpCapability SampledImageArrayNonUniformIndexing
+OpCapability StorageBufferArrayNonUniformIndexing
+OpCapability StorageImageArrayNonUniformIndexing
+OpCapability VulkanMemoryModel
+OpCapability ShaderInvocationReorderEXT
+OpExtension "SPV_EXT_descriptor_indexing"
+OpExtension "SPV_EXT_shader_invocation_reorder"
+OpExtension "SPV_KHR_ray_query"
+OpExtension "SPV_KHR_ray_tracing"
+OpMemoryModel Logical Vulkan
+OpEntryPoint RayGenerationKHR %3 "main" %8 %12 %16 %17 %21 %25 %35 %83
+OpName %3 "main"
+OpName %8 "AS"
+OpName %12 "IMG"
+OpName %14 ""
+OpName %19 ""
+OpName %81 "EmptyStruct"
+OpDecorate %8 DescriptorSet 40
+OpDecorate %8 Binding 30
+OpDecorate %12 DescriptorSet 20
+OpDecorate %12 Binding 10
+OpDecorate %12 NonReadable
+OpDecorate %25 BuiltIn LaunchIdKHR
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 1
+%6 = OpTypeAccelerationStructureKHR
+%7 = OpTypePointer UniformConstant %6
+%8 = OpVariable %7 UniformConstant
+%9 = OpTypeFloat 32
+%10 = OpTypeImage %9 2D 0 0 0 2 Unknown
+%11 = OpTypePointer UniformConstant %10
+%12 = OpVariable %11 UniformConstant
+%13 = OpTypeVector %9 3
+%14 = OpTypeStruct %13
+%15 = OpTypePointer RayPayloadKHR %14
+%16 = OpVariable %15 RayPayloadKHR
+%17 = OpVariable %15 RayPayloadKHR
+%18 = OpTypeVector %9 2
+%19 = OpTypeStruct %18
+%20 = OpTypePointer HitObjectAttributeEXT %19
+%21 = OpVariable %20 HitObjectAttributeEXT
+%22 = OpTypeInt 32 0
+%23 = OpTypeVector %22 3
+%24 = OpTypePointer Input %23
+%25 = OpVariable %24 Input
+%26 = OpTypePointer Input %22
+%28 = OpConstant %22 0
+%31 = OpConstant %22 1
+%33 = OpTypeRayQueryKHR
+%34 = OpTypePointer Private %33
+%35 = OpVariable %34 Private
+%37 = OpConstant %22 132
+%38 = OpConstant %22 255
+%39 = OpConstant %9 1
+%40 = OpConstant %9 5
+%41 = OpConstant %9 2
+%42 = OpConstant %9 6
+%43 = OpConstant %9 3
+%44 = OpConstant %9 7
+%46 = OpConstant %9 4
+%48 = OpConstant %9 8
+%49 = OpTypeBool
+%53 = OpUndef %18
+%61 = OpConstant %22 2
+%78 = OpTypeHitObjectEXT
+%79 = OpTypePointer Function %78
+%81 = OpTypeStruct
+%82 = OpTypePointer HitObjectAttributeEXT %81
+%83 = OpVariable %82 HitObjectAttributeEXT
+%86 = OpConstant %22 268435455
+%87 = OpConstant %22 65535
+%89 = OpUndef %22
+%90 = OpTypePointer RayPayloadKHR %13
+%92 = OpConstantNull %13
+%94 = OpTypePointer HitObjectAttributeEXT %18
+%103 = OpConstant %9 0.100000001
+%104 = OpConstant %9 0.200000003
+%105 = OpConstant %9 0.300000012
+%106 = OpConstantComposite %13 %103 %104 %105
+%111 = OpTypeVector %22 2
+%113 = OpTypeVector %9 4
+%115 = OpTypePointer Function %13
+%117 = OpTypePointer Function %18
+%119 = OpTypePointer Function %22
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+%80 = OpVariable %79 Function
+%96 = OpVariable %79 Function
+OpBranch %130
+%130 = OpLabel
+%27 = OpAccessChain %26 %25 %28
+%29 = OpLoad %22 %27
+%30 = OpAccessChain %26 %25 %31
+%32 = OpLoad %22 %30
+%36 = OpLoad %6 %8
+%45 = OpCompositeConstruct %13 %39 %41 %43
+%47 = OpCompositeConstruct %13 %40 %42 %44
+OpRayQueryInitializeKHR %35 %36 %37 %38 %45 %46 %47 %48
+%50 = OpRayQueryProceedKHR %49 %35
+OpSelectionMerge %147 None
+OpBranchConditional %50 %132 %131
+%131 = OpLabel
+OpBranch %147
+%132 = OpLabel
+OpBranch %133
+%133 = OpLabel
+%51 = OpPhi %18 %53 %132 %52 %144
+%54 = OpPhi %22 %28 %132 %55 %144
+%56 = OpRayQueryGetIntersectionTypeKHR %22 %35 %28
+%57 = OpIEqual %49 %56 %28
+OpLoopMerge %145 %144 None
+OpBranch %134
+%134 = OpLabel
+OpSelectionMerge %143 None
+OpBranchConditional %57 %142 %135
+%135 = OpLabel
+%58 = OpIEqual %49 %56 %31
+OpSelectionMerge %141 None
+OpBranchConditional %58 %137 %136
+%136 = OpLabel
+OpBranch %141
+%137 = OpLabel
+%59 = OpRayQueryGetIntersectionPrimitiveIndexKHR %22 %35 %28
+%60 = OpUGreaterThan %49 %59 %61
+OpSelectionMerge %140 None
+OpBranchConditional %60 %139 %138
+%138 = OpLabel
+%62 = OpRayQueryGetRayTMinKHR %9 %35
+OpRayQueryGenerateIntersectionKHR %35 %62
+%63 = OpRayQueryGetIntersectionObjectRayOriginKHR %13 %35 %28
+%64 = OpCompositeExtract %9 %63 0
+%65 = OpCompositeInsert %18 %64 %53 0
+%66 = OpRayQueryGetIntersectionObjectRayOriginKHR %13 %35 %28
+%67 = OpCompositeExtract %9 %66 1
+%68 = OpCompositeInsert %18 %67 %65 1
+%69 = OpRayQueryGetIntersectionObjectRayDirectionKHR %13 %35 %28
+%70 = OpCompositeExtract %9 %69 2
+%71 = OpConvertFToU %22 %70
+OpBranch %140
+%139 = OpLabel
+OpBranch %140
+%140 = OpLabel
+%126 = OpPhi %18 %51 %139 %68 %138
+%128 = OpPhi %22 %54 %139 %71 %138
+OpBranch %141
+%141 = OpLabel
+%127 = OpPhi %18 %126 %140 %51 %136
+%129 = OpPhi %22 %128 %140 %54 %136
+OpBranch %143
+%142 = OpLabel
+OpRayQueryConfirmIntersectionKHR %35
+OpBranch %143
+%143 = OpLabel
+%52 = OpPhi %18 %51 %142 %127 %141
+%55 = OpPhi %22 %54 %142 %129 %141
+OpBranch %144
+%144 = OpLabel
+%72 = OpRayQueryProceedKHR %49 %35
+OpBranchConditional %72 %133 %145
+%145 = OpLabel
+OpBranch %146
+%146 = OpLabel
+OpBranch %147
+%147 = OpLabel
+%73 = OpPhi %18 %52 %146 %53 %131
+%74 = OpPhi %22 %55 %146 %28 %131
+%75 = OpRayQueryGetIntersectionTypeKHR %22 %35 %31
+%76 = OpIEqual %49 %75 %61
+OpSelectionMerge %153 None
+OpBranchConditional %76 %152 %148
+%148 = OpLabel
+%77 = OpIEqual %49 %75 %31
+OpSelectionMerge %151 None
+OpBranchConditional %77 %150 %149
+%149 = OpLabel
+OpBranch %151
+%150 = OpLabel
+OpHitObjectRecordFromQueryEXT %80 %35 %28 %83
+%84 = OpHitObjectIsHitEXT %49 %80
+%85 = OpSelect %22 %84 %86 %87
+%88 = OpBitwiseAnd %22 %31 %85
+OpHitObjectSetShaderBindingTableRecordIndexEXT %80 %88
+OpReorderThreadWithHitObjectEXT %80 %89 %28
+%91 = OpInBoundsAccessChain %90 %16 %28
+OpStore %91 %92
+OpHitObjectExecuteShaderEXT %80 %16
+%93 = OpLoad %13 %91
+OpBranch %151
+%151 = OpLabel
+%125 = OpPhi %13 %93 %150 %106 %149
+OpBranch %153
+%152 = OpLabel
+%95 = OpInBoundsAccessChain %94 %21 %28
+OpStore %95 %73
+OpHitObjectRecordFromQueryEXT %96 %35 %28 %21 %74
+%97 = OpHitObjectIsHitEXT %49 %96
+%98 = OpSelect %22 %97 %86 %87
+%99 = OpBitwiseAnd %22 %28 %98
+OpHitObjectSetShaderBindingTableRecordIndexEXT %96 %99
+OpReorderThreadWithHitObjectEXT %96 %89 %28
+%100 = OpInBoundsAccessChain %90 %17 %28
+OpStore %100 %92
+OpHitObjectExecuteShaderEXT %96 %17
+%101 = OpLoad %13 %100
+OpBranch %153
+%153 = OpLabel
+%102 = OpPhi %13 %101 %152 %125 %151
+OpBranch %154
+%154 = OpLabel
+%107 = OpCompositeExtract %9 %102 0
+%108 = OpCompositeExtract %9 %102 1
+%109 = OpCompositeExtract %9 %102 2
+%110 = OpLoad %10 %12
+%112 = OpCompositeConstruct %111 %29 %32
+%114 = OpCompositeConstruct %113 %107 %108 %109 %39
+OpImageWrite %110 %112 %114 NonPrivateTexel
+OpReturn
+OpFunctionEnd
+

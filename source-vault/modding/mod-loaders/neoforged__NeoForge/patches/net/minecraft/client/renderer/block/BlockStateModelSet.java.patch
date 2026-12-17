@@ -1,0 +1,10 @@
+--- a/net/minecraft/client/renderer/block/BlockStateModelSet.java
++++ b/net/minecraft/client/renderer/block/BlockStateModelSet.java
+@@ -28,6 +_,6 @@
+     }
+ 
+     public Material.Baked getParticleMaterial(BlockState blockState) {
+-        return this.get(blockState).particleMaterial();
++        return this.getParticleMaterial(blockState, net.minecraft.client.renderer.block.BlockAndTintGetter.EMPTY, net.minecraft.core.BlockPos.ZERO);
+     }
+ }

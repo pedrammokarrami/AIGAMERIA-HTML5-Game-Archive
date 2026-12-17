@@ -1,0 +1,514 @@
+--- src/TerrariaNetCore/Terraria/Mount.cs
++++ src/tModLoader/Terraria/Mount.cs
+@@ -12,6 +_,8 @@
+ using Terraria.GameInput;
+ using Terraria.Graphics.Shaders;
+ using Terraria.ID;
++using Terraria.ModLoader;
++using static Terraria.ModLoader.BackupIO;
+ 
+ namespace Terraria;
+ 
+@@ -111,43 +_,106 @@
+ 
+ 	public class MountData
+ 	{
++		public ModMount ModMount { get; set; }
++
++		/// <summary> Texture drawn behind the player while in use. </summary>
+ 		public Asset<Texture2D> backTexture = Asset<Texture2D>.Empty;
+ 		public Asset<Texture2D> backTextureGlow = Asset<Texture2D>.Empty;
+ 		public Asset<Texture2D> backTextureExtra = Asset<Texture2D>.Empty;
+ 		public Asset<Texture2D> backTextureExtraGlow = Asset<Texture2D>.Empty;
++		/// <summary> Texture drawn in front of the player while in use. </summary>
+ 		public Asset<Texture2D> frontTexture = Asset<Texture2D>.Empty;
+ 		public Asset<Texture2D> frontTextureGlow = Asset<Texture2D>.Empty;
+ 		public Asset<Texture2D> frontTextureExtra = Asset<Texture2D>.Empty;
+ 		public Asset<Texture2D> frontTextureExtraGlow = Asset<Texture2D>.Empty;
+ 		public int textureWidth;
+ 		public int textureHeight;
++		/// <summary>
++		/// An offset to the player's position.X while mounted.
++		/// </summary>
+ 		public int xOffset;
++		/// <summary>
++		/// An offset to the player's position.Y while mounted.
++		/// </summary>
+ 		public int yOffset;
++		/// <summary>
++		/// An additional offset to the player's position depending on the current animation frame. Set this to an array of length <see cref="totalFrames"/>. The value at each index is the offset for that frame.
++		/// </summary>
+ 		public int[] playerYOffsets;
++		/// <summary>
++		/// The body frame index of the player while mounted. Will set <see cref="Player.bodyFrame"/> to the corresponding animation frame while the mount is active unless <see cref="MountID.Sets.DoesNotOverrideBodyFrames"/> is set. Most mounts set this to 3, a standing pose. <see cref="MountID.WitchBroom"/> sets this to 0. <see cref="MountID.Flamingo"/> sets this to 4, a knees bent pose.
++		/// </summary>
+ 		public int bodyFrame;
++		/// <summary>
++		/// The offset of the player's head icon on the minimap while mounted. <see cref="MountID.Slime"/> uses 22, <see cref="MountID.Rat"/> uses -30.
++		/// </summary>
+ 		public int playerHeadOffset;
++		/// <summary>
++		/// How much higher off the ground the player is while mounted. <see cref="MountID.Slime"/> uses 20, <see cref="MountID.WitchBroom"/> uses 0.
++		/// </summary>
+ 		public int heightBoost;
++		/// <summary>
++		/// The Buff ID number of the buff assigned to the mount.
++		/// </summary>
+ 		public int buff;
++		/// <summary>
++		/// The amount of time in frames a mount can be in the state of flying.
++		/// </summary>
+ 		public int flightTimeMax;
+ 		public bool usesHover;
++		/// <summary>
++		/// The run speed of this mount. Equivalent to <see cref="Player.maxRunSpeed"/>. <see cref="MountID.Scutlix"/> uses 8, <see cref="MountID.Bee"/> uses 2. The MPH equivalent is roughly 5 times these values.
++		/// </summary>
+ 		public float runSpeed;
++		/// <summary>
++		/// The run speed of this mount. Equivalent to <see cref="Player.accRunSpeed"/>.
++		/// </summary>
+ 		public float dashSpeed;
+ 		public float swimSpeed;
++		/// <summary>
++		/// The rate at which the mount speeds up.
++		/// </summary>
+ 		public float acceleration;
++		/// <summary>
++		/// The rate at which the player and mount ascend towards (negative y velocity) the jump height when the jump button is pressed.
++		/// </summary>
+ 		public float jumpSpeed;
++		/// <summary>
++		/// How high the mount can jump.
++		/// </summary>
+ 		public int jumpHeight;
++		/// <summary>
++		/// Fall damage multiplier. 0 for normal fall damage, 1 for no fall damage. <see cref="MountID.Flamingo"/> uses 0.2 (a 80% reduction), <see cref="MountID.Slime"/> uses 0.5 (a 50% reduction), <see cref="MountID.Bee"/> uses 1 (Cancels fall damage).
++		/// <para/> Defaults to 0.
++		/// </summary>
+ 		public float fallDamage;
+ 		public int extraFall;
+ 		public int fatigueMax;
++		/// <summary>
++		/// Allows you to hold the jump button down.
++		/// </summary>
+ 		public bool constantJump;
++		/// <summary>
++		/// Determines whether or not you can use a double jump (like cloud in a bottle) while in the mount.
++		/// </summary>
+ 		public bool blockExtraJumps;
+ 		public int abilityChargeMax;
+ 		public int abilityDuration;
+ 		public int abilityCooldown;
+ 		public int walkingGraceTimeMax;
++		/// <summary>
++		/// The player will attempt to be dismounted if they attempt to use an item.
++		/// <para/> Some examples include <see cref="MountID.Rat"/>, <see cref="MountID.Bat"/>, and <see cref="MountID.Pixie"/>.
++		/// </summary>
+ 		public bool dismountsOnItemUse;
++		/// <summary>
++		/// The Dust ID of the dust spawned when mounted or dismounted.
++		/// </summary>
+ 		public int spawnDust;
+ 		public bool spawnDustNoGravity;
++		/// <summary>
++		/// The number of animation frames this mount has.
++		/// </summary>
+ 		public int totalFrames;
+ 		public int standingFrameStart;
+ 		public int standingFrameCount;
+@@ -174,11 +_,24 @@
+ 		public bool Minecart;
+ 		public bool CanRideMinecartTracks;
+ 		public bool CanUseWings;
++		/// <summary>
++		/// When true, <see cref="runSpeed"/>, <see cref="dashSpeed"/>, and <see cref="acceleration"/> are added to the player movement stats instead of overriding them.
++		/// </summary>
+ 		public bool MovementStatsAreAdditive;
+ 		public Vector3 lightColor = Vector3.One;
+ 		public bool emitsLight;
+ 		public MountDelegatesData delegations = new MountDelegatesData();
+ 		public int playerXOffset;
++		/// <summary> Alternate <see cref="runSpeed"/> for this minecart while the <see href="https://terraria.wiki.gg/wiki/Minecart_Upgrade_Kit">Minecart Upgrade Kit</see> is active. Defaults to <c>20f</c>.</summary>
++		public float MinecartUpgradeRunSpeed = 20f;
++		/// <summary> Alternate <see cref="acceleration"/> for this minecart while the <see href="https://terraria.wiki.gg/wiki/Minecart_Upgrade_Kit">Minecart Upgrade Kit</see> is active. Defaults to <c>0.1f</c>.</summary>
++		public float MinecartUpgradeAcceleration = 0.1f;
++		/// <summary> Alternate <see cref="jumpSpeed"/> for this minecart while the <see href="https://terraria.wiki.gg/wiki/Minecart_Upgrade_Kit">Minecart Upgrade Kit</see> is active. Defaults to <c>5.15f</c>.</summary>
++		public float MinecartUpgradeJumpSpeed = 5.15f;
++		/// <summary> Alternate <see cref="dashSpeed"/> for this minecart while the <see href="https://terraria.wiki.gg/wiki/Minecart_Upgrade_Kit">Minecart Upgrade Kit</see> is active. Defaults to <c>20f</c>.</summary>
++		public float MinecartUpgradeDashSpeed = 20f;
++		/// <summary> Alternate <see cref="jumpHeight"/> for this minecart while the <see href="https://terraria.wiki.gg/wiki/Minecart_Upgrade_Kit">Minecart Upgrade Kit</see> is active. Defaults to <c>15</c>.</summary>
++		public int MinecartUpgradeJumpHeight = 15;
+ 	}
+ 
+ 	public enum DismountCheckResult
+@@ -199,7 +_,7 @@
+ 	public const int DrawBackExtra = 1;
+ 	public const int DrawFront = 2;
+ 	public const int DrawFrontExtra = 3;
+-	private static MountData[] mounts;
++	public static MountData[] mounts;
+ 	private static Vector2[] scutlixEyePositions;
+ 	private static Vector2 scutlixTextureSize;
+ 	public const int scutlixBaseDamage = 50;
+@@ -213,34 +_,39 @@
+ 	public static int amountOfBeamsAtOnce = 2;
+ 	public const float maxDrillLength = 48f;
+ 	private static Vector2 santankTextureSize;
+-	private MountData _data;
++	public MountData _data;
+-	private int _type;
++	public int _type;
+-	private bool _flipDraw;
++	public bool _flipDraw;
+-	private int _frame;
++	public int _frame;
+-	private float _frameCounter;
++	public float _frameCounter;
+-	private int _frameExtra;
++	public int _frameExtra;
+-	private float _frameExtraCounter;
++	public float _frameExtraCounter;
+-	private int _frameState;
++	public int _frameState;
+-	private int _flyTime;
++	public int _flyTime;
+-	private int _idleTime;
++	public int _idleTime;
+-	private int _idleTimeNext;
++	public int _idleTimeNext;
+-	private float _fatigue;
++	public float _fatigue;
+-	private float _fatigueMax;
++	public float _fatigueMax;
+-	private bool _abilityCharging;
++	public bool _abilityCharging;
+-	private int _abilityCharge;
++	public int _abilityCharge;
+-	private int _abilityCooldown;
++	public int _abilityCooldown;
+-	private int _abilityDuration;
++	public int _abilityDuration;
+-	private bool _abilityActive;
++	public bool _abilityActive;
+-	private bool _aiming;
++	public bool _aiming;
+-	private bool _shouldSuperCart;
++	public bool _shouldSuperCart;
+-	private int _walkingGraceTimeLeft;
++	public int _walkingGraceTimeLeft;
+ 	public List<DrillDebugDraw> _debugDraw;
+-	private object _mountSpecificData;
++	public object _mountSpecificData;
+-	private bool _active;
++	public bool _active;
++	[Obsolete("Unused, use MountData.MinecartUpgradeRunSpeed instead")]
+ 	public static float SuperCartRunSpeed = 20f;
++	[Obsolete("Unused, use MountData.MinecartUpgradeDashSpeed instead")]
+ 	public static float SuperCartDashSpeed = 20f;
++	[Obsolete("Unused, use MountData.MinecartUpgradeAcceleration instead")]
+ 	public static float SuperCartAcceleration = 0.1f;
++	[Obsolete("Unused, use MountData.MinecartUpgradeJumpHeight instead")]
+ 	public static int SuperCartJumpHeight = 15;
++	[Obsolete("Unused, use MountData.MinecartUpgradeJumpSpeed instead")]
+ 	public static float SuperCartJumpSpeed = 5.15f;
+ 	private MountDelegatesData _defaultDelegatesData = new MountDelegatesData();
+ 	public static int[] idleFrames_Rat = new int[11] {
+@@ -257,6 +_,7 @@
+ 		0
+ 	};
+ 
++	/// <summary> True if the player is currently using a mount. </summary>
+ 	public bool Active => _active;
+ 
+ 	public int Type => _type;
+@@ -332,7 +_,7 @@
+ 				return _data.runSpeed + 2f;
+ 
+ 			if (_shouldSuperCart)
+-				return SuperCartRunSpeed;
++				return _data.MinecartUpgradeRunSpeed;
+ 
+ 			return _data.runSpeed;
+ 		}
+@@ -341,7 +_,7 @@
+ 	public float DashSpeed {
+ 		get {
+ 			if (_shouldSuperCart)
+-				return SuperCartDashSpeed;
++				return _data.MinecartUpgradeDashSpeed;
+ 
+ 			return _data.dashSpeed;
+ 		}
+@@ -350,7 +_,7 @@
+ 	public float Acceleration {
+ 		get {
+ 			if (_shouldSuperCart)
+-				return SuperCartAcceleration;
++				return _data.MinecartUpgradeAcceleration;
+ 
+ 			return _data.acceleration;
+ 		}
+@@ -2550,6 +_,16 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// This method sets a variety of MountData values common to most minecarts.
++	/// <para/>Notably:<code>
++	/// runSpeed = 13f;
++	/// dashSpeed = 13f;
++	/// acceleration = 0.04f;
++	/// jumpHeight = 15;
++	/// jumpSpeed = 5.15f;
++	/// </code>
++	/// </summary>
+ 	public static void SetAsMinecart(MountData newMount, int buff, Asset<Texture2D> texture, int verticalOffset = 0, int playerVerticalOffset = 0)
+ 	{
+ 		newMount.Minecart = true;
+@@ -2605,13 +_,14 @@
+ 
+ 	public static int GetHeightBoost(int MountType)
+ 	{
+-		if (MountType <= -1 || MountType >= MountID.Count)
++		if (MountType <= -1 || MountType >= mounts.Length)
+ 			return 0;
+ 
+ 		return mounts[MountType].heightBoost;
+ 	}
+ 
+-	public int JumpHeight(float xVelocity)
++	//TML: Added 'player' parameter.
++	public int JumpHeight(Player player, float xVelocity)
+ 	{
+ 		int num = _data.jumpHeight;
+ 		switch (_type) {
+@@ -2626,15 +_,18 @@
+ 				if (_frameState == 4)
+ 					num += 5;
+ 				break;
++			// Extra patch context.
+ 		}
+ 
+ 		if (_shouldSuperCart)
+-			num = SuperCartJumpHeight;
++			num = _data.MinecartUpgradeJumpHeight;
+ 
++		MountLoader.JumpHeight(player, _data, ref num, xVelocity);
+ 		return num;
+ 	}
+ 
+-	public float JumpSpeed(float xVelocity)
++	//TML: Added 'player' parameter.
++	public float JumpSpeed(Player player, float xVelocity)
+ 	{
+ 		float num = _data.jumpSpeed;
+ 		switch (_type) {
+@@ -2647,10 +_,13 @@
+ 				if (_frameState == 4)
+ 					num += 2.5f;
+ 				break;
++			// Extra patch context.
+ 		}
+ 
+ 		if (_shouldSuperCart)
+-			num = SuperCartJumpSpeed;
++			num = _data.MinecartUpgradeJumpSpeed;
++
++		MountLoader.JumpSpeed(player, _data, ref num, xVelocity);
+ 
+ 		return num;
+ 	}
+@@ -2660,6 +_,10 @@
+ 		if (!_active)
+ 			return false;
+ 
++		bool? returnValue = MountLoader.CanFly(this, mountedPlayer);
++		if (returnValue is not null)
++			return returnValue.Value;
++
+ 		if (_type == 54 && ((SelectiveFlyingMountData)_mountSpecificData).allowedToFly)
+ 			return true;
+ 
+@@ -2760,6 +_,8 @@
+ 		if (!_active)
+ 			return;
+ 
++		MountLoader.UpdateAfterEquips(this, mountedPlayer);
++
+ 		if (_type == 54) {
+ 			bool flag = mountedPlayer.wingsLogic > 0;
+ 			((SelectiveFlyingMountData)_mountSpecificData).allowedToFly = flag;
+@@ -3014,7 +_,10 @@
+ 						Vector2 vector = mountedPlayer.Center + new Vector2(mountedPlayer.width * -mountedPlayer.direction, 26f);
+ 						Vector2 vector2 = new Vector2(0f, -4f).RotatedByRandom(0.10000000149011612);
+ 						Projectile.NewProjectile(GetProjectileSpawnSource(mountedPlayer), vector.X, vector.Y, vector2.X, vector2.Y, 930, damage, 0f, Main.myPlayer);
++						/*
+ 						SoundEngine.PlaySound(SoundID.Item89.SoundId, (int)vector.X, (int)vector.Y, SoundID.Item89.Style, 0.2f);
++						*/
++						SoundEngine.PlaySound(SoundID.Item89 with { Volume = SoundID.Item89.Volume * 0.2f }, vector);
+ 					}
+ 
+ 					int type = 14;
+@@ -3029,7 +_,10 @@
+ 					v *= 12f;
+ 					v = v.RotatedByRandom(0.20000000298023224);
+ 					Projectile.NewProjectile(GetProjectileSpawnSource(mountedPlayer), vector4.X, vector4.Y, v.X, v.Y, type, damage2, 0f, Main.myPlayer);
++					/*
+ 					SoundEngine.PlaySound(SoundID.Item11.SoundId, (int)vector4.X, (int)vector4.Y, SoundID.Item11.Style, 0.2f);
++					*/
++					SoundEngine.PlaySound(SoundID.Item11 with { Volume = SoundID.Item11.Volume * 0.2f }, vector4);
+ 				}
+ 				break;
+ 			case 8:
+@@ -3236,10 +_,13 @@
+ 
+ 	private bool DoesHoverIgnoresFatigue()
+ 	{
++		return MountID.Sets.HoverIgnoresFatigue[_type];
++		/*
+ 		if (_type != 7 && _type != 8 && _type != 12 && _type != 23 && _type != 44 && _type != 49 && _type != 56)
+ 			return _type == 61;
+ 
+ 		return true;
++		*/
+ 	}
+ 
+ 	private float GetWitchBroomTrinketRotation(Player player)
+@@ -3260,6 +_,9 @@
+ 
+ 	public void UpdateFrame(Player mountedPlayer, int state, Vector2 velocity)
+ 	{
++		if (!MountLoader.UpdateFrame(mountedPlayer, state, velocity))
++			return;
++
+ 		if (_frameState != state) {
+ 			if (_type == 56 && ((_frameState == 5 && (mountedPlayer.dash <= 0 || mountedPlayer.dashDelay >= 0)) || (_frameState != 5 && mountedPlayer.dash > 0 && mountedPlayer.dashDelay < 0)))
+ 				_frameCounter = 0f;
+@@ -4161,7 +_,7 @@
+ 
+ 		Tile tileSafely = Framing.GetTileSafely(p.X, p.Y);
+ 		if (WorldGen.SolidTile(p)) {
+-			int num = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely);
++			int num = WorldGen.KillTile_GetTileDustAmount(true, tileSafely, p.X, p.Y);
+ 			if (num > 1)
+ 				num = 1;
+ 
+@@ -4276,6 +_,9 @@
+ 	{
+ 		mountedPlayer.autoJump = AutoJump;
+ 		_shouldSuperCart = MountID.Sets.Cart[_type] && mountedPlayer.UsingSuperCart;
++
++		MountLoader.UpdateEffects(mountedPlayer);
++
+ 		if (_shouldSuperCart) {
+ 			CastSuperCartLaser(mountedPlayer);
+ 			float num = 1f + Math.Abs(mountedPlayer.velocity.X) / RunSpeed * 2.5f;
+@@ -4287,10 +_,13 @@
+ 			case 63:
+ 			case 64:
+ 			case 65:
++				mountedPlayer.allDamage += 0.1f;
++				/*
+ 				mountedPlayer.meleeDamage += 0.1f;
+ 				mountedPlayer.rangedDamage += 0.1f;
+ 				mountedPlayer.magicDamage += 0.1f;
+ 				mountedPlayer.minionDamage += 0.1f;
++				*/
+ 				break;
+ 			case 23: {
+ 				Vector2 pos3 = mountedPlayer.Center + GetWitchBroomTrinketOriginOffset(mountedPlayer) + (GetWitchBroomTrinketRotation(mountedPlayer) + (float)Math.PI / 2f).ToRotationVector2() * 11f;
+@@ -4444,10 +_,13 @@
+ 					else
+ 						Lighting.AddLight(mountedPlayer.Center + Vector2.UnitX * mountedPlayer.direction * 20f, vector10.X, vector10.Y, vector10.Z);
+ 
++					mountedPlayer.allDamage += 0.15f;
++					/*
+ 					mountedPlayer.meleeDamage += 0.15f;
+ 					mountedPlayer.rangedDamage += 0.15f;
+ 					mountedPlayer.magicDamage += 0.15f;
+ 					mountedPlayer.minionDamage += 0.15f;
++					*/
+ 				}
+ 				if (mountedPlayer.statLife <= mountedPlayer.statLifeMax2 / 2)
+ 					mountedPlayer.MountFishronSpecialCounter = 60f;
+@@ -4690,6 +_,9 @@
+ 
+ 		if (_type == 54)
+ 			_flyTime = mountedPlayer.wingTimeMax;
++
++		if (_active)
++			MountLoader.ResetFlightTime(this, mountedPlayer, ref _flyTime);
+ 	}
+ 
+ 	public void CheckMountBuff(Player mountedPlayer)
+@@ -4747,6 +_,9 @@
+ 	public bool AimAbility(Player mountedPlayer, Vector2 mousePosition)
+ 	{
+ 		_aiming = true;
++
++		MountLoader.AimAbility(this, mountedPlayer, mousePosition);
++
+ 		switch (_type) {
+ 			case 9: {
+ 				int frameExtra = _frameExtra;
+@@ -4909,7 +_,11 @@
+ 		}
+ 
+ 		int type = _type;
++
++		/*
+ 		if (type == 50 && texture2D != null) {
++		*/
++		if (type == 50 && texture2D != null && texture2D != Asset<Texture2D>.DefaultValue) {
+ 			PlayerQueenSlimeMountTextureContent queenSlimeMount = TextureAssets.RenderTargets.QueenSlimeMount;
+ 			queenSlimeMount.Request();
+ 			if (queenSlimeMount.IsReady)
+@@ -5264,10 +_,13 @@
+ 				break;
+ 		}
+ 
++		flag2 = !MountLoader.Draw(this, playerDrawData, drawType, drawPlayer, ref texture2D, ref texture2D2, ref Position, ref value2, ref drawColor, ref color, ref num9, ref spriteEffects, ref origin, ref scale, shadow);
++
+ 		if (!flag2) {
+ 			DrawData item = new DrawData(texture2D, Position, value2, drawColor, num9, origin, scale, spriteEffects);
+ 			item.shader = currentShader;
+ 			playerDrawData.Add(item);
++			// Patch note: num9 is used above.
+ 			if (texture2D2 != null) {
+ 				item = new DrawData(texture2D2, Position, value2, color * ((float)(int)drawColor.A / 255f), num9, origin, scale, spriteEffects);
+ 				item.shader = currentShader;
+@@ -5467,6 +_,9 @@
+ 		bool cart = Cart;
+ 		_active = false;
+ 		mountedPlayer.ClearBuff(_data.buff);
++
++		MountLoader.Dismount(this, mountedPlayer, ref ignoreEffect);
++
+ 		_mountSpecificData = null;
+ 		int type = _type;
+ 		if ((uint)(type - 55) <= 1u && mountedPlayer.noItems && !mountedPlayer.cursed)
+@@ -5508,7 +_,7 @@
+ 
+ 	public void SetMount(int m, Player mountedPlayer)
+ 	{
+-		if (_type == m || m <= -1 || m >= MountID.Count || (m == 5 && mountedPlayer.wet))
++		if (_type == m || m <= -1 || m >= mounts.Length || (m == 5 && mountedPlayer.wet))
+ 			return;
+ 
+ 		if (_active) {
+@@ -5598,7 +_,15 @@
+ 			_mountSpecificData = new SelectiveFlyingMountData();
+ 
+ 		FinalizeMountData(m, mountedPlayer);
++		bool skipDust = false;
++		MountLoader.SetMount(this, mountedPlayer, ref skipDust);
++
++		if (skipDust)
++			goto PostDustSpawn;
++
+ 		DoSpawnDust(mountedPlayer, isDismounting: false);
++		PostDustSpawn:
++
+ 		if (_type == 38 && mountedPlayer.whoAmI == Main.myPlayer)
+ 			AchievementsHelper.NotifyProgressionEvent(32);
+ 	}

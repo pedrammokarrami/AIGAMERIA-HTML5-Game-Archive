@@ -33,7 +33,7 @@
   "upstream_language": "JavaScript",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:35:50.490Z",
+  "imported_at": "2026-12-17T22:53:17.468Z",
   "local_directory": "source-vault/emulators/dos/copy__v86",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -71,8 +71,8 @@
   "catalog_notes": "x86 PC emulator and x86-to-wasm JIT that runs in the browser. Supports user-supplied disk images only.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -304,12 +304,6 @@
             "line": 359,
             "pattern": "screenshot",
             "excerpt": "<button id=\"take_screenshot\">Take screenshot</button>"
-          },
-          {
-            "path": "src/browser/main.js",
-            "line": 3329,
-            "pattern": "screenshot",
-            "excerpt": "$(\"take_screenshot\").onclick = function()"
           }
         ]
       },
@@ -343,12 +337,6 @@
             "line": 288,
             "pattern": "keyboard",
             "excerpt": "<textarea class=\"phone_keyboard\"></textarea>"
-          },
-          {
-            "path": "examples/debian-9p.html",
-            "line": 20,
-            "pattern": "mouse",
-            "excerpt": "screen.addEventListener(\"mousedown\", function() {"
           }
         ]
       },
@@ -390,12 +378,6 @@
             "line": 36,
             "pattern": "save_state",
             "excerpt": "const new_state = await emulator.save_state();"
-          },
-          {
-            "path": "examples/nodejs_state.js",
-            "line": 45,
-            "pattern": "save_state",
-            "excerpt": "state = await emulator.save_state();"
           }
         ]
       },
@@ -431,12 +413,6 @@
             "line": 94,
             "pattern": "debugger",
             "excerpt": "//\"no-debugger\": \"error\","
-          },
-          {
-            "path": "src/browser/speaker.js",
-            "line": 857,
-            "pattern": "debugger",
-            "excerpt": "this.debugger = new SpeakerDACDebugger(this.audio_context, this.node_output);"
           }
         ]
       },
@@ -460,12 +436,6 @@
             "line": 402,
             "pattern": "WebAssembly",
             "excerpt": "wget -nv -P build https://github.com/WebAssembly/wabt/archive/1.0.6.zip"
-          },
-          {
-            "path": "eslint.config.mjs",
-            "line": 15,
-            "pattern": "WebAssembly",
-            "excerpt": "\"WebAssembly\": \"readonly\","
           }
         ]
       },
@@ -484,12 +454,6 @@
             "line": 1266,
             "pattern": "android",
             "excerpt": "id: \"android\","
-          },
-          {
-            "path": "tests/full/run.js",
-            "line": 1060,
-            "pattern": "android",
-            "excerpt": "name: \"Android 1.6\","
           }
         ]
       },
@@ -508,12 +472,6 @@
             "line": 420,
             "pattern": "WIN32",
             "excerpt": "#if defined(_MSC_VER) || (defined(__INTEL_COMPILER) && defined(WIN32))"
-          },
-          {
-            "path": "tests/qemu/compiler.h",
-            "line": 37,
-            "pattern": "_WIN32",
-            "excerpt": "#if defined(_WIN32)"
           }
         ]
       },
@@ -532,12 +490,6 @@
             "line": 2,
             "pattern": "linux",
             "excerpt": "<title>Archlinux</title>"
-          },
-          {
-            "path": "examples/basic.html",
-            "line": 22,
-            "pattern": "linux",
-            "excerpt": "url: \"../images/linux.iso\","
           }
         ]
       },
@@ -561,12 +513,6 @@
             "line": 66,
             "pattern": "ios",
             "excerpt": "<button id=\"start_kolibrios\">KolibriOS</button>"
-          },
-          {
-            "path": "examples/alpine.html",
-            "line": 13,
-            "pattern": "ios",
-            "excerpt": "bios: { url: \"../bios/seabios.bin\" },"
           }
         ]
       },
@@ -602,12 +548,6 @@
             "line": 343,
             "pattern": "bot",
             "excerpt": "<br style=\"clear: both\"><br>"
-          },
-          {
-            "path": "examples/sectorc.html",
-            "line": 402,
-            "pattern": "bot",
-            "excerpt": "NOTE: the screen coordinate system is upside-down and I don't bother to correct for that."
           }
         ]
       }
@@ -653,6 +593,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "b920b4cc26756241465ef6d76ef4e7334f632ad6197dd659ab589a018b2d8356",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

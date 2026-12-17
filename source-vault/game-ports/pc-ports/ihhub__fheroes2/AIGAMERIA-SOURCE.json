@@ -1,0 +1,619 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "fheroes2-fheroes2",
+  "title": "fheroes2",
+  "category": "game-ports",
+  "subcategory": "pc-ports",
+  "kind": "engine_reimplementation",
+  "platforms": [
+    "PC",
+    "Linux",
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS",
+    "WebAssembly"
+  ],
+  "execution_targets": [
+    "Native",
+    "WebAssembly"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/ihhub/fheroes2",
+  "repository_owner": "ihhub",
+  "repository_name": "fheroes2",
+  "repository_full_name": "ihhub/fheroes2",
+  "original_repository_input": "ihhub/fheroes2",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "e591cc1e5480b975e97c5e28b97b1d623ff06dda",
+  "upstream_commit_url": "https://github.com/ihhub/fheroes2/commit/e591cc1e5480b975e97c5e28b97b1d623ff06dda",
+  "upstream_version": "master@e591cc1e5480",
+  "upstream_description": "fheroes2 is a recreation of Heroes of Might and Magic II game engine",
+  "upstream_stars": 3764,
+  "upstream_forks": 549,
+  "upstream_pushed_at": "2026-12-07T10:44:59Z",
+  "upstream_size_kb": 188198,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:55:10.618Z",
+  "local_directory": "source-vault/game-ports/pc-ports/ihhub__fheroes2",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "2 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "android/isotools/LICENSE",
+      "src/thirdparty/libsmacker/COPYING"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "2 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Open-source reimplementation of Heroes of Might and Magic II engine. Requires original game data.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 970,
+    "directory_count": 155,
+    "total_bytes": 29663788,
+    "source_file_count": 571,
+    "source_bytes": 9695457,
+    "license_files": [
+      "LICENSE",
+      "android/isotools/LICENSE",
+      "src/thirdparty/libsmacker/COPYING"
+    ],
+    "readme_files": [
+      "README.md",
+      "android/app/src/main/README.txt",
+      "docs/README.md",
+      "docs/README.txt",
+      "files/soundfonts/README.txt",
+      "files/timidity/instruments/README.txt",
+      "script/README.md",
+      "script/agg/README.md",
+      "script/android/README.md",
+      "script/demo/README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "Makefile",
+      "android/app/build.gradle",
+      "android/build.gradle",
+      "android/isotools/build.gradle",
+      "docs/Makefile",
+      "docs/package.json",
+      "fheroes2-vs2019.vcxproj",
+      "files/lang/Makefile",
+      "src/CMakeLists.txt",
+      "src/dist/Makefile",
+      "src/dist/engine/Makefile",
+      "src/dist/fheroes2/Makefile",
+      "src/dist/thirdparty/libsmacker/Makefile",
+      "src/dist/tools/Makefile",
+      "src/engine/CMakeLists.txt",
+      "src/fheroes2/CMakeLists.txt",
+      "src/thirdparty/CMakeLists.txt",
+      "src/tools/82m2wav-vs2019.vcxproj",
+      "src/tools/CMakeLists.txt",
+      "src/tools/bin2txt-vs2019.vcxproj",
+      "src/tools/extractor-vs2019.vcxproj",
+      "src/tools/h2dmgr-vs2019.vcxproj",
+      "src/tools/icn2img-vs2019.vcxproj",
+      "src/tools/pal2img-vs2019.vcxproj"
+    ],
+    "test_markers": [],
+    "example_markers": [
+      "script/demo/README.md",
+      "script/demo/download_demo_version.bat",
+      "script/demo/download_demo_version.ps1",
+      "script/demo/download_demo_version.sh",
+      "script/demo/download_demo_version_for_app_bundle.sh"
+    ],
+    "docs_markers": [
+      "CONTRIBUTING.md",
+      "README.md",
+      "docs/.gitignore",
+      "docs/404.md",
+      "docs/DEVELOPMENT.md",
+      "docs/FAQ.md",
+      "docs/GAME_IMPROVEMENTS.md",
+      "docs/GRAPHICAL_ASSETS.md",
+      "docs/Gemfile.dev",
+      "docs/INSTALL.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/android.yml",
+      ".github/workflows/clang_tidy.yml",
+      ".github/workflows/clang_tidy_comments.yml",
+      ".github/workflows/cmake.yml",
+      ".github/workflows/code_style_check.yml",
+      ".github/workflows/codechecker.yml",
+      ".github/workflows/ios.yml",
+      ".github/workflows/iwyu.yml",
+      ".github/workflows/make.yml",
+      ".github/workflows/msvc.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 22,
+      ".yml": 23,
+      ".jsonc": 1,
+      ".txt": 24,
+      ".md": 27,
+      ".emscripten": 2,
+      ".switch": 2,
+      ".vita": 2,
+      ".props": 24,
+      ".gradle": 4,
+      ".mk": 5,
+      ".xml": 15,
+      ".java": 23,
+      ".png": 65,
+      ".properties": 3,
+      ".bat": 7,
+      ".dev": 1,
+      ".html": 2,
+      ".scss": 6,
+      ".woff2": 5,
+      ".js": 5,
+      ".in": 2,
+      ".ico": 2,
+      ".webp": 3,
+      ".json": 30,
+      ".vcxproj": 9,
+      ".h2d": 1,
+      ".jpeg": 1,
+      ".jpg": 2,
+      ".po": 23,
+      ".sf3": 1,
+      ".pat": 88,
+      ".cfg": 1,
+      ".storyboard": 1,
+      ".c": 4,
+      ".h": 223,
+      ".metal": 1,
+      ".pbxproj": 1,
+      ".xcworkspacedata": 1,
+      ".plist": 2,
+      ".xcuserstate": 1,
+      ".xcbkptlist": 1,
+      ".fh2m": 13,
+      ".sh": 13,
+      ".ps1": 3,
+      ".ymp": 1,
+      ".app_bundle": 1,
+      ".dev_tools": 1,
+      ".desktop": 1,
+      ".py": 2,
+      ".iss": 1,
+      ".all": 1,
+      ".bsd": 1,
+      ".osx": 1,
+      ".cpp": 258,
+      ".icns": 1,
+      ".manifest": 1,
+      ".rc": 1,
+      ".am": 1,
+      ".ac": 1,
+      ".orig": 2
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".clang-tidy",
+      ".codechecker-review-status-config",
+      ".github",
+      ".gitignore",
+      ".markdownlint-cli2.jsonc",
+      "CMakeLists.txt",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "LICENSE-ART",
+      "Makefile",
+      "Makefile.emscripten",
+      "Makefile.switch",
+      "Makefile.vita",
+      "README.md",
+      "VisualStudio",
+      "android",
+      "changelog.txt",
+      "docs",
+      "fheroes2-vs2019.vcxproj",
+      "files",
+      "ios",
+      "maps",
+      "script",
+      "sonar-project.properties",
+      "src",
+      "version.txt",
+      "version_code.txt"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 2,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 54993,
+    "removed_files_examples": [
+      {
+        "path": "android/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 54213,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "iwyu.map",
+        "bytes": 780,
+        "reason": "blocked_asset_extension:.map"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 64,
+    "present_count": 14,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "replay_support",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "docs/_layouts/default.html",
+            "line": 22,
+            "pattern": "screenshot",
+            "excerpt": "content=\"{{ '/images/screenshots/screenshot_world_map.webp' | absolute_url }}\""
+          },
+          {
+            "path": "docs/_sass/_layout.scss",
+            "line": 590,
+            "pattern": "screenshot",
+            "excerpt": "img.game-screenshot {"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/engine/core.cpp",
+            "line": 95,
+            "pattern": "GameController",
+            "excerpt": "case System::SystemInitializationComponent::GameController:"
+          },
+          {
+            "path": "src/engine/core.h",
+            "line": 31,
+            "pattern": "GameController",
+            "excerpt": "GameController"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "docs/assets/js/accessibility-manager.js",
+            "line": 167,
+            "pattern": "keyboard",
+            "excerpt": "// Sets up keyboard event handling for an element"
+          },
+          {
+            "path": "docs/assets/js/code-copy-manager.js",
+            "line": 96,
+            "pattern": "keyboard",
+            "excerpt": "// Keyboard event handler"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/thirdparty/libsmacker/smacker.c",
+            "line": 626,
+            "pattern": "read_memory",
+            "excerpt": "static char smk_read_memory(void * buf, const unsigned long size, unsigned char ** p, unsigned long * p_size)"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/thirdparty/libsmacker/smk2avi.c",
+            "line": 252,
+            "pattern": "movie",
+            "excerpt": "// movie data"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": false,
+        "evidence": []
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "android/app/src/main/java/org/fheroes2/SaveFileManagerActivity.java",
+            "line": 250,
+            "pattern": "multiplayer",
+            "excerpt": "private ToggleButton filterMultiplayerToggleButton = null;"
+          },
+          {
+            "path": "src/fheroes2/game/game_loadgame.cpp",
+            "line": 102,
+            "pattern": "multiplayer",
+            "excerpt": "const fheroes2::ButtonBase & buttonMultiplayerGame = gameModeButtons.button( 2 );"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/engine/audio.cpp",
+            "line": 83,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#elif defined( __EMSCRIPTEN__ )"
+          },
+          {
+            "path": "src/engine/localevent.cpp",
+            "line": 1293,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#ifndef __EMSCRIPTEN__"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "android/app/build.gradle",
+            "line": 5,
+            "pattern": "android",
+            "excerpt": "id 'com.android.application'"
+          },
+          {
+            "path": "android/app/jni/Application.mk",
+            "line": 23,
+            "pattern": "android",
+            "excerpt": "# Minimum supported Android API level"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 77,
+            "pattern": "WIN32",
+            "excerpt": "if(NOT WIN32)"
+          },
+          {
+            "path": "src/CMakeLists.txt",
+            "line": 32,
+            "pattern": "MSVC",
+            "excerpt": "MSVC_CC_WARN_OPTS"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "docs/Makefile",
+            "line": 30,
+            "pattern": "linux",
+            "excerpt": "ifeq ($(shell uname), Linux)"
+          },
+          {
+            "path": "script/demo/download_demo_version.sh",
+            "line": 59,
+            "pattern": "linux",
+            "excerpt": "if [[ \"$(uname 2> /dev/null)\" == \"Linux\" ]]; then"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 42,
+            "pattern": "macOS",
+            "excerpt": "# Available only on macOS"
+          },
+          {
+            "path": "Makefile",
+            "line": 30,
+            "pattern": "macOS",
+            "excerpt": "# FHEROES2_MACOS_APP_BUNDLE: create a Mac app bundle (only valid when building on macOS)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "ios/SDL_uikit_main.c",
+            "line": 2,
+            "pattern": "UIKit",
+            "excerpt": "SDL_uikit_main.c, placed in the public domain by Sam Lantinga  3/18/2019"
+          },
+          {
+            "path": "script/ios/install_packages.sh",
+            "line": 82,
+            "pattern": "Xcode",
+            "excerpt": "ios/SDL2_Mixer/Xcode/SDL_mixer.xcodeproj/project.pbxproj"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "android/app/build.gradle",
+            "line": 4,
+            "pattern": "plugin",
+            "excerpt": "plugins {"
+          },
+          {
+            "path": "android/build.gradle",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "plugins {"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "android/app/jni/Android.mk",
+            "line": 23,
+            "pattern": "bot",
+            "excerpt": "# Common for both C and C++"
+          },
+          {
+            "path": "android/app/src/main/java/org/fheroes2/MapFileManagerActivity.java",
+            "line": 301,
+            "pattern": "bot",
+            "excerpt": "v.setPadding( paddingInsets.left, paddingInsets.top, paddingInsets.right, paddingInsets.bottom );"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 571,
+    "scanned_bytes": 8830935,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 662,
+    "scanned_bytes": 8962226,
+    "scan_truncated": false
+  },
+  "local_content_hash": "c749267437a8bc7fa9f6ff61368e3f7fe2433ec83aa535416eeaab7b0b769654",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -31,7 +31,7 @@
   "upstream_language": "TypeScript",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:35:51.722Z",
+  "imported_at": "2026-12-17T22:53:48.333Z",
   "local_directory": "source-vault/emulators/dos/caiiiycuk__js-dos",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -58,8 +58,8 @@
   "catalog_notes": "API for running DOS programs and games in the browser.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -182,7 +182,7 @@
       "attempted": true,
       "exit_code": 0,
       "timed_out": false,
-      "duration_ms": 19,
+      "duration_ms": 20,
       "output_tail": ""
     },
     "tarball_fallback": false,
@@ -230,12 +230,6 @@
             "line": 79,
             "pattern": "screenshot",
             "excerpt": "case \"screenshot\": {"
-          },
-          {
-            "path": "test/mcp.mjs",
-            "line": 77,
-            "pattern": "screenshot",
-            "excerpt": "assert.equal((await tool(\"screenshot\")).status, \"no-frame\");"
           }
         ]
       },
@@ -269,12 +263,6 @@
             "line": 106,
             "pattern": "mouse",
             "excerpt": "Mouse { x: f64, y: f64 },"
-          },
-          {
-            "path": "mcp/studio/studio.js",
-            "line": 99,
-            "pattern": "mouse",
-            "excerpt": "else if (step.type === \"mouse\" && (![step.x, step.y].every((value) => Number.isFinite(value) && value >= 0 && value <= 1))) throw new Error(\"Coordinates must be normalized\");"
           }
         ]
       },
@@ -362,12 +350,6 @@
             "line": 1,
             "pattern": "EMSCRIPTEN",
             "excerpt": "async function WebRTCNet(moduleArg={}){var moduleRtn;var Module=moduleArg;var ENVIRONMENT_IS_WEB=!!globalThis.window;var ENVIRONMENT_IS_WORKER=!!globalThis.WorkerGlobalScope;var ENVIRONMENT_IS_NODE=globalThis.process?.ve"
-          },
-          {
-            "path": "src/host/device.ts",
-            "line": 65,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "emscripten: string;"
           }
         ]
       },
@@ -386,12 +368,6 @@
             "line": 112,
             "pattern": "android",
             "excerpt": "\"Android\": [\"Android ([0-9_\\.]+)\"],"
-          },
-          {
-            "path": "src/window/dos/controls/mouse/pointer.ts",
-            "line": 2,
-            "pattern": "android",
-            "excerpt": "export const isMobile = /Mobile|mini|Fennec|Android|iP(ad|od|hone)/.test(navigator.appVersion) ||"
           }
         ]
       },
@@ -410,12 +386,6 @@
             "line": 54,
             "pattern": "WIN32",
             "excerpt": "#             Possible values: default, win32, alsa, oss, coreaudio, coremidi, none."
-          },
-          {
-            "path": "test/browser.mjs",
-            "line": 138,
-            "pattern": "WIN32",
-            "excerpt": "const binary = process.env.JSDOS_MCP_BINARY ?? path.join(root, \"mcp/target/debug/jsdos-mcp\" + (process.platform === \"win32\" ? \".exe\" : \"\"));"
           }
         ]
       },
@@ -434,12 +404,6 @@
             "line": 54,
             "pattern": "linux",
             "excerpt": "#[cfg(target_os = \"linux\")]"
-          },
-          {
-            "path": "src/host/device.ts",
-            "line": 116,
-            "pattern": "X11",
-            "excerpt": "\"Linux\": [\"FreeBSD( )\", \"OpenBSD( )\", \"Linux|X11()\"],"
           }
         ]
       },
@@ -458,12 +422,6 @@
             "line": 56,
             "pattern": "macOS",
             "excerpt": "#[cfg(target_os = \"macos\")]"
-          },
-          {
-            "path": "src/host/device.ts",
-            "line": 115,
-            "pattern": "macOS",
-            "excerpt": "\"macOS\": [\"Mac OS X ([0-9_\\.]+)\"],"
           }
         ]
       },
@@ -482,12 +440,6 @@
             "line": 4195,
             "pattern": "ios",
             "excerpt": "// Handle all scenarios with a forced refresh."
-          },
-          {
-            "path": "src/host/device.ts",
-            "line": 86,
-            "pattern": "ios",
-            "excerpt": "\"Chrome on iOS\": { prefixs: [\"CriOS\"] },"
           }
         ]
       },
@@ -506,12 +458,6 @@
             "line": 4,
             "pattern": "plugin",
             "excerpt": "plugins: mode === \"diagnostic\" ? [{"
-          },
-          {
-            "path": "package.json",
-            "line": 40,
-            "pattern": "plugin",
-            "excerpt": "\"@typescript-eslint/eslint-plugin\": \"^6.20.0\","
           }
         ]
       },
@@ -542,12 +488,6 @@
             "line": 52,
             "pattern": "autoplay",
             "excerpt": "stdout, messages, truncated, audio: \"Browser autoplay and background throttling policies still apply\","
-          },
-          {
-            "path": "public/emulators/file-explorer.css",
-            "line": 63,
-            "pattern": "bot",
-            "excerpt": ".fe_fileexplorer_wrap .fe_fileexplorer_folder_tools button { margin-bottom: 0.3em; border: 1px solid transparent; box-sizing: border-box; padding: 4px; width: 34px; height: 34px; background-color: transparent; outline: n"
           }
         ]
       }
@@ -571,6 +511,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "5f43fac32f83d130a97352a41695d6a55b484f2b5d28e062c8f04831645bab21",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

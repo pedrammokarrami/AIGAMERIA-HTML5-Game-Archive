@@ -1,0 +1,794 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "vcmi-vcmi",
+  "title": "VCMI",
+  "category": "game-ports",
+  "subcategory": "pc-ports",
+  "kind": "engine_reimplementation",
+  "platforms": [
+    "PC",
+    "Linux",
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+  ],
+  "execution_targets": [
+    "Native",
+    "Android"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/vcmi/vcmi",
+  "repository_owner": "vcmi",
+  "repository_name": "vcmi",
+  "repository_full_name": "vcmi/vcmi",
+  "original_repository_input": "vcmi/vcmi",
+  "upstream_default_branch": "develop",
+  "upstream_commit_sha": "a2c747f0e593b2ab4ba0ffda245de652f02ed330",
+  "upstream_commit_url": "https://github.com/vcmi/vcmi/commit/a2c747f0e593b2ab4ba0ffda245de652f02ed330",
+  "upstream_version": "develop@a2c747f0e593",
+  "upstream_description": "Open-source engine for Heroes of Might and Magic III",
+  "upstream_stars": 6099,
+  "upstream_forks": 806,
+  "upstream_pushed_at": "2026-12-17T09:28:21Z",
+  "upstream_size_kb": 127696,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:54:15.631Z",
+  "local_directory": "source-vault/game-ports/pc-ports/vcmi__vcmi",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "1 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "client/filters/xBRZ/License.txt",
+      "client/lib/discord-presence/LICENSE.md",
+      "launcher/lib/innoextract/LICENSE",
+      "license.txt",
+      "test/googletest/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "1 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "1 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Open-source engine for Heroes of Might and Magic III. Requires original game data.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 4450,
+    "directory_count": 474,
+    "total_bytes": 57923542,
+    "source_file_count": 2924,
+    "source_bytes": 30702090,
+    "license_files": [
+      "client/filters/xBRZ/License.txt",
+      "client/lib/discord-presence/LICENSE.md",
+      "launcher/lib/innoextract/LICENSE",
+      "license.txt",
+      "test/googletest/LICENSE"
+    ],
+    "readme_files": [
+      "AI/MMAI/README.md",
+      "client/lib/discord-presence/README.md",
+      "dependencies/README.md",
+      "docs/Readme.md",
+      "docs/maintainers/scripts/README.md",
+      "docs/modders/Readme.md",
+      "launcher/lib/innoextract/README.md",
+      "test/googletest/README.md",
+      "test/googletest/googlemock/README.md",
+      "test/googletest/googlemock/docs/README.md"
+    ],
+    "build_files": [
+      "AI/BattleAI/CMakeLists.txt",
+      "AI/CMakeLists.txt",
+      "AI/EmptyAI/CMakeLists.txt",
+      "AI/MMAI/CMakeLists.txt",
+      "AI/Nullkiller2/CMakeLists.txt",
+      "AI/StupidAI/CMakeLists.txt",
+      "CMakeLists.txt",
+      "android/build.gradle",
+      "android/vcmi-app/build.gradle",
+      "client/CMakeLists.txt",
+      "client/lib/discord-presence/CMakeLists.txt",
+      "client/lib/discord-presence/test/CMakeLists.txt",
+      "clientapp/CMakeLists.txt",
+      "clientsdl2/CMakeLists.txt",
+      "clientsdl3/CMakeLists.txt",
+      "ios/CMakeLists.txt",
+      "launcher/CMakeLists.txt",
+      "launcher/lib/innoextract/CMakeLists.txt",
+      "lib/CMakeLists.txt",
+      "libFacade/CMakeLists.txt",
+      "lobby/CMakeLists.txt",
+      "luascript/CMakeLists.txt",
+      "mapeditor/CMakeLists.txt",
+      "osx/CMakeLists.txt",
+      "server/CMakeLists.txt"
+    ],
+    "test_markers": [
+      ".git/modules/test/googletest/objects/pack/tmp_pack_tUskpq",
+      "AI/MMAI/test/encoder_test.cpp",
+      "client/lib/discord-presence/test/CMakeLists.txt",
+      "client/lib/discord-presence/test/main.cpp",
+      "test/CMakeLists.txt",
+      "test/CMemoryBufferTest.cpp",
+      "test/CVcmiTestConfig.cpp",
+      "test/CVcmiTestConfig.h",
+      "test/JsonComparer.cpp",
+      "test/JsonComparer.h"
+    ],
+    "example_markers": [
+      "test/googletest/googletest/samples/prime_tables.h",
+      "test/googletest/googletest/samples/sample1.cc",
+      "test/googletest/googletest/samples/sample1.h",
+      "test/googletest/googletest/samples/sample10_unittest.cc",
+      "test/googletest/googletest/samples/sample1_unittest.cc",
+      "test/googletest/googletest/samples/sample2.cc",
+      "test/googletest/googletest/samples/sample2.h",
+      "test/googletest/googletest/samples/sample2_unittest.cc",
+      "test/googletest/googletest/samples/sample3-inl.h",
+      "test/googletest/googletest/samples/sample3_unittest.cc"
+    ],
+    "docs_markers": [
+      ".claude/skills/vcmi-code-review/SKILL.md",
+      ".claude/skills/vcmi-code-review/references/review-criteria.md",
+      ".github/ISSUE_TEMPLATE/bug_report.md",
+      ".github/ISSUE_TEMPLATE/feature_request.md",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "AGENTS.md",
+      "AI/MMAI/README.md",
+      "CONTRIBUTING.md",
+      "ChangeLog.md",
+      "client/lib/discord-presence/LICENSE.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/aab-from-build.yml",
+      ".github/workflows/github.yml",
+      ".github/workflows/on-release.yml",
+      ".github/workflows/qt_translation_update.yml",
+      ".github/workflows/stale-prs.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "test/googletest",
+      "launcher/lib/innoextract",
+      "dependencies",
+      "client/lib/discord-presence"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 83,
+      ".md": 219,
+      ".yml": 23,
+      ".template": 1,
+      ".cpp": 1154,
+      ".h": 1260,
+      ".txt": 37,
+      ".brain": 1,
+      ".in": 16,
+      ".jks": 2,
+      ".properties": 5,
+      ".py": 55,
+      ".sh": 47,
+      ".enc": 1,
+      ".jsonc": 1,
+      ".cmd": 1,
+      ".iss": 1,
+      ".isl": 17,
+      ".bmp": 2,
+      ".json": 441,
+      ".mp3": 1,
+      ".png": 405,
+      ".ttf": 4,
+      ".verm": 1,
+      ".erm": 1,
+      ".wav": 1,
+      ".webm": 7,
+      ".xml": 37,
+      ".gradle": 4,
+      ".bat": 2,
+      ".pro": 1,
+      ".java": 16,
+      ".mm": 6,
+      ".cmake": 33,
+      ".hpp": 80,
+      ".ico": 3,
+      ".desktop": 3,
+      ".svg": 11,
+      ".m": 3,
+      ".plist": 3,
+      ".storyboard": 1,
+      ".strings": 2,
+      ".pal": 1,
+      ".sql": 1,
+      ".diff": 8,
+      ".patch": 93,
+      ".jinja": 2,
+      ".dockerfile": 2,
+      ".gv": 1,
+      ".html": 4,
+      ".download": 1,
+      ".eu": 8,
+      ".conf": 2,
+      ".lua": 57,
+      ".jpg": 1,
+      ".ui": 58,
+      ".pot": 1,
+      ".po": 29,
+      ".qrc": 2,
+      ".ts": 58,
+      ".yaml": 1,
+      ".nix": 5,
+      ".lock": 1,
+      ".scpt": 1,
+      ".psd": 1,
+      ".icns": 1,
+      ".service": 1,
+      ".sysusers": 1,
+      ".spec": 1,
+      ".bazel": 4,
+      ".bzlmod": 1,
+      ".scss": 2,
+      ".bzl": 2,
+      ".cc": 106,
+      ".h3m": 1
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".clang-tidy",
+      ".claude",
+      ".codex",
+      ".editorconfig",
+      ".git",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      "AGENTS.md",
+      "AI",
+      "AUTHORS.h",
+      "Brewfile",
+      "CI",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "CONTRIBUTING.md",
+      "ChangeLog.md",
+      "Global.h",
+      "Mods",
+      "Version.cpp.in",
+      "Version.h",
+      "android",
+      "client",
+      "clientapp",
+      "clientsdl2",
+      "clientsdl3",
+      "cmake_modules",
+      "conanfile.py",
+      "config",
+      "dependencies",
+      "docker",
+      "docs",
+      "include",
+      "ios",
+      "launcher",
+      "lib",
+      "libFacade",
+      "license.txt",
+      "lobby",
+      "luascript",
+      "mapeditor",
+      "nix",
+      "osx",
+      "packaging",
+      "rpm",
+      "scripts",
+      "server",
+      "serverapp",
+      "test",
+      "updates",
+      "vcmibuilder",
+      "vcmiqt",
+      "win",
+      "xcode"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 1,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 43705,
+    "removed_files_examples": [
+      {
+        "path": "android/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 43705,
+        "reason": "blocked_asset_extension:.jar"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "test/googletest",
+      "launcher/lib/innoextract",
+      "dependencies",
+      "client/lib/discord-presence"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 3273,
+      "output_tail": "Submodule path 'client/lib/discord-presence': checked out '52501e140db1c18d9da37dff9a9529bc4a9943c2'\nSubmodule path 'dependencies': checked out '2f949cad829a48b9684ad8e9e784c111ccd3b75c'\nSubmodule path 'launcher/lib/innoextract': checked out '96e9566a35fb51ebf13ffbdadfd49a93c1ae5c1a'\nSubmodule path 'test/googletest': checked out 'b514bdc898e2951020cbdca1304b75f5950d1f59'\n\nSubmodule 'client/lib/discord-presence' (https://github.com/vcmi/discord-presence.git) registered for path 'client/lib/discord-presence'\nSubmodule 'dependencies' (https://github.com/vcmi/vcmi-dependencies.git) registered for path 'dependencies'\nSubmodule 'innoextract' (https://github.com/vcmi/innoextract.git) registered for path 'launcher/lib/innoextract'\nSubmodule 'test/googletest' (https://github.com/google/googletest) registered for path 'test/googletest'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/vcmi-vcmi-1797548048176/client/lib/discord-presence'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/vcmi-vcmi-1797548048176/dependencies'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/vcmi-vcmi-1797548048176/launcher/lib/innoextract'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/vcmi-vcmi-1797548048176/test/googletest'...\nFrom https://github.com/vcmi/vcmi-dependencies\n * branch            2f949cad829a48b9684ad8e9e784c111ccd3b75c -> FETCH_HEAD\nFrom https://github.com/google/googletest\n * branch            b514bdc898e2951020cbdca1304b75f5950d1f59 -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 95,
+    "present_count": 21,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "client/mapView/MapViewCache.cpp",
+            "line": 510,
+            "pattern": "readPixels",
+            "excerpt": "image.readPixelsRGBA(pixels);"
+          },
+          {
+            "path": "clientsdl2/media/CVideoHandler.cpp",
+            "line": 177,
+            "pattern": "av_frame",
+            "excerpt": "frame = av_frame_alloc();"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "client/adventureMap/AdventureMapInterface.cpp",
+            "line": 1099,
+            "pattern": "screenshot",
+            "excerpt": "void AdventureMapInterface::hotkeyScreenshotWholeMap()"
+          },
+          {
+            "path": "client/adventureMap/AdventureMapInterface.h",
+            "line": 158,
+            "pattern": "screenshot",
+            "excerpt": "void hotkeyScreenshotWholeMap();"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/before_install/linux_qt5.sh",
+            "line": 23,
+            "pattern": "libavformat",
+            "excerpt": "ninja-build zlib1g-dev libavformat-dev libswscale-dev libtbb-dev \\"
+          },
+          {
+            "path": "CI/before_install/linux_qt6.sh",
+            "line": 23,
+            "pattern": "libavformat",
+            "excerpt": "ninja-build zlib1g-dev libavformat-dev libswscale-dev libtbb-dev \\"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "clientapp/ios/GameChatKeyboardHandler.m",
+            "line": 42,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(&keyEvent);"
+          },
+          {
+            "path": "clientsdl2/events/InputHandler.cpp",
+            "line": 514,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(&event);"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "android/vcmi-app/src/main/java/eu/vcmi/vcmi/ActivityLauncher.java",
+            "line": 49,
+            "pattern": "gamepad",
+            "excerpt": "private volatile boolean gamepadStartEnabled = false;"
+          },
+          {
+            "path": "clientsdl2/CMakeLists.txt",
+            "line": 31,
+            "pattern": "GameController",
+            "excerpt": "events/InputSourceGameController.cpp"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "android/vcmi-app/src/main/java/eu/vcmi/vcmi/ActivityLauncher.java",
+            "line": 122,
+            "pattern": "keyboard",
+            "excerpt": "public void openPhysicalKeyboardSettings()"
+          },
+          {
+            "path": "client/CMakeLists.txt",
+            "line": 258,
+            "pattern": "mouse",
+            "excerpt": "gui/MouseButton.h"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "launcher/modManager/cmodlistview_moc.cpp",
+            "line": 260,
+            "pattern": "savestate",
+            "excerpt": "s.setValue(\"AllModsView/State\", ui->allModsView->header()->saveState());"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "AI/MMAI/BAI/v13/nn_model_v13.cpp",
+            "line": 309,
+            "pattern": "state_size",
+            "excerpt": "*        shape=[S] where S=Schema::V13::BATTLEFIELD_STATE_SIZE"
+          },
+          {
+            "path": "AI/MMAI/BAI/v13/state_v13.cpp",
+            "line": 189,
+            "pattern": "state_size",
+            "excerpt": "bfstate.reserve(S13::BATTLEFIELD_STATE_SIZE);"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "AI/BattleAI/BattleAI.cpp",
+            "line": 189,
+            "pattern": "replay",
+            "excerpt": "void CBattleAI::battleStart(const BattleID & battleID, const CCreatureSet *army1, const CCreatureSet *army2, int3 tile, const CGHeroInstance *hero1, const CGHeroInstance *hero2, BattleSide Side, bool replayAllowed)"
+          },
+          {
+            "path": "AI/BattleAI/BattleAI.h",
+            "line": 84,
+            "pattern": "replay",
+            "excerpt": "void battleStart(const BattleID & battleID, const CCreatureSet * army1, const CCreatureSet * army2, int3 tile, const CGHeroInstance * hero1, const CGHeroInstance * hero2, BattleSide side, bool replayAllowed) override;"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "AI/BattleAI/StackWithBonuses.cpp",
+            "line": 487,
+            "pattern": "scripting",
+            "excerpt": "const scripting::Pool & HypotheticBattle::getScriptContextPool() const"
+          },
+          {
+            "path": "AI/BattleAI/StackWithBonuses.h",
+            "line": 174,
+            "pattern": "scripting",
+            "excerpt": "const scripting::Pool & getScriptContextPool() const override;"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 19,
+            "pattern": "debugger",
+            "excerpt": "# Use Visual Studio's latest debugger information format settings."
+          },
+          {
+            "path": "client/ClientCommandManager.cpp",
+            "line": 623,
+            "pattern": "debugger",
+            "excerpt": "if (!commandName.empty() && !vstd::iswithin(commandName[0], 0, ' ')) // filter-out debugger/IDE noise"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "client/CMakeLists.txt",
+            "line": 82,
+            "pattern": "rollback",
+            "excerpt": "netlag/PackRollbackGeneratorVisitor.cpp"
+          },
+          {
+            "path": "client/CServerHandler.cpp",
+            "line": 1056,
+            "pattern": "multiplayer",
+            "excerpt": "if(howManyPlayerInterfaces() > 1)  //this condition will work for hotseat mode OR multiplayer with allowed more than 1 color per player to control"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "test/googletest/googletest/test/googletest-options-test.cc",
+            "line": 118,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#elif defined(__EMSCRIPTEN__)"
+          },
+          {
+            "path": "test/googletest/googletest/test/gtest_unittest.cc",
+            "line": 425,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "// TODO: b/287046337 - In emscripten, local time zone modification is not"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/build_manifest.py",
+            "line": 19,
+            "pattern": "android",
+            "excerpt": "SYSTEMS = {\"exe\": \"windows\", \"zip\": \"windows-zip\", \"dmg\": \"macos\", \"ipa\": \"ios\", \"apk\": \"android\", \"AppImage\": \"linux\"}"
+          },
+          {
+            "path": "CI/emit_partial.py",
+            "line": 30,
+            "pattern": "android",
+            "excerpt": "if platform.startswith(\"android\"):"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "AI/MMAI/BAI/v13/render_v13.cpp",
+            "line": 1211,
+            "pattern": "MSVC",
+            "excerpt": "// MSVC mandates constexpr `n` here"
+          },
+          {
+            "path": "AI/MMAI/schema/base.h",
+            "line": 23,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "AI/MMAI/CMakeLists.txt",
+            "line": 124,
+            "pattern": "linux",
+            "excerpt": "if(CMAKE_SYSTEM_NAME STREQUAL \"Linux\")"
+          },
+          {
+            "path": "CI/build_manifest.py",
+            "line": 19,
+            "pattern": "linux",
+            "excerpt": "SYSTEMS = {\"exe\": \"windows\", \"zip\": \"windows-zip\", \"dmg\": \"macos\", \"ipa\": \"ios\", \"apk\": \"android\", \"AppImage\": \"linux\"}"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/before_install/macos-brew.sh",
+            "line": 5,
+            "pattern": "macOS",
+            "excerpt": ". \"$scriptDir/macos-common.sh\""
+          },
+          {
+            "path": "CI/before_install/macos.sh",
+            "line": 5,
+            "pattern": "macOS",
+            "excerpt": ". \"$scriptDir/macos-common.sh\""
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "AI/BattleAI/AttackPossibility.cpp",
+            "line": 239,
+            "pattern": "ios",
+            "excerpt": "float ratioStart = static_cast<float>(unitHealthStart) / maxHealth;"
+          },
+          {
+            "path": "AI/Nullkiller2/Engine/FuzzyHelper.cpp",
+            "line": 33,
+            "pattern": "ios",
+            "excerpt": "// in some scenarios hero happens to be \"under\" the object (eg town). Then we consider ONLY the hero."
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/create_appimage.sh",
+            "line": 44,
+            "pattern": "plugin",
+            "excerpt": "if [[ ! -f \"linuxdeploy-plugin-qt-$LINUXDEPLOY_ARCH.AppImage\" ]]; then"
+          },
+          {
+            "path": "android/build.gradle",
+            "line": 12,
+            "pattern": "plugin",
+            "excerpt": "classpath 'com.github.zellius:android-shortcut-gradle-plugin:0.1.2'"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "AI/MMAI/BAI/v13/BAI_v13.cpp",
+            "line": 84,
+            "pattern": "headless",
+            "excerpt": "//      However, it's called by AAI (i.e. headless) and that's all we want"
+          },
+          {
+            "path": "AI/MMAI/BAI/v15/BAI_v15.cpp",
+            "line": 137,
+            "pattern": "headless",
+            "excerpt": "//      However, it's called by AAI (i.e. headless) and that's all we want"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "AI/BattleAI/BattleEvaluator.cpp",
+            "line": 98,
+            "pattern": "bot",
+            "excerpt": "for(EWallPart wallPart : { EWallPart::BOTTOM_WALL, EWallPart::BELOW_GATE, EWallPart::OVER_GATE, EWallPart::UPPER_WALL })"
+          },
+          {
+            "path": "AI/BattleAI/TacticsHandler.cpp",
+            "line": 231,
+            "pattern": "bot",
+            "excerpt": "auto BL = EDir::BOTTOM_LEFT;"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 2924,
+    "scanned_bytes": 28078184,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 1,
+    "high_count": 0,
+    "medium_count": 1,
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "docs/maintainers/scripts/discourse/prepare.sh",
+        "line": 18,
+        "excerpt": "wget -qO- https://raw.githubusercontent.com/discourse/discourse_docker/main/install-discourse | bash"
+      }
+    ],
+    "scanned_files": 3443,
+    "scanned_bytes": 31600164,
+    "scan_truncated": false
+  },
+  "local_content_hash": "7d0e834a738e39cf59876dfb7500e58a4d5748c505c9985e86d1a0925e140c4d",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

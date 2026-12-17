@@ -1,0 +1,124 @@
+[build-system]
+requires = [
+    "scikit-build-core>=0.10",
+    "nanobind>=2.5.0",
+    "jax >= 0.4.31"
+]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "ale-py"
+description = "The Arcade Learning Environment (ALE) - a platform for AI research."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-2.0-only"
+license-files = ["LICENSE.md"]
+keywords = ["reinforcement-learning", "arcade-learning-environment", "atari"]
+authors = [
+    {name = "Marc G. Bellemare"},
+    {name = "Yavar Naddaf"},
+    {name = "Joel Veness"},
+    {name = "Michael Bowling"},
+]
+maintainers = [
+    {name = "Farama Foundation", email = "contact@farama.org"},
+    {name = "Jesse Farebrother", email = "jfarebro@cs.mcgill.ca"},
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>1.20",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+vector = [
+    "gymnasium>=1.1.0",
+    "opencv-python>=3.0"
+]
+xla = [
+    "gymnasium>=1.1.0",
+    "opencv-python>=3.0",
+    "jax >= 0.4.31",
+    "chex",
+]
+test = [
+    "pytest>=7.0",
+    "gymnasium>=1.1.0",
+    "opencv-python>=3.0",
+    "jax >= 0.4.31",
+    "chex"
+]
+
+[project.urls]
+homepage = "https://github.com/Farama-Foundation/Arcade-Learning-Environment"
+documentation = "https://ale.farama.org"
+changelog = "https://github.com/Farama-Foundation/Arcade-Learning-Environment/blob/main/CHANGELOG.md"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --ignore vcpkg --ignore build"
+testpaths = ["tests"]
+norecursedirs = ["vcpkg", "build"]
+
+[tool.scikit-build]
+# XLA is enabled by default which requires jax to be installed
+cmake.args = [
+    "-DSDL_SUPPORT=ON",
+    "-DSDL_DYNLOAD=ON",
+    "-DBUILD_CPP_LIB=OFF",
+    "-DBUILD_PYTHON_LIB=ON",
+    "-DBUILD_VECTOR_LIB=ON",
+    "-DBUILD_VECTOR_XLA_LIB=ON"
+]
+cmake.build-type = "Release"
+sdist.include = ["src/ale/python/roms/*.bin"]
+metadata.version.provider = "scikit_build_core.metadata.regex"
+metadata.version.input = "version.txt"
+metadata.version.regex = "(?P<value>.+)"
+
+# On windows, vcpkg's default triplet (x64-windows) links dynamically but SDL2
+# needs to be static, therefore, force the custom triplet. Linux/macOS
+# are unaffected because vcpkg defaults to static linkage there.
+[[tool.scikit-build.overrides]]
+if.platform-system = "^win32"
+cmake.define.VCPKG_TARGET_TRIPLET = "x64-windows-mixed"
+
+[tool.cibuildwheel]
+# Skip 32-bit wheels, musllinux, and free-threaded Python (OpenCV has no wheels
+# for the free-threaded ABI).
+skip = ["*-win32", "*i686", "*-musllinux*", "cp3*t-*"]
+
+build-frontend = "build"
+manylinux-x86_64-image = "manylinux-x86_64-vcpkg:latest"
+manylinux-aarch64-image = "manylinux-aarch64-vcpkg:latest"
+
+# macOS arm64
+[[tool.cibuildwheel.overrides]]
+select = "*-macosx_arm64"
+environment = { PIP_ONLY_BINARY = "numpy", VCPKG_DEFAULT_TRIPLET = "arm64-osx-mixed", VCPKG_FEATURE_FLAGS = "-compilertracking", MACOSX_DEPLOYMENT_TARGET = "13.0" }
+
+# Windows amd64
+[[tool.cibuildwheel.overrides]]
+select = "*-win_amd64"
+environment = { PIP_ONLY_BINARY = "numpy", VCPKG_DEFAULT_TRIPLET = "x64-windows-mixed", VCPKG_FEATURE_FLAGS = "-compilertracking" }
+
+# Linux x86-64
+[[tool.cibuildwheel.overrides]]
+select = "*-manylinux_x86_64"
+environment = { PIP_ONLY_BINARY = "numpy", VCPKG_DEFAULT_TRIPLET = "x64-linux-mixed", VCPKG_FEATURE_FLAGS = "-compilertracking" }
+
+# Linux ARM64
+[[tool.cibuildwheel.overrides]]
+select = "*-manylinux_aarch64"
+environment = { PIP_ONLY_BINARY = "numpy", VCPKG_DEFAULT_TRIPLET = "arm64-linux-mixed", VCPKG_FEATURE_FLAGS = "-compilertracking" }

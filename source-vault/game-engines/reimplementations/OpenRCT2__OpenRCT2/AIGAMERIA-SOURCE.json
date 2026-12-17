@@ -1,0 +1,666 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "openrct2-openrct2",
+  "title": "OpenRCT2",
+  "category": "game-engines",
+  "subcategory": "reimplementations",
+  "kind": "engine_reimplementation",
+  "platforms": [
+    "PC",
+    "Linux",
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+  ],
+  "execution_targets": [
+    "Native",
+    "Plugin API"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/OpenRCT2/OpenRCT2",
+  "repository_owner": "OpenRCT2",
+  "repository_name": "OpenRCT2",
+  "repository_full_name": "OpenRCT2/OpenRCT2",
+  "original_repository_input": "OpenRCT2/OpenRCT2",
+  "upstream_default_branch": "develop",
+  "upstream_commit_sha": "0107e4fa9cb7a237f2fbdd806120b9cfe3c34c4c",
+  "upstream_commit_url": "https://github.com/OpenRCT2/OpenRCT2/commit/0107e4fa9cb7a237f2fbdd806120b9cfe3c34c4c",
+  "upstream_version": "develop@0107e4fa9cb7",
+  "upstream_description": "An open source re-implementation of RollerCoaster Tycoon 2 🎢",
+  "upstream_stars": 16693,
+  "upstream_forks": 1991,
+  "upstream_pushed_at": "2026-12-17T19:22:50Z",
+  "upstream_size_kb": 293503,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:55:17.460Z",
+  "local_directory": "source-vault/game-engines/reimplementations/OpenRCT2__OpenRCT2",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "1 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "licence.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "1 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Open-source reimplementation of RollerCoaster Tycoon 2 with plugin/mod support. Requires original game data.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 12035,
+    "directory_count": 212,
+    "total_bytes": 91264856,
+    "source_file_count": 1695,
+    "source_bytes": 41370348,
+    "license_files": [
+      "licence.txt"
+    ],
+    "readme_files": [
+      "distribution/readme.txt",
+      "distribution/windows/readme.md",
+      "readme.md",
+      "resources/mac/README.md",
+      "src/openrct2/readme.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "distribution/scripting/package.json",
+      "openrct2.sln",
+      "src/openrct2-android/app/build.gradle",
+      "src/openrct2-android/app/src/main/CMakeLists.txt",
+      "src/openrct2-android/build.gradle",
+      "src/openrct2-cli/CMakeLists.txt",
+      "src/openrct2-cli/openrct2-cli.vcxproj",
+      "src/openrct2-data/openrct2-data.vcxproj",
+      "src/openrct2-deps/openrct2-deps.vcxproj",
+      "src/openrct2-ui/CMakeLists.txt",
+      "src/openrct2-ui/libopenrct2ui.vcxproj",
+      "src/openrct2-win/openrct2-win.vcxproj",
+      "src/openrct2/CMakeLists.txt",
+      "src/openrct2/libopenrct2.vcxproj",
+      "test/tests/CMakeLists.txt",
+      "test/tests/tests.vcxproj"
+    ],
+    "test_markers": [
+      "test/tests/AssertHelpers.hpp",
+      "test/tests/BitSetTests.cpp",
+      "test/tests/CLITests.cpp",
+      "test/tests/CMakeLists.txt",
+      "test/tests/CircularBuffer.cpp",
+      "test/tests/CryptTests.cpp",
+      "test/tests/Endianness.cpp",
+      "test/tests/EntityImportTests.cpp",
+      "test/tests/EnumMapTest.cpp",
+      "test/tests/FormattingTests.cpp"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "CommunityGuidelines.md",
+      "PRIVACY.md",
+      "contributors.md",
+      "distribution/scripting/scripting.md",
+      "distribution/windows/readme.md",
+      "docs/save-format.md",
+      "readme.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/backtrace-commit-fix.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/clang-tidy.yml",
+      ".github/workflows/dependent-issues.yml",
+      ".github/workflows/label-prs.yml",
+      ".github/workflows/localisation.yml",
+      ".github/workflows/publish-plugin-types.yml",
+      ".github/workflows/stale-backtrace-issues.yml",
+      ".github/workflows/stale-prs.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 34,
+      ".yml": 13,
+      ".json": 13,
+      ".yaml": 1,
+      ".md": 12,
+      ".txt": 43,
+      ".entitlements": 1,
+      ".cmake": 7,
+      ".parkpatch": 142,
+      ".frag": 5,
+      ".vert": 5,
+      ".xml": 7,
+      ".desktop": 5,
+      ".plist": 1,
+      ".6": 2,
+      ".ts": 1,
+      ".nsi": 19,
+      ".bmp": 2,
+      ".js": 3,
+      ".html": 1,
+      ".props": 1,
+      ".targets": 2,
+      ".proj": 1,
+      ".sln": 1,
+      ".rc": 1,
+      ".png": 10012,
+      ".ico": 1,
+      ".svg": 3,
+      ".linq": 1,
+      ".icns": 2,
+      ".car": 1,
+      ".pxd": 1,
+      ".h": 651,
+      ".sh": 2,
+      ".py": 1,
+      ".php": 1,
+      ".cmd": 1,
+      ".cpp": 745,
+      ".hpp": 242,
+      ".vcxproj": 7,
+      ".mm": 2,
+      ".gradle": 3,
+      ".keystore": 1,
+      ".java": 16,
+      ".properties": 2,
+      ".bat": 1,
+      ".manifest": 1,
+      ".c": 1,
+      ".natvis": 1,
+      ".pubkey": 1,
+      ".privkey": 1,
+      ".sv6": 7,
+      ".park": 2,
+      ".sea": 1,
+      ".dat": 1
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".clang-tidy",
+      ".codecov.yml",
+      ".commitlint.json",
+      ".dockerignore",
+      ".editorconfig",
+      ".git-blame-ignore-revs",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".vscode",
+      "CMakeLists.txt",
+      "CMakeLists_mingw.txt",
+      "CMakeSettings.json",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "CommunityGuidelines.md",
+      "OpenRCT2.entitlements",
+      "PRIVACY.md",
+      "assets.json",
+      "cmake",
+      "contributors.md",
+      "data",
+      "debian",
+      "distribution",
+      "docs",
+      "emscripten",
+      "licence.txt",
+      "openrct2.common.props",
+      "openrct2.deps.targets",
+      "openrct2.proj",
+      "openrct2.sln",
+      "openrct2.targets",
+      "readme.md",
+      "resources",
+      "scripts",
+      "src",
+      "test"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 1,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 43764,
+    "removed_files_examples": [
+      {
+        "path": "src/openrct2-android/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 43764,
+        "reason": "blocked_asset_extension:.jar"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 82,
+    "present_count": 18,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/openrct2-ui/drawing/engines/opengl/OpenGLAPI.h",
+            "line": 38,
+            "pattern": "glReadPixels",
+            "excerpt": "#define glReadPixels __static__glReadPixels"
+          },
+          {
+            "path": "src/openrct2-ui/drawing/engines/opengl/OpenGLAPIProc.h",
+            "line": 31,
+            "pattern": "glReadPixels",
+            "excerpt": "OPENGL_PROC(PFNGLREADPIXELSPROC, glReadPixels)"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "distribution/scripting/openrct2.d.ts",
+            "line": 587,
+            "pattern": "screenshot",
+            "excerpt": "* A relative filename from the screenshot directory to save the capture as."
+          },
+          {
+            "path": "src/openrct2/GameState.cpp",
+            "line": 22,
+            "pattern": "screenshot",
+            "excerpt": "#include \"interface/Screenshot.h\""
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/openrct2/config/Config.cpp",
+            "line": 252,
+            "pattern": "gamepad",
+            "excerpt": "// Gamepad settings"
+          },
+          {
+            "path": "src/openrct2/config/Config.h",
+            "line": 92,
+            "pattern": "gamepad",
+            "excerpt": "// Gamepad"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "distribution/scripting/openrct2.d.ts",
+            "line": 4906,
+            "pattern": "mouse",
+            "excerpt": "\"applause\" | \"balloon_pop\" | \"block_brake_close\" | \"block_brake_release\" | \"brake_release\" | \"click_1\" | \"click_2\" | \"click_3\" | \"cough_1\" | \"cough_2\" | \"cough_3\" | \"cough_4\" | \"crash\" | \"crowd_ambience\" | \"door_open\" | "
+          },
+          {
+            "path": "src/openrct2/Context.cpp",
+            "line": 1753,
+            "pattern": "keyboard",
+            "excerpt": "void ContextInputHandleKeyboard(bool isTitle)"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/openrct2/Cheats.cpp",
+            "line": 24,
+            "pattern": "getGameState",
+            "excerpt": "auto& gameState = getGameState();"
+          },
+          {
+            "path": "src/openrct2/Context.cpp",
+            "line": 282,
+            "pattern": "getGameState",
+            "excerpt": "IGameStateSnapshots* GetGameStateSnapshots() override"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 77,
+            "pattern": "replay",
+            "excerpt": "string(JSON REPLAYS_URL GET \"${ASSETS_JSON}\" replays url)"
+          },
+          {
+            "path": "src/openrct2/Context.cpp",
+            "line": 26,
+            "pattern": "replay",
+            "excerpt": "#include \"ReplayManager.h\""
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 109,
+            "pattern": "scripting",
+            "excerpt": "option(ENABLE_SCRIPTING \"Enable script / plugin support.\" ON)"
+          },
+          {
+            "path": "distribution/scripting/openrct2.d.ts",
+            "line": 10,
+            "pattern": "scripting",
+            "excerpt": "// OpenRCT2 Scripting API definition file"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/openrct2/core/Diagnostics.cpp",
+            "line": 25,
+            "pattern": "debugger",
+            "excerpt": "if (IsDebuggerPresent())"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 103,
+            "pattern": "multiplayer",
+            "excerpt": "option(DISABLE_NETWORK \"Disable multiplayer functionality. Mainly for testing.\")"
+          },
+          {
+            "path": "distribution/scripting/openrct2.d.ts",
+            "line": 4168,
+            "pattern": "multiplayer",
+            "excerpt": "* session is single player, a multiplayer server, or a multiplayer client."
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "emscripten/deps.js",
+            "line": 10,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "var EmscriptenDeps = {"
+          },
+          {
+            "path": "emscripten/static/index.html",
+            "line": 21,
+            "pattern": "WebAssembly",
+            "excerpt": "<p id=\"loadingWebassembly\">Please wait... Loading webassembly</p>"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/openrct2/Context.cpp",
+            "line": 384,
+            "pattern": "android",
+            "excerpt": "#ifdef __ANDROID__"
+          },
+          {
+            "path": "src/openrct2/Diagnostic.cpp",
+            "line": 19,
+            "pattern": "android",
+            "excerpt": "#ifdef __ANDROID__"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 122,
+            "pattern": "WIN32",
+            "excerpt": "if (PORTABLE OR WIN32)"
+          },
+          {
+            "path": "cmake/platform.cmake",
+            "line": 7,
+            "pattern": "WIN32",
+            "excerpt": "elseif(WIN32)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 511,
+            "pattern": "linux",
+            "excerpt": "install(FILES \"distribution/linux/io.openrct2.openrct2.appdata.xml\" DESTINATION \"${CMAKE_INSTALL_DATAROOTDIR}/metainfo\")"
+          },
+          {
+            "path": "scripts/linux/build-appimage-docker.sh",
+            "line": 11,
+            "pattern": "linux",
+            "excerpt": "scripts/linux/build-appimage.sh"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 31,
+            "pattern": "macOS",
+            "excerpt": "execute_process(COMMAND /usr/bin/uname -m OUTPUT_VARIABLE SYSTEM_MACOS_ARCH OUTPUT_STRIP_TRAILING_WHITESPACE)"
+          },
+          {
+            "path": "cmake/platform.cmake",
+            "line": 6,
+            "pattern": "Cocoa",
+            "excerpt": "target_link_libraries(${target} \"-framework Cocoa -framework CoreServices\")"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "distribution/scripting/openrct2.d.ts",
+            "line": 400,
+            "pattern": "ios",
+            "excerpt": "queryAction(action: \"scenariosetsetting\", args: ScenarioSetSettingArgs, callback?: (result: GameActionResult) => void): void;"
+          },
+          {
+            "path": "src/openrct2/AssetPack.cpp",
+            "line": 93,
+            "pattern": "ios",
+            "excerpt": "void AssetPack::LoadSamplesForObject(std::string_view id, AudioSampleTable& objectTable)"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 109,
+            "pattern": "plugin",
+            "excerpt": "option(ENABLE_SCRIPTING \"Enable script / plugin support.\" ON)"
+          },
+          {
+            "path": "distribution/scripting/openrct2.d.ts",
+            "line": 18,
+            "pattern": "plugin",
+            "excerpt": "export type PluginType = \"local\" | \"remote\" | \"intransient\";"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 113,
+            "pattern": "headless",
+            "excerpt": "option(DISABLE_GUI \"Don't build GUI. (Headless only.)\")"
+          },
+          {
+            "path": "distribution/scripting/openrct2.d.ts",
+            "line": 44,
+            "pattern": "headless",
+            "excerpt": "* These will only be available to clients that are not running headless mode."
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "distribution/scripting/openrct2.d.ts",
+            "line": 137,
+            "pattern": "bot",
+            "excerpt": "rightBottom: CoordsXY;"
+          },
+          {
+            "path": "scripts/format-changelog.js",
+            "line": 199,
+            "pattern": "bot",
+            "excerpt": "// Check if both are direct references or subproject references"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1695,
+    "scanned_bytes": 22758578,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1768,
+    "scanned_bytes": 25162165,
+    "scan_truncated": false
+  },
+  "local_content_hash": "395de6c77f47437c2fddb5533a3c43e63d92521d3b8f5132f7cea4b199130a2b",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

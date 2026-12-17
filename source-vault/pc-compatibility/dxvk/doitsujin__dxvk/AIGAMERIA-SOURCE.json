@@ -1,0 +1,643 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "doitsujin-dxvk",
+  "title": "DXVK",
+  "category": "pc-compatibility",
+  "subcategory": "dxvk",
+  "kind": "graphics_translation_layer",
+  "platforms": [
+    "Linux",
+    "Windows",
+    "D3D9/D3D10/D3D11 over Vulkan"
+  ],
+  "execution_targets": [
+    "Native",
+    "Wine/Proton"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/doitsujin/dxvk",
+  "repository_owner": "doitsujin",
+  "repository_name": "dxvk",
+  "repository_full_name": "doitsujin/dxvk",
+  "original_repository_input": "doitsujin/dxvk",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "882df4655e72c71a1a3da22405c86104b0357878",
+  "upstream_commit_url": "https://github.com/doitsujin/dxvk/commit/882df4655e72c71a1a3da22405c86104b0357878",
+  "upstream_version": "master@882df4655e72",
+  "upstream_description": "Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine",
+  "upstream_stars": 18751,
+  "upstream_forks": 1397,
+  "upstream_pushed_at": "2026-12-14T15:00:25Z",
+  "upstream_size_kb": 29192,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:55:37.491Z",
+  "local_directory": "source-vault/pc-compatibility/dxvk/doitsujin__dxvk",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "1 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "Zlib",
+    "spdx_identifier": "Zlib",
+    "name": "zlib License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "include/native/directx/COPYING.MinGW-w64.txt",
+      "include/openvr/LICENSE",
+      "include/spirv/LICENSE",
+      "include/vulkan/LICENSE.md",
+      "subprojects/dxbc-spirv/LICENSE",
+      "subprojects/dxbc-spirv/submodules/spirv_headers/LICENSE",
+      "subprojects/libdisplay-info/LICENSE",
+      "subprojects/libdisplay-info/test/data/LICENSE.CC-BY-4.0"
+    ],
+    "upstream_license_api": {
+      "key": "zlib",
+      "name": "zlib License",
+      "spdx_id": "Zlib",
+      "url": "https://api.github.com/licenses/zlib",
+      "node_id": "MDc6TGljZW5zZTI3"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "1 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Vulkan-based implementation of D3D9, D3D10 and D3D11 for Linux and Windows.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1329,
+    "directory_count": 116,
+    "total_bytes": 64388080,
+    "source_file_count": 1018,
+    "source_bytes": 40233827,
+    "license_files": [
+      "LICENSE",
+      "include/native/directx/COPYING.MinGW-w64.txt",
+      "include/openvr/LICENSE",
+      "include/spirv/LICENSE",
+      "include/vulkan/LICENSE.md",
+      "subprojects/dxbc-spirv/LICENSE",
+      "subprojects/dxbc-spirv/submodules/spirv_headers/LICENSE",
+      "subprojects/libdisplay-info/LICENSE",
+      "subprojects/libdisplay-info/test/data/LICENSE.CC-BY-4.0"
+    ],
+    "readme_files": [
+      "README.md",
+      "include/native/directx/README.md",
+      "include/spirv/README.md",
+      "include/vulkan/README.md",
+      "subprojects/dxbc-spirv/README.md",
+      "subprojects/dxbc-spirv/submodules/spirv_headers/README.md",
+      "subprojects/libdisplay-info/README.md",
+      "subprojects/libdisplay-info/test/data/README.md"
+    ],
+    "build_files": [
+      "include/native/meson.build",
+      "include/spirv/CMakeLists.txt",
+      "include/spirv/tests/CMakeLists.txt",
+      "include/spirv/tests/find_package/CMakeLists.txt",
+      "include/spirv/tests/pkg_config/CMakeLists.txt",
+      "include/spirv/tools/buildHeaders/CMakeLists.txt",
+      "include/vulkan/CMakeLists.txt",
+      "include/vulkan/tests/CMakeLists.txt",
+      "include/vulkan/tests/integration/CMakeLists.txt",
+      "meson.build",
+      "src/d3d10/meson.build",
+      "src/d3d11/meson.build",
+      "src/d3d8/meson.build",
+      "src/d3d9/meson.build",
+      "src/dxgi/meson.build",
+      "src/dxvk/meson.build",
+      "src/meson.build",
+      "src/spirv/meson.build",
+      "src/util/meson.build",
+      "src/vulkan/meson.build",
+      "src/wsi/meson.build",
+      "subprojects/dxbc-spirv/meson.build",
+      "subprojects/dxbc-spirv/submodules/spirv_headers/CMakeLists.txt",
+      "subprojects/dxbc-spirv/submodules/spirv_headers/tests/CMakeLists.txt",
+      "subprojects/dxbc-spirv/submodules/spirv_headers/tests/find_package/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "include/spirv/tests/CMakeLists.txt",
+      "include/spirv/tests/example.c",
+      "include/spirv/tests/example.cpp",
+      "include/spirv/tests/example11.cpp",
+      "include/spirv/tests/find_package/CMakeLists.txt",
+      "include/spirv/tests/pkg_config/CMakeLists.txt",
+      "include/vulkan/tests/CMakeLists.txt",
+      "include/vulkan/tests/integration/CMakeLists.txt",
+      "include/vulkan/tests/vk_hpp.cpp",
+      "include/vulkan/tests/vk_hpp_module.cpp"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/PULL_REQUEST_TEMPLATE/pull_request_template.md",
+      "AGENTS.md",
+      "README.md",
+      "include/native/directx/README.md",
+      "include/spirv/CODE_OF_CONDUCT.md",
+      "include/spirv/README.md",
+      "include/spirv/SECURITY.md",
+      "include/vulkan/.github/ISSUE_TEMPLATE/bug_report.md",
+      "include/vulkan/.github/pull_request_template.md",
+      "include/vulkan/BUILD.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/artifacts.yml",
+      ".github/workflows/test-build-windows.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "include/native/directx",
+      "include/vulkan",
+      "include/spirv",
+      "subprojects/libdisplay-info",
+      "subprojects/dxbc-spirv"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 13,
+      ".md": 23,
+      "(no extension)": 20,
+      ".json": 60,
+      ".txt": 26,
+      ".in": 4,
+      ".conf": 1,
+      ".h": 542,
+      ".inl": 2,
+      ".build": 20,
+      ".hpp": 23,
+      ".bazel": 4,
+      ".gn": 3,
+      ".toml": 3,
+      ".cs": 8,
+      ".hpp11": 8,
+      ".lua": 8,
+      ".py": 27,
+      ".xml": 4,
+      ".bf": 2,
+      ".d": 2,
+      ".c": 27,
+      ".cpp": 300,
+      ".adoc": 1,
+      ".release": 1,
+      ".cppm": 2,
+      ".sh": 8,
+      ".def": 5,
+      ".sym": 5,
+      ".rc": 5,
+      ".frag": 14,
+      ".vert": 9,
+      ".comp": 9,
+      ".glsl": 6,
+      ".cfg": 1,
+      ".0": 1,
+      ".diff": 31,
+      ".edid": 33,
+      ".print": 34,
+      ".ref": 33,
+      ".displayid": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitmodules",
+      "AGENTS.md",
+      "LICENSE",
+      "README.md",
+      "RELEASE",
+      "VP_DXVK_requirements.json",
+      "build-arm64x.txt",
+      "build-win32.txt",
+      "build-win64.txt",
+      "buildenv.h.in",
+      "dxvk.conf",
+      "include",
+      "meson.build",
+      "meson_options.txt",
+      "package-native.sh",
+      "package-release.sh",
+      "src",
+      "subprojects",
+      "version.h.in"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 1,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 31,
+    "removed_files_examples": [
+      {
+        "path": "subprojects/libdisplay-info/libdisplay-info.map",
+        "bytes": 31,
+        "reason": "blocked_asset_extension:.map"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "include/native/directx",
+      "include/vulkan",
+      "include/spirv",
+      "subprojects/libdisplay-info",
+      "subprojects/dxbc-spirv"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 6857,
+      "output_tail": "th 'subprojects/dxbc-spirv': checked out '2ecf5bc90a18faf8ed54d2e54f5bb973fdfc445f'\nSubmodule path 'subprojects/dxbc-spirv/submodules/spirv_headers': checked out 'c8ad050fcb29e42a2f57d9f59e97488f465c436d'\nSubmodule path 'subprojects/libdisplay-info': checked out 'e31831929007a7b46c4150a43597a2ba73d0db76'\n\nSubmodule 'include/native/directx' (https://github.com/Joshua-Ashton/mingw-directx-headers) registered for path 'include/native/directx'\nSubmodule 'include/spirv' (https://github.com/KhronosGroup/SPIRV-Headers.git) registered for path 'include/spirv'\nSubmodule 'include/vulkan' (https://github.com/KhronosGroup/Vulkan-Headers) registered for path 'include/vulkan'\nSubmodule 'subprojects/dxbc-spirv' (https://github.com/doitsujin/dxbc-spirv.git) registered for path 'subprojects/dxbc-spirv'\nSubmodule 'subprojects/libdisplay-info' (https://github.com/doitsujin/libdisplay-info.git) registered for path 'subprojects/libdisplay-info'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/doitsujin-dxvk-1797548128895/include/native/directx'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/doitsujin-dxvk-1797548128895/include/spirv'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/doitsujin-dxvk-1797548128895/include/vulkan'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/doitsujin-dxvk-1797548128895/subprojects/dxbc-spirv'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/doitsujin-dxvk-1797548128895/subprojects/libdisplay-info'...\nFrom https://github.com/KhronosGroup/SPIRV-Headers\n * branch            04f10f650d514df88b76d25e83db360142c7b174 -> FETCH_HEAD\nFrom https://github.com/KhronosGroup/Vulkan-Headers\n * branch            6802bb4733b63ed5efd3adb308a6c885ef180ea1 -> FETCH_HEAD\nSubmodule 'submodules/spirv_headers' (https://github.com/KhronosGroup/SPIRV-Headers.git) registered for path 'subprojects/dxbc-spirv/submodules/spirv_headers'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/doitsujin-dxvk-1797548128895/subprojects/dxbc-spirv/submodules/spirv_headers'...\nFrom https://github.com/KhronosGroup/SPIRV-Headers\n * branch            c8ad050fcb29e42a2f57d9f59e97488f465c436d -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 77,
+    "present_count": 17,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "video_output_access",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/openvr/openvr.hpp",
+            "line": 332,
+            "pattern": "screenshot",
+            "excerpt": "Prop_ScreenshotHorizontalFieldOfViewDegrees_Float = 2034,"
+          },
+          {
+            "path": "src/d3d9/d3d9_device.cpp",
+            "line": 1250,
+            "pattern": "screenshot",
+            "excerpt": "// In windowed mode, GetFrontBufferData takes a screenshot of the entire screen."
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/dxvahd.h",
+            "line": 230,
+            "pattern": "video_output",
+            "excerpt": "DXVAHD_SURFACE_TYPE_VIDEO_OUTPUT = 2"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/openvr/openvr.hpp",
+            "line": 605,
+            "pattern": "gamepad",
+            "excerpt": "VREvent_OverlayGamepadFocusGained\t= 511, // Sent to an overlay when IVROverlay::SetFocusOverlay is called on it"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/dxgi1_2.h",
+            "line": 148,
+            "pattern": "mouse",
+            "excerpt": "LARGE_INTEGER LastMouseUpdateTime;"
+          },
+          {
+            "path": "include/openvr/openvr.hpp",
+            "line": 603,
+            "pattern": "keyboard",
+            "excerpt": "VREvent_ShowKeyboard\t\t\t\t= 509, // Sent to keyboard renderer in the dashboard to invoke it"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/d3dx9core.h",
+            "line": 33,
+            "pattern": "savestate",
+            "excerpt": "#define D3DXSPRITE_DONOTSAVESTATE          0x00000001"
+          },
+          {
+            "path": "include/native/directx/d3dx9effect.h",
+            "line": 26,
+            "pattern": "savestate",
+            "excerpt": "#define D3DXFX_DONOTSAVESTATE (1 << 0)"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/d3dx9core.h",
+            "line": 33,
+            "pattern": "savestate",
+            "excerpt": "#define D3DXSPRITE_DONOTSAVESTATE          0x00000001"
+          },
+          {
+            "path": "include/native/directx/d3dx9effect.h",
+            "line": 26,
+            "pattern": "savestate",
+            "excerpt": "#define D3DXFX_DONOTSAVESTATE (1 << 0)"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/vulkan/include/vulkan/vulkan.hpp",
+            "line": 1908,
+            "pattern": "replay",
+            "excerpt": "DECLARE_IS_DISPATCHED( vkGetRayTracingCaptureReplayShaderGroupHandlesKHR )"
+          },
+          {
+            "path": "include/vulkan/include/vulkan/vulkan_hash.hpp",
+            "line": 3068,
+            "pattern": "replay",
+            "excerpt": "VULKAN_HPP_HASH_COMBINE( seed, computePipelineIndirectBufferInfoNV.pipelineDeviceAddressCaptureReplay );"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/dxgi1_3.h",
+            "line": 1943,
+            "pattern": "DebugInterface",
+            "excerpt": "HRESULT __stdcall  DXGIGetDebugInterface1(UINT flags,REFIID iid,void **debug);"
+          },
+          {
+            "path": "include/spirv/tools/buildHeaders/jsoncpp/dist/json/json.h",
+            "line": 1991,
+            "pattern": "debugger",
+            "excerpt": "// release builds we abort, for a core-dump or debugger."
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/d3d8.h",
+            "line": 835,
+            "pattern": "coop",
+            "excerpt": "STDMETHOD(TestCooperativeLevel)(THIS) PURE;"
+          },
+          {
+            "path": "include/native/directx/d3d9.h",
+            "line": 1203,
+            "pattern": "coop",
+            "excerpt": "STDMETHOD(TestCooperativeLevel)(THIS) PURE;"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/spirv/tools/buildHeaders/jsoncpp/dist/jsoncpp.cpp",
+            "line": 3968,
+            "pattern": "android",
+            "excerpt": "#elif defined(__ANDROID__)"
+          },
+          {
+            "path": "include/vulkan/include/vulkan/vk_icd.h",
+            "line": 110,
+            "pattern": "android",
+            "excerpt": "VK_ICD_WSI_PLATFORM_ANDROID,"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/d3d10.h",
+            "line": 3,
+            "pattern": "_WIN32",
+            "excerpt": "#ifdef _WIN32"
+          },
+          {
+            "path": "include/native/directx/d3d10_1.h",
+            "line": 3,
+            "pattern": "_WIN32",
+            "excerpt": "#ifdef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/d3d.h",
+            "line": 33,
+            "pattern": "X11",
+            "excerpt": "DEFINE_GUID(IID_IDirect3D,              0x3BBA0080,0x2421,0x11CF,0xA3,0x1A,0x00,0xAA,0x00,0xB9,0x33,0x56);"
+          },
+          {
+            "path": "include/native/directx/d3d10.h",
+            "line": 777,
+            "pattern": "X11",
+            "excerpt": "D3D10_FILTER_MIN_LINEAR_MAG_POINT_MIP_LINEAR = 0x11,"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/openvr/openvr.hpp",
+            "line": 975,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__linux__) || defined(__APPLE__)"
+          },
+          {
+            "path": "include/vulkan/include/vulkan/vk_icd.h",
+            "line": 111,
+            "pattern": "macOS",
+            "excerpt": "VK_ICD_WSI_PLATFORM_MACOS,"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/openvr/openvr.hpp",
+            "line": 118,
+            "pattern": "ios",
+            "excerpt": "TextureType_IOSurface = 3, // Handle is a macOS cross-process-sharable IOSurfaceRef"
+          },
+          {
+            "path": "include/spirv/tools/buildHeaders/header.cpp",
+            "line": 872,
+            "pattern": "ios",
+            "excerpt": "std::ofstream out(lang.second, std::ios::out);"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/dxvahd.h",
+            "line": 385,
+            "pattern": "plugin",
+            "excerpt": "typedef HRESULT ( CALLBACK *PDXVAHDSW_Plugin )(UINT Size,void *pCallbacks);"
+          },
+          {
+            "path": "include/vulkan/include/vulkan/vulkan_hpp_macros.hpp",
+            "line": 100,
+            "pattern": "LoadLibrary",
+            "excerpt": "extern \"C\" __declspec( dllimport ) HINSTANCE __stdcall LoadLibraryA( char const * lpLibFileName );"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/d3d.h",
+            "line": 25,
+            "pattern": "no_window",
+            "excerpt": "#define COM_NO_WINDOWS_H"
+          },
+          {
+            "path": "include/native/directx/d3d10.h",
+            "line": 11,
+            "pattern": "no_window",
+            "excerpt": "#ifndef COM_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/native/directx/d3d10.h",
+            "line": 1159,
+            "pattern": "bot",
+            "excerpt": "UINT bottom;"
+          },
+          {
+            "path": "include/native/directx/d3d11.h",
+            "line": 992,
+            "pattern": "bot",
+            "excerpt": "UINT bottom;"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1018,
+    "scanned_bytes": 17460862,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1113,
+    "scanned_bytes": 18644457,
+    "scan_truncated": false
+  },
+  "local_content_hash": "0555799741597ad91008bc9576ceb7461e4c654e63c6cbca86a1795fe4d0cddb",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

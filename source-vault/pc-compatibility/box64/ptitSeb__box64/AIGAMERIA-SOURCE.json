@@ -1,0 +1,654 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "ptitseb-box64",
+  "title": "box64",
+  "category": "pc-compatibility",
+  "subcategory": "box64",
+  "kind": "pc_compatibility_layer",
+  "platforms": [
+    "Linux ARM64",
+    "Android",
+    "x86_64 games on ARM64"
+  ],
+  "execution_targets": [
+    "Linux",
+    "Android"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/ptitSeb/box64",
+  "repository_owner": "ptitSeb",
+  "repository_name": "box64",
+  "repository_full_name": "ptitSeb/box64",
+  "original_repository_input": "ptitSeb/box64",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "860de4ad24be101b1870a272bca6b0bb662d15bb",
+  "upstream_commit_url": "https://github.com/ptitSeb/box64/commit/860de4ad24be101b1870a272bca6b0bb662d15bb",
+  "upstream_version": "main@860de4ad24be",
+  "upstream_description": "Box64 - Linux Userspace x86_64 Emulator with a twist, targeted at ARM64, RV64 and LoongArch Linux devices",
+  "upstream_stars": 5753,
+  "upstream_forks": 519,
+  "upstream_pushed_at": "2026-12-17T14:56:03Z",
+  "upstream_size_kb": 92476,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:52:41.340Z",
+  "local_directory": "source-vault/pc-compatibility/box64/ptitSeb__box64",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "11 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "MIT",
+    "spdx_identifier": "MIT",
+    "name": "MIT License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "11 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "x86_64 emulator/compatibility layer for ARM64 Linux and Android. Works with Wine and native games.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 2684,
+    "directory_count": 66,
+    "total_bytes": 52537855,
+    "source_file_count": 2416,
+    "source_bytes": 24991790,
+    "license_files": [
+      "LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "pkgbuilds/README.md",
+      "wrapperhelper/README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "tests/CMakeLists.txt",
+      "wine/box64ec/CMakeLists.txt",
+      "wine/wow64/CMakeLists.txt",
+      "wrapperhelper/Makefile"
+    ],
+    "test_markers": [
+      "tests/CMakeLists.txt",
+      "tests/benchfloat",
+      "tests/benchfloat.c",
+      "tests/benchfloat_android",
+      "tests/box64-bash",
+      "tests/misc/gclosure",
+      "tests/misc/gclosure.c",
+      "tests/misc/gclosure.txt",
+      "tests/misc/gvariant",
+      "tests/misc/gvariant.c"
+    ],
+    "example_markers": [
+      "libbox64/demo/torch.py"
+    ],
+    "docs_markers": [
+      "AGENTS.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "README_CN.md",
+      "README_UK.md",
+      "docs/BUNDLE-X86-LIBS.md",
+      "docs/CHANGELOG.md",
+      "docs/COMPILE.md",
+      "docs/STEAM.md",
+      "docs/USAGE.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/release.yml",
+      ".github/workflows/stale-issues.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 129,
+      ".yml": 3,
+      ".md": 15,
+      ".txt": 80,
+      ".cmake": 7,
+      ".in": 1,
+      ".py": 18,
+      ".ui": 1,
+      ".json": 5,
+      ".pod": 1,
+      ".png": 2,
+      ".c": 771,
+      ".h": 1588,
+      ".sh": 2,
+      ".s": 22,
+      ".inc": 1,
+      ".desktop": 2,
+      ".box64rc": 1,
+      ".cpp": 3,
+      ".appimage": 1,
+      ".def": 4,
+      ".0": 6,
+      ".1": 7,
+      ".7": 1,
+      ".14": 1,
+      ".5": 2,
+      ".6": 2,
+      ".8": 2,
+      ".csv": 3
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".github",
+      ".gitignore",
+      "AGENTS.md",
+      "CMakeLists.txt",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "README_CN.md",
+      "README_UK.md",
+      "cmake",
+      "cmake_uninstall.cmake.in",
+      "configurator",
+      "debian",
+      "docs",
+      "external",
+      "gdbjit",
+      "install_steam.sh",
+      "libbox64",
+      "pkgbuilds",
+      "postinst",
+      "rebuild_vulkan.py",
+      "rebuild_wrappers.py",
+      "rebuild_wrappers_32.py",
+      "runTest.cmake",
+      "src",
+      "system",
+      "tests",
+      "tests32",
+      "tools",
+      "wine",
+      "wrapperhelper",
+      "x64android",
+      "x64lib",
+      "x86-libs-bundle",
+      "x86android",
+      "x86lib"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 11,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 23814436,
+    "removed_files_examples": [
+      {
+        "path": "tests/test27",
+        "bytes": 20497240,
+        "reason": "file_over_configured_limit"
+      },
+      {
+        "path": "x64android/libc++_shared.so",
+        "bytes": 1617608,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "x86android/libc++_shared.so",
+        "bytes": 1581744,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tests32/test15_v2.so",
+        "bytes": 14888,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tests32/test16_v1.so",
+        "bytes": 14888,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tests32/test16_dv1.so",
+        "bytes": 14864,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tests32/test15_dv1.so",
+        "bytes": 14860,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tests32/test15_v1.so",
+        "bytes": 14796,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tests32/test16_v2.so",
+        "bytes": 14792,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tests32/test21_v1.so",
+        "bytes": 14380,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tests32/test21_v2.so",
+        "bytes": 14376,
+        "reason": "blocked_asset_extension:.so"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 82,
+    "present_count": 18,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/wrapped/SDL_dynapi_procs.h",
+            "line": 376,
+            "pattern": "readPixels",
+            "excerpt": "SDL_DYNAPI_PROC(int,SDL_RenderReadPixels,(SDL_Renderer *a, const SDL_Rect *b, Uint32 c, void *d, int e),(a,b,c,d,e),return)"
+          },
+          {
+            "path": "src/wrapped/wrappedglesv2_private.h",
+            "line": 265,
+            "pattern": "glReadPixels",
+            "excerpt": "GO(glReadPixels, vFiiiiuup)"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 690,
+            "pattern": "libavformat",
+            "excerpt": "\"${BOX64_ROOT}/src/wrapped/wrappedlibavformat58.c\""
+          },
+          {
+            "path": "src/library_list.h",
+            "line": 449,
+            "pattern": "libavformat",
+            "excerpt": "GO(\"libavformat.so.58\", libavformat58)"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/wrapped/SDL_dynapi_procs.h",
+            "line": 156,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_DYNAPI_PROC(int,SDL_PushEvent,(SDL_Event *a),(a),return)"
+          },
+          {
+            "path": "src/wrapped/wrappedsdl1_private.h",
+            "line": 120,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "GO(SDL_PushEvent, iFp)"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/wrapped/SDL_dynapi_procs.h",
+            "line": 166,
+            "pattern": "SDL_GameController",
+            "excerpt": "SDL_DYNAPI_PROC(int,SDL_GameControllerAddMapping,(const char *a),(a),return)"
+          },
+          {
+            "path": "src/wrapped/generated/wrappedsdl2types.h",
+            "line": 101,
+            "pattern": "SDL_GameController",
+            "excerpt": "GO(SDL_GameControllerAddMappingsFromRW, iFpi_t) \\"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/emu/x86int3.c",
+            "line": 108,
+            "pattern": "mouse",
+            "excerpt": "} else if(strstr(s, \"SDL_WarpMouse\")==s) {"
+          },
+          {
+            "path": "src/include/gtkclass.h",
+            "line": 248,
+            "pattern": "keyboard",
+            "excerpt": "int  (* query_tooltip)            (void* widget, int32_t x, int32_t y, int keyboard_tooltip, void* tooltip);"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/wrapped/wrappedxml2_private.h",
+            "line": 28,
+            "pattern": "readMemory",
+            "excerpt": "//GOM(htmlCtxtReadMemory, pFEppippi)"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/wrapped/wrappedalure_private.h",
+            "line": 33,
+            "pattern": "replay",
+            "excerpt": "//GOM(alurePlaySourceStream,iFEupiiBp)"
+          },
+          {
+            "path": "src/wrapped/wrappedgssapi_private.h",
+            "line": 47,
+            "pattern": "replay",
+            "excerpt": "//DATA(__gss_c_ma_replay_det_oid_desc,"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/dynarec/dynarec_native.c",
+            "line": 709,
+            "pattern": "breakpoint",
+            "excerpt": "// check if the range of address contains a hardware breakpoint, and cancel if it's the case"
+          },
+          {
+            "path": "src/include/hbreak.h",
+            "line": 5,
+            "pattern": "breakpoint",
+            "excerpt": "// return 1 if a Execute hardware breakpoint is present in the range"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/dynarec/dynarec_native_pass.c",
+            "line": 462,
+            "pattern": "rollback",
+            "excerpt": "// something when wrong! rollback"
+          },
+          {
+            "path": "src/wrapped/wrappedcuda_private.h",
+            "line": 314,
+            "pattern": "coop",
+            "excerpt": "GO(cuLaunchCooperativeKernel, uFpuuuuuuupp)"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/libtools/libc.c",
+            "line": 140,
+            "pattern": "WebAssembly",
+            "excerpt": "// https://github.com/WebAssembly/wasi-libc/blob/main/libc-bottom-half/cloudlibc/src/libc/dirent/scandirat.c"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 35,
+            "pattern": "android",
+            "excerpt": "option(ANDROID \"Set to ON if targeting an Android device\" ${ANDROID})"
+          },
+          {
+            "path": "cmake/LibcChecks.cmake",
+            "line": 21,
+            "pattern": "android",
+            "excerpt": "if(HAVE_EXECINFO_H AND NOT ANDROID)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/build_info.h",
+            "line": 34,
+            "pattern": "_WIN32",
+            "excerpt": "#elif defined(_WIN32)"
+          },
+          {
+            "path": "src/custommem.c",
+            "line": 6,
+            "pattern": "_WIN32",
+            "excerpt": "#ifndef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 743,
+            "pattern": "wayland",
+            "excerpt": "\"${BOX64_ROOT}/src/wrapped/wrappedlibvawayland.c\""
+          },
+          {
+            "path": "cmake/LibcChecks.cmake",
+            "line": 32,
+            "pattern": "pthread",
+            "excerpt": "_pthread_cleanup_push               pthread.h"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/wrapped/wrappedvulkan_private.h",
+            "line": 408,
+            "pattern": "macOS",
+            "excerpt": "//GOM(vkCreateMacOSSurfaceMVK, iFEpppp)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/emu/x86zydis.h",
+            "line": 3323,
+            "pattern": "ios",
+            "excerpt": "ZYDIS_CATEGORY_IOSTRINGOP,"
+          },
+          {
+            "path": "src/libtools/static_libc.h",
+            "line": 51,
+            "pattern": "ios",
+            "excerpt": "#include <termios.h>"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 55,
+            "pattern": "plugin",
+            "excerpt": "option(BOX64_KDE_PROFILE_PLUGIN \"Build the Dolphin/KIO Box64 profile properties plugin when KF5 or KF6 is available\" OFF)"
+          },
+          {
+            "path": "gdbjit/reader.c",
+            "line": 10,
+            "pattern": "plugin",
+            "excerpt": "__attribute__((visibility(\"default\"))) int plugin_is_GPL_compatible(void) { return 0; }"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/libtools/vulkanoverlay.c",
+            "line": 711,
+            "pattern": "headless",
+            "excerpt": "CREATE(vkCreateHeadlessSurfaceEXT)"
+          },
+          {
+            "path": "src/wrapped/generated/wrappedvulkantypes.h",
+            "line": 111,
+            "pattern": "headless",
+            "excerpt": "GO(vkCreateHeadlessSurfaceEXT, iFpppp_t) \\"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "configurator/configurator.py",
+            "line": 101,
+            "pattern": "bot",
+            "excerpt": "margin-bottom: 6px;"
+          },
+          {
+            "path": "install_steam.sh",
+            "line": 5,
+            "pattern": "bot",
+            "excerpt": "mkdir -p ~/steam/tmp # makes both ~/steam and ~/steam/tmp in one cmd"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 2416,
+    "scanned_bytes": 20910681,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 2500,
+    "scanned_bytes": 21620459,
+    "scan_truncated": false
+  },
+  "local_content_hash": "c3366867e2572dd9a157b779edbd66bedba44f59c76b372801ac984dcfc4b3a3",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -1,0 +1,13 @@
+--- a/net/minecraft/world/entity/ai/Brain.java
++++ b/net/minecraft/world/entity/ai/Brain.java
+@@ -255,6 +_,10 @@
+         this.schedule = schedule;
+     }
+ 
++    public EnvironmentAttribute<Activity> getSchedule() {
++        return this.schedule;
++    }
++
+     public void setCoreActivities(final Set<Activity> activities) {
+         this.coreActivities = activities;
+     }

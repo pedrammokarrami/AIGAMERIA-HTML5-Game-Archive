@@ -34,7 +34,7 @@
   "upstream_language": "C#",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T22:05:28.743Z",
+  "imported_at": "2026-12-17T22:53:15.912Z",
   "local_directory": "source-vault/modding/mod-loaders/BepInEx__BepInEx",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -68,8 +68,8 @@
   "catalog_notes": "Unity/IL2CPP mod loader and patching framework.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -246,12 +246,6 @@
             "line": 147,
             "pattern": "mouse",
             "excerpt": "Mouse0 = 323,"
-          },
-          {
-            "path": "Runtimes/Unity/BepInEx.Unity.IL2CPP/UnityInput.cs",
-            "line": 182,
-            "pattern": "keyboard",
-            "excerpt": "if (Keyboard.current.anyKey.isPressed)"
           }
         ]
       },
@@ -302,12 +296,6 @@
             "line": 54,
             "pattern": "debugger",
             "excerpt": "# If 1, Mono debugger server will be enabled"
-          },
-          {
-            "path": "Runtimes/Unity/Doorstop/run_bepinex_mono.sh",
-            "line": 54,
-            "pattern": "debugger",
-            "excerpt": "# If 1, Mono debugger server will be enabled"
           }
         ]
       },
@@ -354,12 +342,6 @@
             "line": 81,
             "pattern": "WIN32",
             "excerpt": "if (Marshal.GetLastWin32Error() == 6 && !throwOnNoConsole)"
-          },
-          {
-            "path": "BepInEx.Core/Console/Windows/WindowsConsoleDriver.cs",
-            "line": 7,
-            "pattern": "WIN32",
-            "excerpt": "using Microsoft.Win32.SafeHandles;"
           }
         ]
       },
@@ -378,12 +360,6 @@
             "line": 10,
             "pattern": "linux",
             "excerpt": "internal class LinuxConsoleDriver : IConsoleDriver"
-          },
-          {
-            "path": "BepInEx.Core/Console/Unix/TtyHandler.cs",
-            "line": 115,
-            "pattern": "X11",
-            "excerpt": "case 0x11a:"
           }
         ]
       },
@@ -402,12 +378,6 @@
             "line": 13,
             "pattern": "macOS",
             "excerpt": "private static Dictionary<string, string> MacOSVersions { get; } = new()"
-          },
-          {
-            "path": "BepInEx.Preloader.Core/PlatformUtils.cs",
-            "line": 58,
-            "pattern": "macOS",
-            "excerpt": "current = Platform.MacOS;"
           }
         ]
       },
@@ -438,12 +408,6 @@
             "line": 15,
             "pattern": "plugin",
             "excerpt": "///     <see cref=\"TypeLoader.SaveAssemblyCache{T}\" /> to cache plugin metadata."
-          },
-          {
-            "path": "BepInEx.Core/Configuration/ConfigFile.cs",
-            "line": 16,
-            "pattern": "plugin",
-            "excerpt": "private readonly BepInPlugin _ownerMetadata;"
           }
         ]
       },
@@ -467,12 +431,6 @@
             "line": 54,
             "pattern": "bot",
             "excerpt": "// but the issue is apparently present with both official Harmony and HarmonyX"
-          },
-          {
-            "path": "Runtimes/Unity/BepInEx.Unity.Mono/Logging/UnityLogSource.cs",
-            "line": 66,
-            "pattern": "bot",
-            "excerpt": "// Unity's managed code stripper can remove both Application.logMessageReceived and the"
           }
         ]
       }
@@ -496,6 +454,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "7161d1635f335741f4c1cf7622dd2368c5d40366686deb3030bf5c767c6dce2a",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

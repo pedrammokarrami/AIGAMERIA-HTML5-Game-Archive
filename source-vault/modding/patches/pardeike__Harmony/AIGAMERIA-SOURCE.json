@@ -1,0 +1,674 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "pardeike-harmony",
+  "title": "Harmony",
+  "category": "modding",
+  "subcategory": "patches",
+  "kind": "runtime_patching_framework",
+  "platforms": [
+    "C#",
+    ".NET",
+    "Unity"
+  ],
+  "execution_targets": [
+    "Runtime patching"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/pardeike/Harmony",
+  "repository_owner": "pardeike",
+  "repository_name": "Harmony",
+  "repository_full_name": "pardeike/Harmony",
+  "original_repository_input": "pardeike/Harmony",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "77d29f71fcc6196027879702b83e9449224ffc1a",
+  "upstream_commit_url": "https://github.com/pardeike/Harmony/commit/77d29f71fcc6196027879702b83e9449224ffc1a",
+  "upstream_version": "master@77d29f71fcc6",
+  "upstream_description": "A library for patching, replacing and decorating .NET and Mono methods during runtime",
+  "upstream_stars": 6772,
+  "upstream_forks": 588,
+  "upstream_pushed_at": "2026-12-12T12:17:47Z",
+  "upstream_size_kb": 29306,
+  "upstream_language": "C#",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:57:32.472Z",
+  "local_directory": "source-vault/modding/patches/pardeike__Harmony",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "7 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "MIT",
+    "spdx_identifier": "MIT",
+    "name": "MIT License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "LocalMonoMod/LICENSE",
+      "LocalMonoMod/external/iced/LICENSE.txt",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-py/LICENSE.txt"
+    ],
+    "upstream_license_api": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "7 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "3 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts."
+  ],
+  "catalog_notes": "Runtime method patching library used by many game mods.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 2915,
+    "directory_count": 357,
+    "total_bytes": 108032625,
+    "source_file_count": 2349,
+    "source_bytes": 80043888,
+    "license_files": [
+      "LICENSE",
+      "LocalMonoMod/LICENSE",
+      "LocalMonoMod/external/iced/LICENSE.txt",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-py/LICENSE.txt"
+    ],
+    "readme_files": [
+      "LocalMonoMod/README.md",
+      "LocalMonoMod/external/iced/README.md",
+      "LocalMonoMod/external/iced/src/csharp/Intel/Iced.UnitTests/README.md",
+      "LocalMonoMod/external/iced/src/csharp/Intel/IcedFuzzer/README.md",
+      "LocalMonoMod/external/iced/src/csharp/Intel/README.md",
+      "LocalMonoMod/external/iced/src/java/iced-x86/README.md",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-js/README.md",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-lua/README.md",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-py/README.md",
+      "LocalMonoMod/external/iced/src/rust/iced-x86/README.md"
+    ],
+    "build_files": [
+      "Documentation/Documentation.csproj",
+      "Harmony.sln",
+      "HarmonyTests/HarmonyTests.csproj",
+      "Lib.Harmony.Ref/Lib.Harmony.Ref.csproj",
+      "Lib.Harmony.Thin/Lib.Harmony.Thin.csproj",
+      "Lib.Harmony/Lib.Harmony.csproj",
+      "LocalMonoMod/.github/.github.csproj",
+      "LocalMonoMod/build/extract-corjit-vtable/extract-corjit-vtable.csproj",
+      "LocalMonoMod/build/gen-test-matrix/gen-test-matrix.csproj",
+      "LocalMonoMod/build/setup-mono/setup-mono.csproj",
+      "LocalMonoMod/docfx/docfx.csproj",
+      "LocalMonoMod/docs/docs.csproj",
+      "LocalMonoMod/external/iced/src/csharp/Intel/Generator/Generator.csproj",
+      "LocalMonoMod/external/iced/src/csharp/Intel/Iced.UnitTests/Iced.UnitTests.csproj",
+      "LocalMonoMod/external/iced/src/csharp/Intel/Iced.sln",
+      "LocalMonoMod/external/iced/src/csharp/Intel/Iced/Iced.csproj",
+      "LocalMonoMod/external/iced/src/csharp/Intel/IcedFuzzer/IcedFuzzer.Core/IcedFuzzer.Core.csproj",
+      "LocalMonoMod/external/iced/src/csharp/Intel/IcedFuzzer/IcedFuzzer/IcedFuzzer.csproj",
+      "LocalMonoMod/external/iced/src/rust/Cargo.toml",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-fzgt/Cargo.toml",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-js/Cargo.toml",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-js/src/tests/package.json",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-lua/Cargo.toml",
+      "LocalMonoMod/external/iced/src/rust/iced-x86-py/Cargo.toml",
+      "LocalMonoMod/external/iced/src/rust/iced-x86/Cargo.toml"
+    ],
+    "test_markers": [
+      ".github/tests/Test-CI.ps1",
+      "LocalMonoMod/external/iced/src/java/iced-x86/src/test/java/com/github/icedland/iced/x86/BitnessUtils.java",
+      "LocalMonoMod/external/iced/src/java/iced-x86/src/test/java/com/github/icedland/iced/x86/CodeUtils.java",
+      "LocalMonoMod/external/iced/src/java/iced-x86/src/test/java/com/github/icedland/iced/x86/CodeWriterImpl.java",
+      "LocalMonoMod/external/iced/src/java/iced-x86/src/test/java/com/github/icedland/iced/x86/DecoderConstants.java",
+      "LocalMonoMod/external/iced/src/java/iced-x86/src/test/java/com/github/icedland/iced/x86/FileUtils.java",
+      "LocalMonoMod/external/iced/src/java/iced-x86/src/test/java/com/github/icedland/iced/x86/HexUtils.java",
+      "LocalMonoMod/external/iced/src/java/iced-x86/src/test/java/com/github/icedland/iced/x86/NumberConverter.java",
+      "LocalMonoMod/external/iced/src/java/iced-x86/src/test/java/com/github/icedland/iced/x86/PathUtils.java",
+      "LocalMonoMod/external/iced/src/java/iced-x86/src/test/java/com/github/icedland/iced/x86/SectionFileReader.java"
+    ],
+    "example_markers": [
+      "Documentation/examples/annotations_basic.cs",
+      "Documentation/examples/annotations_combining.cs",
+      "Documentation/examples/annotations_multiple.cs",
+      "Documentation/examples/basics.cs",
+      "Documentation/examples/execution_with.cs",
+      "Documentation/examples/execution_without.cs",
+      "Documentation/examples/intro_annotations.cs",
+      "Documentation/examples/intro_manual.cs",
+      "Documentation/examples/intro_somegame.cs",
+      "Documentation/examples/patching-auxiliary.cs"
+    ],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/bug_report.md",
+      ".github/ISSUE_TEMPLATE/feature_request.md",
+      ".github/copilot-instructions.md",
+      "AGENTS.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Documentation/.gitignore",
+      "Documentation/Documentation.csproj",
+      "Documentation/GlobalSuppressions.cs",
+      "Documentation/Harmony.afphoto"
+    ],
+    "ci_markers": [
+      ".github/workflows/docs.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/test-build.yml",
+      ".github/workflows/test-qemu-dotnet.yml",
+      ".github/workflows/test-qemu-mono.yml",
+      ".github/workflows/test-result-upload.yml",
+      ".github/workflows/test-unix-dotnet.yml",
+      ".github/workflows/test-unix-mono.yml",
+      ".github/workflows/test-windows-dotnet.yml",
+      ".github/workflows/test-windows-framework.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "LocalMonoMod"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 36,
+      ".yml": 49,
+      ".md": 80,
+      ".ps1": 7,
+      ".json": 33,
+      ".props": 18,
+      ".targets": 16,
+      ".csproj": 29,
+      ".cs": 1155,
+      ".afphoto": 1,
+      ".sh": 10,
+      ".png": 7,
+      ".sketch": 4,
+      ".svg": 4,
+      ".js": 17,
+      ".css": 4,
+      ".projitems": 1,
+      ".shproj": 1,
+      ".sln": 2,
+      ".yaml": 1,
+      ".lldb": 3,
+      ".rsp": 1,
+      ".slnx": 1,
+      ".snk": 2,
+      "._": 2,
+      ".dockerfile": 3,
+      ".dockerfile-disabled": 1,
+      ".txt": 170,
+      ".py": 62,
+      ".xml": 2,
+      ".java": 547,
+      ".bin": 23,
+      ".toml": 10,
+      ".rs": 365,
+      ".rockspec": 1,
+      ".lua": 70,
+      ".in": 1,
+      ".rst": 58,
+      ".cfg": 1,
+      ".pyi": 1,
+      ".typed": 1,
+      ".ini": 1,
+      ".config": 1,
+      ".i": 1,
+      ".s": 5,
+      ".cpp": 2,
+      ".inc": 3,
+      ".asm": 7,
+      ".patch": 2,
+      ".html": 88,
+      ".ico": 1,
+      ".eot": 1,
+      ".ttf": 1,
+      ".woff": 1,
+      ".woff2": 1
+    },
+    "top_level_entries": [
+      ".editorconfig",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      ".vscode",
+      "AGENTS.md",
+      "CNAME",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Directory.Build.props",
+      "Directory.Build.targets",
+      "Documentation",
+      "Harmony",
+      "Harmony.sln",
+      "HarmonyLogo.png",
+      "HarmonyTests",
+      "LICENSE",
+      "Lib.Harmony",
+      "Lib.Harmony.Ref",
+      "Lib.Harmony.Thin",
+      "LocalMonoMod",
+      "README.md",
+      "TestLibrary",
+      "_._",
+      "_config.yml",
+      "docs",
+      "drafts",
+      "global.json",
+      "packages",
+      "scripts",
+      "testEnvironments.json"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 7,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 183632,
+    "removed_files_examples": [
+      {
+        "path": "LocalMonoMod/src/MonoMod.UnitTest/lib/0Harmony.dll",
+        "bytes": 113152,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "docs/styles/lunr.min.js",
+        "bytes": 24791,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "LocalMonoMod/src/MonoMod.Core/Platforms/Architectures/x86_64/exhelper_linux_x86_64.so",
+        "bytes": 21192,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "LocalMonoMod/src/MonoMod.Core/Platforms/Architectures/x86_64/exhelper_macos_x86_64.dylib",
+        "bytes": 12888,
+        "reason": "blocked_asset_extension:.dylib"
+      },
+      {
+        "path": "LocalMonoMod/src/MonoMod.Core/Platforms/Architectures/x86_64/libSystem.dylib",
+        "bytes": 4112,
+        "reason": "blocked_asset_extension:.dylib"
+      },
+      {
+        "path": "LocalMonoMod/src/MonoMod.Core/Platforms/Architectures/x86/stubs_x86.map",
+        "bytes": 3770,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "LocalMonoMod/src/MonoMod.Core/Platforms/Architectures/x86_64/stubs_x86_64.map",
+        "bytes": 3727,
+        "reason": "blocked_asset_extension:.map"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "LocalMonoMod"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 4514,
+      "output_tail": "Submodule path 'LocalMonoMod': checked out '14b9f28a04f9281fb032cb1d1e2339305b734869'\nSubmodule path 'LocalMonoMod/external/iced': checked out 'c50f29b7bc305696895c075f3fc7719751426b12'\n\nSubmodule 'LocalMonoMod' (https://github.com/pardeike/MonoMod.git) registered for path 'LocalMonoMod'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/pardeike-harmony-1797548245113/LocalMonoMod'...\nSubmodule 'external/iced' (https://github.com/icedland/iced.git) registered for path 'LocalMonoMod/external/iced'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/pardeike-harmony-1797548245113/LocalMonoMod/external/iced'...\nFrom https://github.com/icedland/iced\n * branch            c50f29b7bc305696895c075f3fc7719751426b12 -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 59,
+    "present_count": 13,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "replay_support",
+      "debugging_api",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "docs/styles/docfx.vendor.css",
+            "line": 158,
+            "pattern": "screenshot",
+            "excerpt": ".glyphicon-screenshot:before{content:\"\\e087\"}"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Documentation/templates/harmony/styles/docfx.js",
+            "line": 924,
+            "pattern": "mouse",
+            "excerpt": "if (top !== originalTop && event instanceof MouseEvent) {"
+          },
+          {
+            "path": "docs/styles/docfx.js",
+            "line": 924,
+            "pattern": "mouse",
+            "excerpt": "if (top !== originalTop && event instanceof MouseEvent) {"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "LocalMonoMod/external/iced/src/csharp/Intel/Generator/Constants/InstructionInfo/InstructionInfoKeys.cs",
+            "line": 27,
+            "pattern": "readMemory",
+            "excerpt": "public const string ReadMemory = \"rm\";"
+          },
+          {
+            "path": "LocalMonoMod/external/iced/src/csharp/Intel/Iced.UnitTests/Intel/DecoderTests/DecoderTestCases.cs",
+            "line": 15,
+            "pattern": "readMemory",
+            "excerpt": "public static readonly DecoderMemoryTestCase[] TestCasesMemory16 = ReadMemoryTestCases(16);"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "LocalMonoMod/src/MonoMod.Utils/Logs/DebugLog.cs",
+            "line": 124,
+            "pattern": "replay",
+            "excerpt": "if (replayQueue is null && !IsFinalizing)"
+          },
+          {
+            "path": "LocalMonoMod/src/MonoMod.Utils/_/Switches.cs",
+            "line": 141,
+            "pattern": "replay",
+            "excerpt": "/// Integer. Sets the length of the logger's replay queue, in log messages. If the value is zero (the default), the"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "LocalMonoMod/external/iced/src/csharp/Intel/Generator/Assembler/AssemblerSyntaxGenerator.cs",
+            "line": 998,
+            "pattern": "debugger",
+            "excerpt": "[DebuggerDisplay(\"Count = {\" + nameof(Count) + \"}\")]"
+          },
+          {
+            "path": "LocalMonoMod/external/iced/src/csharp/Intel/Generator/Assembler/CSharp/CSharpAssemblerSyntaxGenerator.cs",
+            "line": 111,
+            "pattern": "debugger",
+            "excerpt": "writer.WriteLine(\"[DebuggerDisplay(\\\"{\\\" + nameof(Value) + \\\"}\\\")]\");"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "LocalMonoMod/external/iced/build/ci-install-rust.sh",
+            "line": 20,
+            "pattern": "wasm32",
+            "excerpt": "rustup target add wasm32-unknown-unknown"
+          },
+          {
+            "path": "LocalMonoMod/external/iced/build/npm-fix-json.py",
+            "line": 19,
+            "pattern": "WebAssembly",
+            "excerpt": "\"x86\", \"amd64\", \"x64\", \"x86_64\", \"wasm\", \"webassembly\", \"rust\"]"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "LocalMonoMod/src/MonoMod.Core/Platforms/PlatformTriple.cs",
+            "line": 91,
+            "pattern": "android",
+            "excerpt": "OSKind.Android => throw new NotImplementedException(),"
+          },
+          {
+            "path": "LocalMonoMod/src/MonoMod.Utils/OSKind.cs",
+            "line": 27,
+            "pattern": "android",
+            "excerpt": "/// An Android operating system."
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Harmony/Tools/Tools.cs",
+            "line": 11,
+            "pattern": "WIN32",
+            "excerpt": "internal static readonly bool isWindows = Environment.OSVersion.Platform.Equals(PlatformID.Win32NT);"
+          },
+          {
+            "path": "LocalMonoMod/build/gen-test-matrix/Models/OS.cs",
+            "line": 42,
+            "pattern": "WIN32",
+            "excerpt": "new() { RidName = \"x86\", UnityName = \"win32\" },"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "LocalMonoMod/.github/workflows/run-with-dumps.ps1",
+            "line": 39,
+            "pattern": "linux",
+            "excerpt": "elseif ($IsLinux -or $IsMacOS)"
+          },
+          {
+            "path": "LocalMonoMod/build/gen-test-matrix/Models/Dotnet.cs",
+            "line": 49,
+            "pattern": "linux",
+            "excerpt": "RIDs = [\"win-x86\", \"win-x64\", \"linux-x64\", \"osx-x64\"]"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "LocalMonoMod/.github/workflows/run-with-dumps.ps1",
+            "line": 39,
+            "pattern": "macOS",
+            "excerpt": "elseif ($IsLinux -or $IsMacOS)"
+          },
+          {
+            "path": "LocalMonoMod/build/gen-test-matrix/Models/OS.cs",
+            "line": 125,
+            "pattern": "macOS",
+            "excerpt": "Name = \"MacOS 13\","
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "LocalMonoMod/external/iced/src/csharp/Intel/Generator/Constants/IcedConstantsType.cs",
+            "line": 78,
+            "pattern": "Xcode",
+            "excerpt": "var (mvexStart, mvexLen) = GetMvexCodeValueRange();"
+          },
+          {
+            "path": "LocalMonoMod/external/iced/src/csharp/Intel/Generator/Formatters/StringsTable.cs",
+            "line": 24,
+            "pattern": "Xcode",
+            "excerpt": "public readonly uint ApproxCode;"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Documentation/examples/priorities.cs",
+            "line": 13,
+            "pattern": "plugin",
+            "excerpt": "class Plugin1"
+          },
+          {
+            "path": "Harmony/Internal/HarmonySharedState.cs",
+            "line": 49,
+            "pattern": "plugin",
+            "excerpt": "// The AppDomain instance is shared even when each plugin loads its own Harmony assembly."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Documentation/templates/harmony/styles/docfx.js",
+            "line": 558,
+            "pattern": "bot",
+            "excerpt": "//\t$(\".sideaffix\").css(\"bottom\", \"70px\");"
+          },
+          {
+            "path": "Documentation/templates/harmony/styles/main.css",
+            "line": 13,
+            "pattern": "bot",
+            "excerpt": "padding-bottom: 0;"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 2349,
+    "scanned_bytes": 34098058,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 3,
+    "high_count": 0,
+    "medium_count": 3,
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "LocalMonoMod/external/iced/.github/workflows/build.yml",
+        "line": 186,
+        "excerpt": "run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh"
+      },
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "LocalMonoMod/external/iced/.github/workflows/release.yml",
+        "line": 142,
+        "excerpt": "run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh"
+      },
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "LocalMonoMod/external/iced/build/ci-install-rust.sh",
+        "line": 12,
+        "excerpt": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y"
+      }
+    ],
+    "scanned_files": 2606,
+    "scanned_bytes": 36315014,
+    "scan_truncated": false
+  },
+  "local_content_hash": "88831418faddf2b730b6335f19a2a0d9c20be1d64835081a1f3d413cfb06e68e",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

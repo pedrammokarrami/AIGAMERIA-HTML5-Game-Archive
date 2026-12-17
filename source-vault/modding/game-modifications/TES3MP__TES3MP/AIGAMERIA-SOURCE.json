@@ -1,0 +1,734 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "tes3mp-tes3mp",
+  "title": "TES3MP",
+  "category": "modding",
+  "subcategory": "game-modifications",
+  "kind": "multiplayer_modification",
+  "platforms": [
+    "PC",
+    "OpenMW"
+  ],
+  "execution_targets": [
+    "Native",
+    "Multiplayer"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/TES3MP/TES3MP",
+  "repository_owner": "TES3MP",
+  "repository_name": "TES3MP",
+  "repository_full_name": "TES3MP/TES3MP",
+  "original_repository_input": "TES3MP/TES3MP",
+  "upstream_default_branch": "0.8.1",
+  "upstream_commit_sha": "49be5b6405d6ab427e06ed350cf76c715a1f3bdd",
+  "upstream_commit_url": "https://github.com/TES3MP/TES3MP/commit/49be5b6405d6ab427e06ed350cf76c715a1f3bdd",
+  "upstream_version": "0.8.1@49be5b6405d6",
+  "upstream_description": "Multiplayer for OpenMW, a reimplementation of The Elder Scrolls 3: Morrowind's engine.",
+  "upstream_stars": 880,
+  "upstream_forks": 120,
+  "upstream_pushed_at": "2024-05-14T09:19:09Z",
+  "upstream_size_kb": 83717,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:58:55.880Z",
+  "local_directory": "source-vault/modding/game-modifications/TES3MP__TES3MP",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "6 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "extern/breakpad/LICENSE",
+      "extern/breakpad/src/third_party/curl/COPYING",
+      "extern/osg-ffmpeg-videoplayer/License.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "6 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "1 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts."
+  ],
+  "catalog_notes": "Open-source multiplayer fork/modification for OpenMW.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 4007,
+    "directory_count": 335,
+    "total_bytes": 45735540,
+    "source_file_count": 3190,
+    "source_bytes": 20696179,
+    "license_files": [
+      "LICENSE",
+      "extern/breakpad/LICENSE",
+      "extern/breakpad/src/third_party/curl/COPYING",
+      "extern/osg-ffmpeg-videoplayer/License.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "extern/breakpad/README.ANDROID",
+      "extern/breakpad/README.md",
+      "extern/breakpad/android/sample_app/README",
+      "extern/breakpad/src/client/windows/crash_generation/ReadMe.txt",
+      "extern/breakpad/src/processor/proto/README",
+      "extern/breakpad/src/third_party/libdisasm/swig/README",
+      "extern/breakpad/src/third_party/mac_headers/README",
+      "extern/breakpad/src/third_party/musl/README",
+      "extern/breakpad/src/third_party/musl/README.breakpad"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "apps/benchmarks/CMakeLists.txt",
+      "apps/browser/CMakeLists.txt",
+      "apps/bsatool/CMakeLists.txt",
+      "apps/esmtool/CMakeLists.txt",
+      "apps/essimporter/CMakeLists.txt",
+      "apps/launcher/CMakeLists.txt",
+      "apps/master/CMakeLists.txt",
+      "apps/mwiniimporter/CMakeLists.txt",
+      "apps/niftest/CMakeLists.txt",
+      "apps/opencs/CMakeLists.txt",
+      "apps/openmw-mp/CMakeLists.txt",
+      "apps/openmw/CMakeLists.txt",
+      "apps/openmw_test_suite/CMakeLists.txt",
+      "apps/wizard/CMakeLists.txt",
+      "components/CMakeLists.txt",
+      "components/to_utf8/Makefile",
+      "extern/Base64/CMakeLists.txt",
+      "extern/CMakeLists.txt",
+      "extern/breakpad/src/client/solaris/handler/Makefile",
+      "extern/breakpad/src/third_party/libdisasm/swig/Makefile",
+      "extern/breakpad/src/tools/solaris/dump_syms/Makefile",
+      "extern/oics/CMakeLists.txt",
+      "extern/osg-ffmpeg-videoplayer/CMakeLists.txt",
+      "extern/osgQt/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "components/to_utf8/tests/.gitignore",
+      "components/to_utf8/tests/output/to_utf8_test.out",
+      "components/to_utf8/tests/test.sh",
+      "components/to_utf8/tests/test_data/french-utf8.txt",
+      "components/to_utf8/tests/test_data/french-win1252.txt",
+      "components/to_utf8/tests/test_data/russian-utf8.txt",
+      "components/to_utf8/tests/test_data/russian-win1251.txt",
+      "components/to_utf8/tests/to_utf8_test.cpp",
+      "extern/breakpad/src/client/mac/tests/BreakpadFramework_Test.mm",
+      "extern/breakpad/src/client/mac/tests/crash_generation_server_test.cc"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "AUTHORS.md",
+      "CHANGELOG.md",
+      "CHANGELOG_PR.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "apps/opencs/model/doc/blacklist.cpp",
+      "apps/opencs/model/doc/blacklist.hpp",
+      "apps/opencs/model/doc/document.cpp",
+      "apps/opencs/model/doc/document.hpp",
+      "apps/opencs/model/doc/documentmanager.cpp"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "extern/breakpad"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 59,
+      ".yml": 5,
+      ".yaml": 1,
+      ".md": 21,
+      ".ps1": 1,
+      ".sh": 25,
+      ".txt": 38,
+      ".cpp": 1095,
+      ".hpp": 1370,
+      ".h": 346,
+      ".cmake": 22,
+      ".out": 13,
+      ".css": 1,
+      ".py": 4,
+      ".rst": 54,
+      ".am": 2,
+      ".in": 7,
+      ".android": 1,
+      ".m4": 8,
+      ".mk": 3,
+      ".guess": 1,
+      ".sub": 1,
+      ".settings": 1,
+      ".ac": 1,
+      ".xml": 29,
+      ".png": 297,
+      ".svg": 22,
+      ".gyp": 16,
+      ".gypi": 6,
+      ".mm": 15,
+      ".pbxproj": 6,
+      ".pch": 2,
+      ".cc": 226,
+      ".sym": 21,
+      ".plist": 7,
+      ".xib": 2,
+      ".strings": 25,
+      ".graffle": 1,
+      ".icns": 4,
+      ".m": 8,
+      ".ico": 6,
+      ".rc": 7,
+      ".s": 2,
+      ".c": 15,
+      ".xcconfig": 3,
+      ".proto": 1,
+      ".dmp": 44,
+      ".i": 2,
+      ".pl": 1,
+      ".rb": 1,
+      ".breakpad": 1,
+      ".go": 2,
+      ".stabs": 1,
+      ".vcproj": 2,
+      ".pdb": 6,
+      ".bat": 1,
+      ".theme": 2,
+      ".qrc": 3,
+      ".conf": 1,
+      ".ttf": 2,
+      ".skin": 1,
+      ".layout": 62,
+      ".xcf": 1,
+      ".svgz": 5,
+      ".cfg": 5,
+      ".bmp": 1,
+      ".local": 1,
+      ".desktop": 3,
+      ".glsl": 23,
+      ".manifest": 2,
+      ".ui": 19,
+      ".dds": 6,
+      ".tex": 8
+    },
+    "top_level_entries": [
+      ".editorconfig",
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".gitmodules",
+      ".readthedocs.yaml",
+      ".travis.yml",
+      "AUTHORS.md",
+      "CHANGELOG.md",
+      "CHANGELOG_PR.md",
+      "CI",
+      "CMakeLists.txt",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "apps",
+      "appveyor.yml",
+      "cmake",
+      "components",
+      "docs",
+      "extern",
+      "files",
+      "manual",
+      "tes3mp-changelog.md",
+      "tes3mp-credits.md"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 6,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 992104,
+    "removed_files_examples": [
+      {
+        "path": "extern/breakpad/src/third_party/linux/lib/gflags/libgflags.a",
+        "bytes": 390804,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "extern/breakpad/src/third_party/linux/lib/glog/libglog.a",
+        "bytes": 226928,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "extern/breakpad/src/tools/windows/binaries/symupload.exe",
+        "bytes": 195072,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "extern/breakpad/src/tools/windows/binaries/dump_syms.exe",
+        "bytes": 130048,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "extern/breakpad/src/client/mac/gcov/libgcov.a",
+        "bytes": 35048,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "extern/breakpad/src/tools/solaris/dump_syms/testdata/dump_syms_regtest.o",
+        "bytes": 14204,
+        "reason": "blocked_asset_extension:.o"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "extern/breakpad"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 1876,
+      "output_tail": "Submodule path 'extern/breakpad': checked out 'e6d1c032baa222d8a8dc87813e9067199ec0266d'\n\nSubmodule 'extern/breakpad' (https://chromium.googlesource.com/breakpad/breakpad) registered for path 'extern/breakpad'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/tes3mp-tes3mp-1797548330841/extern/breakpad'...\nFrom https://chromium.googlesource.com/breakpad/breakpad\n * branch            e6d1c032baa222d8a8dc87813e9067199ec0266d -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 86,
+    "present_count": 19,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apps/openmw/mwrender/screenshotmanager.cpp",
+            "line": 91,
+            "pattern": "readPixels",
+            "excerpt": "mImage->readPixels(leftPadding, topPadding, width, height, GL_RGB, GL_UNSIGNED_BYTE);"
+          },
+          {
+            "path": "apps/openmw/mwsound/ffmpeg_decoder.cpp",
+            "line": 245,
+            "pattern": "av_frame",
+            "excerpt": "mFrame = av_frame_alloc();"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apps/essimporter/importer.cpp",
+            "line": 37,
+            "pattern": "screenshot",
+            "excerpt": "void writeScreenshot(const ESM::Header& fileHeader, ESM::SavedGame& out)"
+          },
+          {
+            "path": "apps/launcher/advancedpage.cpp",
+            "line": 212,
+            "pattern": "screenshot",
+            "excerpt": "QString screenshotFormatString = QString::fromStdString(Settings::Manager::getString(\"screenshot format\", \"General\")).toUpper();"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/before_script.android.sh",
+            "line": 3,
+            "pattern": "ffmpeg",
+            "excerpt": "# hack to work around: FFmpeg version is too old, 3.2 is required"
+          },
+          {
+            "path": "CI/before_script.msvc.sh",
+            "line": 534,
+            "pattern": "ffmpeg",
+            "excerpt": "# FFmpeg"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 544,
+            "pattern": "GameController",
+            "excerpt": "configure_resource_file(${OpenMW_SOURCE_DIR}/files/gamecontrollerdb.txt"
+          },
+          {
+            "path": "apps/openmw/CMakeLists.txt",
+            "line": 253,
+            "pattern": "GameController",
+            "excerpt": "configure_file(\"${OpenMW_BINARY_DIR}/gamecontrollerdb.txt\" ${BUNDLE_RESOURCES_DIR} COPYONLY)"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apps/launcher/maindialog.cpp",
+            "line": 204,
+            "pattern": "mouse",
+            "excerpt": "versionLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);"
+          },
+          {
+            "path": "apps/opencs/model/prefs/modifiersetting.cpp",
+            "line": 6,
+            "pattern": "mouse",
+            "excerpt": "#include <QMouseEvent>"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "extern/breakpad/src/client/windows/crash_generation/client_info.cc",
+            "line": 138,
+            "pattern": "ReadProcessMemory",
+            "excerpt": "if (!ReadProcessMemory(process_handle_,"
+          },
+          {
+            "path": "extern/breakpad/src/client/windows/crash_generation/minidump_generator.cc",
+            "line": 207,
+            "pattern": "ReadProcessMemory",
+            "excerpt": "if (!ReadProcessMemory(process_handle,"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apps/opencs/view/doc/viewmanager.cpp",
+            "line": 47,
+            "pattern": "savestate",
+            "excerpt": ": mDocumentManager (documentManager), mExitOnSaveStateChange(false), mUserWarned(false)"
+          },
+          {
+            "path": "apps/opencs/view/doc/viewmanager.hpp",
+            "line": 37,
+            "pattern": "savestate",
+            "excerpt": "bool mExitOnSaveStateChange;"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apps/opencs/view/doc/viewmanager.cpp",
+            "line": 47,
+            "pattern": "savestate",
+            "excerpt": ": mDocumentManager (documentManager), mExitOnSaveStateChange(false), mUserWarned(false)"
+          },
+          {
+            "path": "apps/opencs/view/doc/viewmanager.hpp",
+            "line": 37,
+            "pattern": "savestate",
+            "excerpt": "bool mExitOnSaveStateChange;"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apps/mwiniimporter/importer.cpp",
+            "line": 247,
+            "pattern": "movie",
+            "excerpt": "// movies"
+          },
+          {
+            "path": "apps/opencs/view/widget/colorpickerpopup.cpp",
+            "line": 60,
+            "pattern": "replay",
+            "excerpt": "setAttribute(Qt::WA_NoMouseReplay);"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apps/openmw/mwbase/soundmanager.hpp",
+            "line": 109,
+            "pattern": "scripting",
+            "excerpt": "///< For scripting backward compatibility"
+          },
+          {
+            "path": "apps/openmw/mwscript/transformationextensions.cpp",
+            "line": 497,
+            "pattern": "scripting",
+            "excerpt": "// See \"Morrowind Scripting for Dummies (9th Edition)\" pages 50 and 54 for reference."
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/OpenMWMacros.cmake",
+            "line": 166,
+            "pattern": "debugger",
+            "excerpt": "set_target_properties(${target} PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY \"$<TARGET_FILE_DIR:${target}>\")"
+          },
+          {
+            "path": "components/crashcatcher/crashcatcher.cpp",
+            "line": 502,
+            "pattern": "debugger",
+            "excerpt": "static bool is_debugger_present()"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apps/openmw/engine.cpp",
+            "line": 42,
+            "pattern": "multiplayer",
+            "excerpt": "Include additional headers for multiplayer purposes"
+          },
+          {
+            "path": "apps/openmw/main.cpp",
+            "line": 14,
+            "pattern": "multiplayer",
+            "excerpt": "Include the header of the multiplayer's Main class"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/before_install.android.sh",
+            "line": 3,
+            "pattern": "android",
+            "excerpt": "curl -fSL -R -J https://gitlab.com/OpenMW/openmw-deps/-/raw/main/android/openmw-android-deps-20201129.zip -o ~/openmw-android-deps.zip"
+          },
+          {
+            "path": "CI/before_script.android.sh",
+            "line": 10,
+            "pattern": "android",
+            "excerpt": "-DCMAKE_TOOLCHAIN_FILE=/usr/lib/android-sdk/ndk-bundle/build/cmake/android.toolchain.cmake \\"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/ActivateMSVC.ps1",
+            "line": 1,
+            "pattern": "MSVC",
+            "excerpt": "& \"${env:COMSPEC}\" /c ActivateMSVC.bat \"&&\" set | ForEach-Object {"
+          },
+          {
+            "path": "CI/activate_msvc.sh",
+            "line": 18,
+            "pattern": "MSVC",
+            "excerpt": "echo \"source ./activate_msvc.sh\""
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/before_install.android.sh",
+            "line": 4,
+            "pattern": "linux",
+            "excerpt": "unzip -o ~/openmw-android-deps -d /usr/lib/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr > /dev/null"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 579,
+            "pattern": "X11",
+            "excerpt": "add_definitions( -DBOOST_NO_CXX11_SCOPED_ENUMS=ON )"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/before_install.osx.sh",
+            "line": 18,
+            "pattern": "macOS",
+            "excerpt": "curl -fSL -R -J https://gitlab.com/OpenMW/openmw-deps/-/raw/main/macos/openmw-deps-20210617.zip -o ~/openmw-deps.zip"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 286,
+            "pattern": "macOS",
+            "excerpt": "if(NOT FFVER_OK AND NOT APPLE)  # unable to detect on version on MacOS < 11.0"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/install_debian_deps.sh",
+            "line": 20,
+            "pattern": "ios",
+            "excerpt": "libboost-system-dev libboost-iostreams-dev"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 424,
+            "pattern": "ios",
+            "excerpt": "set(BOOST_COMPONENTS system filesystem program_options iostreams)"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/before_script.msvc.sh",
+            "line": 306,
+            "pattern": "plugin",
+            "excerpt": "declare -A OSG_PLUGINS"
+          },
+          {
+            "path": "CI/install_debian_deps.sh",
+            "line": 38,
+            "pattern": "plugin",
+            "excerpt": "#   Plugins:"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CI/before_script.msvc.sh",
+            "line": 1089,
+            "pattern": "bot",
+            "excerpt": "# * requires: make sure it's got the MSVC compiler instead of, for example, just the .NET compiler. The .x86.x64 suffix means it's for either, not that it's the x64 on x86 cross compiler as you always get both"
+          },
+          {
+            "path": "apps/launcher/maindialog.cpp",
+            "line": 91,
+            "pattern": "bot",
+            "excerpt": "dataFilesButton->setTextAlignment(Qt::AlignHCenter | Qt::AlignBottom);"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 3190,
+    "scanned_bytes": 20352676,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 1,
+    "high_count": 0,
+    "medium_count": 1,
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "extern/breakpad/scripts/travis-build.sh",
+        "line": 41,
+        "excerpt": "curl -s \"https://scan.coverity.com/scripts/travisci_build_coverity_scan.sh\" | bash || :"
+      }
+    ],
+    "scanned_files": 3251,
+    "scanned_bytes": 20483261,
+    "scan_truncated": false
+  },
+  "local_content_hash": "ce21e894f835b45187caef49b48cb759a9669e064f033fc8346754d4c0c76112",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

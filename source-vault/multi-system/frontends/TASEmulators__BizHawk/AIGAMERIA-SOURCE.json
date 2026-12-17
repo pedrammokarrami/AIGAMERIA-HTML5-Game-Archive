@@ -1,0 +1,1058 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "tasemulators-bizhawk",
+  "title": "BizHawk",
+  "category": "multi-system",
+  "subcategory": "frontends",
+  "kind": "multi_system_emulator_tas_tool",
+  "platforms": [
+    "SNES",
+    "NES",
+    "Game Boy",
+    "Nintendo 64",
+    "PlayStation 1",
+    "Sega Genesis",
+    "Atari 2600",
+    "Arcade"
+  ],
+  "execution_targets": [
+    "Native",
+    "TAS",
+    "Lua scripting"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/TASEmulators/BizHawk",
+  "repository_owner": "TASEmulators",
+  "repository_name": "BizHawk",
+  "repository_full_name": "TASEmulators/BizHawk",
+  "original_repository_input": "TASEmulators/BizHawk",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "4a6fdedd3f786ec94a86003417a3d280525f1feb",
+  "upstream_commit_url": "https://github.com/TASEmulators/BizHawk/commit/4a6fdedd3f786ec94a86003417a3d280525f1feb",
+  "upstream_version": "master@4a6fdedd3f78",
+  "upstream_description": "BizHawk is a multi-system emulator written in C#.  BizHawk provides nice features for casual gamers such as full screen, and joypad support in addition to full rerecording and debugging tools for all system cores.  ",
+  "upstream_stars": 2849,
+  "upstream_forks": 497,
+  "upstream_pushed_at": "2026-12-17T19:21:05Z",
+  "upstream_size_kb": 1564814,
+  "upstream_language": "C#",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:57:58.715Z",
+  "local_directory": "source-vault/multi-system/frontends/TASEmulators__BizHawk",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "152 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "ExternalProjects/NLua/LICENSE",
+      "ExternalProjects/PcxFileTypePlugin.HawkQuantizer/License.md",
+      "ExternalProjects/iso-parser/LICENSE.md",
+      "LICENSE",
+      "blip_buf/license.txt",
+      "libmupen64plus/mupen64plus-video-glide64/COPYING",
+      "libmupen64plus/mupen64plus-video-glide64/src/wrapper/COPYING",
+      "lynx/license.txt",
+      "waterbox/ares64/ares/LICENSE",
+      "waterbox/ares64/ares/thirdparty/sljit/LICENSE",
+      "waterbox/picodrive/COPYING",
+      "waterbox/tic80/LICENSE",
+      "waterbox/tic80/vendor/moonscript/LICENSE",
+      "waterbox/tic80/vendor/wasm3/LICENSE",
+      "waterbox/tic80/vendor/wren/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "152 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Multi-system emulator and TAS tooling with scripting/replay interfaces. Heavy .NET build; source only in the default workflow. Upstream submodules are not fetched to keep the snapshot bounded.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 6624,
+    "directory_count": 949,
+    "total_bytes": 92302990,
+    "source_file_count": 5490,
+    "source_bytes": 52690516,
+    "license_files": [
+      "ExternalProjects/NLua/LICENSE",
+      "ExternalProjects/PcxFileTypePlugin.HawkQuantizer/License.md",
+      "ExternalProjects/iso-parser/LICENSE.md",
+      "LICENSE",
+      "blip_buf/license.txt",
+      "libmupen64plus/mupen64plus-video-glide64/COPYING",
+      "libmupen64plus/mupen64plus-video-glide64/src/wrapper/COPYING",
+      "lynx/license.txt",
+      "waterbox/ares64/ares/LICENSE",
+      "waterbox/ares64/ares/thirdparty/sljit/LICENSE",
+      "waterbox/picodrive/COPYING",
+      "waterbox/tic80/LICENSE",
+      "waterbox/tic80/vendor/moonscript/LICENSE",
+      "waterbox/tic80/vendor/wasm3/LICENSE",
+      "waterbox/tic80/vendor/wren/LICENSE"
+    ],
+    "readme_files": [
+      "ExternalProjects/LibBizHash/README.md",
+      "ExternalProjects/PcxFileTypePlugin.HawkQuantizer/README.md",
+      "ExternalProjects/iso-parser/README.md",
+      "ExternalProjects/libchd-rs-capi/README.md",
+      "ExternalToolProjects/DATParser/README.MD",
+      "LibretroBridge/compatibility_testing/readme.md",
+      "README.md",
+      "blip_buf/readme.txt",
+      "libmupen64plus/mupen64plus-core/README",
+      "libmupen64plus/mupen64plus-video-glide64mk2/src/GlideHQ/README.txt"
+    ],
+    "build_files": [
+      "BizHawk.sln",
+      "ExternalCoreProjects/Virtu/Virtu.csproj",
+      "ExternalCoreProjects/Virtu/Virtu.sln",
+      "ExternalCoreProjects/ppsspp/make/Makefile",
+      "ExternalCoreProjects/ppsspp/msvc/libppsspp.sln",
+      "ExternalCoreProjects/ppsspp/msvc/libppsspp.vcxproj",
+      "ExternalProjects/BizHawk.Analyzer/BizHawk.Analyzer.csproj",
+      "ExternalProjects/BizHawk.AnalyzersTests/BizHawk.AnalyzersTests.csproj",
+      "ExternalProjects/BizHawk.SrcGen.ReflectionCache/BizHawk.SrcGen.ReflectionCache.csproj",
+      "ExternalProjects/BizHawk.SrcGen.SettingsUtil/BizHawk.SrcGen.SettingsUtil.csproj",
+      "ExternalProjects/BizHawk.SrcGen.VersionInfo/BizHawk.SrcGen.VersionInfo.csproj",
+      "ExternalProjects/FlatBuffers.GenOutput/FlatBuffers.GenOutput.csproj",
+      "ExternalProjects/FlooohChips/FlooohZ80/FlooohZ80.sln",
+      "ExternalProjects/FlooohChips/FlooohZ80/FlooohZ80.vcxproj",
+      "ExternalProjects/LibBizAbiAdapter/Makefile",
+      "ExternalProjects/LibBizHash/Makefile",
+      "ExternalProjects/NLua/NLua.csproj",
+      "ExternalProjects/PcxFileTypePlugin.HawkQuantizer/PcxFileTypePlugin.HawkQuantizer.csproj",
+      "ExternalProjects/SDL2/CMakeLists.txt",
+      "ExternalProjects/TestromSuiteReportProcessor/TestromSuiteReportProcessor.csproj",
+      "ExternalProjects/iso-parser/ISOParser.csproj",
+      "ExternalProjects/libchd-rs-capi/Cargo.toml",
+      "ExternalProjects/librcheevos/CMakeLists.txt",
+      "ExternalProjects/librcheevos/Makefile",
+      "ExternalToolProjects/AutoGenConfig/AutoGenConfig.csproj"
+    ],
+    "test_markers": [
+      "psx/octoshock/test/miniclient/miniclient.cpp",
+      "psx/octoshock/test/miniclient/miniclient.vcxproj",
+      "psx/octoshock/test/miniclient/miniclient.vcxproj.filters",
+      "src/BizHawk.Bizware.Test/BizHawk.Bizware.Test.csproj"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/30-bug_report.md",
+      ".github/ISSUE_TEMPLATE/70-core_port_request.md",
+      ".github/pull_request_template.md",
+      "Dist/nix_expr_usage_docs.md",
+      "ExternalProjects/LibBizHash/README.md",
+      "ExternalProjects/PcxFileTypePlugin.HawkQuantizer/License.md",
+      "ExternalProjects/PcxFileTypePlugin.HawkQuantizer/README.md",
+      "ExternalProjects/iso-parser/LICENSE.md",
+      "ExternalProjects/iso-parser/README.md",
+      "ExternalProjects/libchd-rs-capi/README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/mame.yml",
+      ".github/workflows/nix-deps.yml",
+      ".github/workflows/quickernes.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/waterbox-cores.yml",
+      ".github/workflows/waterbox.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "libmupen64plus/mupen64plus-win32-deps",
+      "libmupen64plus/GLideN64",
+      "libmupen64plus/mupen64plus-rsp-cxd4",
+      "waterbox/snes9x",
+      "submodules/mgba",
+      "waterbox/melon/melonDS",
+      "waterbox/melon/BizPlatform/faad2",
+      "waterbox/musl",
+      "waterbox/nyma/mednafen",
+      "submodules/gambatte",
+      "submodules/libdarm",
+      "submodules/libfwunpack",
+      "submodules/libemu83",
+      "submodules/libre-roms-ci",
+      "submodules/sameboy/libsameboy",
+      "waterbox/ares64/ares/thirdparty/angrylion-rdp",
+      "libmupen64plus/mupen64plus-video-angrylion-rdp",
+      "waterbox/mame-arcade/mame",
+      "ExternalProjects/librcheevos/rcheevos",
+      "encore/encore",
+      "ExternalProjects/SDL2/SDL",
+      "ExternalProjects/SDL2/libusb",
+      "quicknes/core",
+      "waterbox/gpgx/Genesis-Plus-GX",
+      "waterbox/stella/core",
+      "waterbox/uae/libretro-uae",
+      "ExternalProjects/FlooohChips/chips",
+      "waterbox/dosbox/dosbox-x",
+      "waterbox/dsda/core",
+      "ExternalCoreProjects/ppsspp/ppsspp",
+      "ExternalCoreProjects/ppsspp/jaffarCommon",
+      "waterbox/opera/opera-libretro"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".json": 27,
+      "(no extension)": 165,
+      ".md": 26,
+      ".yml": 10,
+      ".ini": 7,
+      ".sh": 61,
+      ".pal": 130,
+      ".lua": 102,
+      ".ps1": 3,
+      ".bat": 19,
+      ".py": 3,
+      ".cgp": 6,
+      ".glsl": 5,
+      ".hlsl": 6,
+      ".txt": 125,
+      ".xml": 3,
+      ".db": 1,
+      ".wav": 9,
+      ".png": 204,
+      ".sln": 10,
+      ".dotsettings": 3,
+      ".props": 10,
+      ".config": 3,
+      ".nix": 13,
+      ".cs": 2577,
+      ".csproj": 37,
+      ".cpp": 783,
+      ".hpp": 862,
+      ".h": 665,
+      ".vcxproj": 16,
+      ".editorconfig": 1,
+      ".c": 331,
+      ".s": 4,
+      ".lock": 2,
+      ".toml": 3,
+      ".rs": 22,
+      ".resx": 148,
+      ".settings": 2,
+      ".ico": 33,
+      ".targets": 1,
+      ".hint": 1,
+      ".ttf": 4,
+      ".cht": 1,
+      ".ver": 5,
+      ".def": 7,
+      ".cfg": 3,
+      ".tex": 2,
+      ".html": 5,
+      ".filters": 5,
+      ".inc": 21,
+      ".pbxproj": 1,
+      ".xcworkspacedata": 1,
+      ".am": 1,
+      ".in": 4,
+      ".cg": 1,
+      ".fnt": 5,
+      ".jpg": 5,
+      ".resources": 1,
+      ".manifest": 1,
+      ".cur": 1,
+      ".asm": 1,
+      ".xlsx": 2,
+      ".pdf": 4,
+      ".circ": 1,
+      ".conf": 15,
+      ".meta": 2,
+      ".zim": 2,
+      ".bk2m": 1,
+      ".runsettings": 1,
+      ".bml": 1,
+      ".mak": 15,
+      ".cbp": 1,
+      ".css": 1,
+      ".87": 1,
+      ".b": 5,
+      ".patch": 4,
+      ".t": 1,
+      ".fbs": 1,
+      ".cmakein": 2,
+      ".libretro": 1,
+      ".old": 1,
+      ".cxx": 6,
+      ".hxx": 6,
+      ".inl": 2,
+      ".bin": 1
+    },
+    "top_level_entries": [
+      ".config",
+      ".editorconfig",
+      ".git-blame-ignore-revs",
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".gitmodules",
+      ".global.editorconfig.ini",
+      ".stylecop.json",
+      ".vscode",
+      "Assets",
+      "BizHawk.sln",
+      "BizHawk.sln.DotSettings",
+      "Building Other Solutions.txt",
+      "Common.props",
+      "Directory.Packages.props",
+      "Dist",
+      "ExternalCoreProjects",
+      "ExternalProjects",
+      "ExternalToolProjects",
+      "LICENSE",
+      "LibretroBridge",
+      "README.md",
+      "References",
+      "SECURITY.md",
+      "appveyor.yml",
+      "blip_buf",
+      "contributing.md",
+      "default.nix",
+      "encore",
+      "global.json",
+      "libHawk",
+      "libmupen64plus",
+      "lynx",
+      "psx",
+      "quicknes",
+      "shell.nix",
+      "src",
+      "submodules",
+      "waterbox",
+      "wonderswan"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 152,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 172033096,
+    "removed_files_examples": [
+      {
+        "path": "Assets/dll/libmamearcade.wbx.zst",
+        "bytes": 31592151,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "Assets/dll/libencore.so",
+        "bytes": 18943600,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Assets/dll/encore.dll",
+        "bytes": 18516480,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/libppsspp.so",
+        "bytes": 15782065,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Assets/dll/libppsspp.dll",
+        "bytes": 11449856,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/dosbox.wbx.zst",
+        "bytes": 6563481,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "Dist/NuGet.exe",
+        "bytes": 5790304,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "Assets/dll/uae.wbx.zst",
+        "bytes": 3366548,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "waterbox/nyma/flatc.exe",
+        "bytes": 3364864,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "src/BizHawk.Emulation.Cores/Resources/dsda-doom.zst",
+        "bytes": 3253805,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "Assets/dll/libstdc++-6.dll",
+        "bytes": 2415292,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/mupen64plus-video-GLideN64.dll",
+        "bytes": 2238976,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/libcimgui.so",
+        "bytes": 2029200,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Dist/arm64/libcimgui.so",
+        "bytes": 1965072,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Assets/dll/libSDL2.so",
+        "bytes": 1833888,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Assets/dll/e_sqlite3.dll",
+        "bytes": 1743360,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/OpenAL32.dll",
+        "bytes": 1736192,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Dist/arm64/libSDL2.so",
+        "bytes": 1727168,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Assets/dll/SDL2.dll",
+        "bytes": 1688576,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/stella.wbx.zst",
+        "bytes": 1441686,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "Assets/dll/ss.wbx.zst",
+        "bytes": 1331924,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "Assets/dll/libe_sqlite3.so",
+        "bytes": 1317496,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Assets/dll/octoshock.dll",
+        "bytes": 1259008,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/cimgui.dll",
+        "bytes": 1229824,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/libzstd.dll",
+        "bytes": 1111378,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/melonDS.wbx.zst",
+        "bytes": 1078304,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "Assets/dll/libmgba.dll.so",
+        "bytes": 1039120,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Assets/dll/libchd_capi.so",
+        "bytes": 1008296,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Assets/dll/dsda.wbx.zst",
+        "bytes": 840773,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "Assets/dll/tic80.wbx.zst",
+        "bytes": 816445,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "Assets/dll/mupen64plus-video-glide64mk2.dll",
+        "bytes": 809984,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/mgba.dll",
+        "bytes": 775680,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/shock.wbx.zst",
+        "bytes": 705813,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "Assets/dll/snes9x.wbx.zst",
+        "bytes": 699934,
+        "reason": "blocked_asset_extension:.zst"
+      },
+      {
+        "path": "ExternalToolProjects/DBMan/CSharp-SQLite.dll",
+        "bytes": 699392,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/freetype.dll",
+        "bytes": 689664,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Assets/dll/libwaterboxhost.so",
+        "bytes": 688512,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Dist/ILMerge.exe",
+        "bytes": 687104,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "Assets/dll/libgambatte.so",
+        "bytes": 625368,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "Assets/dll/mupen64plus-video-glide64.dll",
+        "bytes": 588288,
+        "reason": "blocked_asset_extension:.dll"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "libmupen64plus/mupen64plus-win32-deps",
+      "libmupen64plus/GLideN64",
+      "libmupen64plus/mupen64plus-rsp-cxd4",
+      "waterbox/snes9x",
+      "submodules/mgba",
+      "waterbox/melon/melonDS",
+      "waterbox/melon/BizPlatform/faad2",
+      "waterbox/musl",
+      "waterbox/nyma/mednafen",
+      "submodules/gambatte",
+      "submodules/libdarm",
+      "submodules/libfwunpack",
+      "submodules/libemu83",
+      "submodules/libre-roms-ci",
+      "submodules/sameboy/libsameboy",
+      "waterbox/ares64/ares/thirdparty/angrylion-rdp",
+      "libmupen64plus/mupen64plus-video-angrylion-rdp",
+      "waterbox/mame-arcade/mame",
+      "ExternalProjects/librcheevos/rcheevos",
+      "encore/encore",
+      "ExternalProjects/SDL2/SDL",
+      "ExternalProjects/SDL2/libusb",
+      "quicknes/core",
+      "waterbox/gpgx/Genesis-Plus-GX",
+      "waterbox/stella/core",
+      "waterbox/uae/libretro-uae",
+      "ExternalProjects/FlooohChips/chips",
+      "waterbox/dosbox/dosbox-x",
+      "waterbox/dsda/core",
+      "ExternalCoreProjects/ppsspp/ppsspp",
+      "ExternalCoreProjects/ppsspp/jaffarCommon",
+      "waterbox/opera/opera-libretro"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "fetch_submodules=false in catalog",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 100,
+    "present_count": 22,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libmupen64plus/mupen64plus-video-glide64/src/wrapper/geometry.cpp",
+            "line": 285,
+            "pattern": "glReadPixels",
+            "excerpt": "glReadPixels(x+2, 2+viewport_offset, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &z);"
+          },
+          {
+            "path": "libmupen64plus/mupen64plus-video-glide64/src/wrapper/main.cpp",
+            "line": 1643,
+            "pattern": "glReadPixels",
+            "excerpt": "glReadPixels(0, viewport_offset, width, height, GL_BGRA, GL_UNSIGNED_BYTE, frameBuffer);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/UnitTests/TestCommunication_All.lua",
+            "line": 26,
+            "pattern": "screenshot",
+            "excerpt": "comm.mmfScreenshot()"
+          },
+          {
+            "path": "Assets/Lua/UnitTests/TestCommunication_Simple.lua",
+            "line": 51,
+            "pattern": "screenshot",
+            "excerpt": "size = comm.mmfScreenshot()"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dist/MakeDiscohawk.bat",
+            "line": 7,
+            "pattern": "ffmpeg",
+            "excerpt": "\"%BUILDDIR%\\zip\" -r -X -9 \"%BUILDDIR%\\DiscoHawk.zip\" BizHawk.Emulation.dll DiscoHawk.exe ffmpeg.exe"
+          },
+          {
+            "path": "ExternalCoreProjects/ppsspp/make/Makefile",
+            "line": 6,
+            "pattern": "ffmpeg",
+            "excerpt": "-DUSE_FFMPEG=1 \\"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/BizHawk.Emulation.Cores/Arcades/MAME/MAME.IEmulator.cs",
+            "line": 28,
+            "pattern": "sendInput",
+            "excerpt": "SendInput(controller);"
+          },
+          {
+            "path": "src/BizHawk.Emulation.Cores/Arcades/MAME/MAME.IInputPollable.cs",
+            "line": 134,
+            "pattern": "sendInput",
+            "excerpt": "private void SendInput(IController controller)"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/Doom/dsda/symbols.lua",
+            "line": 1412,
+            "pattern": "GameController",
+            "excerpt": "dsda_InitGameController = 0x0005A180,"
+          },
+          {
+            "path": "Assets/Lua/_docs_luacats/input.d.lua",
+            "line": 11,
+            "pattern": "gamepad",
+            "excerpt": "---Returns a dict-like table of key/button names (of host). Only pressed buttons will appear (with a value of `true`); unpressed buttons are omitted. Includes gamepad axes (`!axis.isNeutral`, with sticks as 4 \"buttons\" s"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/Doom/doom.lua",
+            "line": 53,
+            "pattern": "mouse",
+            "excerpt": "local mousePos = client.transformPoint(Mouse.X, Mouse.Y)"
+          },
+          {
+            "path": "Assets/Lua/Doom/doom.misc.lua",
+            "line": 332,
+            "pattern": "mouse",
+            "excerpt": "LastMouse = {"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/Doom/dsda/symbols.lua",
+            "line": 1484,
+            "pattern": "read_memory",
+            "excerpt": "dsda_read_memory_array = 0x000417B0,"
+          },
+          {
+            "path": "libmupen64plus/mupen64plus-core/src/api/debugger.c",
+            "line": 293,
+            "pattern": "read_memory",
+            "excerpt": "return read_memory_64(address);"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/ButtonCount.lua",
+            "line": 109,
+            "pattern": "savestate",
+            "excerpt": "event.onsavestate(save)"
+          },
+          {
+            "path": "Assets/Lua/Doom/doom.misc.lua",
+            "line": 45,
+            "pattern": "game_state",
+            "excerpt": "---@enum game_state"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/ButtonCount.lua",
+            "line": 109,
+            "pattern": "savestate",
+            "excerpt": "event.onsavestate(save)"
+          },
+          {
+            "path": "Assets/Lua/_docs_luacats/event.d.lua",
+            "line": 170,
+            "pattern": "savestate",
+            "excerpt": "---\t\tconsole.log( \"Fires after a state is loaded. Receives a lua function name, and registers it to the event immediately following a successful savestate event\" );"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/ButtonCount.lua",
+            "line": 39,
+            "pattern": "movie",
+            "excerpt": "if not movie.isloaded() then"
+          },
+          {
+            "path": "Assets/Lua/Doom/dsda/symbols.lua",
+            "line": 1463,
+            "pattern": "movie",
+            "excerpt": "dsda_movie_target = 0x00346C68,"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "ExternalProjects/NLua/src/Exceptions/LuaScriptException.cs",
+            "line": 10,
+            "pattern": "LuaScript",
+            "excerpt": "public class LuaScriptException : LuaException"
+          },
+          {
+            "path": "ExternalProjects/NLua/src/Lua.cs",
+            "line": 287,
+            "pattern": "LuaScript",
+            "excerpt": "/// <exception cref = \"LuaScriptException\">Thrown if the script caused an exception</exception>"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/SNES/Megaman X.lua",
+            "line": 19,
+            "pattern": "breakpoint",
+            "excerpt": "--local draw_instantbox = false  -- Bizhawk doesnt support breakpoints"
+          },
+          {
+            "path": "Assets/Lua/SNES/Super Mario World.lua",
+            "line": 1372,
+            "pattern": "breakpoint",
+            "excerpt": "if num_x < 0 or num_y < 0 then return end  -- 1st breakpoint"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/Doom/dsda/symbols.lua",
+            "line": 1013,
+            "pattern": "coop",
+            "excerpt": "coop_spawns = 0x043B4814,"
+          },
+          {
+            "path": "ExternalCoreProjects/ppsspp/make/Makefile",
+            "line": 700,
+            "pattern": "rollback",
+            "excerpt": "../ppsspp/ext/libzip/zip_source_rollback_write.c \\"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "ExternalCoreProjects/ppsspp/make/SDL2/_real_SDL_config.h",
+            "line": 290,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "/* #undef SDL_AUDIO_DRIVER_EMSCRIPTEN */"
+          },
+          {
+            "path": "waterbox/ares64/ares/thirdparty/xxhash.h",
+            "line": 3625,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* Despite being a 32-bit platform, Clang (and emscripten) define this type"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "ExternalCoreProjects/ppsspp/make/Makefile",
+            "line": 96,
+            "pattern": "android",
+            "excerpt": "../ppsspp/Common/File/AndroidContentURI.cpp \\"
+          },
+          {
+            "path": "ExternalCoreProjects/ppsspp/make/SDL2/_real_SDL_config.h",
+            "line": 283,
+            "pattern": "android",
+            "excerpt": "/* #undef SDL_AUDIO_DRIVER_ANDROID */"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "ExternalCoreProjects/ppsspp/bizhawk.hpp",
+            "line": 10,
+            "pattern": "_WIN32",
+            "excerpt": "#ifdef _WIN32"
+          },
+          {
+            "path": "ExternalCoreProjects/ppsspp/make/Makefile",
+            "line": 130,
+            "pattern": "WIN32",
+            "excerpt": "../ppsspp/Common/MemArenaWin32.cpp \\"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/EmuHawkMono.sh",
+            "line": 6,
+            "pattern": "linux",
+            "excerpt": "\"arch\"|\"artix\"|\"manjarolinux\") libpath=\"/usr/lib\";;"
+          },
+          {
+            "path": "Assets/Lua/Doom/dsda/enums.lua",
+            "line": 1106,
+            "pattern": "X11",
+            "excerpt": "\"FX11\","
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "ExternalCoreProjects/ppsspp/make/Makefile",
+            "line": 127,
+            "pattern": "darwin",
+            "excerpt": "../ppsspp/Common/MemArenaDarwin.cpp \\"
+          },
+          {
+            "path": "ExternalCoreProjects/ppsspp/make/SDL2/_real_SDL_config.h",
+            "line": 449,
+            "pattern": "macOS",
+            "excerpt": "/* #undef SDL_POWER_MACOSX */"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/Doom/dsda/symbols.lua",
+            "line": 1140,
+            "pattern": "Xcode",
+            "excerpt": "deh_procBexCodePointers = 0x0008FA20,"
+          },
+          {
+            "path": "ExternalCoreProjects/ppsspp/bizhawk.cpp",
+            "line": 27,
+            "pattern": "ios",
+            "excerpt": "size_t _audioSamples;"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/N64/M64_reader.lua",
+            "line": 60,
+            "pattern": "plugin",
+            "excerpt": "local video_plugin = string.sub(header,0x123,0x162)"
+          },
+          {
+            "path": "ExternalCoreProjects/ppsspp/make/Makefile",
+            "line": 245,
+            "pattern": "plugin",
+            "excerpt": "../ppsspp/Core/HLE/Plugins.cpp \\"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/Doom/dsda/symbols.lua",
+            "line": 2014,
+            "pattern": "headless",
+            "excerpt": "headlessUpdateVideo = 0x000B3650,"
+          },
+          {
+            "path": "waterbox/ares64/ares/nall/run.cpp",
+            "line": 50,
+            "pattern": "no_window",
+            "excerpt": "nullptr, nullptr, true, CREATE_NO_WINDOW,"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Assets/Lua/Doom/doom.misc.lua",
+            "line": 317,
+            "pattern": "bot",
+            "excerpt": "bottom = math.mininteger,"
+          },
+          {
+            "path": "Assets/Lua/Doom/dsda/enums.lua",
+            "line": 123,
+            "pattern": "bot",
+            "excerpt": "bottom = 2,"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 5490,
+    "scanned_bytes": 43388814,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 5277,
+    "scanned_bytes": 41951694,
+    "scan_truncated": true
+  },
+  "local_content_hash": "f4aff5b31620a33a825babb68c59318316e3427769b1c588c7f06d2cd4afc89b",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

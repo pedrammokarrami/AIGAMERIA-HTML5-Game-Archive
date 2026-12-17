@@ -1,0 +1,541 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "farama-arcadelearningenvironment",
+  "title": "Arcade Learning Environment",
+  "category": "ai-gaming",
+  "subcategory": "runtime-adapters",
+  "kind": "rl_game_environment",
+  "platforms": [
+    "Atari 2600",
+    "Python",
+    "C++"
+  ],
+  "execution_targets": [
+    "RL environment",
+    "Frame/RAM/action APIs"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/Farama-Foundation/Arcade-Learning-Environment",
+  "repository_owner": "Farama-Foundation",
+  "repository_name": "Arcade-Learning-Environment",
+  "repository_full_name": "Farama-Foundation/Arcade-Learning-Environment",
+  "original_repository_input": "Farama-Foundation/Arcade-Learning-Environment",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "9730633b83ae83cd68c4e0d200f00e4046bf15dc",
+  "upstream_commit_url": "https://github.com/Farama-Foundation/Arcade-Learning-Environment/commit/9730633b83ae83cd68c4e0d200f00e4046bf15dc",
+  "upstream_version": "main@9730633b83ae",
+  "upstream_description": "A simple framework that allows researchers and hobbyists to develop AI agents for Atari 2600 games",
+  "upstream_stars": 2462,
+  "upstream_forks": 487,
+  "upstream_pushed_at": "2026-12-14T17:12:38Z",
+  "upstream_size_kb": 23256,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:55:48.566Z",
+  "local_directory": "source-vault/ai-gaming/runtime-adapters/Farama-Foundation__Arcade-Learning-Environment",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.md"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Atari 2600 RL environment exposing frames, RAM and discrete actions. Heavy native build; source-only in default workflow.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 751,
+    "directory_count": 36,
+    "total_bytes": 21447369,
+    "source_file_count": 365,
+    "source_bytes": 1840010,
+    "license_files": [
+      "LICENSE.md"
+    ],
+    "readme_files": [
+      "README.md",
+      "docs/README.md",
+      "packages/wasm/README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "docs/Makefile",
+      "packages/wasm/package.json",
+      "pyproject.toml",
+      "src/ale/CMakeLists.txt",
+      "src/ale/common/CMakeLists.txt",
+      "src/ale/emucore/CMakeLists.txt",
+      "src/ale/environment/CMakeLists.txt",
+      "src/ale/games/CMakeLists.txt",
+      "src/ale/games/supported/CMakeLists.txt",
+      "src/ale/python/CMakeLists.txt",
+      "src/ale/vector/CMakeLists.txt",
+      "src/ale/wasm/CMakeLists.txt",
+      "tests/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "tests/CMakeLists.txt",
+      "tests/python/test_atari_env.py",
+      "tests/python/test_atari_vector_env.py",
+      "tests/python/test_atari_vector_xla.py",
+      "tests/python/test_phosphor_blend.py",
+      "tests/python/test_python_interface.py",
+      "tests/python/test_vector_reset_pool.py",
+      "tests/python/utils.py",
+      "tests/resources/mt19937-reference-ram.npz",
+      "tests/resources/random.bin"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "ACKNOWLEDGMENTS.md",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE.md",
+      "README.md",
+      "docs/404.md",
+      "docs/Makefile",
+      "docs/README.md",
+      "docs/_extra/llms.txt"
+    ],
+    "ci_markers": [
+      ".github/workflows/build-docs.yml",
+      ".github/workflows/build-python.yml",
+      ".github/workflows/build-release.yml",
+      ".github/workflows/build-wasm.yml",
+      ".github/workflows/docs-manual-versioning.yml",
+      ".github/workflows/docs-versioning.yml",
+      ".github/workflows/linkcheck.yml",
+      ".github/workflows/sanitizers.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 4,
+      ".yml": 10,
+      ".dockerfile": 2,
+      ".yaml": 1,
+      ".md": 155,
+      ".txt": 15,
+      ".in": 3,
+      ".cmake": 8,
+      ".json": 4,
+      ".py": 20,
+      ".css": 1,
+      ".png": 5,
+      ".svg": 3,
+      ".gif": 128,
+      ".html": 7,
+      ".bat": 1,
+      ".toml": 2,
+      ".ts": 1,
+      ".sh": 3,
+      ".supp": 1,
+      ".cpp": 126,
+      ".hpp": 130,
+      ".h": 2,
+      ".cxx": 50,
+      ".hxx": 53,
+      ".m4": 3,
+      ".ins": 2,
+      ".pro": 1,
+      ".pyi": 1,
+      ".typed": 1,
+      ".bin": 5,
+      ".js": 2,
+      ".npz": 1
+    },
+    "top_level_entries": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      "ACKNOWLEDGMENTS.md",
+      "CHANGELOG.md",
+      "CMakeLists.txt",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Justfile",
+      "LICENSE.md",
+      "MANIFEST.in",
+      "README.md",
+      "cmake",
+      "docs",
+      "mise.toml",
+      "packages",
+      "pyproject.toml",
+      "readme-logo-grey.png",
+      "scripts",
+      "src",
+      "tests",
+      "vcpkg.json",
+      "version.txt"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 59,
+    "present_count": 13,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "docs/wasm/example.html",
+            "line": 162,
+            "pattern": "keyboard",
+            "excerpt": ".keyboard-help {"
+          },
+          {
+            "path": "src/ale/common/ScreenSDL.cpp",
+            "line": 202,
+            "pattern": "SDL_KEYDOWN",
+            "excerpt": "case SDL_KEYDOWN:"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/wasm/ale.d.ts",
+            "line": 49,
+            "pattern": "savestate",
+            "excerpt": "saveState(): Uint8Array;"
+          },
+          {
+            "path": "src/ale/emucore/Random.cxx",
+            "line": 194,
+            "pattern": "savestate",
+            "excerpt": "bool Random::saveState(Serializer& ser) {"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/wasm/ale.d.ts",
+            "line": 49,
+            "pattern": "savestate",
+            "excerpt": "saveState(): Uint8Array;"
+          },
+          {
+            "path": "src/ale/common/Constants.h",
+            "line": 66,
+            "pattern": "save_state",
+            "excerpt": "SAVE_STATE             = 43,"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ale/vector/preprocessed_env.cpp",
+            "line": 153,
+            "pattern": "replay",
+            "excerpt": "// Replay a start state instead of re-emulating the ~68 bring-up frames:"
+          },
+          {
+            "path": "src/ale/vector/preprocessed_env.hpp",
+            "line": 148,
+            "pattern": "replay",
+            "excerpt": "// Start states from this env's first resets, replayed on later ones (see"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ale/emucore/CartMC.cxx",
+            "line": 292,
+            "pattern": "debugger",
+            "excerpt": "// TODO: add support for debugger"
+          },
+          {
+            "path": "src/ale/emucore/TIA.cxx",
+            "line": 665,
+            "pattern": "debugger",
+            "excerpt": "// frame got finished or interrupted by the debugger hitting a break/trap."
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "docs/multi-agent-environments/list.html",
+            "line": 79,
+            "pattern": "coop",
+            "excerpt": "<a href=\"entombed_cooperative\">"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 31,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# SDL is required for WASM (Emscripten provides SDL2 compatibility layer)"
+          },
+          {
+            "path": "cmake/custom-triplets/wasm32-emscripten.cmake",
+            "line": 6,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "set(VCPKG_CMAKE_SYSTEM_NAME Emscripten)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": false,
+        "evidence": []
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "pyproject.toml",
+            "line": 94,
+            "pattern": "WIN32",
+            "excerpt": "if.platform-system = \"^win32\""
+          },
+          {
+            "path": "src/ale/CMakeLists.txt",
+            "line": 106,
+            "pattern": "WIN32",
+            "excerpt": "REGEX \"os_dependent\\/.*(Win32)\\.(h|h(xx)?|h(pp)?|c(xx)?|c(pp)?)$\" EXCLUDE)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/custom-triplets/arm64-linux-mixed.cmake",
+            "line": 3,
+            "pattern": "linux",
+            "excerpt": "set(VCPKG_CMAKE_SYSTEM_NAME Linux)"
+          },
+          {
+            "path": "cmake/custom-triplets/x64-linux-mixed.cmake",
+            "line": 3,
+            "pattern": "linux",
+            "excerpt": "set(VCPKG_CMAKE_SYSTEM_NAME Linux)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/custom-triplets/arm64-osx-mixed.cmake",
+            "line": 6,
+            "pattern": "macOS",
+            "excerpt": "if(DEFINED ENV{MACOSX_DEPLOYMENT_TARGET})"
+          },
+          {
+            "path": "cmake/custom-triplets/universal2-osx-mixed.cmake",
+            "line": 6,
+            "pattern": "macOS",
+            "excerpt": "if(DEFINED ENV{MACOSX_DEPLOYMENT_TARGET})"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/custom-triplets/x64-windows-mixed.cmake",
+            "line": 5,
+            "pattern": "ios",
+            "excerpt": "# It's only needed for cross-compilation scenarios"
+          },
+          {
+            "path": "src/ale/ale_interface.cpp",
+            "line": 39,
+            "pattern": "ios",
+            "excerpt": "#include <iostream>"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ale/common/DynamicLoad.cpp",
+            "line": 19,
+            "pattern": "LoadLibrary",
+            "excerpt": "#define DynamicLoadLibrary(lib) \\"
+          },
+          {
+            "path": "src/ale/python/__init__.py",
+            "line": 24,
+            "pattern": "LoadLibrary",
+            "excerpt": "# The best approach seems to be using LoadLibraryEx with user defined search paths."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "docs/conf.py",
+            "line": 66,
+            "pattern": "bot",
+            "excerpt": "autoclass_content = \"both\""
+          },
+          {
+            "path": "docs/environments/atari_57.html",
+            "line": 495,
+            "pattern": "bot",
+            "excerpt": "<a href=\"../robotank\">"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 365,
+    "scanned_bytes": 1840010,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 384,
+    "scanned_bytes": 1935415,
+    "scan_truncated": false
+  },
+  "local_content_hash": "c65e7199a194fb5c77e8eed73602fc1baa92f6e7c3184b60e6da91a2aa167d45",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

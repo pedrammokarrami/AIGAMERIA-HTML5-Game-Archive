@@ -1,0 +1,26 @@
+name: 'Validate translation mnemonics'
+
+on:
+  push:
+    paths: ['resources/l10n/*/LC_MESSAGES/loot.po']
+  pull_request:
+    paths: ['resources/l10n/*/LC_MESSAGES/loot.po']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15.1'
+
+      - name: Run the validation script
+        run: pipx run scripts/validate_mnemonics.py

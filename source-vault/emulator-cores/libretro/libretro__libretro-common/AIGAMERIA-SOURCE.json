@@ -31,7 +31,7 @@
   "upstream_language": "C",
   "upstream_archived": false,
   "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:35:16.549Z",
+  "imported_at": "2026-12-17T23:03:23.213Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__libretro-common",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -65,8 +65,8 @@
   "catalog_notes": "Shared libretro API support library and headers used by cores and frontends.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -356,12 +356,6 @@
             "line": 1069,
             "pattern": "av_frame",
             "excerpt": "int rwav_frame_extent(const rwav_t *wav, size_t frame, size_t frames,"
-          },
-          {
-            "path": "glsym/glsym_gl.c",
-            "line": 288,
-            "pattern": "readPixels",
-            "excerpt": "SYM(ReadPixels),"
           }
         ]
       },
@@ -380,12 +374,6 @@
             "line": 101,
             "pattern": "screenshot",
             "excerpt": "* harmful: an Amiga save state screenshot drawn into a 960px box"
-          },
-          {
-            "path": "formats/png/rpng.c",
-            "line": 3769,
-            "pattern": "screenshot",
-            "excerpt": "* policy number - a 320 MiB screenshot or scan is a real file, not a"
           }
         ]
       },
@@ -404,12 +392,6 @@
             "line": 3637,
             "pattern": "ffmpeg",
             "excerpt": "* as rmp3's pull API (RMP3_DECODER_DELAY) and FFmpeg take it -"
-          },
-          {
-            "path": "formats/container/rcontainer.c",
-            "line": 137,
-            "pattern": "ffmpeg",
-            "excerpt": "/* the longest stream's length is the file's, as FFmpeg"
           }
         ]
       },
@@ -458,12 +440,6 @@
             "line": 79,
             "pattern": "mouse",
             "excerpt": "#define NSEventTypeMouseMoved NSMouseMoved"
-          },
-          {
-            "path": "include/defines/ps3_defines.h",
-            "line": 214,
-            "pattern": "keyboard",
-            "excerpt": "INPUT KEYBOARD PROTOTYPES"
           }
         ]
       },
@@ -487,12 +463,6 @@
             "line": 3617,
             "pattern": "savestate",
             "excerpt": "* the replay checkpoints and the savestate writer run on the frame's"
-          },
-          {
-            "path": "include/audio/audio_resampler.h",
-            "line": 182,
-            "pattern": "savestate",
-            "excerpt": "/* The stream's state as bytes, for a savestate: everything reset()"
           }
         ]
       },
@@ -511,12 +481,6 @@
             "line": 3617,
             "pattern": "savestate",
             "excerpt": "* the replay checkpoints and the savestate writer run on the frame's"
-          },
-          {
-            "path": "formats/7z/r7z_archive.c",
-            "line": 1611,
-            "pattern": "state_size",
-            "excerpt": "if (dist > RFILTERS_DELTA_STATE_SIZE)"
           }
         ]
       },
@@ -535,12 +499,6 @@
             "line": 138,
             "pattern": "replay",
             "excerpt": "* replay, and 0.8x on long runs of one value, where it wins. That"
-          },
-          {
-            "path": "formats/7z/r7z_lzma_stream.c",
-            "line": 696,
-            "pattern": "replay",
-            "excerpt": "* replayed into, so re-check before wrapping. */"
           }
         ]
       },
@@ -564,12 +522,6 @@
             "line": 447,
             "pattern": "breakpoint",
             "excerpt": "f->error=e; /* breakpoint for debugging */"
-          },
-          {
-            "path": "include/rthreads/rthreads.h",
-            "line": 176,
-            "pattern": "debugger",
-            "excerpt": "* Labels the calling thread for debuggers, crash dumps and system"
           }
         ]
       },
@@ -588,12 +540,6 @@
             "line": 32,
             "pattern": "netplay",
             "excerpt": "*      bit-identical everywhere, which matters for netplay / rewind."
-          },
-          {
-            "path": "formats/audio_transfer.c",
-            "line": 4117,
-            "pattern": "rollback",
-            "excerpt": "/* Complete independent frames need neither carry nor a rollback copy. */"
           }
         ]
       },
@@ -612,12 +558,6 @@
             "line": 181,
             "pattern": "EMSCRIPTEN",
             "excerpt": "#ifdef __EMSCRIPTEN__"
-          },
-          {
-            "path": "file/file_path_io.c",
-            "line": 72,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "|| defined(__EMSCRIPTEN__) || (defined(__FreeBSD__) && !defined(ORBIS))"
           }
         ]
       },
@@ -636,12 +576,6 @@
             "line": 66,
             "pattern": "android",
             "excerpt": "/* Binding is a privileged operation under the SELinux policy Android"
-          },
-          {
-            "path": "crypto/crypto.c",
-            "line": 63,
-            "pattern": "android",
-            "excerpt": "* same instructions in AArch32 (Android's armeabi-v7a among others)."
           }
         ]
       },
@@ -657,12 +591,6 @@
           },
           {
             "path": "audio/conversion/float_to_s32.c",
-            "line": 22,
-            "pattern": "MSVC",
-            "excerpt": "/* retro_environment.h spells MSVC's SSE/SSE2 targets as __SSE__/__SSE2__,"
-          },
-          {
-            "path": "audio/conversion/s16_to_float.c",
             "line": 22,
             "pattern": "MSVC",
             "excerpt": "/* retro_environment.h spells MSVC's SSE/SSE2 targets as __SSE__/__SSE2__,"
@@ -684,12 +612,6 @@
             "line": 82,
             "pattern": "__linux__",
             "excerpt": "#if defined(__linux__) && defined(__ELF__)"
-          },
-          {
-            "path": "audio/resampler/drivers/sinc_resampler_neon.S",
-            "line": 135,
-            "pattern": "__linux__",
-            "excerpt": "#if defined(__linux__) && defined(__ELF__)"
           }
         ]
       },
@@ -708,12 +630,6 @@
             "line": 64,
             "pattern": "__APPLE__",
             "excerpt": "#if defined(__APPLE__)"
-          },
-          {
-            "path": "compat/compat_strl.c",
-            "line": 32,
-            "pattern": "__APPLE__",
-            "excerpt": "#if !(defined(__MACH__) && defined(__APPLE__))"
           }
         ]
       },
@@ -732,12 +648,6 @@
             "line": 76,
             "pattern": "ios",
             "excerpt": "* macOS 12 / iOS 15 SDKs.  When the deployment target predates that, the new"
-          },
-          {
-            "path": "compat/compat_ifaddrs.c",
-            "line": 45,
-            "pattern": "ios",
-            "excerpt": "#include <linux/sockios.h>"
           }
         ]
       },
@@ -756,12 +666,6 @@
             "line": 71,
             "pattern": "plugin",
             "excerpt": "#include <IOKit/IOCFPlugIn.h>"
-          },
-          {
-            "path": "crypto/kdf.c",
-            "line": 482,
-            "pattern": "LoadLibrary",
-            "excerpt": "advapi = LoadLibraryA(\"advapi32.dll\");"
           }
         ]
       },
@@ -778,12 +682,6 @@
           {
             "path": "include/vulkan/vulkan_symbol_wrapper.h",
             "line": 792,
-            "pattern": "headless",
-            "excerpt": "#ifdef VK_EXT_headless_surface"
-          },
-          {
-            "path": "vulkan/vulkan_symbol_wrapper.c",
-            "line": 426,
             "pattern": "headless",
             "excerpt": "#ifdef VK_EXT_headless_surface"
           }
@@ -804,12 +702,6 @@
             "line": 85,
             "pattern": "bot",
             "excerpt": "ifeq ($(BUILDBOT),1)"
-          },
-          {
-            "path": "audio/dsp_filters/bitcrusher.c",
-            "line": 176,
-            "pattern": "bot",
-            "excerpt": "/* NaN compares false both ways, so test for the good range. */"
           }
         ]
       }
@@ -833,6 +725,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "367fa70a0f4894fddcab583680692406a9e2161292b66f80227eee18051ac195",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

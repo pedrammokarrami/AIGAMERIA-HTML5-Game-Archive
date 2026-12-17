@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "harbourmasters-shipwright",
+  "title": "Ship of Harkinian (Shipwright)",
+  "category": "game-ports",
+  "subcategory": "pc-ports",
+  "kind": "game_source_port",
+  "platforms": [
+    "PC",
+    "Linux",
+    "Windows",
+    "macOS",
+    "Nintendo Switch"
+  ],
+  "execution_targets": [
+    "Native"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/HarbourMasters/Shipwright",
+  "repository_owner": "HarbourMasters",
+  "repository_name": "Shipwright",
+  "repository_full_name": "HarbourMasters/Shipwright",
+  "original_repository_input": "HarbourMasters/Shipwright",
+  "upstream_default_branch": "develop",
+  "upstream_commit_sha": "bc1cc0405ed10f12967b0753403eeb1a66d1ddbf",
+  "upstream_commit_url": "https://github.com/HarbourMasters/Shipwright/commit/bc1cc0405ed10f12967b0753403eeb1a66d1ddbf",
+  "upstream_version": "develop@bc1cc0405ed1",
+  "upstream_description": null,
+  "upstream_stars": 6256,
+  "upstream_forks": 1060,
+  "upstream_pushed_at": "2026-12-13T07:41:47Z",
+  "upstream_size_kb": 128230,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T22:58:10.724Z",
+  "local_directory": "source-vault/game-ports/pc-ports/HarbourMasters__Shipwright",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "soh/soh/Enhancements/randomizer/3drando/LICENSE.md"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Ocarina of Time PC port. Requires user-supplied ROM for extraction. Upstream submodules are not fetched to keep the snapshot bounded.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 24684,
+    "directory_count": 1346,
+    "total_bytes": 126688656,
+    "source_file_count": 3203,
+    "source_bytes": 32996021,
+    "license_files": [
+      "soh/soh/Enhancements/randomizer/3drando/LICENSE.md"
+    ],
+    "readme_files": [
+      "README.md",
+      "linux-build-deps/README.md",
+      "roms/README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "soh/CMakeLists.txt"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/pull_request_template.md",
+      "AGENTS.md",
+      "ASSETS-LICENSE.md",
+      "CREDITS.md",
+      "README.md",
+      "docs/BUILDING.md",
+      "docs/CODE_GUIDELINES.md",
+      "docs/CONTRIBUTION_BASICS.md",
+      "docs/CREDITS.md",
+      "docs/CUSTOM_MUSIC.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/clang-format.yml",
+      ".github/workflows/generate-builds.yml",
+      ".github/workflows/lint-json.yml",
+      ".github/workflows/pr-artifacts.yml",
+      ".github/workflows/test-builds-on-distros.yml",
+      ".github/workflows/whitespace.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "libultraship",
+      "torch"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 943,
+      ".json": 28,
+      ".yml": 20364,
+      ".md": 17,
+      ".yaml": 1,
+      ".cmake": 16,
+      ".txt": 9,
+      ".png": 76,
+      ".nix": 1,
+      ".ps1": 1,
+      ".sh": 7,
+      ".desktop": 1,
+      ".rc": 1,
+      ".ico": 1,
+      ".manifest": 1,
+      ".h": 1850,
+      ".otf": 1,
+      ".ttf": 4,
+      ".rgba16": 23,
+      ".xml": 2,
+      ".blend": 5,
+      ".cpp": 492,
+      ".py": 1,
+      ".jpg": 1,
+      ".inc": 3,
+      ".in": 3,
+      ".c": 816,
+      ".hpp": 14,
+      ".mm": 1,
+      ".cs": 1
+    },
+    "top_level_entries": [
+      ".devcontainer",
+      ".editorconfig",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      ".pre-commit-config.yaml",
+      ".vscode",
+      "AGENTS.md",
+      "ASSETS-LICENSE.md",
+      "CMake",
+      "CMakeLists.txt",
+      "CREDITS.md",
+      "Dockerfile",
+      "README.md",
+      "docs",
+      "libultraship",
+      "linux-build-deps",
+      "roms",
+      "run-clang-format.ps1",
+      "run-clang-format.sh",
+      "scripts",
+      "soh",
+      "torch"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "libultraship",
+      "torch"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "fetch_submodules=false in catalog",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 73,
+    "present_count": 16,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/src/overlays/actors/ovl_Demo_Effect/z_demo_effect.c",
+            "line": 1365,
+            "pattern": "screenshot",
+            "excerpt": "* This effect can be seen in prerelease screenshots."
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/CMakeLists.txt",
+            "line": 757,
+            "pattern": "SDL_GameController",
+            "excerpt": "execute_process(COMMAND ${CURL} -sSfL https://raw.githubusercontent.com/mdqinc/SDL_GameControllerDB/master/gamecontrollerdb.txt -o ${CMAKE_BINARY_DIR}/gamecontrollerdb.txt OUTPUT_VARIABLE RESULT)"
+          },
+          {
+            "path": "soh/soh/Enhancements/controls/Mapper.cpp",
+            "line": 88,
+            "pattern": "SDL_GameController",
+            "excerpt": "SDL_GameControllerAxis axis;"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/assets/overlays/ovl_En_Ganon_Organ/ovl_En_Ganon_Organ.h",
+            "line": 33,
+            "pattern": "keyboard",
+            "excerpt": "#define dsRoomOrganKeyboardTex \"__OTR__overlays/ovl_En_Ganon_Organ/sRoomOrganKeyboardTex\""
+          },
+          {
+            "path": "soh/include/z64.h",
+            "line": 1540,
+            "pattern": "keyboard",
+            "excerpt": "/* 0x1C9EC */ Vtx* keyboardVtx;"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/soh/Enhancements/debugconsole.cpp",
+            "line": 7,
+            "pattern": "savestate",
+            "excerpt": "#include \"savestates.h\""
+          },
+          {
+            "path": "soh/soh/Enhancements/savestate_serialize.h",
+            "line": 10,
+            "pattern": "savestate",
+            "excerpt": "typedef enum SaveStateMode {"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/soh/Enhancements/debugconsole.cpp",
+            "line": 1515,
+            "pattern": "save_state",
+            "excerpt": "CMD_REGISTER(\"save_state\", { SaveStateHandler, \"Save a state.\" });"
+          },
+          {
+            "path": "soh/soh/Enhancements/savestate_serialize.h",
+            "line": 10,
+            "pattern": "savestate",
+            "excerpt": "typedef enum SaveStateMode {"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/include/sfx.h",
+            "line": 1277,
+            "pattern": "movie",
+            "excerpt": "#define NA_SE_OC_HINT_MOVIE 0x5807"
+          },
+          {
+            "path": "soh/soh/Enhancements/audio/AudioEditor.cpp",
+            "line": 103,
+            "pattern": "replay",
+            "excerpt": "// Grabs the current BGM sequence ID and replays it"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/lus-cvars.cmake",
+            "line": 11,
+            "pattern": "debugger",
+            "excerpt": "set(CVAR_GFX_DEBUGGER_WINDOW_OPEN \"${CVAR_PREFIX_WINDOW}.GfxDebugger\" CACHE STRING \"\")"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 180,
+            "pattern": "debugger",
+            "excerpt": "# Enable the Gfx debugger in LUS, which fetches its own libgfxd"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/include/sfx.h",
+            "line": 460,
+            "pattern": "coop",
+            "excerpt": "#define NA_SE_IT_SCOOP_UP_WATER 0x2868"
+          },
+          {
+            "path": "soh/soh/Enhancements/ExtraModes/IvanCoop.cpp",
+            "line": 14,
+            "pattern": "coop",
+            "excerpt": "#define CVAR_NAME CVAR_ENHANCEMENT(\"IvanCoopModeEnabled\")"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/soh/Extractor/portable-file-dialogs.h",
+            "line": 28,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#elif __EMSCRIPTEN__"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": false,
+        "evidence": []
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/DefaultCXX.cmake",
+            "line": 3,
+            "pattern": "WIN32",
+            "excerpt": "set_config_specific_property(\"OUTPUT_DIRECTORY\" \"${CMAKE_SOURCE_DIR}$<$<NOT:$<STREQUAL:${CMAKE_VS_PLATFORM_NAME},Win32>>:/${CMAKE_VS_PLATFORM_NAME}>/${PROPS_CONFIG}\")"
+          },
+          {
+            "path": "CMake/FindOgg.cmake",
+            "line": 24,
+            "pattern": "MSVC",
+            "excerpt": "# MSVC built ogg may be named ogg_static."
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".devcontainer/Dockerfile",
+            "line": 67,
+            "pattern": "linux",
+            "excerpt": "cp -av /usr/local/lib/libSDL* /lib/x86_64-linux-gnu/"
+          },
+          {
+            "path": "CMake/Packaging.cmake",
+            "line": 28,
+            "pattern": "linux",
+            "excerpt": "if (CMAKE_SYSTEM_NAME STREQUAL \"Linux\")"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/Packaging-2.cmake",
+            "line": 25,
+            "pattern": "macOS",
+            "excerpt": "set(CPACK_BUNDLE_PLIST \"macosx/Info.plist\")"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 397,
+            "pattern": "macOS",
+            "excerpt": "COMMAND ${ImageMagick_convert_EXECUTABLE} ${CMAKE_SOURCE_DIR}/soh/macosx/sohIcon.png -resize 512x512 ${CMAKE_BINARY_DIR}/sohIcon.png"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/CMakeLists.txt",
+            "line": 252,
+            "pattern": "Xcode",
+            "excerpt": "XCODE_ATTRIBUTE_CLANG_ENABLE_OBJC_ARC YES"
+          },
+          {
+            "path": "soh/assets/tools/soh-o2r-packer/PngTexture.cpp",
+            "line": 139,
+            "pattern": "ios",
+            "excerpt": "std::ofstream out(dest, std::ios::binary);"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/soh/Enhancements/speechsynthesizer/ESpeakSpeechSynthesizer.cpp",
+            "line": 11,
+            "pattern": "dlopen",
+            "excerpt": "void* espeak = dlopen(\"libespeak-ng.so\", RTLD_LAZY | RTLD_LOCAL);"
+          },
+          {
+            "path": "soh/soh/Extractor/portable-file-dialogs.h",
+            "line": 208,
+            "pattern": "LoadLibrary",
+            "excerpt": "// Helper class around LoadLibraryA() and GetProcAddress() with some safety"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "soh/soh/SohGui/MenuTypes.h",
+            "line": 9,
+            "pattern": "no_window",
+            "excerpt": "DISABLE_FOR_NO_WINDOWED_FULLSCREEN,"
+          },
+          {
+            "path": "soh/soh/SohGui/SohMenu.cpp",
+            "line": 113,
+            "pattern": "no_window",
+            "excerpt": "{ DISABLE_FOR_NO_WINDOWED_FULLSCREEN,"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/Utils.cmake",
+            "line": 151,
+            "pattern": "bot",
+            "excerpt": "message(FATAL_ERROR  \"Wrong syntax. A TARGET and OUTPUT can not both be specified.\")"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 311,
+            "pattern": "bot",
+            "excerpt": "# archive (oot.o2r or oot-mq.o2r) from its hash, so a vanilla and a master quest rom produce both"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 3203,
+    "scanned_bytes": 30355578,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 8000,
+    "scanned_bytes": 26207058,
+    "scan_truncated": true
+  },
+  "local_content_hash": "9c4f8a97c2b40267401fe4b91d01a3cc6843324fe020a4b56d2bc9f053aaeb40",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}
