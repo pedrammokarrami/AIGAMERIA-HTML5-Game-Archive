@@ -1,7 +1,7 @@
 {
   "checked_at": "2026-12-17",
-  "checked_at_iso": "2026-12-17T15:55:03.437Z",
-  "games_checked": 1338,
+  "checked_at_iso": "2026-12-17T18:24:03.366Z",
+  "games_checked": 1344,
   "summary": {
     "duplicate_game_candidates": 0,
     "near_duplicate_game_candidates": 6,
@@ -9,8 +9,8 @@
     "shared_launcher_exceptions": 1,
     "shared_infrastructure_source_urls": 6,
     "duplicate_game_records_removed": 0,
-    "duplicate_web_port_records_consolidated_under_one_game": 5,
-    "multi_port_games": 5
+    "duplicate_web_port_records_consolidated_under_one_game": 8,
+    "multi_port_games": 8
   },
   "duplicate_game_candidates": [],
   "near_duplicate_candidates": [
@@ -236,6 +236,44 @@
   ],
   "multi_port_games": [
     {
+      "id": "2048",
+      "title": "2048",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official web build",
+          "url": "https://play2048.co/",
+          "verification_status": "UNVERIFIED"
+        },
+        {
+          "port_index": 1,
+          "name": "w4-2048 (WASM-4 port)",
+          "url": "https://peter.tilde.team/games/w4-2048/",
+          "verification_status": "NEEDS_COMPATIBILITY_TEST"
+        }
+      ]
+    },
+    {
+      "id": "floppy-bird",
+      "title": "Floppy Bird",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Project web build",
+          "url": "https://nebezb.com/floppybird/",
+          "verification_status": "UNAVAILABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "GitHub Pages build",
+          "url": "https://nebez.github.io/floppybird/",
+          "verification_status": "NEEDS_COMPATIBILITY_TEST"
+        }
+      ]
+    },
+    {
       "id": "doom",
       "title": "Doom",
       "web_port_count": 2,
@@ -308,6 +346,25 @@
           "name": "Vheissu Three.js reconstruction",
           "url": "https://vheissu.github.io/hit-and-run-web/",
           "verification_status": "NEEDS_ASSETS"
+        }
+      ]
+    },
+    {
+      "id": "pac-man",
+      "title": "Pac-Man",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "mumuy/pacman HTML5",
+          "url": "https://passer-by.com/pacman/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Pacman Canvas (platzhersh)",
+          "url": "https://pacman.platzh1rsch.ch/",
+          "verification_status": "NEEDS_COMPATIBILITY_TEST"
         }
       ]
     },
