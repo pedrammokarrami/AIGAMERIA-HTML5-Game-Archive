@@ -16,11 +16,13 @@ const runMeta = {
   github_actor: process.env.GITHUB_ACTOR || null
 };
 
-const [{ games }, { probes }, platformsData, sourcesData] = await Promise.all([
+const [{ games }, { probes }, platformsData, sourcesData, emulatorsData, coresData] = await Promise.all([
   readJson('catalog/games.json'),
   readJson('validation/probes.json'),
   readJson('catalog/platforms.json'),
-  readJson('catalog/sources.json')
+  readJson('catalog/sources.json'),
+  readJson('catalog/emulators.json'),
+  readJson('catalog/cores.json')
 ]);
 
 let resultsFile = null;
@@ -122,10 +124,20 @@ for (const probe of probes) {
 
 await writeJson('catalog/games.json', { schema_version: '1.0.0', description: 'Canonical game records. One record is one game; alternate console releases live in platform_releases and alternate browser implementations live in web_ports. Unknown facts are null. verification_status is overwritten only from real Playwright test results; see validation/probes.json and validation/reports/.', games });
 
-const metrics = computeMetrics({ games, platforms: platformsData.platforms, sources: sourcesData.sources });
+const metrics = computeMetrics({ games, platforms: platformsData.platforms, sources: sourcesData.sources, emulators: emulatorsData.emulators, cores: coresData.cores });
 const passed = testEntries.filter((entry) => entry.test_status === 'passed').length;
 const failed = testEntries.filter((entry) => entry.test_status !== 'passed' && entry.test_status !== 'missing').length;
 const missing = testEntries.filter((entry) => entry.test_status === 'missing').length;
+
+const probeTitles = new Set(probes.map((probe) => `${probe.game_id}::${probe.port_index}`));
+const additionalTests = [...specByTitle.entries()]
+  .filter(([title]) => !probeTitles.has(title))
+  .map(([title, spec]) => {
+    const outcome = getOutcome(spec);
+    return { title, test_status: outcome?.test_status ?? 'unknown', duration_ms: outcome?.duration_ms ?? null, error: outcome?.error ?? null };
+  });
+const additionalPassed = additionalTests.filter((test) => test.test_status === 'passed').length;
+const additionalFailed = additionalTests.filter((test) => test.test_status !== 'passed' && test.test_status !== 'missing').length;
 
 const summary = {
   schema_version: '1.0.0',
@@ -137,13 +149,27 @@ const summary = {
     probes: probes.length,
     passed,
     failed,
-    missing
+    missing,
+    additional_playwright_tests: additionalTests.length,
+    additional_passed: additionalPassed,
+    additional_failed: additionalFailed,
+    all_playwright_tests: probes.length + additionalTests.length,
+    all_playwright_passed: passed + additionalPassed,
+    all_playwright_failed: failed + additionalFailed + missing
   },
+  additional_tests: additionalTests,
   status_updates: updates,
   catalog_after_run: {
     games_total: metrics.games.total,
     games_with_playable_web_port: metrics.games.with_playable_web_port,
     games_with_partial_web_port_only: metrics.games.with_partial_web_port_only,
+    games_by_execution_status: metrics.games.by_execution_status,
+    games_by_graphics_type: metrics.games.by_graphics_type,
+    games_requiring_user_files: metrics.games.requiring_user_files,
+    external_only_games: metrics.games.external_only,
+    research_only_games: metrics.games.research_only,
+    games_with_emulator_route: metrics.games.with_emulator_route,
+    tested_games: metrics.games.tested,
     web_ports_total: metrics.web_ports.total,
     web_ports_by_status: metrics.web_ports.by_status,
     platforms_with_playable_browser_game: metrics.platforms.with_playable_browser_game,
@@ -151,7 +177,9 @@ const summary = {
     sources_reviewed: metrics.sources.reviewed,
     sources_with_clear_license: metrics.sources.clear_license,
     games_with_open_license: metrics.games.open_license,
-    games_with_partial_open_license: metrics.games.partial_open_license
+    games_with_partial_open_license: metrics.games.partial_open_license,
+    emulators: metrics.emulators,
+    cores: metrics.cores
   },
   tests: testEntries
 };
@@ -167,10 +195,16 @@ const lines = [
   `- Branch/ref: ${runMeta.github_ref_name ?? 'local'}`,
   `- Playwright report: \`validation/reports/playwright-results.json\``,
   `- Probes: ${probes.length} total, ${passed} passed, ${failed} failed, ${missing} missing`,
+  `- Additional Playwright tests (for example BYO local import): ${additionalTests.length} total, ${additionalPassed} passed, ${additionalFailed} failed`,
+  `- All Playwright tests: ${probes.length + additionalTests.length} total, ${passed + additionalPassed} passed, ${failed + additionalFailed + missing} failed/missing`,
   '',
   '| Game | Port | Test | Verification | Duration (ms) | URL |',
   '|---|---:|---|---|---:|---|',
   ...testEntries.map((entry) => `| ${entry.game_id} | ${entry.port_index} | ${entry.test_status} | ${entry.verification_status_after ?? 'n/a'} | ${entry.duration_ms ?? ''} | ${entry.url} |`),
+  '',
+  '## Additional Playwright tests',
+  '',
+  ...(additionalTests.length === 0 ? ['None.'] : additionalTests.map((test) => `- ${test.title} — ${test.test_status} (${test.duration_ms ?? 'n/a'} ms)${test.error ? `: ${test.error}` : ''}`)),
   '',
   '## Catalog counts after this run',
   '',

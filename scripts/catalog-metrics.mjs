@@ -1,33 +1,49 @@
 export const VERIFICATION_STATUSES = [
   'PLAYABLE',
   'PARTIALLY_PLAYABLE',
+  'NEEDS_USER_ASSETS',
   'EXTERNAL_ONLY',
-  'NEEDS_ASSETS',
+  'NEEDS_COMPATIBILITY_TEST',
   'BROKEN',
   'UNVERIFIED',
-  'UNAVAILABLE'
+  'UNAVAILABLE',
+  'RESEARCH_ONLY',
+  'NEEDS_ASSETS'
 ];
 
-export const LEGAL_STATUSES = ['OPEN_LICENSE', 'PARTIAL_OPEN_LICENSE', 'UNVERIFIED'];
+export const EXECUTION_STATUSES = [
+  'PLAYABLE',
+  'PARTIALLY_PLAYABLE',
+  'NEEDS_USER_ASSETS',
+  'EXTERNAL_ONLY',
+  'NEEDS_COMPATIBILITY_TEST',
+  'BROKEN',
+  'UNAVAILABLE',
+  'RESEARCH_ONLY'
+];
 
+export const GRAPHICS_TYPES = ['2D', '3D', '2D/3D', 'unknown'];
+export const LEGAL_STATUSES = ['OPEN_LICENSE', 'PARTIAL_OPEN_LICENSE', 'UNVERIFIED'];
 export const launchMethods = ['external', 'iframe', 'internal'];
 export const browserTracks = ['browser_candidate', 'research_only', 'unsupported_research'];
 
-const PRIORITY = ['PLAYABLE', 'PARTIALLY_PLAYABLE', 'NEEDS_ASSETS', 'EXTERNAL_ONLY', 'UNVERIFIED', 'UNAVAILABLE', 'BROKEN'];
+const PRIORITY = ['PLAYABLE', 'PARTIALLY_PLAYABLE', 'NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'EXTERNAL_ONLY', 'NEEDS_COMPATIBILITY_TEST', 'UNVERIFIED', 'BROKEN', 'UNAVAILABLE', 'RESEARCH_ONLY'];
 
 function increment(object, key) {
   const name = key === null || key === undefined ? 'null' : String(key);
   object[name] = (object[name] || 0) + 1;
 }
 
-export function computeMetrics({ games, platforms, sources }) {
+export function computeMetrics({ games, platforms, sources, emulators = [], cores = [] }) {
   const platformIds = new Set(platforms.map((platform) => platform.id));
   const statusCounts = Object.fromEntries(VERIFICATION_STATUSES.map((status) => [status, 0]));
   const gameBestStatusCounts = Object.fromEntries(VERIFICATION_STATUSES.map((status) => [status, 0]));
+  const executionStatusCounts = Object.fromEntries(EXECUTION_STATUSES.map((status) => [status, 0]));
+  const graphicsTypeCounts = Object.fromEntries(GRAPHICS_TYPES.map((type) => [type, 0]));
   const legalStatusCounts = {};
   const genreCounts = {};
   const yearCounts = {};
-  const familyCounts = {};
+  const familyGameLinks = {};
   const platformStats = {};
 
   for (const platform of platforms) {
@@ -35,6 +51,8 @@ export function computeMetrics({ games, platforms, sources }) {
       id: platform.id,
       name: platform.name,
       family: platform.family,
+      manufacturer: platform.manufacturer,
+      generation: platform.generation,
       release_year: platform.release_year,
       browser_track: platform.browser_track,
       game_count: 0,
@@ -42,7 +60,11 @@ export function computeMetrics({ games, platforms, sources }) {
       browser_playable_games: 0,
       browser_playable_web_ports: 0,
       browser_partial_games: 0,
-      browser_partial_web_ports: 0
+      browser_partial_web_ports: 0,
+      needs_user_assets_games: 0,
+      external_only_games: 0,
+      research_only_games: 0,
+      execution_status: Object.fromEntries(EXECUTION_STATUSES.map((status) => [status, 0]))
     };
   }
 
@@ -50,13 +72,25 @@ export function computeMetrics({ games, platforms, sources }) {
   let playableWebPorts = 0;
   let partialWebPorts = 0;
   let externalOnlyWebPorts = 0;
-  let needsAssetsWebPorts = 0;
+  let needsUserAssetWebPorts = 0;
+  let needsCompatibilityWebPorts = 0;
+  let researchOnlyWebPorts = 0;
   let unverifiedWebPorts = 0;
+  let brokenWebPorts = 0;
+  let unavailableWebPorts = 0;
+  let integratedBrowserPorts = 0;
+  let testedWebPorts = 0;
+  let emulatorRoutePorts = 0;
   let gamesWithPlayablePort = 0;
   let gamesWithPartialPort = 0;
   let gamesWithOpenLicense = 0;
   let gamesWithPartialOpenLicense = 0;
   let gamesWithUnverifiedLegal = 0;
+  let gamesRequiringUserFiles = 0;
+  let externalOnlyGames = 0;
+  let researchOnlyGames = 0;
+  let testedGames = 0;
+  let gamesWithEmulatorRoute = 0;
 
   for (const game of games) {
     increment(legalStatusCounts, game.legal_status);
@@ -64,6 +98,8 @@ export function computeMetrics({ games, platforms, sources }) {
     if (game.legal_status === 'PARTIAL_OPEN_LICENSE') gamesWithPartialOpenLicense += 1;
     if (game.legal_status === 'UNVERIFIED') gamesWithUnverifiedLegal += 1;
     increment(yearCounts, game.original_release_year);
+    increment(graphicsTypeCounts, game.graphics_type ?? 'unknown');
+    increment(executionStatusCounts, game.execution_status ?? 'RESEARCH_ONLY');
     for (const genre of game.genre) increment(genreCounts, genre);
 
     const relatedPlatforms = new Set([
@@ -75,24 +111,45 @@ export function computeMetrics({ games, platforms, sources }) {
       const stats = platformStats[platformId];
       if (!stats) continue;
       stats.game_count += 1;
-      increment(familyCounts, platforms.find((platform) => platform.id === platformId)?.family ?? 'Unknown');
+      const platform = platforms.find((item) => item.id === platformId);
+      increment(familyGameLinks, platform?.family ?? 'Unknown');
+      increment(stats.execution_status, game.execution_status ?? 'RESEARCH_ONLY');
     }
 
     const portStatuses = game.web_ports.map((port) => port.verification_status);
-    for (const status of portStatuses) {
+    for (const port of game.web_ports) {
+      const status = port.verification_status;
       statusCounts[status] = (statusCounts[status] || 0) + 1;
       webPortCount += 1;
       if (status === 'PLAYABLE') playableWebPorts += 1;
       if (status === 'PARTIALLY_PLAYABLE') partialWebPorts += 1;
       if (status === 'EXTERNAL_ONLY') externalOnlyWebPorts += 1;
-      if (status === 'NEEDS_ASSETS') needsAssetsWebPorts += 1;
+      if (status === 'NEEDS_USER_ASSETS' || status === 'NEEDS_ASSETS') needsUserAssetWebPorts += 1;
+      if (status === 'NEEDS_COMPATIBILITY_TEST') needsCompatibilityWebPorts += 1;
+      if (status === 'RESEARCH_ONLY') researchOnlyWebPorts += 1;
       if (status === 'UNVERIFIED') unverifiedWebPorts += 1;
+      if (status === 'BROKEN') brokenWebPorts += 1;
+      if (status === 'UNAVAILABLE') unavailableWebPorts += 1;
+      if (port.launch_url && !['EXTERNAL_ONLY', 'RESEARCH_ONLY'].includes(status)) integratedBrowserPorts += 1;
+      if (port.last_verified) testedWebPorts += 1;
+      if (port.emulator_id) emulatorRoutePorts += 1;
     }
 
     const hasPlayable = portStatuses.includes('PLAYABLE');
     const hasPartial = portStatuses.includes('PARTIALLY_PLAYABLE');
+    const hasUserAssets = portStatuses.some((status) => ['NEEDS_USER_ASSETS', 'NEEDS_ASSETS'].includes(status)) || game.execution_status === 'NEEDS_USER_ASSETS';
+    const hasExternalOnly = game.execution_status === 'EXTERNAL_ONLY' || (portStatuses.includes('EXTERNAL_ONLY') && !hasPlayable && !hasPartial && !hasUserAssets);
+    const hasResearchOnly = game.execution_status === 'RESEARCH_ONLY';
+    const hasEmulatorRoute = game.web_ports.some((port) => Boolean(port.emulator_id));
+    const hasTested = game.web_ports.some((port) => Boolean(port.last_verified));
+
     if (hasPlayable) gamesWithPlayablePort += 1;
     if (hasPartial && !hasPlayable) gamesWithPartialPort += 1;
+    if (hasUserAssets) gamesRequiringUserFiles += 1;
+    if (hasExternalOnly) externalOnlyGames += 1;
+    if (hasResearchOnly) researchOnlyGames += 1;
+    if (hasTested) testedGames += 1;
+    if (hasEmulatorRoute) gamesWithEmulatorRoute += 1;
 
     const best = PRIORITY.find((status) => portStatuses.includes(status)) ?? 'UNVERIFIED';
     gameBestStatusCounts[best] = (gameBestStatusCounts[best] || 0) + 1;
@@ -107,16 +164,32 @@ export function computeMetrics({ games, platforms, sources }) {
       stats.browser_partial_web_ports += partialCount;
       if (playableCount > 0) stats.browser_playable_games += 1;
       if (partialCount > 0) stats.browser_partial_games += 1;
+      if (hasUserAssets) stats.needs_user_assets_games += 1;
+      if (hasExternalOnly) stats.external_only_games += 1;
+      if (hasResearchOnly) stats.research_only_games += 1;
     }
   }
 
   const platformsWithAnyGame = Object.values(platformStats).filter((stats) => stats.game_count > 0).length;
   const platformsWithPlayableGame = Object.values(platformStats).filter((stats) => stats.browser_playable_games > 0).length;
   const platformsWithTestedGame = Object.values(platformStats).filter((stats) => stats.browser_playable_games + stats.browser_partial_games > 0).length;
+  const platformsWithUserAssetRoute = Object.values(platformStats).filter((stats) => stats.needs_user_assets_games > 0).length;
   const platformsByFamily = {};
-  for (const platform of platforms) {
-    platformsByFamily[platform.family] = (platformsByFamily[platform.family] || 0) + 1;
-  }
+  for (const platform of platforms) increment(platformsByFamily, platform.family);
+
+  const emulatorLicenseCounts = { CLEAR: 0, UNCLEAR: 0 };
+  for (const emulator of emulators) increment(emulatorLicenseCounts, emulator.license_status === 'CLEAR' ? 'CLEAR' : 'UNCLEAR');
+  const coreLicenseCounts = { CLEAR: 0, UNCLEAR: 0 };
+  for (const core of cores) increment(coreLicenseCounts, core.license_status === 'CLEAR' ? 'CLEAR' : 'UNCLEAR');
+
+  const verifiedLicenseRecords = {
+    sources_clear: sources.filter((source) => source.license_status === 'CLEAR').length,
+    emulators_clear: emulatorLicenseCounts.CLEAR,
+    cores_clear: coreLicenseCounts.CLEAR,
+    games_open_license: gamesWithOpenLicense,
+    games_partial_open_license: gamesWithPartialOpenLicense
+  };
+  verifiedLicenseRecords.total = verifiedLicenseRecords.sources_clear + verifiedLicenseRecords.emulators_clear + verifiedLicenseRecords.cores_clear + verifiedLicenseRecords.games_open_license + verifiedLicenseRecords.games_partial_open_license;
 
   return {
     games: {
@@ -125,10 +198,18 @@ export function computeMetrics({ games, platforms, sources }) {
       with_playable_web_port: gamesWithPlayablePort,
       with_partial_web_port_only: gamesWithPartialPort,
       by_best_status: gameBestStatusCounts,
+      by_execution_status: executionStatusCounts,
+      by_graphics_type: graphicsTypeCounts,
       by_legal_status: legalStatusCounts,
       open_license: gamesWithOpenLicense,
       partial_open_license: gamesWithPartialOpenLicense,
       unverified_legal: gamesWithUnverifiedLegal,
+      requiring_user_files: gamesRequiringUserFiles,
+      external_only: externalOnlyGames,
+      research_only: researchOnlyGames,
+      needs_compatibility_test: executionStatusCounts.NEEDS_COMPATIBILITY_TEST || 0,
+      tested: testedGames,
+      with_emulator_route: gamesWithEmulatorRoute,
       multi_port_games: games.filter((game) => game.web_ports.length > 1).map((game) => ({
         id: game.id,
         title: game.title,
@@ -141,10 +222,16 @@ export function computeMetrics({ games, platforms, sources }) {
       playable: playableWebPorts,
       partially_playable: partialWebPorts,
       external_only: externalOnlyWebPorts,
-      needs_assets: needsAssetsWebPorts,
+      needs_assets: statusCounts.NEEDS_ASSETS || 0,
+      needs_user_assets: statusCounts.NEEDS_USER_ASSETS || 0,
+      needs_compatibility_test: needsCompatibilityWebPorts,
+      research_only: researchOnlyWebPorts,
       unverified: unverifiedWebPorts,
-      broken: statusCounts.BROKEN || 0,
-      unavailable: statusCounts.UNAVAILABLE || 0,
+      broken: brokenWebPorts,
+      unavailable: unavailableWebPorts,
+      integrated: integratedBrowserPorts,
+      tested: testedWebPorts,
+      emulator_routes: emulatorRoutePorts,
       by_status: statusCounts
     },
     platforms: {
@@ -152,7 +239,9 @@ export function computeMetrics({ games, platforms, sources }) {
       with_any_game: platformsWithAnyGame,
       with_playable_browser_game: platformsWithPlayableGame,
       with_playable_or_partial_browser_game: platformsWithTestedGame,
-      by_family: familyCounts,
+      with_user_asset_route: platformsWithUserAssetRoute,
+      by_family: familyGameLinks,
+      platforms_by_family: platformsByFamily,
       stats: platformStats
     },
     genres: {
@@ -165,6 +254,22 @@ export function computeMetrics({ games, platforms, sources }) {
       reviewed: sources.filter((source) => Boolean(source.reviewed_at)).length,
       clear_license: sources.filter((source) => source.license_status === 'CLEAR').length,
       unclear_license: sources.filter((source) => source.license_status !== 'CLEAR').length
+    },
+    emulators: {
+      total: emulators.length,
+      clear_license: emulatorLicenseCounts.CLEAR,
+      unclear_license: emulatorLicenseCounts.UNCLEAR,
+      browser_wasm: emulators.filter((emulator) => emulator.browser_wasm === true).length
+    },
+    cores: {
+      total: cores.length,
+      clear_license: coreLicenseCounts.CLEAR,
+      unclear_license: coreLicenseCounts.UNCLEAR,
+      browser_wasm: cores.filter((core) => core.browser_wasm === true).length,
+      no_verified_browser_route: cores.filter((core) => core.browser_wasm === false).length
+    },
+    licenses: {
+      verified_records: verifiedLicenseRecords
     }
   };
 }
