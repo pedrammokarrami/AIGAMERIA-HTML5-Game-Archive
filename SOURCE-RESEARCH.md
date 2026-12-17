@@ -27,63 +27,63 @@ Generated: 2026-12-17
 
 ## GitHub repository verification
 
-Checked **51** repository candidates; **45** found, **6** missing; **39** have a detected license and **6** do not. Search queries: 8 (8 succeeded); top search results: 20.
+Checked **51** repository candidates; **0** found, **51** missing; **0** have a detected license and **0** do not. Search queries: 8 (8 succeeded); top search results: 20.
 
 ### Repository candidates
 
 | Repository | Exists | License | Archived | Last push | Stars | Status / note |
 |---|---|---|---|---|---|---|
-| alvaro-zamorano/ps2web | yes | none | no | 2026-10-05T10:23:20Z | 1 | PlayStation 2 emulator in the browser — JIT-to-wasm recompilation, SharedArrayBuffer threads, SIMD, WebGPU rendering, OPFS persistence. 100% client-side, upstream-friendly fork of Play!. |
-| arianrhodsandlot/nostalgist | yes | MIT | no | 2026-12-03T07:04:25Z | 991 | A JavaScript library used for running emulators of retro consoles inside browsers. |
-| awesome-decomp/awesome-decomp-games | no | none | — | — | — | Not Found |
-| awesome-rebuilt/awesome-rebuilt-games | no | none | — | — | — | Not Found |
-| BinBashBanana/webretro | yes | MIT | no | 2023-03-31T14:30:20Z | 369 | RetroArch in your browser |
-| brayanspagnol/ps2-web | yes | BSD-2-Clause | no | 2026-11-24T17:39:43Z | 0 | PS2 games in the browser: 3D launcher + Play! emulator in WebAssembly |
-| caiiiycuk/js-dos | yes | none | no | 2026-11-24T14:20:34Z | 1353 | The best API for running dos programs in browser |
-| citra-emu/citra | no | none | — | — | — | Not Found |
-| CodingChar/RS1Emulator | yes | MIT | no | 2026-10-30T03:30:17Z | 0 | PlayStation 1 emulator written in Rust, compiled to WebAssembly. Runs in your browser. |
-| copy/v86 | yes | BSD-2-Clause | no | 2026-11-27T23:54:39Z | 23835 | x86 PC emulator and x86-to-wasm JIT, running in the browser |
-| dolphin-emu/dolphin | yes | NOASSERTION | no | 2026-12-14T20:16:10Z | 15982 | Dolphin is a GameCube / Wii emulator, allowing you to play games for these two platforms on PC with improvements. |
-| EmulatorJS/EmulatorJS | yes | GPL-3.0 | no | 2026-12-01T01:41:53Z | 4409 | A web-based frontend for RetroArch |
-| ethanaobrien/EmulatorJS | yes | GPL-3.0 | no | 2026-05-26T22:00:38Z | 29 | The official home of the EmulatorJS project |
-| hrydgard/ppsspp | yes | NOASSERTION | no | 2026-12-17T18:07:37Z | 15309 | A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C++. Want to contribute? Join us on Discord at https://discord.gg/5NJB6dD or just send pull requests / issues. |
-| libretro/beetle-pce-fast-libretro | yes | GPL-2.0 | no | 2026-11-27T11:15:08Z | 35 | Standalone fork of Mednafen PCE Fast to libretro |
-| libretro/beetle-saturn-libretro | yes | GPL-2.0 | no | 2026-12-17T10:41:06Z | 39 | Standalone hard fork of Mednafen Saturn to the libretro API. |
-| libretro/desmume | yes | GPL-2.0 | no | 2026-09-20T15:17:14Z | 37 | DeSmuME is a Nintendo DS emulator |
-| libretro/FBNeo | yes | NOASSERTION | no | 2026-12-17T16:39:56Z | 322 | FBNeo - We are Team FBNeo. |
-| libretro/gambatte-libretro | yes | GPL-2.0 | no | 2026-12-15T01:17:29Z | 129 | Hard fork of Gambatte to the libretro API. |
-| libretro/Genesis-Plus-GX | yes | NOASSERTION | no | 2026-11-25T10:49:05Z | 97 | An enhanced port of Genesis Plus - accurate & portable Sega 8/16 bit emulator |
-| libretro/libretro-database | yes | CC-BY-SA-4.0 | no | 2026-12-16T18:56:25Z | 1510 | Repository containing cheatcode files, content data files, etc. |
-| libretro/libretro-fceumm | yes | GPL-2.0 | no | 2026-11-22T09:27:45Z | 159 | FCEUmm libretro port. |
-| libretro/libretro-handy | yes | none | no | 2026-04-20T17:30:56Z | 16 | K. Wilkins' Atari Lynx emulator Handy (http://handy.sourceforge.net/) for libretro |
-| libretro/libretro-mgba | no | none | — | — | — | Not Found |
-| libretro/mame | yes | NOASSERTION | no | 2026-12-17T10:44:02Z | 98 | MAME - Multiple Arcade Machine Emulator |
-| libretro/melonDS | yes | GPL-3.0 | no | 2026-11-15T21:23:59Z | 47 | DS emulator, sorta |
-| libretro/mupen64plus-libretro-nx | yes | GPL-2.0 | no | 2026-11-24T13:26:50Z | 315 | Improved mupen64plus libretro core reimplementation |
-| libretro/nestopia | yes | GPL-2.0 | no | 2026-12-13T22:52:24Z | 82 | Extremely high accuracy NES/Famicom emulator brought to the libretro ecosystem |
-| libretro/pcsx_rearmed | yes | GPL-2.0 | no | 2026-12-14T00:22:35Z | 199 | ARM optimized PCSX fork |
-| libretro/picodrive | yes | NOASSERTION | no | 2026-12-16T18:50:16Z | 58 | Fast MegaDrive/MegaCD/32X emulator |
-| libretro/prosystem-libretro | yes | GPL-2.0 | no | 2026-08-22T13:45:00Z | 18 | Port of ProSystem to the libretro API. |
-| libretro/RetroArch | yes | GPL-3.0 | no | 2026-12-17T18:36:07Z | 14864 | Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. |
-| libretro/snes9x | yes | NOASSERTION | no | 2026-12-13T20:34:49Z | 62 | Snes9x - Portable Super Nintendo Entertainment System (TM) emulator |
-| libretro/stella2014-libretro | yes | none | no | 2026-09-04T12:28:37Z | 29 | Port of Stella to libretro. |
-| libretro/virtualjaguar-libretro | yes | GPL-3.0 | no | 2026-12-17T14:49:35Z | 64 | Atari Jaguar and Jaguar CD emulator for libretro/RetroArch — the actively maintained continuation of Virtual Jaguar. Embedded BIOS, save states, netplay link cable, RetroAchievements. |
-| Mpcsj/ps1-web-emulator | yes | MIT | no | 2026-10-02T22:09:08Z | 0 | Browser emulator for Playstation 1 games |
-| no7z/awesome-rebuilt-games | yes | CC-BY-4.0 | no | 2026-12-17T01:08:29Z | 6 | Curated game decompilations, recompilations, engine reimplementations and ports, with screenshots, browser links and launch instructions. |
-| nostalgist/nostalgist | no | none | — | — | — | Not Found |
-| OpenVGDB/OpenVGDB | yes | none | no | 2021-11-11T03:45:45Z | 74 | OpenVGDB |
-| PCSX2/pcsx2 | yes | GPL-3.0 | no | 2026-12-17T08:12:59Z | 16290 | PCSX2 - The Playstation 2 Emulator |
-| RobLoach/libretro-database-gametdb | yes | none | no | 2026-11-21T19:14:55Z | 2 | Builds libretro-database GameCube and Wii DATs |
-| RPCS3/rpcs3 | yes | GPL-2.0 | no | 2026-12-17T14:49:36Z | 20648 | PlayStation 3 emulator and debugger |
-| snuri00/psp-web-recomp | yes | MIT | no | 2026-10-15T09:21:04Z | 444 | PSP games in the browser, static recompilation to WebAssembly, an HLE kernel and a WebGL2 renderer |
-| SubmitGame/awesome-decomp-games | yes | CC0-1.0 | no | 2026-12-17T10:21:34Z | 3375 | Rated, auto-refreshed list of decompiled, recompiled & reverse-engineered games: decomps, static recomps, source ports, engine remakes, browser ports. |
-| TabStationToo/TabStationToo | yes | GPL-3.0 | no | 2026-11-16T17:24:14Z | 173 | TabStationToo - PS2 emulation in the browser: PCSX2 compiled to WebAssembly. |
-| ultimatejeeves/WebstationX | yes | MIT | no | 2026-10-11T15:26:00Z | 0 | A fully web based PSX/PS2 console emulator |
-| webrcade/webrcade | yes | Apache-2.0 | no | 2026-10-29T22:35:14Z | 1288 | Feed-driven gaming |
-| webretro/webretro | no | none | — | — | — | Not Found |
-| xemu-project/xemu | yes | NOASSERTION | no | 2026-12-15T23:51:53Z | 4368 | Original Xbox Emulator for Windows, macOS, and Linux (Active Development) |
-| xenia-project/xenia | yes | NOASSERTION | no | 2026-02-18T19:46:07Z | 9902 | Xbox 360 Emulator Research Project |
-| XProger/OpenLara | yes | BSD-2-Clause | no | 2026-07-26T16:56:52Z | 5178 | Classic Tomb Raider open-source engine |
+| alvaro-zamorano/ps2web | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| arianrhodsandlot/nostalgist | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| awesome-decomp/awesome-decomp-games | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| awesome-rebuilt/awesome-rebuilt-games | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| BinBashBanana/webretro | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| brayanspagnol/ps2-web | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| caiiiycuk/js-dos | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| citra-emu/citra | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| CodingChar/RS1Emulator | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| copy/v86 | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| dolphin-emu/dolphin | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| EmulatorJS/EmulatorJS | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| ethanaobrien/emulatorjs | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| hrydgard/ppsspp | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/beetle-pce-fast-libretro | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/beetle-saturn-libretro | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/desmume | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/FBNeo | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/gambatte-libretro | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/Genesis-Plus-GX | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/libretro-database | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/libretro-fceumm | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/libretro-handy | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/libretro-mgba | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/mame | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/melonDS | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/mupen64plus-libretro-nx | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/nestopia | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/pcsx_rearmed | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/picodrive | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/prosystem-libretro | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/RetroArch | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/snes9x | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/stella2014-libretro | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| libretro/virtualjaguar-libretro | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| Mpcsj/ps1-web-emulator | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| no7z/awesome-rebuilt-games | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| nostalgist/nostalgist | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| OpenVGDB/OpenVGDB | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| PCSX2/pcsx2 | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| RobLoach/libretro-database-gametdb | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| RPCS3/rpcs3 | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| snuri00/psp-web-recomp | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| SubmitGame/awesome-decomp-games | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| TabStationToo/TabStationToo | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| ultimatejeeves/WebstationX | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| webrcade/webrcade | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| webretro/webretro | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| xemu-project/xemu | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| xenia-project/xenia | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
+| XProger/OpenLara | no | none | — | — | — | API rate limit exceeded for 3.42.157.92. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.) |
 
 ### Discovery searches
 
