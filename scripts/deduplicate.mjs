@@ -100,6 +100,15 @@ for (let i = 0; i < tokenIndex.length; i += 1) {
 
 const duplicateWebPortCandidates = [];
 const sharedLauncherRecords = [];
+const sharedInfrastructureRecords = [];
+function isSharedInfrastructureUrl(url) {
+  return url === 'https://emulatorjs.org/' ||
+    url === 'https://github.com/emulatorjs/emulatorjs' ||
+    url === 'https://github.com/libretro/libretro-database' ||
+    url.startsWith('https://raw.githubusercontent.com/libretro/libretro-database/') ||
+    url === 'https://github.com/fwgs/xash3d-fwgs' ||
+    url === 'https://emulatorjs.org';
+}
 for (const [url, entries] of byLaunchUrl) {
   const gameIds = [...new Set(entries.map((entry) => entry.game_id))];
   if (gameIds.length > 1) {
@@ -123,6 +132,15 @@ for (const [url, entries] of byLaunchUrl) {
 
 for (const [url, entries] of bySourceUrl) {
   const gameIds = [...new Set(entries.map((entry) => entry.game_id))];
+  if (gameIds.length > 1 && isSharedInfrastructureUrl(url)) {
+    sharedInfrastructureRecords.push({
+      normalized_url: url,
+      games_count: gameIds.length,
+      games_sample: gameIds.sort().slice(0, 12),
+      reason: 'Shared emulator front-end or metadata-database URL; many distinct games legitimately point to it.'
+    });
+    continue;
+  }
   if (gameIds.length > 1 && !sharedLauncherExceptions.has(url)) {
     duplicateWebPortCandidates.push({
       normalized_url: url,
@@ -158,6 +176,7 @@ const report = {
     near_duplicate_game_candidates: nearDuplicateCandidates.length,
     duplicate_web_port_candidates: duplicateWebPortCandidates.length,
     shared_launcher_exceptions: sharedLauncherRecords.length,
+    shared_infrastructure_source_urls: sharedInfrastructureRecords.length,
     duplicate_game_records_removed: 0,
     duplicate_web_port_records_consolidated_under_one_game: games.reduce((sum, game) => sum + Math.max(0, game.web_ports.length - 1), 0),
     multi_port_games: multiPortGames.length
@@ -166,9 +185,11 @@ const report = {
   near_duplicate_candidates: nearDuplicateCandidates,
   duplicate_web_port_candidates: duplicateWebPortCandidates,
   shared_launcher_exceptions: sharedLauncherRecords,
+  shared_infrastructure_source_urls: sharedInfrastructureRecords,
   multi_port_games: multiPortGames,
   notes: [
     'A game with several web_ports is one entity, not a duplicate. The deduplication script verifies that alternative browser ports are stored inside one game record.',
+    'Shared emulator front-end and metadata-database URLs (EmulatorJS, libretro-database raw DAT URLs) are infrastructure, not duplicate game launch URLs.',
     'No duplicate game records were found in the final catalog; duplicate_game_records_removed is therefore 0.'
   ]
 };
