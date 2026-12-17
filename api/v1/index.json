@@ -16,13 +16,47 @@
     "cores": "api/v1/cores.json",
     "games_3d": "api/v1/3d-games.json",
     "needs_user_assets": "api/v1/needs-user-assets.json",
+    "user_file_requirements": "api/v1/user-file-requirements.json",
     "external_only": "api/v1/external-only.json",
     "ports": "api/v1/ports.json",
     "compatibility": "api/v1/compatibility.json",
+    "playability": "api/v1/playability.json",
+    "playable_with_user_files": "api/v1/playable-with-user-files.json",
+    "native_browser_games": "api/v1/native-browser-games.json",
+    "emulator_integration": "api/v1/emulator-integration.json",
+    "platform_compatibility": "api/v1/platform-compatibility.json",
+    "playwright_evidence": "api/v1/playwright-evidence.json",
     "genres": "api/v1/genres.json",
     "sources": "api/v1/sources.json",
     "search_index": "api/v1/search-index.json",
     "stats": "api/v1/stats.json"
+  },
+  "playability_classes": {
+    "PLAYABLE": "A real Playwright probe passed without requiring user-supplied game files.",
+    "PLAYABLE_WITH_USER_FILES": "A real Playwright run passed with legally supplied user files; the archive does not bundle those files.",
+    "PARTIALLY_PLAYABLE": "A real probe passed limited checks; the known limitations are stated on the web port.",
+    "NEEDS_COMPATIBILITY_TEST": "A credible port or emulator route exists, but this game has not passed a per-game Playwright test. Legacy NEEDS_USER_ASSETS, NEEDS_ASSETS, EXTERNAL_ONLY and UNVERIFIED map here.",
+    "RESEARCH_ONLY": "Research, console metadata or an experimental implementation only; no per-game browser execution route is claimed.",
+    "BROKEN": "A real Playwright probe or page attempt failed; see the port known_issues and test_report.",
+    "UNAVAILABLE": "The source or launch page is unavailable."
+  },
+  "legacy_verification_status_to_playability_class": {
+    "PLAYABLE": "PLAYABLE",
+    "PLAYABLE_WITH_USER_FILES": "PLAYABLE_WITH_USER_FILES",
+    "PARTIALLY_PLAYABLE": "PARTIALLY_PLAYABLE",
+    "NEEDS_COMPATIBILITY_TEST": "NEEDS_COMPATIBILITY_TEST",
+    "NEEDS_USER_ASSETS": "NEEDS_COMPATIBILITY_TEST",
+    "NEEDS_ASSETS": "NEEDS_COMPATIBILITY_TEST",
+    "EXTERNAL_ONLY": "NEEDS_COMPATIBILITY_TEST",
+    "UNVERIFIED": "NEEDS_COMPATIBILITY_TEST",
+    "RESEARCH_ONLY": "RESEARCH_ONLY",
+    "BROKEN": "BROKEN",
+    "UNAVAILABLE": "UNAVAILABLE"
+  },
+  "compatibility": {
+    "existing_paths_preserved": true,
+    "existing_verification_status_values_preserved": true,
+    "playability_class_added_to_games_and_web_ports": true
   },
   "filters": {
     "name": "title, aliases",
@@ -38,7 +72,7 @@
   },
   "notes": [
     "The static API is independent of any emulator. AIGAMERIA may fetch these files directly from GitHub or GitHub Pages.",
-    "Only web ports with verification_status PLAYABLE have passed an automated Playwright probe. UNVERIFIED, RESEARCH_ONLY, NEEDS_USER_ASSETS and NEEDS_COMPATIBILITY_TEST entries are not playable claims.",
-    "Existing API paths and legacy verification values (NEEDS_ASSETS, UNVERIFIED) are preserved for backward compatibility."
+    "Only web ports with verification_status PLAYABLE have passed an automated Playwright probe without user files; PARTIALLY_PLAYABLE is limited to the documented probe checks. PLAYABLE_WITH_USER_FILES requires a real test with user-supplied legal files and is exposed in its own endpoint; it is not counted as asset-free PLAYABLE.",
+    "Existing API paths and legacy verification values (NEEDS_ASSETS, UNVERIFIED, NEEDS_USER_ASSETS, EXTERNAL_ONLY) are preserved for backward compatibility. Every game and web port also carries playability_class using the current seven-value taxonomy."
   ]
 }

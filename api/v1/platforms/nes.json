@@ -25,13 +25,25 @@
       "web_port_count": 26,
       "browser_playable_games": 1,
       "browser_playable_web_ports": 1,
+      "browser_playable_with_user_files_games": 0,
+      "browser_playable_with_user_files_web_ports": 0,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0,
       "needs_user_assets_games": 25,
       "external_only_games": 0,
       "research_only_games": 0,
+      "playability_classes": {
+        "PLAYABLE": 1,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 25,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
       "execution_status": {
         "PLAYABLE": 1,
+        "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
         "NEEDS_USER_ASSETS": 25,
         "EXTERNAL_ONLY": 0,
@@ -46,7 +58,45 @@
   "browser_playable_games": [
     "battle-city"
   ],
+  "browser_playable_with_user_files_games": [],
   "browser_partial_games": [],
+  "games_by_playability_class": {
+    "PLAYABLE": [
+      "battle-city"
+    ],
+    "PLAYABLE_WITH_USER_FILES": [],
+    "PARTIALLY_PLAYABLE": [],
+    "NEEDS_COMPATIBILITY_TEST": [
+      "nes-8-bit-adv-steins-gate",
+      "nes-akumajou-special-boku-dracula-kun",
+      "nes-banana",
+      "nes-bases-loaded",
+      "nes-bionic-commando",
+      "nes-donkey-kong",
+      "nes-doraemon",
+      "nes-famicombox",
+      "nes-famicomstation",
+      "nes-family-jockey",
+      "nes-galaxian",
+      "nes-kyuukyoku-harikiri-koushien",
+      "nes-kyuukyoku-harikiri-stadium-heisei-gannen-ban",
+      "nes-kyuukyoku-harikiri-stadium-iii",
+      "nes-marble-madness",
+      "nes-metro-cross",
+      "nes-namco-prism-zone-dream-master",
+      "nes-ninja-jajamaru-the-ninja-skill-book",
+      "nes-nintendo-campus-challenge-1991",
+      "nes-popeye",
+      "nes-sd-keiji-blader",
+      "nes-sky-kid",
+      "nes-sweet-home",
+      "nes-valkyrie-no-bouken-toki-no-kagi-densetsu",
+      "zelda-ii"
+    ],
+    "RESEARCH_ONLY": [],
+    "BROKEN": [],
+    "UNAVAILABLE": []
+  },
   "games": [
     {
       "id": "nes-8-bit-adv-steins-gate",
@@ -115,7 +165,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -184,7 +235,8 @@
           "source_title": "8-BIT ADV STEINS;GATE (USA) (Nintendo Switch)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-akumajou-special-boku-dracula-kun",
@@ -253,7 +305,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -322,7 +375,8 @@
           "source_title": "Akumajou Special - Boku Dracula-kun (World) (Ja) (Castlevania Anniversary Collection)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-banana",
@@ -391,7 +445,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -460,7 +515,8 @@
           "source_title": "Banana (Japan)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-bases-loaded",
@@ -529,7 +585,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -598,7 +655,8 @@
           "source_title": "Bases Loaded (USA)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "battle-city",
@@ -658,7 +716,8 @@
           "web_port_release_year": null,
           "notes": [
             "GitHub API on 2026-12-17 reports language JavaScript and homepage https://battle-city.berrry.app."
-          ]
+          ],
+          "playability_class": "PLAYABLE"
         }
       ],
       "artwork": [],
@@ -706,7 +765,8 @@
         "Repository description calls it a reverse-engineered browser reimplementation; no repository license was detected."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
     },
     {
       "id": "nes-bionic-commando",
@@ -775,7 +835,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -844,7 +905,8 @@
           "source_title": "Bionic Commando (USA) (Capcom Classics Mini Mix)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-donkey-kong",
@@ -913,7 +975,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -982,7 +1045,8 @@
           "source_title": "Donkey Kong (Japan)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-doraemon",
@@ -1051,7 +1115,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1120,7 +1185,8 @@
           "source_title": "Doraemon (Japan) (Rev 1)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-famicombox",
@@ -1189,7 +1255,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1258,7 +1325,8 @@
           "source_title": "FamicomBox (Japan) (Menu Cart)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-famicomstation",
@@ -1327,7 +1395,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1396,7 +1465,8 @@
           "source_title": "FamicomStation (Japan) (Menu Cart)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-family-jockey",
@@ -1465,7 +1535,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1534,7 +1605,8 @@
           "source_title": "Family Jockey (Japan) (Namcot Collection)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-galaxian",
@@ -1603,7 +1675,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1672,7 +1745,8 @@
           "source_title": "Galaxian (World) (Namcot Collection, Namco Museum Archives Vol 1)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-kyuukyoku-harikiri-koushien",
@@ -1741,7 +1815,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1810,7 +1885,8 @@
           "source_title": "Kyuukyoku Harikiri Koushien (Japan)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-kyuukyoku-harikiri-stadium-heisei-gannen-ban",
@@ -1879,7 +1955,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1948,7 +2025,8 @@
           "source_title": "Kyuukyoku Harikiri Stadium - Heisei Gannen Ban (Japan)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-kyuukyoku-harikiri-stadium-iii",
@@ -2017,7 +2095,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -2086,7 +2165,8 @@
           "source_title": "Kyuukyoku Harikiri Stadium III (Japan)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-marble-madness",
@@ -2155,7 +2235,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -2224,7 +2305,8 @@
           "source_title": "Marble Madness (Europe)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-metro-cross",
@@ -2293,7 +2375,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -2362,7 +2445,8 @@
           "source_title": "Metro-Cross (Japan) (Namcot Collection)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-namco-prism-zone-dream-master",
@@ -2431,7 +2515,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -2500,7 +2585,8 @@
           "source_title": "Namco Prism Zone - Dream Master (Japan)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-ninja-jajamaru-the-ninja-skill-book",
@@ -2569,7 +2655,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -2638,7 +2725,8 @@
           "source_title": "Ninja JaJaMaru - The Ninja Skill Book (USA, Europe) (Ninja JaJaMaru Retro Collection) (Switch)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-nintendo-campus-challenge-1991",
@@ -2707,7 +2795,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -2776,7 +2865,8 @@
           "source_title": "Nintendo Campus Challenge 1991 (USA) (Competition Cart) [b]",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-popeye",
@@ -2845,7 +2935,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -2914,7 +3005,8 @@
           "source_title": "Popeye (Japan)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-sd-keiji-blader",
@@ -2983,7 +3075,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -3052,7 +3145,8 @@
           "source_title": "SD Keiji - Blader (Japan)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-sky-kid",
@@ -3121,7 +3215,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -3190,7 +3285,8 @@
           "source_title": "Sky Kid (World) (Namcot Collection, Namco Museum Archives Vol 1)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-sweet-home",
@@ -3259,7 +3355,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -3328,7 +3425,8 @@
           "source_title": "Sweet Home (Japan) [T-En by Gaijin Productions v1.00]",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "nes-valkyrie-no-bouken-toki-no-kagi-densetsu",
@@ -3397,7 +3495,8 @@
             "libretro-database NES DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Nintendo%20Entertainment%20System.dat",
             "Browser route requires the user to load their own files into the emulator."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -3466,7 +3565,8 @@
           "source_title": "Valkyrie no Bouken - Toki no Kagi Densetsu (Japan) (Namcot Collection)",
           "serial": null
         }
-      ]
+      ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "zelda-ii",
@@ -3527,7 +3627,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -3572,7 +3673,8 @@
         "Curated source marks it as needing your game files; no Playwright probe was added."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     }
   ]
 }

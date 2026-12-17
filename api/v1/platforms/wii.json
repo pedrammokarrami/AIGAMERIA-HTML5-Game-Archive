@@ -25,13 +25,25 @@
       "web_port_count": 80,
       "browser_playable_games": 0,
       "browser_playable_web_ports": 0,
+      "browser_playable_with_user_files_games": 0,
+      "browser_playable_with_user_files_web_ports": 0,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0,
       "needs_user_assets_games": 0,
       "external_only_games": 0,
       "research_only_games": 80,
+      "playability_classes": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 0,
+        "RESEARCH_ONLY": 80,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
       "execution_status": {
         "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
         "NEEDS_USER_ASSETS": 0,
         "EXTERNAL_ONLY": 0,
@@ -44,7 +56,98 @@
   },
   "count": 80,
   "browser_playable_games": [],
+  "browser_playable_with_user_files_games": [],
   "browser_partial_games": [],
+  "games_by_playability_class": {
+    "PLAYABLE": [],
+    "PLAYABLE_WITH_USER_FILES": [],
+    "PARTIALLY_PLAYABLE": [],
+    "NEEDS_COMPATIBILITY_TEST": [],
+    "RESEARCH_ONLY": [
+      "wii-007-nagusame-no-houshuu",
+      "wii-007-quantum-of-solace",
+      "wii-and-kensaku",
+      "wii-andrew-lloyd-webber-musicals-sing-and-dance",
+      "wii-backyard-sports-rookie-rush",
+      "wii-backyard-sports-sandlot-sluggers",
+      "wii-big-brain-academy-for-wii",
+      "wii-big-brain-academy-wii-degree",
+      "wii-brothers-in-arms-double-time",
+      "wii-brothers-in-arms-earned-in-blood",
+      "wii-carnival-games-minigolf",
+      "wii-cars",
+      "wii-cold-stone-creamery-scoop-it-up",
+      "wii-colin-mcrae-dirt-2",
+      "wii-dance-dance-revolution-hottest-party-2",
+      "wii-dance-dance-revolution-hottest-party-3",
+      "wii-dewy-s-adventure-suishou-dewy-no-daibouken",
+      "wii-die-drei-das-verfluchte-schloss",
+      "wii-dora-saves-the-snow-princess",
+      "wii-doubutsu-kisoutengai-nazo-no-rakuen-de-scoop-shashin-o-gekis",
+      "wii-everyone-sing",
+      "wii-excite-mou-machine",
+      "wii-fifa-soccer-13",
+      "wii-final-fantasy-crystal-chronicles-echoes-of-time",
+      "wii-germany-s-next-topmodel-2010",
+      "wii-germany-s-next-topmodel-2011",
+      "wii-guitar-hero-warriors-of-rock",
+      "wii-gummy-bears-minigolf",
+      "wii-hooked-real-motion-fishing",
+      "wii-horrid-henry-missions-of-mischief",
+      "wii-it-s-my-birthday",
+      "wii-ivy-the-kiwi",
+      "wii-just-dance-3",
+      "wii-just-dance-4",
+      "wii-kidz-sports-international-football",
+      "wii-kiki-trick",
+      "wii-let-s-paint",
+      "wii-let-s-sing",
+      "wii-madagascar-escape-2-africa",
+      "wii-madden-nfl-08",
+      "wii-marvel-ultimate-alliance",
+      "wii-max-and-the-magic-marker",
+      "wii-mlb-power-pros-2008",
+      "wii-momotarou-dentetsu-16-hokkaido-daiidou-no-maki",
+      "wii-my-fitness-coach",
+      "wii-my-fitness-coach-dance-workout",
+      "wii-nba-2k10",
+      "wii-nba-live-08",
+      "wii-nitrobike",
+      "wii-nodame-cantabile-dream-orchestra",
+      "wii-paws-and-claws-pet-vet",
+      "wii-pdc-world-championship-darts-pro-tour",
+      "wii-pokemon-battle-revolution",
+      "wii-pokepark-2-wonders-beyond",
+      "wii-rally-racer",
+      "wii-rango",
+      "wii-rock-band-country-track-pack-2",
+      "wii-rock-band-metal-track-pack",
+      "wii-scooby-doo-first-frights",
+      "wii-score-international-baja-1000-the-official-game",
+      "wii-simcity-namanui-dosi",
+      "wii-simple-2000-series-wii-vol-1-the-table-game-mahjong-igo-shou",
+      "wii-speed-zone",
+      "wii-spellbound-party",
+      "wii-super-mario-collection",
+      "wii-super-mario-galaxy",
+      "wii-tele-7-jeux-mots-croises",
+      "wii-tele-7-jeux-mots-fleches",
+      "wii-millennium-european-paintball-series-championship-paintball",
+      "wii-monkey-king-the-legend-begins",
+      "wii-tokyo-friend-park-ii-ketteiban-minna-de-chousen-taikan-attra",
+      "wii-tom-clancy-s-ghost-recon",
+      "wii-udraw-studio",
+      "wii-udraw-studio-instant-artist",
+      "wii-we-ski",
+      "wii-we-wish-you-a-merry-christmas",
+      "wii-wipeout-the-game",
+      "wii-wonder-world-amusement-park",
+      "wii-zumba-fitness-core",
+      "wii-zumba-kids"
+    ],
+    "BROKEN": [],
+    "UNAVAILABLE": []
+  },
   "games": [
     {
       "id": "wii-007-nagusame-no-houshuu",
@@ -105,7 +208,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -152,7 +256,8 @@
           "source_title": "007: Nagusame no Houshuu (Japan)",
           "serial": "RJ2JGD"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-007-quantum-of-solace",
@@ -213,7 +318,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -260,7 +366,8 @@
           "source_title": "007: Quantum of Solace (USA)",
           "serial": "RJ2E52"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-and-kensaku",
@@ -321,7 +428,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -368,7 +476,8 @@
           "source_title": "And-Kensaku (Japan)",
           "serial": "RK3J01"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-andrew-lloyd-webber-musicals-sing-and-dance",
@@ -429,7 +538,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -476,7 +586,8 @@
           "source_title": "Andrew Lloyd Webber Musicals: Sing and Dance (Europe)",
           "serial": "S3LPY1"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-backyard-sports-rookie-rush",
@@ -537,7 +648,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -584,7 +696,8 @@
           "source_title": "Backyard Sports: Rookie Rush (USA)",
           "serial": "SFBE70"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-backyard-sports-sandlot-sluggers",
@@ -645,7 +758,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -692,7 +806,8 @@
           "source_title": "Backyard Sports: Sandlot Sluggers (USA)",
           "serial": "SADE70"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-big-brain-academy-for-wii",
@@ -755,7 +870,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -802,7 +918,8 @@
           "source_title": "Big Brain Academy for Wii (Europe)",
           "serial": "RYWP01"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-big-brain-academy-wii-degree",
@@ -865,7 +982,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -912,7 +1030,8 @@
           "source_title": "Big Brain Academy: Wii Degree (USA)",
           "serial": "RYWE01"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-brothers-in-arms-double-time",
@@ -974,7 +1093,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1021,7 +1141,8 @@
           "source_title": "Brothers in Arms: Double Time (Brothers in Arms - Road to Hill 30) (USA)",
           "serial": "RI8E41"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-brothers-in-arms-earned-in-blood",
@@ -1084,7 +1205,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1131,7 +1253,8 @@
           "source_title": "Brothers in Arms: Earned in Blood (Europe)",
           "serial": "RB5P41"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-carnival-games-minigolf",
@@ -1192,7 +1315,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1239,7 +1363,8 @@
           "source_title": "Carnival Games: MiniGolf (USA)",
           "serial": "RG9E54"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-cars",
@@ -1300,7 +1425,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1347,7 +1473,8 @@
           "source_title": "Cars (USA)",
           "serial": "RCAE78"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-cold-stone-creamery-scoop-it-up",
@@ -1408,7 +1535,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1455,7 +1583,8 @@
           "source_title": "Cold Stone Creamery: Scoop It Up (USA)",
           "serial": "R7NE20"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-colin-mcrae-dirt-2",
@@ -1516,7 +1645,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1563,7 +1693,8 @@
           "source_title": "Colin McRae: DiRT 2 (Europe)",
           "serial": "R69P36"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-dance-dance-revolution-hottest-party-2",
@@ -1624,7 +1755,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1671,7 +1803,8 @@
           "source_title": "Dance Dance Revolution: Hottest Party 2 (USA)",
           "serial": "RD4EA4"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-dance-dance-revolution-hottest-party-3",
@@ -1732,7 +1865,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1779,7 +1913,8 @@
           "source_title": "Dance Dance Revolution: Hottest Party 3 (USA)",
           "serial": "RJREA4"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-dewy-s-adventure-suishou-dewy-no-daibouken",
@@ -1842,7 +1977,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1889,7 +2025,8 @@
           "source_title": "Dewy's Adventure: Suishou Dewy no Daibouken!! (Japan)",
           "serial": "RDRJA4"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-die-drei-das-verfluchte-schloss",
@@ -1950,7 +2087,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -1997,7 +2135,8 @@
           "source_title": "Die drei ???: Das verfluchte Schloss (Europe)",
           "serial": "R4DDUS"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-dora-saves-the-snow-princess",
@@ -2058,7 +2197,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -2105,7 +2245,8 @@
           "source_title": "Dora Saves the Snow Princess (USA)",
           "serial": "RDPE54"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-doubutsu-kisoutengai-nazo-no-rakuen-de-scoop-shashin-o-gekis",
@@ -2167,7 +2308,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -2214,7 +2356,8 @@
           "source_title": "Doubutsu Kisoutengai! Nazo no Rakuen de Scoop Shashin o Gekisha Seyo! (Japan)",
           "serial": "RD6J8N"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-everyone-sing",
@@ -2275,7 +2418,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -2322,7 +2466,8 @@
           "source_title": "Everyone Sing (Europe)",
           "serial": "SL6PGN"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-excite-mou-machine",
@@ -2384,7 +2529,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -2431,7 +2577,8 @@
           "source_title": "Excite Mou Machine (Japan)",
           "serial": "RX3J01"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-fifa-soccer-13",
@@ -2492,7 +2639,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -2539,7 +2687,8 @@
           "source_title": "FIFA Soccer 13 (USA)",
           "serial": "S3FE69"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-final-fantasy-crystal-chronicles-echoes-of-time",
@@ -2602,7 +2751,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -2649,7 +2799,8 @@
           "source_title": "Final Fantasy Crystal Chronicles: Echoes of Time (USA)",
           "serial": "RFFEGD"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-germany-s-next-topmodel-2010",
@@ -2710,7 +2861,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -2757,7 +2909,8 @@
           "source_title": "Germany's Next Topmodel 2010 (Europe)",
           "serial": "SG3DSV"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-germany-s-next-topmodel-2011",
@@ -2818,7 +2971,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -2865,7 +3019,8 @@
           "source_title": "Germany's Next Topmodel 2011 (Europe)",
           "serial": "SGQDSV"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-guitar-hero-warriors-of-rock",
@@ -2926,7 +3081,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -2973,7 +3129,8 @@
           "source_title": "Guitar Hero: Warriors of Rock (USA)",
           "serial": "SXIE52"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-gummy-bears-minigolf",
@@ -3034,7 +3191,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -3081,7 +3239,8 @@
           "source_title": "Gummy Bears: MiniGolf (USA)",
           "serial": "SGYESZ"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-hooked-real-motion-fishing",
@@ -3143,7 +3302,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -3190,7 +3350,8 @@
           "source_title": "Hooked! Real Motion Fishing (USA)",
           "serial": "RXPEXS"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-horrid-henry-missions-of-mischief",
@@ -3251,7 +3412,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -3298,7 +3460,8 @@
           "source_title": "Horrid Henry: Missions of Mischief (Europe)",
           "serial": "SHMPLR"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-it-s-my-birthday",
@@ -3360,7 +3523,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -3407,7 +3571,8 @@
           "source_title": "It's My Birthday (Europe)",
           "serial": "R2YP54"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-ivy-the-kiwi",
@@ -3469,7 +3634,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -3516,7 +3682,8 @@
           "source_title": "Ivy the Kiwi? (USA)",
           "serial": "RIVEXJ"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-just-dance-3",
@@ -3577,7 +3744,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -3624,7 +3792,8 @@
           "source_title": "Just Dance 3 (Best Buy) (USA)",
           "serial": "SJDY41"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-just-dance-4",
@@ -3685,7 +3854,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -3732,7 +3902,8 @@
           "source_title": "Just Dance 4 (USA)",
           "serial": "SJXE41"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-kidz-sports-international-football",
@@ -3793,7 +3964,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -3840,7 +4012,8 @@
           "source_title": "Kidz Sports International Football (Europe)",
           "serial": "RKTXUG"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-kiki-trick",
@@ -3902,7 +4075,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -3949,7 +4123,8 @@
           "source_title": "Kiki Trick (Japan)",
           "serial": "ST3J01"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-let-s-paint",
@@ -4010,7 +4185,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -4057,7 +4233,8 @@
           "source_title": "Let's Paint (USA)",
           "serial": "SPUE20"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-let-s-sing",
@@ -4118,7 +4295,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -4165,7 +4343,8 @@
           "source_title": "Let's Sing (Europe)",
           "serial": "SLFPKM"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-madagascar-escape-2-africa",
@@ -4227,7 +4406,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -4274,7 +4454,8 @@
           "source_title": "Madagascar: Escape 2 Africa (USA)",
           "serial": "RRGE52"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-madden-nfl-08",
@@ -4335,7 +4516,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -4382,7 +4564,8 @@
           "source_title": "Madden NFL 08 (USA)",
           "serial": "RNFE69"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-marvel-ultimate-alliance",
@@ -4443,7 +4626,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -4490,7 +4674,8 @@
           "source_title": "Marvel: Ultimate Alliance (USA)",
           "serial": "RMUE52"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-max-and-the-magic-marker",
@@ -4554,7 +4739,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -4601,7 +4787,8 @@
           "source_title": "Max & the Magic Marker (Europe)",
           "serial": "SAXPFH"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-mlb-power-pros-2008",
@@ -4662,7 +4849,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -4709,7 +4897,8 @@
           "source_title": "MLB Power Pros 2008 (USA)",
           "serial": "RL8E54"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-momotarou-dentetsu-16-hokkaido-daiidou-no-maki",
@@ -4770,7 +4959,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -4817,7 +5007,8 @@
           "source_title": "Momotarou Dentetsu 16: Hokkaido Daiidou no Maki! (Japan)",
           "serial": "RMTJ18"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-my-fitness-coach",
@@ -4878,7 +5069,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -4925,7 +5117,8 @@
           "source_title": "My Fitness Coach (USA)",
           "serial": "RFKE41"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-my-fitness-coach-dance-workout",
@@ -4986,7 +5179,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -5033,7 +5227,8 @@
           "source_title": "My Fitness Coach: Dance Workout (Europe)",
           "serial": "SCWP41"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-nba-2k10",
@@ -5094,7 +5289,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -5141,7 +5337,8 @@
           "source_title": "NBA 2K10 (USA)",
           "serial": "R76E54"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-nba-live-08",
@@ -5202,7 +5399,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -5249,7 +5447,8 @@
           "source_title": "NBA Live 08 (USA)",
           "serial": "RNBE69"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-nitrobike",
@@ -5311,7 +5510,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -5358,7 +5558,8 @@
           "source_title": "Nitrobike (USA)",
           "serial": "RNRE41"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-nodame-cantabile-dream-orchestra",
@@ -5419,7 +5620,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -5466,7 +5668,8 @@
           "source_title": "Nodame Cantabile: Dream Orchestra (Japan)",
           "serial": "RNDJAF"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-paws-and-claws-pet-vet",
@@ -5527,7 +5730,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -5574,7 +5778,8 @@
           "source_title": "Paws & Claws: Pet Vet (USA)",
           "serial": "RTEE78"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-pdc-world-championship-darts-pro-tour",
@@ -5635,7 +5840,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -5682,7 +5888,8 @@
           "source_title": "PDC World Championship Darts: Pro Tour (Europe)",
           "serial": "SDTPGN"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-pokemon-battle-revolution",
@@ -5744,7 +5951,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -5791,7 +5999,8 @@
           "source_title": "Pokemon Battle Revolution (USA)",
           "serial": "RPBE01"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-pokepark-2-wonders-beyond",
@@ -5853,7 +6062,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -5900,7 +6110,8 @@
           "source_title": "PokePark 2: Wonders Beyond (USA)",
           "serial": "S2LE01"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-rally-racer",
@@ -5961,7 +6172,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6008,7 +6220,8 @@
           "source_title": "Rally Racer (Europe)",
           "serial": "SN3PNG"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-rango",
@@ -6070,7 +6283,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6117,7 +6331,8 @@
           "source_title": "Rango (USA)",
           "serial": "SRGE69"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-rock-band-country-track-pack-2",
@@ -6178,7 +6393,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6225,7 +6441,8 @@
           "source_title": "Rock Band: Country Track Pack 2 (USA)",
           "serial": "SRCE69"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-rock-band-metal-track-pack",
@@ -6286,7 +6503,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6333,7 +6551,8 @@
           "source_title": "Rock Band: Metal Track Pack (USA)",
           "serial": "R37E69"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-scooby-doo-first-frights",
@@ -6394,7 +6613,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6441,7 +6661,8 @@
           "source_title": "Scooby-Doo! First Frights (USA)",
           "serial": "RQNEWR"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-score-international-baja-1000-the-official-game",
@@ -6502,7 +6723,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6549,7 +6771,8 @@
           "source_title": "SCORE International Baja 1000: The Official Game (USA)",
           "serial": "RJCE52"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-simcity-namanui-dosi",
@@ -6610,7 +6833,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6657,7 +6881,8 @@
           "source_title": "SimCity Namanui Dosi (Korea)",
           "serial": "R4CK69"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-simple-2000-series-wii-vol-1-the-table-game-mahjong-igo-shou",
@@ -6718,7 +6943,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6765,7 +6991,8 @@
           "source_title": "Simple 2000 Series Wii Vol. 1: The Table Game: Mahjong, Igo, Shougi, Card, Hanafuda, Reversi, Gomoku Narabe (Japan)",
           "serial": "RZ8JG9"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-speed-zone",
@@ -6826,7 +7053,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6873,7 +7101,8 @@
           "source_title": "Speed Zone (USA)",
           "serial": "RZSEGJ"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-spellbound-party",
@@ -6934,7 +7163,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -6981,7 +7211,8 @@
           "source_title": "Spellbound Party (Europe)",
           "serial": "SPBPGT"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-super-mario-collection",
@@ -7042,7 +7273,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -7089,7 +7321,8 @@
           "source_title": "Super Mario Collection (Japan)",
           "serial": "SVMJ01"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-super-mario-galaxy",
@@ -7151,7 +7384,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -7198,7 +7432,8 @@
           "source_title": "Super Mario Galaxy (USA)",
           "serial": "RMGE01"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-tele-7-jeux-mots-croises",
@@ -7260,7 +7495,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -7307,7 +7543,8 @@
           "source_title": "Tele 7 Jeux: Mots Croises (Europe)",
           "serial": "RXVXWP"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-tele-7-jeux-mots-fleches",
@@ -7369,7 +7606,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -7416,7 +7654,8 @@
           "source_title": "Tele 7 Jeux: Mots Fleches (Europe)",
           "serial": "RJ7FWP"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-millennium-european-paintball-series-championship-paintball",
@@ -7478,7 +7717,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -7525,7 +7765,8 @@
           "source_title": "The Millennium European Paintball Series: Championship Paintball 2009 (Europe)",
           "serial": "R29P52"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-monkey-king-the-legend-begins",
@@ -7587,7 +7828,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -7634,7 +7876,8 @@
           "source_title": "The Monkey King: The Legend Begins (USA)",
           "serial": "RTDE6K"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-tokyo-friend-park-ii-ketteiban-minna-de-chousen-taikan-attra",
@@ -7695,7 +7938,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -7742,7 +7986,8 @@
           "source_title": "Tokyo Friend Park II: Ketteiban: Minna de Chousen! Taikan Attraction! (Japan)",
           "serial": "R89JEL"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-tom-clancy-s-ghost-recon",
@@ -7804,7 +8049,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -7851,7 +8097,8 @@
           "source_title": "Tom Clancy's Ghost Recon (USA)",
           "serial": "SGHE41"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-udraw-studio",
@@ -7912,7 +8159,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -7959,7 +8207,8 @@
           "source_title": "uDraw Studio (USA)",
           "serial": "SUWE78"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-udraw-studio-instant-artist",
@@ -8020,7 +8269,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -8067,7 +8317,8 @@
           "source_title": "uDraw Studio: Instant Artist (USA)",
           "serial": "SUUE78"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-we-ski",
@@ -8128,7 +8379,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -8175,7 +8427,8 @@
           "source_title": "We Ski (USA)",
           "serial": "RSQEAF"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-we-wish-you-a-merry-christmas",
@@ -8236,7 +8489,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -8283,7 +8537,8 @@
           "source_title": "We Wish You a Merry Christmas (USA)",
           "serial": "SMCENR"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-wipeout-the-game",
@@ -8344,7 +8599,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -8391,7 +8647,8 @@
           "source_title": "Wipeout: The Game (USA)",
           "serial": "SOTE52"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-wonder-world-amusement-park",
@@ -8452,7 +8709,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -8499,7 +8757,8 @@
           "source_title": "Wonder World Amusement Park (USA)",
           "serial": "RWZE5G"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-zumba-fitness-core",
@@ -8560,7 +8819,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -8607,7 +8867,8 @@
           "source_title": "Zumba Fitness Core (USA)",
           "serial": "SU6E5G"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     },
     {
       "id": "wii-zumba-kids",
@@ -8668,7 +8929,8 @@
             "libretro-database Nintendo Wii DAT",
             "Metadata source: https://raw.githubusercontent.com/libretro/libretro-database/master/dat/Nintendo%20-%20Wii.dat",
             "Cataloged for console coverage; not counted as a browser-playable route."
-          ]
+          ],
+          "playability_class": "RESEARCH_ONLY"
         }
       ],
       "artwork": [],
@@ -8715,7 +8977,8 @@
           "source_title": "Zumba Kids (USA)",
           "serial": "S7FE5G"
         }
-      ]
+      ],
+      "playability_class": "RESEARCH_ONLY"
     }
   ]
 }

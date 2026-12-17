@@ -6,23 +6,25 @@ Generated: 2026-12-17
 
 | Execution status | Games |
 |---|---|
-| PLAYABLE | 6 |
+| PLAYABLE | 16 |
+| PLAYABLE_WITH_USER_FILES | 0 |
 | PARTIALLY_PLAYABLE | 0 |
 | NEEDS_USER_ASSETS | 744 |
-| EXTERNAL_ONLY | 20 |
-| NEEDS_COMPATIBILITY_TEST | 6 |
-| BROKEN | 2 |
-| UNAVAILABLE | 1 |
+| EXTERNAL_ONLY | 19 |
+| NEEDS_COMPATIBILITY_TEST | 5 |
+| BROKEN | 1 |
+| UNAVAILABLE | 0 |
 | RESEARCH_ONLY | 559 |
 
 | Web-port status | Web ports |
 |---|---|
-| PLAYABLE | 6 |
+| PLAYABLE | 16 |
+| PLAYABLE_WITH_USER_FILES | 0 |
 | PARTIALLY_PLAYABLE | 0 |
 | NEEDS_USER_ASSETS | 731 |
 | EXTERNAL_ONLY | 21 |
 | NEEDS_COMPATIBILITY_TEST | 0 |
-| BROKEN | 3 |
+| BROKEN | 2 |
 | UNVERIFIED | 8 |
 | UNAVAILABLE | 1 |
 | RESEARCH_ONLY | 560 |
@@ -30,7 +32,7 @@ Generated: 2026-12-17
 
 | Graphics type | Games |
 |---|---|
-| 2D | 146 |
+| 2D | 152 |
 | 3D | 584 |
 | 2D/3D | 608 |
 | unknown | 0 |
@@ -66,17 +68,17 @@ Generated: 2026-12-17
 | atari-lynx | research_only | 0 | 0 | 0 | 0 |
 | atari-jaguar | research_only | 0 | 0 | 0 | 0 |
 | ms-dos | browser_candidate | 9 | 0 | 1 | 0 |
-| windows-classic | browser_candidate | 16 | 0 | 5 | 0 |
+| windows-classic | browser_candidate | 17 | 1 | 5 | 0 |
 | xbox-classic | browser_candidate | 2 | 0 | 2 | 0 |
 | xbox-360 | research_only | 0 | 0 | 0 | 0 |
-| arcade | browser_candidate | 2 | 0 | 0 | 0 |
+| arcade | browser_candidate | 2 | 1 | 0 | 0 |
 | mame | research_only | 0 | 0 | 0 | 0 |
 | neo-geo | research_only | 80 | 0 | 80 | 0 |
 | cps1 | research_only | 0 | 0 | 0 | 0 |
 | cps2 | research_only | 0 | 0 | 0 | 0 |
 | cps3 | research_only | 0 | 0 | 0 | 0 |
 | arcade-other | research_only | 0 | 0 | 0 | 0 |
-| browser-html5 | browser_candidate | 8 | 4 | 0 | 0 |
+| browser-html5 | browser_candidate | 13 | 12 | 0 | 0 |
 | gamecube | research_only | 140 | 0 | 0 | 140 |
 | wii | research_only | 80 | 0 | 0 | 80 |
 | wii-u | research_only | 40 | 0 | 0 | 40 |
@@ -89,12 +91,22 @@ Generated: 2026-12-17
 
 ## Verified PLAYABLE games
 
+- **2048** — w4-2048 (WASM-4 port)
 - **A Dark Room** — Official web build
 - **Hextris** — Official web build
+- **HexGL** — Official HexGL build
 - **Astray** — Official GitHub Pages build
+- **Floppy Bird** — GitHub Pages build
 - **Chrome Dino (T-Rex Runner)** — t-rex-runner extracted port
 - **Battle City** — Battle City browser reimplementation
 - **River Raid** — River Raid ROM Port
+- **Pac-Man** — Pacman Canvas (platzhersh)
+- **SkiFree** — Skifree.js GitHub Pages build
+- **Clumsy Bird** — Official GitHub Pages build
+- **Blockly Games: Maze** — Official Blockly Games page (Maze)
+- **Blockly Games: Bird** — Official Blockly Games page (Bird)
+- **Formula 1 (WASM-4)** — Official GitHub Pages build
+- **Sapper (WASM-4)** — Official GitHub Pages build
 
 ## PARTIALLY_PLAYABLE games
 
@@ -106,7 +118,7 @@ Total: **744**. These are not BROKEN and not PLAYABLE. They require a user-owned
 
 ## External-only games
 
-Total: **20**.
+Total: **19**.
 
 - Wolfenstein 3D
 - Prince of Persia
@@ -127,7 +139,6 @@ Total: **20**.
 - Formula One 06
 - Tekken 5
 - SSX 3
-- Pac-Man
 
 ## Compatibility policy
 

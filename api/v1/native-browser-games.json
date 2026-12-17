@@ -1,0 +1,3207 @@
+{
+  "schema_version": "1.0.0",
+  "source_file": "catalog/games.json",
+  "count": 38,
+  "native_port_count": 42,
+  "by_playability_class": {
+    "PLAYABLE": 16,
+    "PLAYABLE_WITH_USER_FILES": 0,
+    "PARTIALLY_PLAYABLE": 0,
+    "NEEDS_COMPATIBILITY_TEST": 22,
+    "RESEARCH_ONLY": 0,
+    "BROKEN": 0,
+    "UNAVAILABLE": 0
+  },
+  "note": "Native browser games are browser-html5 originals or direct HTML5/JavaScript/Canvas/WebGL/WASM implementations that need no emulator core, ROM or BIOS. A game or port is only PLAYABLE after its own real Playwright probe passes.",
+  "games": [
+    {
+      "id": "2048",
+      "title": "2048",
+      "developer": "Gabriele Cirulli",
+      "original_release_year": 2014,
+      "genre": [
+        "puzzle"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/gabrielecirulli/2048",
+        "https://github.com/peterhellberg/w4-2048"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official web build",
+          "source_url": "https://play2048.co/",
+          "source_repository": "https://github.com/gabrielecirulli/2048",
+          "launch_url": "https://play2048.co/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "CSS"
+          ],
+          "engine": "custom DOM/CSS implementation",
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "UNVERIFIED",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": "2026-12-17",
+          "test_report": "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        },
+        {
+          "port_index": 1,
+          "name": "w4-2048 (WASM-4 port)",
+          "source_url": "https://peter.tilde.team/games/w4-2048/",
+          "source_repository": "https://github.com/peterhellberg/w4-2048",
+          "launch_url": "https://peter.tilde.team/games/w4-2048/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "Canvas",
+            "WASM-4",
+            "TinyGo"
+          ],
+          "engine": "WASM-4 web runtime",
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "2048",
+              "port_index": 1,
+              "title": "2048::1",
+              "url": "https://peter.tilde.team/games/w4-2048/",
+              "test_status": "passed",
+              "verification_status_before": "NEEDS_COMPATIBILITY_TEST",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "NEEDS_COMPATIBILITY_TEST",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 9957,
+              "error": null,
+              "evidence": {
+                "game_id": "2048",
+                "port_index": 1,
+                "url": "https://peter.tilde.team/games/w4-2048/",
+                "final_url": "https://peter.tilde.team/games/w4-2048/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 160,
+                  "canvas_height": 160,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 720,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 720,
+                  "height": 720,
+                  "sampled_pixels": 20736,
+                  "unique_colors": 4,
+                  "dominant_fraction": 0.5478,
+                  "non_dominant_fraction": 0.4522
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 5672
+              }
+            },
+            "mobile": {
+              "game_id": "2048",
+              "port_index": 1,
+              "url": "https://peter.tilde.team/games/w4-2048/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:31:10.312Z",
+              "http_status": 200,
+              "final_url": "https://peter.tilde.team/games/w4-2048/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 4214
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-dark-room",
+      "title": "A Dark Room",
+      "developer": "Doublespeak Games",
+      "original_release_year": 2013,
+      "genre": [
+        "adventure",
+        "role-playing",
+        "survival",
+        "text-adventure"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/doublespeakgames/adarkroom"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official web build",
+          "source_url": "https://adarkroom.doublespeakgames.com/",
+          "source_repository": "https://github.com/doublespeakgames/adarkroom",
+          "launch_url": "https://adarkroom.doublespeakgames.com/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "CSS"
+          ],
+          "engine": "custom DOM game",
+          "license": "MPL-2.0",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "a-dark-room",
+              "port_index": 0,
+              "title": "a-dark-room::0",
+              "url": "https://adarkroom.doublespeakgames.com/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 6798,
+              "error": null,
+              "evidence": {
+                "game_id": "a-dark-room",
+                "port_index": 0,
+                "url": "https://adarkroom.doublespeakgames.com/",
+                "final_url": "https://adarkroom.doublespeakgames.com/",
+                "http_status": 200,
+                "surface_selector": "#main",
+                "surface_info": {
+                  "tag_name": "DIV",
+                  "id": "main",
+                  "class_name": "",
+                  "canvas_width": null,
+                  "canvas_height": null,
+                  "text_length": 22,
+                  "child_count": 15,
+                  "width": 700,
+                  "height": 700
+                },
+                "surface_mode": "dom",
+                "pixel_stats": null,
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": true,
+                "input_keys": [],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 3146
+              }
+            },
+            "mobile": {
+              "game_id": "a-dark-room",
+              "port_index": 0,
+              "url": "https://adarkroom.doublespeakgames.com/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:30:24.074Z",
+              "http_status": 200,
+              "final_url": "https://adarkroom.doublespeakgames.com/",
+              "surface_selector": "#main",
+              "surface_mode": "dom",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": true,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 3510
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hextris",
+      "title": "Hextris",
+      "developer": "Hextris contributors",
+      "original_release_year": 2014,
+      "genre": [
+        "puzzle",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/Hextris/hextris"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official web build",
+          "source_url": "https://hextris.io/",
+          "source_repository": "https://github.com/Hextris/hextris",
+          "launch_url": "https://hextris.io/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom canvas game",
+          "license": "NOASSERTION (see repository LICENSE)",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "hextris",
+              "port_index": 0,
+              "title": "hextris::0",
+              "url": "https://hextris.io/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 9349,
+              "error": null,
+              "evidence": {
+                "game_id": "hextris",
+                "port_index": 0,
+                "url": "https://hextris.io/",
+                "final_url": "https://hextris.io/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "canvas",
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 191,
+                  "dominant_fraction": 0.8199,
+                  "non_dominant_fraction": 0.1801
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 3,
+                "console_error_samples": [
+                  "Mixed Content: The page at 'https://hextris.io/' was loaded over HTTPS, but requested an insecure stylesheet 'http://fonts.googleapis.com/css?family=Exo+2'. This request has been blocked; the content must be served over HTTPS.",
+                  "Mixed Content: The page at 'https://hextris.io/' was loaded over HTTPS, but requested an insecure script 'http://hextris.io/a.js'. This request has been blocked; the content must be served over HTTPS.",
+                  "Permissions policy violation: unload is not allowed in this document."
+                ],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 4906
+              }
+            },
+            "mobile": {
+              "game_id": "hextris",
+              "port_index": 0,
+              "url": "https://hextris.io/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:30:26.048Z",
+              "http_status": 200,
+              "final_url": "https://hextris.io/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": true,
+              "page_errors": [],
+              "console_error_count": 3,
+              "error": null,
+              "duration_ms": 4381
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hexgl",
+      "title": "HexGL",
+      "developer": "BKcore (Thibaut Despoulain)",
+      "original_release_year": 2012,
+      "genre": [
+        "racing"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "3D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/BKcore/HexGL"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official HexGL build",
+          "source_url": "https://hexgl.bkcore.com/play/",
+          "source_repository": "https://github.com/BKcore/HexGL",
+          "launch_url": "https://hexgl.bkcore.com/play/",
+          "launch_method": "external",
+          "technology": [
+            "WebGL",
+            "JavaScript",
+            "HTML5"
+          ],
+          "engine": "Three.js",
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "hexgl",
+              "port_index": 0,
+              "title": "hexgl::0",
+              "url": "https://hexgl.bkcore.com/play/",
+              "test_status": "passed",
+              "verification_status_before": "BROKEN",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "BROKEN",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 86884,
+              "error": null,
+              "evidence": {
+                "game_id": "hexgl",
+                "port_index": 0,
+                "url": "https://hexgl.bkcore.com/play/",
+                "final_url": "https://hexgl.bkcore.com/play/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 16177,
+                  "dominant_fraction": 0.0009,
+                  "non_dominant_fraction": 0.9991
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 38812
+              }
+            },
+            "mobile": {
+              "game_id": "hexgl",
+              "port_index": 0,
+              "url": "https://hexgl.bkcore.com/play/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:31:39.401Z",
+              "http_status": 200,
+              "final_url": "https://hexgl.bkcore.com/play/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 47983
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "astray",
+      "title": "Astray",
+      "developer": "wwwtyro",
+      "original_release_year": 2012,
+      "genre": [
+        "puzzle",
+        "maze"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "3D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/wwwtyro/Astray"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official GitHub Pages build",
+          "source_url": "https://wwwtyro.github.io/Astray/",
+          "source_repository": "https://github.com/wwwtyro/Astray",
+          "launch_url": "https://wwwtyro.github.io/Astray/",
+          "launch_method": "external",
+          "technology": [
+            "WebGL",
+            "JavaScript",
+            "HTML5"
+          ],
+          "engine": "Three.js + Box2DWeb",
+          "license": "Unlicense",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "astray",
+              "port_index": 0,
+              "title": "astray::0",
+              "url": "https://wwwtyro.github.io/Astray/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 36926,
+              "error": null,
+              "evidence": {
+                "game_id": "astray",
+                "port_index": 0,
+                "url": "https://wwwtyro.github.io/Astray/",
+                "final_url": "https://wwwtyro.github.io/Astray/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 3252,
+                  "dominant_fraction": 0.06,
+                  "non_dominant_fraction": 0.94
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowUp",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "KeyW",
+                  "KeyA",
+                  "KeyD"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 11175
+              }
+            },
+            "mobile": {
+              "game_id": "astray",
+              "port_index": 0,
+              "url": "https://wwwtyro.github.io/Astray/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:30:38.858Z",
+              "http_status": 200,
+              "final_url": "https://wwwtyro.github.io/Astray/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": false,
+              "screenshot_changed": false,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 25698
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "floppy-bird",
+      "title": "Floppy Bird",
+      "developer": "nebez",
+      "original_release_year": 2014,
+      "genre": [
+        "arcade",
+        "casual"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/nebez/floppybird"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Project web build",
+          "source_url": "https://nebezb.com/floppybird/",
+          "source_repository": "https://github.com/nebez/floppybird",
+          "launch_url": "https://nebezb.com/floppybird/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom canvas game",
+          "license": "Apache-2.0",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "UNAVAILABLE",
+          "playability_class": "UNAVAILABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        },
+        {
+          "port_index": 1,
+          "name": "GitHub Pages build",
+          "source_url": "https://nebez.github.io/floppybird/",
+          "source_repository": "https://github.com/nebez/floppybird",
+          "launch_url": "https://nebez.github.io/floppybird/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "CSS"
+          ],
+          "engine": "custom DOM game",
+          "license": "Apache-2.0",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "floppy-bird",
+              "port_index": 1,
+              "title": "floppy-bird::1",
+              "url": "https://nebez.github.io/floppybird/",
+              "test_status": "passed",
+              "verification_status_before": "NEEDS_COMPATIBILITY_TEST",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "NEEDS_COMPATIBILITY_TEST",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 8678,
+              "error": null,
+              "evidence": {
+                "game_id": "floppy-bird",
+                "port_index": 1,
+                "url": "https://nebez.github.io/floppybird/",
+                "final_url": "https://nebez.github.io/floppybird/",
+                "http_status": 200,
+                "surface_selector": "#gamecontainer",
+                "surface_info": {
+                  "tag_name": "DIV",
+                  "id": "gamecontainer",
+                  "class_name": "",
+                  "canvas_width": null,
+                  "canvas_height": null,
+                  "text_length": 0,
+                  "child_count": 15,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "dom",
+                "pixel_stats": null,
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "Space",
+                  "ArrowUp"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [
+                  "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+                ],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "NotAllowedError",
+                  "play\\(\\) failed because the user didn't interact"
+                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 4845
+              }
+            },
+            "mobile": {
+              "game_id": "floppy-bird",
+              "port_index": 1,
+              "url": "https://nebez.github.io/floppybird/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:31:19.471Z",
+              "http_status": 200,
+              "final_url": "https://nebez.github.io/floppybird/",
+              "surface_selector": "#gamecontainer",
+              "surface_mode": "dom",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [
+                "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+              ],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 3739
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chrome-dino",
+      "title": "Chrome Dino (T-Rex Runner)",
+      "developer": "Google",
+      "original_release_year": 2014,
+      "genre": [
+        "endless-runner",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/wayou/t-rex-runner"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "t-rex-runner extracted port",
+          "source_url": "https://chromedino.com/",
+          "source_repository": "https://github.com/wayou/t-rex-runner",
+          "launch_url": "https://chromedino.com/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "Canvas",
+            "JavaScript"
+          ],
+          "engine": "extracted Chromium game code",
+          "license": "BSD-3-Clause (extracted source)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "chrome-dino",
+              "port_index": 0,
+              "title": "chrome-dino::0",
+              "url": "https://chromedino.com/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 10582,
+              "error": null,
+              "evidence": {
+                "game_id": "chrome-dino",
+                "port_index": 0,
+                "url": "https://chromedino.com/",
+                "final_url": "https://chromedino.com/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "runner-canvas",
+                  "canvas_width": 600,
+                  "canvas_height": 150,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 600,
+                  "height": 150
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 600,
+                  "height": 150,
+                  "sampled_pixels": 22500,
+                  "unique_colors": 3,
+                  "dominant_fraction": 0.987,
+                  "non_dominant_fraction": 0.013
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "Space",
+                  "ArrowUp"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 5546
+              }
+            },
+            "mobile": {
+              "game_id": "chrome-dino",
+              "port_index": 0,
+              "url": "https://chromedino.com/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:30:36.059Z",
+              "http_status": 200,
+              "final_url": "https://chromedino.com/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 4939
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "freeciv",
+      "title": "Freeciv",
+      "developer": "Freeciv project",
+      "original_release_year": 1996,
+      "genre": [
+        "strategy",
+        "turn-based-strategy",
+        "4x"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "2D/3D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/freeciv/freeciv-web"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Freeciv-web",
+          "source_url": "https://play.freeciv.org/",
+          "source_repository": "https://github.com/freeciv/freeciv-web",
+          "launch_url": "https://play.freeciv.org/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "WebGL",
+            "JavaScript",
+            "WebSockets"
+          ],
+          "engine": "Freeciv-web (C server + HTML5/WebGL client)",
+          "license": "NOASSERTION (see repository LICENSE)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "UNVERIFIED",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "browserquest",
+      "title": "BrowserQuest",
+      "developer": "Mozilla",
+      "original_release_year": 2012,
+      "genre": [
+        "role-playing",
+        "adventure"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/mozilla/BrowserQuest"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official BrowserQuest demo",
+          "source_url": "http://browserquest.mozilla.org/",
+          "source_repository": "https://github.com/mozilla/BrowserQuest",
+          "launch_url": "http://browserquest.mozilla.org/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "Canvas",
+            "JavaScript",
+            "WebSockets",
+            "Node.js"
+          ],
+          "engine": "custom HTML5 multiplayer client/server",
+          "license": "NOASSERTION (see repository LICENSE)",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "UNVERIFIED",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "wolfenstein-3d",
+      "title": "Wolfenstein 3D",
+      "developer": "id Software",
+      "original_release_year": 1992,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "ms-dos",
+      "graphics_type": "2D/3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "DOS.Zone js-dos build",
+          "source_url": "https://dos.zone/wolfenstein-3d-may-05-1992/",
+          "source_repository": null,
+          "launch_url": "https://dos.zone/wolfenstein-3d-may-05-1992/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript"
+          ],
+          "engine": "js-dos (DOSBox-WASM)",
+          "license": "UNVERIFIED (game shareware; js-dos license not clearly declared)",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "doom",
+      "title": "Doom",
+      "developer": "id Software",
+      "original_release_year": 1993,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "ms-dos",
+      "graphics_type": "2D/3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "NEEDS_USER_ASSETS",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/lazarv/wasm-doom"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Silent Space Marine multiplayer build",
+          "source_url": "https://silentspacemarine.com/",
+          "source_repository": null,
+          "launch_url": "https://silentspacemarine.com/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "Chocolate Doom compiled to WebAssembly",
+          "license": "GPL-2.0 (Chocolate Doom engine); build source license not verified",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "UNVERIFIED",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "prince-of-persia",
+      "title": "Prince of Persia",
+      "developer": "Jordan Mechner",
+      "original_release_year": 1989,
+      "genre": [
+        "platformer",
+        "action"
+      ],
+      "original_platform": "ms-dos",
+      "graphics_type": "2D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "DOS.Zone js-dos build",
+          "source_url": "https://dos.zone/prince-of-persia-1990/",
+          "source_repository": null,
+          "launch_url": "https://dos.zone/prince-of-persia-1990/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript"
+          ],
+          "engine": "js-dos (DOSBox-WASM)",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "dune-ii",
+      "title": "Dune II: The Building of a Dynasty",
+      "developer": "Westwood Studios",
+      "original_release_year": 1992,
+      "genre": [
+        "real-time-strategy"
+      ],
+      "original_platform": "ms-dos",
+      "graphics_type": "2D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "DOS.Zone js-dos build",
+          "source_url": "https://dos.zone/dune-ii-the-building-of-a-dynasty-dec-1992/",
+          "source_repository": null,
+          "launch_url": "https://dos.zone/dune-ii-the-building-of-a-dynasty-dec-1992/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript"
+          ],
+          "engine": "js-dos (DOSBox-WASM)",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-secret-of-monkey-island",
+      "title": "The Secret of Monkey Island",
+      "developer": "Lucasfilm Games",
+      "original_release_year": 1990,
+      "genre": [
+        "adventure",
+        "point-and-click"
+      ],
+      "original_platform": "ms-dos",
+      "graphics_type": "2D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "DOS.Zone js-dos build",
+          "source_url": "https://dos.zone/the-secret-of-monkey-island/",
+          "source_repository": null,
+          "launch_url": "https://dos.zone/the-secret-of-monkey-island/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript"
+          ],
+          "engine": "js-dos (DOSBox-WASM)",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "duke-nukem-3d",
+      "title": "Duke Nukem 3D",
+      "developer": "3D Realms",
+      "original_release_year": 1996,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "ms-dos",
+      "graphics_type": "2D/3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "DOS.Zone js-dos build",
+          "source_url": "https://dos.zone/duke-nukem-3d-1996/",
+          "source_repository": null,
+          "launch_url": "https://dos.zone/duke-nukem-3d-1996/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript"
+          ],
+          "engine": "js-dos (DOSBox-WASM)",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "warcraft-ii",
+      "title": "Warcraft II: Tides of Darkness",
+      "developer": "Blizzard Entertainment",
+      "original_release_year": 1995,
+      "genre": [
+        "real-time-strategy"
+      ],
+      "original_platform": "ms-dos",
+      "graphics_type": "2D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "DOS.Zone js-dos build",
+          "source_url": "https://dos.zone/warcraft-ii-tides-of-darkness/",
+          "source_repository": null,
+          "launch_url": "https://dos.zone/warcraft-ii-tides-of-darkness/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript"
+          ],
+          "engine": "js-dos (DOSBox-WASM)",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "counter-strike-1-6",
+      "title": "Counter-Strike 1.6",
+      "developer": "Valve",
+      "original_release_year": 2003,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "NEEDS_USER_ASSETS",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/FWGS/xash3d-fwgs"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "CSJS browser port",
+          "source_url": "https://csjs.live/",
+          "source_repository": null,
+          "launch_url": "https://csjs.live/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "Xash3D-based browser port",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "title": "Quake",
+      "developer": "id Software",
+      "original_release_year": 1996,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "ms-dos",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "NetQuake.io",
+          "source_url": "https://www.netquake.io/",
+          "source_repository": null,
+          "launch_url": "https://www.netquake.io/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "Quake engine (NetQuake)",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "quake-ii",
+      "title": "Quake II",
+      "developer": "id Software",
+      "original_release_year": 1997,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "q2.pieter.com browser edition",
+          "source_url": "https://q2.pieter.com/",
+          "source_repository": null,
+          "launch_url": "https://q2.pieter.com/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "FTE-based browser multiplayer edition",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "quake-iii-arena",
+      "title": "Quake III Arena",
+      "developer": "id Software",
+      "original_release_year": 1999,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Q3JS",
+          "source_url": "https://q3js.com/",
+          "source_repository": null,
+          "launch_url": "https://q3js.com/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "ioquake3",
+          "license": "GPL-3.0 (ioquake3 engine); game data rights not independently verified",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "BROKEN",
+          "playability_class": "BROKEN",
+          "last_verified": "2026-12-17",
+          "test_report": "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        },
+        {
+          "port_index": 1,
+          "name": "q3.pieter.com",
+          "source_url": "https://q3.pieter.com/",
+          "source_repository": null,
+          "launch_url": "https://q3.pieter.com/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript"
+          ],
+          "engine": "ioquake3-based browser build",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-to-castle-wolfenstein",
+      "title": "Return to Castle Wolfenstein",
+      "developer": "Gray Matter Interactive; Nerve Software",
+      "original_release_year": 2001,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "rtcw.pieter.com browser port",
+          "source_url": "https://rtcw.pieter.com/",
+          "source_repository": null,
+          "launch_url": "https://rtcw.pieter.com/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "iortcw-based browser build",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "red-alert-2",
+      "title": "Command & Conquer: Red Alert 2",
+      "developer": "Westwood Pacific",
+      "original_release_year": 2000,
+      "genre": [
+        "real-time-strategy"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "2D/3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Chrono Divide",
+          "source_url": "https://chronodivide.com/",
+          "source_repository": null,
+          "launch_url": "https://chronodivide.com/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "WebGL"
+          ],
+          "engine": "custom browser recreation",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-most-wanted",
+      "title": "Need for Speed: Most Wanted",
+      "developer": "EA Black Box",
+      "original_release_year": 2005,
+      "genre": [
+        "racing"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "NFSMW Online",
+          "source_url": "https://nfsmwonline.com/",
+          "source_repository": null,
+          "launch_url": "https://nfsmwonline.com/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "WebSockets"
+          ],
+          "engine": "browser multiplayer build (engine not stated)",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "minecraft-1-8-8",
+      "title": "Minecraft 1.8.8",
+      "developer": "Mojang Studios",
+      "original_release_year": 2009,
+      "genre": [
+        "sandbox",
+        "survival"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "EaglercraftX 1.8.8",
+          "source_url": "https://wasmarcade.com/minecraft",
+          "source_repository": null,
+          "launch_url": "https://wasmarcade.com/minecraft",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "WebGL",
+            "JavaScript"
+          ],
+          "engine": "EaglercraftX",
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-binding-of-isaac-repentance-plus",
+      "title": "The Binding of Isaac: Repentance+",
+      "developer": "Edmund McMillen; Nicalis (Repentance+)",
+      "original_release_year": 2011,
+      "genre": [
+        "action",
+        "roguelike",
+        "role-playing"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/chiikabu/the-browsing-of-isaac"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "The Browsing of Isaac",
+          "source_url": "https://tboi.online/",
+          "source_repository": "https://github.com/chiikabu/the-browsing-of-isaac",
+          "launch_url": "https://tboi.online/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "Emscripten",
+            "JavaScript"
+          ],
+          "engine": "static recompilation to WebAssembly",
+          "license": "GPL-3.0",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "UNVERIFIED",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "battle-city",
+      "title": "Battle City",
+      "developer": "Namco",
+      "original_release_year": 1985,
+      "genre": [
+        "action",
+        "arcade"
+      ],
+      "original_platform": "nes",
+      "graphics_type": "2D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/vgrichina/battlecity"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Battle City browser reimplementation",
+          "source_url": "https://battle-city.berrry.app/",
+          "source_repository": "https://github.com/vgrichina/battlecity",
+          "launch_url": "https://battle-city.berrry.app/",
+          "launch_method": "external",
+          "technology": [
+            "JavaScript",
+            "HTML5",
+            "Canvas"
+          ],
+          "engine": "custom 6502-disassembly-driven reimplementation",
+          "license": "UNVERIFIED (GitHub API reports no license)",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "battle-city",
+              "port_index": 0,
+              "title": "battle-city::0",
+              "url": "https://battle-city.berrry.app/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 9684,
+              "error": null,
+              "evidence": {
+                "game_id": "battle-city",
+                "port_index": 0,
+                "url": "https://battle-city.berrry.app/",
+                "final_url": "https://battle-city.berrry.app/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "game",
+                  "class_name": "",
+                  "canvas_width": 768,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 768,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 768,
+                  "height": 720,
+                  "sampled_pixels": 22176,
+                  "unique_colors": 47,
+                  "dominant_fraction": 0.8397,
+                  "non_dominant_fraction": 0.1603
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "Enter",
+                  "ArrowUp",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "Space"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 5720
+              }
+            },
+            "mobile": {
+              "game_id": "battle-city",
+              "port_index": 0,
+              "url": "https://battle-city.berrry.app/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:30:46.843Z",
+              "http_status": 200,
+              "final_url": "https://battle-city.berrry.app/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 3853
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "crash-bash",
+      "title": "Crash Bash",
+      "developer": "Eurocom",
+      "original_release_year": 2000,
+      "genre": [
+        "party",
+        "action"
+      ],
+      "original_platform": "playstation",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Crash Bash Online",
+          "source_url": "https://crashbash.app/",
+          "source_repository": null,
+          "launch_url": "https://crashbash.app/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "WebSockets"
+          ],
+          "engine": null,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "formula-one-06",
+      "title": "Formula One 06",
+      "developer": "Studio Liverpool",
+      "original_release_year": 2006,
+      "genre": [
+        "racing",
+        "sports"
+      ],
+      "original_platform": "playstation-2",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "F1 2006 Online",
+          "source_url": "https://f12006.online/",
+          "source_repository": null,
+          "launch_url": "https://f12006.online/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "WebSockets"
+          ],
+          "engine": null,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "tekken-5",
+      "title": "Tekken 5",
+      "developer": "Namco",
+      "original_release_year": 2004,
+      "genre": [
+        "fighting"
+      ],
+      "original_platform": "arcade",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Tekken 5 Online",
+          "source_url": "https://tekken5.online/",
+          "source_repository": null,
+          "launch_url": "https://tekken5.online/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "WebSockets"
+          ],
+          "engine": null,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ssx-3",
+      "title": "SSX 3",
+      "developer": "EA Canada",
+      "original_release_year": 2003,
+      "genre": [
+        "sports",
+        "racing"
+      ],
+      "original_platform": "playstation-2",
+      "graphics_type": "3D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "EXTERNAL_ONLY",
+      "description": null,
+      "source_repositories": [],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "SSX 3 Online",
+          "source_url": "https://ssx3.online/",
+          "source_repository": null,
+          "launch_url": "https://ssx3.online/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "WebSockets"
+          ],
+          "engine": null,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "river-raid",
+      "title": "River Raid",
+      "developer": "Activision (Carol Shaw)",
+      "original_release_year": 1982,
+      "genre": [
+        "shoot-em-up",
+        "action"
+      ],
+      "original_platform": "atari-2600",
+      "graphics_type": "2D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/Plicerin/riverraid-rom-port"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "River Raid ROM Port",
+          "source_url": "https://plicerin.github.io/riverraid-rom-port/",
+          "source_repository": "https://github.com/Plicerin/riverraid-rom-port",
+          "launch_url": "https://plicerin.github.io/riverraid-rom-port/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript"
+          ],
+          "engine": "instruction-by-instruction port with 6502 core",
+          "license": "UNVERIFIED (GitHub API reports no license)",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "river-raid",
+              "port_index": 0,
+              "title": "river-raid::0",
+              "url": "https://plicerin.github.io/riverraid-rom-port/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 9768,
+              "error": null,
+              "evidence": {
+                "game_id": "river-raid",
+                "port_index": 0,
+                "url": "https://plicerin.github.io/riverraid-rom-port/",
+                "final_url": "https://plicerin.github.io/riverraid-rom-port/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 640,
+                  "canvas_height": 398,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 722,
+                  "height": 449
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 722,
+                  "height": 450,
+                  "sampled_pixels": 20453,
+                  "unique_colors": 226,
+                  "dominant_fraction": 0.3611,
+                  "non_dominant_fraction": 0.6389
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 5413
+              }
+            },
+            "mobile": {
+              "game_id": "river-raid",
+              "port_index": 0,
+              "url": "https://plicerin.github.io/riverraid-rom-port/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:30:56.234Z",
+              "http_status": 200,
+              "final_url": "https://plicerin.github.io/riverraid-rom-port/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": true,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 4252
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pac-man",
+      "title": "Pac-Man",
+      "developer": "Namco",
+      "original_release_year": 1980,
+      "genre": [
+        "arcade",
+        "maze"
+      ],
+      "original_platform": "arcade",
+      "graphics_type": "2D",
+      "legal_status": "UNVERIFIED",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": null,
+      "source_repositories": [
+        "https://github.com/mumuy/pacman",
+        "https://github.com/platzhersh/pacman-canvas"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "mumuy/pacman HTML5",
+          "source_url": "https://passer-by.com/pacman/",
+          "source_repository": "https://github.com/mumuy/pacman",
+          "launch_url": "https://passer-by.com/pacman/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "Canvas",
+            "JavaScript"
+          ],
+          "engine": "custom HTML5 game",
+          "license": "MIT",
+          "legal_status": "UNVERIFIED",
+          "verification_status": "EXTERNAL_ONLY",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": "2026-12-17",
+          "test_report": "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50045653326/job/154278876395",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        },
+        {
+          "port_index": 1,
+          "name": "Pacman Canvas (platzhersh)",
+          "source_url": "https://pacman.platzh1rsch.ch/",
+          "source_repository": "https://github.com/platzhersh/pacman-canvas",
+          "launch_url": "https://pacman.platzh1rsch.ch/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom canvas game",
+          "license": "CC0-1.0",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "pac-man",
+              "port_index": 1,
+              "title": "pac-man::1",
+              "url": "https://pacman.platzh1rsch.ch/",
+              "test_status": "passed",
+              "verification_status_before": "NEEDS_COMPATIBILITY_TEST",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "NEEDS_COMPATIBILITY_TEST",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 14291,
+              "error": null,
+              "evidence": {
+                "game_id": "pac-man",
+                "port_index": 1,
+                "url": "https://pacman.platzh1rsch.ch/",
+                "final_url": "https://pacman.platzh1rsch.ch/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "myCanvas",
+                  "class_name": "",
+                  "canvas_width": 540,
+                  "canvas_height": 390,
+                  "text_length": 20,
+                  "child_count": 1,
+                  "width": 540,
+                  "height": 390
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 540,
+                  "height": 390,
+                  "sampled_pixels": 23400,
+                  "unique_colors": 100,
+                  "dominant_fraction": 0.7063,
+                  "non_dominant_fraction": 0.2937
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 8221
+              }
+            },
+            "mobile": {
+              "game_id": "pac-man",
+              "port_index": 1,
+              "url": "https://pacman.platzh1rsch.ch/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:31:31.539Z",
+              "http_status": 200,
+              "final_url": "https://pacman.platzh1rsch.ch/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": true,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 5954
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "skifree-js",
+      "title": "SkiFree",
+      "developer": "Dan Friedman (basicallydan)",
+      "original_release_year": 1991,
+      "genre": [
+        "sports",
+        "arcade",
+        "casual"
+      ],
+      "original_platform": "windows-classic",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A JavaScript and Canvas browser port of Chris Pirih's 1991 SkiFree downhill skiing game, including trees, monsters, distance tracking and touch controls.",
+      "source_repositories": [
+        "https://github.com/basicallydan/skifree.js"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Skifree.js GitHub Pages build",
+          "source_url": "https://basicallydan.github.io/skifree.js/",
+          "source_repository": "https://github.com/basicallydan/skifree.js",
+          "launch_url": "https://basicallydan.github.io/skifree.js/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom canvas game",
+          "license": "MIT (code; sprite credit noted in README)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "skifree-js",
+              "port_index": 0,
+              "title": "skifree-js::0",
+              "url": "https://basicallydan.github.io/skifree.js/",
+              "test_status": "passed",
+              "verification_status_before": "NEEDS_COMPATIBILITY_TEST",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "NEEDS_COMPATIBILITY_TEST",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 9499,
+              "error": null,
+              "evidence": {
+                "game_id": "skifree-js",
+                "port_index": 0,
+                "url": "https://basicallydan.github.io/skifree.js/",
+                "final_url": "https://basicallydan.github.io/skifree.js/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "skifree-canvas",
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 83,
+                  "dominant_fraction": 0.9765,
+                  "non_dominant_fraction": 0.0235
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowDown",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "KeyF"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 5542
+              }
+            },
+            "mobile": {
+              "game_id": "skifree-js",
+              "port_index": 0,
+              "url": "https://basicallydan.github.io/skifree.js/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:31:43.162Z",
+              "http_status": 200,
+              "final_url": "https://basicallydan.github.io/skifree.js/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 3862
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clumsy-bird",
+      "title": "Clumsy Bird",
+      "developer": "Ellison Leão (ellisonleao)",
+      "original_release_year": 2014,
+      "genre": [
+        "arcade",
+        "casual",
+        "endless-runner"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A MelonJS and HTML5 Canvas endless flyer by Ellison Leão; its README describes it as a MelonJS \"Flappy Bird\" clone.",
+      "source_repositories": [
+        "https://github.com/ellisonleao/clumsy-bird"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official GitHub Pages build",
+          "source_url": "https://ellisonleao.github.io/clumsy-bird/",
+          "source_repository": "https://github.com/ellisonleao/clumsy-bird",
+          "launch_url": "https://ellisonleao.github.io/clumsy-bird/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas",
+            "MelonJS"
+          ],
+          "engine": "MelonJS",
+          "license": "GPL-3.0",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "clumsy-bird",
+              "port_index": 0,
+              "title": "clumsy-bird::0",
+              "url": "https://ellisonleao.github.io/clumsy-bird/",
+              "test_status": "passed",
+              "verification_status_before": "NEEDS_COMPATIBILITY_TEST",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "NEEDS_COMPATIBILITY_TEST",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 8937,
+              "error": null,
+              "evidence": {
+                "game_id": "clumsy-bird",
+                "port_index": 0,
+                "url": "https://ellisonleao.github.io/clumsy-bird/",
+                "final_url": "https://ellisonleao.github.io/clumsy-bird/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 1080,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1080,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1080,
+                  "height": 720,
+                  "sampled_pixels": 21600,
+                  "unique_colors": 77,
+                  "dominant_fraction": 0.4516,
+                  "non_dominant_fraction": 0.5484
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "Space",
+                  "ArrowUp"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 5216
+              }
+            },
+            "mobile": {
+              "game_id": "clumsy-bird",
+              "port_index": 0,
+              "url": "https://ellisonleao.github.io/clumsy-bird/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:31:52.340Z",
+              "http_status": 200,
+              "final_url": "https://ellisonleao.github.io/clumsy-bird/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 3626
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "blockly-games-maze",
+      "title": "Blockly Games: Maze",
+      "developer": "Google Blockly team / Blockly Games contributors",
+      "original_release_year": 2014,
+      "genre": [
+        "education",
+        "puzzle",
+        "maze"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A Blockly visual-programming puzzle: assemble blocks and run the program to guide the character through the maze.",
+      "source_repositories": [
+        "https://github.com/blockly-games/blockly-games"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official Blockly Games page (Maze)",
+          "source_url": "https://blockly.games/maze?lang=en",
+          "source_repository": "https://github.com/blockly-games/blockly-games",
+          "launch_url": "https://blockly.games/maze?lang=en",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "SVG",
+            "Blockly"
+          ],
+          "engine": "Blockly Games",
+          "license": "Apache-2.0",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "blockly-games-maze",
+              "port_index": 0,
+              "title": "blockly-games-maze::0",
+              "url": "https://blockly.games/maze?lang=en",
+              "test_status": "passed",
+              "verification_status_before": "NEEDS_COMPATIBILITY_TEST",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "NEEDS_COMPATIBILITY_TEST",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 10903,
+              "error": null,
+              "evidence": {
+                "game_id": "blockly-games-maze",
+                "port_index": 0,
+                "url": "https://blockly.games/maze?lang=en",
+                "final_url": "https://blockly.games/maze?lang=en",
+                "http_status": 200,
+                "surface_selector": "#svgMaze",
+                "surface_info": {
+                  "tag_name": "svg",
+                  "id": "svgMaze",
+                  "class_name": null,
+                  "canvas_width": null,
+                  "canvas_height": null,
+                  "text_length": 0,
+                  "child_count": 156,
+                  "width": 400,
+                  "height": 400
+                },
+                "surface_mode": "dom",
+                "pixel_stats": null,
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": true,
+                "input_keys": [],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 6788
+              }
+            },
+            "mobile": {
+              "game_id": "blockly-games-maze",
+              "port_index": 0,
+              "url": "https://blockly.games/maze?lang=en",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:32:02.863Z",
+              "http_status": 200,
+              "final_url": "https://blockly.games/maze?lang=en",
+              "surface_selector": "#svgMaze",
+              "surface_mode": "dom",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": false,
+              "screenshot_changed": false,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 4014
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "blockly-games-bird",
+      "title": "Blockly Games: Bird",
+      "developer": "Google Blockly team / Blockly Games contributors",
+      "original_release_year": 2014,
+      "genre": [
+        "education",
+        "puzzle",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A Blockly visual-programming game: assemble blocks and run the program to help the bird reach the target.",
+      "source_repositories": [
+        "https://github.com/blockly-games/blockly-games"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official Blockly Games page (Bird)",
+          "source_url": "https://blockly.games/bird?lang=en",
+          "source_repository": "https://github.com/blockly-games/blockly-games",
+          "launch_url": "https://blockly.games/bird?lang=en",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "SVG",
+            "Blockly"
+          ],
+          "engine": "Blockly Games",
+          "license": "Apache-2.0",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "blockly-games-bird",
+              "port_index": 0,
+              "title": "blockly-games-bird::0",
+              "url": "https://blockly.games/bird?lang=en",
+              "test_status": "passed",
+              "verification_status_before": "NEEDS_COMPATIBILITY_TEST",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "NEEDS_COMPATIBILITY_TEST",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 10856,
+              "error": null,
+              "evidence": {
+                "game_id": "blockly-games-bird",
+                "port_index": 0,
+                "url": "https://blockly.games/bird?lang=en",
+                "final_url": "https://blockly.games/bird?lang=en",
+                "http_status": 200,
+                "surface_selector": "#svgBird",
+                "surface_info": {
+                  "tag_name": "svg",
+                  "id": "svgBird",
+                  "class_name": null,
+                  "canvas_width": null,
+                  "canvas_height": null,
+                  "text_length": 0,
+                  "child_count": 11,
+                  "width": 400,
+                  "height": 400
+                },
+                "surface_mode": "dom",
+                "pixel_stats": null,
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": true,
+                "input_keys": [],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 6756
+              }
+            },
+            "mobile": {
+              "game_id": "blockly-games-bird",
+              "port_index": 0,
+              "url": "https://blockly.games/bird?lang=en",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:32:13.731Z",
+              "http_status": 200,
+              "final_url": "https://blockly.games/bird?lang=en",
+              "surface_selector": "#svgBird",
+              "surface_mode": "dom",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": false,
+              "screenshot_changed": false,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 4022
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "formula-1-wasm4",
+      "title": "Formula 1 (WASM-4)",
+      "developer": "joyrider3774",
+      "original_release_year": null,
+      "genre": [
+        "racing",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A Game & Watch-style Formula 1 racing game for the WASM-4 fantasy console, delivered as a WebAssembly cartridge and Canvas display in the browser.",
+      "source_repositories": [
+        "https://github.com/joyrider3774/formula1_wasm4"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official GitHub Pages build",
+          "source_url": "https://joyrider3774.github.io/formula1_wasm4/",
+          "source_repository": "https://github.com/joyrider3774/formula1_wasm4",
+          "launch_url": "https://joyrider3774.github.io/formula1_wasm4/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "Canvas",
+            "WASM-4"
+          ],
+          "engine": "WASM-4 web runtime",
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "formula-1-wasm4",
+              "port_index": 0,
+              "title": "formula-1-wasm4::0",
+              "url": "https://joyrider3774.github.io/formula1_wasm4/",
+              "test_status": "passed",
+              "verification_status_before": "NEEDS_COMPATIBILITY_TEST",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "NEEDS_COMPATIBILITY_TEST",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 9730,
+              "error": null,
+              "evidence": {
+                "game_id": "formula-1-wasm4",
+                "port_index": 0,
+                "url": "https://joyrider3774.github.io/formula1_wasm4/",
+                "final_url": "https://joyrider3774.github.io/formula1_wasm4/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 160,
+                  "canvas_height": 160,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 720,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 720,
+                  "height": 720,
+                  "sampled_pixels": 20736,
+                  "unique_colors": 4,
+                  "dominant_fraction": 0.7019,
+                  "non_dominant_fraction": 0.2981
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "KeyX",
+                  "KeyZ"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 5926
+              }
+            },
+            "mobile": {
+              "game_id": "formula-1-wasm4",
+              "port_index": 0,
+              "url": "https://joyrider3774.github.io/formula1_wasm4/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:32:23.769Z",
+              "http_status": 200,
+              "final_url": "https://joyrider3774.github.io/formula1_wasm4/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 3704
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sapper-wasm4",
+      "title": "Sapper (WASM-4)",
+      "developer": "ov7a",
+      "original_release_year": null,
+      "genre": [
+        "puzzle"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A Minesweeper-style puzzle game for the WASM-4 fantasy console, delivered as a WebAssembly cartridge and Canvas display in the browser.",
+      "source_repositories": [
+        "https://github.com/ov7a/sapper"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official GitHub Pages build",
+          "source_url": "https://ov7a.github.io/sapper/",
+          "source_repository": "https://github.com/ov7a/sapper",
+          "launch_url": "https://ov7a.github.io/sapper/",
+          "launch_method": "external",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "Canvas",
+            "WASM-4"
+          ],
+          "engine": "WASM-4 web runtime",
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "sapper-wasm4",
+              "port_index": 0,
+              "title": "sapper-wasm4::0",
+              "url": "https://ov7a.github.io/sapper/",
+              "test_status": "passed",
+              "verification_status_before": "NEEDS_COMPATIBILITY_TEST",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "NEEDS_COMPATIBILITY_TEST",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 9242,
+              "error": null,
+              "evidence": {
+                "game_id": "sapper-wasm4",
+                "port_index": 0,
+                "url": "https://ov7a.github.io/sapper/",
+                "final_url": "https://ov7a.github.io/sapper/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 160,
+                  "canvas_height": 160,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 720,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 720,
+                  "height": 720,
+                  "sampled_pixels": 20736,
+                  "unique_colors": 3,
+                  "dominant_fraction": 0.8365,
+                  "non_dominant_fraction": 0.1635
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "KeyX",
+                  "KeyZ"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 5711
+              }
+            },
+            "mobile": {
+              "game_id": "sapper-wasm4",
+              "port_index": 0,
+              "url": "https://ov7a.github.io/sapper/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-17T18:32:33.251Z",
+              "http_status": 200,
+              "final_url": "https://ov7a.github.io/sapper/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": false,
+              "screenshot_changed": false,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 3400
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -25,13 +25,25 @@
       "web_port_count": 4,
       "browser_playable_games": 0,
       "browser_playable_web_ports": 0,
+      "browser_playable_with_user_files_games": 0,
+      "browser_playable_with_user_files_web_ports": 0,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0,
       "needs_user_assets_games": 3,
       "external_only_games": 0,
       "research_only_games": 0,
+      "playability_classes": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 4,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
       "execution_status": {
         "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
         "NEEDS_USER_ASSETS": 3,
         "EXTERNAL_ONLY": 0,
@@ -44,7 +56,22 @@
   },
   "count": 4,
   "browser_playable_games": [],
+  "browser_playable_with_user_files_games": [],
   "browser_partial_games": [],
+  "games_by_playability_class": {
+    "PLAYABLE": [],
+    "PLAYABLE_WITH_USER_FILES": [],
+    "PARTIALLY_PLAYABLE": [],
+    "NEEDS_COMPATIBILITY_TEST": [
+      "banjo-kazooie",
+      "conkers-bad-fur-day",
+      "super-mario-64",
+      "majoras-mask"
+    ],
+    "RESEARCH_ONLY": [],
+    "BROKEN": [],
+    "UNAVAILABLE": []
+  },
   "games": [
     {
       "id": "banjo-kazooie",
@@ -105,7 +132,8 @@
           "web_port_release_year": null,
           "notes": [
             "Curated source describes a WebGPU browser fork of the static recompilation."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -153,7 +181,8 @@
         "No hosted launch URL was verified; the repository requires the original ROM."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "conkers-bad-fur-day",
@@ -216,7 +245,8 @@
           "web_port_release_year": null,
           "notes": [
             "Curated source describes a WebGPU browser fork of the static recompilation."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -264,7 +294,8 @@
         "No hosted launch URL was verified; the repository requires the original ROM."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "super-mario-64",
@@ -328,7 +359,8 @@
           "web_port_release_year": null,
           "notes": [
             "SubmitGame's browser table lists this as Super Mario 64 Multiplayer (N64, multiplayer)."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -374,7 +406,8 @@
         "No automated test was added for this first pass; asset and multiplayer-server requirements are unconfirmed."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "majoras-mask",
@@ -436,7 +469,8 @@
           "web_port_release_year": null,
           "notes": [
             "Curated source describes a WebGPU browser fork of the static recompilation."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -484,7 +518,8 @@
         "No hosted launch URL was verified; the repository is a browser build project and requires the original ROM."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     }
   ]
 }

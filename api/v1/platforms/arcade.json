@@ -22,19 +22,31 @@
       "release_year": null,
       "browser_track": "browser_candidate",
       "game_count": 2,
-      "web_port_count": 2,
-      "browser_playable_games": 0,
-      "browser_playable_web_ports": 0,
+      "web_port_count": 3,
+      "browser_playable_games": 1,
+      "browser_playable_web_ports": 1,
+      "browser_playable_with_user_files_games": 0,
+      "browser_playable_with_user_files_web_ports": 0,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0,
       "needs_user_assets_games": 0,
-      "external_only_games": 2,
+      "external_only_games": 1,
       "research_only_games": 0,
+      "playability_classes": {
+        "PLAYABLE": 1,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 1,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
       "execution_status": {
-        "PLAYABLE": 0,
+        "PLAYABLE": 1,
+        "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
         "NEEDS_USER_ASSETS": 0,
-        "EXTERNAL_ONLY": 2,
+        "EXTERNAL_ONLY": 1,
         "NEEDS_COMPATIBILITY_TEST": 0,
         "BROKEN": 0,
         "UNAVAILABLE": 0,
@@ -43,8 +55,24 @@
     }
   },
   "count": 2,
-  "browser_playable_games": [],
+  "browser_playable_games": [
+    "pac-man"
+  ],
+  "browser_playable_with_user_files_games": [],
   "browser_partial_games": [],
+  "games_by_playability_class": {
+    "PLAYABLE": [
+      "pac-man"
+    ],
+    "PLAYABLE_WITH_USER_FILES": [],
+    "PARTIALLY_PLAYABLE": [],
+    "NEEDS_COMPATIBILITY_TEST": [
+      "tekken-5"
+    ],
+    "RESEARCH_ONLY": [],
+    "BROKEN": [],
+    "UNAVAILABLE": []
+  },
   "games": [
     {
       "id": "pac-man",
@@ -107,7 +135,46 @@
           "web_port_release_year": null,
           "notes": [
             "GitHub API on 2026-12-17 reports MIT and homepage https://passer-by.com/pacman/."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
+        },
+        {
+          "name": "Pacman Canvas (platzhersh)",
+          "source_url": "https://pacman.platzh1rsch.ch/",
+          "source_repository": "https://github.com/platzhersh/pacman-canvas",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom canvas game",
+          "launch_url": "https://pacman.platzh1rsch.ch/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "CC0-1.0",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": 2012,
+          "notes": [
+            "GitHub API on 2026-12-17 reports CC0-1.0 and repository creation 2012-07-20 for platzhersh/pacman-canvas.",
+            "The live page is an HTML5 Canvas Pac-Man reimplementation. Original Pac-Man rights remain with Namco; the port license does not grant original arcade assets, and no original arcade files are copied into this archive."
+          ],
+          "playability_class": "PLAYABLE"
         }
       ],
       "artwork": [],
@@ -118,7 +185,7 @@
       "gameplay_screenshot_sources": [],
       "graphics_type": "2D",
       "graphics_type_source": "curated",
-      "execution_status": "EXTERNAL_ONLY",
+      "execution_status": "PLAYABLE",
       "emulator_requirements": [
         {
           "name": "mumuy/pacman HTML5",
@@ -126,6 +193,13 @@
           "emulator_id": null,
           "core_id": null,
           "status": "EXTERNAL_ONLY"
+        },
+        {
+          "name": "Pacman Canvas (platzhersh)",
+          "engine": "custom canvas game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
         }
       ],
       "required_user_assets": [],
@@ -138,7 +212,8 @@
       "save_support": null,
       "browser_compatibility": null,
       "source_repositories": [
-        "https://github.com/mumuy/pacman"
+        "https://github.com/mumuy/pacman",
+        "https://github.com/platzhersh/pacman-canvas"
       ],
       "license_information": {
         "game": "UNVERIFIED",
@@ -149,14 +224,16 @@
       },
       "verification_date": "2026-12-17",
       "verification_evidence": [
-        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50045653326/job/154278876395"
+        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50045653326/job/154278876395",
+        "validation/reports/playwright-results.json"
       ],
       "known_issues": [
         "The code repository is MIT-licensed; the Pac-Man name and characters remain Namco intellectual property.",
         "A real Playwright probe from GitHub Actions received HTTP 403 from the source site on 2026-12-17; the game is recorded as external-only and is not counted as playable."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
     },
     {
       "id": "tekken-5",
@@ -220,7 +297,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -264,7 +342,8 @@
         "Curated source lists it as plays instantly and multiplayer; not tested in this archive."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     }
   ]
 }

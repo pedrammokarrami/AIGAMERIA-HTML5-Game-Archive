@@ -3,41 +3,473 @@
   "description": "Playwright probes. A probe only changes a web port from UNVERIFIED to classification_on_pass when the real Chromium test passes. Failed probes are never marked PLAYABLE.",
   "probes": [
     {
-      "game_id": "a-dark-room", "port_index": 0, "url": "https://adarkroom.doublespeakgames.com/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas", "#game", "#main", "main", ".game", ".game-container"], "surface_min": {"width": 120, "height": 100},
+      "game_id": "a-dark-room",
+      "port_index": 0,
+      "url": "https://adarkroom.doublespeakgames.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "#game",
+        "#main",
+        "main",
+        ".game",
+        ".game-container"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
       "allow_loading_overlay": false,
-      "input": {"click_surface_first": false, "click_text": "light fire", "keys": [], "expect_effect": true},
-      "partial_note": null, "notes": ["The desktop game starts with a dark screen and a light fire action; the probe clicks it and requires a visible state/text change."]
+      "input": {
+        "click_surface_first": false,
+        "click_text": "light fire",
+        "keys": [],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "The desktop game starts with a dark screen and a light fire action; the probe clicks it and requires a visible state/text change."
+      ]
     },
     {
-      "game_id": "hextris", "port_index": 0, "url": "https://hextris.io/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"], "expect_effect": true},
-      "partial_note": null, "notes": ["Canvas game; probe checks live surface, fatal errors, loading overlay and response to key input."]
+      "game_id": "hextris",
+      "port_index": 0,
+      "url": "https://hextris.io/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "Canvas game; probe checks live surface, fatal errors, loading overlay and response to key input."
+      ]
     },
     {
-      "game_id": "astray", "port_index": 0, "url": "https://wwwtyro.github.io/Astray/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["ArrowUp", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyD"], "expect_effect": true},
-      "partial_note": null, "notes": ["WebGL maze game; the click focuses/enters the canvas for the keyboard probe."]
+      "game_id": "astray",
+      "port_index": 0,
+      "url": "https://wwwtyro.github.io/Astray/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight",
+          "KeyW",
+          "KeyA",
+          "KeyD"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "WebGL maze game; the click focuses/enters the canvas for the keyboard probe."
+      ]
     },
     {
-      "game_id": "chrome-dino", "port_index": 0, "url": "https://chromedino.com/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["Space", "ArrowUp"], "expect_effect": true},
-      "partial_note": null, "notes": ["Extracted T-Rex Runner port; keyboard input starts/advances the run. The visual check retries while the first frame renders."]
+      "game_id": "chrome-dino",
+      "port_index": 0,
+      "url": "https://chromedino.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "ArrowUp"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "Extracted T-Rex Runner port; keyboard input starts/advances the run. The visual check retries while the first frame renders."
+      ]
     },
     {
-      "game_id": "battle-city", "port_index": 0, "url": "https://battle-city.berrry.app/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["Enter", "ArrowUp", "ArrowLeft", "ArrowRight", "Space"], "expect_effect": true},
-      "partial_note": null, "notes": ["Browser reimplementation; the probe dispatches real keyboard input and requires a changing game surface."]
+      "game_id": "battle-city",
+      "port_index": 0,
+      "url": "https://battle-city.berrry.app/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight",
+          "Space"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser reimplementation; the probe dispatches real keyboard input and requires a changing game surface."
+      ]
     },
     {
-      "game_id": "river-raid", "port_index": 0, "url": "https://plicerin.github.io/riverraid-rom-port/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"], "expect_effect": true},
-      "partial_note": null, "notes": ["Atari 2600 browser port; the probe checks the canvas and real keyboard input."]
+      "game_id": "river-raid",
+      "port_index": 0,
+      "url": "https://plicerin.github.io/riverraid-rom-port/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "Atari 2600 browser port; the probe checks the canvas and real keyboard input."
+      ]
+    },
+    {
+      "game_id": "hexgl",
+      "port_index": 0,
+      "url": "https://hexgl.bkcore.com/play/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 160,
+        "height": 120
+      },
+      "allow_loading_overlay": false,
+      "pre_surface_click_texts": [
+        "START",
+        "Click/Touch to continue."
+      ],
+      "pre_surface_click_wait_ms": 2500,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "expect_effect": true,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Live GitHub-homepage-backed HexGL build. The probe clicks START and the Click/Touch to continue prompt, then requires the WebGL canvas and a screenshot change from real keyboard input."
+      ]
+    },
+    {
+      "game_id": "2048",
+      "port_index": 1,
+      "url": "https://peter.tilde.team/games/w4-2048/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_input_wait_ms": 1600
+      },
+      "partial_note": null,
+      "notes": [
+        "w4-2048 WASM-4 port. The probe uses real arrow/X input and requires the Canvas screenshot to change."
+      ]
+    },
+    {
+      "game_id": "floppy-bird",
+      "port_index": 1,
+      "url": "https://nebez.github.io/floppybird/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "#gamecontainer",
+        "#gamescreen",
+        "#sky",
+        "#flyarea"
+      ],
+      "surface_min": {
+        "width": 150,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "allowed_page_errors": [
+        "NotAllowedError",
+        "play\\(\\) failed because the user didn't interact"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "ArrowUp"
+        ],
+        "expect_effect": true,
+        "post_input_wait_ms": 1600
+      },
+      "partial_note": null,
+      "notes": [
+        "GitHub Pages DOM/CSS build. The probe clicks the game surface, sends real Space/ArrowUp input and requires a visible screenshot effect.",
+        "The page starts its buzz.js sound before a user gesture; Chromium may reject that autoplay play() promise with NotAllowedError. The probe records all page errors and only treats non-autoplay errors as fatal."
+      ]
+    },
+    {
+      "game_id": "pac-man",
+      "port_index": 1,
+      "url": "https://pacman.platzh1rsch.ch/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "pre_surface_click_texts": [
+        "Click to Play"
+      ],
+      "pre_surface_click_wait_ms": 1200,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "expect_effect": true,
+        "post_input_wait_ms": 1600
+      },
+      "partial_note": null,
+      "notes": [
+        "Pacman Canvas (platzhersh). The probe clicks Click to Play, focuses the canvas and sends real arrow keys; it requires a screenshot change."
+      ]
+    },
+    {
+      "game_id": "skifree-js",
+      "port_index": 0,
+      "url": "https://basicallydan.github.io/skifree.js/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight",
+          "KeyF"
+        ],
+        "expect_effect": true,
+        "post_input_wait_ms": 1800
+      },
+      "partial_note": null,
+      "notes": [
+        "Skifree.js Canvas game. The probe clicks the canvas and sends real skiing keys; it requires a screenshot change."
+      ]
+    },
+    {
+      "game_id": "clumsy-bird",
+      "port_index": 0,
+      "url": "https://ellisonleao.github.io/clumsy-bird/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "ArrowUp"
+        ],
+        "expect_effect": true,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Clumsy Bird MelonJS Canvas game. The probe clicks the surface, sends real Space/ArrowUp input and requires a screenshot change."
+      ]
+    },
+    {
+      "game_id": "blockly-games-maze",
+      "port_index": 0,
+      "url": "https://blockly.games/maze?lang=en",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "#svgMaze"
+      ],
+      "surface_min": {
+        "width": 200,
+        "height": 200
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_text": "Run Program",
+        "keys": [],
+        "expect_effect": true,
+        "post_input_wait_ms": 4500
+      },
+      "partial_note": null,
+      "notes": [
+        "Blockly Games Maze. The probe clicks the real Run Program button and requires the rendered SVG maze to change."
+      ]
+    },
+    {
+      "game_id": "blockly-games-bird",
+      "port_index": 0,
+      "url": "https://blockly.games/bird?lang=en",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "#svgBird"
+      ],
+      "surface_min": {
+        "width": 200,
+        "height": 200
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_text": "Run Program",
+        "keys": [],
+        "expect_effect": true,
+        "post_input_wait_ms": 4500
+      },
+      "partial_note": null,
+      "notes": [
+        "Blockly Games Bird. The probe clicks the real Run Program button and requires the rendered SVG game to change."
+      ]
+    },
+    {
+      "game_id": "formula-1-wasm4",
+      "port_index": 0,
+      "url": "https://joyrider3774.github.io/formula1_wasm4/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "KeyX",
+          "KeyZ"
+        ],
+        "expect_effect": true,
+        "post_input_wait_ms": 1800
+      },
+      "partial_note": null,
+      "notes": [
+        "Formula 1 WASM-4 game. The probe focuses the Canvas with a real click and sends real arrow/X/Z input; it requires a screenshot change."
+      ]
+    },
+    {
+      "game_id": "sapper-wasm4",
+      "port_index": 0,
+      "url": "https://ov7a.github.io/sapper/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "KeyX",
+          "KeyZ"
+        ],
+        "expect_effect": true,
+        "post_input_wait_ms": 1800
+      },
+      "partial_note": null,
+      "notes": [
+        "Sapper WASM-4 game. The probe focuses the Canvas with a real click and sends real arrow/X/Z input; it requires a screenshot change."
+      ]
     }
   ]
 }

@@ -1,46 +1,46 @@
 # Latest Playwright verification summary
 
-- Run at: 2026-12-17T18:26:28.291Z
-- Workflow run: Catalog validation and Playwright probes #16
-- Commit SHA: dfd777ab7282f24b05ea791b9f61a05f34472ae5
+- Run at: 2026-12-17T18:32:36.824Z
+- Workflow run: Catalog validation and Playwright probes #17
+- Commit SHA: 15ee3f24d0d69db5ab0341a94ca94b8250030a1a
 - Branch/ref: feature/universal-playability-expansion
 - Playwright report: `validation/reports/playwright-results.json`
-- Probes: 16 total, 15 passed, 1 failed, 0 missing
+- Probes: 16 total, 16 passed, 0 failed, 0 missing
 - Additional Playwright tests (for example BYO local import): 1 total, 1 passed, 0 failed
-- All Playwright tests: 17 total, 16 passed, 1 failed/missing
+- All Playwright tests: 17 total, 17 passed, 0 failed/missing
 
 | Game | Port | Test | Verification | Duration (ms) | URL |
 |---|---:|---|---|---:|---|
-| a-dark-room | 0 | passed | PLAYABLE | 6715 | https://adarkroom.doublespeakgames.com/ |
-| hextris | 0 | passed | PLAYABLE | 8799 | https://hextris.io/ |
-| astray | 0 | passed | PLAYABLE | 37400 | https://wwwtyro.github.io/Astray/ |
-| chrome-dino | 0 | passed | PLAYABLE | 11228 | https://chromedino.com/ |
-| battle-city | 0 | passed | PLAYABLE | 9222 | https://battle-city.berrry.app/ |
-| river-raid | 0 | passed | PLAYABLE | 9910 | https://plicerin.github.io/riverraid-rom-port/ |
-| hexgl | 0 | passed | PLAYABLE | 89857 | https://hexgl.bkcore.com/play/ |
-| 2048 | 1 | passed | PLAYABLE | 9835 | https://peter.tilde.team/games/w4-2048/ |
-| floppy-bird | 1 | unexpected | BROKEN | 1830 | https://nebez.github.io/floppybird/ |
-| pac-man | 1 | passed | PLAYABLE | 14527 | https://pacman.platzh1rsch.ch/ |
-| skifree-js | 0 | passed | PLAYABLE | 9743 | https://basicallydan.github.io/skifree.js/ |
-| clumsy-bird | 0 | passed | PLAYABLE | 9097 | https://ellisonleao.github.io/clumsy-bird/ |
-| blockly-games-maze | 0 | passed | PLAYABLE | 10992 | https://blockly.games/maze?lang=en |
-| blockly-games-bird | 0 | passed | PLAYABLE | 10894 | https://blockly.games/bird?lang=en |
-| formula-1-wasm4 | 0 | passed | PLAYABLE | 9801 | https://joyrider3774.github.io/formula1_wasm4/ |
-| sapper-wasm4 | 0 | passed | PLAYABLE | 9560 | https://ov7a.github.io/sapper/ |
+| a-dark-room | 0 | passed | PLAYABLE | 6798 | https://adarkroom.doublespeakgames.com/ |
+| hextris | 0 | passed | PLAYABLE | 9349 | https://hextris.io/ |
+| astray | 0 | passed | PLAYABLE | 36926 | https://wwwtyro.github.io/Astray/ |
+| chrome-dino | 0 | passed | PLAYABLE | 10582 | https://chromedino.com/ |
+| battle-city | 0 | passed | PLAYABLE | 9684 | https://battle-city.berrry.app/ |
+| river-raid | 0 | passed | PLAYABLE | 9768 | https://plicerin.github.io/riverraid-rom-port/ |
+| hexgl | 0 | passed | PLAYABLE | 86884 | https://hexgl.bkcore.com/play/ |
+| 2048 | 1 | passed | PLAYABLE | 9957 | https://peter.tilde.team/games/w4-2048/ |
+| floppy-bird | 1 | passed | PLAYABLE | 8678 | https://nebez.github.io/floppybird/ |
+| pac-man | 1 | passed | PLAYABLE | 14291 | https://pacman.platzh1rsch.ch/ |
+| skifree-js | 0 | passed | PLAYABLE | 9499 | https://basicallydan.github.io/skifree.js/ |
+| clumsy-bird | 0 | passed | PLAYABLE | 8937 | https://ellisonleao.github.io/clumsy-bird/ |
+| blockly-games-maze | 0 | passed | PLAYABLE | 10903 | https://blockly.games/maze?lang=en |
+| blockly-games-bird | 0 | passed | PLAYABLE | 10856 | https://blockly.games/bird?lang=en |
+| formula-1-wasm4 | 0 | passed | PLAYABLE | 9730 | https://joyrider3774.github.io/formula1_wasm4/ |
+| sapper-wasm4 | 0 | passed | PLAYABLE | 9242 | https://ov7a.github.io/sapper/ |
 
 ## Additional Playwright tests
 
-- BYO local file import detects synthetic fixtures without uploading — passed (238 ms)
+- BYO local file import detects synthetic fixtures without uploading — passed (195 ms)
 
 ## Catalog counts after this run
 
 - Games: 1344
-- Games with a PLAYABLE web port: 15
+- Games with a PLAYABLE web port: 16
 - Games with a PLAYABLE_WITH_USER_FILES web port: 0
 - Games with PARTIALLY_PLAYABLE web port only: 0
-- Games by playability class: `{"PLAYABLE":15,"PLAYABLE_WITH_USER_FILES":0,"PARTIALLY_PLAYABLE":0,"NEEDS_COMPATIBILITY_TEST":768,"RESEARCH_ONLY":559,"BROKEN":2,"UNAVAILABLE":0}`
+- Games by playability class: `{"PLAYABLE":16,"PLAYABLE_WITH_USER_FILES":0,"PARTIALLY_PLAYABLE":0,"NEEDS_COMPATIBILITY_TEST":768,"RESEARCH_ONLY":559,"BROKEN":1,"UNAVAILABLE":0}`
 - Web ports: 1352
-- Web port statuses: `{"PLAYABLE":15,"PLAYABLE_WITH_USER_FILES":0,"PARTIALLY_PLAYABLE":0,"NEEDS_USER_ASSETS":731,"EXTERNAL_ONLY":21,"NEEDS_COMPATIBILITY_TEST":0,"BROKEN":3,"UNVERIFIED":8,"UNAVAILABLE":1,"RESEARCH_ONLY":560,"NEEDS_ASSETS":13}`
+- Web port statuses: `{"PLAYABLE":16,"PLAYABLE_WITH_USER_FILES":0,"PARTIALLY_PLAYABLE":0,"NEEDS_USER_ASSETS":731,"EXTERNAL_ONLY":21,"NEEDS_COMPATIBILITY_TEST":0,"BROKEN":2,"UNVERIFIED":8,"UNAVAILABLE":1,"RESEARCH_ONLY":560,"NEEDS_ASSETS":13}`
 - Platforms with a PLAYABLE browser game: 5
 - Platform IDs with a PLAYABLE browser game: arcade, atari-2600, browser-html5, nes, windows-classic
 - Sources reviewed: 18
@@ -50,4 +50,4 @@
 
 ## Failed or missing probes
 
-- floppy-bird::1 — unexpected: Error: Fatal page errors while loading https://nebez.github.io/floppybird/
+None.

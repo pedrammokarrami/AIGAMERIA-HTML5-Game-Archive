@@ -25,13 +25,25 @@
       "web_port_count": 10,
       "browser_playable_games": 0,
       "browser_playable_web_ports": 0,
+      "browser_playable_with_user_files_games": 0,
+      "browser_playable_with_user_files_web_ports": 0,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0,
       "needs_user_assets_games": 1,
       "external_only_games": 8,
       "research_only_games": 0,
+      "playability_classes": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 9,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
       "execution_status": {
         "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
         "NEEDS_USER_ASSETS": 1,
         "EXTERNAL_ONLY": 8,
@@ -44,7 +56,27 @@
   },
   "count": 9,
   "browser_playable_games": [],
+  "browser_playable_with_user_files_games": [],
   "browser_partial_games": [],
+  "games_by_playability_class": {
+    "PLAYABLE": [],
+    "PLAYABLE_WITH_USER_FILES": [],
+    "PARTIALLY_PLAYABLE": [],
+    "NEEDS_COMPATIBILITY_TEST": [
+      "day-of-the-tentacle",
+      "doom",
+      "duke-nukem-3d",
+      "dune-ii",
+      "prince-of-persia",
+      "quake",
+      "the-secret-of-monkey-island",
+      "warcraft-ii",
+      "wolfenstein-3d"
+    ],
+    "RESEARCH_ONLY": [],
+    "BROKEN": [],
+    "UNAVAILABLE": []
+  },
   "games": [
     {
       "id": "day-of-the-tentacle",
@@ -103,7 +135,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -148,7 +181,8 @@
         "Exact browser runtime is not documented by the source page."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "doom",
@@ -207,7 +241,8 @@
           "web_port_release_year": null,
           "notes": [
             "Curated sources list it as plays instantly and multiplayer."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         },
         {
           "name": "wasm-doom source port",
@@ -246,7 +281,8 @@
           "web_port_release_year": null,
           "notes": [
             "Recorded as an alternative web port of the same game, not as a separate game."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -303,7 +339,8 @@
         "No hosted launch URL was verified; the repository must be built or served with a legal WAD."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "duke-nukem-3d",
@@ -359,7 +396,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -403,7 +441,8 @@
         "Curated source lists it as playable in the browser; the archive did not copy game data."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "dune-ii",
@@ -461,7 +500,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -505,7 +545,8 @@
         "Curated source lists it as playable in the browser; the archive did not copy game data."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "prince-of-persia",
@@ -563,7 +604,8 @@
           "web_port_release_year": null,
           "notes": [
             "Original release year is from the game's first Apple II release."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -606,7 +648,8 @@
         "Curated source lists it as playable in the browser; the archive did not copy game data."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "quake",
@@ -672,7 +715,8 @@
           "web_port_release_year": null,
           "notes": [
             "Quake engine source has a GPL lineage; this review did not independently verify the site's build license."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -716,7 +760,8 @@
         "Curated source lists it as free demo and multiplayer; not Playwright-tested in this first pass."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "the-secret-of-monkey-island",
@@ -775,7 +820,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -819,7 +865,8 @@
         "Curated source lists it as playable in the browser; the archive did not copy game data."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "warcraft-ii",
@@ -877,7 +924,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -921,7 +969,8 @@
         "Curated source lists it as playable in the browser with multiplayer; the archive did not copy game data."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "wolfenstein-3d",
@@ -979,7 +1028,8 @@
           "web_port_release_year": null,
           "notes": [
             "DOS.Zone hosts the browser page; js-dos is the runtime."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1023,7 +1073,8 @@
         "Listed by the curated source as instantly playable; this archive did not copy or redistribute the game data."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     }
   ]
 }
