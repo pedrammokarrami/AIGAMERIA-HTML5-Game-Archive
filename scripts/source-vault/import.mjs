@@ -508,15 +508,22 @@ async function main() {
 
   let totalBytes = 0;
   const existingByRepo = new Map();
+  const countedExistingRepos = new Set();
   for (const candidate of candidates) {
     const relDir = localRelDir(candidate);
+    const repoKey = normalizeRepo(candidate.repo).key;
     const metadata = await readJson(metadataRelPath(candidate), null);
-    if (metadata?.local_directory && metadata?.source?.total_bytes) {
-      existingByRepo.set(normalizeRepo(candidate.repo).key, { metadata, bytes: metadata.source.total_bytes || 0, relDir });
+    if (!countedExistingRepos.has(repoKey) && metadata?.local_directory && metadata?.source?.total_bytes) {
+      existingByRepo.set(repoKey, { metadata, bytes: metadata.source.total_bytes || 0, relDir });
       totalBytes += metadata.source.total_bytes || 0;
-    } else if (await pathExists(path.join(ROOT, relDir))) {
+      countedExistingRepos.add(repoKey);
+    } else if (!countedExistingRepos.has(repoKey) && await pathExists(path.join(ROOT, relDir))) {
       // Directory exists without metadata; treat its recorded bytes as zero and allow repair import.
-      existingByRepo.set(normalizeRepo(candidate.repo).key, { metadata: null, bytes: 0, relDir });
+      existingByRepo.set(repoKey, { metadata: null, bytes: 0, relDir });
+      countedExistingRepos.add(repoKey);
+    }
+    if (!existingByRepo.has(repoKey)) {
+      existingByRepo.set(repoKey, { metadata, bytes: metadata?.source?.total_bytes || 0, relDir });
     }
   }
 

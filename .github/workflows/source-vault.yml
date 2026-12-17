@@ -119,10 +119,11 @@ jobs:
             build-essential cmake pkg-config python3 python3-venv python3-pip \
             libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev \
             libgl1-mesa-dev libegl1-mesa-dev libdrm-dev libgbm-dev \
-            libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+            libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev \
+            xvfb
 
       - name: Run lightweight build probes
-        run: node scripts/source-vault/build-probes.mjs
+        run: xvfb-run -a node scripts/source-vault/build-probes.mjs
 
       - name: Regenerate reports after build probes
         if: always()

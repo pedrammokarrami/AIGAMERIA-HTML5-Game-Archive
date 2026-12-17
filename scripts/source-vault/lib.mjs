@@ -271,7 +271,7 @@ export async function runCommand(command, args = [], options = {}) {
 }
 
 export async function runShell(command, options = {}) {
-  return runCommand('bash', ['-lc', command], options);
+  return runCommand('bash', ['-c', command], options);
 }
 
 export async function pathExists(target) {
@@ -659,6 +659,11 @@ export async function scanAiCapabilities(rootDir) {
     present: false,
     evidence: [],
   }]));
+  const compiledCapabilities = AI_CAPABILITIES.map((cap) => ({
+    id: cap.id,
+    patterns: cap.patterns.map((pattern) => ({ pattern, regex: new RegExp(escapeRegex(pattern), 'i') })),
+  }));
+  const evidenceLimit = 2;
 
   let scannedFiles = 0;
   let scannedBytes = 0;
@@ -709,31 +714,31 @@ export async function scanAiCapabilities(rootDir) {
       scannedBytes += Math.min(stat.size, perFileBytes);
       if (!text) continue;
 
-      for (const capability of AI_CAPABILITIES) {
+      for (const capability of compiledCapabilities) {
         const record = capabilities[capability.id];
-        if (record.evidence.length >= 3) continue;
-        let matched = null;
-        for (const pattern of capability.patterns) {
-          const regex = new RegExp(escapeRegex(pattern), 'i');
-          if (regex.test(text)) {
-            matched = pattern;
+        if (record.evidence.length >= evidenceLimit) continue;
+        let matchedPattern = null;
+        let matchedRegex = null;
+        for (const candidatePattern of capability.patterns) {
+          if (candidatePattern.regex.test(text)) {
+            matchedPattern = candidatePattern.pattern;
+            matchedRegex = candidatePattern.regex;
             break;
           }
         }
-        if (!matched) continue;
+        if (!matchedPattern) continue;
         record.present = true;
-        const regex = new RegExp(escapeRegex(matched), 'i');
         const lines = text.split(/\r?\n/);
         let lineNumber = 1;
         let lineText = '';
         for (let i = 0; i < lines.length; i += 1) {
-          if (regex.test(lines[i])) {
+          if (matchedRegex.test(lines[i])) {
             lineNumber = i + 1;
             lineText = lines[i].trim().slice(0, 220);
             break;
           }
         }
-        record.evidence.push({ path: rel, line: lineNumber, pattern: matched, excerpt: lineText });
+        record.evidence.push({ path: rel, line: lineNumber, pattern: matchedPattern, excerpt: lineText });
       }
     }
   }
