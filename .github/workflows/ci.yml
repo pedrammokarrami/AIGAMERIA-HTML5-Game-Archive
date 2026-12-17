@@ -43,6 +43,9 @@ jobs:
       - name: Ensure legal BYO test fixtures
         run: npm run fixtures
 
+      - name: Apply verified repository licenses
+        run: npm run apply:research
+
       - name: Validate catalog schema and deduplication
         run: npm run validate
 
