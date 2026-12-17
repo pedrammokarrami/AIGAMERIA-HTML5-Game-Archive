@@ -1,6 +1,6 @@
 # Discovered Gaming Source Projects
 
-Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
+Generated 2026-12-17T23:19:20.666Z. Import date 2026-12-17.
 
 This is the discovery research log, not the imported-source index. Search results are candidates for future curation; they are not imported automatically and are not counted as imported.
 
@@ -50,7 +50,7 @@ This is the discovery research log, not the imported-source index. Search result
 | [zortos293/Lichii](https://github.com/zortos293/Lichii) | 10940 | GPL-3.0 | no | C++ | VERY experimental Nintendo Switch 2 emulator |
 | [valentderah/totk-pc-recomp](https://github.com/valentderah/totk-pc-recomp) | 9249 | MIT | no | C | Static recompilation of The Legend of Zelda: Tears of the Kingdom to native Windows and Linux x86-64, with a Vulkan renderer. Game files not included. |
 | [bfirsh/jsnes](https://github.com/bfirsh/jsnes) | 6449 | Apache-2.0 | no | JavaScript | A JavaScript NES emulator. |
-| [Revivedx/SavageWindRecomp](https://github.com/Revivedx/SavageWindRecomp) | 6064 | NOASSERTION | no | C | Work-in-progress static recompilation of The Legend of Zelda: Breath of the Wild (Switch, v1.9.0) for Windows and Linux. Bring your own dump: no game files, keys or dump… |
+| [Revivedx/SavageWindRecomp](https://github.com/Revivedx/SavageWindRecomp) | 6065 | NOASSERTION | no | C | Work-in-progress static recompilation of The Legend of Zelda: Breath of the Wild (Switch, v1.9.0) for Windows and Linux. Bring your own dump: no game files, keys or dump… |
 | [fogleman/nes](https://github.com/fogleman/nes) | 5674 | MIT | no | Go | NES emulator written in Go. |
 | [amhndu/SimpleNES](https://github.com/amhndu/SimpleNES) | 5112 | GPL-3.0 | no | C++ | An NES emulator in C++ |
 | [in0finite/SanAndreasUnity](https://github.com/in0finite/SanAndreasUnity) | 2742 | MIT | no | C# | Open source reimplementation of GTA San Andreas game engine in Unity |

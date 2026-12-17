@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-17T23:10:31.154Z",
+  "generated_at": "2026-12-17T23:19:20.666Z",
   "generated_for": "AIGAMERIA Universal Gaming Source Vault",
   "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
   "branch": "feature/source-vault-universal-gaming",
@@ -29,64 +29,63 @@
     "catalog_candidates": 178,
     "catalog_unique_repositories": 173,
     "discovery_extra_unique_repositories": 96,
-    "imported_source_repositories": 101,
-    "not_imported_catalog_candidates": 77,
-    "imported_emulators": 13,
+    "imported_source_repositories": 105,
+    "not_imported_catalog_candidates": 73,
+    "imported_emulators": 14,
     "imported_multi_system_projects": 8,
-    "imported_emulator_cores": 21,
+    "imported_emulator_cores": 22,
     "imported_pc_compatibility_projects": 7,
     "imported_game_ports": 12,
     "imported_game_engines": 11,
-    "imported_modding_projects": 14,
-    "imported_ai_gaming_tools": 15,
+    "imported_modding_projects": 15,
+    "imported_ai_gaming_tools": 16,
     "build_verified_projects": 7,
     "partially_buildable_projects": 0,
     "not_buildable_projects": 1,
     "build_probes_skipped": 6,
-    "build_not_tested_projects": 93,
-    "source_bytes_total": 3960076013,
-    "source_bytes_total_human": "3.69 GB",
-    "source_files_total": 218429,
-    "source_code_files_total": 130765,
-    "excluded_files_total": 1215,
-    "excluded_bytes_total": 1134408953,
-    "license_unverified_imported": 30,
+    "build_not_tested_projects": 97,
+    "source_bytes_total": 3999453091,
+    "source_bytes_total_human": "3.72 GB",
+    "source_files_total": 222978,
+    "source_code_files_total": 134657,
+    "excluded_files_total": 1271,
+    "excluded_bytes_total": 1135858308,
+    "license_unverified_imported": 32,
     "catalog_candidates_by_availability": {
-      "UPDATED": 2,
       "MISSING_UPSTREAM_REPOSITORY": 9,
       "DEFERRED_SINGLE_REPO_LIMIT": 2,
       "DEFERRED_TOTAL_BUDGET": 56,
       "IMPORT_FAILED": 1,
-      "DUPLICATE": 5,
-      "IMPORTED": 2
+      "DUPLICATE": 5
     },
     "imported_by_bucket": {
-      "emulator-cores": 21,
+      "emulator-cores": 22,
       "multi-system": 8,
-      "emulators": 13,
+      "emulators": 14,
       "pc-compatibility": 7,
       "game-engines": 11,
       "game-ports": 12,
-      "modding": 14,
-      "ai-gaming": 15
+      "modding": 15,
+      "ai-gaming": 16
     },
     "imported_by_health": {
       "BUILD_VERIFIED": 7,
-      "HEALTHY_VERIFIED": 77,
+      "HEALTHY_VERIFIED": 81,
       "ARCHIVED_BUT_USABLE": 7,
       "EXPERIMENTAL": 9,
       "SOURCE_ONLY": 1
     },
     "imported_by_build_status": {
       "PASSED": 7,
-      "NOT_PROBED": 93,
+      "NOT_TESTED": 1,
+      "NOT_PROBED": 96,
       "FAILED": 1
     },
     "imported_by_license": {
       "GPL-2.0": 18,
-      "UNVERIFIED": 30,
+      "UNVERIFIED": 32,
       "GPL-3.0": 17,
-      "Apache-2.0": 3,
+      "Apache-2.0": 4,
       "MIT": 20,
       "Zlib": 2,
       "BSD-2-Clause": 2,
@@ -94,11 +93,12 @@
       "LGPL-2.1": 3,
       "CC0-1.0": 1,
       "LGPL-3.0": 3,
+      "AGPL-3.0": 1,
       "BSD-3-Clause": 1
     },
     "imported_by_completeness": {
-      "COMPLETE_SOURCE_SNAPSHOT": 30,
-      "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS": 69,
+      "COMPLETE_SOURCE_SNAPSHOT": 32,
+      "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS": 71,
       "SOURCE_SNAPSHOT_SUBMODULES_INCOMPLETE": 2
     }
   },
@@ -209,7 +209,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": {
         "status": "PASSED",
         "finished_at": "2026-12-17T23:09:07.511Z",
@@ -315,7 +315,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": {
         "status": "PASSED",
         "finished_at": "2026-12-17T23:09:16.285Z",
@@ -423,7 +423,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": {
         "status": "PASSED",
         "finished_at": "2026-12-17T23:09:17.688Z",
@@ -464,25 +464,78 @@
       ],
       "maturity": "stable",
       "catalog_notes": "Atari 2600 libretro core. Build probe runs the libretro Makefile.",
-      "imported": false,
-      "local_directory": null,
+      "imported": true,
+      "local_directory": "source-vault/emulator-cores/libretro/libretro__stella2014-libretro",
       "upstream_url": "https://github.com/libretro/stella2014-libretro",
       "upstream_commit_sha": "7d1361e407e63f29e52892655069e5fb4096e691",
-      "import_date": null,
+      "import_date": "2026-12-17",
       "license": {
-        "identifier": "UNVERIFIED"
+        "identifier": "UNVERIFIED",
+        "spdx_identifier": null,
+        "name": "UNKNOWN",
+        "status": "UNVERIFIED",
+        "license_files_present": true,
+        "license_files": [
+          "stella/license.txt"
+        ],
+        "upstream_license_api": null,
+        "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
       },
-      "health_status": null,
-      "build_status": "NOT_PROBED",
-      "source_completeness_status": null,
-      "known_limitations": [],
-      "source": null,
-      "ai_integration": null,
-      "availability_status": "UPDATED",
+      "health_status": "HEALTHY_VERIFIED",
+      "build_status": "NOT_TESTED",
+      "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+      "known_limitations": [
+        "License identifier is UNVERIFIED upstream; review before redistribution."
+      ],
+      "source": {
+        "file_count": 286,
+        "total_bytes": 3840041,
+        "source_file_count": 167,
+        "build_files": [
+          "Makefile"
+        ],
+        "license_files": [
+          "stella/license.txt"
+        ],
+        "readme_files": [
+          "README.md"
+        ]
+      },
+      "ai_integration": {
+        "score": 77,
+        "present_count": 17,
+        "present_capabilities": [
+          "screenshot_api",
+          "input_injection",
+          "controller_api",
+          "keyboard_mouse_api",
+          "game_state_access",
+          "save_state_support",
+          "replay_support",
+          "debugging_api",
+          "multiplayer_interface",
+          "wasm_support",
+          "android_support",
+          "windows_support",
+          "linux_support",
+          "macos_support",
+          "ios_support",
+          "plugin_architecture",
+          "automation_support"
+        ],
+        "verification_method": "source_keyword_scan",
+        "runtime_verified": false
+      },
+      "availability_status": "IMPORTED",
       "availability_reason": "Updated to the current upstream commit.",
       "build_probe_result": null,
-      "repository_owner": null,
-      "repository_name": null
+      "repository_owner": "libretro",
+      "repository_name": "stella2014-libretro",
+      "upstream_version": "master@7d1361e407e6",
+      "upstream_default_branch": "master",
+      "upstream_archived": false,
+      "upstream_stars": 29,
+      "upstream_language": "C++"
     },
     {
       "id": "libretro-nestopia",
@@ -574,7 +627,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": {
         "status": "PASSED",
         "finished_at": "2026-12-17T23:09:50.273Z",
@@ -676,7 +729,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "libretro-handy",
@@ -810,7 +863,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "virtualjaguar-libretro",
@@ -941,7 +994,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "desmume",
@@ -1071,7 +1124,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "melonDS",
@@ -1173,7 +1226,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "snes9x",
@@ -1323,7 +1376,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "Genesis-Plus-GX",
@@ -1481,7 +1534,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "picodrive",
@@ -1583,7 +1636,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "beetle-saturn-libretro",
@@ -1728,7 +1781,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "pcsx_rearmed",
@@ -1856,7 +1909,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "beetle-psx-libretro",
@@ -1977,7 +2030,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "beetle-pce-fast-libretro",
@@ -2078,7 +2131,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "beetle-supergrafx-libretro",
@@ -2170,7 +2223,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "beetle-ngp-libretro",
@@ -2323,7 +2376,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "FBNeo",
@@ -2446,7 +2499,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "mame2003-plus-libretro",
@@ -2583,7 +2636,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "libretro-common",
@@ -2755,8 +2808,8 @@
         "verification_method": "source_keyword_scan",
         "runtime_verified": false
       },
-      "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_status": "LOCAL_MODIFICATIONS_PRESENT_SKIP_UPDATE",
+      "availability_reason": "Local content hash differs from the hash recorded at import time; update skipped to preserve local modifications.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "RetroArch",
@@ -2858,7 +2911,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "EmulatorJS",
       "repository_name": "EmulatorJS",
@@ -2959,7 +3012,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "ethanaobrien",
       "repository_name": "EmulatorJS",
@@ -3048,7 +3101,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "webrcade",
       "repository_name": "webrcade",
@@ -3145,7 +3198,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "BinBashBanana",
       "repository_name": "webretro",
@@ -3240,7 +3293,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "arianrhodsandlot",
       "repository_name": "nostalgist",
@@ -3386,7 +3439,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": {
         "status": "FAILED",
         "finished_at": "2026-12-17T23:10:09.144Z",
@@ -3608,7 +3661,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "TASEmulators",
       "repository_name": "BizHawk",
@@ -3725,7 +3778,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "copy",
       "repository_name": "v86",
@@ -3812,7 +3865,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "caiiiycuk",
       "repository_name": "js-dos",
@@ -3970,7 +4023,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "TASEmulators",
       "repository_name": "fceux",
@@ -4099,7 +4152,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "snes9xgit",
       "repository_name": "snes9x",
@@ -4228,7 +4281,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "bsnes-emu",
       "repository_name": "bsnes",
@@ -4342,7 +4395,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "SourMesen",
       "repository_name": "Mesen2",
@@ -4430,7 +4483,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "mupen64plus",
       "repository_name": "mupen64plus-core",
@@ -4591,7 +4644,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "libretro",
       "repository_name": "mupen64plus-libretro-nx",
@@ -4622,25 +4675,134 @@
       ],
       "maturity": "stable",
       "catalog_notes": "Multi-system emulator focused on accuracy and clean design.",
-      "imported": false,
-      "local_directory": null,
+      "imported": true,
+      "local_directory": "source-vault/emulators/nintendo/ares-emulator__ares",
       "upstream_url": "https://github.com/ares-emulator/ares",
       "upstream_commit_sha": "99a40a48677075c4b6b120ef69c656fe48fbed98",
-      "import_date": null,
+      "import_date": "2026-12-17",
       "license": {
-        "identifier": "UNVERIFIED"
+        "identifier": "UNVERIFIED",
+        "spdx_identifier": "NOASSERTION",
+        "name": "Other",
+        "status": "UNVERIFIED",
+        "license_files_present": true,
+        "license_files": [
+          "LICENSE",
+          "ares/n64/vulkan/parallel-rdp/LICENSE",
+          "thirdparty/TZXFile/LICENSE",
+          "thirdparty/libchdr/LICENSE.txt",
+          "thirdparty/libchdr/deps/lzma-25.01/LICENSE",
+          "thirdparty/sljit/LICENSE",
+          "thirdparty/ymfm/LICENSE"
+        ],
+        "upstream_license_api": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
       },
-      "health_status": null,
+      "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "source_completeness_status": null,
-      "known_limitations": [],
-      "source": null,
-      "ai_integration": null,
-      "availability_status": "UPDATED",
+      "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+      "known_limitations": [
+        "License identifier is UNVERIFIED upstream; review before redistribution.",
+        "53 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+        "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+      ],
+      "source": {
+        "file_count": 3841,
+        "total_bytes": 32327831,
+        "source_file_count": 3453,
+        "build_files": [
+          ".github/CMakeLists.txt",
+          "CMakeLists.txt",
+          "ares/CMakeLists.txt",
+          "ares/a26/CMakeLists.txt",
+          "ares/a52/CMakeLists.txt",
+          "ares/component/CMakeLists.txt",
+          "ares/cv/CMakeLists.txt",
+          "ares/fc/CMakeLists.txt",
+          "ares/gb/CMakeLists.txt",
+          "ares/gba/CMakeLists.txt",
+          "ares/md/CMakeLists.txt",
+          "ares/ms/CMakeLists.txt",
+          "ares/msx/CMakeLists.txt",
+          "ares/myvision/CMakeLists.txt",
+          "ares/n64/CMakeLists.txt",
+          "ares/ng/CMakeLists.txt",
+          "ares/ngp/CMakeLists.txt",
+          "ares/pce/CMakeLists.txt",
+          "ares/ps1/CMakeLists.txt",
+          "ares/saturn/CMakeLists.txt",
+          "ares/sfc/CMakeLists.txt",
+          "ares/sg/CMakeLists.txt",
+          "ares/spec/CMakeLists.txt",
+          "ares/ws/CMakeLists.txt",
+          "cmake/CMakeLists.txt"
+        ],
+        "license_files": [
+          "LICENSE",
+          "ares/n64/vulkan/parallel-rdp/LICENSE",
+          "thirdparty/TZXFile/LICENSE",
+          "thirdparty/libchdr/LICENSE.txt",
+          "thirdparty/libchdr/deps/lzma-25.01/LICENSE",
+          "thirdparty/sljit/LICENSE",
+          "thirdparty/ymfm/LICENSE"
+        ],
+        "readme_files": [
+          "README.md",
+          "ares/n64/vulkan/parallel-rdp/README.md",
+          "nall/nall/gdb/Readme.md",
+          "thirdparty/TZXFile/README.md",
+          "thirdparty/libchdr/README.md",
+          "thirdparty/libchdr/tests/corpus/README.md",
+          "thirdparty/sljit/README.md",
+          "thirdparty/sljit/docs/README.md",
+          "thirdparty/sljit/docs/website/README.md",
+          "thirdparty/ymfm/README.md"
+        ]
+      },
+      "ai_integration": {
+        "score": 91,
+        "present_count": 20,
+        "present_capabilities": [
+          "frame_capture",
+          "screenshot_api",
+          "video_output_access",
+          "controller_api",
+          "keyboard_mouse_api",
+          "memory_inspection",
+          "game_state_access",
+          "save_state_support",
+          "replay_support",
+          "debugging_api",
+          "multiplayer_interface",
+          "wasm_support",
+          "android_support",
+          "windows_support",
+          "linux_support",
+          "macos_support",
+          "ios_support",
+          "plugin_architecture",
+          "headless_mode",
+          "automation_support"
+        ],
+        "verification_method": "source_keyword_scan",
+        "runtime_verified": false
+      },
+      "availability_status": "IMPORTED",
       "availability_reason": "Updated to the current upstream commit.",
       "build_probe_result": null,
-      "repository_owner": null,
-      "repository_name": null
+      "repository_owner": "ares-emulator",
+      "repository_name": "ares",
+      "upstream_version": "master@99a40a486770",
+      "upstream_default_branch": "master",
+      "upstream_archived": false,
+      "upstream_stars": 1888,
+      "upstream_language": "C++"
     },
     {
       "id": "dolphin-emu-dolphin",
@@ -4787,7 +4949,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "dolphin-emu",
       "repository_name": "dolphin",
@@ -4902,7 +5064,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "cemu-project",
       "repository_name": "Cemu",
@@ -4942,7 +5104,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 170847010 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839806918).",
+      "availability_reason": "Adding 170847010 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "decaf-emu",
       "repository_name": "decaf-emu"
@@ -5069,7 +5231,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "melonDS-emu",
       "repository_name": "melonDS",
@@ -5113,7 +5275,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 46681645 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981611217).",
+      "availability_reason": "Adding 46681645 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "mgba-emu",
       "repository_name": "mgba"
@@ -5150,7 +5312,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 11478220 bytes would exceed maxTotalSourceBytes=4000000000 (already 3989897328).",
+      "availability_reason": "Adding 11478220 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "LIJI32",
       "repository_name": "SameBoy"
@@ -5186,7 +5348,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 38705049 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371).",
+      "availability_reason": "Adding 38705049 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "azahar-emu",
       "repository_name": "azahar"
@@ -5431,7 +5593,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "atari800",
       "repository_name": "atari800",
@@ -5631,7 +5793,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "nasomers",
       "repository_name": "flycast-wasm",
@@ -6528,7 +6690,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "timmysmathwork",
       "repository_name": "playstation-web-emulator",
@@ -6633,7 +6795,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "ptitSeb",
       "repository_name": "box64",
@@ -6731,7 +6893,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "ptitSeb",
       "repository_name": "box86",
@@ -6870,7 +7032,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "wine-mirror",
       "repository_name": "wine",
@@ -6987,7 +7149,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "ValveSoftware",
       "repository_name": "Proton",
@@ -7132,7 +7294,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "doitsujin",
       "repository_name": "dxvk",
@@ -7279,7 +7441,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "HansKristian-Work",
       "repository_name": "vkd3d-proton",
@@ -7407,7 +7569,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "FEX-Emu",
       "repository_name": "FEX",
@@ -7542,7 +7704,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "OpenMW",
       "repository_name": "openmw",
@@ -7673,7 +7835,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "XProger",
       "repository_name": "OpenLara",
@@ -7782,7 +7944,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "OpenXcom",
       "repository_name": "OpenXcom",
@@ -7930,7 +8092,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "vcmi",
       "repository_name": "vcmi",
@@ -8067,7 +8229,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "ihhub",
       "repository_name": "fheroes2",
@@ -8210,7 +8372,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "diasurgical",
       "repository_name": "DevilutionX",
@@ -8350,7 +8512,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "rwengine",
       "repository_name": "openrw",
@@ -8529,7 +8691,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "screeny05",
       "repository_name": "openrw.js",
@@ -8631,7 +8793,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "HarbourMasters",
       "repository_name": "Shipwright",
@@ -8734,7 +8896,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "sm64pc",
       "repository_name": "sm64ex",
@@ -8858,7 +9020,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "zeldaret",
       "repository_name": "oot",
@@ -8974,7 +9136,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "n64decomp",
       "repository_name": "sm64",
@@ -9097,7 +9259,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "OpenRCT2",
       "repository_name": "OpenRCT2",
@@ -9241,7 +9403,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "OpenTTD",
       "repository_name": "OpenTTD",
@@ -9345,7 +9507,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "OpenRA",
       "repository_name": "OpenRA",
@@ -9500,7 +9662,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "CorsixTH",
       "repository_name": "CorsixTH",
@@ -9603,7 +9765,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "dk8827",
       "repository_name": "ra-port",
@@ -9645,7 +9807,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 433022222 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839806918).",
+      "availability_reason": "Adding 433022222 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "shirai91",
       "repository_name": "nx2android"
@@ -9752,7 +9914,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "Brandon04Gonzalez",
       "repository_name": "p5r-android",
@@ -9793,7 +9955,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 24762861 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981611217).",
+      "availability_reason": "Adding 24762861 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "khorne-hub",
       "repository_name": "gu-native"
@@ -9891,7 +10053,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "PojavLauncherTeam",
       "repository_name": "PojavLauncher",
@@ -9933,7 +10095,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 29226780 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371).",
+      "availability_reason": "Adding 29226780 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "ZalithLauncher",
       "repository_name": "ZalithLauncher"
@@ -9970,7 +10132,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 103678715 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371).",
+      "availability_reason": "Adding 103678715 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "FCL-Team",
       "repository_name": "FoldCraftLauncher"
@@ -10354,7 +10516,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Updated to the current upstream commit.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "BepInEx",
       "repository_name": "BepInEx",
@@ -10475,7 +10637,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "LavaGang",
       "repository_name": "MelonLoader",
@@ -10579,7 +10741,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "MinecraftForge",
       "repository_name": "MinecraftForge",
@@ -10605,25 +10767,78 @@
       ],
       "maturity": "stable",
       "catalog_notes": "Lightweight Minecraft mod loader.",
-      "imported": false,
-      "local_directory": null,
+      "imported": true,
+      "local_directory": "source-vault/modding/mod-loaders/FabricMC__fabric-loader",
       "upstream_url": "https://github.com/FabricMC/fabric-loader",
       "upstream_commit_sha": "cb9523bc29ef775c50b6aef5e43bc56927cd8e67",
-      "import_date": null,
+      "import_date": "2026-12-17",
       "license": {
-        "identifier": "UNVERIFIED"
+        "identifier": "Apache-2.0",
+        "spdx_identifier": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "status": "DETECTED",
+        "license_files_present": true,
+        "license_files": [
+          "LICENSE"
+        ],
+        "upstream_license_api": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
       },
-      "health_status": null,
+      "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "source_completeness_status": null,
-      "known_limitations": [],
-      "source": null,
-      "ai_integration": null,
+      "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+      "known_limitations": [
+        "3 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+        "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+      ],
+      "source": {
+        "file_count": 279,
+        "total_bytes": 1317785,
+        "source_file_count": 211,
+        "build_files": [
+          "build.gradle",
+          "junit/build.gradle",
+          "minecraft/build.gradle",
+          "minecraft/minecraft-test/build.gradle"
+        ],
+        "license_files": [
+          "LICENSE"
+        ],
+        "readme_files": [
+          "README.md",
+          "src/test/resources/testing/parsing/README.md"
+        ]
+      },
+      "ai_integration": {
+        "score": 27,
+        "present_count": 6,
+        "present_capabilities": [
+          "replay_support",
+          "macos_support",
+          "ios_support",
+          "plugin_architecture",
+          "headless_mode",
+          "automation_support"
+        ],
+        "verification_method": "source_keyword_scan",
+        "runtime_verified": false
+      },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Updated to the current upstream commit.",
       "build_probe_result": null,
-      "repository_owner": null,
-      "repository_name": null
+      "repository_owner": "FabricMC",
+      "repository_name": "fabric-loader",
+      "upstream_version": "master@cb9523bc29ef",
+      "upstream_default_branch": "master",
+      "upstream_archived": false,
+      "upstream_stars": 913,
+      "upstream_language": "Java"
     },
     {
       "id": "neoforged-neoforge",
@@ -10712,7 +10927,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "neoforged",
       "repository_name": "NeoForge",
@@ -10870,7 +11085,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "tModLoader",
       "repository_name": "tModLoader",
@@ -10977,7 +11192,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "MonoMod",
       "repository_name": "MonoMod",
@@ -11110,7 +11325,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "pardeike",
       "repository_name": "Harmony",
@@ -11209,7 +11424,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "CaffeineMC",
       "repository_name": "sodium",
@@ -11302,7 +11517,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "IrisShaders",
       "repository_name": "Iris",
@@ -11393,7 +11608,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "xCollateral",
       "repository_name": "VulkanMod",
@@ -11532,7 +11747,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "TES3MP",
       "repository_name": "TES3MP",
@@ -11663,7 +11878,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "Nexus-Mods",
       "repository_name": "Vortex",
@@ -11753,7 +11968,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "ModOrganizer2",
       "repository_name": "modorganizer",
@@ -11841,7 +12056,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "loot",
       "repository_name": "loot",
@@ -11881,7 +12096,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 18341498 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371).",
+      "availability_reason": "Adding 18341498 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "JosefNemec",
       "repository_name": "Playnite"
@@ -11917,7 +12132,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 11183996 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371).",
+      "availability_reason": "Adding 11183996 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "lutris",
       "repository_name": "lutris"
@@ -11954,7 +12169,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Less than 1 MB remains in the source budget (already 3999438792 of 4000000000 bytes).",
+      "availability_reason": "Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes).",
       "build_probe_result": null,
       "repository_owner": "Heroic-Games-Launcher",
       "repository_name": "HeroicGamesLauncher"
@@ -12184,7 +12399,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": {
         "status": "PASSED",
         "finished_at": "2026-12-17T23:10:16.382Z",
@@ -12294,7 +12509,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": {
         "status": "PASSED",
         "finished_at": "2026-12-17T23:10:23.458Z",
@@ -12399,7 +12614,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": {
         "status": "PASSED",
         "finished_at": "2026-12-17T23:10:31.037Z",
@@ -12527,7 +12742,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "Farama-Foundation",
       "repository_name": "Arcade-Learning-Environment",
@@ -12666,7 +12881,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "Farama-Foundation",
       "repository_name": "ViZDoom",
@@ -12755,7 +12970,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "DLR-RM",
       "repository_name": "stable-baselines3",
@@ -12932,7 +13147,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "openai",
       "repository_name": "retro",
@@ -13020,7 +13235,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "openai",
       "repository_name": "gym",
@@ -13136,7 +13351,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "Unity-Technologies",
       "repository_name": "ml-agents",
@@ -13241,7 +13456,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "minerllabs",
       "repository_name": "minerl",
@@ -13345,7 +13560,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "MineDojo",
       "repository_name": "MineDojo",
@@ -13482,7 +13697,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "facebookresearch",
       "repository_name": "nle",
@@ -13607,7 +13822,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "microsoft",
       "repository_name": "malmo",
@@ -13700,7 +13915,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "SerpentAI",
       "repository_name": "SerpentAI",
@@ -13792,7 +14007,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "edbeeching",
       "repository_name": "godot_rl_agents",
@@ -13835,7 +14050,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 160081728 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371).",
+      "availability_reason": "Adding 160081728 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "opencv",
       "repository_name": "opencv"
@@ -13855,25 +14070,77 @@
       ],
       "maturity": "stable",
       "catalog_notes": "Object detection toolkit for visual game understanding.",
-      "imported": false,
-      "local_directory": null,
+      "imported": true,
+      "local_directory": "source-vault/ai-gaming/computer-vision/ultralytics__yolov5",
       "upstream_url": "https://github.com/ultralytics/yolov5",
       "upstream_commit_sha": "7b7e2590c33eae63b03e4207247ba28d2f1f8212",
-      "import_date": null,
+      "import_date": "2026-12-17",
       "license": {
-        "identifier": "UNVERIFIED"
+        "identifier": "AGPL-3.0",
+        "spdx_identifier": "AGPL-3.0",
+        "name": "GNU Affero General Public License v3.0",
+        "status": "DETECTED",
+        "license_files_present": true,
+        "license_files": [
+          "LICENSE"
+        ],
+        "upstream_license_api": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0",
+          "node_id": "MDc6TGljZW5zZTE="
+        },
+        "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
       },
-      "health_status": null,
+      "health_status": "HEALTHY_VERIFIED",
       "build_status": "NOT_PROBED",
-      "source_completeness_status": null,
-      "known_limitations": [],
-      "source": null,
-      "ai_integration": null,
+      "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+      "known_limitations": [
+        "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+        "1 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts."
+      ],
+      "source": {
+        "file_count": 143,
+        "total_bytes": 1891421,
+        "source_file_count": 61,
+        "build_files": [
+          "pyproject.toml"
+        ],
+        "license_files": [
+          "LICENSE"
+        ],
+        "readme_files": [
+          "README.md",
+          "utils/flask_rest_api/README.md",
+          "utils/loggers/clearml/README.md",
+          "utils/loggers/comet/README.md"
+        ]
+      },
+      "ai_integration": {
+        "score": 27,
+        "present_count": 6,
+        "present_capabilities": [
+          "screenshot_api",
+          "save_state_support",
+          "linux_support",
+          "macos_support",
+          "ios_support",
+          "automation_support"
+        ],
+        "verification_method": "source_keyword_scan",
+        "runtime_verified": false
+      },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Updated to the current upstream commit.",
       "build_probe_result": null,
-      "repository_owner": null,
-      "repository_name": null
+      "repository_owner": "ultralytics",
+      "repository_name": "yolov5",
+      "upstream_version": "master@7b7e2590c33e",
+      "upstream_default_branch": "master",
+      "upstream_archived": false,
+      "upstream_stars": 58380,
+      "upstream_language": "Python"
     },
     {
       "id": "python-mss-mss",
@@ -14296,7 +14563,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "colyseus",
       "repository_name": "colyseus",
@@ -14386,7 +14653,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "geckosio",
       "repository_name": "geckos.io",
@@ -14529,7 +14796,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "socketio",
       "repository_name": "socket.io",
@@ -14616,7 +14883,7 @@
         "runtime_verified": false
       },
       "availability_status": "IMPORTED",
-      "availability_reason": "Imported upstream snapshot.",
+      "availability_reason": "Local snapshot already records the current upstream default-branch commit.",
       "build_probe_result": null,
       "repository_owner": "lance-gg",
       "repository_name": "lance",
@@ -14664,7 +14931,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 411667774 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839806918).",
+      "availability_reason": "Adding 411667774 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "godotengine",
       "repository_name": "godot"
@@ -14707,7 +14974,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 96351673 bytes would exceed maxTotalSourceBytes=4000000000 (already 3972856126).",
+      "availability_reason": "Adding 96351673 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "raysan5",
       "repository_name": "raylib"
@@ -14749,7 +15016,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 80730085 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981611217).",
+      "availability_reason": "Adding 80730085 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "libgdx",
       "repository_name": "libgdx"
@@ -14790,7 +15057,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 43395293 bytes would exceed maxTotalSourceBytes=4000000000 (already 3995648585).",
+      "availability_reason": "Adding 43395293 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "love2d",
       "repository_name": "love"
@@ -14829,7 +15096,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 12704037 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371).",
+      "availability_reason": "Adding 12704037 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "pygame",
       "repository_name": "pygame"
@@ -14870,7 +15137,7 @@
       "source": null,
       "ai_integration": null,
       "availability_status": "DEFERRED_TOTAL_BUDGET",
-      "availability_reason": "Adding 220591953 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371).",
+      "availability_reason": "Adding 220591953 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670).",
       "build_probe_result": null,
       "repository_owner": "MonoGame",
       "repository_name": "MonoGame"

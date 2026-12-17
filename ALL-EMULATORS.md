@@ -1,6 +1,6 @@
 # All Imported Console Emulators
 
-Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
+Generated 2026-12-17T23:19:20.666Z. Import date 2026-12-17.
 
 Includes standalone emulators and browser/WebAssembly emulator experiments imported under `source-vault/emulators/`. Multi-system frontends, libretro cores and controller libraries are listed in [ALL-EMULATOR-CORES.md](ALL-EMULATOR-CORES.md). Browser/WASM entries are research snapshots, not verified playable browser claims.
 
@@ -22,6 +22,7 @@ Local directory: [source-vault/emulators/nintendo](source-vault/emulators/ninten
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score | Notes / BYO |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **ares** | [source](source-vault/emulators/nintendo/ares-emulator__ares/) | [ares-emulator/ares](https://github.com/ares-emulator/ares) | NES, SNES, Nintendo 64, Game Boy, Game Boy Advance, Sega Genesis, PlayStation 1 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 | Multi-system emulator focused on accuracy and clean design. |
 | **bsnes** | [source](source-vault/emulators/nintendo/bsnes-emu__bsnes/) | [bsnes-emu/bsnes](https://github.com/bsnes-emu/bsnes) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 | Accuracy-focused SNES emulator. |
 | **Cemu** | [source](source-vault/emulators/nintendo/cemu-project__Cemu/) | [cemu-project/Cemu](https://github.com/cemu-project/Cemu) | Wii U | MPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 | Wii U emulator and debugger. Upstream submodules are not fetched to keep the snapshot bounded. |
 | **Dolphin** | [source](source-vault/emulators/nintendo/dolphin-emu__dolphin/) | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | GameCube, Wii | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 | GameCube / Wii emulator. Build is heavy; source-only in default workflow. Upstream submodules are not fetched to keep the snapshot bounded. |
@@ -59,11 +60,10 @@ Local directory: [source-vault/emulators/dos](source-vault/emulators/dos/)
 | Project | Upstream | Availability | Reason |
 | --- | --- | --- | --- |
 | **MAME (full upstream, deferred)** | [mamedev/mame](https://github.com/mamedev/mame) | DEFERRED_SINGLE_REPO_LIMIT | Snapshot is 861099397 bytes, above maxSingleRepoBytes=500000000. |
-| **ares** | [ares-emulator/ares](https://github.com/ares-emulator/ares) | UPDATED | Updated to the current upstream commit. |
-| **decaf-emu** | [decaf-emu/decaf-emu](https://github.com/decaf-emu/decaf-emu) | DEFERRED_TOTAL_BUDGET | Adding 170847010 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839806918). |
-| **mGBA** | [mgba-emu/mgba](https://github.com/mgba-emu/mgba) | DEFERRED_TOTAL_BUDGET | Adding 46681645 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981611217). |
-| **SameBoy** | [LIJI32/SameBoy](https://github.com/LIJI32/SameBoy) | DEFERRED_TOTAL_BUDGET | Adding 11478220 bytes would exceed maxTotalSourceBytes=4000000000 (already 3989897328). |
-| **Azahar** | [azahar-emu/azahar](https://github.com/azahar-emu/azahar) | DEFERRED_TOTAL_BUDGET | Adding 38705049 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
+| **decaf-emu** | [decaf-emu/decaf-emu](https://github.com/decaf-emu/decaf-emu) | DEFERRED_TOTAL_BUDGET | Adding 170847010 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **mGBA** | [mgba-emu/mgba](https://github.com/mgba-emu/mgba) | DEFERRED_TOTAL_BUDGET | Adding 46681645 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **SameBoy** | [LIJI32/SameBoy](https://github.com/LIJI32/SameBoy) | DEFERRED_TOTAL_BUDGET | Adding 11478220 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **Azahar** | [azahar-emu/azahar](https://github.com/azahar-emu/azahar) | DEFERRED_TOTAL_BUDGET | Adding 38705049 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **Citra (availability check)** | [citra-emu/citra](https://github.com/citra-emu/citra) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **yuzu (research reference only)** | [yuzu-emu/yuzu](https://github.com/yuzu-emu/yuzu) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **Ryujinx (research reference only)** | [Ryujinx/Ryujinx](https://github.com/Ryujinx/Ryujinx) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |

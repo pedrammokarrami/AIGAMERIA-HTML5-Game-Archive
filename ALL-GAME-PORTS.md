@@ -1,6 +1,6 @@
 # All Imported Game Ports and PC Compatibility Projects
 
-Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
+Generated 2026-12-17T23:19:20.666Z. Import date 2026-12-17.
 
 Includes PC compatibility/execution layers (Wine, Proton, DXVK, VKD3D-Proton, box64, FEX) and source ports for PC, Android and browsers. Most game ports require the user to supply original game files; none are redistributed here.
 
@@ -82,10 +82,10 @@ Local directory: [source-vault/game-ports/browser-ports](source-vault/game-ports
 | --- | --- | --- | --- |
 | **re3** | [GTAmodding/re3](https://github.com/GTAmodding/re3) | IMPORT_FAILED | GitHub metadata request failed: Repository access blocked |
 | **reVC** | [GTAmodding/reVC](https://github.com/GTAmodding/reVC) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
-| **nx2android** | [shirai91/nx2android](https://github.com/shirai91/nx2android) | DEFERRED_TOTAL_BUDGET | Adding 433022222 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839806918). |
-| **gu-native** | [khorne-hub/gu-native](https://github.com/khorne-hub/gu-native) | DEFERRED_TOTAL_BUDGET | Adding 24762861 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981611217). |
-| **ZalithLauncher** | [ZalithLauncher/ZalithLauncher](https://github.com/ZalithLauncher/ZalithLauncher) | DEFERRED_TOTAL_BUDGET | Adding 29226780 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
-| **FoldCraftLauncher** | [FCL-Team/FoldCraftLauncher](https://github.com/FCL-Team/FoldCraftLauncher) | DEFERRED_TOTAL_BUDGET | Adding 103678715 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
+| **nx2android** | [shirai91/nx2android](https://github.com/shirai91/nx2android) | DEFERRED_TOTAL_BUDGET | Adding 433022222 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **gu-native** | [khorne-hub/gu-native](https://github.com/khorne-hub/gu-native) | DEFERRED_TOTAL_BUDGET | Adding 24762861 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **ZalithLauncher** | [ZalithLauncher/ZalithLauncher](https://github.com/ZalithLauncher/ZalithLauncher) | DEFERRED_TOTAL_BUDGET | Adding 29226780 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **FoldCraftLauncher** | [FCL-Team/FoldCraftLauncher](https://github.com/FCL-Team/FoldCraftLauncher) | DEFERRED_TOTAL_BUDGET | Adding 103678715 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **mcpelauncher-manifest** | [mcpelauncher/mcpelauncher-manifest](https://github.com/mcpelauncher/mcpelauncher-manifest) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **2048-android** | [uberspot/2048-android](https://github.com/uberspot/2048-android) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **SDL controller/input interfaces (see SDL entry)** | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | DUPLICATE | Duplicate upstream repository libsdl-org/SDL; only the first catalog entry is imported. |

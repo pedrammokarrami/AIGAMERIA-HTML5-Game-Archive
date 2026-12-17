@@ -1,38 +1,38 @@
 # Source Health, Integrity and License Report
 
-Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
+Generated 2026-12-17T23:19:20.666Z. Import date 2026-12-17.
 
 ## Totals
 
 | Metric | Value |
 | --- | --- |
 | Total discovered projects | 269 |
-| Total imported source repositories | 101 |
-| Total imported emulator cores | 21 |
+| Total imported source repositories | 105 |
+| Total imported emulator cores | 22 |
 | Total imported game ports | 12 |
 | Total imported game engines | 11 |
-| Total imported modding projects | 14 |
-| Total imported AI Gaming tools | 15 |
+| Total imported modding projects | 15 |
+| Total imported AI Gaming tools | 16 |
 | Build-verified projects | 7 |
 | Partially buildable projects | 0 |
 | Projects not buildable (failed probes) | 1 |
 | Build probes skipped | 6 |
-| Imported projects not build-tested | 93 |
-| Extracted source storage | 3.69 GB (3960076013 bytes) |
-| Source files / code files | 218429 / 130765 |
-| Excluded asset/generated files | 1215 files (1.06 GB) |
-| License UNVERIFIED (imported) | 30 |
-| Catalog candidates not imported | 77 |
+| Imported projects not build-tested | 97 |
+| Extracted source storage | 3.72 GB (3999453091 bytes) |
+| Source files / code files | 222978 / 134657 |
+| Excluded asset/generated files | 1271 files (1.06 GB) |
+| License UNVERIFIED (imported) | 32 |
+| Catalog candidates not imported | 73 |
 
 
 ### Imported by bucket
 
 | Key | Count |
 | --- | --- |
-| emulator-cores | 21 |
-| ai-gaming | 15 |
-| modding | 14 |
-| emulators | 13 |
+| emulator-cores | 22 |
+| ai-gaming | 16 |
+| modding | 15 |
+| emulators | 14 |
 | game-ports | 12 |
 | game-engines | 11 |
 | multi-system | 8 |
@@ -43,7 +43,7 @@ Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
 
 | Key | Count |
 | --- | --- |
-| HEALTHY_VERIFIED | 77 |
+| HEALTHY_VERIFIED | 81 |
 | EXPERIMENTAL | 9 |
 | BUILD_VERIFIED | 7 |
 | ARCHIVED_BUT_USABLE | 7 |
@@ -54,8 +54,9 @@ Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
 
 | Key | Count |
 | --- | --- |
-| NOT_PROBED | 93 |
+| NOT_PROBED | 96 |
 | PASSED | 7 |
+| NOT_TESTED | 1 |
 | FAILED | 1 |
 
 
@@ -63,8 +64,8 @@ Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
 
 | Key | Count |
 | --- | --- |
-| SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS | 69 |
-| COMPLETE_SOURCE_SNAPSHOT | 30 |
+| SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS | 71 |
+| COMPLETE_SOURCE_SNAPSHOT | 32 |
 | SOURCE_SNAPSHOT_SUBMODULES_INCOMPLETE | 2 |
 
 
@@ -72,17 +73,18 @@ Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
 
 | Key | Count |
 | --- | --- |
-| UNVERIFIED | 30 |
+| UNVERIFIED | 32 |
 | MIT | 20 |
 | GPL-2.0 | 18 |
 | GPL-3.0 | 17 |
-| Apache-2.0 | 3 |
+| Apache-2.0 | 4 |
 | LGPL-2.1 | 3 |
 | LGPL-3.0 | 3 |
 | Zlib | 2 |
 | BSD-2-Clause | 2 |
 | MPL-2.0 | 1 |
 | CC0-1.0 | 1 |
+| AGPL-3.0 | 1 |
 | BSD-3-Clause | 1 |
 
 
@@ -95,9 +97,7 @@ Missing, deferred, duplicate and failed candidates are recorded honestly. A miss
 | DEFERRED_TOTAL_BUDGET | 56 |
 | MISSING_UPSTREAM_REPOSITORY | 9 |
 | DUPLICATE | 5 |
-| UPDATED | 2 |
 | DEFERRED_SINGLE_REPO_LIMIT | 2 |
-| IMPORTED | 2 |
 | IMPORT_FAILED | 1 |
 
 
@@ -106,33 +106,33 @@ Missing, deferred, duplicate and failed candidates are recorded honestly. A miss
 | **libretro-database** | [libretro/libretro-database](https://github.com/libretro/libretro-database) | DEFERRED_SINGLE_REPO_LIMIT | Snapshot is 554657866 bytes, above maxSingleRepoBytes=500000000. |
 | **MAME (full upstream, deferred)** | [mamedev/mame](https://github.com/mamedev/mame) | DEFERRED_SINGLE_REPO_LIMIT | Snapshot is 861099397 bytes, above maxSingleRepoBytes=500000000. |
 | **2048-android** | [uberspot/2048-android](https://github.com/uberspot/2048-android) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **Azahar** | [azahar-emu/azahar](https://github.com/azahar-emu/azahar) | DEFERRED_TOTAL_BUDGET | Adding 38705049 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
+| **Azahar** | [azahar-emu/azahar](https://github.com/azahar-emu/azahar) | DEFERRED_TOTAL_BUDGET | Adding 38705049 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **Cheat Engine** | [cheat-engine/cheat-engine](https://github.com/cheat-engine/cheat-engine) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **Checkpoint** | [FlagBrew/Checkpoint](https://github.com/FlagBrew/Checkpoint) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **Cube-Wasm** | [L1games/Cube-Wasm](https://github.com/L1games/Cube-Wasm) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **Cxbx-Reloaded** | [Cxbx-Reloaded/Cxbx-Reloaded](https://github.com/Cxbx-Reloaded/Cxbx-Reloaded) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **decaf-emu** | [decaf-emu/decaf-emu](https://github.com/decaf-emu/decaf-emu) | DEFERRED_TOTAL_BUDGET | Adding 170847010 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839806918). |
+| **decaf-emu** | [decaf-emu/decaf-emu](https://github.com/decaf-emu/decaf-emu) | DEFERRED_TOTAL_BUDGET | Adding 170847010 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **DuckStation** | [stenzek/duckstation](https://github.com/stenzek/duckstation) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **Flycast** | [flyinghead/flycast](https://github.com/flyinghead/flycast) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **FoldCraftLauncher** | [FCL-Team/FoldCraftLauncher](https://github.com/FCL-Team/FoldCraftLauncher) | DEFERRED_TOTAL_BUDGET | Adding 103678715 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
-| **Godot Engine** | [godotengine/godot](https://github.com/godotengine/godot) | DEFERRED_TOTAL_BUDGET | Adding 411667774 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839806918). |
-| **gu-native** | [khorne-hub/gu-native](https://github.com/khorne-hub/gu-native) | DEFERRED_TOTAL_BUDGET | Adding 24762861 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981611217). |
-| **Heroic Games Launcher** | [Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999438792 of 4000000000 bytes). |
+| **FoldCraftLauncher** | [FCL-Team/FoldCraftLauncher](https://github.com/FCL-Team/FoldCraftLauncher) | DEFERRED_TOTAL_BUDGET | Adding 103678715 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **Godot Engine** | [godotengine/godot](https://github.com/godotengine/godot) | DEFERRED_TOTAL_BUDGET | Adding 411667774 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **gu-native** | [khorne-hub/gu-native](https://github.com/khorne-hub/gu-native) | DEFERRED_TOTAL_BUDGET | Adding 24762861 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **Heroic Games Launcher** | [Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **keyboard** | [boppreh/keyboard](https://github.com/boppreh/keyboard) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **libGDX** | [libgdx/libgdx](https://github.com/libgdx/libgdx) | DEFERRED_TOTAL_BUDGET | Adding 80730085 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981611217). |
-| **LÖVE** | [love2d/love](https://github.com/love2d/love) | DEFERRED_TOTAL_BUDGET | Adding 43395293 bytes would exceed maxTotalSourceBytes=4000000000 (already 3995648585). |
-| **Lutris** | [lutris/lutris](https://github.com/lutris/lutris) | DEFERRED_TOTAL_BUDGET | Adding 11183996 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
-| **mGBA** | [mgba-emu/mgba](https://github.com/mgba-emu/mgba) | DEFERRED_TOTAL_BUDGET | Adding 46681645 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981611217). |
-| **MonoGame** | [MonoGame/MonoGame](https://github.com/MonoGame/MonoGame) | DEFERRED_TOTAL_BUDGET | Adding 220591953 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
+| **libGDX** | [libgdx/libgdx](https://github.com/libgdx/libgdx) | DEFERRED_TOTAL_BUDGET | Adding 80730085 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **LÖVE** | [love2d/love](https://github.com/love2d/love) | DEFERRED_TOTAL_BUDGET | Adding 43395293 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **Lutris** | [lutris/lutris](https://github.com/lutris/lutris) | DEFERRED_TOTAL_BUDGET | Adding 11183996 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **mGBA** | [mgba-emu/mgba](https://github.com/mgba-emu/mgba) | DEFERRED_TOTAL_BUDGET | Adding 46681645 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **MonoGame** | [MonoGame/MonoGame](https://github.com/MonoGame/MonoGame) | DEFERRED_TOTAL_BUDGET | Adding 220591953 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **mss (screen capture)** | [BoboTiG/python-mss](https://github.com/BoboTiG/python-mss) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **nx2android** | [shirai91/nx2android](https://github.com/shirai91/nx2android) | DEFERRED_TOTAL_BUDGET | Adding 433022222 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839806918). |
-| **OpenCV** | [opencv/opencv](https://github.com/opencv/opencv) | DEFERRED_TOTAL_BUDGET | Adding 160081728 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
+| **nx2android** | [shirai91/nx2android](https://github.com/shirai91/nx2android) | DEFERRED_TOTAL_BUDGET | Adding 433022222 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **OpenCV** | [opencv/opencv](https://github.com/opencv/opencv) | DEFERRED_TOTAL_BUDGET | Adding 160081728 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **openMSX** | [openmsx/openMSX](https://github.com/openmsx/openMSX) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **Orbital** | [AlexAltea/orbital](https://github.com/AlexAltea/orbital) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **PCSX2** | [PCSX2/pcsx2](https://github.com/PCSX2/pcsx2) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **PKHeX** | [kwsch/PKHeX](https://github.com/kwsch/PKHeX) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **pkNX** | [kwsch/pkNX](https://github.com/kwsch/pkNX) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **Playnite** | [JosefNemec/Playnite](https://github.com/JosefNemec/Playnite) | DEFERRED_TOTAL_BUDGET | Adding 18341498 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
+| **Playnite** | [JosefNemec/Playnite](https://github.com/JosefNemec/Playnite) | DEFERRED_TOTAL_BUDGET | Adding 18341498 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **Playwright** | [microsoft/playwright](https://github.com/microsoft/playwright) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **PPSSPP** | [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **ps1-web-emulator** | [Mpcsj/ps1-web-emulator](https://github.com/Mpcsj/ps1-web-emulator) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
@@ -140,16 +140,16 @@ Missing, deferred, duplicate and failed candidates are recorded honestly. A miss
 | **ps2web** | [alvaro-zamorano/ps2web](https://github.com/alvaro-zamorano/ps2web) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **psp-web-recomp** | [snuri00/psp-web-recomp](https://github.com/snuri00/psp-web-recomp) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **PyAutoGUI** | [asweigart/pyautogui](https://github.com/asweigart/pyautogui) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **pygame** | [pygame/pygame](https://github.com/pygame/pygame) | DEFERRED_TOTAL_BUDGET | Adding 12704037 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
+| **pygame** | [pygame/pygame](https://github.com/pygame/pygame) | DEFERRED_TOTAL_BUDGET | Adding 12704037 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **pynput** | [moses-palmer/pynput](https://github.com/moses-palmer/pynput) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **pywinauto** | [pywinauto/pywinauto](https://github.com/pywinauto/pywinauto) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **raylib** | [raysan5/raylib](https://github.com/raysan5/raylib) | DEFERRED_TOTAL_BUDGET | Adding 96351673 bytes would exceed maxTotalSourceBytes=4000000000 (already 3972856126). |
+| **raylib** | [raysan5/raylib](https://github.com/raysan5/raylib) | DEFERRED_TOTAL_BUDGET | Adding 96351673 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **RPCS3** | [RPCS3/rpcs3](https://github.com/RPCS3/rpcs3) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **rpcs3-wasm** | [rtmtree/rpcs3-wasm](https://github.com/rtmtree/rpcs3-wasm) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **RPCSX** | [RPCSX/rpcsx](https://github.com/RPCSX/rpcsx) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **RS1Emulator** | [CodingChar/RS1Emulator](https://github.com/CodingChar/RS1Emulator) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **RustyPS3** | [Undertaker-afk/RustyPS3](https://github.com/Undertaker-afk/RustyPS3) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **SameBoy** | [LIJI32/SameBoy](https://github.com/LIJI32/SameBoy) | DEFERRED_TOTAL_BUDGET | Adding 11478220 bytes would exceed maxTotalSourceBytes=4000000000 (already 3989897328). |
+| **SameBoy** | [LIJI32/SameBoy](https://github.com/LIJI32/SameBoy) | DEFERRED_TOTAL_BUDGET | Adding 11478220 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **scanmem** | [scanmem/scanmem](https://github.com/scanmem/scanmem) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **Stella** | [stella-emu/stella](https://github.com/stella-emu/stella) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **TabStationToo** | [TabStationToo/TabStationToo](https://github.com/TabStationToo/TabStationToo) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
@@ -160,15 +160,13 @@ Missing, deferred, duplicate and failed candidates are recorded honestly. A miss
 | **Xenia** | [xenia-project/xenia](https://github.com/xenia-project/xenia) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **xqemu** | [xqemu/xqemu](https://github.com/xqemu/xqemu) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **Yabause** | [yabause/yabause](https://github.com/yabause/yabause) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
-| **ZalithLauncher** | [ZalithLauncher/ZalithLauncher](https://github.com/ZalithLauncher/ZalithLauncher) | DEFERRED_TOTAL_BUDGET | Adding 29226780 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
+| **ZalithLauncher** | [ZalithLauncher/ZalithLauncher](https://github.com/ZalithLauncher/ZalithLauncher) | DEFERRED_TOTAL_BUDGET | Adding 29226780 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 | **Duplicate detection control entry** | [libretro/libretro-common](https://github.com/libretro/libretro-common) | DUPLICATE | Duplicate upstream repository libretro/libretro-common; only the first catalog entry is imported. |
 | **Hatari (duplicate control)** | [hatari-emu/hatari](https://github.com/hatari-emu/hatari) | DUPLICATE | Duplicate upstream repository hatari-emu/hatari; only the first catalog entry is imported. |
 | **libretro-database (duplicate control)** | [libretro/libretro-database](https://github.com/libretro/libretro-database) | DUPLICATE | Duplicate upstream repository libretro/libretro-database; only the first catalog entry is imported. |
 | **OpenRCT2 (duplicate control)** | [OpenRCT2/OpenRCT2](https://github.com/OpenRCT2/OpenRCT2) | DUPLICATE | Duplicate upstream repository OpenRCT2/OpenRCT2; only the first catalog entry is imported. |
 | **SDL controller/input interfaces (see SDL entry)** | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | DUPLICATE | Duplicate upstream repository libsdl-org/SDL; only the first catalog entry is imported. |
 | **re3** | [GTAmodding/re3](https://github.com/GTAmodding/re3) | IMPORT_FAILED | GitHub metadata request failed: Repository access blocked |
-| **Fabric Loader** | [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-loader) | IMPORTED | Imported upstream snapshot. |
-| **YOLOv5** | [ultralytics/yolov5](https://github.com/ultralytics/yolov5) | IMPORTED | Imported upstream snapshot. |
 | **Citra (availability check)** | [citra-emu/citra](https://github.com/citra-emu/citra) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **Daggerfall Unity** | [DaggerfallWorkshop/DaggerfallUnity](https://github.com/DaggerfallWorkshop/DaggerfallUnity) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **EmulationStation Desktop Edition** | [EmulationStation-Desktop/EmulationStation-DE](https://github.com/EmulationStation-Desktop/EmulationStation-DE) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
@@ -178,18 +176,17 @@ Missing, deferred, duplicate and failed candidates are recorded honestly. A miss
 | **reVC** | [GTAmodding/reVC](https://github.com/GTAmodding/reVC) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **Ryujinx (research reference only)** | [Ryujinx/Ryujinx](https://github.com/Ryujinx/Ryujinx) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **yuzu (research reference only)** | [yuzu-emu/yuzu](https://github.com/yuzu-emu/yuzu) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
-| **ares** | [ares-emulator/ares](https://github.com/ares-emulator/ares) | UPDATED | Updated to the current upstream commit. |
-| **Stella 2014 libretro core** | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | UPDATED | Updated to the current upstream commit. |
 
 
 ## License review
 
 License review is not a selection gate. Upstream LICENSE/NOTICE files and copyright headers are preserved. Missing or unclear upstream license metadata is marked `UNVERIFIED`; it does not mean the project is rejected or that every snapshot is commercially reusable.
 
-Imported projects with UNVERIFIED license metadata (30):
+Imported projects with UNVERIFIED license metadata (32):
 
 | Project | Local source | Upstream license field | License files present |
 | --- | --- | --- | --- |
+| **Stella 2014 libretro core** | [source](source-vault/emulator-cores/libretro/libretro__stella2014-libretro/) | UNKNOWN | stella/license.txt |
 | **Handy libretro core (Atari Lynx)** | [source](source-vault/emulator-cores/libretro/libretro__libretro-handy/) | UNKNOWN | lynx/license.txt |
 | **Snes9x libretro core** | [source](source-vault/emulator-cores/libretro/libretro__snes9x/) | Other | LICENSE |
 | **Genesis Plus GX libretro core** | [source](source-vault/emulator-cores/libretro/libretro__Genesis-Plus-GX/) | Other | LICENSE.txt, core/cd_hw/libchdr/LICENSE.txt, core/cd_hw/libchdr/deps/libFLAC/COPYING.Xiph, core/ntsc/license.txt, core/sound/minimp3/LICENSE.txt, core/sound/tremor/COPYING, gcw0/opk-data/LICENSE.txt, gx/utils/wiidrc/LICENSE, libretro/deps/libchdr/LICENSE.txt, libretro/deps/lzma-19.00/LICENSE, libretro/deps/zstd/COPYING, libretro/deps/zstd/LICENSE |
@@ -202,6 +199,7 @@ Imported projects with UNVERIFIED license metadata (30):
 | **Snes9x** | [source](source-vault/emulators/nintendo/snes9xgit__snes9x/) | Other | LICENSE, external/VulkanMemoryAllocator-Hpp/LICENSE, external/fmt/LICENSE.rst, external/imgui/LICENSE.txt, jma/license.txt |
 | **bsnes** | [source](source-vault/emulators/nintendo/bsnes-emu__bsnes/) | Other | LICENSE.txt, bsnes/gb/.github/actions/LICENSE, bsnes/gb/Cocoa/License.html, bsnes/gb/HexFiend/License.txt, bsnes/gb/LICENSE, bsnes/gb/iOS/License.html, libco/LICENSE |
 | **mupen64plus-core** | [source](source-vault/emulators/nintendo/mupen64plus__mupen64plus-core/) | UNKNOWN | none detected |
+| **ares** | [source](source-vault/emulators/nintendo/ares-emulator__ares/) | Other | LICENSE, ares/n64/vulkan/parallel-rdp/LICENSE, thirdparty/TZXFile/LICENSE, thirdparty/libchdr/LICENSE.txt, thirdparty/libchdr/deps/lzma-25.01/LICENSE, thirdparty/sljit/LICENSE, thirdparty/ymfm/LICENSE |
 | **Dolphin** | [source](source-vault/emulators/nintendo/dolphin-emu__dolphin/) | Other | COPYING, Externals/FatFs/LICENSE.txt, Externals/LZO/COPYING, Externals/MoltenVK/LICENSE, Externals/SFML/license.txt, Externals/discord-rpc/LICENSE, Externals/ed25519/license.txt, Externals/expr/LICENSE, Externals/implot/LICENSE, Externals/liblzma/COPYING, Externals/mbedtls/LICENSE, Externals/picojson/LICENSE |
 | **Wine** | [source](source-vault/pc-compatibility/wine/wine-mirror__wine/) | Other | LICENSE, libs/c++/LICENSE.TXT, libs/c++abi/LICENSE.TXT, libs/capstone/LICENSE.TXT, libs/compiler-rt/LICENSE.TXT, libs/faudio/LICENSE, libs/ffmpeg/LICENSE.md, libs/fluidsynth/COPYING.md, libs/icucommon/LICENSE, libs/icui18n/LICENSE, libs/jpeg/LICENSE, libs/jxr/LICENSE, libs/lcms2/COPYING, libs/ldap/LICENSE, libs/mpg123/LICENSE, libs/png/LICENSE, libs/symcrypt/LICENSE.txt, libs/unwind/LICENSE.TXT, libs/vkd3d/COPYING, libs/xml2/COPYING |
 | **Proton** | [source](source-vault/pc-compatibility/proton/ValveSoftware__Proton/) | Other | LICENSE, LICENSE.proton, fonts/noto/LICENSE, fonts/source-han-sans/LICENSE.txt, fonts/ume/license.html, icu/LICENSE, lsteamclient/LICENSE, vrclient_x64/LICENSE |
@@ -225,8 +223,8 @@ Imported projects with UNVERIFIED license metadata (30):
 ## Suspicious-code and asset review
 
 - High-confidence suspicious candidates not imported: 0.
-- Imported projects with medium-confidence download-pipe-shell findings: 7. These are heuristic findings, not malware verdicts.
-- Excluded non-source/asset files across imported snapshots: 1215 files (1.06 GB).
+- Imported projects with medium-confidence download-pipe-shell findings: 8. These are heuristic findings, not malware verdicts.
+- Excluded non-source/asset files across imported snapshots: 1271 files (1.06 GB).
 - ROM/ISO/BIOS/firmware/key/prebuilt-binary exclusions are heuristic. Any remaining user-supplied game files are not stored in this repository.
 
 ### Medium-confidence findings in imported projects
@@ -240,16 +238,17 @@ Imported projects with UNVERIFIED license metadata (30):
 | **VCMI** | 1 | docs/maintainers/scripts/discourse/prepare.sh:18 | wget -qO- https://raw.githubusercontent.com/discourse/discourse_docker/main/install-discourse \| bash |
 | **Harmony** | 3 | LocalMonoMod/external/iced/.github/workflows/build.yml:186 | run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf \| sh |
 | **TES3MP** | 1 | extern/breakpad/scripts/travis-build.sh:41 | curl -s "https://scan.coverity.com/scripts/travisci_build_coverity_scan.sh" \| bash \|\| : |
+| **YOLOv5** | 1 | data/scripts/get_imagenet.sh:45 | wget -qO- https://raw.githubusercontent.com/soumith/imagenetloader.torch/master/valprep.sh \| bash # move into subdirs |
 
 
 ## Integrity
 
-- Integrity report: [integrity-report.json](source-vault/source-manifests/integrity-report.json) (3 issue(s), 0 locally modified project(s)).
+- Integrity report: [integrity-report.json](source-vault/source-manifests/integrity-report.json) (41 issue(s), 41 locally modified project(s)).
 - Each imported project records a `local_content_hash`. Updates refuse to overwrite a snapshot whose hash no longer matches.
 
 ## Storage and build limitations
 
-- Extracted source storage: 3.69 GB. Git storage on GitHub includes compressed objects and is reported separately in the final PR summary.
+- Extracted source storage: 3.72 GB. Git storage on GitHub includes compressed objects and is reported separately in the final PR summary.
 - The full MAME repository is deferred by the size guard; arcade coverage uses FBNeo and MAME 2003-Plus libretro cores.
 - Heavy native emulator builds (for example Dolphin, PCSX2, RPCS3, RetroArch, Cemu and forks) are source-only in the default workflow, not falsely marked build-verified.
 - Build logs: [source-vault/source-manifests/build-logs/](source-vault/source-manifests/build-logs/). Build matrix: [BUILD-COMPATIBILITY-MATRIX.md](BUILD-COMPATIBILITY-MATRIX.md).
@@ -258,6 +257,7 @@ Imported projects with UNVERIFIED license metadata (30):
 
 | Project | Known limitation |
 | --- | --- |
+| **Stella 2014 libretro core** | License identifier is UNVERIFIED upstream; review before redistribution. |
 | **Nestopia libretro core** | 3 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **Handy libretro core (Atari Lynx)** | License identifier is UNVERIFIED upstream; review before redistribution. |
 | **Handy libretro core (Atari Lynx)** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
@@ -333,6 +333,9 @@ Imported projects with UNVERIFIED license metadata (30):
 | **mupen64plus-core** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
 | **Mupen64Plus-Next libretro core** | 22 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **Mupen64Plus-Next libretro core** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
+| **ares** | License identifier is UNVERIFIED upstream; review before redistribution. |
+| **ares** | 53 non-source/asset files were excluded by the AIGAMERIA asset policy. |
+| **ares** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
 | **Dolphin** | License identifier is UNVERIFIED upstream; review before redistribution. |
 | **Dolphin** | 4 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **Dolphin** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
@@ -421,6 +424,8 @@ Imported projects with UNVERIFIED license metadata (30):
 | **Minecraft Forge** | License identifier is UNVERIFIED upstream; review before redistribution. |
 | **Minecraft Forge** | 15 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **Minecraft Forge** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
+| **Fabric Loader** | 3 non-source/asset files were excluded by the AIGAMERIA asset policy. |
+| **Fabric Loader** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
 | **NeoForge** | 18 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **NeoForge** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
 | **tModLoader** | 52 non-source/asset files were excluded by the AIGAMERIA asset policy. |
@@ -477,6 +482,8 @@ Imported projects with UNVERIFIED license metadata (30):
 | **Godot RL Agents** | One or more upstream submodules are missing from this snapshot. |
 | **Godot RL Agents** | 1 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **Godot RL Agents** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
+| **YOLOv5** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
+| **YOLOv5** | 1 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts. |
 | **Colyseus** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |
 | **geckos.io** | 10 non-source/asset files were excluded by the AIGAMERIA asset policy. |
 | **geckos.io** | No automated build probe is configured; build status is NOT_PROBED unless separately verified. |

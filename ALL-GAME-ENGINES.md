@@ -1,6 +1,6 @@
 # All Imported Game Engines, Reimplementations and Reverse-Engineered Projects
 
-Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
+Generated 2026-12-17T23:19:20.666Z. Import date 2026-12-17.
 
 These snapshots provide engines, engine reimplementations, decompilation references and browser multiplayer frameworks. Decompilation references require user-supplied ROMs for matching builds.
 
@@ -39,12 +39,12 @@ Local directory: [source-vault/game-engines/browser-multiplayer](source-vault/ga
 | --- | --- | --- | --- |
 | **Daggerfall Unity** | [DaggerfallWorkshop/DaggerfallUnity](https://github.com/DaggerfallWorkshop/DaggerfallUnity) | MISSING_UPSTREAM_REPOSITORY | GitHub API returned 404 for the upstream repository. |
 | **Duplicate detection control entry** | [libretro/libretro-common](https://github.com/libretro/libretro-common) | DUPLICATE | Duplicate upstream repository libretro/libretro-common; only the first catalog entry is imported. |
-| **Godot Engine** | [godotengine/godot](https://github.com/godotengine/godot) | DEFERRED_TOTAL_BUDGET | Adding 411667774 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839806918). |
-| **raylib** | [raysan5/raylib](https://github.com/raysan5/raylib) | DEFERRED_TOTAL_BUDGET | Adding 96351673 bytes would exceed maxTotalSourceBytes=4000000000 (already 3972856126). |
-| **libGDX** | [libgdx/libgdx](https://github.com/libgdx/libgdx) | DEFERRED_TOTAL_BUDGET | Adding 80730085 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981611217). |
-| **LÖVE** | [love2d/love](https://github.com/love2d/love) | DEFERRED_TOTAL_BUDGET | Adding 43395293 bytes would exceed maxTotalSourceBytes=4000000000 (already 3995648585). |
-| **pygame** | [pygame/pygame](https://github.com/pygame/pygame) | DEFERRED_TOTAL_BUDGET | Adding 12704037 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
-| **MonoGame** | [MonoGame/MonoGame](https://github.com/MonoGame/MonoGame) | DEFERRED_TOTAL_BUDGET | Adding 220591953 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
+| **Godot Engine** | [godotengine/godot](https://github.com/godotengine/godot) | DEFERRED_TOTAL_BUDGET | Adding 411667774 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **raylib** | [raysan5/raylib](https://github.com/raysan5/raylib) | DEFERRED_TOTAL_BUDGET | Adding 96351673 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **libGDX** | [libgdx/libgdx](https://github.com/libgdx/libgdx) | DEFERRED_TOTAL_BUDGET | Adding 80730085 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **LÖVE** | [love2d/love](https://github.com/love2d/love) | DEFERRED_TOTAL_BUDGET | Adding 43395293 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **pygame** | [pygame/pygame](https://github.com/pygame/pygame) | DEFERRED_TOTAL_BUDGET | Adding 12704037 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **MonoGame** | [MonoGame/MonoGame](https://github.com/MonoGame/MonoGame) | DEFERRED_TOTAL_BUDGET | Adding 220591953 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
 
 
 ## Notes

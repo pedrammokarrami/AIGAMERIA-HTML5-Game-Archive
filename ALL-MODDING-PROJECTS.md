@@ -1,6 +1,6 @@
 # All Imported Modding and Modified Game Projects
 
-Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
+Generated 2026-12-17T23:19:20.666Z. Import date 2026-12-17.
 
 This collection contains source-code modding infrastructure, runtime patchers, community modifications, mod managers and game-specific tooling. It does not contain copyrighted original game assets or decompiled proprietary content.
 
@@ -10,6 +10,7 @@ Local directory: [source-vault/modding/mod-loaders](source-vault/modding/mod-loa
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score | Notes / BYO |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **BepInEx** | [source](source-vault/modding/mod-loaders/BepInEx__BepInEx/) | [BepInEx/BepInEx](https://github.com/BepInEx/BepInEx) | Unity, IL2CPP, Windows, Linux, macOS | LGPL-2.1 | HEALTHY_VERIFIED | NOT_PROBED | 45/100 | Unity/IL2CPP mod loader and patching framework. |
+| **Fabric Loader** | [source](source-vault/modding/mod-loaders/FabricMC__fabric-loader/) | [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-loader) | Minecraft Java Edition | Apache-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 27/100 | Lightweight Minecraft mod loader. |
 | **MelonLoader** | [source](source-vault/modding/mod-loaders/LavaGang__MelonLoader/) | [LavaGang/MelonLoader](https://github.com/LavaGang/MelonLoader) | Unity, Windows | Apache-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 50/100 | Mod loader for Unity games. |
 | **Minecraft Forge** | [source](source-vault/modding/mod-loaders/MinecraftForge__MinecraftForge/) | [MinecraftForge/MinecraftForge](https://github.com/MinecraftForge/MinecraftForge) | Minecraft Java Edition | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 41/100 | Open-source Minecraft modding API and loader. |
 | **NeoForge** | [source](source-vault/modding/mod-loaders/neoforged__NeoForge/) | [neoforged/NeoForge](https://github.com/neoforged/NeoForge) | Minecraft Java Edition | LGPL-2.1 | HEALTHY_VERIFIED | NOT_PROBED | 45/100 | Minecraft modding loader/platform. |
@@ -47,10 +48,9 @@ Local directory: [source-vault/modding/tools](source-vault/modding/tools/)
 | Project | Upstream | Availability | Reason |
 | --- | --- | --- | --- |
 | **OpenRCT2 (duplicate control)** | [OpenRCT2/OpenRCT2](https://github.com/OpenRCT2/OpenRCT2) | DUPLICATE | Duplicate upstream repository OpenRCT2/OpenRCT2; only the first catalog entry is imported. |
-| **Fabric Loader** | [FabricMC/fabric-loader](https://github.com/FabricMC/fabric-loader) | IMPORTED | Imported upstream snapshot. |
-| **Playnite** | [JosefNemec/Playnite](https://github.com/JosefNemec/Playnite) | DEFERRED_TOTAL_BUDGET | Adding 18341498 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
-| **Lutris** | [lutris/lutris](https://github.com/lutris/lutris) | DEFERRED_TOTAL_BUDGET | Adding 11183996 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997547371). |
-| **Heroic Games Launcher** | [Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999438792 of 4000000000 bytes). |
+| **Playnite** | [JosefNemec/Playnite](https://github.com/JosefNemec/Playnite) | DEFERRED_TOTAL_BUDGET | Adding 18341498 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **Lutris** | [lutris/lutris](https://github.com/lutris/lutris) | DEFERRED_TOTAL_BUDGET | Adding 11183996 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997561670). |
+| **Heroic Games Launcher** | [Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **Checkpoint** | [FlagBrew/Checkpoint](https://github.com/FlagBrew/Checkpoint) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **PKHeX** | [kwsch/PKHeX](https://github.com/kwsch/PKHeX) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |
 | **pkNX** | [kwsch/pkNX](https://github.com/kwsch/pkNX) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999453091 of 4000000000 bytes). |

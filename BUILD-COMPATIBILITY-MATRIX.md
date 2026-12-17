@@ -1,6 +1,6 @@
 # Build Compatibility Matrix
 
-Generated 2026-12-17T23:10:31.154Z. Import date 2026-12-17.
+Generated 2026-12-17T23:19:20.666Z. Import date 2026-12-17.
 
 Lightweight build probes run on temporary copies of imported snapshots. No generated echo of binaries or build artifacts is committed. A failed probe means this runner/toolchain could not build the snapshot; it does not prove the source is unusable on a properly provisioned machine.
 
@@ -26,7 +26,7 @@ Lightweight build probes run on temporary copies of imported snapshots. No gener
 | Partially buildable | 0 |
 | Not buildable (failed) | 1 |
 | Configured probes skipped (not imported) | 6 |
-| Imported projects without a build probe | 93 |
+| Imported projects without a build probe | 97 |
 
 
 ## Probes
@@ -120,5 +120,5 @@ ng for gethostname - found
 
 ## Not build-tested
 
-93 imported snapshots have no configured lightweight build probe. Their per-project build status is `NOT_PROBED` unless otherwise recorded. Heavy native emulator builds are intentionally outside the default workflow.
+97 imported snapshots have no configured lightweight build probe. Their per-project build status is `NOT_PROBED` unless otherwise recorded. Heavy native emulator builds are intentionally outside the default workflow.
 
