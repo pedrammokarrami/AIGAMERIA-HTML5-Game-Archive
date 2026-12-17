@@ -139,6 +139,10 @@ async function importCandidate(candidate, config, existingMetadata, existingDir,
   const metadataAbs = path.join(ROOT, metadataRelPath(candidate));
   const dirAbs = path.join(ROOT, relDir);
   const existingOnDisk = await pathExists(dirAbs);
+  if (existingOnDisk) {
+    // Repair any stray .git metadata left by older snapshots/submodule operations.
+    await removeGitMetadata(dirAbs);
+  }
   const policyTag = config.source_policy_reimport_tag || null;
   const requiredReimportTags = [...new Set([
     ...(candidate.force_reimport_tags || []),
