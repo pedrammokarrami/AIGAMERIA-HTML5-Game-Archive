@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "run": {
-    "run_at": "2026-12-17T12:06:38.045Z",
-    "github_sha": "7f65d2318fa5c8974f8da2450cba24bf12c5bd12",
-    "github_run_id": "50048268902",
-    "github_run_number": "4",
+    "run_at": "2026-12-17T12:14:26.640Z",
+    "github_sha": "02c83c138d487a7b3a1e0157bccb8f6b112806a8",
+    "github_run_id": "50050151274",
+    "github_run_number": "5",
     "github_workflow": "Catalog validation and Playwright probes",
     "github_ref": "refs/heads/mission/catalog",
     "github_ref_name": "mission/catalog",
@@ -15,25 +15,18 @@
   "results_available": true,
   "results_error": null,
   "test_totals": {
-    "probes": 10,
-    "passed": 4,
-    "failed": 6,
+    "probes": 6,
+    "passed": 5,
+    "failed": 1,
     "missing": 0
   },
   "status_updates": [
     {
-      "game_id": "2048",
-      "port_index": 0,
-      "before": "UNVERIFIED",
-      "after": "BROKEN",
-      "test_status": "unexpected"
-    },
-    {
       "game_id": "a-dark-room",
       "port_index": 0,
       "before": "UNVERIFIED",
-      "after": "BROKEN",
-      "test_status": "unexpected"
+      "after": "PLAYABLE",
+      "test_status": "passed"
     },
     {
       "game_id": "hextris",
@@ -50,28 +43,7 @@
       "test_status": "passed"
     },
     {
-      "game_id": "floppy-bird",
-      "port_index": 0,
-      "before": "UNVERIFIED",
-      "after": "BROKEN",
-      "test_status": "unexpected"
-    },
-    {
       "game_id": "chrome-dino",
-      "port_index": 0,
-      "before": "UNVERIFIED",
-      "after": "BROKEN",
-      "test_status": "unexpected"
-    },
-    {
-      "game_id": "hexgl",
-      "port_index": 0,
-      "before": "UNVERIFIED",
-      "after": "BROKEN",
-      "test_status": "unexpected"
-    },
-    {
-      "game_id": "quake-iii-arena",
       "port_index": 0,
       "before": "UNVERIFIED",
       "after": "BROKEN",
@@ -94,17 +66,17 @@
   ],
   "catalog_after_run": {
     "games_total": 48,
-    "games_with_playable_web_port": 4,
+    "games_with_playable_web_port": 5,
     "games_with_partial_web_port_only": 0,
     "web_ports_total": 52,
     "web_ports_by_status": {
-      "PLAYABLE": 4,
+      "PLAYABLE": 5,
       "PARTIALLY_PLAYABLE": 0,
       "EXTERNAL_ONLY": 21,
       "NEEDS_ASSETS": 13,
-      "BROKEN": 7,
-      "UNVERIFIED": 7,
-      "UNAVAILABLE": 0
+      "BROKEN": 4,
+      "UNVERIFIED": 8,
+      "UNAVAILABLE": 1
     },
     "platforms_with_playable_browser_game": 3,
     "platforms_with_playable_browser_game_ids": [
@@ -119,28 +91,16 @@
   },
   "tests": [
     {
-      "game_id": "2048",
-      "port_index": 0,
-      "title": "2048::0",
-      "url": "https://play2048.co/",
-      "test_status": "unexpected",
-      "verification_status_before": "UNVERIFIED",
-      "verification_status_after": "BROKEN",
-      "classification_on_pass": "PLAYABLE",
-      "duration_ms": 22464,
-      "error": "Error: DOM effect selector .tile-container .tile did not reach 2 items"
-    },
-    {
       "game_id": "a-dark-room",
       "port_index": 0,
       "title": "a-dark-room::0",
       "url": "https://adarkroom.doublespeakgames.com/",
-      "test_status": "unexpected",
+      "test_status": "passed",
       "verification_status_before": "UNVERIFIED",
-      "verification_status_after": "BROKEN",
+      "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 26761,
-      "error": "Error: locator.waitFor: Timeout 25000ms exceeded."
+      "duration_ms": 3207,
+      "error": null
     },
     {
       "game_id": "hextris",
@@ -151,7 +111,7 @@
       "verification_status_before": "UNVERIFIED",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 4738,
+      "duration_ms": 4685,
       "error": null
     },
     {
@@ -163,20 +123,8 @@
       "verification_status_before": "UNVERIFIED",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 12279,
+      "duration_ms": 12004,
       "error": null
-    },
-    {
-      "game_id": "floppy-bird",
-      "port_index": 0,
-      "title": "floppy-bird::0",
-      "url": "https://nebezb.com/floppybird/",
-      "test_status": "unexpected",
-      "verification_status_before": "UNVERIFIED",
-      "verification_status_after": "BROKEN",
-      "classification_on_pass": "PLAYABLE",
-      "duration_ms": 77089,
-      "error": "Error: No visible game surface matched [\"canvas\"] at https://nebezb.com/floppybird/"
     },
     {
       "game_id": "chrome-dino",
@@ -187,32 +135,8 @@
       "verification_status_before": "UNVERIFIED",
       "verification_status_after": "BROKEN",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 3082,
+      "duration_ms": 16900,
       "error": "Error: Game surface looks blank at https://chromedino.com/"
-    },
-    {
-      "game_id": "hexgl",
-      "port_index": 0,
-      "title": "hexgl::0",
-      "url": "http://hexgl.bkcore.com/play/",
-      "test_status": "unexpected",
-      "verification_status_before": "UNVERIFIED",
-      "verification_status_after": "BROKEN",
-      "classification_on_pass": "PARTIALLY_PLAYABLE",
-      "duration_ms": 78158,
-      "error": "Error: No visible game surface matched [\"canvas\"] at http://hexgl.bkcore.com/play/"
-    },
-    {
-      "game_id": "quake-iii-arena",
-      "port_index": 0,
-      "title": "quake-iii-arena::0",
-      "url": "https://q3js.com/",
-      "test_status": "unexpected",
-      "verification_status_before": "UNVERIFIED",
-      "verification_status_after": "BROKEN",
-      "classification_on_pass": "PLAYABLE",
-      "duration_ms": 77265,
-      "error": "Error: No visible game surface matched [\"canvas\"] at https://q3js.com/"
     },
     {
       "game_id": "battle-city",
@@ -223,7 +147,7 @@
       "verification_status_before": "UNVERIFIED",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 4538,
+      "duration_ms": 4606,
       "error": null
     },
     {
@@ -235,7 +159,7 @@
       "verification_status_before": "UNVERIFIED",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 4679,
+      "duration_ms": 4667,
       "error": null
     }
   ]
