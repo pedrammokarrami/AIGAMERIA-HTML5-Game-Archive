@@ -11,6 +11,14 @@
     "playable_games": "api/v1/playable-games.json",
     "platforms": "api/v1/platforms.json",
     "platform_games": "api/v1/platforms/{platform-id}.json",
+    "consoles": "api/v1/consoles.json",
+    "emulators": "api/v1/emulators.json",
+    "cores": "api/v1/cores.json",
+    "games_3d": "api/v1/3d-games.json",
+    "needs_user_assets": "api/v1/needs-user-assets.json",
+    "external_only": "api/v1/external-only.json",
+    "ports": "api/v1/ports.json",
+    "compatibility": "api/v1/compatibility.json",
     "genres": "api/v1/genres.json",
     "sources": "api/v1/sources.json",
     "search_index": "api/v1/search-index.json",
@@ -21,12 +29,16 @@
     "year": "original_release_year, web_ports[].web_port_release_year, platform_releases[].release_year",
     "genre": "genre[]",
     "verification_status": "web_ports[].verification_status",
+    "execution_status": "execution_status",
+    "graphics_type": "graphics_type",
     "technology": "web_ports[].technology[]",
     "license": "web_ports[].license, legal_status",
-    "platform": "original_platform, platform_releases[].platform"
+    "platform": "original_platform, platform_releases[].platform",
+    "emulator": "web_ports[].emulator_id, web_ports[].core_id"
   },
   "notes": [
     "The static API is independent of any emulator. AIGAMERIA may fetch these files directly from GitHub or GitHub Pages.",
-    "Only web ports with verification_status PLAYABLE have passed an automated Playwright probe. UNVERIFIED entries are explicitly not playable claims."
+    "Only web ports with verification_status PLAYABLE have passed an automated Playwright probe. UNVERIFIED, RESEARCH_ONLY, NEEDS_USER_ASSETS and NEEDS_COMPATIBILITY_TEST entries are not playable claims.",
+    "Existing API paths and legacy verification values (NEEDS_ASSETS, UNVERIFIED) are preserved for backward compatibility."
   ]
 }

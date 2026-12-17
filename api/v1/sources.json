@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "source_file": "catalog/sources.json",
-  "count": 15,
+  "count": 18,
   "license_summary": {
-    "total": 15,
-    "reviewed": 15,
-    "clear_license": 8,
-    "unclear_license": 7
+    "total": 18,
+    "reviewed": 18,
+    "clear_license": 9,
+    "unclear_license": 9
   },
   "sources": [
     {
@@ -408,6 +408,90 @@
       ],
       "suitable_for_aigameria": "discovery_source",
       "notes": "GitHub API on 2026-12-17 reports a NOASSERTION license. Treated as discovery-only; no license claim is made for the list."
+    },
+    {
+      "id": "libretro-database",
+      "name": "libretro-database",
+      "url": "https://github.com/libretro/libretro-database",
+      "repository": "https://github.com/libretro/libretro-database",
+      "kind": "metadata_database",
+      "license": "CC-BY-SA-4.0",
+      "license_status": "CLEAR",
+      "reviewed_at": "2026-12-17",
+      "covers": [
+        "DAT metadata for Nintendo, Sony, Sega, SNK and other systems",
+        "PS1 serial/title list (ps1.idlst)",
+        "No-Intro-style DAT entries",
+        "GameTDB-derived GameCube, Wii, DS, 3DS, Switch and Wii U DATs"
+      ],
+      "runs_in_browser": "not_applicable",
+      "technology": [
+        "DAT",
+        "No-Intro/GameTDB metadata"
+      ],
+      "official_game_source": false,
+      "iframe_or_page": "Metadata repository; not a player page",
+      "asset_requirements": [
+        "No ROM/BIOS content; metadata only"
+      ],
+      "suitable_for_aigameria": "metadata_source",
+      "notes": [
+        "GitHub API on 2026-12-17 reports CC-BY-SA-4.0.",
+        "The expansion uses a selected subset of DAT titles and metadata; it does not download ROMs, BIOS or game images."
+      ]
+    },
+    {
+      "id": "openvgdb",
+      "name": "OpenVGDB",
+      "url": "https://github.com/OpenVGDB/OpenVGDB",
+      "repository": "https://github.com/OpenVGDB/OpenVGDB",
+      "kind": "metadata_database",
+      "license": null,
+      "license_status": "UNCLEAR",
+      "reviewed_at": "2026-12-17",
+      "covers": [
+        "A public video-game metadata database project"
+      ],
+      "runs_in_browser": "not_applicable",
+      "technology": [
+        "SQLite database (not stored in this archive)"
+      ],
+      "official_game_source": false,
+      "iframe_or_page": "not applicable",
+      "asset_requirements": [
+        "No ROM/BIOS content in this repository"
+      ],
+      "suitable_for_aigameria": "research_only",
+      "notes": [
+        "GitHub API on 2026-12-17 reports license=null, size 0 and last push 2021-11-11; the README is minimal. This expansion did not use OpenVGDB records because a current, license-clear data file was not confirmed."
+      ]
+    },
+    {
+      "id": "retro-database-gametdb",
+      "name": "RobLoach/libretro-database-gametdb",
+      "url": "https://github.com/RobLoach/libretro-database-gametdb",
+      "repository": "https://github.com/RobLoach/libretro-database-gametdb",
+      "kind": "metadata_builder",
+      "license": null,
+      "license_status": "UNCLEAR",
+      "reviewed_at": "2026-12-17",
+      "covers": [
+        "Builds libretro-database GameCube and Wii DATs from GameTDB data"
+      ],
+      "runs_in_browser": "not_applicable",
+      "technology": [
+        "JavaScript build scripts",
+        "GameTDB-derived DATs"
+      ],
+      "official_game_source": false,
+      "iframe_or_page": "not applicable",
+      "asset_requirements": [
+        "No game files; metadata build tool"
+      ],
+      "suitable_for_aigameria": "research_only",
+      "notes": [
+        "GitHub API on 2026-12-17 reports license=null and 2 stars. The DAT output is consumed through libretro-database (CC-BY-SA-4.0); GameTDB upstream terms were not separately established."
+      ]
     }
   ]
 }

@@ -17,6 +17,8 @@
       "id": "ms-dos",
       "name": "MS-DOS",
       "family": "Microsoft",
+      "manufacturer": "Microsoft / PC compatibles",
+      "generation": "OS/PC",
       "release_year": 1981,
       "browser_track": "browser_candidate",
       "game_count": 9,
@@ -24,7 +26,20 @@
       "browser_playable_games": 0,
       "browser_playable_web_ports": 0,
       "browser_partial_games": 0,
-      "browser_partial_web_ports": 0
+      "browser_partial_web_ports": 0,
+      "needs_user_assets_games": 1,
+      "external_only_games": 8,
+      "research_only_games": 0,
+      "execution_status": {
+        "PLAYABLE": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_USER_ASSETS": 1,
+        "EXTERNAL_ONLY": 8,
+        "NEEDS_COMPATIBILITY_TEST": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0,
+        "RESEARCH_ONLY": 0
+      }
     }
   },
   "count": 9,
@@ -93,7 +108,47 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "ClassicReload browser build",
+          "engine": null,
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "mouse",
+        "keyboard"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as playable in the browser; the archive did not copy game data.",
+        "Exact browser runtime is not documented by the source page."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "doom",
@@ -196,7 +251,59 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [
+        {
+          "name": "Silent Space Marine multiplayer build",
+          "engine": "Chocolate Doom compiled to WebAssembly",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "name": "wasm-doom source port",
+          "engine": "Chocolate/Crispy Doom in WebAssembly",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "NEEDS_ASSETS"
+        }
+      ],
+      "required_user_assets": [
+        "DOOM.WAD (shareware or a legally owned copy)"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/lazarv/wasm-doom"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "GPL-2.0 (Chocolate Doom engine); build source license not verified",
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Multiplayer depends on WebSocket servers; the curated source calls it free/demo-compatible, but this archive did not copy the game data.",
+        "No hosted launch URL was verified; the repository must be built or served with a legal WAD."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "duke-nukem-3d",
@@ -257,7 +364,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "DOS.Zone js-dos build",
+          "engine": "js-dos (DOSBox-WASM)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as playable in the browser; the archive did not copy game data."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "dune-ii",
@@ -320,7 +466,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "DOS.Zone js-dos build",
+          "engine": "js-dos (DOSBox-WASM)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as playable in the browser; the archive did not copy game data."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "prince-of-persia",
@@ -383,7 +568,45 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "DOS.Zone js-dos build",
+          "engine": "js-dos (DOSBox-WASM)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as playable in the browser; the archive did not copy game data."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "quake",
@@ -454,7 +677,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "NetQuake.io",
+          "engine": "Quake engine (NetQuake)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as free demo and multiplayer; not Playwright-tested in this first pass."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "the-secret-of-monkey-island",
@@ -518,7 +780,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "DOS.Zone js-dos build",
+          "engine": "js-dos (DOSBox-WASM)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "mouse",
+        "keyboard"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as playable in the browser; the archive did not copy game data."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "warcraft-ii",
@@ -581,7 +882,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "DOS.Zone js-dos build",
+          "engine": "js-dos (DOSBox-WASM)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Curated source lists it as playable in the browser with multiplayer; the archive did not copy game data."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     },
     {
       "id": "wolfenstein-3d",
@@ -644,7 +984,46 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "EXTERNAL_ONLY",
+      "emulator_requirements": [
+        {
+          "name": "DOS.Zone js-dos build",
+          "engine": "js-dos (DOSBox-WASM)",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "UNVERIFIED (game shareware; js-dos license not clearly declared)"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "Listed by the curated source as instantly playable; this archive did not copy or redistribute the game data."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     }
   ]
 }

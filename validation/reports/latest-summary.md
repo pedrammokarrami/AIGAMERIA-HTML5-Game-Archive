@@ -1,26 +1,26 @@
 # Latest Playwright verification summary
 
-- Run at: 2026-12-17T15:37:48.758Z
-- Workflow run: Catalog validation and Playwright probes #12
-- Commit SHA: bfcd32632ae2ce279747ed4e0cc00ac34446c668
+- Run at: 2026-12-17T15:44:12.534Z
+- Workflow run: Catalog validation and Playwright probes #13
+- Commit SHA: 8e7e78f5dab2120dfc610a54353ede40390584e9
 - Branch/ref: feature/universal-console-archive-expansion
 - Playwright report: `validation/reports/playwright-results.json`
 - Probes: 6 total, 6 passed, 0 failed, 0 missing
-- Additional Playwright tests (for example BYO local import): 0 total, 0 passed, 0 failed
-- All Playwright tests: 6 total, 6 passed, 0 failed/missing
+- Additional Playwright tests (for example BYO local import): 1 total, 1 passed, 0 failed
+- All Playwright tests: 7 total, 7 passed, 0 failed/missing
 
 | Game | Port | Test | Verification | Duration (ms) | URL |
 |---|---:|---|---|---:|---|
-| a-dark-room | 0 | passed | PLAYABLE | 3043 | https://adarkroom.doublespeakgames.com/ |
-| hextris | 0 | passed | PLAYABLE | 4652 | https://hextris.io/ |
-| astray | 0 | passed | PLAYABLE | 10729 | https://wwwtyro.github.io/Astray/ |
-| chrome-dino | 0 | passed | PLAYABLE | 5029 | https://chromedino.com/ |
-| battle-city | 0 | passed | PLAYABLE | 4756 | https://battle-city.berrry.app/ |
-| river-raid | 0 | passed | PLAYABLE | 4728 | https://plicerin.github.io/riverraid-rom-port/ |
+| a-dark-room | 0 | passed | PLAYABLE | 3104 | https://adarkroom.doublespeakgames.com/ |
+| hextris | 0 | passed | PLAYABLE | 5073 | https://hextris.io/ |
+| astray | 0 | passed | PLAYABLE | 12392 | https://wwwtyro.github.io/Astray/ |
+| chrome-dino | 0 | passed | PLAYABLE | 5723 | https://chromedino.com/ |
+| battle-city | 0 | passed | PLAYABLE | 5465 | https://battle-city.berrry.app/ |
+| river-raid | 0 | passed | PLAYABLE | 5107 | https://plicerin.github.io/riverraid-rom-port/ |
 
 ## Additional Playwright tests
 
-None.
+- BYO local file import detects synthetic fixtures without uploading — passed (258 ms)
 
 ## Catalog counts after this run
 

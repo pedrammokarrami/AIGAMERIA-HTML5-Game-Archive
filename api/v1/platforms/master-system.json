@@ -18,6 +18,8 @@
       "id": "master-system",
       "name": "Master System",
       "family": "Sega",
+      "manufacturer": "Sega",
+      "generation": 3,
       "release_year": 1985,
       "browser_track": "browser_candidate",
       "game_count": 1,
@@ -25,7 +27,20 @@
       "browser_playable_games": 0,
       "browser_playable_web_ports": 0,
       "browser_partial_games": 0,
-      "browser_partial_web_ports": 0
+      "browser_partial_web_ports": 0,
+      "needs_user_assets_games": 1,
+      "external_only_games": 0,
+      "research_only_games": 0,
+      "execution_status": {
+        "PLAYABLE": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_USER_ASSETS": 1,
+        "EXTERNAL_ONLY": 0,
+        "NEEDS_COMPATIBILITY_TEST": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0,
+        "RESEARCH_ONLY": 0
+      }
     }
   },
   "count": 1,
@@ -98,7 +113,49 @@
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [
+        {
+          "name": "Master System Web Emulator (bring your own ROM)",
+          "engine": "mohrt/mastersystem",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "NEEDS_ASSETS"
+        }
+      ],
+      "required_user_assets": [
+        "Sonic the Hedgehog (Master System) ROM (owned copy)"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/mohrt/mastersystem"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "MIT"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [
+        "The emulator is MIT-licensed; the game ROM is not included."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": []
     }
   ]
 }
