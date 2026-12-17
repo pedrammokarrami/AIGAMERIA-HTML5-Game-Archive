@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0.0",
+  "run": {
+    "run_at": "2026-12-17T12:06:38.045Z",
+    "github_sha": "7f65d2318fa5c8974f8da2450cba24bf12c5bd12",
+    "github_run_id": "50048268902",
+    "github_run_number": "4",
+    "github_workflow": "Catalog validation and Playwright probes",
+    "github_ref": "refs/heads/mission/catalog",
+    "github_ref_name": "mission/catalog",
+    "github_event_name": "push",
+    "github_actor": "pedrammokarrami"
+  },
+  "results_file": "validation/reports/playwright-results.json",
+  "results_available": true,
+  "results_error": null,
+  "test_totals": {
+    "probes": 10,
+    "passed": 4,
+    "failed": 6,
+    "missing": 0
+  },
+  "status_updates": [
+    {
+      "game_id": "2048",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "BROKEN",
+      "test_status": "unexpected"
+    },
+    {
+      "game_id": "a-dark-room",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "BROKEN",
+      "test_status": "unexpected"
+    },
+    {
+      "game_id": "hextris",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "PLAYABLE",
+      "test_status": "passed"
+    },
+    {
+      "game_id": "astray",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "PLAYABLE",
+      "test_status": "passed"
+    },
+    {
+      "game_id": "floppy-bird",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "BROKEN",
+      "test_status": "unexpected"
+    },
+    {
+      "game_id": "chrome-dino",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "BROKEN",
+      "test_status": "unexpected"
+    },
+    {
+      "game_id": "hexgl",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "BROKEN",
+      "test_status": "unexpected"
+    },
+    {
+      "game_id": "quake-iii-arena",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "BROKEN",
+      "test_status": "unexpected"
+    },
+    {
+      "game_id": "battle-city",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "PLAYABLE",
+      "test_status": "passed"
+    },
+    {
+      "game_id": "river-raid",
+      "port_index": 0,
+      "before": "UNVERIFIED",
+      "after": "PLAYABLE",
+      "test_status": "passed"
+    }
+  ],
+  "catalog_after_run": {
+    "games_total": 48,
+    "games_with_playable_web_port": 4,
+    "games_with_partial_web_port_only": 0,
+    "web_ports_total": 52,
+    "web_ports_by_status": {
+      "PLAYABLE": 4,
+      "PARTIALLY_PLAYABLE": 0,
+      "EXTERNAL_ONLY": 21,
+      "NEEDS_ASSETS": 13,
+      "BROKEN": 7,
+      "UNVERIFIED": 7,
+      "UNAVAILABLE": 0
+    },
+    "platforms_with_playable_browser_game": 3,
+    "platforms_with_playable_browser_game_ids": [
+      "atari-2600",
+      "browser-html5",
+      "nes"
+    ],
+    "sources_reviewed": 15,
+    "sources_with_clear_license": 8,
+    "games_with_open_license": 5,
+    "games_with_partial_open_license": 5
+  },
+  "tests": [
+    {
+      "game_id": "2048",
+      "port_index": 0,
+      "title": "2048::0",
+      "url": "https://play2048.co/",
+      "test_status": "unexpected",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "BROKEN",
+      "classification_on_pass": "PLAYABLE",
+      "duration_ms": 22464,
+      "error": "Error: DOM effect selector .tile-container .tile did not reach 2 items"
+    },
+    {
+      "game_id": "a-dark-room",
+      "port_index": 0,
+      "title": "a-dark-room::0",
+      "url": "https://adarkroom.doublespeakgames.com/",
+      "test_status": "unexpected",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "BROKEN",
+      "classification_on_pass": "PLAYABLE",
+      "duration_ms": 26761,
+      "error": "Error: locator.waitFor: Timeout 25000ms exceeded."
+    },
+    {
+      "game_id": "hextris",
+      "port_index": 0,
+      "title": "hextris::0",
+      "url": "https://hextris.io/",
+      "test_status": "passed",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "PLAYABLE",
+      "classification_on_pass": "PLAYABLE",
+      "duration_ms": 4738,
+      "error": null
+    },
+    {
+      "game_id": "astray",
+      "port_index": 0,
+      "title": "astray::0",
+      "url": "https://wwwtyro.github.io/Astray/",
+      "test_status": "passed",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "PLAYABLE",
+      "classification_on_pass": "PLAYABLE",
+      "duration_ms": 12279,
+      "error": null
+    },
+    {
+      "game_id": "floppy-bird",
+      "port_index": 0,
+      "title": "floppy-bird::0",
+      "url": "https://nebezb.com/floppybird/",
+      "test_status": "unexpected",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "BROKEN",
+      "classification_on_pass": "PLAYABLE",
+      "duration_ms": 77089,
+      "error": "Error: No visible game surface matched [\"canvas\"] at https://nebezb.com/floppybird/"
+    },
+    {
+      "game_id": "chrome-dino",
+      "port_index": 0,
+      "title": "chrome-dino::0",
+      "url": "https://chromedino.com/",
+      "test_status": "unexpected",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "BROKEN",
+      "classification_on_pass": "PLAYABLE",
+      "duration_ms": 3082,
+      "error": "Error: Game surface looks blank at https://chromedino.com/"
+    },
+    {
+      "game_id": "hexgl",
+      "port_index": 0,
+      "title": "hexgl::0",
+      "url": "http://hexgl.bkcore.com/play/",
+      "test_status": "unexpected",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "BROKEN",
+      "classification_on_pass": "PARTIALLY_PLAYABLE",
+      "duration_ms": 78158,
+      "error": "Error: No visible game surface matched [\"canvas\"] at http://hexgl.bkcore.com/play/"
+    },
+    {
+      "game_id": "quake-iii-arena",
+      "port_index": 0,
+      "title": "quake-iii-arena::0",
+      "url": "https://q3js.com/",
+      "test_status": "unexpected",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "BROKEN",
+      "classification_on_pass": "PLAYABLE",
+      "duration_ms": 77265,
+      "error": "Error: No visible game surface matched [\"canvas\"] at https://q3js.com/"
+    },
+    {
+      "game_id": "battle-city",
+      "port_index": 0,
+      "title": "battle-city::0",
+      "url": "https://battle-city.berrry.app/",
+      "test_status": "passed",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "PLAYABLE",
+      "classification_on_pass": "PLAYABLE",
+      "duration_ms": 4538,
+      "error": null
+    },
+    {
+      "game_id": "river-raid",
+      "port_index": 0,
+      "title": "river-raid::0",
+      "url": "https://plicerin.github.io/riverraid-rom-port/",
+      "test_status": "passed",
+      "verification_status_before": "UNVERIFIED",
+      "verification_status_after": "PLAYABLE",
+      "classification_on_pass": "PLAYABLE",
+      "duration_ms": 4679,
+      "error": null
+    }
+  ]
+}
