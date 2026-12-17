@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { readJson, writeJson, ROOT } from './lib.mjs';
-import { computeMetrics, VERIFICATION_STATUSES, LEGAL_STATUSES } from './catalog-metrics.mjs';
+import { computeMetrics, VERIFICATION_STATUSES, LEGAL_STATUSES, PLAYABILITY_CLASSES, playabilityClassForStatus, playabilityClassForGame, LEGACY_STATUS_TO_PLAYABILITY_CLASS } from './catalog-metrics.mjs';
 
 const [gamesData, platformsData, genresData, sourcesData, emulatorsData, coresData] = await Promise.all([
   readJson('catalog/games.json'),
@@ -20,8 +20,22 @@ const emulators = emulatorsData.emulators;
 const cores = coresData.cores;
 const metrics = computeMetrics({ games, platforms, sources, emulators, cores });
 
+async function optionalJson(relativePath) {
+  try { return await readJson(relativePath); } catch { return null; }
+}
+const latestSummary = await optionalJson('validation/reports/latest-summary.json');
+let mobileEvidence = [];
+try {
+  const mobileDir = path.join(ROOT, 'validation/reports/mobile-evidence');
+  const files = (await fs.readdir(mobileDir)).filter((name) => name.endsWith('.json')).sort();
+  mobileEvidence = await Promise.all(files.map((name) => optionalJson(`validation/reports/mobile-evidence/${name}`)));
+} catch {
+  mobileEvidence = [];
+}
+
 const statusDescriptions = {
   PLAYABLE: 'Real Chromium/Playwright probe passed: game surface visible, no fatal page error, non-blank surface, loading overlay cleared, and input effect observed (or documented DOM input effect).',
+  PLAYABLE_WITH_USER_FILES: 'A real Chromium/Playwright execution passed only when the user supplied the documented legal ROM/ISO/BIOS/game files; the files are never bundled by this archive.',
   PARTIALLY_PLAYABLE: 'Real probe passed the limited checks recorded in the probe; the probe notes state what was not verified.',
   EXTERNAL_ONLY: 'Playable on the source website; this archive links to that page and did not copy the game.',
   NEEDS_USER_ASSETS: 'A real browser execution route exists, but the user must provide legally obtained ROM/ISO/BIOS or game files. This is not BROKEN and not PLAYABLE.',
@@ -31,6 +45,15 @@ const statusDescriptions = {
   UNVERIFIED: 'Legacy status preserved for backward compatibility; not an independent Playwright verification.',
   UNAVAILABLE: 'The source or launch page is unavailable.',
   RESEARCH_ONLY: 'Only technical research, a console metadata entry or an experimental implementation exists; no verified browser execution route is claimed.'
+};
+const playabilityClassDefinitions = {
+  PLAYABLE: 'A real Playwright probe passed without requiring user-supplied game files.',
+  PLAYABLE_WITH_USER_FILES: 'A real Playwright run passed with legally supplied user files; the archive does not bundle those files.',
+  PARTIALLY_PLAYABLE: 'A real probe passed limited checks; the known limitations are stated on the web port.',
+  NEEDS_COMPATIBILITY_TEST: 'A credible port or emulator route exists, but this game has not passed a per-game Playwright test. Legacy NEEDS_USER_ASSETS, NEEDS_ASSETS, EXTERNAL_ONLY and UNVERIFIED map here.',
+  RESEARCH_ONLY: 'Research, console metadata or an experimental implementation only; no per-game browser execution route is claimed.',
+  BROKEN: 'A real Playwright probe or page attempt failed; see the port known_issues and test_report.',
+  UNAVAILABLE: 'The source or launch page is unavailable.'
 };
 const statusLegend = Object.fromEntries(VERIFICATION_STATUSES.map((status) => [status, statusDescriptions[status]]));
 
@@ -49,10 +72,12 @@ const searchIndex = games.map((game) => ({
   platforms: [...new Set([game.original_platform, ...game.platform_releases.map((release) => release.platform)])],
   genres: game.genre,
   web_port_statuses: game.web_ports.map((port) => port.verification_status),
+  web_port_playability_classes: game.web_ports.map((port) => port.playability_class ?? playabilityClassForStatus(port.verification_status)),
   best_status: game.web_ports.map((port) => port.verification_status).sort((a, b) => {
-    const order = ['PLAYABLE', 'PARTIALLY_PLAYABLE', 'NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'EXTERNAL_ONLY', 'NEEDS_COMPATIBILITY_TEST', 'UNVERIFIED', 'BROKEN', 'UNAVAILABLE', 'RESEARCH_ONLY'];
+    const order = ['PLAYABLE', 'PLAYABLE_WITH_USER_FILES', 'PARTIALLY_PLAYABLE', 'NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'EXTERNAL_ONLY', 'NEEDS_COMPATIBILITY_TEST', 'UNVERIFIED', 'BROKEN', 'UNAVAILABLE', 'RESEARCH_ONLY'];
     return order.indexOf(a) - order.indexOf(b);
   })[0],
+  playability_class: game.playability_class ?? playabilityClassForGame(game),
   launch_urls: game.web_ports.map((port) => port.launch_url).filter(Boolean),
   legal_status: game.legal_status,
   execution_status: game.execution_status ?? null,
@@ -71,6 +96,18 @@ function relatedGamesForPlatform(platformId) {
 const playableGames = games.filter((game) =>
   game.web_ports.some((port) => ['PLAYABLE', 'PARTIALLY_PLAYABLE'].includes(port.verification_status))
 );
+const playableWithUserFilesGames = games.filter((game) =>
+  game.web_ports.some((port) => port.verification_status === 'PLAYABLE_WITH_USER_FILES')
+);
+const nativeBrowserGames = games.filter((game) => {
+  if (game.original_platform === 'browser-html5') return true;
+  return game.web_ports.some((port) => (
+    !port.emulator_id &&
+    !port.core_id &&
+    (port.asset_requirements || []).length === 0 &&
+    (port.technology || []).some((tech) => /html5|javascript|canvas|webgl|webgpu|webassembly|wasm/i.test(tech))
+  ));
+});
 
 const apiRoot = 'api/v1';
 
@@ -87,13 +124,27 @@ await writeJson(`${apiRoot}/index.json`, {
     cores: 'api/v1/cores.json',
     games_3d: 'api/v1/3d-games.json',
     needs_user_assets: 'api/v1/needs-user-assets.json',
+    user_file_requirements: 'api/v1/user-file-requirements.json',
     external_only: 'api/v1/external-only.json',
     ports: 'api/v1/ports.json',
     compatibility: 'api/v1/compatibility.json',
+    playability: 'api/v1/playability.json',
+    playable_with_user_files: 'api/v1/playable-with-user-files.json',
+    native_browser_games: 'api/v1/native-browser-games.json',
+    emulator_integration: 'api/v1/emulator-integration.json',
+    platform_compatibility: 'api/v1/platform-compatibility.json',
+    playwright_evidence: 'api/v1/playwright-evidence.json',
     genres: 'api/v1/genres.json',
     sources: 'api/v1/sources.json',
     search_index: 'api/v1/search-index.json',
     stats: 'api/v1/stats.json'
+  },
+  playability_classes: Object.fromEntries(PLAYABILITY_CLASSES.map((playabilityClass) => [playabilityClass, playabilityClassDefinitions[playabilityClass]])),
+  legacy_verification_status_to_playability_class: LEGACY_STATUS_TO_PLAYABILITY_CLASS,
+  compatibility: {
+    existing_paths_preserved: true,
+    existing_verification_status_values_preserved: true,
+    playability_class_added_to_games_and_web_ports: true
   },
   filters: {
     name: 'title, aliases',
@@ -109,8 +160,8 @@ await writeJson(`${apiRoot}/index.json`, {
   },
   notes: [
     'The static API is independent of any emulator. AIGAMERIA may fetch these files directly from GitHub or GitHub Pages.',
-    'Only web ports with verification_status PLAYABLE have passed an automated Playwright probe. UNVERIFIED, RESEARCH_ONLY, NEEDS_USER_ASSETS and NEEDS_COMPATIBILITY_TEST entries are not playable claims.',
-    'Existing API paths and legacy verification values (NEEDS_ASSETS, UNVERIFIED) are preserved for backward compatibility.'
+    'Only web ports with verification_status PLAYABLE have passed an automated Playwright probe without user files; PARTIALLY_PLAYABLE is limited to the documented probe checks. PLAYABLE_WITH_USER_FILES requires a real test with user-supplied legal files and is exposed in its own endpoint; it is not counted as asset-free PLAYABLE.',
+    'Existing API paths and legacy verification values (NEEDS_ASSETS, UNVERIFIED, NEEDS_USER_ASSETS, EXTERNAL_ONLY) are preserved for backward compatibility. Every game and web port also carries playability_class using the current seven-value taxonomy.'
   ]
 });
 
@@ -132,8 +183,17 @@ await writeJson(`${apiRoot}/playable-games.json`, {
   source_file: 'catalog/games.json',
   included_statuses: ['PLAYABLE', 'PARTIALLY_PLAYABLE'],
   count: playableGames.length,
-  note: 'This file only contains games with a web port that passed a real Playwright probe (PLAYABLE) or the limited checks documented for PARTIALLY_PLAYABLE. UNVERIFIED, EXTERNAL_ONLY and NEEDS_ASSETS entries are excluded.',
+  note: 'This file only contains games with a web port that passed a real Playwright probe (PLAYABLE) or the limited checks documented for PARTIALLY_PLAYABLE. UNVERIFIED, EXTERNAL_ONLY, NEEDS_ASSETS and NEEDS_USER_ASSETS entries are excluded. PLAYABLE_WITH_USER_FILES is kept separate in playable-with-user-files.json because it requires user-supplied files.',
   games: playableGames
+});
+
+await writeJson(`${apiRoot}/playable-with-user-files.json`, {
+  schema_version: '1.0.0',
+  source_file: 'catalog/games.json',
+  included_statuses: ['PLAYABLE_WITH_USER_FILES'],
+  count: playableWithUserFilesGames.length,
+  note: 'Only games with a web port marked PLAYABLE_WITH_USER_FILES are included. That status is set only after a real Playwright run with the user-supplied legal files described in asset_requirements; this archive bundles no ROM, ISO, BIOS or game files.',
+  games: playableWithUserFilesGames
 });
 
 await writeJson(`${apiRoot}/platforms.json`, {
@@ -182,7 +242,9 @@ const portsFlat = games.flatMap((game) => game.web_ports.map((port, index) => ({
   port_index: index,
   name: port.name,
   verification_status: port.verification_status,
+  playability_class: port.playability_class ?? playabilityClassForStatus(port.verification_status),
   execution_status: game.execution_status ?? null,
+  game_playability_class: game.playability_class ?? playabilityClassForGame(game),
   graphics_type: game.graphics_type ?? null,
   launch_url: port.launch_url ?? null,
   launch_method: port.launch_method,
@@ -294,6 +356,7 @@ await writeJson(`${apiRoot}/compatibility.json`, {
     platform: port.platform,
     execution_status: port.execution_status,
     verification_status: port.verification_status,
+    playability_class: port.playability_class,
     emulator_id: port.emulator_id,
     core_id: port.core_id,
     asset_requirements: port.asset_requirements,
@@ -301,6 +364,263 @@ await writeJson(`${apiRoot}/compatibility.json`, {
     compatibility_status: port.compatibility_status,
     launch_url: port.launch_url
   }))
+});
+
+const evidenceByPort = new Map();
+for (const test of latestSummary?.tests || []) {
+  evidenceByPort.set(`${test.game_id}::${test.port_index}`, test);
+}
+const mobileByPort = new Map();
+for (const mobile of mobileEvidence.filter(Boolean)) {
+  mobileByPort.set(`${mobile.game_id}::${mobile.port_index}`, mobile);
+}
+
+function portEvidence(gameId, index) {
+  const key = `${gameId}::${index}`;
+  return {
+    playwright: evidenceByPort.get(key) ?? null,
+    mobile: mobileByPort.get(key) ?? null
+  };
+}
+
+function isNativeBrowserPort(port) {
+  if (port.emulator_id || port.core_id) return false;
+  if ((port.asset_requirements || []).length > 0) return false;
+  if (port.verification_status === 'RESEARCH_ONLY') return false;
+  return (port.technology || []).some((tech) => /html5|javascript|canvas|webgl|webgpu|webassembly|wasm/i.test(tech));
+}
+
+const nativePortsFlat = games.flatMap((game) => game.web_ports
+  .map((port, index) => ({ game, port, index }))
+  .filter(({ port }) => isNativeBrowserPort(port)));
+
+const emulatorRoutes = portsFlat.filter((port) => port.emulator_id || port.core_id);
+const emulatorRouteCounts = {};
+const coreRouteCounts = {};
+const emulatorPlayableRouteCounts = {};
+const corePlayableRouteCounts = {};
+for (const route of emulatorRoutes) {
+  if (route.emulator_id) {
+    emulatorRouteCounts[route.emulator_id] = (emulatorRouteCounts[route.emulator_id] || 0) + 1;
+    if (route.playability_class === 'PLAYABLE_WITH_USER_FILES') emulatorPlayableRouteCounts[route.emulator_id] = (emulatorPlayableRouteCounts[route.emulator_id] || 0) + 1;
+  }
+  if (route.core_id) {
+    coreRouteCounts[route.core_id] = (coreRouteCounts[route.core_id] || 0) + 1;
+    if (route.playability_class === 'PLAYABLE_WITH_USER_FILES') corePlayableRouteCounts[route.core_id] = (corePlayableRouteCounts[route.core_id] || 0) + 1;
+  }
+}
+
+const userFileRoutes = portsFlat.filter((port) =>
+  port.emulator_id ||
+  port.core_id ||
+  ['NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'PLAYABLE_WITH_USER_FILES'].includes(port.verification_status)
+);
+const userFileRequirements = {
+  schema_version: '1.0.0',
+  generated_from: ['catalog/games.json', 'catalog/platforms.json', 'catalog/emulators.json', 'catalog/cores.json'],
+  count: userFileRoutes.length,
+  classified_playable_with_user_files: userFileRoutes.filter((route) => route.playability_class === 'PLAYABLE_WITH_USER_FILES').length,
+  note: 'Every route listed here requires user-supplied legal game files or BIOS. Research-only metadata entries without an emulator/core route are excluded. A route is not PLAYABLE_WITH_USER_FILES until a real Playwright run with those files passes; generic emulator routes remain NEEDS_COMPATIBILITY_TEST. No ROM, ISO or BIOS is bundled.',
+  platforms: Object.fromEntries([...new Set(userFileRoutes.map((route) => route.platform))].sort().map((platform) => {
+    const routes = userFileRoutes.filter((route) => route.platform === platform);
+    return [platform, {
+      route_count: routes.length,
+      by_playability_class: Object.fromEntries(PLAYABILITY_CLASSES.map((playabilityClass) => [playabilityClass, routes.filter((route) => route.playability_class === playabilityClass).length])),
+      emulator_ids: [...new Set(routes.map((route) => route.emulator_id).filter(Boolean))].sort(),
+      core_ids: [...new Set(routes.map((route) => route.core_id).filter(Boolean))].sort(),
+      asset_requirements: [...new Set(routes.flatMap((route) => route.asset_requirements))].sort(),
+      bios_requirements: [...new Set(routes.flatMap((route) => route.bios_requirements))].sort(),
+      sample_games: [...new Set(routes.map((route) => route.game_id))].sort().slice(0, 12)
+    }];
+  })),
+  routes: userFileRoutes.map((route) => ({
+    port_id: route.port_id,
+    game_id: route.game_id,
+    game_title: route.game_title,
+    platform: route.platform,
+    name: route.name,
+    verification_status: route.verification_status,
+    playability_class: route.playability_class,
+    launch_url: route.launch_url,
+    emulator_id: route.emulator_id,
+    core_id: route.core_id,
+    asset_requirements: route.asset_requirements,
+    bios_requirements: route.bios_requirements,
+    compatibility_status: route.compatibility_status,
+    last_verified: route.last_verified,
+    test_report: route.test_report
+  }))
+};
+
+await writeJson(`${apiRoot}/user-file-requirements.json`, userFileRequirements);
+
+await writeJson(`${apiRoot}/playability.json`, {
+  schema_version: '1.0.0',
+  source_file: 'catalog/games.json',
+  taxonomy_version: 'playability-2026-12-17',
+  classes: PLAYABILITY_CLASSES,
+  class_definitions: playabilityClassDefinitions,
+  legacy_status_to_playability_class: LEGACY_STATUS_TO_PLAYABILITY_CLASS,
+  summary: {
+    games_by_class: metrics.playability.games_by_class,
+    web_ports_by_class: metrics.playability.web_ports_by_class,
+    legacy_games_by_execution_status: metrics.games.by_execution_status,
+    games_with_playable_web_port: metrics.games.with_playable_web_port,
+    games_with_playable_with_user_files_web_port: metrics.games.with_playable_with_user_files_web_port,
+    legacy_status_preserved: true
+  },
+  note: 'playability_class is the additive seven-value taxonomy. verification_status and execution_status retain legacy values for compatibility. A game class is the best class among its web ports; PLAYABLE_WITH_USER_FILES is never merged into the asset-free PLAYABLE count.',
+  games: games.map((game) => ({
+    id: game.id,
+    title: game.title,
+    original_platform: game.original_platform,
+    original_release_year: game.original_release_year,
+    playability_class: game.playability_class ?? playabilityClassForGame(game),
+    legacy_execution_status: game.execution_status ?? null,
+    legacy_best_status: game.web_ports.map((port) => port.verification_status).sort((a, b) => {
+      const order = ['PLAYABLE', 'PLAYABLE_WITH_USER_FILES', 'PARTIALLY_PLAYABLE', 'NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'EXTERNAL_ONLY', 'NEEDS_COMPATIBILITY_TEST', 'UNVERIFIED', 'BROKEN', 'UNAVAILABLE', 'RESEARCH_ONLY'];
+      return order.indexOf(a) - order.indexOf(b);
+    })[0] ?? null,
+    web_ports: game.web_ports.map((port, index) => ({
+      port_index: index,
+      name: port.name,
+      verification_status: port.verification_status,
+      playability_class: port.playability_class ?? playabilityClassForStatus(port.verification_status),
+      launch_url: port.launch_url ?? null,
+      launch_method: port.launch_method,
+      requires_user_files: port.asset_requirements.length > 0 || ['NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'PLAYABLE_WITH_USER_FILES'].includes(port.verification_status),
+      asset_requirements: port.asset_requirements,
+      license: port.license ?? null,
+      legal_status: port.legal_status,
+      last_verified: port.last_verified ?? null,
+      test_report: port.test_report ?? null,
+      evidence: portEvidence(game.id, index)
+    }))
+  }))
+});
+
+await writeJson(`${apiRoot}/native-browser-games.json`, {
+  schema_version: '1.0.0',
+  source_file: 'catalog/games.json',
+  count: nativeBrowserGames.length,
+  native_port_count: nativePortsFlat.length,
+  by_playability_class: Object.fromEntries(PLAYABILITY_CLASSES.map((playabilityClass) => [playabilityClass, nativeBrowserGames.filter((game) => (game.playability_class ?? playabilityClassForGame(game)) === playabilityClass).length])),
+  note: 'Native browser games are browser-html5 originals or direct HTML5/JavaScript/Canvas/WebGL/WASM implementations that need no emulator core, ROM or BIOS. A game or port is only PLAYABLE after its own real Playwright probe passes.',
+  games: nativeBrowserGames.map((game) => ({
+    id: game.id,
+    title: game.title,
+    developer: game.developer,
+    original_release_year: game.original_release_year,
+    genre: game.genre,
+    original_platform: game.original_platform,
+    graphics_type: game.graphics_type ?? null,
+    legal_status: game.legal_status,
+    playability_class: game.playability_class ?? playabilityClassForGame(game),
+    legacy_execution_status: game.execution_status ?? null,
+    description: game.description ?? null,
+    source_repositories: game.source_repositories ?? [],
+    web_ports: game.web_ports.map((port, index) => ({ port, index })).filter(({ port }) => isNativeBrowserPort(port)).map(({ port, index }) => ({
+      port_index: index,
+      name: port.name,
+      source_url: port.source_url,
+      source_repository: port.source_repository ?? null,
+      launch_url: port.launch_url ?? null,
+      launch_method: port.launch_method,
+      technology: port.technology,
+      engine: port.engine ?? null,
+      license: port.license ?? null,
+      legal_status: port.legal_status,
+      verification_status: port.verification_status,
+      playability_class: port.playability_class ?? playabilityClassForStatus(port.verification_status),
+      last_verified: port.last_verified ?? null,
+      test_report: port.test_report ?? null,
+      asset_requirements: port.asset_requirements,
+      evidence: portEvidence(game.id, index)
+    }))
+  }))
+});
+
+await writeJson(`${apiRoot}/emulator-integration.json`, {
+  schema_version: '1.0.0',
+  generated_from: ['catalog/emulators.json', 'catalog/cores.json', 'catalog/games.json'],
+  summary: {
+    emulators: emulators.length,
+    cores: cores.length,
+    emulator_routes: emulatorRoutes.length,
+    routes_by_emulator: emulatorRouteCounts,
+    routes_by_core: coreRouteCounts,
+    playable_with_user_files_routes_by_emulator: emulatorPlayableRouteCounts,
+    playable_with_user_files_routes_by_core: corePlayableRouteCounts,
+    route_playability_classes: metrics.web_ports.by_playability_class,
+    user_file_routes: userFileRoutes.length
+  },
+  note: 'This registry is infrastructure, not a playability claim. Generic EmulatorJS/libretro routes remain NEEDS_COMPATIBILITY_TEST and require user files; no ROM, BIOS or ISO is bundled. A specific emulator route is only PLAYABLE_WITH_USER_FILES after a real Playwright run with the documented legal files.',
+  emulators: emulators.map((emulator) => ({
+    ...emulator,
+    route_count: emulatorRouteCounts[emulator.id] || 0,
+    playable_with_user_files_route_count: emulatorPlayableRouteCounts[emulator.id] || 0
+  })),
+  cores: cores.map((core) => ({
+    ...core,
+    route_count: coreRouteCounts[core.id] || 0,
+    playable_with_user_files_route_count: corePlayableRouteCounts[core.id] || 0
+  })),
+  user_file_requirements_endpoint: 'api/v1/user-file-requirements.json'
+});
+
+await writeJson(`${apiRoot}/platform-compatibility.json`, {
+  schema_version: '1.0.0',
+  generated_from: ['catalog/platforms.json', 'catalog/games.json'],
+  classes: PLAYABILITY_CLASSES,
+  summary: {
+    platforms: metrics.platforms.total,
+    platforms_with_any_game: metrics.platforms.with_any_game,
+    platforms_with_playable_browser_game: metrics.platforms.with_playable_browser_game,
+    platforms_with_playable_with_user_files_browser_game: metrics.platforms.with_playable_with_user_files_browser_game,
+    platforms_with_playable_or_partial_browser_game: metrics.platforms.with_playable_or_partial_browser_game,
+    games_by_playability_class: metrics.playability.games_by_class,
+    web_ports_by_playability_class: metrics.playability.web_ports_by_class
+  },
+  note: 'Per-platform game counts include every platform release and map each game to its best playability class. Game-platform links can exceed unique games when a game has multiple console releases. Counts are not an assertion that an entire console is browser-playable.',
+  platforms: platformStats.map((platform) => ({
+    id: platform.id,
+    name: platform.name,
+    family: platform.family,
+    manufacturer: platform.manufacturer,
+    release_year: platform.release_year,
+    browser_track: platform.browser_track,
+    game_count: platform.game_count,
+    web_port_count: platform.web_port_count,
+    playability_classes: platform.playability_classes,
+    browser_playable_games: metrics.platforms.stats[platform.id].browser_playable_games,
+    browser_playable_web_ports: metrics.platforms.stats[platform.id].browser_playable_web_ports,
+    browser_playable_with_user_files_games: platform.browser_playable_with_user_files_games,
+    browser_partial_games: platform.browser_partial_games,
+    needs_user_assets_games: platform.needs_user_assets_games,
+    external_only_games: platform.external_only_games,
+    research_only_games: platform.research_only_games,
+    game_ids_by_playability_class: Object.fromEntries(PLAYABILITY_CLASSES.map((playabilityClass) => [
+      playabilityClass,
+      games.filter((game) => (game.playability_class ?? playabilityClassForGame(game)) === playabilityClass && (game.original_platform === platform.id || game.platform_releases.some((release) => release.platform === platform.id))).map((game) => game.id).sort()
+    ]))
+  }))
+});
+
+await writeJson(`${apiRoot}/playwright-evidence.json`, {
+  schema_version: '1.0.0',
+  source: 'validation/reports/latest-summary.json',
+  results_file: 'validation/reports/playwright-results.json',
+  run: latestSummary?.run ?? null,
+  results_available: latestSummary?.results_available ?? false,
+  test_totals: latestSummary?.test_totals ?? null,
+  status_updates: latestSummary?.status_updates ?? [],
+  additional_tests: latestSummary?.additional_tests ?? [],
+  probes: (latestSummary?.tests || []).map((test) => ({
+    ...test,
+    mobile_evidence: mobileByPort.get(`${test.game_id}::${test.port_index}`) ?? null
+  })),
+  mobile_evidence: mobileEvidence.filter(Boolean),
+  note: 'Only real Playwright JSON results are summarized here. verification_status PLAYABLE or PLAYABLE_WITH_USER_FILES is set only when the matching probe test passed. Mobile evidence is supplemental touch/viewport observation and does not change verification_status.'
 });
 
 const platformApiDir = path.join(ROOT, 'api/v1/platforms');
@@ -313,7 +633,12 @@ for (const platform of platformStats) {
     platform,
     count: relatedGames.length,
     browser_playable_games: relatedGames.filter((game) => game.web_ports.some((port) => port.verification_status === 'PLAYABLE')).map((game) => game.id),
+    browser_playable_with_user_files_games: relatedGames.filter((game) => game.web_ports.some((port) => port.verification_status === 'PLAYABLE_WITH_USER_FILES')).map((game) => game.id),
     browser_partial_games: relatedGames.filter((game) => game.web_ports.some((port) => port.verification_status === 'PARTIALLY_PLAYABLE')).map((game) => game.id),
+    games_by_playability_class: Object.fromEntries(PLAYABILITY_CLASSES.map((playabilityClass) => [
+      playabilityClass,
+      relatedGames.filter((game) => (game.playability_class ?? playabilityClassForGame(game)) === playabilityClass).map((game) => game.id)
+    ])),
     games: relatedGames
   });
 }

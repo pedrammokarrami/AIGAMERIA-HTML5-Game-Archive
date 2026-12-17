@@ -1,6 +1,6 @@
 # Bring Your Own ROM / ISO / BIOS architecture
 
-The archive never hosts, downloads or distributes commercial ROMs, BIOS files, ISOs, CHDs, game assets or proprietary binaries. A game requiring the user's own legally obtained files is a valid catalog entry and is classified **NEEDS_USER_ASSETS**, not **BROKEN**.
+The archive never hosts, downloads or distributes commercial ROMs, BIOS files, ISOs, CHDs, game assets or proprietary binaries. A game requiring the user's own legally obtained files is a valid catalog entry and is classified **NEEDS_USER_ASSETS** (legacy) / **NEEDS_COMPATIBILITY_TEST** until a real run with those files passes. After such a real Playwright pass it can become **PLAYABLE_WITH_USER_FILES**, which is separate from asset-free **PLAYABLE**; see [`PLAYABLE-WITH-USER-FILES.md`](PLAYABLE-WITH-USER-FILES.md) and [`api/v1/user-file-requirements.json`](../api/v1/user-file-requirements.json).
 
 ## Local-only import flow
 

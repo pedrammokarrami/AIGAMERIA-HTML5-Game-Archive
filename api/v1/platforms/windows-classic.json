@@ -22,17 +22,29 @@
       "generation": "OS/PC",
       "release_year": 1995,
       "browser_track": "browser_candidate",
-      "game_count": 16,
-      "web_port_count": 19,
-      "browser_playable_games": 0,
-      "browser_playable_web_ports": 0,
+      "game_count": 17,
+      "web_port_count": 20,
+      "browser_playable_games": 1,
+      "browser_playable_web_ports": 1,
+      "browser_playable_with_user_files_games": 0,
+      "browser_playable_with_user_files_web_ports": 0,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0,
       "needs_user_assets_games": 5,
       "external_only_games": 8,
       "research_only_games": 0,
+      "playability_classes": {
+        "PLAYABLE": 1,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 16,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
       "execution_status": {
-        "PLAYABLE": 0,
+        "PLAYABLE": 1,
+        "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
         "NEEDS_USER_ASSETS": 5,
         "EXTERNAL_ONLY": 8,
@@ -43,9 +55,40 @@
       }
     }
   },
-  "count": 16,
-  "browser_playable_games": [],
+  "count": 17,
+  "browser_playable_games": [
+    "skifree-js"
+  ],
+  "browser_playable_with_user_files_games": [],
   "browser_partial_games": [],
+  "games_by_playability_class": {
+    "PLAYABLE": [
+      "skifree-js"
+    ],
+    "PLAYABLE_WITH_USER_FILES": [],
+    "PARTIALLY_PLAYABLE": [],
+    "NEEDS_COMPATIBILITY_TEST": [
+      "red-alert-2",
+      "counter-strike-1-6",
+      "diablo",
+      "freeciv",
+      "grand-theft-auto-iii",
+      "half-life",
+      "lego-island",
+      "marble-blast-gold",
+      "minecraft-1-8-8",
+      "need-for-speed-most-wanted",
+      "quake",
+      "quake-ii",
+      "quake-iii-arena",
+      "return-to-castle-wolfenstein",
+      "the-binding-of-isaac-repentance-plus",
+      "the-simpsons-hit-and-run"
+    ],
+    "RESEARCH_ONLY": [],
+    "BROKEN": [],
+    "UNAVAILABLE": []
+  },
   "games": [
     {
       "id": "red-alert-2",
@@ -106,7 +149,8 @@
           "web_port_release_year": null,
           "notes": [
             "This is a recreation of the game as well as a browser delivery, kept in the same game entity."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -150,7 +194,8 @@
         "Curated source calls it a full browser recreation with multiplayer; not tested in this archive."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "counter-strike-1-6",
@@ -211,7 +256,8 @@
           "web_port_release_year": null,
           "notes": [
             "Online multiplayer depends on the hosted service."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         },
         {
           "name": "WebXash (browser GoldSrc build)",
@@ -251,7 +297,8 @@
           "web_port_release_year": null,
           "notes": [
             "A second web port of the same game, not a second game record."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -308,7 +355,8 @@
         "Asset-free demo status is contradictory across curated sources and was not tested."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "diablo",
@@ -371,7 +419,8 @@
           "web_port_release_year": null,
           "notes": [
             "Engine is DevilutionX per the curated source; license not re-verified here."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -417,7 +466,8 @@
         "The curated browser entry and the SubmitGame entry point to different DiabloWeb URLs; this record uses the one from the main curated list."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "freeciv",
@@ -481,7 +531,8 @@
           "notes": [
             "GitHub API on 2026-12-17 reports license key 'other' / SPDX NOASSERTION; the repository mixes components and assets.",
             "Multiplayer and single-player modes depend on the hosted Freeciv-web service."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -526,7 +577,8 @@
       "verification_evidence": [],
       "known_issues": [],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "grand-theft-auto-iii",
@@ -594,7 +646,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -640,7 +693,8 @@
         "Curated listing does not state whether files are bundled; not Playwright-tested in this first pass."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "half-life",
@@ -701,7 +755,8 @@
           "web_port_release_year": null,
           "notes": [
             "Listed as a browser port; source engine is open source."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -749,7 +804,8 @@
         "Curated listings disagree on whether the browser demo is asset-free; this archive does not assume a free complete game."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "lego-island",
@@ -808,7 +864,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -856,7 +913,8 @@
         "No user-facing upload flow was verified by an automated test; the page is linked only."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "marble-blast-gold",
@@ -918,7 +976,8 @@
           "web_port_release_year": null,
           "notes": [
             "GitHub API on 2026-12-17 reports MIT for MBHaxe."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -966,7 +1025,8 @@
         "This is a port of the game; the MIT code license does not automatically cover original game assets."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "minecraft-1-8-8",
@@ -1028,7 +1088,8 @@
           "web_port_release_year": null,
           "notes": [
             "Third-party browser client build, not an official Mojang web release."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1072,7 +1133,8 @@
         "Curated source lists it as plays instantly; EaglercraftX and Minecraft assets have separate terms, not resolved here."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "need-for-speed-most-wanted",
@@ -1131,7 +1193,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1175,7 +1238,8 @@
         "Curated source lists it as plays instantly and multiplayer; not tested in this archive."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "quake",
@@ -1241,7 +1305,8 @@
           "web_port_release_year": null,
           "notes": [
             "Quake engine source has a GPL lineage; this review did not independently verify the site's build license."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1285,7 +1350,8 @@
         "Curated source lists it as free demo and multiplayer; not Playwright-tested in this first pass."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "quake-ii",
@@ -1342,7 +1408,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1386,7 +1453,8 @@
         "Curated list calls this an unofficial FTE-based browser multiplayer edition; not tested in this archive."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "quake-iii-arena",
@@ -1445,7 +1513,8 @@
           ],
           "test_report": "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "BROKEN"
         },
         {
           "name": "q3.pieter.com",
@@ -1480,7 +1549,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1535,7 +1605,8 @@
         "Curated source lists a second browser build; kept as another web port of the same game."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "return-to-castle-wolfenstein",
@@ -1594,7 +1665,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1638,7 +1710,124 @@
         "Curated source lists it as plays instantly and multiplayer; not Playwright-tested in this first pass."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
+    },
+    {
+      "id": "skifree-js",
+      "title": "SkiFree",
+      "aliases": [
+        "Skifree.js",
+        "SkiFree.js"
+      ],
+      "developer": "Dan Friedman (basicallydan)",
+      "publisher": null,
+      "original_release_year": 1991,
+      "genre": [
+        "sports",
+        "arcade",
+        "casual"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 1991,
+          "is_original": true,
+          "region": null,
+          "notes": "SkiFree was released for Windows 3.x / classic Windows in 1991; the web port is a later JavaScript recreation."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Skifree.js GitHub Pages build",
+          "source_url": "https://basicallydan.github.io/skifree.js/",
+          "source_repository": "https://github.com/basicallydan/skifree.js",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom canvas game",
+          "launch_url": "https://basicallydan.github.io/skifree.js/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "MIT (code; sprite credit noted in README)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": null,
+          "notes": [
+            "GitHub API on 2026-12-17 reports MIT and homepage https://basicallydan.github.io/skifree.js.",
+            "README says the port supports keyboard and touch/mobile control and credits the source sprites to The Spriters Resource."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "new_native_browser_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "notes": [
+        "Original SkiFree (1991) is by Chris Pirih and was published by Microsoft; the JavaScript port is by basicallydan.",
+        "README credits the SkiFree sprites to Wing Wang Wao at The Spriters Resource. GitHub API on 2026-12-17 reports MIT for the repository code; separate rights to the sprites were not established in this review.",
+        "The live GitHub Pages build is linked only; no game code, sprites or other assets are copied into this archive."
+      ],
+      "description": "A JavaScript and Canvas browser port of Chris Pirih's 1991 SkiFree downhill skiing game, including trees, monsters, distance tracking and touch controls.",
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Skifree.js GitHub Pages build",
+          "engine": "custom canvas game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/basicallydan/skifree.js"
+      ],
+      "license_information": {
+        "game": "PARTIAL_OPEN_LICENSE",
+        "web_ports": [
+          "MIT (code; sprites credited to The Spriters Resource, separate asset rights not established)"
+        ],
+        "metadata_source": "GitHub API and live page review 2026-12-17"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "playability expansion research 2026-12-17",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
     },
     {
       "id": "the-binding-of-isaac-repentance-plus",
@@ -1702,7 +1891,8 @@
           "web_port_release_year": null,
           "notes": [
             "GitHub API on 2026-12-17 reports GPL-3.0 and homepage https://tboi.online."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1749,7 +1939,8 @@
         "Repository is GPL-3.0; the original game's assets and trademarks remain with their owners."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "the-simpsons-hit-and-run",
@@ -1824,7 +2015,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         },
         {
           "name": "Vheissu Three.js reconstruction",
@@ -1864,7 +2056,8 @@
           "web_port_release_year": null,
           "notes": [
             "A second web approach to the same game; deduplicated into one game record."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -1921,7 +2114,8 @@
         "Source describes a reconstruction, not a direct port of the original engine."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     }
   ]
 }

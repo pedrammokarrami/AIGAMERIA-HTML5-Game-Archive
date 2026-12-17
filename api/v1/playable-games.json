@@ -5,9 +5,171 @@
     "PLAYABLE",
     "PARTIALLY_PLAYABLE"
   ],
-  "count": 6,
-  "note": "This file only contains games with a web port that passed a real Playwright probe (PLAYABLE) or the limited checks documented for PARTIALLY_PLAYABLE. UNVERIFIED, EXTERNAL_ONLY and NEEDS_ASSETS entries are excluded.",
+  "count": 16,
+  "note": "This file only contains games with a web port that passed a real Playwright probe (PLAYABLE) or the limited checks documented for PARTIALLY_PLAYABLE. UNVERIFIED, EXTERNAL_ONLY, NEEDS_ASSETS and NEEDS_USER_ASSETS entries are excluded. PLAYABLE_WITH_USER_FILES is kept separate in playable-with-user-files.json because it requires user-supplied files.",
   "games": [
+    {
+      "id": "2048",
+      "title": "2048",
+      "aliases": [],
+      "developer": "Gabriele Cirulli",
+      "publisher": null,
+      "original_release_year": 2014,
+      "genre": [
+        "puzzle"
+      ],
+      "original_platform": "browser-html5",
+      "platform_releases": [
+        {
+          "platform": "browser-html5",
+          "release_year": 2014,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Official web build",
+          "source_url": "https://play2048.co/",
+          "source_repository": "https://github.com/gabrielecirulli/2048",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "CSS"
+          ],
+          "engine": "custom DOM/CSS implementation",
+          "launch_url": "https://play2048.co/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": true,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "UNVERIFIED",
+          "last_verified": "2026-12-17",
+          "known_issues": [
+            "A real Playwright probe on 2026-12-17 failed because the official site no longer exposed the legacy .tile-container/.tile DOM; it now presents a tutorial/canvas flow. Not counted as playable until a new probe passes."
+          ],
+          "test_report": "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
+          "web_port_release_year": 2014,
+          "notes": [
+            "Official site and source repository are both published by the original developer."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
+        },
+        {
+          "name": "w4-2048 (WASM-4 port)",
+          "source_url": "https://peter.tilde.team/games/w4-2048/",
+          "source_repository": "https://github.com/peterhellberg/w4-2048",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "Canvas",
+            "WASM-4",
+            "TinyGo"
+          ],
+          "engine": "WASM-4 web runtime",
+          "launch_url": "https://peter.tilde.team/games/w4-2048/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": 2021,
+          "notes": [
+            "GitHub API on 2026-12-17 reports MIT, homepage https://peter.tilde.team/games/w4-2048/ and TinyGo.",
+            "The live page exposes a WASM-4 canvas (393x393 in the 2026-12-17 browser check).",
+            "This is an alternative browser port of 2048; the official play2048.co port keeps its own historical status."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "added_web_port_to_existing_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "OPEN_LICENSE",
+      "notes": [
+        "GitHub API on 2026-12-17 reports MIT."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official web build",
+          "engine": "custom DOM/CSS implementation",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "name": "w4-2048 (WASM-4 port)",
+          "engine": "WASM-4 web runtime",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/gabrielecirulli/2048",
+        "https://github.com/peterhellberg/w4-2048"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "MIT"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [
+        "A real Playwright probe on 2026-12-17 failed because the official site no longer exposed the legacy .tile-container/.tile DOM; it now presents a tutorial/canvas flow. Not counted as playable until a new probe passes."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
     {
       "id": "a-dark-room",
       "title": "A Dark Room",
@@ -67,7 +229,8 @@
           "web_port_release_year": 2013,
           "notes": [
             "GitHub API on 2026-12-17 reports MPL-2.0."
-          ]
+          ],
+          "playability_class": "PLAYABLE"
         }
       ],
       "artwork": [],
@@ -114,7 +277,8 @@
       ],
       "known_issues": [],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
     },
     {
       "id": "hextris",
@@ -172,7 +336,8 @@
           "web_port_release_year": 2014,
           "notes": [
             "GitHub API on 2026-12-17 reports license key 'other' / SPDX NOASSERTION; the exact terms were not established in this review."
-          ]
+          ],
+          "playability_class": "PLAYABLE"
         }
       ],
       "artwork": [],
@@ -220,7 +385,121 @@
       ],
       "known_issues": [],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "hexgl",
+      "title": "HexGL",
+      "aliases": [],
+      "developer": "BKcore (Thibaut Despoulain)",
+      "publisher": null,
+      "original_release_year": 2012,
+      "genre": [
+        "racing"
+      ],
+      "original_platform": "browser-html5",
+      "platform_releases": [
+        {
+          "platform": "browser-html5",
+          "release_year": 2012,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Official HexGL build",
+          "source_url": "https://hexgl.bkcore.com/play/",
+          "source_repository": "https://github.com/BKcore/HexGL",
+          "technology": [
+            "WebGL",
+            "JavaScript",
+            "HTML5"
+          ],
+          "engine": "Three.js",
+          "launch_url": "https://hexgl.bkcore.com/play/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [
+            "A real Playwright probe on 2026-12-17 saw no visible canvas after 75 seconds at http://hexgl.bkcore.com/play/; it is not counted as playable."
+          ],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": 2012,
+          "notes": [
+            "GitHub API on 2026-12-17 reports MIT and homepage http://hexgl.bkcore.com.",
+            "Live HTTPS page checked on 2026-12-17. The page presents START, then a Click/Touch to continue prompt, then the WebGL canvases.",
+            "GitHub API on 2026-12-17 reports MIT for BKcore/HexGL."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "updated_existing_web_port"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "OPEN_LICENSE",
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "3D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official HexGL build",
+          "engine": "Three.js",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/BKcore/HexGL"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "MIT"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [
+        "A real Playwright probe on 2026-12-17 saw no visible canvas after 75 seconds at http://hexgl.bkcore.com/play/; it is not counted as playable."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
     },
     {
       "id": "astray",
@@ -278,7 +557,8 @@
           "web_port_release_year": 2012,
           "notes": [
             "GitHub API on 2026-12-17 reports Unlicense and homepage https://wwwtyro.github.io/Astray."
-          ]
+          ],
+          "playability_class": "PLAYABLE"
         }
       ],
       "artwork": [],
@@ -324,7 +604,171 @@
       ],
       "known_issues": [],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "floppy-bird",
+      "title": "Floppy Bird",
+      "aliases": [],
+      "developer": "nebez",
+      "publisher": null,
+      "original_release_year": 2014,
+      "genre": [
+        "arcade",
+        "casual"
+      ],
+      "original_platform": "browser-html5",
+      "platform_releases": [
+        {
+          "platform": "browser-html5",
+          "release_year": 2014,
+          "is_original": true,
+          "region": null,
+          "notes": "Open-source Flappy Bird-style game; not a port of the original Flappy Bird."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Project web build",
+          "source_url": "https://nebezb.com/floppybird/",
+          "source_repository": "https://github.com/nebez/floppybird",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom canvas game",
+          "launch_url": "https://nebezb.com/floppybird/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": true,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Apache-2.0",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "UNAVAILABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [
+            "A real Playwright probe on 2026-12-17 found no canvas or game surface; the launch page now serves a credits landing page only."
+          ],
+          "test_report": "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
+          "web_port_release_year": 2014,
+          "notes": [
+            "GitHub API on 2026-12-17 reports Apache-2.0 and GitHub Pages enabled."
+          ],
+          "playability_class": "UNAVAILABLE"
+        },
+        {
+          "name": "GitHub Pages build",
+          "source_url": "https://nebez.github.io/floppybird/",
+          "source_repository": "https://github.com/nebez/floppybird",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "CSS"
+          ],
+          "engine": "custom DOM game",
+          "launch_url": "https://nebez.github.io/floppybird/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Apache-2.0",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": null,
+          "notes": [
+            "GitHub API on 2026-12-17 reports Apache-2.0, default branch gh-pages and GitHub Pages enabled for nebez/floppybird.",
+            "The live page credits the original game/concept/art to Dong Nguyen and the recreation to nebez; the archive links to the page and copies no game files.",
+            "The game surface is DOM/CSS (#gamecontainer / #gamescreen), not a canvas."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "added_web_port_to_existing_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "OPEN_LICENSE",
+      "notes": [
+        "Included as its own title, not merged with Flappy Bird."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Project web build",
+          "engine": "custom canvas game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "UNAVAILABLE"
+        },
+        {
+          "name": "GitHub Pages build",
+          "engine": "custom DOM game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/nebez/floppybird"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "Apache-2.0"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [
+        "A real Playwright probe on 2026-12-17 found no canvas or game surface; the launch page now serves a credits landing page only."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
     },
     {
       "id": "chrome-dino",
@@ -386,7 +830,8 @@
           "notes": [
             "GitHub API on 2026-12-17 reports BSD-3-Clause and homepage https://chromedino.com for wayou/t-rex-runner.",
             "Game name and art originate with Google/Chrome; source code license is recorded for the extracted code only."
-          ]
+          ],
+          "playability_class": "PLAYABLE"
         }
       ],
       "artwork": [],
@@ -432,7 +877,8 @@
       ],
       "known_issues": [],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
     },
     {
       "id": "battle-city",
@@ -492,7 +938,8 @@
           "web_port_release_year": null,
           "notes": [
             "GitHub API on 2026-12-17 reports language JavaScript and homepage https://battle-city.berrry.app."
-          ]
+          ],
+          "playability_class": "PLAYABLE"
         }
       ],
       "artwork": [],
@@ -540,7 +987,8 @@
         "Repository description calls it a reverse-engineered browser reimplementation; no repository license was detected."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
     },
     {
       "id": "river-raid",
@@ -598,7 +1046,8 @@
           "web_port_release_year": null,
           "notes": [
             "GitHub API on 2026-12-17 reports GitHub Pages enabled and no license. Repository description says the 1982 Atari 2600 game was ported to the browser instruction by instruction and verified against a real cartridge on a 6502 core."
-          ]
+          ],
+          "playability_class": "PLAYABLE"
         }
       ],
       "artwork": [],
@@ -645,7 +1094,868 @@
         "Repository has no detected license; the port is linked, not copied."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "pac-man",
+      "title": "Pac-Man",
+      "aliases": [
+        "Puck Man"
+      ],
+      "developer": "Namco",
+      "publisher": "Namco (JP); Midway (NA)",
+      "original_release_year": 1980,
+      "genre": [
+        "arcade",
+        "maze"
+      ],
+      "original_platform": "arcade",
+      "platform_releases": [
+        {
+          "platform": "arcade",
+          "release_year": 1980,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "mumuy/pacman HTML5",
+          "source_url": "https://passer-by.com/pacman/",
+          "source_repository": "https://github.com/mumuy/pacman",
+          "technology": [
+            "HTML5",
+            "Canvas",
+            "JavaScript"
+          ],
+          "engine": "custom HTML5 game",
+          "launch_url": "https://passer-by.com/pacman/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "MIT",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": "2026-12-17",
+          "known_issues": [
+            "The code repository is MIT-licensed; the Pac-Man name and characters remain Namco intellectual property.",
+            "A real Playwright probe from GitHub Actions received HTTP 403 from the source site on 2026-12-17; the game is recorded as external-only and is not counted as playable."
+          ],
+          "test_report": "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50045653326/job/154278876395",
+          "web_port_release_year": null,
+          "notes": [
+            "GitHub API on 2026-12-17 reports MIT and homepage https://passer-by.com/pacman/."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
+        },
+        {
+          "name": "Pacman Canvas (platzhersh)",
+          "source_url": "https://pacman.platzh1rsch.ch/",
+          "source_repository": "https://github.com/platzhersh/pacman-canvas",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom canvas game",
+          "launch_url": "https://pacman.platzh1rsch.ch/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "CC0-1.0",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": 2012,
+          "notes": [
+            "GitHub API on 2026-12-17 reports CC0-1.0 and repository creation 2012-07-20 for platzhersh/pacman-canvas.",
+            "The live page is an HTML5 Canvas Pac-Man reimplementation. Original Pac-Man rights remain with Namco; the port license does not grant original arcade assets, and no original arcade files are copied into this archive."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "added_web_port_to_existing_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "mumuy/pacman HTML5",
+          "engine": "custom HTML5 game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "EXTERNAL_ONLY"
+        },
+        {
+          "name": "Pacman Canvas (platzhersh)",
+          "engine": "custom canvas game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/mumuy/pacman",
+        "https://github.com/platzhersh/pacman-canvas"
+      ],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "MIT"
+        ],
+        "metadata_source": "curated baseline"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50045653326/job/154278876395",
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [
+        "The code repository is MIT-licensed; the Pac-Man name and characters remain Namco intellectual property.",
+        "A real Playwright probe from GitHub Actions received HTTP 403 from the source site on 2026-12-17; the game is recorded as external-only and is not counted as playable."
+      ],
+      "metadata_source": "curated baseline",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "skifree-js",
+      "title": "SkiFree",
+      "aliases": [
+        "Skifree.js",
+        "SkiFree.js"
+      ],
+      "developer": "Dan Friedman (basicallydan)",
+      "publisher": null,
+      "original_release_year": 1991,
+      "genre": [
+        "sports",
+        "arcade",
+        "casual"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 1991,
+          "is_original": true,
+          "region": null,
+          "notes": "SkiFree was released for Windows 3.x / classic Windows in 1991; the web port is a later JavaScript recreation."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Skifree.js GitHub Pages build",
+          "source_url": "https://basicallydan.github.io/skifree.js/",
+          "source_repository": "https://github.com/basicallydan/skifree.js",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom canvas game",
+          "launch_url": "https://basicallydan.github.io/skifree.js/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "MIT (code; sprite credit noted in README)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": null,
+          "notes": [
+            "GitHub API on 2026-12-17 reports MIT and homepage https://basicallydan.github.io/skifree.js.",
+            "README says the port supports keyboard and touch/mobile control and credits the source sprites to The Spriters Resource."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "new_native_browser_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "notes": [
+        "Original SkiFree (1991) is by Chris Pirih and was published by Microsoft; the JavaScript port is by basicallydan.",
+        "README credits the SkiFree sprites to Wing Wang Wao at The Spriters Resource. GitHub API on 2026-12-17 reports MIT for the repository code; separate rights to the sprites were not established in this review.",
+        "The live GitHub Pages build is linked only; no game code, sprites or other assets are copied into this archive."
+      ],
+      "description": "A JavaScript and Canvas browser port of Chris Pirih's 1991 SkiFree downhill skiing game, including trees, monsters, distance tracking and touch controls.",
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Skifree.js GitHub Pages build",
+          "engine": "custom canvas game",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/basicallydan/skifree.js"
+      ],
+      "license_information": {
+        "game": "PARTIAL_OPEN_LICENSE",
+        "web_ports": [
+          "MIT (code; sprites credited to The Spriters Resource, separate asset rights not established)"
+        ],
+        "metadata_source": "GitHub API and live page review 2026-12-17"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "playability expansion research 2026-12-17",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "clumsy-bird",
+      "title": "Clumsy Bird",
+      "aliases": [
+        "ClumsyBird"
+      ],
+      "developer": "Ellison Leão (ellisonleao)",
+      "publisher": null,
+      "original_release_year": 2014,
+      "genre": [
+        "arcade",
+        "casual",
+        "endless-runner"
+      ],
+      "original_platform": "browser-html5",
+      "platform_releases": [
+        {
+          "platform": "browser-html5",
+          "release_year": 2014,
+          "is_original": true,
+          "region": null,
+          "notes": "Browser-native MelonJS release hosted on GitHub Pages."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Official GitHub Pages build",
+          "source_url": "https://ellisonleao.github.io/clumsy-bird/",
+          "source_repository": "https://github.com/ellisonleao/clumsy-bird",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas",
+            "MelonJS"
+          ],
+          "engine": "MelonJS",
+          "launch_url": "https://ellisonleao.github.io/clumsy-bird/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "GPL-3.0",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": 2014,
+          "notes": [
+            "GitHub API on 2026-12-17 reports GPL-3.0 and homepage https://ellisonleao.github.io/clumsy-bird/.",
+            "Repository is archived; the GitHub Pages page still served a 900x600 canvas (browser check 2026-12-17)."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "new_native_browser_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "OPEN_LICENSE",
+      "notes": [
+        "GitHub API on 2026-12-17 reports GPL-3.0, archived=true and homepage https://ellisonleao.github.io/clumsy-bird/.",
+        "The live GitHub Pages build is linked only. No Flappy Bird ROM or original Flappy Bird assets are included in this archive."
+      ],
+      "description": "A MelonJS and HTML5 Canvas endless flyer by Ellison Leão; its README describes it as a MelonJS \"Flappy Bird\" clone.",
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official GitHub Pages build",
+          "engine": "MelonJS",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/ellisonleao/clumsy-bird"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "GPL-3.0"
+        ],
+        "metadata_source": "GitHub API and live page review 2026-12-17"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "playability expansion research 2026-12-17",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "blockly-games-maze",
+      "title": "Blockly Games: Maze",
+      "aliases": [
+        "Blockly Maze"
+      ],
+      "developer": "Google Blockly team / Blockly Games contributors",
+      "publisher": "Google",
+      "original_release_year": 2014,
+      "genre": [
+        "education",
+        "puzzle",
+        "maze"
+      ],
+      "original_platform": "browser-html5",
+      "platform_releases": [
+        {
+          "platform": "browser-html5",
+          "release_year": 2014,
+          "is_original": true,
+          "region": null,
+          "notes": "Browser-native Blockly Games release; repository created 2014-08-25."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Official Blockly Games page (Maze)",
+          "source_url": "https://blockly.games/maze?lang=en",
+          "source_repository": "https://github.com/blockly-games/blockly-games",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "SVG",
+            "Blockly"
+          ],
+          "engine": "Blockly Games",
+          "launch_url": "https://blockly.games/maze?lang=en",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Apache-2.0",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": 2014,
+          "notes": [
+            "GitHub API on 2026-12-17 reports Apache-2.0 for blockly-games/blockly-games.",
+            "SVG game surface #svgMaze; the probe clicks the real Run Program button and waits for the rendered maze to change."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "new_native_browser_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "OPEN_LICENSE",
+      "notes": [
+        "GitHub API on 2026-12-17 reports Apache-2.0 for blockly-games/blockly-games (the old google/blockly-games path redirects there) and homepage https://blockly.games/.",
+        "The gameplay surface is the SVG element #svgMaze (400x400 in the 2026-12-17 browser check); the Run Program button executes the block program.",
+        "No ROM, BIOS or external game files are required. The archive links to the live site and copies no game files."
+      ],
+      "description": "A Blockly visual-programming puzzle: assemble blocks and run the program to guide the character through the maze.",
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official Blockly Games page (Maze)",
+          "engine": "Blockly Games",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/blockly-games/blockly-games"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "Apache-2.0"
+        ],
+        "metadata_source": "GitHub API and live page review 2026-12-17"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "playability expansion research 2026-12-17",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "blockly-games-bird",
+      "title": "Blockly Games: Bird",
+      "aliases": [
+        "Blockly Bird"
+      ],
+      "developer": "Google Blockly team / Blockly Games contributors",
+      "publisher": "Google",
+      "original_release_year": 2014,
+      "genre": [
+        "education",
+        "puzzle",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "platform_releases": [
+        {
+          "platform": "browser-html5",
+          "release_year": 2014,
+          "is_original": true,
+          "region": null,
+          "notes": "Browser-native Blockly Games release; repository created 2014-08-25."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Official Blockly Games page (Bird)",
+          "source_url": "https://blockly.games/bird?lang=en",
+          "source_repository": "https://github.com/blockly-games/blockly-games",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "SVG",
+            "Blockly"
+          ],
+          "engine": "Blockly Games",
+          "launch_url": "https://blockly.games/bird?lang=en",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Apache-2.0",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": 2014,
+          "notes": [
+            "GitHub API on 2026-12-17 reports Apache-2.0 for blockly-games/blockly-games.",
+            "SVG game surface #svgBird; the probe clicks the real Run Program button and waits for the rendered bird/maze to change."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "new_native_browser_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "OPEN_LICENSE",
+      "notes": [
+        "GitHub API on 2026-12-17 reports Apache-2.0 for blockly-games/blockly-games and homepage https://blockly.games/.",
+        "The gameplay surface is the SVG element #svgBird (400x400 in the 2026-12-17 browser check); the Run Program button executes the block program.",
+        "No ROM, BIOS or external game files are required. The archive links to the live site and copies no game files."
+      ],
+      "description": "A Blockly visual-programming game: assemble blocks and run the program to help the bird reach the target.",
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official Blockly Games page (Bird)",
+          "engine": "Blockly Games",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/blockly-games/blockly-games"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "Apache-2.0"
+        ],
+        "metadata_source": "GitHub API and live page review 2026-12-17"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "playability expansion research 2026-12-17",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "formula-1-wasm4",
+      "title": "Formula 1 (WASM-4)",
+      "aliases": [
+        "formula1_wasm4"
+      ],
+      "developer": "joyrider3774",
+      "publisher": null,
+      "original_release_year": null,
+      "genre": [
+        "racing",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "platform_releases": [
+        {
+          "platform": "browser-html5",
+          "release_year": null,
+          "is_original": true,
+          "region": null,
+          "notes": "Browser-native WASM-4 game; original release date not established."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Official GitHub Pages build",
+          "source_url": "https://joyrider3774.github.io/formula1_wasm4/",
+          "source_repository": "https://github.com/joyrider3774/formula1_wasm4",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "Canvas",
+            "WASM-4"
+          ],
+          "engine": "WASM-4 web runtime",
+          "launch_url": "https://joyrider3774.github.io/formula1_wasm4/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": null,
+          "notes": [
+            "GitHub API on 2026-12-17 reports MIT and homepage https://joyrider3774.github.io/formula1_wasm4/.",
+            "Browser check on 2026-12-17 showed the WASM-4 canvas plus on-screen X/Z controls."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "new_native_browser_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "OPEN_LICENSE",
+      "notes": [
+        "GitHub API on 2026-12-17 reports MIT and homepage https://joyrider3774.github.io/formula1_wasm4/; repository created 2024-06-17; exact first public release date was not established.",
+        "Runs directly in the browser on the WASM-4 runtime with no ROM, BIOS or emulator core.",
+        "The live GitHub Pages build is linked only; no cartridge file is copied into this archive."
+      ],
+      "description": "A Game & Watch-style Formula 1 racing game for the WASM-4 fantasy console, delivered as a WebAssembly cartridge and Canvas display in the browser.",
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official GitHub Pages build",
+          "engine": "WASM-4 web runtime",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/joyrider3774/formula1_wasm4"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "MIT"
+        ],
+        "metadata_source": "GitHub API and live page review 2026-12-17"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "playability expansion research 2026-12-17",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "sapper-wasm4",
+      "title": "Sapper (WASM-4)",
+      "aliases": [
+        "Sapper"
+      ],
+      "developer": "ov7a",
+      "publisher": null,
+      "original_release_year": null,
+      "genre": [
+        "puzzle"
+      ],
+      "original_platform": "browser-html5",
+      "platform_releases": [
+        {
+          "platform": "browser-html5",
+          "release_year": null,
+          "is_original": true,
+          "region": null,
+          "notes": "Browser-native WASM-4 game; original release date not established."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Official GitHub Pages build",
+          "source_url": "https://ov7a.github.io/sapper/",
+          "source_repository": "https://github.com/ov7a/sapper",
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "Canvas",
+            "WASM-4"
+          ],
+          "engine": "WASM-4 web runtime",
+          "launch_url": "https://ov7a.github.io/sapper/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "MIT",
+          "legal_status": "OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-17",
+          "known_issues": [],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": null,
+          "notes": [
+            "GitHub API on 2026-12-17 reports MIT and homepage https://ov7a.github.io/sapper/.",
+            "Browser check on 2026-12-17 showed the WASM-4 canvas plus on-screen X/Z controls."
+          ],
+          "playability_class": "PLAYABLE",
+          "playability_expansion_kind": "new_native_browser_game"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "OPEN_LICENSE",
+      "notes": [
+        "GitHub API on 2026-12-17 reports MIT and homepage https://ov7a.github.io/sapper/; repository created 2024-06-29; exact first public release date was not established.",
+        "Runs directly in the browser on the WASM-4 runtime with no ROM, BIOS or emulator core.",
+        "The live GitHub Pages build is linked only; no cartridge file is copied into this archive."
+      ],
+      "description": "A Minesweeper-style puzzle game for the WASM-4 fantasy console, delivered as a WebAssembly cartridge and Canvas display in the browser.",
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D",
+      "graphics_type_source": "curated",
+      "execution_status": "PLAYABLE",
+      "emulator_requirements": [
+        {
+          "name": "Official GitHub Pages build",
+          "engine": "WASM-4 web runtime",
+          "emulator_id": null,
+          "core_id": null,
+          "status": "PLAYABLE"
+        }
+      ],
+      "required_user_assets": [],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "touch"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [
+        "https://github.com/ov7a/sapper"
+      ],
+      "license_information": {
+        "game": "OPEN_LICENSE",
+        "web_ports": [
+          "MIT"
+        ],
+        "metadata_source": "GitHub API and live page review 2026-12-17"
+      },
+      "verification_date": "2026-12-17",
+      "verification_evidence": [
+        "validation/reports/playwright-results.json"
+      ],
+      "known_issues": [],
+      "metadata_source": "playability expansion research 2026-12-17",
+      "source_refs": [],
+      "playability_class": "PLAYABLE"
     }
   ]
 }

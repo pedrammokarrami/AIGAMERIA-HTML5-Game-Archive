@@ -6,9 +6,9 @@ Generated: 2026-12-17
 
 | Legal status | Games |
 |---|---|
-| OPEN_LICENSE | 5 |
+| OPEN_LICENSE | 10 |
 | UNVERIFIED | 1328 |
-| PARTIAL_OPEN_LICENSE | 5 |
+| PARTIAL_OPEN_LICENSE | 6 |
 
 ## Source licenses
 
@@ -91,9 +91,9 @@ Generated: 2026-12-17
 | sources_clear | 9 |
 | emulators_clear | 13 |
 | cores_clear | 22 |
-| games_open_license | 5 |
-| games_partial_open_license | 5 |
-| total | 54 |
+| games_open_license | 10 |
+| games_partial_open_license | 6 |
+| total | 60 |
 
 ## Audit notes
 

@@ -25,13 +25,25 @@
       "web_port_count": 6,
       "browser_playable_games": 0,
       "browser_playable_web_ports": 0,
+      "browser_playable_with_user_files_games": 0,
+      "browser_playable_with_user_files_web_ports": 0,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0,
       "needs_user_assets_games": 1,
       "external_only_games": 4,
       "research_only_games": 0,
+      "playability_classes": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 5,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
       "execution_status": {
         "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
         "NEEDS_USER_ASSETS": 1,
         "EXTERNAL_ONLY": 4,
@@ -44,7 +56,23 @@
   },
   "count": 5,
   "browser_playable_games": [],
+  "browser_playable_with_user_files_games": [],
   "browser_partial_games": [],
+  "games_by_playability_class": {
+    "PLAYABLE": [],
+    "PLAYABLE_WITH_USER_FILES": [],
+    "PARTIALLY_PLAYABLE": [],
+    "NEEDS_COMPATIBILITY_TEST": [
+      "formula-one-06",
+      "grand-theft-auto-iii",
+      "ssx-3",
+      "tekken-5",
+      "the-simpsons-hit-and-run"
+    ],
+    "RESEARCH_ONLY": [],
+    "BROKEN": [],
+    "UNAVAILABLE": []
+  },
   "games": [
     {
       "id": "formula-one-06",
@@ -104,7 +132,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -148,7 +177,8 @@
         "Curated source lists it as plays instantly and multiplayer; not tested in this archive."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "grand-theft-auto-iii",
@@ -216,7 +246,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -262,7 +293,8 @@
         "Curated listing does not state whether files are bundled; not Playwright-tested in this first pass."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "ssx-3",
@@ -320,7 +352,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -364,7 +397,8 @@
         "Curated source lists it as plays instantly and multiplayer; not tested in this archive."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "tekken-5",
@@ -428,7 +462,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -472,7 +507,8 @@
         "Curated source lists it as plays instantly and multiplayer; not tested in this archive."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
       "id": "the-simpsons-hit-and-run",
@@ -547,7 +583,8 @@
           ],
           "test_report": null,
           "web_port_release_year": null,
-          "notes": []
+          "notes": [],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         },
         {
           "name": "Vheissu Three.js reconstruction",
@@ -587,7 +624,8 @@
           "web_port_release_year": null,
           "notes": [
             "A second web approach to the same game; deduplicated into one game record."
-          ]
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST"
         }
       ],
       "artwork": [],
@@ -644,7 +682,8 @@
         "Source describes a reconstruction, not a direct port of the original engine."
       ],
       "metadata_source": "curated baseline",
-      "source_refs": []
+      "source_refs": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     }
   ]
 }

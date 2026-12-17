@@ -8,15 +8,16 @@ This repository is designed to be consumed by AIGAMERIA's Game Library without c
 
 ## What is in the archive
 
-- **Expanded catalog: 1338 unique games** (the baseline 48 records are preserved, plus 1290 discovered from libretro-database metadata). A game with several console releases has multiple `platform_releases`; a game with several browser/emulator routes has multiple `web_ports`, so a route is not counted as a second game.
-- **1343 web-port/emulator-route entries** across browser-native titles, source ports, generic emulator routes and research-only console records.
+- **Expanded catalog: 1344 unique games** (the baseline 48 records are preserved, plus 1290 discovered from libretro-database metadata and 6 curated native browser games added by the playability mission). A game with several console releases has multiple `platform_releases`; a game with several browser/emulator routes has multiple `web_ports`, so a route is not counted as a second game.
+- **1352 web-port/emulator-route entries** across browser-native titles, source ports, generic emulator routes and research-only console records.
 - **47 platforms/consoles**, **31 genres**, **15 emulators**, **26 cores**, and **18 reviewed research sources** (9 with a clear source license at review time).
-- **6 Playwright probes** in the current probe set, plus 1 separate Playwright BYO local-import test. The latest committed run (2026-12-17) passed **7 of 7 Playwright tests** (6/6 probes + 1/1 BYO import test).
-- Current game execution status: **6 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **744 NEEDS_USER_ASSETS**, **20 EXTERNAL_ONLY**, **6 NEEDS_COMPATIBILITY_TEST**, **2 BROKEN**, **1 UNAVAILABLE**, **559 RESEARCH_ONLY**.
-- Current web-port/emulator-route status: **6 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **731 NEEDS_USER_ASSETS**, **21 EXTERNAL_ONLY**, **3 BROKEN**, **8 UNVERIFIED**, **1 UNAVAILABLE**, **560 RESEARCH_ONLY**, **13 NEEDS_ASSETS** (legacy).
-- Graphics type: **146 2D**, **584 3D**, **608 2D/3D** (generated records use a documented platform default; see `graphics_type_source`).
-- Latest external-link check: **99 URLs checked, 93 OK, 6 non-OK** (3 blocked by the remote site, 3 network errors); no 404/410 dead link was detected in that run.
+- **16 Playwright probes** in the current probe set, plus 1 separate Playwright BYO local-import test. The verified full-pass run ([#17](https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50126595226), 2026-12-17) passed **17 of 17 Playwright tests** (16/16 probes + 1/1 BYO import test); later regenerated reports link the newest run.
+- Current game execution status: **16 PLAYABLE**, **0 PLAYABLE_WITH_USER_FILES**, **0 PARTIALLY_PLAYABLE**, **744 NEEDS_USER_ASSETS**, **19 EXTERNAL_ONLY**, **5 NEEDS_COMPATIBILITY_TEST**, **1 BROKEN**, **0 UNAVAILABLE**, **559 RESEARCH_ONLY**.
+- Current web-port/emulator-route status: **16 PLAYABLE**, **0 PLAYABLE_WITH_USER_FILES**, **0 PARTIALLY_PLAYABLE**, **731 NEEDS_USER_ASSETS**, **21 EXTERNAL_ONLY**, **2 BROKEN**, **8 UNVERIFIED**, **1 UNAVAILABLE**, **560 RESEARCH_ONLY**, **13 NEEDS_ASSETS** (legacy). The seven-value web-port playability classes are **16 PLAYABLE**, **0 PLAYABLE_WITH_USER_FILES**, **0 PARTIALLY_PLAYABLE**, **773 NEEDS_COMPATIBILITY_TEST**, **560 RESEARCH_ONLY**, **2 BROKEN**, **1 UNAVAILABLE**.
+- Graphics type: **152 2D**, **584 3D**, **608 2D/3D** (generated records use a documented platform default; see `graphics_type_source`).
+- Latest external-link check: **114 URLs checked, 108 OK, 6 non-OK** (3 blocked by the remote site, 3 network errors); no 404/410 dead link was detected in that run. All new native browser launch URLs returned OK.
 - Full expansion report: [`EXPANSION-REPORT.md`](EXPANSION-REPORT.md); console coverage: [`CONSOLE-COVERAGE.md`](CONSOLE-COVERAGE.md); tests: [`TEST-REPORT.md`](TEST-REPORT.md); licenses: [`LICENSE-AUDIT.md`](LICENSE-AUDIT.md).
+- Playability expansion reports: [`PLAYABILITY-EXPANSION-REPORT.md`](PLAYABILITY-EXPANSION-REPORT.md), [`NATIVE-BROWSER-GAMES.md`](NATIVE-BROWSER-GAMES.md), [`EMULATOR-INTEGRATION-REPORT.md`](EMULATOR-INTEGRATION-REPORT.md), [`PLATFORM-COMPATIBILITY-MATRIX.md`](PLATFORM-COMPATIBILITY-MATRIX.md), [`LICENSE-AND-ASSET-AUDIT.md`](LICENSE-AND-ASSET-AUDIT.md), [`PLAYWRIGHT-EVIDENCE-REPORT.md`](PLAYWRIGHT-EVIDENCE-REPORT.md) and [`UPDATED-API-DOCUMENTATION.md`](UPDATED-API-DOCUMENTATION.md).
 - No ROMs, BIOS files, game assets, screenshots of copyrighted games or copied third-party code are stored in this repository.
 
 The exact current status counts are generated, not hand-written, and are available in:
@@ -31,13 +32,19 @@ The exact current status counts are generated, not hand-written, and are availab
 
 | Status | Meaning |
 |---|---|
-| `PLAYABLE` | A real Chromium/Playwright probe passed: page loaded, a game surface was visible, no fatal page error occurred, the surface was not blank, the loading overlay cleared, and an input effect was observed. |
+| `PLAYABLE` | A real Chromium/Playwright probe passed without user files: page loaded, a game surface was visible, no fatal page error occurred, the surface was not blank, the loading overlay cleared, and an input effect was observed. |
+| `PLAYABLE_WITH_USER_FILES` | A real Chromium/Playwright run passed only with the documented legal user-supplied ROM/ISO/BIOS or game files. This class is separate from asset-free `PLAYABLE` and is listed in `api/v1/playable-with-user-files.json`. |
 | `PARTIALLY_PLAYABLE` | A real probe passed the limited checks described in its probe note. The note says what was not verified. |
-| `EXTERNAL_ONLY` | The game is playable on the source website; this archive links to that page and does not copy the game. |
-| `NEEDS_ASSETS` | The web build requires original game files or other external assets that are not included here. |
+| `NEEDS_COMPATIBILITY_TEST` | A credible port or emulator route exists, but this specific game has not passed a per-game Playwright test. Legacy `NEEDS_USER_ASSETS`, `NEEDS_ASSETS`, `EXTERNAL_ONLY` and `UNVERIFIED` map here. |
+| `RESEARCH_ONLY` | Technical research, console metadata or an experimental implementation only; no verified per-game browser execution route is claimed. |
+| `EXTERNAL_ONLY` | Legacy value: the game is playable on the source website; this archive links to that page and does not copy the game. |
+| `NEEDS_ASSETS` | Legacy value: the web build requires original game files or other external assets that are not included here. |
+| `NEEDS_USER_ASSETS` | Legacy value: an emulator route requires legally obtained user files. This is not BROKEN and not PLAYABLE. |
 | `BROKEN` | A real Playwright test attempted the page and failed. See `known_issues` and `test_report`. |
-| `UNVERIFIED` | The game was identified, but no Playwright verification has passed yet. This is not a playable claim. |
+| `UNVERIFIED` | Legacy value: the game was identified, but no Playwright verification has passed yet. This is not a playable claim. |
 | `UNAVAILABLE` | The source or launch page is unavailable. |
+
+Every game and web port also carries the additive seven-value `playability_class`: `PLAYABLE`, `PLAYABLE_WITH_USER_FILES`, `PARTIALLY_PLAYABLE`, `NEEDS_COMPATIBILITY_TEST`, `RESEARCH_ONLY`, `BROKEN`, `UNAVAILABLE`. Existing status values and API paths remain for backward compatibility; see [`CATALOG_SCHEMA.md`](CATALOG_SCHEMA.md) and [`UPDATED-API-DOCUMENTATION.md`](UPDATED-API-DOCUMENTATION.md).
 
 Legal status is separate from technical status:
 
@@ -101,6 +108,15 @@ The primary data file is [`catalog/games.json`](catalog/games.json). It is alrea
 | `api/v1/sources.json` | Research sources and their license status |
 | `api/v1/search-index.json` | Lightweight search/filter index |
 | `api/v1/stats.json` | Complete computed metrics and status by platform, genre, year and legal status |
+| `api/v1/playability.json` | Seven-value taxonomy, legacy mapping and per-game/per-port evidence |
+| `api/v1/playable-with-user-files.json` | Only the user-file-required playable class |
+| `api/v1/native-browser-games.json` | Browser-native games and ports with classes, licenses and evidence |
+| `api/v1/emulator-integration.json` | Emulator/core route counts and infrastructure status |
+| `api/v1/platform-compatibility.json` | Per-platform playability class matrix and game IDs |
+| `api/v1/user-file-requirements.json` | Per-platform legal user-file and BIOS requirements for BYO routes |
+| `api/v1/playwright-evidence.json` | Real run metadata, probe evidence and mobile observations |
+
+See [`UPDATED-API-DOCUMENTATION.md`](UPDATED-API-DOCUMENTATION.md) for the additive endpoints, fields and compatibility guarantees.
 
 Raw URLs on `main` look like:
 

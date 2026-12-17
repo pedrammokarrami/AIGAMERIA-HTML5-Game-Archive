@@ -280,6 +280,7 @@ function selectCandidates(candidates, quota, knownTitles) {
 function executionStatusForExisting(game) {
   const statuses = game.web_ports.map((port) => port.verification_status);
   if (statuses.includes('PLAYABLE')) return 'PLAYABLE';
+  if (statuses.includes('PLAYABLE_WITH_USER_FILES')) return 'PLAYABLE_WITH_USER_FILES';
   if (statuses.includes('PARTIALLY_PLAYABLE')) return 'PARTIALLY_PLAYABLE';
   if (statuses.some((status) => ['NEEDS_USER_ASSETS', 'NEEDS_ASSETS'].includes(status))) return 'NEEDS_USER_ASSETS';
   if (statuses.includes('EXTERNAL_ONLY')) return 'EXTERNAL_ONLY';
