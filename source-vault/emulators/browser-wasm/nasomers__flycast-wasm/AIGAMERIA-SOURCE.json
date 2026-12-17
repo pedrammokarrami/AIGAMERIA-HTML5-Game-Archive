@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "nasomers-flycast-wasm",
+  "title": "flycast-wasm",
+  "category": "emulators",
+  "subcategory": "browser-wasm",
+  "kind": "browser_emulator_experiment",
+  "platforms": [
+    "Sega Dreamcast",
+    "Browser",
+    "WebAssembly"
+  ],
+  "execution_targets": [
+    "Browser",
+    "WebAssembly"
+  ],
+  "maturity": "experimental",
+  "original_url": "https://github.com/nasomers/flycast-wasm",
+  "repository_owner": "nasomers",
+  "repository_name": "flycast-wasm",
+  "repository_full_name": "nasomers/flycast-wasm",
+  "original_repository_input": "nasomers/flycast-wasm",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "16e9c7b4b7065a4bd42e7490e8aab3e9283d5415",
+  "upstream_commit_url": "https://github.com/nasomers/flycast-wasm/commit/16e9c7b4b7065a4bd42e7490e8aab3e9283d5415",
+  "upstream_version": "main@16e9c7b4b706",
+  "upstream_description": "The first Sega Dreamcast emulator running in a browser. Custom SH4 to WebAssembly JIT recompiler at native performance. Core, patches, full technical writeup.",
+  "upstream_stars": 90,
+  "upstream_forks": 14,
+  "upstream_pushed_at": "2026-08-01T04:38:24Z",
+  "upstream_size_kb": 1724,
+  "upstream_language": "JavaScript",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:41:15.689Z",
+  "local_directory": "source-vault/emulators/browser-wasm/nasomers__flycast-wasm",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "2 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "EXPERIMENTAL",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "2 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Experimental Dreamcast emulator in WebAssembly. No playable claim without execution evidence.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 21,
+    "directory_count": 5,
+    "total_bytes": 2775958,
+    "source_file_count": 12,
+    "source_bytes": 1358062,
+    "license_files": [
+      "LICENSE"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md",
+      "TECHNICAL_WRITEUP.md",
+      "docs/WINCE_MMU_ROADMAP.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 1,
+      ".md": 3,
+      ".js": 1,
+      ".sh": 1,
+      ".json": 2,
+      ".h": 9,
+      ".cpp": 1,
+      ".patch": 1,
+      ".png": 2
+    },
+    "top_level_entries": [
+      "LICENSE",
+      "README.md",
+      "TECHNICAL_WRITEUP.md",
+      "build",
+      "build-prod.sh",
+      "config",
+      "docs",
+      "patches",
+      "screenshots"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 2,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 63053,
+    "removed_files_examples": [
+      {
+        "path": "screenshots/bios.png",
+        "bytes": 57545,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "build/flycast_stubs.o",
+        "bytes": 5508,
+        "reason": "blocked_asset_extension:.o"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 45,
+    "present_count": 10,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "input_injection",
+      "keyboard_mouse_api",
+      "save_state_support",
+      "replay_support",
+      "wasm_support",
+      "linux_support",
+      "ios_support",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build-prod.sh",
+            "line": 71,
+            "pattern": "screenshot",
+            "excerpt": "-s EXPORTED_FUNCTIONS='[\"_main\",\"_malloc\",\"_free\",\"_system_restart\",\"_save_state_info\",\"_load_state\",\"_cmd_take_screenshot\",\"_simulate_input\",\"_toggleMainLoop\",\"_get_core_options\",\"_ejs_set_variable\",\"_set_cheat\",\"_reset"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build-prod.sh",
+            "line": 71,
+            "pattern": "simulate_input",
+            "excerpt": "-s EXPORTED_FUNCTIONS='[\"_main\",\"_malloc\",\"_free\",\"_system_restart\",\"_save_state_info\",\"_load_state\",\"_cmd_take_screenshot\",\"_simulate_input\",\"_toggleMainLoop\",\"_get_core_options\",\"_ejs_set_variable\",\"_set_cheat\",\"_reset"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build-prod.sh",
+            "line": 71,
+            "pattern": "keyboard",
+            "excerpt": "-s EXPORTED_FUNCTIONS='[\"_main\",\"_malloc\",\"_free\",\"_system_restart\",\"_save_state_info\",\"_load_state\",\"_cmd_take_screenshot\",\"_simulate_input\",\"_toggleMainLoop\",\"_get_core_options\",\"_ejs_set_variable\",\"_set_cheat\",\"_reset"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build-prod.sh",
+            "line": 71,
+            "pattern": "save_state",
+            "excerpt": "-s EXPORTED_FUNCTIONS='[\"_main\",\"_malloc\",\"_free\",\"_system_restart\",\"_save_state_info\",\"_load_state\",\"_cmd_take_screenshot\",\"_simulate_input\",\"_toggleMainLoop\",\"_get_core_options\",\"_ejs_set_variable\",\"_set_cheat\",\"_reset"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "patches/rec_wasm.cpp",
+            "line": 144,
+            "pattern": "replay",
+            "excerpt": "// reference's write set replayed as a byte-map against final memory"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": false,
+        "evidence": []
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build-prod.sh",
+            "line": 7,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#   - Linux or WSL2 with Emscripten SDK 3.1.74+ (emsdk activated)"
+          },
+          {
+            "path": "patches/fly_instrument.h",
+            "line": 23,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#ifdef __EMSCRIPTEN__"
+          },
+          {
+            "path": "patches/rec_wasm.cpp",
+            "line": 5,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "//   - Operates on Sh4Context in shared Emscripten linear memory"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": false,
+        "evidence": []
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": false,
+        "evidence": []
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build-prod.sh",
+            "line": 7,
+            "pattern": "linux",
+            "excerpt": "#   - Linux or WSL2 with Emscripten SDK 3.1.74+ (emsdk activated)"
+          },
+          {
+            "path": "patches/fly_instrument.h",
+            "line": 48,
+            "pattern": "X11",
+            "excerpt": "FLY_EVT_TIMESLICE_END    = 0x11,"
+          },
+          {
+            "path": "patches/wasm_test_chain.h",
+            "line": 328,
+            "pattern": "X11",
+            "excerpt": "const u32 B = CHAIN_BASE + 0x110;"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": false,
+        "evidence": []
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "patches/rec_wasm.cpp",
+            "line": 592,
+            "pattern": "ios",
+            "excerpt": "// uses both. For non-RAM blocks (BIOS/ROM), stores zero size so the"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": false,
+        "evidence": []
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "patches/rec_wasm.cpp",
+            "line": 77,
+            "pattern": "headless",
+            "excerpt": "// Headless-friendly: no eyes, no toggle — guest state is the ground truth."
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "patches/rec_wasm.cpp",
+            "line": 40,
+            "pattern": "bot",
+            "excerpt": "//       Runs both paths per block, compares regs + RAM writes, halts on the"
+          },
+          {
+            "path": "patches/wasm_emit.h",
+            "line": 350,
+            "pattern": "bot",
+            "excerpt": "// Step 19 confirmed: 0x1BF (MEMORY native, was both readm+writem) → BLANK."
+          },
+          {
+            "path": "patches/wasm_test_chain.h",
+            "line": 25,
+            "pattern": "bot",
+            "excerpt": "//   #2  COND both-targets-in-chain routing (discoverChain's \"safe\" comment is"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 12,
+    "scanned_bytes": 559818,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 14,
+    "scanned_bytes": 478762,
+    "scan_truncated": false
+  },
+  "local_content_hash": "ae9afa24c2a2fea7cc2b1a82dcea8e14229eb3f4900f2cd098be40ec0827b4af",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

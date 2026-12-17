@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-prosystem-libretro",
+  "title": "ProSystem libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Atari 7800"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/prosystem-libretro",
+  "repository_owner": "libretro",
+  "repository_name": "prosystem-libretro",
+  "repository_full_name": "libretro/prosystem-libretro",
+  "original_repository_input": "libretro/prosystem-libretro",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "8a88014287c7a01cd568067e5a557d0a2b2a051f",
+  "upstream_commit_url": "https://github.com/libretro/prosystem-libretro/commit/8a88014287c7a01cd568067e5a557d0a2b2a051f",
+  "upstream_version": "master@8a88014287c7",
+  "upstream_description": "Port of ProSystem to the libretro API.",
+  "upstream_stars": 18,
+  "upstream_forks": 51,
+  "upstream_pushed_at": "2026-08-22T13:45:00Z",
+  "upstream_size_kb": 600,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:34:12.120Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__prosystem-libretro",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "2 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "FAILED",
+  "build_probe_configured": true,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "License.txt",
+      "bupboop/License.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "2 non-source/asset files were excluded by the AIGAMERIA asset policy."
+  ],
+  "catalog_notes": "Atari 7800 libretro core port of ProSystem. Build probe runs the libretro Makefile.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 88,
+    "directory_count": 22,
+    "total_bytes": 925376,
+    "source_file_count": 80,
+    "source_bytes": 895935,
+    "license_files": [
+      "License.txt",
+      "bupboop/License.txt"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [
+      "Makefile"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 2,
+      ".yml": 2,
+      ".txt": 2,
+      ".common": 1,
+      ".md": 1,
+      ".c": 31,
+      ".h": 46,
+      ".mk": 2,
+      ".t": 1
+    },
+    "top_level_entries": [
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".travis.yml",
+      "License.txt",
+      "Makefile",
+      "Makefile.common",
+      "README.md",
+      "bupboop",
+      "core",
+      "jni",
+      "libretro-common",
+      "link.T"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 2,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 4183,
+    "removed_files_examples": [
+      {
+        "path": "core/Bios.c",
+        "bytes": 2558,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "core/Bios.h",
+        "bytes": 1625,
+        "reason": "bios_or_firmware_name"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 68,
+    "present_count": 15,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/defines/ps3_defines.h",
+            "line": 647,
+            "pattern": "screenshot",
+            "excerpt": "#include <sysutil/sysutil_screenshot.h>"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/libretro.c",
+            "line": 413,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 887,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/libretro.c",
+            "line": 48,
+            "pattern": "gamepad",
+            "excerpt": "#define GAMEPAD_ANALOG_THRESHOLD 0x4000"
+          },
+          {
+            "path": "core/libretro_core_options.h",
+            "line": 104,
+            "pattern": "gamepad",
+            "excerpt": "\"prosystem_gamepad_dual_stick_hack\","
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/libretro.c",
+            "line": 44,
+            "pattern": "keyboard",
+            "excerpt": "static uint8_t keyboard_data[17]       = {0};"
+          },
+          {
+            "path": "libretro-common/include/defines/ps3_defines.h",
+            "line": 172,
+            "pattern": "mouse",
+            "excerpt": "INPUT MOUSE PROTOTYPES"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 90,
+            "pattern": "keyboard",
+            "excerpt": "* such as a joypad (with/without analog), mouse, keyboard, lightgun"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/libretro.c",
+            "line": 434,
+            "pattern": "retro_serialize",
+            "excerpt": "size_t retro_serialize_size(void)"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2044,
+            "pattern": "retro_serialize",
+            "excerpt": "* supported. retro_serialize() will initially fail; retro_unserialize()"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/libretro.c",
+            "line": 64,
+            "pattern": "save_state",
+            "excerpt": "#define SAVE_STATE_SIZE                49221"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 1060,
+            "pattern": "savestate",
+            "excerpt": "* Bit 2 (value 4): Use Fast Savestates."
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": false,
+        "evidence": []
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2040,
+            "pattern": "netplay",
+            "excerpt": "* implement frame-sensitive frontend features such as netplay or"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 381,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "else ifeq ($(platform), emscripten)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "jni/Android.mk",
+            "line": 8,
+            "pattern": "android",
+            "excerpt": "COREFLAGS := -DANDROID -D__LIBRETRO__ $(INCFLAGS)"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 709,
+            "pattern": "android",
+            "excerpt": "*       e.g. on Android it is \"/\""
+          },
+          {
+            "path": "libretro-common/include/file/file_path.h",
+            "line": 224,
+            "pattern": "android",
+            "excerpt": "*       e.g. on Android it is \"/\""
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 431,
+            "pattern": "WIN32",
+            "excerpt": "MSVCBINDIRPREFIX = $(XEDK)/bin/win32"
+          },
+          {
+            "path": "bupboop/coretone/coretone.h",
+            "line": 42,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32) && !defined(__LIBRETRO__)"
+          },
+          {
+            "path": "core/BupChip.c",
+            "line": 77,
+            "pattern": "_WIN32",
+            "excerpt": "#ifndef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 198,
+            "pattern": "__linux__",
+            "excerpt": "DEFINES := -DSWITCH=1 -U__linux__ -U__linux -DRARCH_INTERNAL"
+          },
+          {
+            "path": "core/Palette.c",
+            "line": 35,
+            "pattern": "X11",
+            "excerpt": "0x18,0x11,0x00,0x2C,0x25,0x00,0x41,0x3A,0x00,0x55,0x4E,0x00,"
+          },
+          {
+            "path": "core/Region.c",
+            "line": 53,
+            "pattern": "X11",
+            "excerpt": "0x18,0x11,0x00,0x2C,0x25,0x00,0x41,0x3A,0x00,0x55,0x4E,0x00,"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 78,
+            "pattern": "macOS",
+            "excerpt": "fpic += -mmacosx-version-min=10.1"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 37,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          },
+          {
+            "path": "libretro-common/vfs/vfs_implementation.c",
+            "line": 86,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 95,
+            "pattern": "Xcode",
+            "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
+          },
+          {
+            "path": "core/Memory.c",
+            "line": 29,
+            "pattern": "ios",
+            "excerpt": "#include \"Bios.h\""
+          },
+          {
+            "path": "core/ProSystem.c",
+            "line": 29,
+            "pattern": "ios",
+            "excerpt": "#include \"Bios.h\""
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 217,
+            "pattern": "plugin",
+            "excerpt": "-flto=4 -fwhole-program -fuse-linker-plugin \\"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2318,
+            "pattern": "dlsym",
+            "excerpt": "* libretro entry points (static linking or dlsym)."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "bupboop/coretone/channel.c",
+            "line": 448,
+            "pattern": "bot",
+            "excerpt": "*  Walk through the patch script if the given channel descriptors are both"
+          },
+          {
+            "path": "bupboop/coretone/channel.h",
+            "line": 55,
+            "pattern": "bot",
+            "excerpt": "*\t\tchannel, in order. Both of these values are 32-Bits, yielding"
+          },
+          {
+            "path": "bupboop/coretone/coretone.c",
+            "line": 100,
+            "pattern": "bot",
+            "excerpt": "* For music, sound effects, or both. This is performed first in the"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 80,
+    "scanned_bytes": 844568,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 84,
+    "scanned_bytes": 831249,
+    "scan_truncated": false
+  },
+  "local_content_hash": "c2282e3111e72f48d7cbeae3c9f7b7aadee18c5ffdd6e9ab67dce0768d4fcd66",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ],
+  "build_result": {
+    "status": "FAILED",
+    "probe_kind": "shell",
+    "commit_sha": "8a88014287c7a01cd568067e5a557d0a2b2a051f",
+    "finished_at": "2026-12-17T22:11:23.076Z",
+    "duration_ms": 220,
+    "log_path": "source-vault/source-manifests/build-logs/libretro-prosystem-libretro.log",
+    "failure_or_note": "Stage \"build-libretro-core\" failed with exit code 2.",
+    "stages": [
+      {
+        "name": "build-libretro-core",
+        "exit_code": 2,
+        "timed_out": false,
+        "duration_ms": 183
+      }
+    ]
+  }
+}

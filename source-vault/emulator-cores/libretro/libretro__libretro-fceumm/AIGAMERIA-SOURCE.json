@@ -1,0 +1,628 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-libretro-fceumm",
+  "title": "FCEUmm libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "NES",
+    "Famicom"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS",
+    "WebRetro"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/libretro-fceumm",
+  "repository_owner": "libretro",
+  "repository_name": "libretro-fceumm",
+  "repository_full_name": "libretro/libretro-fceumm",
+  "original_repository_input": "libretro/libretro-fceumm",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "fb919fb6fa881aaa6279b765d480220579e5c606",
+  "upstream_commit_url": "https://github.com/libretro/libretro-fceumm/commit/fb919fb6fa881aaa6279b765d480220579e5c606",
+  "upstream_version": "master@fb919fb6fa88",
+  "upstream_description": "FCEUmm libretro port.",
+  "upstream_stars": 159,
+  "upstream_forks": 160,
+  "upstream_pushed_at": "2026-11-22T09:27:45Z",
+  "upstream_size_kb": 5176,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:34:09.426Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__libretro-fceumm",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "PASSED",
+  "build_probe_configured": true,
+  "health_status": "BUILD_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "Copying",
+      "src/ntsc/license.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [],
+  "catalog_notes": "High-accuracy NES/Famicom libretro core. Build probe uses the libretro Makefile and the bundled libretro-common submodule.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 715,
+    "directory_count": 40,
+    "total_bytes": 5457219,
+    "source_file_count": 674,
+    "source_bytes": 5075697,
+    "license_files": [
+      "Copying",
+      "src/ntsc/license.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "src/ntsc/readme.txt"
+    ],
+    "build_files": [
+      "Makefile",
+      "src/fir/Makefile"
+    ],
+    "test_markers": [
+      "tests/ntsc_restrict_order.c",
+      "tests/ntsc_simd.c",
+      "tests/onebus_chr.py",
+      "tests/palette_round.c",
+      "tests/play_alloc.c",
+      "tests/restrict_order/arm_neon.h",
+      "tests/restrict_order/emmintrin.h"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "AGENTS.md",
+      "README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/compilation.yml",
+      ".github/workflows/crowdin_prep.yml",
+      ".github/workflows/crowdin_translate.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 6,
+      "(no extension)": 8,
+      ".md": 2,
+      ".common": 1,
+      ".libretro": 1,
+      ".txt": 7,
+      ".py": 13,
+      ".yaml": 1,
+      ".mk": 2,
+      ".c": 528,
+      ".h": 129,
+      ".inc": 2,
+      ".t": 1,
+      ".scm": 8,
+      ".coef": 6
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".travis.yml",
+      "AGENTS.md",
+      "Authors",
+      "Copying",
+      "Makefile",
+      "Makefile.common",
+      "Makefile.libretro",
+      "README.md",
+      "Tupfile",
+      "appveyor.yml",
+      "changelog.txt",
+      "control",
+      "intl",
+      "jni",
+      "src",
+      "tests",
+      "whatsnew.txt",
+      "zzz_todo.txt"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 77,
+    "present_count": 17,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/libretro/libretro-common/formats/png/rpng.c",
+            "line": 1503,
+            "pattern": "screenshot",
+            "excerpt": "* policy number - a 320 MiB screenshot or scan is a real file, not a"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/libretro/libretro-common/include/libretro.h",
+            "line": 136,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* @see retro_set_controller_port_device"
+          },
+          {
+            "path": "src/drivers/libretro/libretro.c",
+            "line": 1535,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/driver.h",
+            "line": 52,
+            "pattern": "gamepad",
+            "excerpt": "#define SI_GAMEPAD   1"
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/include/libretro.h",
+            "line": 213,
+            "pattern": "gamepad",
+            "excerpt": "* Cores that emulate gamepads should use \\c RETRO_DEVICE_JOYPAD or \\c RETRO_DEVICE_ANALOG,"
+          },
+          {
+            "path": "src/drivers/libretro/libretro.c",
+            "line": 114,
+            "pattern": "gamepad",
+            "excerpt": "#define RETRO_DEVICE_GAMEPAD      RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD, 1)"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/boards/transformer.c",
+            "line": 39,
+            "pattern": "keyboard",
+            "excerpt": "char *GetKeyboard(void);"
+          },
+          {
+            "path": "src/driver.h",
+            "line": 57,
+            "pattern": "mouse",
+            "excerpt": "#define SI_MOUSE     6"
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/include/libretro.h",
+            "line": 104,
+            "pattern": "keyboard",
+            "excerpt": "* such as a joypad (with or without analog), mouse, keyboard, light gun, or an abstract pointer."
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/boards/88.c",
+            "line": 67,
+            "pattern": "savestate",
+            "excerpt": "cmd &= 7;\t/* reg[] has 8 entries; clamp savestate value */"
+          },
+          {
+            "path": "src/boards/KS7037.c",
+            "line": 97,
+            "pattern": "savestate",
+            "excerpt": "cmd &= 7;\t/* reg[] has 8 entries; clamp savestate value */"
+          },
+          {
+            "path": "src/boards/coolgirl.c",
+            "line": 2258,
+            "pattern": "savestate",
+            "excerpt": "/* Variant for multi-byte single-variable state. Asks the savestate"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/boards/88.c",
+            "line": 67,
+            "pattern": "savestate",
+            "excerpt": "cmd &= 7;\t/* reg[] has 8 entries; clamp savestate value */"
+          },
+          {
+            "path": "src/boards/KS7037.c",
+            "line": 97,
+            "pattern": "savestate",
+            "excerpt": "cmd &= 7;\t/* reg[] has 8 entries; clamp savestate value */"
+          },
+          {
+            "path": "src/boards/coolgirl.c",
+            "line": 2258,
+            "pattern": "savestate",
+            "excerpt": "/* Variant for multi-byte single-variable state. Asks the savestate"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/boards/rt-01.c",
+            "line": 30,
+            "pattern": "replay",
+            "excerpt": "* deterministic across runs and reproducible in replay/netplay. The"
+          },
+          {
+            "path": "src/fceu.c",
+            "line": 380,
+            "pattern": "replay",
+            "excerpt": "* runs and across builds. This matters for replay and netplay frame-"
+          },
+          {
+            "path": "src/vsuni.h",
+            "line": 8,
+            "pattern": "movie",
+            "excerpt": "void FCEU_VSUniToggleDIP(int);\t/* For movies and netplay */"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/libretro/libretro-common/formats/vorbis/rvorbis.c",
+            "line": 413,
+            "pattern": "breakpoint",
+            "excerpt": "f->error=e; /* breakpoint for debugging */"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/boards/rt-01.c",
+            "line": 30,
+            "pattern": "netplay",
+            "excerpt": "* deterministic across runs and reproducible in replay/netplay. The"
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/include/libretro.h",
+            "line": 2146,
+            "pattern": "netplay",
+            "excerpt": "* \\li Disabling fastforward during netplay sessions,"
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/streams/trans_stream_deflate.c",
+            "line": 26,
+            "pattern": "netplay",
+            "excerpt": "* rpng, netplay) work with no external zlib dependency. */"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/libretro/libretro-common/include/retro_miscellaneous.h",
+            "line": 132,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#if defined(_XBOX1) || defined(_3DS) || defined(PSP) || defined(PS2) || defined(GEKKO)|| defined(WIIU) || defined(__PSL1GHT__) || defined(__PS3__) || defined(HAVE_EMSCRIPTEN)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/libretro/libretro-common/file/file_path.c",
+            "line": 77,
+            "pattern": "android",
+            "excerpt": "#if !(defined(__linux__) && !defined(ANDROID))"
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/include/file/file_path.h",
+            "line": 220,
+            "pattern": "android",
+            "excerpt": "*       e.g. on Android it is \"/\""
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/vfs/vfs_implementation.c",
+            "line": 215,
+            "pattern": "android",
+            "excerpt": "#if defined(ANDROID) && defined(HAVE_SAF)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "intl/v1_to_v2_converter.py",
+            "line": 35,
+            "pattern": "MSVC",
+            "excerpt": "' *          fix for MSVC 2010-2013\\n' \\"
+          },
+          {
+            "path": "src/boards/__serial.c",
+            "line": 4,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32) && !defined(_XBOX) && !defined(__LIBRETRO__)"
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/compat/compat_posix_string.c",
+            "line": 27,
+            "pattern": "_WIN32",
+            "excerpt": "#ifdef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/boards/185.c",
+            "line": 38,
+            "pattern": "X11",
+            "excerpt": "3  0x11, 0x00 - Mighty Bomb Jack"
+          },
+          {
+            "path": "src/boards/191.c",
+            "line": 55,
+            "pattern": "X11",
+            "excerpt": "RAM[0x110] =0;"
+          },
+          {
+            "path": "src/boards/208.c",
+            "line": 34,
+            "pattern": "X11",
+            "excerpt": "0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x51, 0x41, 0x11, 0x01, 0x51, 0x41, 0x11, 0x01,"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/libretro/libretro-common/compat/compat_strl.c",
+            "line": 30,
+            "pattern": "__APPLE__",
+            "excerpt": "#if !(defined(__MACH__) && defined(__APPLE__))"
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/file/file_path.c",
+            "line": 38,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/include/compat/strl.h",
+            "line": 46,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__MACH__) && defined(__APPLE__)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/boards/6_8_12_17_561_562.c",
+            "line": 118,
+            "pattern": "ios",
+            "excerpt": "setprg8r(0x10, 0x6000, 0); /* Both FFE and Venus actually have 32 KiB of bankswitched PRG-RAM, but the other 24 KiB are not available to games, only to BIOS for various purposes, and are not emulated here */"
+          },
+          {
+            "path": "src/driver.h",
+            "line": 123,
+            "pattern": "ios",
+            "excerpt": "/* Sets the base directory (bios and palette files are saved"
+          },
+          {
+            "path": "src/drivers/libretro/libretro-common/encodings/encoding_deflate.c",
+            "line": 73,
+            "pattern": "Xcode",
+            "excerpt": "uint16_t maxcode[RINF_MAX_BITS + 2];    /* first code >= this is too big */"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/libretro/libretro-common/include/vfs/vfs.h",
+            "line": 96,
+            "pattern": "plugin",
+            "excerpt": "void *iokit_plugin;   /* IOCFPlugInInterface ** */"
+          },
+          {
+            "path": "tests/palette_round.c",
+            "line": 27,
+            "pattern": "LoadLibrary",
+            "excerpt": "#define LIB_OPEN(p)    ((void *)LoadLibraryA(p))"
+          },
+          {
+            "path": "tests/play_alloc.c",
+            "line": 38,
+            "pattern": "LoadLibrary",
+            "excerpt": "#define LIB_OPEN(p)    ((void *)LoadLibraryA(p))"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "intl/core_option_translation.py",
+            "line": 8,
+            "pattern": "bot",
+            "excerpt": "Both v1 and v2 structs are supported. It is, however, recommended to convert v1 files to v2 using the included"
+          },
+          {
+            "path": "src/boards/09-034a.c",
+            "line": 24,
+            "pattern": "bot",
+            "excerpt": "* Both Voleyball and Zanac by Whirlind Manu shares the same PCB, but with"
+          },
+          {
+            "path": "src/boards/126_422_534.c",
+            "line": 23,
+            "pattern": "bot",
+            "excerpt": "Both ASICs natively only support 256 KiB of CHR ROM/RAM; cartridges with more than that re-purpose higher PRG address as CHR address lines. There are two connection variants of this re-purposing."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 674,
+    "scanned_bytes": 4159037,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 688,
+    "scanned_bytes": 4138105,
+    "scan_truncated": false
+  },
+  "local_content_hash": "12301f80c1a980d8fd0d5653235ef986c517fe41f81a419007018b85cfc66cbe",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ],
+  "build_result": {
+    "status": "PASSED",
+    "probe_kind": "shell",
+    "commit_sha": "fb919fb6fa881aaa6279b765d480220579e5c606",
+    "finished_at": "2026-12-17T22:11:17.431Z",
+    "duration_ms": 16903,
+    "log_path": "source-vault/source-manifests/build-logs/libretro-libretro-fceumm.log",
+    "failure_or_note": "All configured stages completed successfully.",
+    "stages": [
+      {
+        "name": "build-libretro-core",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 14769
+      }
+    ]
+  }
+}

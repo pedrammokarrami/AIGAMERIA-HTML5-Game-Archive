@@ -1,0 +1,776 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-desmume",
+  "title": "DeSmuME libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Nintendo DS"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/desmume",
+  "repository_owner": "libretro",
+  "repository_name": "desmume",
+  "repository_full_name": "libretro/desmume",
+  "original_repository_input": "libretro/desmume",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "95b4d798731caa809125b6c3c11d17cc332ff6ef",
+  "upstream_commit_url": "https://github.com/libretro/desmume/commit/95b4d798731caa809125b6c3c11d17cc332ff6ef",
+  "upstream_version": "master@95b4d798731c",
+  "upstream_description": "DeSmuME is a Nintendo DS emulator",
+  "upstream_stars": 37,
+  "upstream_forks": 44,
+  "upstream_pushed_at": "2026-09-20T15:17:14Z",
+  "upstream_size_kb": 82744,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:34:22.578Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__desmume",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "12 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "desmume/COPYING",
+      "desmume/src/utils/AsmJit/COPYING.txt",
+      "license.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "12 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Nintendo DS libretro core.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 676,
+    "directory_count": 131,
+    "total_bytes": 10561280,
+    "source_file_count": 616,
+    "source_bytes": 9681933,
+    "license_files": [
+      "desmume/COPYING",
+      "desmume/src/utils/AsmJit/COPYING.txt",
+      "license.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "desmume/README",
+      "desmume/README.LIN",
+      "desmume/README.MAC",
+      "desmume/README.WIN",
+      "desmume/src/libretro-common/glsym/README.md",
+      "desmume/src/metaspu/README"
+    ],
+    "build_files": [
+      "desmume/src/frontend/libretro/Makefile",
+      "desmume/src/libretro-common/audio/dsp_filters/Makefile",
+      "desmume/src/libretro-common/formats/xml/test/Makefile",
+      "desmume/src/libretro-common/samples/file/nbio/Makefile",
+      "desmume/src/libretro-common/samples/formats/png/Makefile",
+      "desmume/src/libretro-common/samples/net/Makefile",
+      "desmume/src/libretro-common/samples/utils/Makefile",
+      "tools/cheatsConverter/cheatsConverter_VS2008.sln",
+      "tools/ds_tests/armwrestler/Makefile",
+      "tools/ds_tests/matrixStack/Makefile",
+      "tools/ds_tests/regs/Makefile",
+      "tools/ds_tests/regs/arm7/Makefile",
+      "tools/ds_tests/regs/arm9/Makefile",
+      "tools/ds_tests/slot2dumper/Makefile",
+      "tools/ds_tests/spriteblend/Makefile",
+      "tools/ds_tests/swi/Makefile",
+      "tools/ds_tests/swi/arm7/Makefile",
+      "tools/ds_tests/swi/arm9/Makefile",
+      "tools/ds_tests/twltouch/Makefile",
+      "tools/ds_tests/twltouch/arm7/Makefile",
+      "tools/ds_tests/twltouch/arm9/Makefile",
+      "tools/ds_tests/vram/Makefile"
+    ],
+    "test_markers": [
+      "desmume/src/libretro-common/formats/xml/test/Makefile",
+      "desmume/src/libretro-common/formats/xml/test/rxml_test.c"
+    ],
+    "example_markers": [
+      "desmume/src/libretro-common/samples/file/nbio/Makefile",
+      "desmume/src/libretro-common/samples/file/nbio/nbio_test.c",
+      "desmume/src/libretro-common/samples/formats/png/Makefile",
+      "desmume/src/libretro-common/samples/formats/png/rpng_test.c",
+      "desmume/src/libretro-common/samples/net/Makefile",
+      "desmume/src/libretro-common/samples/net/net_http_test.c",
+      "desmume/src/libretro-common/samples/net/net_ifinfo_test.c",
+      "desmume/src/libretro-common/samples/net/udp-test.c",
+      "desmume/src/libretro-common/samples/utils/Makefile"
+    ],
+    "docs_markers": [
+      "README.md",
+      "desmume/doc/dsm.txt",
+      "desmume/doc/dsv.txt",
+      "desmume/src/libretro-common/glsym/README.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 34,
+      ".yml": 2,
+      ".md": 2,
+      ".lin": 1,
+      ".mac": 1,
+      ".win": 1,
+      ".txt": 4,
+      ".cpp": 159,
+      ".h": 303,
+      ".dat": 2,
+      ".common": 1,
+      ".libretro": 1,
+      ".mk": 2,
+      ".t": 2,
+      ".inl": 1,
+      ".inc": 2,
+      ".c": 121,
+      ".s": 6,
+      ".dsp": 15,
+      ".py": 2,
+      ".in": 1,
+      ".am": 1,
+      ".cbp": 1,
+      ".sh": 1,
+      ".ac": 1,
+      ".ldw": 1,
+      ".sln": 1,
+      ".vcproj": 1,
+      ".bat": 1,
+      ".pat": 1,
+      ".pnproj": 1,
+      ".prj": 1,
+      ".grit": 1,
+      ".png": 1
+    },
+    "top_level_entries": [
+      ".gitignore",
+      ".gitlab-ci.yml",
+      "README.md",
+      "appveyor_libretro.yml",
+      "desmume",
+      "license.txt",
+      "tools"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 12,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 1686194,
+    "removed_files_examples": [
+      {
+        "path": "desmume/src/libretro-common/samples/utils/md5.exe",
+        "bytes": 397519,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "desmume/src/libretro-common/samples/utils/sha1.exe",
+        "bytes": 396597,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "desmume/src/libretro-common/samples/utils/crc32.exe",
+        "bytes": 394388,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "desmume/src/libretro-common/samples/utils/djb2.exe",
+        "bytes": 391626,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "desmume/src/firmware.cpp",
+        "bytes": 40242,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "desmume/src/bios.cpp",
+        "bytes": 39926,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "desmume/src/firmware.h",
+        "bytes": 10788,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "desmume/src/addons/slot1_retail_nand.cpp",
+        "bytes": 7950,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "tools/nds_firmware_tool/nds_firmware_tool_VS2008.vcproj",
+        "bytes": 4739,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "tools/nds_firmware_tool/nds_firmware_tool_VS2008.sln",
+        "bytes": 913,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "desmume/src/bios.h",
+        "bytes": 861,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "tools/nds_firmware_tool/src/nds_firmware_tool.manifest",
+        "bytes": 645,
+        "reason": "bios_or_firmware_name"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 91,
+    "present_count": 20,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/OGLRender_3_2.cpp",
+            "line": 2112,
+            "pattern": "glReadPixels",
+            "excerpt": "glReadPixels(0, 0, this->_framebufferWidth, this->_framebufferHeight, GL_BGRA, GL_UNSIGNED_BYTE, 0);"
+          },
+          {
+            "path": "desmume/src/utils/glcorearb.h",
+            "line": 125,
+            "pattern": "glReadPixels",
+            "excerpt": "typedef void (APIENTRYP PFNGLREADPIXELSPROC) (GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/GPU.h",
+            "line": 1920,
+            "pattern": "screenshot",
+            "excerpt": "// Certain functions, such as taking screenshots, as well as many frontends running"
+          },
+          {
+            "path": "desmume/src/lua-engine.cpp",
+            "line": 3278,
+            "pattern": "screenshot",
+            "excerpt": "// takes a screenshot and returns it in gdstr format"
+          },
+          {
+            "path": "desmume/src/path.cpp",
+            "line": 253,
+            "pattern": "screenshot",
+            "excerpt": "ReadKey(pathToScreenshots, SCREENSHOTKEY);"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/libretro-common/features/features_cpu.c",
+            "line": 684,
+            "pattern": "ffmpeg",
+            "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/frontend/libretro/libretro.cpp",
+            "line": 2491,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned in_port, unsigned device) { }"
+          },
+          {
+            "path": "desmume/src/libretro-common/include/libretro.h",
+            "line": 885,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/addons/slot2_piano.cpp",
+            "line": 40,
+            "pattern": "keyboard",
+            "excerpt": "//the actual keyboard output"
+          },
+          {
+            "path": "desmume/src/frontend/libretro/libretro.cpp",
+            "line": 84,
+            "pattern": "mouse",
+            "excerpt": "static bool mouse_enable = false;"
+          },
+          {
+            "path": "desmume/src/frontend/libretro/libretro_core_options.h",
+            "line": 739,
+            "pattern": "mouse",
+            "excerpt": "\"desmume_pointer_mouse\","
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/addons/slot2_expMemory.cpp",
+            "line": 190,
+            "pattern": "read_memory",
+            "excerpt": "is.read_MemoryStream(ram);"
+          },
+          {
+            "path": "desmume/src/emufile.cpp",
+            "line": 544,
+            "pattern": "read_memory",
+            "excerpt": "size_t EMUFILE::read_MemoryStream(EMUFILE_MEMORY &ms)"
+          },
+          {
+            "path": "desmume/src/emufile.h",
+            "line": 136,
+            "pattern": "read_memory",
+            "excerpt": "size_t read_MemoryStream(EMUFILE_MEMORY &ms);"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/GPU.cpp",
+            "line": 1298,
+            "pattern": "savestate",
+            "excerpt": "void gpu_savestate(EMUFILE &os)"
+          },
+          {
+            "path": "desmume/src/GPU.h",
+            "line": 75,
+            "pattern": "savestate",
+            "excerpt": "void gpu_savestate(EMUFILE &os);"
+          },
+          {
+            "path": "desmume/src/MMU.cpp",
+            "line": 2001,
+            "pattern": "savestate",
+            "excerpt": "void TGXSTAT::savestate(EMUFILE &f)"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/GPU.cpp",
+            "line": 1298,
+            "pattern": "savestate",
+            "excerpt": "void gpu_savestate(EMUFILE &os)"
+          },
+          {
+            "path": "desmume/src/GPU.h",
+            "line": 75,
+            "pattern": "savestate",
+            "excerpt": "void gpu_savestate(EMUFILE &os);"
+          },
+          {
+            "path": "desmume/src/MMU.cpp",
+            "line": 1220,
+            "pattern": "save_state",
+            "excerpt": "bool DSI_TSC::save_state(EMUFILE &os)"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/MMU.cpp",
+            "line": 42,
+            "pattern": "movie",
+            "excerpt": "#include \"movie.h\""
+          },
+          {
+            "path": "desmume/src/NDSSystem.cpp",
+            "line": 45,
+            "pattern": "movie",
+            "excerpt": "#include \"movie.h\""
+          },
+          {
+            "path": "desmume/src/NDSSystem.h",
+            "line": 449,
+            "pattern": "movie",
+            "excerpt": "// (movie playback is another example.)"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/lua-engine.cpp",
+            "line": 128,
+            "pattern": "LuaScript",
+            "excerpt": "bool restartLater; // set to true when a still-running script is stopped so that RestartAllLuaScripts can know which scripts to restart"
+          },
+          {
+            "path": "desmume/src/lua-engine.h",
+            "line": 24,
+            "pattern": "LuaScript",
+            "excerpt": "void RunLuaScriptFile(int uid, const char* filename);"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/NDSSystem.cpp",
+            "line": 62,
+            "pattern": "gdbstub",
+            "excerpt": "#include \"gdbstub.h\""
+          },
+          {
+            "path": "desmume/src/debug.cpp",
+            "line": 143,
+            "pattern": "breakpoint",
+            "excerpt": "//HACKY BREAKPOINTS!"
+          },
+          {
+            "path": "desmume/src/filter/xbrz.cpp",
+            "line": 449,
+            "pattern": "debugger",
+            "excerpt": "__declspec(thread) bool breakIntoDebugger = false;"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/arm_jit.cpp",
+            "line": 1529,
+            "pattern": "coop",
+            "excerpt": "// The copies don't need to differ in any way; the point is merely to cooperate"
+          },
+          {
+            "path": "desmume/src/libretro-common/include/libretro.h",
+            "line": 2011,
+            "pattern": "netplay",
+            "excerpt": "* implement frame-sensitive frontend features such as netplay or"
+          },
+          {
+            "path": "desmume/src/libretro-common/include/net/net_compat.h",
+            "line": 23,
+            "pattern": "netplay",
+            "excerpt": "#ifndef LIBRETRO_SDK_NETPLAY_COMPAT_H__"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/libretro-common/features/features_cpu.c",
+            "line": 120,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#ifdef EMSCRIPTEN"
+          },
+          {
+            "path": "desmume/src/wifi.cpp",
+            "line": 73,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "|| defined(__EMSCRIPTEN__) || defined(WEBOS)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/ROMReader.cpp",
+            "line": 83,
+            "pattern": "android",
+            "excerpt": "/* stat() cannot see content the frontend hands us as a URI (Android SAF),"
+          },
+          {
+            "path": "desmume/src/frontend/libretro/jni/Android.mk",
+            "line": 21,
+            "pattern": "android",
+            "excerpt": "COREFLAGS := -DANDROID $(INCDIR) $(JIT) -Wno-c++11-narrowing"
+          },
+          {
+            "path": "desmume/src/frontend/libretro/libretro_core_options.h",
+            "line": 155,
+            "pattern": "android",
+            "excerpt": "#if defined(IOS) || defined(ANDROID)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/OGLRender.h",
+            "line": 32,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32)"
+          },
+          {
+            "path": "desmume/src/OGLRender_3_2.h",
+            "line": 23,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32)"
+          },
+          {
+            "path": "desmume/src/ROMReader.cpp",
+            "line": 31,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32) && defined(_MSVC_VER)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/FIFO.cpp",
+            "line": 205,
+            "pattern": "X11",
+            "excerpt": "return cmd == 0x11 || cmd == 0x12;"
+          },
+          {
+            "path": "desmume/src/MMU.cpp",
+            "line": 3606,
+            "pattern": "X11",
+            "excerpt": "case eng_3D_FOG_TABLE+0x10: case eng_3D_FOG_TABLE+0x11: case eng_3D_FOG_TABLE+0x12: case eng_3D_FOG_TABLE+0x13:"
+          },
+          {
+            "path": "desmume/src/NDSSystem.cpp",
+            "line": 2308,
+            "pattern": "X11",
+            "excerpt": "T1WriteLong(MMU.ARM9_BIOS, 0x02D0, 0x112FFF3C); //BLXNE R12"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/OGLRender.h",
+            "line": 45,
+            "pattern": "__APPLE__",
+            "excerpt": "#elif defined(__APPLE__)"
+          },
+          {
+            "path": "desmume/src/OGLRender_3_2.h",
+            "line": 37,
+            "pattern": "__APPLE__",
+            "excerpt": "#elif defined(__APPLE__)"
+          },
+          {
+            "path": "desmume/src/gdbstub/gdbstub.cpp",
+            "line": 46,
+            "pattern": "darwin",
+            "excerpt": "#elif defined HOST_BSD || defined HOST_DARWIN"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/GPU.cpp",
+            "line": 27,
+            "pattern": "ios",
+            "excerpt": "#include <iostream>"
+          },
+          {
+            "path": "desmume/src/GPU.h",
+            "line": 25,
+            "pattern": "ios",
+            "excerpt": "#include <iosfwd>"
+          },
+          {
+            "path": "desmume/src/MMU.cpp",
+            "line": 189,
+            "pattern": "ios",
+            "excerpt": "/* FX*/\tDUP16(MMU.ARM9_BIOS)"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/gfx3d.cpp",
+            "line": 21,
+            "pattern": "plugin",
+            "excerpt": "//plugin responsible only for drawing primitives."
+          },
+          {
+            "path": "desmume/src/libretro-common/dynamic/dylib.c",
+            "line": 79,
+            "pattern": "LoadLibrary",
+            "excerpt": "dylib_t lib  = LoadLibrary(path);"
+          },
+          {
+            "path": "desmume/src/libretro-common/include/libretro.h",
+            "line": 2289,
+            "pattern": "dlsym",
+            "excerpt": "* libretro entry points (static linking or dlsym)."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "desmume/src/Database.cpp",
+            "line": 248,
+            "pattern": "bot",
+            "excerpt": "{ 0x4839, \"Bottom Up\" },"
+          },
+          {
+            "path": "desmume/src/GPU.cpp",
+            "line": 3048,
+            "pattern": "bot",
+            "excerpt": "// For the Blend effect, both first and second target flags must be checked."
+          },
+          {
+            "path": "desmume/src/GPU.h",
+            "line": 53,
+            "pattern": "bot",
+            "excerpt": "// should work fine for both SSE4.1 and SSE2."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 616,
+    "scanned_bytes": 8864721,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 622,
+    "scanned_bytes": 8398181,
+    "scan_truncated": false
+  },
+  "local_content_hash": "fb1d753cfaff836ef20ae54e3769bd24228081c3b32005062a8aa709e4168bcf",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

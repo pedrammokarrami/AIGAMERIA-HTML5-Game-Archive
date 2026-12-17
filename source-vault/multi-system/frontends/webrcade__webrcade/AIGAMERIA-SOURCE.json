@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "webrcade-webrcade",
+  "title": "webЯcade",
+  "category": "multi-system",
+  "subcategory": "frontends",
+  "kind": "browser_emulator_frontend",
+  "platforms": [
+    "Browser",
+    "WebAssembly"
+  ],
+  "execution_targets": [
+    "Browser",
+    "WebAssembly"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/webrcade/webrcade",
+  "repository_owner": "webrcade",
+  "repository_name": "webrcade",
+  "repository_full_name": "webrcade/webrcade",
+  "original_repository_input": "webrcade/webrcade",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "412c748d0ccc5f1ff3eeee960171af43037858af",
+  "upstream_commit_url": "https://github.com/webrcade/webrcade/commit/412c748d0ccc5f1ff3eeee960171af43037858af",
+  "upstream_version": "master@412c748d0ccc",
+  "upstream_description": "Feed-driven gaming",
+  "upstream_stars": 1288,
+  "upstream_forks": 82,
+  "upstream_pushed_at": "2026-10-29T22:35:14Z",
+  "upstream_size_kb": 593769,
+  "upstream_language": "JavaScript",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:35:39.581Z",
+  "local_directory": "source-vault/multi-system/frontends/webrcade__webrcade",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "2 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "Apache-2.0",
+    "spdx_identifier": "Apache-2.0",
+    "name": "Apache License 2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "2 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "1 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts."
+  ],
+  "catalog_notes": "Feed-driven browser gaming frontend.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1099,
+    "directory_count": 69,
+    "total_bytes": 86604859,
+    "source_file_count": 54,
+    "source_bytes": 176459,
+    "license_files": [
+      "LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "public/images/common/controller/Readme.txt"
+    ],
+    "build_files": [
+      "package.json"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "CHANGELOG.md",
+      "CONTRIBUTORS.md",
+      "README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/docker.yml",
+      ".github/workflows/main.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 7,
+      ".yml": 2,
+      ".json": 6,
+      ".md": 3,
+      ".js": 31,
+      ".sh": 4,
+      ".png": 963,
+      ".xml": 1,
+      ".html": 2,
+      ".ico": 1,
+      ".old": 25,
+      ".svg": 35,
+      ".fla": 2,
+      ".txt": 2,
+      ".scss": 15
+    },
+    "top_level_entries": [
+      ".eslintcache",
+      ".github",
+      ".gitignore",
+      ".vscode",
+      "CHANGELOG.md",
+      "CONTRIBUTORS.md",
+      "Dockerfile",
+      "LICENSE",
+      "LICENSE-third-party",
+      "README.md",
+      "VERSION",
+      "copy-default-feed.js",
+      "dist-clone-deps.sh",
+      "dist-package.sh",
+      "dist-version.sh",
+      "dist.sh",
+      "docker",
+      "force-build",
+      "package-lock.json",
+      "package.json",
+      "public",
+      "src"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 2,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 1284728,
+    "removed_files_examples": [
+      {
+        "path": "public/shaders.zip",
+        "bytes": 1284651,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": ".env",
+        "bytes": 77,
+        "reason": "credential_or_key_file"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 32,
+    "present_count": 7,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "controller_api",
+      "keyboard_mouse_api",
+      "multiplayer_interface",
+      "android_support",
+      "linux_support",
+      "ios_support",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/react/components/slider/index.js",
+            "line": 2,
+            "pattern": "gamepad",
+            "excerpt": "import { GamepadEnum, Swipe, WebrcadeContext, LOG } from '@webrcade/app-common'"
+          },
+          {
+            "path": "src/react/screens/appbrowse/app-category/index.js",
+            "line": 4,
+            "pattern": "gamepad",
+            "excerpt": "import { GamepadEnum, WebrcadeContext } from '@webrcade/app-common'"
+          },
+          {
+            "path": "src/react/screens/appbrowse/app.js",
+            "line": 3,
+            "pattern": "gamepad",
+            "excerpt": "// GamepadEnum,"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/react/components/textscroll/index.js",
+            "line": 176,
+            "pattern": "mouse",
+            "excerpt": "onMouseEnter={() => {"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": false,
+        "evidence": []
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dockerfile",
+            "line": 154,
+            "pattern": "coop",
+            "excerpt": "# COOP and COEP to /play"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "public/index.html",
+            "line": 26,
+            "pattern": "android",
+            "excerpt": "<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\"  href=\"android-icon-192x192.png\">"
+          },
+          {
+            "path": "src/react/screens/appbrowse/app-details/style.scss",
+            "line": 124,
+            "pattern": "android",
+            "excerpt": "// Fix issue on Android where iframe is blue on exit"
+          },
+          {
+            "path": "src/react/screens/appbrowse/style.scss",
+            "line": 54,
+            "pattern": "android",
+            "excerpt": "// Fix issue on Android where iframe is blue on exit"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": false,
+        "evidence": []
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "public/index.html",
+            "line": 21,
+            "pattern": "X11",
+            "excerpt": "<link rel=\"apple-touch-icon\" sizes=\"114x114\" href=\"apple-icon-114x114.png\">"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": false,
+        "evidence": []
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/react/dialogs.js",
+            "line": 7,
+            "pattern": "ios",
+            "excerpt": "import { iosClose, SettingsEditor, settings } from \"@webrcade/app-common\";"
+          },
+          {
+            "path": "src/react/screens/appbrowse/index.js",
+            "line": 3,
+            "pattern": "ios",
+            "excerpt": "iosClose,"
+          },
+          {
+            "path": "src/react/webrcade.js",
+            "line": 23,
+            "pattern": "ios",
+            "excerpt": "applyIosNavBarHack,"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": false,
+        "evidence": []
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dockerfile",
+            "line": 101,
+            "pattern": "bot",
+            "excerpt": "# Single script to handle both HTTPS config (including CORS) and the certificate generation"
+          },
+          {
+            "path": "src/react/components/promptscreen/style.scss",
+            "line": 8,
+            "pattern": "bot",
+            "excerpt": "bottom: 0px;"
+          },
+          {
+            "path": "src/react/components/slider/slider-item/style.scss",
+            "line": 49,
+            "pattern": "bot",
+            "excerpt": "bottom: 0;"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 54,
+    "scanned_bytes": 176459,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 1,
+    "high_count": 0,
+    "medium_count": 1,
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "Dockerfile",
+        "line": 8,
+        "excerpt": "#RUN curl -fsSL https://deb.nodesource.com/setup_12.x | bash - && apt-get install -y nodejs"
+      }
+    ],
+    "scanned_files": 64,
+    "scanned_bytes": 430749,
+    "scan_truncated": false
+  },
+  "local_content_hash": "8629032e9922a7d8368bd32e596a2d92f42fdd4bfcaf942a41b27fb6e11c6c2a",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

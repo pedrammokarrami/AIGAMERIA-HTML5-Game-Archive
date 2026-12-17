@@ -1,0 +1,570 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "emulatorjs-emulatorjs",
+  "title": "EmulatorJS",
+  "category": "multi-system",
+  "subcategory": "frontends",
+  "kind": "browser_emulator_frontend",
+  "platforms": [
+    "Browser",
+    "WebAssembly"
+  ],
+  "execution_targets": [
+    "Browser",
+    "WebAssembly",
+    "libretro cores"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/EmulatorJS/EmulatorJS",
+  "repository_owner": "EmulatorJS",
+  "repository_name": "EmulatorJS",
+  "repository_full_name": "EmulatorJS/EmulatorJS",
+  "original_repository_input": "EmulatorJS/EmulatorJS",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "2f5a156222ea6d2bbd4b49f4305ee8396a28d65e",
+  "upstream_commit_url": "https://github.com/EmulatorJS/EmulatorJS/commit/2f5a156222ea6d2bbd4b49f4305ee8396a28d65e",
+  "upstream_version": "main@2f5a156222ea",
+  "upstream_description": "A web-based frontend for RetroArch",
+  "upstream_stars": 4409,
+  "upstream_forks": 1061,
+  "upstream_pushed_at": "2026-12-01T01:41:53Z",
+  "upstream_size_kb": 665433,
+  "upstream_language": "JavaScript",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:35:35.456Z",
+  "local_directory": "source-vault/multi-system/frontends/EmulatorJS__EmulatorJS",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "2 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "data/src/license.js"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "2 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Web-based RetroArch-derived frontend. Frontend only: pair with real libretro cores imported separately.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 90,
+    "directory_count": 13,
+    "total_bytes": 2230270,
+    "source_file_count": 27,
+    "source_bytes": 1331335,
+    "license_files": [
+      "LICENSE",
+      "data/src/license.js"
+    ],
+    "readme_files": [
+      "README.md",
+      "data/compression/README.md",
+      "data/cores/README.md",
+      "data/localization/README.md",
+      "minify/README.md"
+    ],
+    "build_files": [
+      "data/cores/package.json",
+      "package.json"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/bug.md",
+      "AGENTS.md",
+      "CHANGES.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "data/compression/README.md",
+      "data/cores/README.md",
+      "data/cores/core-README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/eslint.yml",
+      ".github/workflows/latest.yml",
+      ".github/workflows/newlines.yml",
+      ".github/workflows/npm.yml",
+      ".github/workflows/stable.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".json": 33,
+      "(no extension)": 5,
+      ".yml": 6,
+      ".md": 14,
+      ".js": 22,
+      ".css": 1,
+      ".png": 2,
+      ".svg": 4,
+      ".ico": 1,
+      ".html": 1,
+      ".py": 1
+    },
+    "top_level_entries": [
+      ".devcontainer",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".npmignore",
+      ".vscode",
+      "AGENTS.md",
+      "CHANGES.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "build.js",
+      "data",
+      "docs",
+      "eslint.config.js",
+      "index.html",
+      "jsconfig.json",
+      "minify",
+      "package-lock.json",
+      "package.json",
+      "serve.py",
+      "update.js"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 2,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 220630,
+    "removed_files_examples": [
+      {
+        "path": "data/compression/libunrar.wasm",
+        "bytes": 173799,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "data/src/vendor/socket.io.min.js",
+        "bytes": 46831,
+        "reason": "blocked_asset_extension:.min.js"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 64,
+    "present_count": 14,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/loader.js",
+            "line": 185,
+            "pattern": "screencap",
+            "excerpt": "capture: window.EJS_screenCapture,"
+          },
+          {
+            "path": "data/src/GameManager.js",
+            "line": 10,
+            "pattern": "screenshot",
+            "excerpt": "screenshot: this.Module.cwrap(\"cmd_take_screenshot\", \"\", []),"
+          },
+          {
+            "path": "data/src/emulator.js",
+            "line": 1258,
+            "pattern": "screenshot",
+            "excerpt": "screenshot: {"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/src/GameManager.js",
+            "line": 11,
+            "pattern": "simulate_input",
+            "excerpt": "simulateInput: this.Module.cwrap(\"simulate_input\", \"null\", [\"number\", \"number\", \"number\"]),"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/emulator.css",
+            "line": 861,
+            "pattern": "gamepad",
+            "excerpt": ".ejs_virtualGamepad_parent {"
+          },
+          {
+            "path": "data/loader.js",
+            "line": 159,
+            "pattern": "gamepad",
+            "excerpt": "VirtualGamepadSettings: window.EJS_VirtualGamepadSettings,"
+          },
+          {
+            "path": "data/src/emulator.js",
+            "line": 4,
+            "pattern": "gamepad",
+            "excerpt": "import { GamepadHandler } from \"./gamepad.js\";"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/src/GameManager.js",
+            "line": 36,
+            "pattern": "keyboard",
+            "excerpt": "setKeyboardEnabled: this.Module.cwrap(\"ejs_set_keyboard_enabled\", \"null\", [\"number\"]),"
+          },
+          {
+            "path": "data/src/emulator.js",
+            "line": 1686,
+            "pattern": "keyboard",
+            "excerpt": "if (this.frontend.isSettingsMenuOpen() || this.frontend.isPopupOpen() || this.getSettingValue(\"keyboardInput\") === \"enabled\") return;"
+          },
+          {
+            "path": "data/src/frontend.js",
+            "line": 2059,
+            "pattern": "keyboard",
+            "excerpt": "const keyboard = this.ejs.createElement(\"div\");"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/loader.js",
+            "line": 248,
+            "pattern": "savestate",
+            "excerpt": "[\"saveState\", window.EJS_onSaveState],"
+          },
+          {
+            "path": "data/src/GameManager.js",
+            "line": 8,
+            "pattern": "savestate",
+            "excerpt": "//saveStateInfo: this.Module.cwrap(\"save_state_info\", \"string\", []),"
+          },
+          {
+            "path": "data/src/emulator.js",
+            "line": 1216,
+            "pattern": "savestate",
+            "excerpt": "saveState: {"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/loader.js",
+            "line": 248,
+            "pattern": "savestate",
+            "excerpt": "[\"saveState\", window.EJS_onSaveState],"
+          },
+          {
+            "path": "data/src/GameManager.js",
+            "line": 8,
+            "pattern": "save_state",
+            "excerpt": "//saveStateInfo: this.Module.cwrap(\"save_state_info\", \"string\", []),"
+          },
+          {
+            "path": "data/src/emulator.js",
+            "line": 1216,
+            "pattern": "savestate",
+            "excerpt": "saveState: {"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": false,
+        "evidence": []
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/emulator.css",
+            "line": 236,
+            "pattern": "netplay",
+            "excerpt": ".netplay-hidden {"
+          },
+          {
+            "path": "data/loader.js",
+            "line": 174,
+            "pattern": "netplay",
+            "excerpt": "netplayUrl: window.EJS_netplayServer,"
+          },
+          {
+            "path": "data/src/GameManager.js",
+            "line": 280,
+            "pattern": "netplay",
+            "excerpt": "if (this.EJS.isNetplay) {"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/compression/extract7z.js",
+            "line": 1,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
+          },
+          {
+            "path": "data/compression/extractzip.js",
+            "line": 1,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
+          },
+          {
+            "path": "data/compression/libunrar.js",
+            "line": 2,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "if(ea)p=m?require(\"path\").dirname(p)+\"/\":__dirname+\"/\",r=function(a,b){ia||(ia=require(\"fs\"));ja||(ja=require(\"path\"));a=ja.normalize(a);return ia.readFileSync(a,b?null:\"utf8\")},ha=function(a){a=r(a,!0);a.buffer||(a=new "
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/src/emulator.js",
+            "line": 287,
+            "pattern": "android",
+            "excerpt": "(function (a) { if (/(android|bb\\d+|meego).+mobile|avantgo|bada\\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|pho"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/compression/extract7z.js",
+            "line": 1,
+            "pattern": "WIN32",
+            "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
+          },
+          {
+            "path": "data/compression/extractzip.js",
+            "line": 1,
+            "pattern": "WIN32",
+            "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/compression/extract7z.js",
+            "line": 1,
+            "pattern": "X11",
+            "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": false,
+        "evidence": []
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/compression/extract7z.js",
+            "line": 1,
+            "pattern": "ios",
+            "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
+          },
+          {
+            "path": "data/compression/extractzip.js",
+            "line": 1,
+            "pattern": "ios",
+            "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
+          },
+          {
+            "path": "data/compression/libunrar.js",
+            "line": 11,
+            "pattern": "ios",
+            "excerpt": "function Ma(){K--;c.monitorRunDependencies&&c.monitorRunDependencies(K);if(0==K&&(null!==Ja&&(clearInterval(Ja),Ja=null),Ka)){var a=Ka;Ka=null;a()}}c.preloadedImages={};c.preloadedAudios={};function u(a){if(c.onAbort)c.o"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/compression/extract7z.js",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
+          },
+          {
+            "path": "data/compression/extractzip.js",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "var Module,Module=Module||((void 0!==Module?Module:null)||{}),moduleOverrides={},key;for(key in Module)Module.hasOwnProperty(key)&&(moduleOverrides[key]=Module[key]);var ENVIRONMENT_IS_WEB=!1,ENVIRONMENT_IS_WORKER=!1,ENV"
+          },
+          {
+            "path": "data/compression/libunrar.js",
+            "line": 68,
+            "pattern": "plugin",
+            "excerpt": "return l},Xb:function(a,b,d,e,f,h,k,l,q,n){function t(B){function A(J){n&&n();l||S.hb(a,b,J,e,f,q);h&&h();Ma(C)}var I=!1;c.preloadPlugins.forEach(function(J){!I&&J.canHandle(w)&&(J.handle(B,w,A,function(){k&&k();Ma(C)}),"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "data/compression/libunrar.js",
+            "line": 12,
+            "pattern": "bot",
+            "excerpt": "var L=\"libunrar.wasm\";if(!Oa()){var Pa=L;L=c.locateFile?c.locateFile(Pa,p):p+Pa}function Qa(){try{if(ma)return new Uint8Array(ma);if(ha)return ha(L);throw\"both async and sync fetching of the wasm failed\";}catch(a){u(a)}}"
+          },
+          {
+            "path": "data/emulator.css",
+            "line": 65,
+            "pattern": "bot",
+            "excerpt": "border-bottom: 20px solid transparent;"
+          },
+          {
+            "path": "data/src/cache.js",
+            "line": 95,
+            "pattern": "bot",
+            "excerpt": "* Automatically detects and handles both http(s) and non-http(s) URLs (blob:, data:, etc.)"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 27,
+    "scanned_bytes": 1132008,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 64,
+    "scanned_bytes": 1393773,
+    "scan_truncated": false
+  },
+  "local_content_hash": "05dd3fca30e22ed021da90623bbdac333237767de8f19c01d0ef437de302ad99",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

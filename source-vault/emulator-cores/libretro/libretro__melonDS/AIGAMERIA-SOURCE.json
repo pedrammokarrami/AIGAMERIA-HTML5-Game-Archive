@@ -1,0 +1,739 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-melonds",
+  "title": "melonDS libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Nintendo DS"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/melonDS",
+  "repository_owner": "libretro",
+  "repository_name": "melonDS",
+  "repository_full_name": "libretro/melonDS",
+  "original_repository_input": "libretro/melonDS",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "4081e8358e66f1ea11879560be6b813dfeaab75a",
+  "upstream_commit_url": "https://github.com/libretro/melonDS/commit/4081e8358e66f1ea11879560be6b813dfeaab75a",
+  "upstream_version": "master@4081e8358e66",
+  "upstream_description": "DS emulator, sorta",
+  "upstream_stars": 47,
+  "upstream_forks": 54,
+  "upstream_pushed_at": "2026-11-15T21:23:59Z",
+  "upstream_size_kb": 7766,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-17",
+  "imported_at": "2026-12-17T21:34:24.598Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__melonDS",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "6 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "src/fatfs/LICENSE.txt",
+      "src/teakra/LICENSE",
+      "src/tiny-AES-c/unlicense.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "6 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "melonDS core for the libretro API.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 230000000,
+    "max_total_source_bytes": 900000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 688,
+    "directory_count": 123,
+    "total_bytes": 11375256,
+    "source_file_count": 597,
+    "source_bytes": 10276635,
+    "license_files": [
+      "LICENSE",
+      "src/fatfs/LICENSE.txt",
+      "src/teakra/LICENSE",
+      "src/tiny-AES-c/unlicense.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "src/libretro/libretro-common/glsym/README.md",
+      "src/libretro/libretro-common/samples/core_options/README.md",
+      "src/teakra/README.md",
+      "src/teakra/src/README.md",
+      "src/tiny-AES-c/README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "Makefile",
+      "freebios/Makefile",
+      "src/CMakeLists.txt",
+      "src/frontend/qt_sdl/CMakeLists.txt",
+      "src/libretro/libretro-common/audio/dsp_filters/Makefile",
+      "src/libretro/libretro-common/formats/xml/test/Makefile",
+      "src/libretro/libretro-common/samples/file/nbio/Makefile",
+      "src/libretro/libretro-common/samples/formats/png/Makefile",
+      "src/libretro/libretro-common/samples/net/Makefile",
+      "src/libretro/libretro-common/samples/utils/Makefile",
+      "src/teakra/CMakeLists.txt",
+      "src/teakra/externals/CMakeLists.txt",
+      "src/teakra/src/CMakeLists.txt",
+      "src/teakra/src/coff_reader/CMakeLists.txt",
+      "src/teakra/src/dsp1_reader/CMakeLists.txt",
+      "src/teakra/src/makedsp1/CMakeLists.txt",
+      "src/teakra/src/mod_test_generator/CMakeLists.txt",
+      "src/teakra/src/step2_test_generator/CMakeLists.txt",
+      "src/teakra/src/test_generator/CMakeLists.txt",
+      "src/teakra/src/test_verifier/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "src/libretro/libretro-common/formats/xml/test/Makefile",
+      "src/libretro/libretro-common/formats/xml/test/rxml_test.c"
+    ],
+    "example_markers": [
+      "src/libretro/libretro-common/samples/core_options/README.md",
+      "src/libretro/libretro-common/samples/core_options/example_default/libretro_core_options.h",
+      "src/libretro/libretro-common/samples/core_options/example_default/libretro_core_options_intl.h",
+      "src/libretro/libretro-common/samples/core_options/example_hide_option/libretro_core_options.h",
+      "src/libretro/libretro-common/samples/core_options/example_hide_option/libretro_core_options_intl.h",
+      "src/libretro/libretro-common/samples/core_options/example_translation/libretro_core_options.h",
+      "src/libretro/libretro-common/samples/core_options/example_translation/libretro_core_options_intl.h",
+      "src/libretro/libretro-common/samples/file/nbio/Makefile",
+      "src/libretro/libretro-common/samples/file/nbio/nbio_test.c",
+      "src/libretro/libretro-common/samples/formats/png/Makefile"
+    ],
+    "docs_markers": [
+      "README.md",
+      "contributing.md",
+      "src/libretro/libretro-common/glsym/README.md",
+      "src/libretro/libretro-common/samples/core_options/README.md",
+      "src/teakra/README.md",
+      "src/teakra/src/README.md",
+      "src/teakra/src/ahbm.md",
+      "src/teakra/src/apbp.md",
+      "src/teakra/src/btdmp.md",
+      "src/teakra/src/cru.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/build-ubuntu-aarch64.yml",
+      ".github/workflows/build-ubuntu.yml",
+      ".github/workflows/build-windows.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 9,
+      "(no extension)": 16,
+      ".txt": 18,
+      ".common": 1,
+      ".md": 22,
+      ".cmake": 3,
+      ".png": 6,
+      ".mk": 2,
+      ".icns": 1,
+      ".ico": 1,
+      ".in": 4,
+      ".qrc": 1,
+      ".xml": 1,
+      ".desktop": 1,
+      ".cpp": 109,
+      ".h": 302,
+      ".s": 5,
+      ".c": 147,
+      ".ui": 11,
+      ".dsp": 17,
+      ".t": 2,
+      ".py": 3,
+      ".hpp": 3,
+      ".rb": 1,
+      ".sh": 1,
+      ".manifest": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      "CMakeLists.txt",
+      "LICENSE",
+      "Makefile",
+      "Makefile.common",
+      "README.md",
+      "cmake",
+      "contributing.md",
+      "freebios",
+      "icon",
+      "jni",
+      "melon.icns",
+      "melon.ico",
+      "melon.plist.in",
+      "melon.qrc",
+      "melon.rc.in",
+      "melon_grc.xml",
+      "net.kuribo64.melonDS.desktop",
+      "src",
+      "tools",
+      "xp.manifest"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 6,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 84072,
+    "removed_files_examples": [
+      {
+        "path": "freebios/bios_common.S",
+        "bytes": 34338,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "src/DSi_NAND.cpp",
+        "bytes": 25797,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "freebios/drastic_bios_arm7.bin",
+        "bytes": 16384,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "freebios/drastic_bios_arm9.bin",
+        "bytes": 4096,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "freebios/drastic_bios_readme.txt",
+        "bytes": 1794,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "src/DSi_NAND.h",
+        "bytes": 1663,
+        "reason": "bios_or_firmware_name"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 86,
+    "present_count": 19,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/GPU2D_Soft.cpp",
+            "line": 220,
+            "pattern": "captureFrame",
+            "excerpt": "//GPU3D::GLRenderer::PrepareCaptureFrame();"
+          },
+          {
+            "path": "src/GPU3D_OpenGL.cpp",
+            "line": 1302,
+            "pattern": "glReadPixels",
+            "excerpt": "glReadPixels(0, 0, 256, 192, GL_BGRA, GL_UNSIGNED_BYTE, NULL);"
+          },
+          {
+            "path": "src/GPU3D_OpenGL.h",
+            "line": 44,
+            "pattern": "captureFrame",
+            "excerpt": "void PrepareCaptureFrame();"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/libretro/libretro-common/features/features_cpu.c",
+            "line": 692,
+            "pattern": "ffmpeg",
+            "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/libretro/libretro-common/include/libretro.h",
+            "line": 885,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          },
+          {
+            "path": "src/libretro/libretro.cpp",
+            "line": 318,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/frontend/qt_sdl/Input.cpp",
+            "line": 30,
+            "pattern": "SDL_Joystick",
+            "excerpt": "SDL_Joystick* Joystick = nullptr;"
+          },
+          {
+            "path": "src/frontend/qt_sdl/Input.h",
+            "line": 28,
+            "pattern": "SDL_Joystick",
+            "excerpt": "extern SDL_Joystick* Joystick;"
+          },
+          {
+            "path": "src/frontend/qt_sdl/InputConfigDialog.cpp",
+            "line": 110,
+            "pattern": "SDL_Joystick",
+            "excerpt": "const char* name = SDL_JoystickNameForIndex(i);"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/frontend/qt_sdl/InputConfigDialog.cpp",
+            "line": 137,
+            "pattern": "keyboard",
+            "excerpt": "group = new QGroupBox(\"Keyboard mappings:\");"
+          },
+          {
+            "path": "src/frontend/qt_sdl/InterfaceSettingsDialog.cpp",
+            "line": 34,
+            "pattern": "mouse",
+            "excerpt": "ui->cbMouseHide->setChecked(Config::MouseHide != 0);"
+          },
+          {
+            "path": "src/frontend/qt_sdl/InterfaceSettingsDialog.h",
+            "line": 54,
+            "pattern": "mouse",
+            "excerpt": "void updateMouseTimer();"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ARM.cpp",
+            "line": 177,
+            "pattern": "savestate",
+            "excerpt": "void ARM::DoSavestate(Savestate* file)"
+          },
+          {
+            "path": "src/ARM.h",
+            "line": 49,
+            "pattern": "savestate",
+            "excerpt": "virtual void DoSavestate(Savestate* file);"
+          },
+          {
+            "path": "src/CMakeLists.txt",
+            "line": 44,
+            "pattern": "savestate",
+            "excerpt": "Savestate.cpp"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ARM.cpp",
+            "line": 177,
+            "pattern": "savestate",
+            "excerpt": "void ARM::DoSavestate(Savestate* file)"
+          },
+          {
+            "path": "src/ARM.h",
+            "line": 49,
+            "pattern": "savestate",
+            "excerpt": "virtual void DoSavestate(Savestate* file);"
+          },
+          {
+            "path": "src/CMakeLists.txt",
+            "line": 44,
+            "pattern": "savestate",
+            "excerpt": "Savestate.cpp"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/libretro/libretro-common/audio/audio_mixer.c",
+            "line": 180,
+            "pattern": "replay",
+            "excerpt": "struct replay*    stream;"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/dolphin/CommonFuncs.h",
+            "line": 20,
+            "pattern": "debugger",
+            "excerpt": "// go to debugger mode"
+          },
+          {
+            "path": "src/dolphin/x64Emitter.cpp",
+            "line": 1908,
+            "pattern": "debugger",
+            "excerpt": "// This does not display correctly in MSVC's debugger, it thinks it's a MOVD"
+          },
+          {
+            "path": "src/dolphin/x64Emitter.h",
+            "line": 407,
+            "pattern": "breakpoint",
+            "excerpt": "// Debug breakpoint"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Platform.h",
+            "line": 102,
+            "pattern": "multiplayer",
+            "excerpt": "// local multiplayer comm interface"
+          },
+          {
+            "path": "src/Wifi.cpp",
+            "line": 88,
+            "pattern": "multiplayer",
+            "excerpt": "// multiplayer host TX sequence:"
+          },
+          {
+            "path": "src/frontend/qt_sdl/pcap/dlt.h",
+            "line": 832,
+            "pattern": "coop",
+            "excerpt": "* transport - http://www.mostcooperation.com/ - as requested"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 179,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "else ifeq ($(platform), emscripten)"
+          },
+          {
+            "path": "src/libretro/libretro-common/features/features_cpu.c",
+            "line": 131,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#ifdef EMSCRIPTEN"
+          },
+          {
+            "path": "src/teakra/externals/catch/catch.hpp",
+            "line": 169,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#if defined(__CYGWIN__) || defined(__QNX__) || defined(__EMSCRIPTEN__) || defined(__DJGPP__)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/ARMJIT_Memory.cpp",
+            "line": 31,
+            "pattern": "android",
+            "excerpt": "#if defined(__ANDROID__)"
+          },
+          {
+            "path": "src/libretro/libretro-common/cdrom/cdrom.c",
+            "line": 50,
+            "pattern": "android",
+            "excerpt": "#if defined(__linux__) && !defined(ANDROID)"
+          },
+          {
+            "path": "src/libretro/libretro-common/features/features_cpu.c",
+            "line": 48,
+            "pattern": "android",
+            "excerpt": "#elif defined(_POSIX_MONOTONIC_CLOCK) || defined(ANDROID) || defined(__QNX__) || defined(DJGPP)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 102,
+            "pattern": "WIN32",
+            "excerpt": "if (WIN32)"
+          },
+          {
+            "path": "Makefile",
+            "line": 353,
+            "pattern": "windows.h",
+            "excerpt": "WindowsSDKVersion ?= $(firstword $(foreach folder,$(subst $(subst \\,/,$(WindowsSdkDir)Include/),,$(wildcard $(call fix_path,$(WindowsSdkDir)Include\\*))),$(if $(wildcard $(call fix_path,$(WindowsSdkDir)Include/$(folder)/u"
+          },
+          {
+            "path": "src/ARMJIT_Memory.cpp",
+            "line": 21,
+            "pattern": "_WIN32",
+            "excerpt": "#elif defined(_WIN32)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 76,
+            "pattern": "pthread",
+            "excerpt": "LIBS += -lpthread -lroot -lnetwork"
+          },
+          {
+            "path": "src/ARM.cpp",
+            "line": 366,
+            "pattern": "X11",
+            "excerpt": "case 0x11:"
+          },
+          {
+            "path": "src/ARMInterpreter.cpp",
+            "line": 69,
+            "pattern": "X11",
+            "excerpt": "case 0x11: psr = &cpu->R_FIQ[7]; break;"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 23,
+            "pattern": "darwin",
+            "excerpt": "else ifneq ($(findstring Darwin,$(shell uname -a)),)"
+          },
+          {
+            "path": "src/ARMJIT.cpp",
+            "line": 1192,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__APPLE__) && defined(__aarch64__)"
+          },
+          {
+            "path": "src/ARMJIT.h",
+            "line": 27,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__APPLE__) && defined(__aarch64__)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 137,
+            "pattern": "Xcode",
+            "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
+          },
+          {
+            "path": "freebios/Makefile",
+            "line": 6,
+            "pattern": "ios",
+            "excerpt": "BIN_ARM7   = drastic_bios_arm7"
+          },
+          {
+            "path": "src/ARMJIT.cpp",
+            "line": 72,
+            "pattern": "ios",
+            "excerpt": "AddressRange CodeIndexARM9BIOS[sizeof(NDS::ARM9BIOS) / 512];"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 116,
+            "pattern": "plugin",
+            "excerpt": "add_link_options(-flto -fuse-linker-plugin -pie)"
+          },
+          {
+            "path": "Makefile",
+            "line": 202,
+            "pattern": "plugin",
+            "excerpt": "-flto=4 -fwhole-program -fuse-linker-plugin \\"
+          },
+          {
+            "path": "src/ARMJIT_Memory.cpp",
+            "line": 755,
+            "pattern": "dlopen",
+            "excerpt": "static void* libandroid = dlopen(\"libandroid.so\", RTLD_LAZY | RTLD_LOCAL);"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/teakra/externals/catch/catch.hpp",
+            "line": 187,
+            "pattern": "no_window",
+            "excerpt": "#    define CATCH_INTERNAL_CONFIG_NO_WINDOWS_SEH"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/Toolchain-cross-MinGW-w64-x86_64.cmake",
+            "line": 22,
+            "pattern": "bot",
+            "excerpt": "set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM BOTH)"
+          },
+          {
+            "path": "src/DSi_Camera.cpp",
+            "line": 78,
+            "pattern": "bot",
+            "excerpt": "// TODO: check which camera has priority if both are activated"
+          },
+          {
+            "path": "src/GBACart.cpp",
+            "line": 691,
+            "pattern": "bot",
+            "excerpt": "// read directly from DS software. therefore, it is more practical, both"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 597,
+    "scanned_bytes": 7282407,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 612,
+    "scanned_bytes": 7017201,
+    "scan_truncated": false
+  },
+  "local_content_hash": "b7bbfd626463c06296f94a5235654bcc34856168086c079a737a7879439a24ae",
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -1,0 +1,1374 @@
+/* Copyright  (C) 2010-2020 The RetroArch team
+ *
+ * ---------------------------------------------------------------------------------------
+ * The following license statement only applies to this file (rbmp.c).
+ * ---------------------------------------------------------------------------------------
+ *
+ * Permission is hereby granted, free of charge,
+ * to any person obtaining a copy of this software and associated documentation files (the "Software"),
+ * to deal in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
+ * and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+/* rbmp -- BMP decoder (modified version of stb_image's BMP sources).
+ *
+ * What it implements: Windows BMP with core (12-byte) and
+ * BITMAPINFOHEADER/V4/V5 (40/56/108/124-byte) headers, 1/4/8-bit
+ * palettised, 16-bit with arbitrary channel bitfields, and 24/32-bit
+ * images, top-down and bottom-up row order, with all-alpha-zero
+ * detection for 32-bit files that leave the alpha channel empty.
+ * A matching encoder (24/32-bit uncompressed) lives in
+ * rbmp_encode.c.
+ *
+ * What it does not implement: RLE4/RLE8 compression (rejected up
+ * front), embedded PNG/JPEG payloads (BI_PNG/BI_JPEG), and colour
+ * management from the V4/V5 header extensions (the fields are
+ * skipped). */
+
+#include <stdio.h>
+#include <stdint.h>
+#include <stdarg.h>
+#include <stddef.h> /* ptrdiff_t on osx */
+#include <stdlib.h>
+#include <string.h>
+#include <limits.h> /* INT_MAX */
+
+#include <retro_inline.h>
+
+#include <formats/image.h>
+#include <formats/rbmp.h>
+
+/* truncate int to byte without warnings */
+#define RBMP_BYTECAST(x)  ((unsigned char) ((x) & 255))
+
+typedef struct
+{
+   unsigned char *img_buffer;
+   unsigned char *img_buffer_end;
+   unsigned char *img_buffer_original;
+   uint32_t img_x;
+   uint32_t img_y;
+} rbmp_context;
+
+struct rbmp
+{
+   uint8_t      *buff_data;
+   uint32_t     *output_image;
+   rbmp_context  s;              /* stream cursor, latched at begin */
+   uint32_t      pal32[256];     /* palette modes: entry -> pixel */
+   unsigned int  mr, mg, mb, ma;
+   int bpp, flip_vertically, pad, width, easy;
+   int rshift, gshift, bshift, ashift;
+   int rcount, gcount, bcount, acount;
+   /* Bitmask modes whose channels are each a contiguous run of at most
+    * eight bits (565, 555, 4444, custom 8888): the expanded byte of
+    * every possible channel value, built once at begin, replaces the
+    * per-pixel shift-and-replicate.  Index is (v >> lut_lo) & lut_im. */
+   unsigned char lut[4][256];
+   unsigned char lut_lo[4], lut_im[4];
+   int use_lut;
+   unsigned char all_a;
+   int swap_rb;                  /* supports_rgba latched at begin */
+   int phase;
+   int row;                      /* row cursor */
+   size_t fixup_k;               /* opaque-fixup cursor */
+   /* Partial-buffer decode (rbmp_set_avail).  s.img_buffer_end is the
+    * cursor's hard stop and is set to the resident frontier rather
+    * than the file's end, so the decoder's existing bounds checks
+    * double as the wall; true_end remembers where the data actually
+    * ends, which is what tells a stall apart from a truncated file.
+    * A caller that never calls set_avail leaves avail_set false and
+    * nothing below changes behaviour. */
+   unsigned char *true_end;
+   size_t         avail_req;    /* frontier asked for, clamped at IDLE */
+   bool           avail_set;
+   bool           need_more;
+   /* rbmp_set_rows: where the rows go (NULL once declined or done), the
+    * row they are made in, and whether they are made opaque - the
+    * whole-image fixup, decided before the first row from the file */
+   const struct rbmp_rows *rows;
+   uint32_t      *rows_row;
+   size_t         rows_row_w;
+   bool           rows_opaque;
+   bool           rows_wait;    /* begin wants the whole file first */
+};
+
+static INLINE unsigned char rbmp_get8(rbmp_context *s)
+{
+   if (s->img_buffer < s->img_buffer_end)
+      return *s->img_buffer++;
+
+   return 0;
+}
+
+static void rbmp_skip(rbmp_context *s, int n)
+{
+   ptrdiff_t remaining;
+   if (n < 0)
+   {
+      s->img_buffer = s->img_buffer_end;
+      return;
+   }
+   /* Clamp to remaining input to avoid pointer arithmetic beyond
+    * img_buffer_end (UB per C99).  Subsequent rbmp_get8 calls
+    * check "buffer < buffer_end" and parse as EOF. */
+   remaining = s->img_buffer_end - s->img_buffer;
+   if ((ptrdiff_t)n > remaining)
+      s->img_buffer = s->img_buffer_end;
+   else
+      s->img_buffer += n;
+}
+
+static int rbmp_get16le(rbmp_context *s)
+{
+   /* Sequenced explicitly: two side-effecting reads in one expression
+    * have no sequence point between them, so their order is
+    * unspecified and the halves can swap.  See rbmp_get32le below. */
+   int lo = rbmp_get8(s);
+   int hi = rbmp_get8(s);
+   return lo + (hi << 8);
+}
+
+/* Read a 32-bit little-endian value as two 16-bit halves.
+ *
+ * This was a macro expanding to
+ *    (rbmp_get16le(s) + (rbmp_get16le(s) << 16))
+ * which places two side-effecting calls in one expression with no
+ * sequence point between them.  Their relative order is unspecified,
+ * so a compiler is free to evaluate the high half first and the two
+ * halves get swapped - a header field of 40 reads back as 2621440,
+ * and every 32-bit BMP field is misparsed.  It happened to work with
+ * the ordering GCC picked at the usual optimisation levels, but it is
+ * not something the language guarantees: building with sanitizers
+ * instrumented (which perturbs the order) already flips it, and so
+ * could a different compiler, target or -O level.
+ *
+ * Sequence the reads explicitly. */
+static INLINE uint32_t rbmp_get32le(rbmp_context *s)
+{
+   uint32_t lo = (uint32_t)rbmp_get16le(s);
+   uint32_t hi = (uint32_t)rbmp_get16le(s);
+   return lo + (hi << 16);
+}
+#define RBMP_GET32LE(s) rbmp_get32le(s)
+
+/* Microsoft/Windows BMP image */
+
+/* returns 0..31 for the highest set bit */
+static int rbmp_high_bit(unsigned int z)
+{
+   int n=0;
+   if (z == 0)
+      return -1;
+
+   if (z >= 0x10000)
+   {
+      n  += 16;
+      z >>= 16;
+   }
+   if (z >= 0x00100)
+   {
+      n  +=  8;
+      z >>=  8;
+   }
+   if (z >= 0x00010)
+   {
+      n  +=  4;
+      z >>=  4;
+   }
+   if (z >= 0x00004)
+   {
+      n  +=  2;
+      z >>=  2;
+   }
+   if (z >= 0x00002)
+      n +=  1;
+   return n;
+}
+
+static int rbmp_bitcount(unsigned int a)
+{
+   a = (a & 0x55555555) + ((a >>  1) & 0x55555555); /* max 2 */
+   a = (a & 0x33333333) + ((a >>  2) & 0x33333333); /* max 4 */
+   a = (a + (a >> 4)) & 0x0f0f0f0f; /* max 8 per 4, now 8 bits */
+   a = (a + (a >> 8));              /* max 16 per 8 bits */
+   a = (a + (a >> 16));             /* max 32 per 8 bits */
+   return a & 0xff;
+}
+
+static int rbmp_shiftsigned(int v, int shift, int bits)
+{
+   int ret;
+   int z = bits;
+
+   if (shift < 0)
+      v <<= -shift;
+   else
+      v >>= shift;
+
+   ret = v;
+
+   while (z < 8)
+   {
+      ret += v >> z;
+      z   += bits;
+   }
+   return ret;
+}
+
+/* Fill one channel's expansion table; false when the mask is not a
+ * contiguous run of at most eight bits.  Entries come from the same
+ * rbmp_shiftsigned call the per-pixel path makes, so the output is
+ * identical. */
+static bool rbmp_build_lut(unsigned char *lut, unsigned char *lo_out,
+      unsigned char *im_out, unsigned m, int shift, int count)
+{
+   int lo, k, n;
+   if (count < 1 || count > 8)
+      return false;
+   lo = rbmp_high_bit(m) + 1 - count;
+   if (lo < 0 || (m >> lo) != (1u << count) - 1u)
+      return false;
+   n = 1 << count;
+   for (k = 0; k < n; ++k)
+      lut[k] = RBMP_BYTECAST(rbmp_shiftsigned(
+               (int)((unsigned)k << lo), shift, count));
+   *lo_out = (unsigned char)lo;
+   *im_out = (unsigned char)(n - 1);
+   return true;
+}
+
+/* --- sliced decode ------------------------------------------------ *
+ * rbmp_begin parses the header, converts any palette and allocates the
+ * surface; each later call fills a bounded run of rows.  The two row
+ * bodies below are the originals verbatim - only the enclosing loops
+ * changed - so the locals they read are aliased out of the handle on
+ * entry and the mutated ones written back on exit. */
+
+#define RBMP_PHASE_IDLE  0
+#define RBMP_PHASE_PAL   1
+#define RBMP_PHASE_RAW   2
+#define RBMP_PHASE_FIXUP 3
+
+/* Output texels per call; see rtga.c for the sizing argument.  BMP runs
+ * 200-600 Mtexel/s depending on depth, so 64K texels is well under a
+ * tenth of a frame. */
+#define RBMP_TEXELS_PER_CALL 65536
+
+/* BI_RGB has no masks in the file: the standard layout
+ * (stbi__bmp_set_mask_defaults).  32bpp is BGRx with the 4th byte taken
+ * as alpha - the all-zero-alpha fixup handles files that leave it 0;
+ * 16bpp is X1R5G5B5. */
+static void rbmp_default_masks(int bpp, unsigned *mr, unsigned *mg,
+      unsigned *mb, unsigned *ma)
+{
+   if (bpp == 32)
+   {
+      *mr = 0xffu << 16;
+      *mg = 0xffu << 8;
+      *mb = 0xffu;
+      *ma = 0xffu << 24;
+   }
+   else
+   {
+      *mr = 31u << 10;
+      *mg = 31u << 5;
+      *mb = 31u;
+      *ma = 0;
+   }
+}
+
+static bool rbmp_begin(rbmp_t *bmp, bool supports_rgba)
+{
+   rbmp_context *s = &bmp->s;
+   uint32_t *output;
+   int bpp, flip_vertically, pad, offset, hsz;
+   int psize=0,i,j,width;
+   unsigned int mr=0,mg=0,mb=0,ma=0;
+
+   /* Corrupt BMP? */
+   if (rbmp_get8(s) != 'B' || rbmp_get8(s) != 'M')
+      return false;
+
+   /* discard filesize */
+   rbmp_get16le(s);
+   rbmp_get16le(s);
+   /* discard reserved */
+   rbmp_get16le(s);
+   rbmp_get16le(s);
+
+   offset = (uint32_t)RBMP_GET32LE(s);
+   hsz    = (uint32_t)RBMP_GET32LE(s);
+
+   /* BMP type not supported? */
+   if (hsz != 12 && hsz != 40 && hsz != 56 && hsz != 108 && hsz != 124)
+      return false;
+
+   if (hsz == 12)
+   {
+      s->img_x = rbmp_get16le(s);
+      s->img_y = rbmp_get16le(s);
+   }
+   else
+   {
+      s->img_x = (uint32_t)RBMP_GET32LE(s);
+      s->img_y = (uint32_t)RBMP_GET32LE(s);
+   }
+
+   /* Bad BMP? */
+   if (rbmp_get16le(s) != 1)
+      return false;
+
+   bpp = rbmp_get16le(s);
+
+   /* BMP 1-bit type not supported? */
+   if (bpp == 1)
+      return false;
+
+   /* img_y can legitimately be a negative int (top-down BMP).
+    * Pre-patch the code did abs((int)s->img_y) -- if the uint32
+    * happened to be 0x80000000, the cast to int is INT_MIN and
+    * abs(INT_MIN) is undefined behaviour.  Detect that case and
+    * treat as bottom-up zero-height (rejected by the overflow
+    * guard below). */
+   if (s->img_y == 0x80000000u)
+      return false;
+   flip_vertically = ((int) s->img_y) > 0;
+   s->img_y        = (uint32_t)abs((int) s->img_y);
+
+   if (hsz == 12)
+   {
+      if (bpp < 24)
+         psize = (offset - 14 - 24) / 3;
+   }
+   else
+   {
+      int compress = (uint32_t)RBMP_GET32LE(s);
+
+      /* RLE (1, 2) and embedded JPEG/PNG (4, 5) are not decoded. */
+      if (compress == 1 || compress == 2 || compress == 4 || compress == 5)
+         return false;
+
+      /* discard sizeof */
+      rbmp_get16le(s);
+      rbmp_get16le(s);
+      /* discard hres */
+      rbmp_get16le(s);
+      rbmp_get16le(s);
+      /* discard vres */
+      rbmp_get16le(s);
+      rbmp_get16le(s);
+      /* discard colors used */
+      rbmp_get16le(s);
+      rbmp_get16le(s);
+      /* discard max important */
+      rbmp_get16le(s);
+      rbmp_get16le(s);
+
+      if (hsz == 40 || hsz == 56)
+      {
+         /* BITMAPV3INFOHEADER (Photoshop's 565/4444 writer) carries
+          * the R/G/B/A masks inside the header, so nothing follows it
+          * before the pixels.  Only BITMAPINFOHEADER puts the three
+          * BI_BITFIELDS masks after the header. */
+         if (hsz == 56)
+         {
+            mr = (uint32_t)RBMP_GET32LE(s);
+            mg = (uint32_t)RBMP_GET32LE(s);
+            mb = (uint32_t)RBMP_GET32LE(s);
+            ma = (uint32_t)RBMP_GET32LE(s);
+         }
+         if (bpp == 16 || bpp == 32)
+         {
+            switch (compress)
+            {
+               case 0:
+                  rbmp_default_masks(bpp, &mr, &mg, &mb, &ma);
+                  break;
+               case 3:
+                  if (hsz == 40)
+                  {
+                     mr = (uint32_t)RBMP_GET32LE(s);
+                     mg = (uint32_t)RBMP_GET32LE(s);
+                     mb = (uint32_t)RBMP_GET32LE(s);
+                  }
+                  /* not documented, but generated by
+                   * Photoshop and handled by MS Paint */
+                  /* Bad BMP ?*/
+                  if (mr == mg && mg == mb)
+                     return false;
+                  break;
+               default:
+                  /* Bad BMP? */
+                  return false;
+            }
+         }
+      }
+      else
+      {
+         mr = (uint32_t)RBMP_GET32LE(s);
+         mg = (uint32_t)RBMP_GET32LE(s);
+         mb = (uint32_t)RBMP_GET32LE(s);
+         ma = (uint32_t)RBMP_GET32LE(s);
+         /* Discard color space */
+         rbmp_get16le(s);
+         rbmp_get16le(s);
+         for (i = 0; i < 12; ++i)
+         {
+            /* Discard color space parameters */
+            rbmp_get16le(s);
+            rbmp_get16le(s);
+         }
+         if (hsz == 124)
+         {
+            /* Discard rendering intent */
+            rbmp_get16le(s);
+            rbmp_get16le(s);
+            /* Discard offset of profile data */
+            rbmp_get16le(s);
+            rbmp_get16le(s);
+            /* Discard size of profile data */
+            rbmp_get16le(s);
+            rbmp_get16le(s);
+            /* Discard reserved */
+            rbmp_get16le(s);
+            rbmp_get16le(s);
+         }
+         /* The V4/V5 mask fields only mean something for BI_BITFIELDS;
+          * BI_RGB writers (GIMP, ImageMagick) leave them zero, which
+          * read as masks rejected every 16/32bpp file. */
+         if (compress == 0 && (bpp == 16 || bpp == 32))
+            rbmp_default_masks(bpp, &mr, &mg, &mb, &ma);
+      }
+      if (bpp < 16)
+         psize = (offset - 14 - hsz) >> 2;
+   }
+
+   /* Always output as uint32 (4 bytes per pixel).
+    *
+    * Pre-patch this multiplied two uint32_t dimensions at uint32_t
+    * width, so img_x * img_y silently wrapped on 32-bit -- e.g.
+    * 0x10001 * 0x10000 = 0x100010000 wraps to 0x10000, and the
+    * subsequent malloc returned a 256 KiB buffer that the pixel
+    * decode loop wrote off the end of (4 GiB+ of writes).
+    *
+    * BMP dimensions come from 32-bit header fields, so unlike TGA's
+    * 16-bit ones the product can overflow even a 64-bit size_t
+    * (0xFFFFFFFF squared, times four, is ~64 EiB).  The
+    * multiplication therefore has to be checked rather than merely
+    * widened - but the check should bound what is *addressable*, not
+    * what someone guessed a realistic asset looks like.  A fixed
+    * 0x4000 ceiling refused large scans and renders outright, leaving
+    * no thumbnail at all, and "far beyond any realistic libretro
+    * asset" is not a safe assumption to make on a user's behalf.
+    *
+    * Divide instead of multiply so nothing can wrap: if the pixel
+    * count exceeds SIZE_MAX/4 the RGBA buffer is unrepresentable on
+    * this host and the file is refused; otherwise let the allocation
+    * decide, and a request the host cannot satisfy fails at malloc,
+    * which is handled below.  On a 32-bit host that division-based
+    * ceiling is itself the old wrap guard, now exact rather than
+    * approximate. */
+   if (s->img_x == 0 || s->img_y == 0)
+      return false;
+   {
+      size_t max_px = (size_t)-1 / sizeof(uint32_t);
+      if ((size_t)s->img_x > max_px / (size_t)s->img_y)
+         return false;
+   }
+
+   /* The dimensions are representable, but that alone does not make
+    * them real: they are attacker-controlled header fields, and letting
+    * the allocation decide only works where an over-large request
+    * actually fails.  Under Linux overcommit it does not - a 128-byte
+    * file declaring 0x10001 x 0x10000 gets a 16 GiB mapping and the
+    * decoder then faults it all in, one zero-filled row at a time, for
+    * an out-of-memory kill or a very long stall from a trivially small
+    * input.
+    *
+    * A declared image cannot need more pixel data than the file has
+    * left to give, so require the input to hold what it claims: one
+    * padded row stride per row, from the pixel-data offset onwards.
+    * That is a property of the file rather than a guess about what a
+    * realistic asset looks like, so it refuses nothing a real decode
+    * would have produced - a genuinely large BMP carries genuinely
+    * large pixel data and still loads.  Rows are computed in size_t
+    * from values already bounded above, so nothing here can wrap. */
+   {
+      /* The whole file, not the resident frontier: this rejects a
+       * header whose stated geometry cannot fit the data that exists,
+       * which is a property of the file.  Measuring it against a
+       * partially filled buffer would reject every prefix of a
+       * perfectly good image. */
+      size_t total     = (size_t)((bmp->avail_set ? bmp->true_end
+                                                  : s->img_buffer_end)
+                        - s->img_buffer_original);
+      size_t data_off  = (offset > 0) ? (size_t)offset : 0;
+      size_t row_bits  = (size_t)s->img_x * (size_t)((bpp > 0) ? bpp : 1);
+      size_t row_bytes = ((row_bits + 31) / 32) * 4; /* 4-byte aligned rows */
+
+      if (data_off >= total)
+         return false;
+      if (row_bytes > (total - data_off) / (size_t)s->img_y)
+         return false;
+   }
+
+   /* rbmp_set_rows: the rows go to the caller rather than an image,
+    * unless the caller declines the size.  A 32-bit image with an
+    * 8-bit alpha is forced opaque when every alpha is 0 (the fixup
+    * below), which only the whole file can tell: with the whole file
+    * here its alpha bytes are read now, and the rows made opaque or
+    * not from the first; with only a prefix here, begin waits for the
+    * rest (nothing is taken before this point, so it starts again),
+    * the caller not yet asked anything. */
+   bmp->rows_opaque = false;
+   if (bmp->rows)
+   {
+      bool fixup = bpp == 32 && ma == 0xffu << 24;
+      if (fixup && s->img_buffer_end < bmp->true_end)
+      {
+         bmp->rows_wait = true;
+         return false;
+      }
+      if (     bmp->rows->size
+            && !bmp->rows->size(bmp->rows->user, s->img_x, s->img_y))
+         bmp->rows = NULL;
+      else
+      {
+         if (fixup)
+         {
+            /* Past the file's end the pixels decode as 0, as here */
+            const unsigned char *p   = s->img_buffer_original
+                                     + ((offset > 0) ? offset : 0);
+            const unsigned char *end = s->img_buffer_end;
+            unsigned char        any = 0;
+            if ((size_t)(end - p) / 4 > (size_t)s->img_x * s->img_y)
+               end = p + (size_t)s->img_x * s->img_y * 4;
+            for (p += 3; p < end; p += 4)
+               any |= *p;
+            bmp->rows_opaque = !any;
+         }
+         if (bmp->rows_row_w < s->img_x)
+         {
+            uint32_t *row = (uint32_t*)malloc(
+                  (size_t)s->img_x * sizeof(uint32_t));
+            if (!row)
+               return false;
+            free(bmp->rows_row);
+            bmp->rows_row   = row;
+            bmp->rows_row_w = s->img_x;
+         }
+      }
+   }
+
+   if (!bmp->rows)
+   {
+      output = (uint32_t*)malloc(
+            (size_t)s->img_x * (size_t)s->img_y * sizeof(uint32_t));
+      if (!output)
+         return false;
+      bmp->output_image = output;
+   }
+
+   bmp->flip_vertically = flip_vertically;
+   bmp->bpp             = bpp;
+   bmp->swap_rb         = supports_rgba ? 1 : 0;
+   bmp->mr              = mr;
+   bmp->mg              = mg;
+   bmp->mb              = mb;
+   bmp->ma              = ma;
+   bmp->all_a           = 0;
+   bmp->row             = 0;
+   bmp->fixup_k         = 0;
+
+   if (bpp < 16)
+   {
+      /* Palette mode: pre-convert palette to uint32 in target byte order */
+      uint32_t *pal32 = bmp->pal32;
+
+      if (psize == 0 || psize > 256)
+      {
+         return false;
+      }
+
+      for (i = 0; i < psize; ++i)
+      {
+         unsigned char b = rbmp_get8(s);
+         unsigned char g = rbmp_get8(s);
+         unsigned char r = rbmp_get8(s);
+         if (hsz != 12)
+            rbmp_get8(s);
+         if (supports_rgba)
+            pal32[i] = 0xFF000000u | ((uint32_t)b << 16) | ((uint32_t)g << 8) | r;
+         else
+            pal32[i] = 0xFF000000u | ((uint32_t)r << 16) | ((uint32_t)g << 8) | b;
+      }
+
+      rbmp_skip(s, offset - 14 - hsz - psize * (hsz == 12 ? 3 : 4));
+      if (bpp == 4)
+         width = (s->img_x + 1) >> 1;
+      else if (bpp == 8)
+         width = s->img_x;
+      else
+      {
+         return false;
+      }
+
+      pad = (-width)&3;
+
+      bmp->width = width;
+      bmp->pad   = pad;
+      bmp->phase = RBMP_PHASE_PAL;
+      (void)i;
+      (void)j;
+      return true;
+   }
+
+   {
+      int rshift = 0, gshift = 0, bshift = 0, ashift = 0;
+      int rcount = 0, gcount = 0, bcount = 0, acount = 0;
+      int easy   = 0;
+      /* OR of every alpha value read; BI_RGB 32bpp files routinely leave
+       * the 4th byte 0, which would decode fully transparent - if the
+       * whole image had alpha 0, force it opaque afterwards (mirrors
+       * stb_image's all_a fixup). */
+
+      rbmp_skip(s, offset - (int)(s->img_buffer - s->img_buffer_original));
+
+      if (bpp == 24)
+         width = 3 * s->img_x;
+      else if (bpp == 16)
+         width = 2 * s->img_x;
+      else /* bpp = 32 and pad = 0 */
+         width = 0;
+
+      pad = (-width) & 3;
+
+      switch (bpp)
+      {
+         case 24:
+            easy = 1;
+            break;
+         case 32:
+            if (mb == 0xff && mg == 0xff00 && mr == 0x00ff0000 && ma == 0xff000000)
+               easy = 2;
+            break;
+         default:
+            break;
+      }
+
+      if (!easy)
+      {
+         /* Corrupt BMP? */
+         if (!mr || !mg || !mb)
+         {
+            return false;
+         }
+
+         rshift = rbmp_high_bit(mr)-7;
+         rcount = rbmp_bitcount(mr);
+         gshift = rbmp_high_bit(mg)-7;
+         gcount = rbmp_bitcount(mg);
+         bshift = rbmp_high_bit(mb)-7;
+         bcount = rbmp_bitcount(mb);
+         ashift = rbmp_high_bit(ma)-7;
+         acount = rbmp_bitcount(ma);
+
+         bmp->use_lut =
+               rbmp_build_lut(bmp->lut[0], &bmp->lut_lo[0], &bmp->lut_im[0],
+                  mr, rshift, rcount)
+            && rbmp_build_lut(bmp->lut[1], &bmp->lut_lo[1], &bmp->lut_im[1],
+                  mg, gshift, gcount)
+            && rbmp_build_lut(bmp->lut[2], &bmp->lut_lo[2], &bmp->lut_im[2],
+                  mb, bshift, bcount)
+            && (!ma || rbmp_build_lut(bmp->lut[3], &bmp->lut_lo[3],
+                  &bmp->lut_im[3], ma, ashift, acount));
+      }
+      else
+         bmp->use_lut = 0;
+
+      bmp->width  = width;
+      bmp->pad    = pad;
+      bmp->easy   = easy;
+      bmp->rshift = rshift; bmp->rcount = rcount;
+      bmp->gshift = gshift; bmp->gcount = gcount;
+      bmp->bshift = bshift; bmp->bcount = bcount;
+      bmp->ashift = ashift; bmp->acount = acount;
+      (void)i;
+      (void)j;
+   }
+   bmp->phase = RBMP_PHASE_RAW;
+   return true;
+}
+
+/* A row made for rbmp_set_rows's caller: opaque if the whole image is
+ * to be, in byte order, and told */
+static void rbmp_row_out(rbmp_t *bmp, int y, uint32_t *row)
+{
+   size_t n = bmp->s.img_x, x;
+   if (bmp->rows_opaque)
+      for (x = 0; x < n; x++)
+         row[x] |= 0xFF000000u;
+#ifdef MSB_FIRST
+   for (x = 0; x < n; x++)
+   {
+      uint32_t v = row[x];
+      row[x] = (v >> 24) | ((v >> 8) & 0xFF00u)
+             | ((v << 8) & 0xFF0000u) | (v << 24);
+   }
+#endif
+   (void)x;
+   if (bmp->rows->done)
+      bmp->rows->done(bmp->rows->user, (unsigned)y, (const uint8_t*)row);
+}
+
+/* Palette modes (bpp < 16): whole rows. */
+/* Bytes one source row occupies, padding included.  bmp->width is
+ * already the packed row size for the paletted and 16/24bpp cases and
+ * zero for 32bpp, where the row is four bytes per pixel with no pad. */
+static ptrdiff_t rbmp_row_bytes(rbmp_t *bmp)
+{
+   if (bmp->width > 0)
+      return (ptrdiff_t)bmp->width + bmp->pad;
+   return (ptrdiff_t)bmp->s.img_x * 4;
+}
+
+static void rbmp_pal_rows(rbmp_t *bmp, int nrows)
+{
+   /* Cursor copied to a local rather than used in place: with 's'
+    * pointing into the handle the compiler cannot prove a store through
+    * 'output' misses the handle's own fields, and reloads it per pixel.
+    * Only the fields this decoder uses are copied. */
+   rbmp_context ctx;
+   rbmp_context *s      = &ctx;
+   uint32_t *output     = bmp->output_image;
+   uint32_t *pal32      = bmp->pal32;
+   int flip_vertically  = bmp->flip_vertically;
+   int bpp              = bmp->bpp;
+   int pad              = bmp->pad;
+   int j                = bmp->row;
+   int last             = j + nrows;
+   ptrdiff_t row_bytes  = rbmp_row_bytes(bmp);
+   int i;
+
+   ctx.img_buffer          = bmp->s.img_buffer;
+   ctx.img_buffer_end      = bmp->s.img_buffer_end;
+   ctx.img_buffer_original = bmp->s.img_buffer_original;
+   ctx.img_x               = bmp->s.img_x;
+   ctx.img_y               = bmp->s.img_y;
+
+   if (last > (int)ctx.img_y)
+      last = (int)ctx.img_y;
+
+   for (; j < last; ++j)
+   {
+         int dst_row;
+         uint32_t *dst;
+         int col;
+
+         /* Stop at the resident frontier rather than decoding the
+          * zeros rbmp_get8 returns past it: for a paletted image zero
+          * is a valid index and for a truecolour one a valid pixel,
+          * so the wall has to be tested, not detected afterwards. */
+         if (     bmp->avail_set
+               && s->img_buffer_end < bmp->true_end
+               && s->img_buffer_end - s->img_buffer < row_bytes)
+            break;
+
+         /* Use size_t for the row-stride offset.  dst_row *
+          * s->img_x in signed-int could overflow for a legitimate
+          * 2 GiB BMP (e.g. 46341 x 46341).  Post-patch the
+          * pointer math matches the size_t-based allocation. */
+         dst_row = flip_vertically ? (int)(s->img_y - 1 - j) : j;
+         dst     = bmp->rows ? bmp->rows_row
+                 : output + (size_t)dst_row * (size_t)s->img_x;
+         col     = 0;
+
+         /* Whole row resident (always, outside a truncated or
+          * malformed file): read it straight from the source with one
+          * bounds test per row instead of one per byte. */
+         if (s->img_buffer_end - s->img_buffer >= row_bytes)
+         {
+            const unsigned char *p = s->img_buffer;
+            int n                  = (int)s->img_x;
+            if (bpp == 8)
+               for (i = 0; i < n; ++i)
+                  dst[i] = pal32[p[i]];
+            else
+            {
+               for (i = 0; i + 1 < n; i += 2, ++p)
+               {
+                  dst[i]     = pal32[*p >> 4];
+                  dst[i + 1] = pal32[*p & 15];
+               }
+               if (i < n)
+                  dst[i] = pal32[*p >> 4];
+            }
+            s->img_buffer += row_bytes;
+            goto row_done;
+         }
+
+         for (i = 0; i < (int)s->img_x; i += 2)
+         {
+            int v  = rbmp_get8(s);
+            int v2 = 0;
+            if (bpp == 4)
+            {
+               v2  = v & 15;
+               v >>= 4;
+            }
+            dst[col++] = pal32[v];
+
+            if (i + 1 == (int)s->img_x)
+               break;
+
+            v = (bpp == 8) ? rbmp_get8(s) : v2;
+            dst[col++] = pal32[v];
+         }
+         rbmp_skip(s, pad);
+row_done:
+         /* rbmp_set_rows: the row to its caller */
+         if (bmp->rows)
+            rbmp_row_out(bmp, dst_row, dst);
+   }
+
+   bmp->row              = j;
+   bmp->s.img_buffer     = ctx.img_buffer;
+}
+
+/* Direct and bitmask modes (bpp >= 16): whole rows. */
+static void rbmp_raw_rows(rbmp_t *bmp, int nrows)
+{
+   /* Cursor copied to a local rather than used in place: with 's'
+    * pointing into the handle the compiler cannot prove a store through
+    * 'output' misses the handle's own fields, and reloads it per pixel.
+    * Only the fields this decoder uses are copied. */
+   rbmp_context ctx;
+   rbmp_context *s      = &ctx;
+   uint32_t *output     = bmp->output_image;
+   bool supports_rgba   = bmp->swap_rb ? true : false;
+   int flip_vertically  = bmp->flip_vertically;
+   int bpp              = bmp->bpp;
+   int pad              = bmp->pad;
+   int easy             = bmp->easy;
+   unsigned int mr      = bmp->mr, mg = bmp->mg;
+   unsigned int mb      = bmp->mb, ma = bmp->ma;
+   int rshift           = bmp->rshift, rcount = bmp->rcount;
+   int gshift           = bmp->gshift, gcount = bmp->gcount;
+   int bshift           = bmp->bshift, bcount = bmp->bcount;
+   int ashift           = bmp->ashift, acount = bmp->acount;
+   unsigned char all_a  = bmp->all_a;
+   int j                = bmp->row;
+   int last             = j + nrows;
+   ptrdiff_t row_bytes  = rbmp_row_bytes(bmp);
+   int i;
+
+   ctx.img_buffer          = bmp->s.img_buffer;
+   ctx.img_buffer_end      = bmp->s.img_buffer_end;
+   ctx.img_buffer_original = bmp->s.img_buffer_original;
+   ctx.img_x               = bmp->s.img_x;
+   ctx.img_y               = bmp->s.img_y;
+
+   if (last > (int)ctx.img_y)
+      last = (int)ctx.img_y;
+
+   for (; j < last; ++j)
+   {
+         int dst_row;
+         uint32_t *dst;
+
+         /* Stop at the resident frontier rather than decoding the
+          * zeros rbmp_get8 returns past it: for a paletted image zero
+          * is a valid index and for a truecolour one a valid pixel,
+          * so the wall has to be tested, not detected afterwards. */
+         if (     bmp->avail_set
+               && s->img_buffer_end < bmp->true_end
+               && s->img_buffer_end - s->img_buffer < row_bytes)
+            break;
+
+         dst_row = flip_vertically ? (int)(s->img_y - 1 - j) : j;
+         /* size_t, as in the palette path: dst_row * img_x in 32 bits
+          * wraps past 4 Gi pixels, which a 64-bit host can allocate. */
+         dst     = bmp->rows ? bmp->rows_row
+                 : output + (size_t)dst_row * (size_t)s->img_x;
+
+         /* Whole row resident (always, outside a truncated or
+          * malformed file): read it straight from the source with one
+          * bounds test per row instead of one per byte.  The per-byte
+          * reader below stays for a short final row, where it yields
+          * zeros past the end as before. */
+         if (s->img_buffer_end - s->img_buffer >= row_bytes)
+         {
+            const unsigned char *p = s->img_buffer;
+            int n                  = (int)s->img_x;
+
+            if (easy == 2 && !supports_rgba)
+            {
+               /* BMP bytes [B,G,R,A] are uint32 ARGB on LE: a straight
+                * copy into the surface.  The alpha scan only matters
+                * while every alpha seen so far is 0; the first row with
+                * real alpha ends it for the rest of the image. */
+               memcpy(dst, p, (size_t)n * 4);
+               if (!all_a)
+                  for (i = 0; i < n; ++i)
+                     all_a |= p[4 * i + 3];
+            }
+            else if (easy == 2)
+            {
+               for (i = 0; i < n; ++i, p += 4)
+               {
+                  all_a |= p[3];
+                  dst[i] = ((uint32_t)p[3] << 24) | ((uint32_t)p[0] << 16)
+                         | ((uint32_t)p[1] << 8)  |  (uint32_t)p[2];
+               }
+            }
+            else if (easy)
+            {
+               if (!supports_rgba)
+                  for (i = 0; i < n; ++i, p += 3)
+                     dst[i] = 0xFF000000u      | ((uint32_t)p[2] << 16)
+                            | ((uint32_t)p[1] << 8) |  (uint32_t)p[0];
+               else
+                  for (i = 0; i < n; ++i, p += 3)
+                     dst[i] = 0xFF000000u      | ((uint32_t)p[0] << 16)
+                            | ((uint32_t)p[1] << 8) |  (uint32_t)p[2];
+            }
+            else if (bmp->use_lut)
+            {
+               const unsigned char *lr = bmp->lut[0], *lg = bmp->lut[1];
+               const unsigned char *lb = bmp->lut[2], *la = bmp->lut[3];
+               unsigned rl = bmp->lut_lo[0], ri = bmp->lut_im[0];
+               unsigned gl = bmp->lut_lo[1], gi = bmp->lut_im[1];
+               unsigned bl = bmp->lut_lo[2], bi = bmp->lut_im[2];
+               unsigned al = bmp->lut_lo[3], ai = bmp->lut_im[3];
+               int step    = (bpp == 16) ? 2 : 4;
+               for (i = 0; i < n; ++i, p += step)
+               {
+                  uint32_t v = (uint32_t)p[0] | ((uint32_t)p[1] << 8);
+                  uint32_t r, g, b, a;
+                  if (step == 4)
+                     v |= ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+                  r = lr[(v >> rl) & ri];
+                  g = lg[(v >> gl) & gi];
+                  b = lb[(v >> bl) & bi];
+                  a = ma ? la[(v >> al) & ai] : 255;
+                  all_a |= (unsigned char)a;
+                  dst[i] = supports_rgba
+                     ? (a << 24) | (b << 16) | (g << 8) | r
+                     : (a << 24) | (r << 16) | (g << 8) | b;
+               }
+            }
+            else
+            {
+               for (i = 0; i < n; ++i)
+               {
+                  unsigned char r, g, b, a;
+                  uint32_t v;
+                  if (bpp == 16)
+                  {
+                     v  = (uint32_t)p[0] | ((uint32_t)p[1] << 8);
+                     p += 2;
+                  }
+                  else
+                  {
+                     v  =  (uint32_t)p[0]        | ((uint32_t)p[1] << 8)
+                        | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+                     p += 4;
+                  }
+                  r = RBMP_BYTECAST(rbmp_shiftsigned(v & mr, rshift, rcount));
+                  g = RBMP_BYTECAST(rbmp_shiftsigned(v & mg, gshift, gcount));
+                  b = RBMP_BYTECAST(rbmp_shiftsigned(v & mb, bshift, bcount));
+                  a = ma ? RBMP_BYTECAST(rbmp_shiftsigned(v & ma, ashift, acount)) : 255;
+                  all_a |= a;
+
+                  if (supports_rgba)
+                     dst[i] = ((uint32_t)a << 24) | ((uint32_t)b << 16)
+                            | ((uint32_t)g << 8)  | (uint32_t)r;
+                  else
+                     dst[i] = ((uint32_t)a << 24) | ((uint32_t)r << 16)
+                            | ((uint32_t)g << 8)  | (uint32_t)b;
+               }
+            }
+            s->img_buffer += row_bytes;
+            goto row_done;
+         }
+
+         if (easy)
+         {
+            if (easy == 2)
+            {
+               /* 32bpp BGRA, short row: per byte, zeros past the end */
+               if (!supports_rgba)
+               {
+                  for (i = 0; i < (int)s->img_x; ++i)
+                  {
+                     unsigned char b = rbmp_get8(s);
+                     unsigned char g = rbmp_get8(s);
+                     unsigned char r = rbmp_get8(s);
+                     unsigned char a = rbmp_get8(s);
+                     all_a |= a;
+                     dst[i] = ((uint32_t)a << 24) | ((uint32_t)r << 16)
+                            | ((uint32_t)g << 8)  | (uint32_t)b;
+                  }
+               }
+               else
+               {
+                  /* Need ABGR — swap R and B during read */
+                  for (i = 0; i < (int)s->img_x; ++i)
+                  {
+                     unsigned char b = rbmp_get8(s);
+                     unsigned char g = rbmp_get8(s);
+                     unsigned char r = rbmp_get8(s);
+                     unsigned char a = rbmp_get8(s);
+                     all_a |= a;
+                     dst[i] = ((uint32_t)a << 24) | ((uint32_t)b << 16)
+                            | ((uint32_t)g << 8)  | (uint32_t)r;
+                  }
+               }
+            }
+            else
+            {
+               /* 24bpp BGR */
+               if (!supports_rgba)
+               {
+                  /* Need ARGB */
+                  for (i = 0; i < (int)s->img_x; ++i)
+                  {
+                     unsigned char b = rbmp_get8(s);
+                     unsigned char g = rbmp_get8(s);
+                     unsigned char r = rbmp_get8(s);
+                     dst[i] = 0xFF000000u | ((uint32_t)r << 16)
+                            | ((uint32_t)g << 8)  | (uint32_t)b;
+                  }
+               }
+               else
+               {
+                  /* Need ABGR */
+                  for (i = 0; i < (int)s->img_x; ++i)
+                  {
+                     unsigned char b = rbmp_get8(s);
+                     unsigned char g = rbmp_get8(s);
+                     unsigned char r = rbmp_get8(s);
+                     dst[i] = 0xFF000000u | ((uint32_t)b << 16)
+                            | ((uint32_t)g << 8)  | (uint32_t)r;
+                  }
+               }
+            }
+         }
+         else
+         {
+            /* Bitmask mode (16bpp or non-standard 32bpp) */
+            for (i = 0; i < (int)s->img_x; ++i)
+            {
+               unsigned char r, g, b, a;
+               uint32_t v = (bpp == 16)
+                  ? (uint32_t)rbmp_get16le(s)
+                  : (uint32_t)RBMP_GET32LE(s);
+               r = RBMP_BYTECAST(rbmp_shiftsigned(v & mr, rshift, rcount));
+               g = RBMP_BYTECAST(rbmp_shiftsigned(v & mg, gshift, gcount));
+               b = RBMP_BYTECAST(rbmp_shiftsigned(v & mb, bshift, bcount));
+               a = ma ? RBMP_BYTECAST(rbmp_shiftsigned(v & ma, ashift, acount)) : 255;
+               all_a |= a;
+
+               if (supports_rgba)
+                  dst[i] = ((uint32_t)a << 24) | ((uint32_t)b << 16)
+                         | ((uint32_t)g << 8)  | (uint32_t)r;
+               else
+                  dst[i] = ((uint32_t)a << 24) | ((uint32_t)r << 16)
+                         | ((uint32_t)g << 8)  | (uint32_t)b;
+            }
+         }
+         rbmp_skip(s, pad);
+row_done:
+         /* rbmp_set_rows: the row to its caller */
+         if (bmp->rows)
+            rbmp_row_out(bmp, dst_row, dst);
+   }
+
+   bmp->row          = j;
+   bmp->all_a        = all_a;
+   bmp->s.img_buffer = ctx.img_buffer;
+}
+
+/* Whole image decoded with alpha 0 (typical BI_RGB 32bpp with a zeroed
+ * pad byte): force opaque, like stb_image.  Sliced like the rows, since
+ * on a large surface the sweep alone is milliseconds. */
+static void rbmp_fixup_pixels(rbmp_t *bmp, size_t npix)
+{
+   uint32_t *output = bmp->output_image;
+   size_t n         = (size_t)bmp->s.img_x * (size_t)bmp->s.img_y;
+   size_t k         = bmp->fixup_k;
+   size_t last      = k + npix;
+
+   if (last > n)
+      last = n;
+   for (; k < last; ++k)
+      output[k] |= 0xFF000000u;
+   bmp->fixup_k = k;
+}
+
+static bool rbmp_needs_fixup(const rbmp_t *bmp)
+{
+   return (bmp->easy == 2
+        || (bmp->bpp == 32 && bmp->ma == 0xffu << 24))
+        && bmp->all_a == 0;
+}
+
+/* Abandon an in-flight decode.  The END path clears output_image
+ * first, transferring ownership, so this only frees what nobody
+ * received. */
+static void rbmp_proc_reset(rbmp_t *rbmp)
+{
+   /* Unconditional: rbmp_begin() allocates output_image before it
+    * sets a phase, and returns false between the two for a palette
+    * header claiming a bpp other than 4 or 8.  Gating the free on
+    * phase != IDLE therefore leaked the surface for any such image,
+    * and free(NULL) is a no-op so the guard bought nothing. */
+   free(rbmp->output_image);
+   rbmp->output_image = NULL;
+   rbmp->phase        = RBMP_PHASE_IDLE;
+   rbmp->rows         = NULL;
+}
+
+/* A slice that produced no rows while the file still has bytes to
+ * come is waiting, not finished.  Progress rather than cursor
+ * position is the test: the row loops stop on whole rows, so a stall
+ * usually leaves part of a row's worth of bytes unread below the
+ * wall. */
+static bool rbmp_stalled(rbmp_t *bmp, int before_row, size_t before_fixup)
+{
+   if (     !bmp->avail_set
+         ||  bmp->s.img_buffer_end >= bmp->true_end
+         ||  bmp->row     != before_row
+         ||  bmp->fixup_k != before_fixup)
+   {
+      bmp->need_more = false;
+      return false;
+   }
+   bmp->need_more = true;
+   return true;
+}
+
+bool rbmp_header_ready(const uint8_t *data, size_t len)
+{
+   size_t off;
+   if (!data || len < 14)
+      return false;
+   if (data[0] != 'B' || data[1] != 'M')
+      return false;
+   /* bfOffBits: where the pixel data starts, and everything begin()
+    * reads - the DIB header, any bitfield masks, the palette - lies
+    * below it.  Once that much is resident the decode can start. */
+   off = (size_t)data[10] | ((size_t)data[11] << 8)
+       | ((size_t)data[12] << 16) | ((size_t)data[13] << 24);
+   if (off < 14)
+      return false;
+   return len >= off;
+}
+
+void rbmp_set_avail(rbmp_t *rbmp, size_t avail)
+{
+   if (!rbmp)
+      return;
+   rbmp->avail_set = true;
+   /* Only ever forward.  The request is recorded rather than turned
+    * into a pointer here: a caller may raise the frontier before the
+    * first process() call, when the buffer length - and so the end it
+    * has to be clamped against - is not yet known.  task_image does
+    * exactly that, with (size_t)-1, the moment a small file finishes
+    * reading before any decode has run; computing buff_data + that
+    * wraps the pointer and every later comparison against it is
+    * nonsense. */
+   if (avail > rbmp->avail_req)
+      rbmp->avail_req = avail;
+   if (rbmp->true_end && rbmp->buff_data)
+   {
+      unsigned char *wall = (rbmp->avail_req
+            > (size_t)(rbmp->true_end - rbmp->buff_data))
+                          ? rbmp->true_end
+                          : rbmp->buff_data + rbmp->avail_req;
+      if (wall > rbmp->s.img_buffer_end)
+         rbmp->s.img_buffer_end = wall;
+   }
+}
+
+bool rbmp_need_more(rbmp_t *rbmp)
+{
+   return rbmp && rbmp->need_more;
+}
+
+int rbmp_process_image(rbmp_t *rbmp, void **buf_data,
+      size_t size, unsigned *width, unsigned *height,
+      bool supports_rgba)
+{
+   int rows;
+
+   if (!rbmp || !buf_data)
+      return IMAGE_PROCESS_ERROR;
+
+   if (rbmp->phase == RBMP_PHASE_IDLE)
+   {
+      *buf_data = NULL;
+      /* Reject sizes that don't fit in int before casting: the
+       * truncated value would propagate to img_buffer_end and produce
+       * pointer arithmetic outside the source object. */
+      if (size > (size_t)INT_MAX)
+         return IMAGE_PROCESS_ERROR;
+      if (!rbmp->buff_data)
+         return IMAGE_PROCESS_ERROR;
+
+      rbmp->s.img_buffer          = rbmp->buff_data;
+      rbmp->s.img_buffer_original = rbmp->buff_data;
+      rbmp->true_end              = rbmp->buff_data + (int)size;
+      if (!rbmp->avail_set)
+         rbmp->s.img_buffer_end   = rbmp->true_end;
+      else
+         /* Now the length is known, resolve the recorded frontier. */
+         rbmp->s.img_buffer_end   = (rbmp->avail_req >= size)
+                                  ? rbmp->true_end
+                                  : rbmp->buff_data + rbmp->avail_req;
+
+      /* rbmp_begin walks the file header, the DIB header (whose size
+       * the file states), any bitfield masks and the whole palette,
+       * then skips to the pixel offset - all of which the header
+       * itself locates.  Rather than bound each of those reads, wait
+       * until the pixel data starts: bfOffBits at byte 10 is exactly
+       * that point, and it is the smallest prefix from which begin
+       * can run to completion.  A file too short to hold its own
+       * stated offset is malformed and falls through to begin, which
+       * rejects it as it always did. */
+      if (rbmp->avail_set)
+      {
+         ptrdiff_t have = rbmp->s.img_buffer_end - rbmp->buff_data;
+         if (have < 14)
+         {
+            rbmp->need_more = true;
+            return IMAGE_PROCESS_WAIT;
+         }
+         {
+            const unsigned char *p = rbmp->buff_data;
+            ptrdiff_t need = (ptrdiff_t)((uint32_t)p[10]
+                  | ((uint32_t)p[11] << 8)
+                  | ((uint32_t)p[12] << 16)
+                  | ((uint32_t)p[13] << 24));
+            if (have < need && need <= (ptrdiff_t)size)
+            {
+               rbmp->need_more = true;
+               return IMAGE_PROCESS_WAIT;
+            }
+         }
+      }
+
+      rbmp->rows_wait = false;
+      if (!rbmp_begin(rbmp, supports_rgba))
+      {
+         if (rbmp->rows_wait)
+         {
+            /* Back to the start, for when the whole file is here */
+            rbmp->need_more = true;
+            return IMAGE_PROCESS_WAIT;
+         }
+         rbmp_proc_reset(rbmp);
+         return IMAGE_PROCESS_ERROR;
+      }
+      *width  = rbmp->s.img_x;
+      *height = rbmp->s.img_y;
+      return IMAGE_PROCESS_NEXT;
+   }
+
+   *width  = rbmp->s.img_x;
+   *height = rbmp->s.img_y;
+
+   rows = (rbmp->s.img_x > 0)
+        ? (int)(RBMP_TEXELS_PER_CALL / rbmp->s.img_x) : (int)rbmp->s.img_y;
+   if (rows < 1)
+      rows = 1;
+
+   if (rbmp->phase == RBMP_PHASE_PAL)
+   {
+      int before = rbmp->row;
+      rbmp_pal_rows(rbmp, rows);
+      if (rbmp_stalled(rbmp, before, rbmp->fixup_k))
+         return IMAGE_PROCESS_WAIT;
+      if (rbmp->row < (int)rbmp->s.img_y)
+         return IMAGE_PROCESS_NEXT;
+   }
+   else if (rbmp->phase == RBMP_PHASE_RAW)
+   {
+      int before = rbmp->row;
+      rbmp_raw_rows(rbmp, rows);
+      if (rbmp_stalled(rbmp, before, rbmp->fixup_k))
+         return IMAGE_PROCESS_WAIT;
+      if (rbmp->row < (int)rbmp->s.img_y)
+         return IMAGE_PROCESS_NEXT;
+      if (!rbmp->rows && rbmp_needs_fixup(rbmp))
+      {
+         rbmp->phase = RBMP_PHASE_FIXUP;
+         return IMAGE_PROCESS_NEXT;
+      }
+   }
+   else
+   {
+      rbmp_fixup_pixels(rbmp, RBMP_TEXELS_PER_CALL);
+      if (rbmp->fixup_k < (size_t)rbmp->s.img_x * (size_t)rbmp->s.img_y)
+         return IMAGE_PROCESS_NEXT;
+   }
+
+   /* NULL when rbmp_set_rows took the rows: they went to the caller */
+   *buf_data          = rbmp->output_image;
+   rbmp->output_image = NULL;   /* ownership -> caller */
+   rbmp->phase        = RBMP_PHASE_IDLE;
+   rbmp->rows         = NULL;
+   return IMAGE_PROCESS_END;
+}
+
+bool rbmp_set_rows(rbmp_t *rbmp, const struct rbmp_rows *rows)
+{
+   if (!rbmp || rbmp->phase != RBMP_PHASE_IDLE)
+      return false;
+   rbmp->rows = rows;
+   return true;
+}
+
+bool rbmp_set_buf_ptr(rbmp_t *rbmp, void *data)
+{
+   if (!rbmp)
+      return false;
+
+   /* Repointing invalidates any decode still in flight. */
+   rbmp_proc_reset(rbmp);
+   rbmp->buff_data = (uint8_t*)data;
+
+   return true;
+}
+
+void rbmp_free(rbmp_t *rbmp)
+{
+   if (!rbmp)
+      return;
+
+   /* A finished decode handed its surface to the caller; an abandoned
+    * one still holds a partial surface. */
+   rbmp_proc_reset(rbmp);
+
+   free(rbmp->rows_row);
+   free(rbmp);
+}
+
+rbmp_t *rbmp_alloc(void)
+{
+   rbmp_t *rbmp = (rbmp_t*)calloc(1, sizeof(*rbmp));
+   if (!rbmp)
+      return NULL;
+   return rbmp;
+}
