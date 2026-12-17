@@ -24,6 +24,10 @@ export function todayUTC() {
   return new Date().toISOString().slice(0, 10);
 }
 
+export function nowISO() {
+  return new Date().toISOString();
+}
+
 export function isHttpUrl(value) {
   if (typeof value !== 'string') return false;
   try {

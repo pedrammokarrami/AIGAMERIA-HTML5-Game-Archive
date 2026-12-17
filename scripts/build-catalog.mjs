@@ -16,7 +16,7 @@ const genres = genresData.genres;
 const sources = sourcesData.sources;
 const metrics = computeMetrics({ games, platforms, sources });
 
-const statusLegend = Object.fromEntries(VERIFICATION_STATUSES.map((status) => [status, {
+const statusDescriptions = {
   PLAYABLE: 'Real Chromium/Playwright probe passed: game surface visible, no fatal page error, non-blank surface, loading overlay cleared, and input effect observed (or documented DOM input effect).',
   PARTIALLY_PLAYABLE: 'Real probe passed the limited checks recorded in the probe; the probe notes state what was not verified.',
   EXTERNAL_ONLY: 'Playable on the source website; this archive links to that page and did not copy the game.',
@@ -24,7 +24,8 @@ const statusLegend = Object.fromEntries(VERIFICATION_STATUSES.map((status) => [s
   BROKEN: 'A real test attempted the page and failed; see known_issues/test_report.',
   UNVERIFIED: 'Identified from a source, but no independent Playwright verification has passed yet.',
   UNAVAILABLE: 'The source or launch page is unavailable.'
-}][status]));
+};
+const statusLegend = Object.fromEntries(VERIFICATION_STATUSES.map((status) => [status, statusDescriptions[status]]));
 
 const platformStats = platforms.map((platform) => ({
   ...platform,
