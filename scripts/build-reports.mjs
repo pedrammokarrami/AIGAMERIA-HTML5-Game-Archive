@@ -66,19 +66,21 @@ const runUrl = latest?.run?.github_run_id ? `https://github.com/pedrammokarami/A
 const evidenceByPort = new Map((latest?.tests || []).map((test) => [`${test.game_id}::${test.port_index}`, test]));
 const mobileByPort = new Map(mobileEvidence.map((item) => [`${item.game_id}::${item.port_index}`, item]));
 const curatedPorts = [];
-for (const item of playabilityExpansion?.added_web_ports || []) {
-  const game = games.find((entry) => entry.id === item.game_id);
-  const port = game?.web_ports.find((entry) => entry.source_url === item.source_url);
-  if (game && port) curatedPorts.push({ game, port, kind: 'added web port to existing game' });
-}
-for (const item of playabilityExpansion?.updated_web_ports || []) {
-  const game = games.find((entry) => entry.id === item.game_id);
-  const port = game?.web_ports.find((entry) => entry.source_url === item.source_url);
-  if (game && port) curatedPorts.push({ game, port, kind: 'updated existing web port' });
-}
-for (const item of playabilityExpansion?.added_games || []) {
-  const game = games.find((entry) => entry.id === item.id);
-  for (const port of game?.web_ports || []) curatedPorts.push({ game, port, kind: 'new native browser game' });
+for (const game of games) {
+  if (game.metadata_source === 'playability expansion research 2026-12-17') {
+    for (const port of game.web_ports) curatedPorts.push({ game, port, kind: 'new native browser game' });
+    continue;
+  }
+  for (const port of game.web_ports) {
+    const kind = port.playability_expansion_kind ||
+      ((game.id === '2048' && port.name === 'w4-2048 (WASM-4 port)') ||
+      (game.id === 'floppy-bird' && port.name === 'GitHub Pages build') ||
+      (game.id === 'pac-man' && port.name === 'Pacman Canvas (platzhersh)')
+        ? 'added_web_port_to_existing_game'
+        : (game.id === 'hexgl' && port.name === 'Official HexGL build' ? 'updated_existing_web_port' : null));
+    if (kind === 'added_web_port_to_existing_game') curatedPorts.push({ game, port, kind: 'added web port to existing game' });
+    if (kind === 'updated_existing_web_port') curatedPorts.push({ game, port, kind: 'updated existing web port' });
+  }
 }
 const curatedPortRows = curatedPorts.map(({ game, port, kind }) => {
   const index = game.web_ports.indexOf(port);

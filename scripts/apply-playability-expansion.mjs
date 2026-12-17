@@ -405,6 +405,21 @@ const NEW_GAMES = [
 
 const PROBE_SPECS = [
   {
+    game_id: 'astray',
+    port_url: 'https://wwwtyro.github.io/Astray/',
+    probe: {
+      classification_on_pass: 'PLAYABLE',
+      surface_selectors: ['canvas'],
+      surface_min: { width: 120, height: 100 },
+      allow_loading_overlay: false,
+      input: { click_surface_first: true, keys: ['KeyW', 'KeyA', 'KeyD', 'KeyS'], key_hold_ms: 350, expect_effect: true, post_click_wait_ms: 1500, post_input_wait_ms: 2500 },
+      partial_note: null,
+      notes: [
+        'WebGL maze game. The probe clicks the canvas to focus/enter it, holds real WASD keys longer and requires a changing WebGL screenshot; up to four measured attempts are allowed.'
+      ]
+    }
+  },
+  {
     game_id: 'hexgl',
     port_url: SOURCE_URLS.hexgl,
     probe: {
@@ -576,8 +591,10 @@ function portForGame(game, url) {
 for (const update of PORT_UPDATES) {
   const game = gamesById.get(update.game_id);
   if (!game) throw new Error(`Unknown game for port update: ${update.game_id}`);
-  if (!portForGame(game, update.port.source_url)) {
-    game.web_ports.push(update.port);
+  let target = portForGame(game, update.port.source_url);
+  if (!target) {
+    target = { ...update.port, playability_expansion_kind: 'added_web_port_to_existing_game' };
+    game.web_ports.push(target);
     game.source_repositories = [...new Set([...(game.source_repositories || []), ...(update.port.source_repository ? [update.port.source_repository] : [])])];
     game.emulator_requirements = game.emulator_requirements || [];
     if (!game.emulator_requirements.some((requirement) => requirement.name === update.port.name)) {
@@ -590,6 +607,8 @@ for (const update of PORT_UPDATES) {
       });
     }
     addedPorts.push({ game_id: game.id, name: update.port.name, source_url: update.port.source_url });
+  } else {
+    target.playability_expansion_kind = 'added_web_port_to_existing_game';
   }
 }
 
@@ -600,6 +619,7 @@ if (!hexglPort) throw new Error('hexgl web port is missing');
 hexglPort.source_url = HEXGL_UPDATE.source_url;
 hexglPort.launch_url = HEXGL_UPDATE.source_url;
 hexglPort.notes = [...new Set([...(hexglPort.notes || []), ...HEXGL_UPDATE.notes])];
+hexglPort.playability_expansion_kind = 'updated_existing_web_port';
 updatedPorts.push({ game_id: hexgl.id, name: hexglPort.name, source_url: hexglPort.source_url });
 
 for (const game of NEW_GAMES) {
@@ -608,6 +628,8 @@ for (const game of NEW_GAMES) {
     gamesById.set(game.id, game);
     addedGames.push({ id: game.id, title: game.title });
   }
+  const stored = gamesById.get(game.id);
+  for (const port of stored.web_ports) port.playability_expansion_kind = 'new_native_browser_game';
 }
 
 const existingProbeTitles = new Map(probesData.probes.map((probe, index) => [`${probe.game_id}::${probe.port_index}`, index]));
@@ -648,19 +670,29 @@ await writeJson('catalog/games.json', {
 });
 await writeJson('validation/probes.json', probesData);
 
+const persistedAddedGames = games
+  .filter((game) => game.metadata_source === 'playability expansion research 2026-12-17')
+  .map((game) => ({ id: game.id, title: game.title }));
+const persistedAddedPorts = games.flatMap((game) => game.web_ports
+  .filter((port) => port.playability_expansion_kind === 'added_web_port_to_existing_game')
+  .map((port) => ({ game_id: game.id, name: port.name, source_url: port.source_url })));
+const persistedUpdatedPorts = games.flatMap((game) => game.web_ports
+  .filter((port) => port.playability_expansion_kind === 'updated_existing_web_port')
+  .map((port) => ({ game_id: game.id, name: port.name, source_url: port.source_url })));
+
 await writeJson('validation/playability-expansion.json', {
   generated_at: todayUTC(),
   script: 'scripts/apply-playability-expansion.mjs',
-  added_games: addedGames,
-  added_web_ports: addedPorts,
-  updated_web_ports: updatedPorts,
+  added_games: persistedAddedGames,
+  added_web_ports: persistedAddedPorts,
+  updated_web_ports: persistedUpdatedPorts,
   probe_titles: probesData.probes.map((probe) => `${probe.game_id}::${probe.port_index}`),
   note: 'This script only adds researched metadata and probes. It never promotes a port to PLAYABLE; run the real Playwright probes and scripts/apply-verification.mjs for that.'
 });
 
 console.log(JSON.stringify({
-  added_games: addedGames.length,
-  added_web_ports: addedPorts.length,
-  updated_web_ports: updatedPorts.length,
+  added_games: persistedAddedGames.length,
+  added_web_ports: persistedAddedPorts.length,
+  updated_web_ports: persistedUpdatedPorts.length,
   probes: probesData.probes.length
 }, null, 2));

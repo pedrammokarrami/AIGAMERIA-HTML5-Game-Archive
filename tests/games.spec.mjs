@@ -393,7 +393,7 @@ for (const probe of probes) {
       let textChanged = false;
       let domEffectPassed = null;
       let effectObserved = !input.expect_effect;
-      const maxAttempts = hasInput && input.expect_effect ? 3 : 1;
+      const maxAttempts = hasInput && input.expect_effect ? 4 : 1;
 
       for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
         if (hasInput) {
@@ -420,9 +420,9 @@ for (const probe of probes) {
           for (const key of input.keys || []) {
             const normalized = normalizeKey(key);
             await page.keyboard.down(normalized);
-            await page.waitForTimeout(90);
+            await page.waitForTimeout(input.key_hold_ms ?? 90);
             await page.keyboard.up(normalized);
-            await page.waitForTimeout(120);
+            await page.waitForTimeout(input.post_key_wait_ms ?? 120);
           }
           await page.waitForTimeout(input.post_input_wait_ms ?? 1_200);
         }
@@ -442,7 +442,7 @@ for (const probe of probes) {
 
         effectObserved = Boolean(domEffectPassed) || screenshotChanged || textChanged;
         if (!input.expect_effect || effectObserved || attempt === maxAttempts) break;
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(800);
       }
 
       if (input.dom_effect) {

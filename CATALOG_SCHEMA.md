@@ -148,7 +148,7 @@ A platform is never described as supported merely because an emulator exists. Th
 - `allow_loading_overlay`.
 - `allowed_page_errors` (optional): regex strings for non-fatal third-party/autoplay errors; all errors are still recorded as `page_errors`, and matching ones are excluded only from `fatal_page_errors`.
 - `pre_surface_click_texts` and `pre_surface_click_wait_ms` (optional): real clicks needed before the game surface exists, for example START or Click to Play.
-- `input`: click actions, keys, `expect_effect`, optional `dom_effect` (for example, a tile-count increase for 2048), optional wait timings.
+- `input`: click actions, keys, `expect_effect`, optional `key_hold_ms` and `post_key_wait_ms`, optional `dom_effect` (for example, a tile-count increase for 2048), optional wait timings.
 - `mobile_check`: set to `false` only to skip the supplemental mobile-viewport observation.
 - `partial_note` for a partial classification.
 
