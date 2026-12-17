@@ -1,0 +1,210 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { readJson, writeJson, writeText, todayUTC, nowISO, ROOT } from './lib.mjs';
+import { computeMetrics } from './catalog-metrics.mjs';
+
+const date = todayUTC();
+const runMeta = {
+  run_at: nowISO(),
+  github_sha: process.env.GITHUB_SHA || null,
+  github_run_id: process.env.GITHUB_RUN_ID || null,
+  github_run_number: process.env.GITHUB_RUN_NUMBER || null,
+  github_workflow: process.env.GITHUB_WORKFLOW || null,
+  github_ref: process.env.GITHUB_REF || null,
+  github_ref_name: process.env.GITHUB_REF_NAME || null,
+  github_event_name: process.env.GITHUB_EVENT_NAME || null,
+  github_actor: process.env.GITHUB_ACTOR || null
+};
+
+const [{ games }, { probes }, platformsData, sourcesData] = await Promise.all([
+  readJson('catalog/games.json'),
+  readJson('validation/probes.json'),
+  readJson('catalog/platforms.json'),
+  readJson('catalog/sources.json')
+]);
+
+let resultsFile = null;
+let resultsError = null;
+try {
+  resultsFile = await readJson('validation/reports/playwright-results.json');
+} catch (error) {
+  resultsError = error.message;
+}
+
+function collectSpecs(suite, output = []) {
+  if (!suite) return output;
+  for (const spec of suite.specs || []) output.push(spec);
+  for (const child of suite.suites || []) collectSpecs(child, output);
+  return output;
+}
+
+const specByTitle = new Map();
+for (const spec of collectSpecs({ suites: resultsFile?.suites || [] })) {
+  specByTitle.set(spec.title, spec);
+}
+
+function getOutcome(spec) {
+  if (!spec) return null;
+  const test = spec.tests?.[0];
+  if (!test) return null;
+  const results = test.results || [];
+  const last = results[results.length - 1];
+  const passed = Boolean(last && last.status === 'passed' && ['expected', 'flaky'].includes(test.status));
+  const errorMessage = results.map((entry) => entry.error?.message).filter(Boolean).join('\n') || null;
+  return {
+    test_status: passed ? 'passed' : (test.status || last?.status || 'unknown'),
+    result_status: last?.status || null,
+    duration_ms: results.reduce((sum, entry) => sum + (entry.duration || 0), 0),
+    error: errorMessage ? errorMessage.split('\n').slice(0, 4).join(' ').slice(0, 600) : null,
+    retries: results.length > 1 ? results.length - 1 : 0
+  };
+}
+
+const testEntries = [];
+const updates = [];
+for (const probe of probes) {
+  const title = `${probe.game_id}::${probe.port_index}`;
+  const outcome = getOutcome(specByTitle.get(title));
+  const game = games.find((entry) => entry.id === probe.game_id);
+  const port = game?.web_ports?.[probe.port_index] || null;
+  const statusBefore = port?.verification_status ?? null;
+
+  if (!outcome) {
+    testEntries.push({
+      game_id: probe.game_id,
+      port_index: probe.port_index,
+      title,
+      url: probe.url,
+      test_status: 'missing',
+      verification_status_before: statusBefore,
+      verification_status_after: statusBefore,
+      classification_on_pass: probe.classification_on_pass,
+      duration_ms: null,
+      error: resultsError || 'The Playwright JSON report has no matching test.'
+    });
+    continue;
+  }
+
+  let statusAfter = statusBefore;
+  if (port && game) {
+    port.last_verified = date;
+    port.test_report = 'validation/reports/playwright-results.json';
+    port.known_issues = (port.known_issues || []).filter((issue) => !issue.startsWith('Playwright probe failed on '));
+
+    if (outcome.test_status === 'passed') {
+      statusAfter = probe.classification_on_pass;
+      port.verification_status = statusAfter;
+      if (probe.classification_on_pass === 'PARTIALLY_PLAYABLE' && probe.partial_note && !port.known_issues.includes(probe.partial_note)) {
+        port.known_issues.push(probe.partial_note);
+      }
+    } else {
+      statusAfter = 'BROKEN';
+      port.verification_status = statusAfter;
+      const failureNote = `Playwright probe failed on ${date}: ${outcome.error || outcome.test_status}`;
+      port.known_issues.push(failureNote);
+    }
+    updates.push({ game_id: game.id, port_index: probe.port_index, before: statusBefore, after: statusAfter, test_status: outcome.test_status });
+  }
+
+  testEntries.push({
+    game_id: probe.game_id,
+    port_index: probe.port_index,
+    title,
+    url: probe.url,
+    test_status: outcome.test_status,
+    verification_status_before: statusBefore,
+    verification_status_after: statusAfter,
+    classification_on_pass: probe.classification_on_pass,
+    duration_ms: outcome.duration_ms,
+    error: outcome.error
+  });
+}
+
+await writeJson('catalog/games.json', { schema_version: '1.0.0', description: 'Canonical game records. One record is one game; alternate console releases live in platform_releases and alternate browser implementations live in web_ports. Unknown facts are null. verification_status is overwritten only from real Playwright test results; see validation/probes.json and validation/reports/.', games });
+
+const metrics = computeMetrics({ games, platforms: platformsData.platforms, sources: sourcesData.sources });
+const passed = testEntries.filter((entry) => entry.test_status === 'passed').length;
+const failed = testEntries.filter((entry) => entry.test_status !== 'passed' && entry.test_status !== 'missing').length;
+const missing = testEntries.filter((entry) => entry.test_status === 'missing').length;
+
+const summary = {
+  schema_version: '1.0.0',
+  run: runMeta,
+  results_file: 'validation/reports/playwright-results.json',
+  results_available: Boolean(resultsFile),
+  results_error: resultsError,
+  test_totals: {
+    probes: probes.length,
+    passed,
+    failed,
+    missing
+  },
+  status_updates: updates,
+  catalog_after_run: {
+    games_total: metrics.games.total,
+    games_with_playable_web_port: metrics.games.with_playable_web_port,
+    games_with_partial_web_port_only: metrics.games.with_partial_web_port_only,
+    web_ports_total: metrics.web_ports.total,
+    web_ports_by_status: metrics.web_ports.by_status,
+    platforms_with_playable_browser_game: metrics.platforms.with_playable_browser_game,
+    platforms_with_playable_browser_game_ids: Object.values(metrics.platforms.stats).filter((stats) => stats.browser_playable_games > 0).map((stats) => stats.id).sort(),
+    sources_reviewed: metrics.sources.reviewed,
+    sources_with_clear_license: metrics.sources.clear_license,
+    games_with_open_license: metrics.games.open_license,
+    games_with_partial_open_license: metrics.games.partial_open_license
+  },
+  tests: testEntries
+};
+
+await writeJson('validation/reports/latest-summary.json', summary);
+
+const lines = [
+  '# Latest Playwright verification summary',
+  '',
+  `- Run at: ${runMeta.run_at}`,
+  `- Workflow run: ${runMeta.github_workflow ?? 'unknown'} #${runMeta.github_run_number ?? 'unknown'}`,
+  `- Commit SHA: ${runMeta.github_sha ?? 'local'}`,
+  `- Branch/ref: ${runMeta.github_ref_name ?? 'local'}`,
+  `- Playwright report: \`validation/reports/playwright-results.json\``,
+  `- Probes: ${probes.length} total, ${passed} passed, ${failed} failed, ${missing} missing`,
+  '',
+  '| Game | Port | Test | Verification | Duration (ms) | URL |',
+  '|---|---:|---|---|---:|---|',
+  ...testEntries.map((entry) => `| ${entry.game_id} | ${entry.port_index} | ${entry.test_status} | ${entry.verification_status_after ?? 'n/a'} | ${entry.duration_ms ?? ''} | ${entry.url} |`),
+  '',
+  '## Catalog counts after this run',
+  '',
+  `- Games: ${summary.catalog_after_run.games_total}`,
+  `- Games with a PLAYABLE web port: ${summary.catalog_after_run.games_with_playable_web_port}`,
+  `- Games with PARTIALLY_PLAYABLE web port only: ${summary.catalog_after_run.games_with_partial_web_port_only}`,
+  `- Web ports: ${summary.catalog_after_run.web_ports_total}`,
+  `- Web port statuses: \`${JSON.stringify(summary.catalog_after_run.web_ports_by_status)}\``,
+  `- Platforms with a PLAYABLE browser game: ${summary.catalog_after_run.platforms_with_playable_browser_game}`,
+  `- Platform IDs with a PLAYABLE browser game: ${summary.catalog_after_run.platforms_with_playable_browser_game_ids.join(', ') || '(none)'}`,
+  `- Sources reviewed: ${summary.catalog_after_run.sources_reviewed}`,
+  `- Sources with clear license: ${summary.catalog_after_run.sources_with_clear_license}`,
+  `- Games with OPEN_LICENSE legal_status: ${summary.catalog_after_run.games_with_open_license}`,
+  `- Games with PARTIAL_OPEN_LICENSE legal_status: ${summary.catalog_after_run.games_with_partial_open_license}`,
+  '',
+  '## Failed or missing probes',
+  '',
+  ...(testEntries.filter((entry) => entry.test_status !== 'passed').length === 0
+    ? ['None.']
+    : testEntries.filter((entry) => entry.test_status !== 'passed').map((entry) => `- ${entry.game_id}::${entry.port_index} — ${entry.test_status}: ${entry.error ?? 'no error text'}`)),
+  ''
+];
+
+await writeText('validation/reports/latest-summary.md', lines.join('\n'));
+
+console.log(JSON.stringify({
+  probes: probes.length,
+  passed,
+  failed,
+  missing,
+  status_updates: updates,
+  catalog_after_run: summary.catalog_after_run
+}, null, 2));
+
+if (failed > 0) {
+  console.error('One or more Playwright probes failed. The catalog in this workspace has marked failed web ports BROKEN; the workflow will not commit these status changes.');
+}
