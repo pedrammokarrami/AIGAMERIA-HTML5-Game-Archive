@@ -241,7 +241,12 @@ for (const probe of probes) {
         loading = { cleared: true, remaining: null, allowed: true };
       }
 
-      const visual = await surfaceVisual(surface);
+      const visualLimit = 12;
+      let visual = await surfaceVisual(surface);
+      for (let attempt = 0; attempt < visualLimit && !visual.non_blank; attempt += 1) {
+        await page.waitForTimeout(1_000);
+        visual = await surfaceVisual(surface);
+      }
       expect(visual.non_blank, `Game surface looks blank at ${probe.url}`).toBe(true);
 
       const input = probe.input || {};
@@ -262,7 +267,13 @@ for (const probe of probes) {
         if (input.click_text) {
           const target = await findClickableByText(surface.frame, input.click_text);
           await target.waitFor({ state: 'visible', timeout: 25_000 });
-          await target.click({ timeout: 10_000 });
+          try {
+            await target.click({ timeout: 6_000 });
+          } catch {
+            const targetBox = await target.boundingBox();
+            if (!targetBox) throw new Error(`Clickable text "${input.click_text}" has no bounding box`);
+            await page.mouse.click(targetBox.x + targetBox.width / 2, targetBox.y + targetBox.height / 2);
+          }
           clickTextPerformed = true;
         } else if (input.click_surface_first) {
           try {

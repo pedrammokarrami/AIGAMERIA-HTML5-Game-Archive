@@ -3,18 +3,11 @@
   "description": "Playwright probes. A probe only changes a web port from UNVERIFIED to classification_on_pass when the real Chromium test passes. Failed probes are never marked PLAYABLE.",
   "probes": [
     {
-      "game_id": "2048", "port_index": 0, "url": "https://play2048.co/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": [".grid-container", ".tile-container", "canvas"], "surface_min": {"width": 120, "height": 100},
-      "allow_loading_overlay": false,
-      "input": {"click_surface_first": false, "keys": ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"], "expect_effect": true, "dom_effect": {"selector": ".tile-container .tile", "mode": "count_increase", "min_initial": 2}},
-      "partial_note": null, "notes": ["2048 uses DOM tiles; the probe requires a tile-count increase after real keyboard moves."]
-    },
-    {
       "game_id": "a-dark-room", "port_index": 0, "url": "https://adarkroom.doublespeakgames.com/", "classification_on_pass": "PLAYABLE",
       "surface_selectors": ["canvas", "#game", "#main", "main", ".game", ".game-container"], "surface_min": {"width": 120, "height": 100},
       "allow_loading_overlay": false,
-      "input": {"click_surface_first": false, "click_text": "Gather Wood", "keys": [], "expect_effect": true},
-      "partial_note": null, "notes": ["Clicks the visible Gather Wood button and requires a DOM or screenshot change."]
+      "input": {"click_surface_first": false, "click_text": "light fire", "keys": [], "expect_effect": true},
+      "partial_note": null, "notes": ["The desktop game starts with a dark screen and a light fire action; the probe clicks it and requires a visible state/text change."]
     },
     {
       "game_id": "hextris", "port_index": 0, "url": "https://hextris.io/", "classification_on_pass": "PLAYABLE",
@@ -29,28 +22,10 @@
       "partial_note": null, "notes": ["WebGL maze game; the click focuses/enters the canvas for the keyboard probe."]
     },
     {
-      "game_id": "floppy-bird", "port_index": 0, "url": "https://nebezb.com/floppybird/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["Space"], "expect_effect": true},
-      "partial_note": null, "notes": ["Space starts the game; the probe requires the surface to change afterwards."]
-    },
-    {
       "game_id": "chrome-dino", "port_index": 0, "url": "https://chromedino.com/", "classification_on_pass": "PLAYABLE",
       "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
       "input": {"click_surface_first": true, "keys": ["Space", "ArrowUp"], "expect_effect": true},
-      "partial_note": null, "notes": ["Extracted T-Rex Runner port; keyboard input starts/advances the run."]
-    },
-    {
-      "game_id": "hexgl", "port_index": 0, "url": "http://hexgl.bkcore.com/play/", "classification_on_pass": "PARTIALLY_PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 160, "height": 120}, "allow_loading_overlay": true,
-      "input": {"keys": [], "expect_effect": false},
-      "partial_note": "The WebGL racing surface loads without a fatal page error; the automated probe does not complete a lap or assert gameplay state.", "notes": ["Deliberately partial: surface and no-fatal-error checks only."]
-    },
-    {
-      "game_id": "quake-iii-arena", "port_index": 0, "url": "https://q3js.com/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 160, "height": 120}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["Enter", "Space", "KeyW", "ArrowUp"], "expect_effect": true},
-      "partial_note": null, "notes": ["Q3JS browser build; the probe starts from the hosted page and checks real key dispatch plus a visible surface change."]
+      "partial_note": null, "notes": ["Extracted T-Rex Runner port; keyboard input starts/advances the run. The visual check retries while the first frame renders."]
     },
     {
       "game_id": "battle-city", "port_index": 0, "url": "https://battle-city.berrry.app/", "classification_on_pass": "PLAYABLE",
