@@ -1,6 +1,6 @@
 # Build Compatibility Matrix
 
-Generated 2026-12-17T23:19:20.666Z. Import date 2026-12-17.
+Generated 2026-12-17T23:23:23.077Z. Import date 2026-12-17.
 
 Lightweight build probes run on temporary copies of imported snapshots. No generated echo of binaries or build artifacts is committed. A failed probe means this runner/toolchain could not build the snapshot; it does not prove the source is unusable on a properly provisioned machine.
 
@@ -8,7 +8,7 @@ Lightweight build probes run on temporary copies of imported snapshots. No gener
 
 | Tool | Version |
 | --- | --- |
-| node | v22.24.0 |
+| node | v22.23.5 |
 | python3 | Python 3.14.4 |
 | cmake | cmake version 4.5.1 |
 | make | GNU Make 4.4.1 |
@@ -22,89 +22,26 @@ Lightweight build probes run on temporary copies of imported snapshots. No gener
 | Metric | Count |
 | --- | --- |
 | Probes attempted | 8 |
-| BUILD_VERIFIED (passed) | 7 |
+| BUILD_VERIFIED (passed) | 8 |
 | Partially buildable | 0 |
-| Not buildable (failed) | 1 |
+| Not buildable (failed) | 0 |
 | Configured probes skipped (not imported) | 6 |
-| Imported projects without a build probe | 97 |
+| Imported projects without a build probe | 93 |
 
 
 ## Probes
 
 | Project | Local source | Probe | Status | Stages | Duration | Log | Failure / note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **FCEUmm libretro core** | [source](source-vault/emulator-cores/libretro/libretro__libretro-fceumm/) | shell (C/C++) | PASSED | build-libretro-core:0 | 20s | [libretro-libretro-fceumm.log](source-vault/source-manifests/build-logs/libretro-libretro-fceumm.log) | All configured stages completed successfully. |
-| **Gambatte libretro core** | [source](source-vault/emulator-cores/libretro/libretro__gambatte-libretro/) | shell (C/C++) | PASSED | build-libretro-core:0 | 9s | [libretro-gambatte-libretro.log](source-vault/source-manifests/build-logs/libretro-gambatte-libretro.log) | All configured stages completed successfully. |
+| **FCEUmm libretro core** | [source](source-vault/emulator-cores/libretro/libretro__libretro-fceumm/) | shell (C/C++) | PASSED | build-libretro-core:0 | 19s | [libretro-libretro-fceumm.log](source-vault/source-manifests/build-logs/libretro-libretro-fceumm.log) | All configured stages completed successfully. |
+| **Gambatte libretro core** | [source](source-vault/emulator-cores/libretro/libretro__gambatte-libretro/) | shell (C/C++) | PASSED | build-libretro-core:0 | 6s | [libretro-gambatte-libretro.log](source-vault/source-manifests/build-logs/libretro-gambatte-libretro.log) | All configured stages completed successfully. |
 | **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | shell (C/C++) | PASSED | build-libretro-core:0 | 1s | [libretro-prosystem-libretro.log](source-vault/source-manifests/build-logs/libretro-prosystem-libretro.log) | All configured stages completed successfully. |
-| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | shell (C/C++) | PASSED | build-libretro-core:0 | 33s | [libretro-nestopia.log](source-vault/source-manifests/build-logs/libretro-nestopia.log) | All configured stages completed successfully. |
-| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | shell (C) | FAILED | configure:1 | 19s | [libsdl-org-sdl.log](source-vault/source-manifests/build-logs/libsdl-org-sdl.log) | Stage "configure" failed with exit code 1. |
-| **Gymnasium** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium/) | python (Python) | PASSED | install:0<br>import:0 | 7s | [farama-gymnasium.log](source-vault/source-manifests/build-logs/farama-gymnasium.log) | All configured stages completed successfully. |
+| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | shell (C/C++) | PASSED | build-libretro-core:0 | 32s | [libretro-nestopia.log](source-vault/source-manifests/build-logs/libretro-nestopia.log) | All configured stages completed successfully. |
+| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | shell (C) | PASSED | configure:0<br>build:0 | 78s | [libsdl-org-sdl.log](source-vault/source-manifests/build-logs/libsdl-org-sdl.log) | All configured stages completed successfully. |
+| **Gymnasium** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium/) | python (Python) | PASSED | install:0<br>import:0 | 8s | [farama-gymnasium.log](source-vault/source-manifests/build-logs/farama-gymnasium.log) | All configured stages completed successfully. |
 | **PettingZoo** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__PettingZoo/) | python (Python) | PASSED | install:0<br>import:0 | 7s | [farama-pettingzoo.log](source-vault/source-manifests/build-logs/farama-pettingzoo.log) | All configured stages completed successfully. |
 | **MiniGrid** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__MiniGrid/) | python (Python) | PASSED | install:0<br>import:0 | 8s | [farama-minigrid.log](source-vault/source-manifests/build-logs/farama-minigrid.log) | All configured stages completed successfully. |
 
-
-## Exact failure excerpts
-
-### SDL — FAILED
-
-- Repository: [libsdl-org/SDL](https://github.com/libsdl-org/SDL)
-- Commit: `9123792e239e3a9ba45096e5d35c10d10ba78a55`
-- Log: [source-vault/source-manifests/build-logs/libsdl-org-sdl.log](source-vault/source-manifests/build-logs/libsdl-org-sdl.log)
-- Note: Stage "configure" failed with exit code 1.
-- Failing stage: `configure` — command `cmake -S . -B build -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF -DSDL_X11_XSCRNSAVER=OFF -DCMAKE_BUILD_TYPE=Release` — exit 1
-
-```text
-## configure (exit 1)
-$ cmake -S . -B build -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF -DSDL_X11_XSCRNSAVER=OFF -DCMAKE_BUILD_TYPE=Release
-ng for gethostname - found
--- Looking for getpagesize
--- Looking for getpagesize - found
--- Looking for getresgid
--- Looking for getresgid - found
--- Looking for getresuid
--- Looking for getresuid - found
--- Looking for sigaction
--- Looking for sigaction - found
--- Looking for sigtimedwait
--- Looking for sigtimedwait - found
--- Looking for setjmp
--- Looking for setjmp - found
--- Looking for nanosleep
--- Looking for nanosleep - found
--- Looking for gmtime_r
--- Looking for gmtime_r - found
--- Looking for localtime_r
--- Looking for localtime_r - found
--- Looking for nl_langinfo
--- Looking for nl_langinfo - found
--- Looking for sysconf
--- Looking for sysconf - found
--- Looking for sysctlbyname
--- Looking for sysctlbyname - not found
--- Looking for getauxval
--- Looking for getauxval - found
--- Looking for elf_aux_info
--- Looking for elf_aux_info - not found
--- Looking for ppoll
--- Looking for ppoll - found
--- Looking for memfd_create
--- Looking for memfd_create - found
--- Looking for posix_fallocate
--- Looking for posix_fallocate - found
--- Looking for posix_spawn_file_actions_addchdir
--- Looking for posix_spawn_file_actions_addchdir - not found
--- Looking for posix_spawn_file_actions_addchdir_np
--- Looking for posix_spawn_file_actions_addchdir_np - found
--- Performing Test ICONV_IN_LIBC
--- Performing Test ICONV_IN_LIBC - Success
--- Performing Test ICONV_IN_LIBICONV
--- Performing Test ICONV_IN_LIBICONV - Failed
--- Performing Test HAVE_SA_SIGACTION
--- Performing Test HAVE_SA_SIGACTION - Success
--- Performing Test HAVE_ST_MTIM
--- Performing Test HAVE_ST_MTIM - Success
--- Looking …
-```
 
 ## Configured probes skipped
 
@@ -120,5 +57,5 @@ ng for gethostname - found
 
 ## Not build-tested
 
-97 imported snapshots have no configured lightweight build probe. Their per-project build status is `NOT_PROBED` unless otherwise recorded. Heavy native emulator builds are intentionally outside the default workflow.
+93 imported snapshots have no configured lightweight build probe. Their per-project build status is `NOT_PROBED` unless otherwise recorded. Heavy native emulator builds are intentionally outside the default workflow.
 

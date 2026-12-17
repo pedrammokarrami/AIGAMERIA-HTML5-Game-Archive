@@ -1,6 +1,6 @@
 # All Imported Emulator Cores and Multi-System Frameworks
 
-Generated 2026-12-17T23:19:20.666Z. Import date 2026-12-17.
+Generated 2026-12-17T23:23:23.077Z. Import date 2026-12-17.
 
 This file is deliberately not frontend-only: actual libretro cores and the libretro API support library are imported under `source-vault/emulator-cores/`, separately from RetroArch, EmulatorJS, webЯcade, WebRetro and Nostalgist frontends.
 
@@ -31,8 +31,13 @@ Local directory: [source-vault/emulator-cores/libretro](source-vault/emulator-co
 | **PicoDrive libretro core** | [source](source-vault/emulator-cores/libretro/libretro__picodrive/) | [libretro/picodrive](https://github.com/libretro/picodrive) | Sega Genesis / Mega Drive, Sega CD, Sega 32X | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | Atari 7800 | GPL-2.0 | BUILD_VERIFIED | PASSED | 68/100 |
 | **Snes9x libretro core** | [source](source-vault/emulator-cores/libretro/libretro__snes9x/) | [libretro/snes9x](https://github.com/libretro/snes9x) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
-| **Stella 2014 libretro core** | [source](source-vault/emulator-cores/libretro/libretro__stella2014-libretro/) | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | Atari 2600 | UNVERIFIED | HEALTHY_VERIFIED | NOT_TESTED | 77/100 |
 | **Virtual Jaguar libretro core** | [source](source-vault/emulator-cores/libretro/libretro__virtualjaguar-libretro/) | [libretro/virtualjaguar-libretro](https://github.com/libretro/virtualjaguar-libretro) | Atari Jaguar, Atari Jaguar CD | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
+
+### Catalog candidates not imported
+
+| Project | Upstream | Availability | Reason |
+| --- | --- | --- | --- |
+| **Stella 2014 libretro core** | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | UPDATED | Updated to the current upstream commit. |
 
 
 ## Multi-system frontends, frameworks, controllers and TAS tooling
@@ -61,7 +66,7 @@ Local directory: [source-vault/multi-system/controllers](source-vault/multi-syst
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score | Notes / BYO |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | HEALTHY_VERIFIED | FAILED | 100/100 | Cross-platform input, controller, audio and video layer used by emulators and source ports. Build probe compiles the library with CMake without tests. |
+| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | BUILD_VERIFIED | PASSED | 100/100 | Cross-platform input, controller, audio and video layer used by emulators and source ports. Build probe compiles the library with CMake without tests. |
 
 ### Catalog candidates not imported
 

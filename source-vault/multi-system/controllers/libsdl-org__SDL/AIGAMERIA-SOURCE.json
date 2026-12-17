@@ -42,9 +42,9 @@
   "source_completeness_notes": [
     "1 files and 0 generated directories were excluded by policy."
   ],
-  "build_status": "FAILED",
+  "build_status": "PASSED",
   "build_probe_configured": true,
-  "health_status": "HEALTHY_VERIFIED",
+  "health_status": "BUILD_VERIFIED",
   "license": {
     "identifier": "Zlib",
     "spdx_identifier": "Zlib",
@@ -764,19 +764,25 @@
     "AIGAMERIA-SOURCE.json"
   ],
   "build_result": {
-    "status": "FAILED",
+    "status": "PASSED",
     "probe_kind": "shell",
     "commit_sha": "9123792e239e3a9ba45096e5d35c10d10ba78a55",
-    "finished_at": "2026-12-17T23:10:09.144Z",
-    "duration_ms": 18869,
+    "finished_at": "2026-12-17T23:23:00.089Z",
+    "duration_ms": 78145,
     "log_path": "source-vault/source-manifests/build-logs/libsdl-org-sdl.log",
-    "failure_or_note": "Stage \"configure\" failed with exit code 1.",
+    "failure_or_note": "All configured stages completed successfully.",
     "stages": [
       {
         "name": "configure",
-        "exit_code": 1,
+        "exit_code": 0,
         "timed_out": false,
-        "duration_ms": 17804
+        "duration_ms": 18367
+      },
+      {
+        "name": "build",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 58586
       }
     ]
   }
