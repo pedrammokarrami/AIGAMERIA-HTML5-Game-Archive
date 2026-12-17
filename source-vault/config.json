@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "vault_name": "AIGAMERIA Universal Gaming Source Vault",
+  "purpose": "Long-term, locally stored source snapshots of open-source gaming technology for future AIGAMERIA AI Gaming work.",
+  "import_method": "shallow git snapshot plus recursive submodule fetch where available; fallback GitHub tarball if git clone fails",
+  "upstream_history_policy": "Full upstream commit history is not copied. Exact upstream commit SHA, default branch, upstream URL, owner/name and import date are recorded in SOURCE-IMPORT-MANIFEST.json and each project's AIGAMERIA-SOURCE.json.",
+  "license_policy": "License review is not a selection gate. Upstream LICENSE/NOTICE files and copyright headers are preserved without modification. Missing or unclear SPDX information is recorded as UNVERIFIED. No claim is made that every snapshot is commercially redistributable.",
+  "asset_policy": "Commercial ROMs, BIOS/firmware dumps, encryption keys, game images, prebuilt binaries and large generated assets are excluded. BYO game-file workflows must be documented by the upstream project.",
+  "local_modification_policy": "Existing snapshots are updated only when the local content hash still matches the recorded hash. If local modifications are detected, the update is skipped and reported; upstream source is never overwritten automatically.",
+  "integration_separation": "Upstream files stay unchanged in source-vault/<bucket>/<subdir>/<owner>__<repo>/. AIGAMERIA-specific metadata is stored only in AIGAMERIA-SOURCE.json in that directory and in root/source-manifests reports.",
+  "maxRepoApiSizeKb": 1500000,
+  "maxSingleRepoBytes": 230000000,
+  "maxTotalSourceBytes": 900000000,
+  "maxFilesPerRepo": 120000,
+  "maxFileBytes": 20000000,
+  "gitCloneTimeoutMinutes": 15,
+  "submoduleTimeoutMinutes": 10,
+  "excludeGeneratedDirectories": [
+    "node_modules", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".gradle",
+    ".idea", ".vs", ".cache", ".next", ".nuxt", ".parcel-cache", "test-results",
+    "playwright-report", "blob-report", "coverage", ".nyc_output", "DerivedData", "Pods",
+    ".dart_tool", ".pub-cache", ".terraform", "bower_components", "jspm_packages", ".venv",
+    "venv", "env", ".tox"
+  ],
+  "blockedAssetPolicy": "Heuristic filename/extension/size filters remove ROM/ISO/BIOS/firmware/key/binary/generated-archive blobs. All exclusions are recorded per project.",
+  "platform_gaps": [
+    {
+      "platform": "Nintendo Switch",
+      "status": "NO_VERIFIED_BROWSER_OR_IMPORTED_RUNTIME",
+      "note": "Open-source Switch emulator repositories have contested status and unclear maintenance/legal clearance. Candidate entries are kept as research references only until a verified source and execution route exist."
+    },
+    {
+      "platform": "PlayStation 5",
+      "status": "NO_OPEN_SOURCE_FULL_EMULATOR",
+      "note": "No usable open-source PS5 emulator is known. PS4/PS5 research is experimental; native PS3 emulation is the closest imported source."
+    },
+    {
+      "platform": "PlayStation 4",
+      "status": "EXPERIMENTAL_ONLY",
+      "note": "RPCSX and Orbital are experimental research emulators. They are imported as source references, not as verified playable emulators."
+    },
+    {
+      "platform": "Xbox One / Xbox Series",
+      "status": "NO_OPEN_SOURCE_EMULATOR",
+      "note": "No open-source Xbox One or Xbox Series emulator is known. Original Xbox (xemu/Cxbx-Reloaded) and Xbox 360 (xenia) are imported separately."
+    },
+    {
+      "platform": "Wii U / Switch browser execution",
+      "status": "NO_VERIFIED_BROWSER_ROUTE",
+      "note": "Cemu/decaf are native Wii U emulators. No browser WebAssembly runtime is claimed. Switch browser execution is unverified."
+    }
+  ],
+  "build_policy": {
+    "lightweight_probes_only": true,
+    "heavy_native_builds": "Not run in the default workflow; source-only or external-runner builds are recorded honestly.",
+    "timeout_minutes_per_stage": 12,
+    "log_directory": "source-vault/source-manifests/build-logs"
+  },
+  "discovery": {
+    "queries": [
+      { "category": "atari", "query": "atari 2600 emulator in:name,description" },
+      { "category": "nintendo", "query": "nes emulator in:name,description" },
+      { "category": "nintendo", "query": "snes emulator in:name,description" },
+      { "category": "nintendo", "query": "nintendo 64 emulator in:name,description" },
+      { "category": "nintendo", "query": "gamecube wii emulator in:name,description" },
+      { "category": "nintendo", "query": "wii u emulator in:name,description" },
+      { "category": "nintendo", "query": "nintendo switch emulator in:name,description" },
+      { "category": "nintendo", "query": "nintendo ds 3ds emulator in:name,description" },
+      { "category": "nintendo", "query": "game boy advance emulator in:name,description" },
+      { "category": "sega", "query": "sega saturn dreamcast emulator in:name,description" },
+      { "category": "sony", "query": "playstation 2 emulator in:name,description" },
+      { "category": "sony", "query": "playstation 3 emulator in:name,description" },
+      { "category": "sony", "query": "psp ps vita emulator in:name,description" },
+      { "category": "xbox", "query": "xbox emulator in:name,description" },
+      { "category": "arcade", "query": "mame arcade emulator in:name,description" },
+      { "category": "cores", "query": "retroarch libretro core in:name,description" },
+      { "category": "browser", "query": "emulator wasm browser in:name,description" },
+      { "category": "recompilation", "query": "static recompilation game in:name,description" },
+      { "category": "engines", "query": "game engine reimplementation in:name,description" },
+      { "category": "modding", "query": "mod loader game in:name,description" },
+      { "category": "ai", "query": "game automation bot in:name,description" },
+      { "category": "ai", "query": "reinforcement learning game environment in:name,description" },
+      { "category": "ai", "query": "screen capture input injection in:name,description" },
+      { "category": "android", "query": "android game port in:name,description" }
+    ],
+    "per_page": 5,
+    "delay_ms_between_queries": 2200
+  }
+}
