@@ -1,0 +1,1231 @@
+{
+  "schema_version": "1.0.0",
+  "platform": {
+    "id": "windows-classic",
+    "name": "Windows Classic Games",
+    "aliases": [
+      "Windows 9x/XP era",
+      "Win32"
+    ],
+    "family": "Microsoft",
+    "manufacturer": "Microsoft",
+    "release_year": 1995,
+    "generation": "OS/PC",
+    "handheld": false,
+    "browser_track": "browser_candidate",
+    "notes": "Label for classic Windows-era games; Windows 95 release year is used as the era marker, not as the release year of every game.",
+    "stats": {
+      "id": "windows-classic",
+      "name": "Windows Classic Games",
+      "family": "Microsoft",
+      "release_year": 1995,
+      "browser_track": "browser_candidate",
+      "game_count": 16,
+      "web_port_count": 19,
+      "browser_playable_games": 0,
+      "browser_playable_web_ports": 0,
+      "browser_partial_games": 0,
+      "browser_partial_web_ports": 0
+    }
+  },
+  "count": 16,
+  "browser_playable_games": [],
+  "browser_partial_games": [],
+  "games": [
+    {
+      "id": "red-alert-2",
+      "title": "Command & Conquer: Red Alert 2",
+      "aliases": [
+        "Red Alert 2"
+      ],
+      "developer": "Westwood Pacific",
+      "publisher": "Electronic Arts",
+      "original_release_year": 2000,
+      "genre": [
+        "real-time-strategy"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 2000,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Chrono Divide",
+          "source_url": "https://chronodivide.com/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "WebGL"
+          ],
+          "engine": "custom browser recreation",
+          "launch_url": "https://chronodivide.com/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated source calls it a full browser recreation with multiplayer; not tested in this archive."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "This is a recreation of the game as well as a browser delivery, kept in the same game entity."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "counter-strike-1-6",
+      "title": "Counter-Strike 1.6",
+      "aliases": [
+        "Counter-Strike"
+      ],
+      "developer": "Valve",
+      "publisher": "Sierra Entertainment; Valve",
+      "original_release_year": 2003,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 2003,
+          "is_original": true,
+          "region": null,
+          "notes": "Version 1.6 release; the Counter-Strike mod first appeared in 1999 and retail 1.0 in 2000."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "CSJS browser port",
+          "source_url": "https://csjs.live/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "Xash3D-based browser port",
+          "launch_url": "https://csjs.live/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated source lists it as plays instantly and multiplayer; no Playwright probe was added for this first pass."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Online multiplayer depends on the hosted service."
+          ]
+        },
+        {
+          "name": "WebXash (browser GoldSrc build)",
+          "source_url": "https://x8bitrain.github.io/webXash/",
+          "source_repository": "https://github.com/FWGS/xash3d-fwgs",
+          "technology": [
+            "WebAssembly",
+            "WebGL",
+            "JavaScript"
+          ],
+          "engine": "Xash3D-FWGS",
+          "launch_url": "https://x8bitrain.github.io/webXash/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "GPL-3.0 (Xash3D-FWGS engine); web build license not separately verified",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "Curated listings conflict: one says original assets are supported; another says a free demo needs no game files"
+          ],
+          "verification_status": "NEEDS_ASSETS",
+          "last_verified": null,
+          "known_issues": [
+            "Asset-free demo status is contradictory across curated sources and was not tested."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "A second web port of the same game, not a second game record."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "diablo",
+      "title": "Diablo",
+      "aliases": [],
+      "developer": "Blizzard North",
+      "publisher": "Blizzard Entertainment",
+      "original_release_year": 1996,
+      "genre": [
+        "role-playing",
+        "action",
+        "roguelike"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 1996,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "DiabloWeb",
+          "source_url": "https://d07riv.github.io/diabloweb/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebGL",
+            "JavaScript"
+          ],
+          "engine": "DevilutionX",
+          "launch_url": "https://d07riv.github.io/diabloweb/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "DIABDAT.MPQ; curated sources say shareware data works"
+          ],
+          "verification_status": "NEEDS_ASSETS",
+          "last_verified": null,
+          "known_issues": [
+            "The curated browser entry and the SubmitGame entry point to different DiabloWeb URLs; this record uses the one from the main curated list."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Engine is DevilutionX per the curated source; license not re-verified here."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "freeciv",
+      "title": "Freeciv",
+      "aliases": [
+        "Freeciv-web"
+      ],
+      "developer": "Freeciv project",
+      "publisher": null,
+      "original_release_year": 1996,
+      "genre": [
+        "strategy",
+        "turn-based-strategy",
+        "4x"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 1996,
+          "is_original": true,
+          "region": null,
+          "notes": "Freeciv originated as an open-source PC/Unix strategy game in 1996; this entry groups the browser port under the PC lineage."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Freeciv-web",
+          "source_url": "https://play.freeciv.org/",
+          "source_repository": "https://github.com/freeciv/freeciv-web",
+          "technology": [
+            "HTML5",
+            "WebGL",
+            "JavaScript",
+            "WebSockets"
+          ],
+          "engine": "Freeciv-web (C server + HTML5/WebGL client)",
+          "launch_url": "https://play.freeciv.org/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "mouse",
+            "keyboard",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": false,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "NOASSERTION (see repository LICENSE)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "UNVERIFIED",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "GitHub API on 2026-12-17 reports license key 'other' / SPDX NOASSERTION; the repository mixes components and assets.",
+            "Multiplayer and single-player modes depend on the hosted Freeciv-web service."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "notes": []
+    },
+    {
+      "id": "grand-theft-auto-iii",
+      "title": "Grand Theft Auto III",
+      "aliases": [
+        "GTA III"
+      ],
+      "developer": "DMA Design; Rockstar North",
+      "publisher": "Rockstar Games",
+      "original_release_year": 2001,
+      "genre": [
+        "action-adventure"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 2001,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "playstation-2",
+          "release_year": 2001,
+          "is_original": false,
+          "region": null,
+          "notes": "Console release in the same launch window."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "wasmarcade.com/gta3",
+          "source_url": "https://wasmarcade.com/gta3",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebGL",
+            "JavaScript"
+          ],
+          "engine": "re3 (reverse-engineered GTA III)",
+          "launch_url": "https://wasmarcade.com/gta3",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "Not stated by the curated listing; re3-based builds normally need original game files supplied legally."
+          ],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated listing does not state whether files are bundled; not Playwright-tested in this first pass."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "half-life",
+      "title": "Half-Life",
+      "aliases": [],
+      "developer": "Valve",
+      "publisher": "Sierra Studios",
+      "original_release_year": 1998,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 1998,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "WebXash (Xash3D-FWGS browser build)",
+          "source_url": "https://x8bitrain.github.io/webXash/",
+          "source_repository": "https://github.com/FWGS/xash3d-fwgs",
+          "technology": [
+            "WebAssembly",
+            "WebGL",
+            "JavaScript"
+          ],
+          "engine": "Xash3D-FWGS",
+          "launch_url": "https://x8bitrain.github.io/webXash/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "GPL-3.0 (Xash3D-FWGS engine); web build license not separately verified",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "Original Half-Life game assets (owned copy); some curated listings also describe a free demo"
+          ],
+          "verification_status": "NEEDS_ASSETS",
+          "last_verified": null,
+          "known_issues": [
+            "Curated listings disagree on whether the browser demo is asset-free; this archive does not assume a free complete game."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Listed as a browser port; source engine is open source."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "lego-island",
+      "title": "LEGO Island",
+      "aliases": [],
+      "developer": "Mindscape",
+      "publisher": "Mindscape",
+      "original_release_year": 1997,
+      "genre": [
+        "adventure",
+        "action-adventure"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 1997,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "isle.pizza",
+          "source_url": "https://isle.pizza/",
+          "source_repository": "https://github.com/isledecomp/isle-portable",
+          "technology": [
+            "WebAssembly",
+            "WebGL"
+          ],
+          "engine": "isle-portable (decompilation-based)",
+          "launch_url": "https://isle.pizza/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "Original LEGO Island game files (expected by isle-portable; the curated page does not state this clearly)"
+          ],
+          "verification_status": "NEEDS_ASSETS",
+          "last_verified": null,
+          "known_issues": [
+            "No user-facing upload flow was verified by an automated test; the page is linked only."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "marble-blast-gold",
+      "title": "Marble Blast Gold",
+      "aliases": [],
+      "developer": "GarageGames",
+      "publisher": "GarageGames",
+      "original_release_year": 2003,
+      "genre": [
+        "platformer",
+        "arcade"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 2003,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "MBHaxe",
+          "source_url": "https://marbleblastgold.randomityguy.me/",
+          "source_repository": "https://github.com/RandomityGuy/MBHaxe",
+          "technology": [
+            "Haxe",
+            "WebGL",
+            "JavaScript"
+          ],
+          "engine": "Heaps.io",
+          "launch_url": "https://marbleblastgold.randomityguy.me/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "MIT (MBHaxe repository); game asset rights separate",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "asset_requirements": [
+            "Curated source lists it as playable in browser; asset inclusion/licensing was not independently established."
+          ],
+          "verification_status": "UNVERIFIED",
+          "last_verified": null,
+          "known_issues": [
+            "This is a port of the game; the MIT code license does not automatically cover original game assets."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "GitHub API on 2026-12-17 reports MIT for MBHaxe."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "notes": []
+    },
+    {
+      "id": "minecraft-1-8-8",
+      "title": "Minecraft 1.8.8",
+      "aliases": [
+        "Minecraft (EaglercraftX)"
+      ],
+      "developer": "Mojang Studios",
+      "publisher": "Mojang Studios",
+      "original_release_year": 2009,
+      "genre": [
+        "sandbox",
+        "survival"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 2009,
+          "is_original": true,
+          "region": null,
+          "notes": "Desktop Java Edition lineage label; EaglercraftX targets Java Edition 1.8.8 clients."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "EaglercraftX 1.8.8",
+          "source_url": "https://wasmarcade.com/minecraft",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebGL",
+            "JavaScript"
+          ],
+          "engine": "EaglercraftX",
+          "launch_url": "https://wasmarcade.com/minecraft",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated source lists it as plays instantly; EaglercraftX and Minecraft assets have separate terms, not resolved here."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Third-party browser client build, not an official Mojang web release."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "need-for-speed-most-wanted",
+      "title": "Need for Speed: Most Wanted",
+      "aliases": [
+        "NFS: Most Wanted (2005)"
+      ],
+      "developer": "EA Black Box",
+      "publisher": "Electronic Arts",
+      "original_release_year": 2005,
+      "genre": [
+        "racing"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 2005,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "NFSMW Online",
+          "source_url": "https://nfsmwonline.com/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "WebSockets"
+          ],
+          "engine": "browser multiplayer build (engine not stated)",
+          "launch_url": "https://nfsmwonline.com/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated source lists it as plays instantly and multiplayer; not tested in this archive."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "quake",
+      "title": "Quake",
+      "aliases": [],
+      "developer": "id Software",
+      "publisher": "GT Interactive",
+      "original_release_year": 1996,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "ms-dos",
+      "platform_releases": [
+        {
+          "platform": "ms-dos",
+          "release_year": 1996,
+          "is_original": true,
+          "region": null,
+          "notes": "Original 1996 release also shipped for Windows; the DOS lineage is used for classification."
+        },
+        {
+          "platform": "windows-classic",
+          "release_year": 1996,
+          "is_original": false,
+          "region": null,
+          "notes": "GLQuake and Windows release."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "NetQuake.io",
+          "source_url": "https://www.netquake.io/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "Quake engine (NetQuake)",
+          "launch_url": "https://www.netquake.io/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated source lists it as free demo and multiplayer; not Playwright-tested in this first pass."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Quake engine source has a GPL lineage; this review did not independently verify the site's build license."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "quake-ii",
+      "title": "Quake II",
+      "aliases": [],
+      "developer": "id Software",
+      "publisher": "Activision",
+      "original_release_year": 1997,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 1997,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "q2.pieter.com browser edition",
+          "source_url": "https://q2.pieter.com/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "FTE-based browser multiplayer edition",
+          "launch_url": "https://q2.pieter.com/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated list calls this an unofficial FTE-based browser multiplayer edition; not tested in this archive."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "quake-iii-arena",
+      "title": "Quake III Arena",
+      "aliases": [
+        "Quake 3 Arena"
+      ],
+      "developer": "id Software",
+      "publisher": "Activision",
+      "original_release_year": 1999,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 1999,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "Q3JS",
+          "source_url": "https://q3js.com/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "ioquake3",
+          "launch_url": "https://q3js.com/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "GPL-3.0 (ioquake3 engine); game data rights not independently verified",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "BROKEN",
+          "last_verified": "2026-12-17",
+          "known_issues": [
+            "Curated source states demo data included and online servers; a real Playwright probe on 2026-12-17 saw no visible canvas after 75 seconds at https://q3js.com/, so it is not counted as playable."
+          ],
+          "test_report": "https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50048268902/job/154287797663",
+          "web_port_release_year": null,
+          "notes": []
+        },
+        {
+          "name": "q3.pieter.com",
+          "source_url": "https://q3.pieter.com/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript"
+          ],
+          "engine": "ioquake3-based browser build",
+          "launch_url": "https://q3.pieter.com/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated source lists a second browser build; kept as another web port of the same game."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "return-to-castle-wolfenstein",
+      "title": "Return to Castle Wolfenstein",
+      "aliases": [
+        "RTCW"
+      ],
+      "developer": "Gray Matter Interactive; Nerve Software",
+      "publisher": "Activision",
+      "original_release_year": 2001,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 2001,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "rtcw.pieter.com browser port",
+          "source_url": "https://rtcw.pieter.com/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "iortcw-based browser build",
+          "launch_url": "https://rtcw.pieter.com/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated source lists it as plays instantly and multiplayer; not Playwright-tested in this first pass."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    },
+    {
+      "id": "the-binding-of-isaac-repentance-plus",
+      "title": "The Binding of Isaac: Repentance+",
+      "aliases": [
+        "The Browsing of Isaac"
+      ],
+      "developer": "Edmund McMillen; Nicalis (Repentance+)",
+      "publisher": "Nicalis",
+      "original_release_year": 2011,
+      "genre": [
+        "action",
+        "roguelike",
+        "role-playing"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 2011,
+          "is_original": true,
+          "region": null,
+          "notes": "Initial The Binding of Isaac release; Repentance+ is a later version/expansion."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "The Browsing of Isaac",
+          "source_url": "https://tboi.online/",
+          "source_repository": "https://github.com/chiikabu/the-browsing-of-isaac",
+          "technology": [
+            "WebAssembly",
+            "Emscripten",
+            "JavaScript"
+          ],
+          "engine": "static recompilation to WebAssembly",
+          "launch_url": "https://tboi.online/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "GPL-3.0",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "UNVERIFIED",
+          "last_verified": null,
+          "known_issues": [
+            "Repository is GPL-3.0; the original game's assets and trademarks remain with their owners."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "GitHub API on 2026-12-17 reports GPL-3.0 and homepage https://tboi.online."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "notes": []
+    },
+    {
+      "id": "the-simpsons-hit-and-run",
+      "title": "The Simpsons: Hit & Run",
+      "aliases": [
+        "Simpsons Hit & Run"
+      ],
+      "developer": "Radical Entertainment",
+      "publisher": "Vivendi Universal Games",
+      "original_release_year": 2003,
+      "genre": [
+        "action-adventure",
+        "racing"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 2003,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "playstation-2",
+          "release_year": 2003,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "xbox-classic",
+          "release_year": 2003,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "shar-wasm",
+          "source_url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript"
+          ],
+          "engine": "recompiled RenderWare game build (details in source)",
+          "launch_url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "Not stated by the curated listing; original game assets may be required."
+          ],
+          "verification_status": "UNVERIFIED",
+          "last_verified": null,
+          "known_issues": [
+            "Curated source calls it a WebAssembly version for desktop browsers; asset requirements are not stated."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": []
+        },
+        {
+          "name": "Vheissu Three.js reconstruction",
+          "source_url": "https://vheissu.github.io/hit-and-run-web/",
+          "source_repository": "https://github.com/Vheissu/hit-and-run-web",
+          "technology": [
+            "WebGL",
+            "JavaScript",
+            "Three.js"
+          ],
+          "engine": "Three.js",
+          "launch_url": "https://vheissu.github.io/hit-and-run-web/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "Original map data (curated source says the Three.js reconstruction uses original map data)"
+          ],
+          "verification_status": "NEEDS_ASSETS",
+          "last_verified": null,
+          "known_issues": [
+            "Source describes a reconstruction, not a direct port of the original engine."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "A second web approach to the same game; deduplicated into one game record."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": []
+    }
+  ]
+}

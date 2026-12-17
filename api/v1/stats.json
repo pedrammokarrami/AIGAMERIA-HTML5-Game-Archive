@@ -1,0 +1,699 @@
+{
+  "schema_version": "1.0.0",
+  "computed_from": [
+    "catalog/games.json",
+    "catalog/platforms.json",
+    "catalog/sources.json",
+    "catalog/genres.json"
+  ],
+  "metrics": {
+    "games": {
+      "total": 48,
+      "with_web_ports": 48,
+      "with_playable_web_port": 6,
+      "with_partial_web_port_only": 0,
+      "by_best_status": {
+        "PLAYABLE": 6,
+        "PARTIALLY_PLAYABLE": 0,
+        "EXTERNAL_ONLY": 20,
+        "NEEDS_ASSETS": 13,
+        "BROKEN": 2,
+        "UNVERIFIED": 6,
+        "UNAVAILABLE": 1
+      },
+      "by_legal_status": {
+        "OPEN_LICENSE": 5,
+        "UNVERIFIED": 38,
+        "PARTIAL_OPEN_LICENSE": 5
+      },
+      "open_license": 5,
+      "partial_open_license": 5,
+      "unverified_legal": 38,
+      "multi_port_games": [
+        {
+          "id": "doom",
+          "title": "Doom",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Silent Space Marine multiplayer build",
+              "verification_status": "UNVERIFIED"
+            },
+            {
+              "name": "wasm-doom source port",
+              "verification_status": "NEEDS_ASSETS"
+            }
+          ]
+        },
+        {
+          "id": "counter-strike-1-6",
+          "title": "Counter-Strike 1.6",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "CSJS browser port",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "WebXash (browser GoldSrc build)",
+              "verification_status": "NEEDS_ASSETS"
+            }
+          ]
+        },
+        {
+          "id": "quake-iii-arena",
+          "title": "Quake III Arena",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Q3JS",
+              "verification_status": "BROKEN"
+            },
+            {
+              "name": "q3.pieter.com",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "the-simpsons-hit-and-run",
+          "title": "The Simpsons: Hit & Run",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "shar-wasm",
+              "verification_status": "UNVERIFIED"
+            },
+            {
+              "name": "Vheissu Three.js reconstruction",
+              "verification_status": "NEEDS_ASSETS"
+            }
+          ]
+        }
+      ]
+    },
+    "web_ports": {
+      "total": 52,
+      "playable": 6,
+      "partially_playable": 0,
+      "external_only": 21,
+      "needs_assets": 13,
+      "unverified": 8,
+      "broken": 3,
+      "unavailable": 1,
+      "by_status": {
+        "PLAYABLE": 6,
+        "PARTIALLY_PLAYABLE": 0,
+        "EXTERNAL_ONLY": 21,
+        "NEEDS_ASSETS": 13,
+        "BROKEN": 3,
+        "UNVERIFIED": 8,
+        "UNAVAILABLE": 1
+      }
+    },
+    "platforms": {
+      "total": 38,
+      "with_any_game": 13,
+      "with_playable_browser_game": 3,
+      "with_playable_or_partial_browser_game": 3,
+      "by_family": {
+        "PC & Browser Native": 8,
+        "Microsoft": 27,
+        "Sony": 8,
+        "Nintendo": 6,
+        "Sega": 2,
+        "Arcade": 2,
+        "Atari": 1
+      },
+      "stats": {
+        "nintendo-arcade-classics": {
+          "id": "nintendo-arcade-classics",
+          "name": "Nintendo Arcade / Classics",
+          "family": "Nintendo",
+          "release_year": null,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "nes": {
+          "id": "nes",
+          "name": "Nintendo Entertainment System (NES)",
+          "family": "Nintendo",
+          "release_year": 1983,
+          "browser_track": "browser_candidate",
+          "game_count": 2,
+          "web_port_count": 2,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "snes": {
+          "id": "snes",
+          "name": "Super Nintendo Entertainment System (SNES)",
+          "family": "Nintendo",
+          "release_year": 1990,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "game-boy": {
+          "id": "game-boy",
+          "name": "Game Boy",
+          "family": "Nintendo",
+          "release_year": 1989,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "game-boy-color": {
+          "id": "game-boy-color",
+          "name": "Game Boy Color",
+          "family": "Nintendo",
+          "release_year": 1998,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "game-boy-advance": {
+          "id": "game-boy-advance",
+          "name": "Game Boy Advance",
+          "family": "Nintendo",
+          "release_year": 2001,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "nintendo-64": {
+          "id": "nintendo-64",
+          "name": "Nintendo 64",
+          "family": "Nintendo",
+          "release_year": 1996,
+          "browser_track": "browser_candidate",
+          "game_count": 4,
+          "web_port_count": 4,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "nintendo-ds": {
+          "id": "nintendo-ds",
+          "name": "Nintendo DS",
+          "family": "Nintendo",
+          "release_year": 2004,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "nintendo-3ds": {
+          "id": "nintendo-3ds",
+          "name": "Nintendo 3DS",
+          "family": "Nintendo",
+          "release_year": 2011,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "playstation": {
+          "id": "playstation",
+          "name": "PlayStation (PS1)",
+          "family": "Sony",
+          "release_year": 1994,
+          "browser_track": "browser_candidate",
+          "game_count": 2,
+          "web_port_count": 2,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "playstation-2": {
+          "id": "playstation-2",
+          "name": "PlayStation 2",
+          "family": "Sony",
+          "release_year": 2000,
+          "browser_track": "browser_candidate",
+          "game_count": 5,
+          "web_port_count": 6,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "psp": {
+          "id": "psp",
+          "name": "PlayStation Portable",
+          "family": "Sony",
+          "release_year": 2004,
+          "browser_track": "browser_candidate",
+          "game_count": 1,
+          "web_port_count": 1,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "playstation-vita": {
+          "id": "playstation-vita",
+          "name": "PlayStation Vita",
+          "family": "Sony",
+          "release_year": 2011,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "playstation-3": {
+          "id": "playstation-3",
+          "name": "PlayStation 3",
+          "family": "Sony",
+          "release_year": 2006,
+          "browser_track": "unsupported_research",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "playstation-4": {
+          "id": "playstation-4",
+          "name": "PlayStation 4",
+          "family": "Sony",
+          "release_year": 2013,
+          "browser_track": "unsupported_research",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "sg-1000": {
+          "id": "sg-1000",
+          "name": "SG-1000",
+          "family": "Sega",
+          "release_year": 1983,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "master-system": {
+          "id": "master-system",
+          "name": "Master System",
+          "family": "Sega",
+          "release_year": 1985,
+          "browser_track": "browser_candidate",
+          "game_count": 1,
+          "web_port_count": 1,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "mega-drive": {
+          "id": "mega-drive",
+          "name": "Mega Drive / Genesis",
+          "family": "Sega",
+          "release_year": 1988,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "sega-cd": {
+          "id": "sega-cd",
+          "name": "Sega CD",
+          "family": "Sega",
+          "release_year": 1991,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "game-gear": {
+          "id": "game-gear",
+          "name": "Game Gear",
+          "family": "Sega",
+          "release_year": 1990,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "sega-saturn": {
+          "id": "sega-saturn",
+          "name": "Sega Saturn",
+          "family": "Sega",
+          "release_year": 1994,
+          "browser_track": "research_only",
+          "game_count": 1,
+          "web_port_count": 1,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-2600": {
+          "id": "atari-2600",
+          "name": "Atari 2600",
+          "family": "Atari",
+          "release_year": 1977,
+          "browser_track": "browser_candidate",
+          "game_count": 1,
+          "web_port_count": 1,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-5200": {
+          "id": "atari-5200",
+          "name": "Atari 5200",
+          "family": "Atari",
+          "release_year": 1982,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-7800": {
+          "id": "atari-7800",
+          "name": "Atari 7800",
+          "family": "Atari",
+          "release_year": 1984,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-lynx": {
+          "id": "atari-lynx",
+          "name": "Atari Lynx",
+          "family": "Atari",
+          "release_year": 1989,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-jaguar": {
+          "id": "atari-jaguar",
+          "name": "Atari Jaguar",
+          "family": "Atari",
+          "release_year": 1993,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "ms-dos": {
+          "id": "ms-dos",
+          "name": "MS-DOS",
+          "family": "Microsoft",
+          "release_year": 1981,
+          "browser_track": "browser_candidate",
+          "game_count": 9,
+          "web_port_count": 10,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "windows-classic": {
+          "id": "windows-classic",
+          "name": "Windows Classic Games",
+          "family": "Microsoft",
+          "release_year": 1995,
+          "browser_track": "browser_candidate",
+          "game_count": 16,
+          "web_port_count": 19,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "xbox-classic": {
+          "id": "xbox-classic",
+          "name": "Xbox (Classic)",
+          "family": "Microsoft",
+          "release_year": 2001,
+          "browser_track": "browser_candidate",
+          "game_count": 2,
+          "web_port_count": 3,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "xbox-360": {
+          "id": "xbox-360",
+          "name": "Xbox 360",
+          "family": "Microsoft",
+          "release_year": 2005,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "arcade": {
+          "id": "arcade",
+          "name": "Arcade (Classic)",
+          "family": "Arcade",
+          "release_year": null,
+          "browser_track": "browser_candidate",
+          "game_count": 2,
+          "web_port_count": 2,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "mame": {
+          "id": "mame",
+          "name": "MAME-Compatible Arcade Systems",
+          "family": "Arcade",
+          "release_year": 1997,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "neo-geo": {
+          "id": "neo-geo",
+          "name": "Neo Geo",
+          "family": "Arcade",
+          "release_year": 1990,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "cps1": {
+          "id": "cps1",
+          "name": "Capcom Play System 1 (CPS1)",
+          "family": "Arcade",
+          "release_year": 1988,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "cps2": {
+          "id": "cps2",
+          "name": "Capcom Play System 2 (CPS2)",
+          "family": "Arcade",
+          "release_year": 1993,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "cps3": {
+          "id": "cps3",
+          "name": "Capcom Play System 3 (CPS3)",
+          "family": "Arcade",
+          "release_year": 1996,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "arcade-other": {
+          "id": "arcade-other",
+          "name": "Other Arcade Systems",
+          "family": "Arcade",
+          "release_year": null,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "browser-html5": {
+          "id": "browser-html5",
+          "name": "Browser (HTML5) Native",
+          "family": "PC & Browser Native",
+          "release_year": 2014,
+          "browser_track": "browser_candidate",
+          "game_count": 8,
+          "web_port_count": 8,
+          "browser_playable_games": 4,
+          "browser_playable_web_ports": 4,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        }
+      }
+    },
+    "genres": {
+      "total": 25,
+      "counts": {
+        "puzzle": 3,
+        "adventure": 5,
+        "role-playing": 5,
+        "survival": 2,
+        "text-adventure": 1,
+        "arcade": 6,
+        "racing": 5,
+        "maze": 2,
+        "casual": 1,
+        "endless-runner": 1,
+        "strategy": 1,
+        "turn-based-strategy": 1,
+        "4x": 1,
+        "first-person-shooter": 10,
+        "platformer": 8,
+        "action": 10,
+        "real-time-strategy": 3,
+        "point-and-click": 2,
+        "action-adventure": 8,
+        "roguelike": 2,
+        "sandbox": 1,
+        "party": 1,
+        "sports": 2,
+        "fighting": 1,
+        "shoot-em-up": 1
+      }
+    },
+    "years": {
+      "1980": 1,
+      "1982": 1,
+      "1985": 1,
+      "1987": 1,
+      "1989": 1,
+      "1990": 1,
+      "1991": 1,
+      "1992": 2,
+      "1993": 2,
+      "1995": 1,
+      "1996": 6,
+      "1997": 2,
+      "1998": 2,
+      "1999": 1,
+      "2000": 3,
+      "2001": 4,
+      "2003": 4,
+      "2004": 1,
+      "2005": 1,
+      "2006": 1,
+      "2008": 1,
+      "2009": 1,
+      "2011": 1,
+      "2012": 3,
+      "2013": 1,
+      "2014": 4
+    },
+    "sources": {
+      "total": 15,
+      "reviewed": 15,
+      "clear_license": 8,
+      "unclear_license": 7
+    }
+  },
+  "status_legend": {
+    "PLAYABLE": "Real Chromium/Playwright probe passed: game surface visible, no fatal page error, non-blank surface, loading overlay cleared, and input effect observed (or documented DOM input effect).",
+    "PARTIALLY_PLAYABLE": "Real probe passed the limited checks recorded in the probe; the probe notes state what was not verified.",
+    "EXTERNAL_ONLY": "Playable on the source website; this archive links to that page and did not copy the game.",
+    "NEEDS_ASSETS": "The web build requires external game files/assets that are not included in this archive.",
+    "BROKEN": "A real test attempted the page and failed; see known_issues/test_report.",
+    "UNVERIFIED": "Identified from a source, but no independent Playwright verification has passed yet.",
+    "UNAVAILABLE": "The source or launch page is unavailable."
+  }
+}
