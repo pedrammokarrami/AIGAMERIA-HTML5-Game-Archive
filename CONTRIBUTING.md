@@ -36,7 +36,7 @@ Thanks for helping the archive stay accurate. The rule is simple: **a real test 
    npm run build:catalog
    ```
 
-6. Add a probe to `validation/probes.json` only if the game can be checked automatically. A probe must include the surface selector, input actions and what a pass means. If it needs the user's files, mark `NEEDS_ASSETS` instead of adding a probe that cannot pass.
+6. Add a probe to `validation/probes.json` only if the game can be checked automatically. A probe must include the surface selector, any real pre-surface clicks (`pre_surface_click_texts`), input actions and what a pass means. If it needs the user's files, use `classification_on_pass: PLAYABLE_WITH_USER_FILES` only when a real run with those legal files passes; otherwise keep the legacy `NEEDS_USER_ASSETS` / `NEEDS_COMPATIBILITY_TEST` status.
 7. Run the real test:
 
    ```bash
@@ -51,12 +51,17 @@ Thanks for helping the archive stay accurate. The rule is simple: **a real test 
 ## Choosing a status
 
 - `PLAYABLE`: a real Chromium probe passed all of the following: page loaded (no top-level 4xx/5xx), a visible game surface, no fatal page error, non-blank surface, loading overlay cleared, and an input effect (or a documented DOM effect).
+- `PLAYABLE_WITH_USER_FILES`: a real Playwright run passed only after the user supplied the legal files listed in `asset_requirements`. It is separate from asset-free `PLAYABLE`; see `docs/PLAYABLE-WITH-USER-FILES.md`.
 - `PARTIALLY_PLAYABLE`: real checks passed only for a documented subset. The probe note must say what was not verified (for example a lap, a login, a server-dependent mode or a full game session).
+- `NEEDS_COMPATIBILITY_TEST`: a credible port or emulator route exists, but this specific game has not passed a per-game test. Legacy `NEEDS_USER_ASSETS`, `NEEDS_ASSETS`, `EXTERNAL_ONLY` and `UNVERIFIED` map here.
+- `RESEARCH_ONLY`: research, metadata or an experimental implementation only; no per-game browser execution route is claimed.
 - `EXTERNAL_ONLY`: the source website is the launch point. Link it; do not claim it was embedded or tested unless it was.
-- `NEEDS_ASSETS`: the build requires files the archive does not include. List the required files in `asset_requirements`.
+- `NEEDS_ASSETS` / `NEEDS_USER_ASSETS`: the build requires files the archive does not include. List the required files in `asset_requirements`.
 - `BROKEN`: a real test failed. Record the error in `known_issues` and point `test_report` at the real report.
 - `UNAVAILABLE`: the page or source is unavailable.
 - `UNVERIFIED`: not tested yet. This is the correct starting status.
+
+Every port and game also carries the additive seven-value `playability_class`. Do not hand-write it; `scripts/apply-playability-expansion.mjs` normalizes metadata and `scripts/apply-verification.mjs` updates it only from real Playwright results.
 
 ## Deduplication rules
 

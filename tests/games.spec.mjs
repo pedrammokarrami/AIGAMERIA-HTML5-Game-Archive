@@ -18,6 +18,11 @@ function normalizeKey(key) {
   return key;
 }
 
+function fatalPageErrors(probe, errors) {
+  const allowed = (probe.allowed_page_errors || []).map((pattern) => new RegExp(pattern, 'i'));
+  return errors.filter((error) => !allowed.some((regex) => regex.test(error)));
+}
+
 async function detectSurface(page, probe, timeoutMs = 75_000) {
   const minWidth = probe.surface_min?.width ?? 100;
   const minHeight = probe.surface_min?.height ?? 80;
@@ -350,7 +355,7 @@ for (const probe of probes) {
       await performPreSurfaceClicks(page, probe);
       const surface = await detectSurface(page, probe);
       expect(surface, `No visible game surface matched ${JSON.stringify(probe.surface_selectors)} at ${probe.url}`).toBeTruthy();
-      expect(pageErrors, `Fatal page errors while loading ${probe.url}`).toEqual([]);
+      expect(fatalPageErrors(probe, pageErrors), `Fatal page errors while loading ${probe.url}: ${fatalPageErrors(probe, pageErrors).join(' | ')}`).toEqual([]);
 
       let loading = { cleared: true, remaining: 0, allowed: false };
       if (!probe.allow_loading_overlay) {
@@ -448,7 +453,7 @@ for (const probe of probes) {
         expect(effectObserved, `Input was dispatched but no visible effect was detected at ${probe.url}`).toBe(true);
       }
 
-      expect(pageErrors, `Fatal page errors after input at ${probe.url}`).toEqual([]);
+      expect(fatalPageErrors(probe, pageErrors), `Fatal page errors after input at ${probe.url}: ${fatalPageErrors(probe, pageErrors).join(' | ')}`).toEqual([]);
       const stillVisible = await surface.locator.isVisible().catch(() => false);
       expect(stillVisible, `Game surface disappeared after input at ${probe.url}`).toBe(true);
 
@@ -474,6 +479,8 @@ for (const probe of probes) {
         dom_effect_passed: domEffectPassed,
         effect_observed: effectObserved,
         page_errors: pageErrors,
+        fatal_page_errors: fatalPageErrors(probe, pageErrors),
+        allowed_page_error_patterns: probe.allowed_page_errors || [],
         console_error_count: consoleErrors.length,
         console_error_samples: consoleErrors.slice(0, 5),
         classification_on_pass: probe.classification_on_pass,

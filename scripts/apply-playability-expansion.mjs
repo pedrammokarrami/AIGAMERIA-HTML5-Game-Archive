@@ -444,10 +444,12 @@ const PROBE_SPECS = [
       surface_selectors: ['#gamecontainer', '#gamescreen', '#sky', '#flyarea'],
       surface_min: { width: 150, height: 100 },
       allow_loading_overlay: false,
+      allowed_page_errors: ['NotAllowedError', 'play\\(\\) failed because the user didn\'t interact'],
       input: { click_surface_first: true, keys: ['Space', 'ArrowUp'], expect_effect: true, post_input_wait_ms: 1600 },
       partial_note: null,
       notes: [
-        'GitHub Pages DOM/CSS build. The probe clicks the game surface, sends real Space/ArrowUp input and requires a visible screenshot effect.'
+        'GitHub Pages DOM/CSS build. The probe clicks the game surface, sends real Space/ArrowUp input and requires a visible screenshot effect.',
+        'The page starts its buzz.js sound before a user gesture; Chromium may reject that autoplay play() promise with NotAllowedError. The probe records all page errors and only treats non-autoplay errors as fatal.'
       ]
     }
   },
