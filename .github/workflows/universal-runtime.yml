@@ -1,0 +1,133 @@
+name: Universal gaming runtime verification
+
+on:
+  push:
+    branches:
+      - 'runtime/**'
+    paths:
+      - 'runtime/**'
+      - '.github/workflows/universal-runtime.yml'
+      - 'package.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: universal-runtime-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-runtime:
+    name: Build and verify Universal Gaming Runtime
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out runtime branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Create and verify backup branch before merge
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BASE_SHA=$(git rev-parse origin/feature/source-vault-final)
+          BACKUP_BRANCH="backup/source-vault-final-${GITHUB_RUN_ID}"
+          git branch "$BACKUP_BRANCH" "$BASE_SHA"
+          git push origin "$BACKUP_BRANCH"
+          git fetch origin "$BACKUP_BRANCH:refs/remotes/origin/$BACKUP_BRANCH"
+          BACKUP_SHA=$(git rev-parse "origin/$BACKUP_BRANCH")
+          test "$BACKUP_SHA" = "$BASE_SHA"
+          mkdir -p runtime/evidence
+          node -e '
+            const fs = require("node:fs");
+            const data = {
+              schema_version: "1.0.0",
+              verified_at: new Date().toISOString(),
+              verified: true,
+              source_branch: "feature/source-vault-final",
+              base_commit_sha: process.argv[1],
+              backup_branch: process.argv[2],
+              backup_commit_sha: process.argv[3],
+              note: "Backup branch points to the same commit as feature/source-vault-final before runtime integration was merged."
+            };
+            fs.writeFileSync("runtime/evidence/backup-verification.json", JSON.stringify(data, null, 2) + "\n");
+          ' "$BASE_SHA" "$BACKUP_BRANCH" "$BACKUP_SHA"
+          echo "Verified backup $BACKUP_BRANCH at $BACKUP_SHA"
+
+      - name: Merge source-vault PR branch into runtime branch
+        run: |
+          set -euo pipefail
+          git merge --no-edit -X ours origin/feature/source-vault-final
+          git log -1 --stat --oneline
+
+      - name: Install JavaScript dependencies and browser
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Install native build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential zlib1g-dev
+
+      - name: Run runtime verification, build probes, API tests and existing tests
+        id: verify
+        run: node runtime/scripts/run-runtime-verification.mjs
+
+      - name: Upload verification evidence and docs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: universal-runtime-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            runtime/evidence
+            runtime/catalog
+            api/v1/runtime
+            UNIVERSAL-RUNTIME-ARCHITECTURE.md
+            RUNTIME-COMPATIBILITY-MATRIX.md
+            RUNTIME-LICENSE-AUDIT.md
+            RUNTIME-VERIFICATION-REPORT.md
+            RUNTIME-API-SPECIFICATION.md
+            RUNTIME-ADAPTER-SPECIFICATION.md
+            PLATFORM-EXECUTION-STRATEGY.md
+            AI-GAMING-INTEGRATION.md
+            RUNTIME-SECURITY-REPORT.md
+            IMPLEMENTATION-ROADMAP.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit verification evidence, generated catalog and docs
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No runtime verification changes to commit."
+          else
+            git commit -m "chore: record universal runtime verification evidence [skip ci]"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            done
+          fi
+
+      - name: Fail if verification failed
+        if: always()
+        run: |
+          test "${{ steps.verify.outcome }}" = "success"

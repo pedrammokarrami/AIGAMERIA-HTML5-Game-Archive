@@ -24,7 +24,12 @@
     "vault:verify": "node scripts/source-vault/verify-integrity.mjs",
     "vault:build": "node scripts/source-vault/build-probes.mjs",
     "vault:reports": "node scripts/source-vault/generate-reports.mjs",
-    "vault:all": "node scripts/source-vault/import.mjs --update && node scripts/source-vault/build-probes.mjs && node scripts/source-vault/generate-reports.mjs"
+    "vault:all": "node scripts/source-vault/import.mjs --update && node scripts/source-vault/build-probes.mjs && node scripts/source-vault/generate-reports.mjs",
+    "runtime:catalog": "node runtime/scripts/generate-runtime-catalog.mjs",
+    "runtime:verify": "node runtime/scripts/run-runtime-verification.mjs",
+    "runtime:docs": "node runtime/scripts/generate-runtime-docs.mjs",
+    "runtime:test": "node --test runtime/test/platform-detector.test.mjs runtime/test/security.test.mjs runtime/test/license-policy.test.mjs runtime/test/catalog.test.mjs runtime/test/resolver.test.mjs",
+    "runtime:api-test": "node --test runtime/test/api.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
