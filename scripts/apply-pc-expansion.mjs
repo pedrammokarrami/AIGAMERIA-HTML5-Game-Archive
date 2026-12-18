@@ -25,6 +25,11 @@ const [expansion, gamesData, probesData] = await Promise.all([
 ]);
 
 const commonNotes = Array.isArray(expansion.common_notes) ? expansion.common_notes : [];
+const expansionIds = new Set((expansion.games || []).map((spec) => spec.id));
+const probeSpecIds = new Set((expansion.games || [])
+  .filter((spec) => Array.isArray(spec.probe_keys) && spec.probe_keys.length > 0)
+  .map((spec) => spec.id));
+probesData.probes = (probesData.probes || []).filter((probe) => !expansionIds.has(probe.game_id) || probeSpecIds.has(probe.game_id));
 const games = gamesData.games;
 const gamesById = new Map(games.map((game) => [game.id, game]));
 const addedGames = [];
@@ -152,6 +157,9 @@ function buildProbe(spec, game) {
     surface_selectors: ['canvas'],
     surface_min: { width: 90, height: 80 },
     allow_loading_overlay: Boolean(spec.allow_loading_overlay),
+    ...(Array.isArray(spec.allowed_page_errors) && spec.allowed_page_errors.length > 0
+      ? { allowed_page_errors: spec.allowed_page_errors }
+      : {}),
     ...(Array.isArray(spec.pre_surface_click_texts) && spec.pre_surface_click_texts.length > 0
       ? { pre_surface_click_texts: spec.pre_surface_click_texts, pre_surface_click_wait_ms: 1500 }
       : {}),

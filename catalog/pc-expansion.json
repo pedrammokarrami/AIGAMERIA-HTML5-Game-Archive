@@ -26,6 +26,7 @@
       "touch_support": null,
       "probe_keys": ["ArrowUp", "ArrowLeft", "ArrowRight", "ArrowDown"],
       "allow_loading_overlay": true,
+      "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first"],
       "probe_note": "The live page says to use the arrow keys to drive the car and keeps a 'Loading...' text node inside the #racer container after the game runs, so the probe allows that overlay text; it still requires a non-blank changing Canvas and an observed input effect after real clicks and held arrow keys.",
       "notes": [
         "The live page was checked on 2026-12-18 and exposes a 1024x768 Canvas; the author's article is dated 2012.",
@@ -55,6 +56,7 @@
       "keyboard_support": true,
       "touch_support": null,
       "probe_keys": ["Space", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"],
+      "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first"],
       "probe_note": "The live page says 'Press Space to Play'; the probe clicks the playfield canvas, presses Space to start and then arrow keys, requiring a changing Canvas.",
       "notes": [
         "The live page was checked on 2026-12-18 and exposes a 104x204 playfield Canvas plus HUD canvases.",
@@ -84,6 +86,7 @@
       "keyboard_support": true,
       "touch_support": null,
       "probe_keys": ["Space", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"],
+      "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first"],
       "notes": [
         "Live page checked on 2026-12-18; the project is an independent JavaScript implementation, not an official Breakout release.",
         "The author's games index says these games were built between 2011 and 2013; exact first release dates are not independently established."
@@ -111,6 +114,7 @@
       "keyboard_support": true,
       "touch_support": null,
       "probe_keys": ["Space", "ArrowUp", "ArrowDown", "KeyW", "KeyS"],
+      "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first"],
       "notes": [
         "Live page checked on 2026-12-18; the project is an independent JavaScript implementation, not an official Pong release.",
         "The author's games index says these games were built between 2011 and 2013; exact first release dates are not independently established."
@@ -138,6 +142,7 @@
       "keyboard_support": true,
       "touch_support": null,
       "probe_keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"],
+      "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first"],
       "notes": [
         "Live page checked on 2026-12-18.",
         "The author's games index says these games were built between 2011 and 2013; exact first release dates are not independently established."
@@ -165,6 +170,7 @@
       "keyboard_support": true,
       "touch_support": null,
       "probe_keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyW", "KeyA", "KeyS", "KeyD"],
+      "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first"],
       "notes": [
         "Live page checked on 2026-12-18.",
         "The author's games index says these games were built between 2011 and 2013; exact first release dates are not independently established."
@@ -192,6 +198,7 @@
       "keyboard_support": true,
       "touch_support": null,
       "probe_keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyW", "KeyA", "KeyS", "KeyD"],
+      "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first"],
       "notes": [
         "Live page checked on 2026-12-18; the repository LICENSE copyright notice begins in 2014.",
         "The author's games index says these games were built between 2011 and 2013; the repository copyright years are recorded in the license audit."
@@ -219,6 +226,7 @@
       "keyboard_support": true,
       "touch_support": null,
       "probe_keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "Space", "KeyA", "KeyD", "KeyW"],
+      "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first"],
       "notes": [
         "Live page checked on 2026-12-18; the repository LICENSE copyright notice begins in 2013.",
         "The author's games index says these games were built between 2011 and 2013; the repository copyright years are recorded in the license audit."
@@ -326,10 +334,11 @@
       "controller_support": ["keyboard", "mouse"],
       "keyboard_support": true,
       "touch_support": null,
-      "probe_keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space", "Enter", "KeyW", "KeyA", "KeyS", "KeyD"],
+      "probe_keys": [],
       "notes": [
         "The official entry page lists Adventure and Platformer genres and Desktop category; its description calls the game a 3D platformer.",
-        "GitHub license API reports MIT for the js13kGames/unifrost mirror; the live page was checked on 2026-12-18."
+        "GitHub license API reports MIT for the js13kGames/unifrost mirror; the live page was checked on 2026-12-18.",
+        "The desktop Playwright probe on 2026-12-18 timed out at the 180 s test limit in headless Chromium while rendering this 3D WebGL entry, so the game stays NEEDS_COMPATIBILITY_TEST rather than being claimed playable."
       ]
     },
     {
@@ -599,6 +608,7 @@
       "keyboard_support": true,
       "touch_support": true,
       "probe_keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space", "Enter"],
+      "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first", "setValueAtTime.*finite non-negative"],
       "notes": [
         "The official entry page lists Casual and Puzzle genres and Desktop and Mobile categories; the entry is an 8.32 KB 15-puzzle-like slide game.",
         "GitHub license API reports MIT for the js13kGames/railbow mirror; a live browser check on 2026-12-18 showed the Canvas changing after real click and key input."
