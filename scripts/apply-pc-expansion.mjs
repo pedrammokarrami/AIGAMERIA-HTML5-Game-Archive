@@ -143,6 +143,7 @@ function buildProbe(spec, game) {
   const portIndex = game.web_ports.findIndex((port) => port.launch_url === spec.launch_url || port.source_url === spec.source_url);
   if (portIndex < 0) throw new Error(`No web port matches ${spec.launch_url} for ${spec.id}`);
   const port = game.web_ports[portIndex];
+  const keys = unique([...(spec.probe_keys || []), '1', 'KeyZ', 'KeyX']);
   return {
     game_id: spec.id,
     port_index: portIndex,
@@ -150,10 +151,13 @@ function buildProbe(spec, game) {
     classification_on_pass: 'PLAYABLE',
     surface_selectors: ['canvas'],
     surface_min: { width: 90, height: 80 },
-    allow_loading_overlay: false,
+    allow_loading_overlay: Boolean(spec.allow_loading_overlay),
+    ...(Array.isArray(spec.pre_surface_click_texts) && spec.pre_surface_click_texts.length > 0
+      ? { pre_surface_click_texts: spec.pre_surface_click_texts, pre_surface_click_wait_ms: 1500 }
+      : {}),
     input: {
       click_surface_first: true,
-      keys: spec.probe_keys,
+      keys,
       expect_effect: true,
       post_click_wait_ms: 1200,
       post_input_wait_ms: 2000,

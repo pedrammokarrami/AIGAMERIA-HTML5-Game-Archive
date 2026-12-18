@@ -25,7 +25,8 @@
       "keyboard_support": true,
       "touch_support": null,
       "probe_keys": ["ArrowUp", "ArrowLeft", "ArrowRight", "ArrowDown"],
-      "probe_note": "The live page says to use the arrow keys to drive the car; the probe clicks the canvas to focus it, holds the arrow keys and requires a changing game surface.",
+      "allow_loading_overlay": true,
+      "probe_note": "The live page says to use the arrow keys to drive the car and keeps a 'Loading...' text node inside the #racer container after the game runs, so the probe allows that overlay text; it still requires a non-blank changing Canvas and an observed input effect after real clicks and held arrow keys.",
       "notes": [
         "The live page was checked on 2026-12-18 and exposes a 1024x768 Canvas; the author's article is dated 2012.",
         "The author's games index says these games were built between 2011 and 2013 and still run in modern browsers; exact first release dates are not independently established.",
@@ -380,6 +381,7 @@
       "keyboard_support": true,
       "touch_support": true,
       "probe_keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space", "Enter", "KeyW", "KeyA", "KeyS", "KeyD"],
+      "pre_surface_click_texts": ["Tap to start"],
       "notes": [
         "The official entry page lists Management, Simulation and Strategy genres and Desktop and Mobile categories; its tagline reads 'You are the unicorn who builds parks.'",
         "GitHub license API reports MIT for the js13kGames/unicorn-tycoon mirror; the live page was checked on 2026-12-18 and shows a 'Tap to start' button."
@@ -488,6 +490,7 @@
       "keyboard_support": true,
       "touch_support": true,
       "probe_keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space", "Enter", "KeyW", "KeyA", "KeyS", "KeyD"],
+      "pre_surface_click_texts": ["PRESS START"],
       "notes": [
         "The official entry page lists Action, Arcade and Roguelike genres and Desktop and Mobile categories.",
         "GitHub license API reports MIT for the js13kGames/runicorn-zombie-apocalypse mirror; the live page was checked on 2026-12-18."
