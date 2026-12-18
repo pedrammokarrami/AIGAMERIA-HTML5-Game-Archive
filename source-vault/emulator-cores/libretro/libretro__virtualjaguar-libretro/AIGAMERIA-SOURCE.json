@@ -1,0 +1,806 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-virtualjaguar-libretro",
+  "title": "Virtual Jaguar libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Atari Jaguar",
+    "Atari Jaguar CD"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/virtualjaguar-libretro",
+  "repository_owner": "libretro",
+  "repository_name": "virtualjaguar-libretro",
+  "repository_full_name": "libretro/virtualjaguar-libretro",
+  "original_repository_input": "libretro/virtualjaguar-libretro",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "128e158ea460cdf0ff76b1341b7ff12f1bc6c78e",
+  "upstream_commit_url": "https://github.com/libretro/virtualjaguar-libretro/commit/128e158ea460cdf0ff76b1341b7ff12f1bc6c78e",
+  "upstream_version": "master@128e158ea460",
+  "upstream_description": "Atari Jaguar and Jaguar CD emulator for libretro/RetroArch — the actively maintained continuation of Virtual Jaguar. Embedded BIOS, save states, netplay link cable, RetroAchievements.",
+  "upstream_stars": 64,
+  "upstream_forks": 63,
+  "upstream_pushed_at": "2026-12-18T00:37:32Z",
+  "upstream_size_kb": 43106,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:47:28.702Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__virtualjaguar-libretro",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "7 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "app/third_party/musashi/LICENSE",
+      "app/third_party/nanosvg/LICENSE.txt",
+      "app/third_party/stb/LICENSE",
+      "deps/libchdr/LICENSE.txt",
+      "deps/libchdr/deps/lzma-25.01/LICENSE",
+      "src/bios/budboot/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "7 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "3 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Atari Jaguar and Jaguar CD libretro core. Upstream may embed or require BIOS; BIOS files are never imported.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 2064,
+    "directory_count": 176,
+    "total_bytes": 59929789,
+    "source_file_count": 1428,
+    "source_bytes": 26807725,
+    "license_files": [
+      "LICENSE",
+      "app/third_party/musashi/LICENSE",
+      "app/third_party/nanosvg/LICENSE.txt",
+      "app/third_party/stb/LICENSE",
+      "deps/libchdr/LICENSE.txt",
+      "deps/libchdr/deps/lzma-25.01/LICENSE",
+      "src/bios/budboot/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "app/README.md",
+      "app/packaging/README.md",
+      "app/packaging/macos/store/README.md",
+      "app/packaging/steam/README.md",
+      "app/packaging/windows/msix/README.md",
+      "app/shaders/README.txt",
+      "app/test/golden/gl/README.md",
+      "app/tests/fixtures/symbols/README.md",
+      "app/third_party/musashi/README.md"
+    ],
+    "build_files": [
+      "Makefile",
+      "Package.swift",
+      "app/CMakeLists.txt",
+      "app/packaging/windows/upgrade-fixture/CMakeLists.txt",
+      "deps/libchdr/CMakeLists.txt",
+      "deps/libchdr/deps/lzma-25.01/CMakeLists.txt",
+      "deps/libchdr/deps/miniz-3.1.1/CMakeLists.txt",
+      "deps/libchdr/deps/zstd-1.5.7/CMakeLists.txt",
+      "test/acid/Makefile",
+      "tools/jaguar-toolchain/native-c/Makefile"
+    ],
+    "test_markers": [
+      ".github/scripts/tests/checkpoint.test.cjs",
+      ".github/scripts/tests/core-workflow-contract.rb",
+      ".github/scripts/tests/release-cores.test.cjs",
+      ".github/scripts/tests/release-packages.test.cjs",
+      ".github/scripts/tests/temp-linux-routing.test.cjs",
+      "app/test/devices_e2e.cpp",
+      "app/test/devices_test.cpp",
+      "app/test/gl-qualification/gl_qualify.py",
+      "app/test/gl-qualification/identical-to-plain.txt",
+      "app/test/gl-qualification/known-broken.txt"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      ".agents/skills/vj-debug/SKILL.md",
+      ".claude/skills/vj-debug/SKILL.md",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      ".github/copilot-instructions.md",
+      ".github/skills/code-review/SKILL.md",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "SECURITY.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/acid-test.yml",
+      ".github/workflows/app-package.yml",
+      ".github/workflows/app.yml",
+      ".github/workflows/artifacts.yml",
+      ".github/workflows/c-cpp.yml",
+      ".github/workflows/chdman-tools.yml",
+      ".github/workflows/cheat-import.yml",
+      ".github/workflows/cheat-packs-bump.yml",
+      ".github/workflows/clang-format.yml",
+      ".github/workflows/claude.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".md": 185,
+      "(no extension)": 29,
+      ".toml": 1,
+      ".yml": 55,
+      ".sh": 97,
+      ".json": 23,
+      ".cjs": 7,
+      ".py": 83,
+      ".rb": 1,
+      ".common": 1,
+      ".swift": 2,
+      ".txt": 79,
+      ".cmake": 37,
+      ".example": 1,
+      ".png": 135,
+      ".icns": 1,
+      ".ico": 2,
+      ".svg": 2,
+      ".env": 1,
+      ".desktop": 1,
+      ".xml": 2,
+      ".in": 11,
+      ".plist": 2,
+      ".xcprivacy": 1,
+      ".cpp": 308,
+      ".ps1": 10,
+      ".h": 347,
+      ".iss": 1,
+      ".manifest": 2,
+      ".slang": 4,
+      ".slangp": 4,
+      ".mm": 6,
+      ".inc": 4,
+      ".ini": 1,
+      ".cht": 32,
+      ".cof": 3,
+      ".abs": 1,
+      ".s": 169,
+      ".supp": 1,
+      ".c": 330,
+      ".asm": 3,
+      ".t": 3,
+      ".info": 1,
+      ".dockerfile": 1,
+      ".dockerignore": 1,
+      ".asc": 1,
+      ".pub": 1,
+      ".1": 1,
+      ".list": 4,
+      ".cfg": 1,
+      ".yaml": 1,
+      ".mk": 2,
+      ".pem": 1,
+      ".webp": 28,
+      ".js": 2,
+      ".html": 12,
+      ".css": 1,
+      ".tsv": 1,
+      ".jag": 1,
+      ".press": 3,
+      ".j64": 7,
+      ".patterns": 1,
+      ".cmd": 2,
+      ".gdbinit": 1,
+      ".ld": 2
+    },
+    "top_level_entries": [
+      ".agents",
+      ".clang-format",
+      ".clang-tidy",
+      ".claude",
+      ".codex",
+      ".ecrc",
+      ".editorconfig",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".travis.yml",
+      ".ubsan-ignorelist",
+      ".yamllint",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "Makefile",
+      "Makefile.common",
+      "Package.swift",
+      "README.md",
+      "SECURITY.md",
+      "app",
+      "codecov.yml",
+      "cppcheck-suppressions.txt",
+      "deps",
+      "dist",
+      "docker",
+      "docs",
+      "exports-test.list",
+      "exports.list",
+      "gcovr.cfg",
+      "intl",
+      "jni",
+      "libretro-common",
+      "libretro.c",
+      "libretro_core_options.h",
+      "libretro_core_options_intl.h",
+      "link-test.T",
+      "link.T",
+      "scripts",
+      "site",
+      "src",
+      "test",
+      "tools"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 7,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 247944,
+    "removed_files_examples": [
+      {
+        "path": "test/roms/synth_jagcd_vpregap.chd",
+        "bytes": 117504,
+        "reason": "blocked_asset_extension:.chd"
+      },
+      {
+        "path": "test/roms/synth_jagcd.chd",
+        "bytes": 39168,
+        "reason": "blocked_asset_extension:.chd"
+      },
+      {
+        "path": "test/roms/synth_jagcd_multi.chd",
+        "bytes": 39168,
+        "reason": "blocked_asset_extension:.chd"
+      },
+      {
+        "path": "test/roms/synth_jagcd_nosession.chd",
+        "bytes": 39168,
+        "reason": "blocked_asset_extension:.chd"
+      },
+      {
+        "path": "site/assets/app_library_bios.png",
+        "bytes": 11433,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "test/fixtures/dragons_lair_death_branch_bios.press",
+        "bytes": 1323,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "app/tests/fixtures/synth_jagcd_set.m3u",
+        "bytes": 180,
+        "reason": "blocked_asset_extension:.m3u"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 100,
+    "present_count": 22,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app/src/app.cpp",
+            "line": 599,
+            "pattern": "glReadPixels",
+            "excerpt": "if (!startupFrames_) glReadPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, pixel);"
+          },
+          {
+            "path": "app/src/record/shader_capture.cpp",
+            "line": 91,
+            "pattern": "glReadPixels",
+            "excerpt": "load(texParameteri, \"glTexParameteri\") && load(readPixels, \"glReadPixels\") &&"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app/packaging/windows/msix/qualify.ps1",
+            "line": 78,
+            "pattern": "screenshot",
+            "excerpt": "Run-Candidate @('--data-dir', \"`\"$defaultData`\"\", '--screenshot', \"`\"$defaultShot`\"\","
+          },
+          {
+            "path": "app/src/achievements.cpp",
+            "line": 251,
+            "pattern": "screenshot",
+            "excerpt": "// (--ra-mock also works with a window, for screenshots of the UI.)"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app/CMakeLists.txt",
+            "line": 626,
+            "pattern": "ffmpeg",
+            "excerpt": "# (a sandbox: no child process) has the macOS encoder only, so it gets none of ffmpeg's code: no backend, probe, process helper,"
+          },
+          {
+            "path": "app/cmake/VJRecordTests.cmake",
+            "line": 4,
+            "pattern": "ffmpeg",
+            "excerpt": "#   record_mkv_ffmpeg  a stream written by MkvStream demuxes in a real ffmpeg to the exact pixels and PCM (skips, 77, without ffmpeg)"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app/packaging/windows/upgrade-fixture/SDL3/SDL.h",
+            "line": 8,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "bool SDL_PushEvent(SDL_Event* event);"
+          },
+          {
+            "path": "app/packaging/windows/upgrade-fixture/fixture.cpp",
+            "line": 10,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "bool SDL_PushEvent(SDL_Event*) { return true; }"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app/CMakeLists.txt",
+            "line": 108,
+            "pattern": "GameController",
+            "excerpt": "# Use Apple's HID/GameController frameworks; no Homebrew runtime dlopen."
+          },
+          {
+            "path": "app/cmake/VJSmokeTests.cmake",
+            "line": 323,
+            "pattern": "gamepad",
+            "excerpt": "#   controls_overlay_keyboard   the setting on (ui.controls.autoshow=1), no gamepad on Player 1"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 1383,
+            "pattern": "mouse",
+            "excerpt": "test/tools/teamtap_rom_probe test/tools/mouse_decode_test \\"
+          },
+          {
+            "path": "app/cmake/VJSmokeTests.cmake",
+            "line": 29,
+            "pattern": "keyboard",
+            "excerpt": "#                   host-input -> core-input translation, the Pro Controller keyboard layout,"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app/src/achievements.cpp",
+            "line": 61,
+            "pattern": "readMemory",
+            "excerpt": "static uint32_t RC_CCONV readMemory(uint32_t address, uint8_t* buffer, uint32_t numBytes, rc_client_t* c) {"
+          },
+          {
+            "path": "app/src/achievements.h",
+            "line": 85,
+            "pattern": "read_memory",
+            "excerpt": "// read_memory calls answered from the memory map instead of RAM because they ran off the emulation thread."
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/scripts/kimi_review.py",
+            "line": 58,
+            "pattern": "savestate",
+            "excerpt": "* src/core/state.h is the savestate format: any field added, removed or \\"
+          },
+          {
+            "path": "Makefile",
+            "line": 61,
+            "pattern": "savestate",
+            "excerpt": "# the only floating point is a SAVESTATED I2S resampler and event"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/scripts/kimi_review.py",
+            "line": 58,
+            "pattern": "savestate",
+            "excerpt": "* src/core/state.h is the savestate format: any field added, removed or \\"
+          },
+          {
+            "path": "Makefile",
+            "line": 61,
+            "pattern": "savestate",
+            "excerpt": "# the only floating point is a SAVESTATED I2S resampler and event"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 1803,
+            "pattern": "replay",
+            "excerpt": "@# Save-state determinism: replay the same frames after"
+          },
+          {
+            "path": "app/cmake/VJCheatTests.cmake",
+            "line": 6,
+            "pattern": "replay",
+            "excerpt": "#                            code replayed through the core's real parser), library"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "test/acid/tests/timing/doom_update_gate_rate.s",
+            "line": 21,
+            "pattern": "scripting",
+            "excerpt": "; number is only reachable by scripting a real ROM into gameplay and"
+          },
+          {
+            "path": "test/harness/harness.c",
+            "line": 1145,
+            "pattern": "scripting",
+            "excerpt": "* menu) instead of scripting the whole way in with --press. */"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 236,
+            "pattern": "breakpoint",
+            "excerpt": "# armed-counter check costing nothing when no breakpoint is set (issue #652,"
+          },
+          {
+            "path": "Package.swift",
+            "line": 65,
+            "pattern": "gdbstub",
+            "excerpt": "\"src/debug/gdbstub.c\","
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 63,
+            "pattern": "netplay",
+            "excerpt": "# Determinism is load-bearing in this tree -- run-ahead (#400), netplay, and"
+          },
+          {
+            "path": "app/CMakeLists.txt",
+            "line": 429,
+            "pattern": "netplay",
+            "excerpt": "src/netplay.cpp"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/scripts/tests/core-workflow-contract.rb",
+            "line": 15,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "%w[artifact os cc cxx make_extra emscripten android android_abi android_simd make_platform].each do |key|"
+          },
+          {
+            "path": "Makefile",
+            "line": 47,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Vita, Switch, 3DS, PSP and emscripten stay at -O2 deliberately: different"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/scripts/tests/checkpoint.test.cjs",
+            "line": 112,
+            "pattern": "android",
+            "excerpt": "assert(selected('release-build').includes('jni/Android.mk'));"
+          },
+          {
+            "path": ".github/scripts/tests/core-workflow-contract.rb",
+            "line": 15,
+            "pattern": "android",
+            "excerpt": "%w[artifact os cc cxx make_extra emscripten android android_abi android_simd make_platform].each do |key|"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/scripts/checkpoint.cjs",
+            "line": 102,
+            "pattern": "WIN32",
+            "excerpt": "const python = process.platform === 'win32' ? 'python' : 'python3';"
+          },
+          {
+            "path": ".github/scripts/kimi_review.py",
+            "line": 45,
+            "pattern": "MSVC",
+            "excerpt": "* C89/GNU89 is STRICT. The libretro buildbot compiles with MSVC on Windows, so \\"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/scripts/release-packages.cjs",
+            "line": 5,
+            "pattern": "linux",
+            "excerpt": "'app-package-flatpak', 'app-package-linux-x86_64', 'app-package-linux-aarch64',"
+          },
+          {
+            "path": ".github/scripts/tests/release-cores.test.cjs",
+            "line": 28,
+            "pattern": "linux",
+            "excerpt": "for (const name of ['Linux x86_64 (GCC)', 'Linux x86_64 (Clang)', 'Linux aarch64', 'Linux i686',"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/actions/macos-sign/sign.sh",
+            "line": 2,
+            "pattern": "macOS",
+            "excerpt": "# Body of the macos-sign composite action (see action.yml).  One step does everything so a single"
+          },
+          {
+            "path": ".github/scripts/checkpoint.cjs",
+            "line": 148,
+            "pattern": "macOS",
+            "excerpt": "'MIN_MACOS', 'SMOKE_HASH', 'SMOKE_ROM', 'ARCH', 'PRESET_SET', 'REFRESH_GOLDENS', 'CONTENT_ROM', 'SHOT_FRAME',"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/scripts/kimi_review.py",
+            "line": 24,
+            "pattern": "ios",
+            "excerpt": "# BIOS blobs, vendored libretro-common, and generated matrices."
+          },
+          {
+            "path": "Makefile",
+            "line": 392,
+            "pattern": "Xcode",
+            "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 1422,
+            "pattern": "dlopen",
+            "excerpt": "# Every harness that dlopens the core verifies the binary's embedded git"
+          },
+          {
+            "path": "app/CMakeLists.txt",
+            "line": 108,
+            "pattern": "dlopen",
+            "excerpt": "# Use Apple's HID/GameController frameworks; no Homebrew runtime dlopen."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 1589,
+            "pattern": "headless",
+            "excerpt": "@# Headless benchmark (docs/headless-benchmark.md): JSON schema, bus"
+          },
+          {
+            "path": "app/CMakeLists.txt",
+            "line": 62,
+            "pattern": "headless",
+            "excerpt": "option(VJ_APP_BUILD_TESTS \"Build the headless smoke tests (CTest)\" ON)"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/scripts/kimi_review.py",
+            "line": 45,
+            "pattern": "bot",
+            "excerpt": "* C89/GNU89 is STRICT. The libretro buildbot compiles with MSVC on Windows, so \\"
+          },
+          {
+            "path": ".github/scripts/tests/release-cores.test.cjs",
+            "line": 37,
+            "pattern": "bot",
+            "excerpt": "test('all ten production jobs and BOTH raw and distributable artifact groups are required', () => {"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1428,
+    "scanned_bytes": 18942234,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 3,
+    "high_count": 0,
+    "medium_count": 3,
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": ".github/workflows/release.yml",
+        "line": 1474,
+        "excerpt": "echo \"curl -fsSL ${RAW}/install.sh | sh -s -- --what app --channel nightly\""
+      },
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "scripts/build_site.py",
+        "line": 1298,
+        "excerpt": "sh = \"curl -fsSL %s/tools/install.sh | sh\" % RAW_URL"
+      },
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "site/pages/index.html",
+        "line": 170,
+        "excerpt": "<pre><code>curl -fsSL {{RAW_URL}}/tools/install.sh | sh</code></pre>"
+      }
+    ],
+    "scanned_files": 1587,
+    "scanned_bytes": 19198518,
+    "scan_truncated": false
+  },
+  "local_content_hash": "0a6e3abf2e91257c69b9a9962dbd1ff2c38369e7980d7e6d0ceac27696816a0f",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

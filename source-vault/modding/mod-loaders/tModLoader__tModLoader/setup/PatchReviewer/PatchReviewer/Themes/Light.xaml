@@ -1,0 +1,33 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:self="clr-namespace:PatchReviewer">
+    <SolidColorBrush x:Key="RenameFromBrush" Color="#FFC878" />
+    <SolidColorBrush x:Key="RenameToBrush" Color="#96E696" />
+    <Style TargetType="{x:Type self:SideBySide}">
+        <Setter Property="LeftUnmatchedBrush" Value="#FF8C8C" />
+        <Setter Property="RightUnmatchedBrush" Value="#80FF80" />
+        <Setter Property="MatchedBrush" Value="#ADD8E6" />
+        <Setter Property="MatchedHighlightBrush" Value="#BFEFFF" />
+        <Setter Property="OffsetBrush" Value="#D3D3D3" />
+        <Setter Property="PatchRangeBrush" Value="#000000" />
+        <Setter Property="EditRangeBrush" Value="#808080" />
+        <Setter Property="RenameFromBrush" Value="{StaticResource RenameFromBrush}" />
+        <Setter Property="RenameToBrush" Value="{StaticResource RenameToBrush}" />
+    </Style>
+    <self:StatusBrushConverter x:Key="StatusBrushConverter"
+                               OffsetPatchBrush="#E0E0E0"
+                               GoodPatchBrush="#87CEFA"
+                               WarningPatchBrush="#FFA500"
+                               BadPatchBrush="#FF4500"
+                               FailPatchBrush="#FF3C3C"
+                               RejectedPatchForeground="#FF0000">
+    </self:StatusBrushConverter>
+    <Style x:Key="StatusForeground" TargetType="FrameworkElement">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Status, Converter={StaticResource StatusBrushConverter}, ConverterParameter=HasForeground}" Value="True">
+                <Setter Property="TextElement.Foreground"
+                        Value="{Binding Status, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Foreground}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,54 @@
+/*
+ * Copyright (c) NeoForged and contributors
+ * SPDX-License-Identifier: LGPL-2.1-only
+ */
+
+package net.neoforged.neoforge.debug.data.registries;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.damagesource.DamageEffects;
+import net.minecraft.world.damagesource.DamageType;
+import net.neoforged.neoforge.common.conditions.NeoForgeConditions;
+import net.neoforged.testframework.DynamicTest;
+import net.neoforged.testframework.annotation.ForEachTest;
+import net.neoforged.testframework.annotation.TestHolder;
+import net.neoforged.testframework.gametest.EmptyTemplate;
+import net.neoforged.testframework.gametest.GameTest;
+import net.neoforged.testframework.registration.RegistrationHelper;
+
+@ForEachTest(groups = DatapackEntryTests.GROUP)
+public class DatapackEntryTests {
+    public static final String GROUP = "resources";
+
+    @GameTest
+    @EmptyTemplate
+    @TestHolder(description = "Tests that datapack entry conditions are generated correctly")
+    static void conditionalDatapackEntries(final DynamicTest test, final RegistrationHelper reg) {
+        ResourceKey<DamageType> CONDITIONAL_FALSE_DAMAGE_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(reg.modId(), "conditional_false"));
+        ResourceKey<DamageType> CONDITIONAL_TRUE_DAMAGE_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(reg.modId(), "conditional_true"));
+        ResourceKey<DamageType> REGULAR_DAMAGE_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(reg.modId(), "unconditional"));
+
+        reg.registriesForTest(registries -> registries.add(Registries.DAMAGE_TYPE, bootstrap -> {
+            bootstrap.register(CONDITIONAL_FALSE_DAMAGE_TYPE, new DamageType("inFire", 0.1f, DamageEffects.BURNING), NeoForgeConditions.never());
+            bootstrap.register(CONDITIONAL_TRUE_DAMAGE_TYPE, new DamageType("inFire", 0.1f, DamageEffects.BURNING), NeoForgeConditions.always());
+            bootstrap.register(REGULAR_DAMAGE_TYPE, new DamageType("inFire", 0.1f, DamageEffects.BURNING));
+        }));
+
+        test.onGameTest(helper -> {
+            var damageTypes = helper.getLevel().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE);
+
+            helper.assertTrue(!damageTypes.containsKey(CONDITIONAL_FALSE_DAMAGE_TYPE),
+                    "Damage type was loaded despite a FalseCondition");
+
+            helper.assertTrue(damageTypes.containsKey(CONDITIONAL_TRUE_DAMAGE_TYPE),
+                    "Damage type was not loaded despite a TrueCondition");
+
+            helper.assertTrue(damageTypes.containsKey(REGULAR_DAMAGE_TYPE),
+                    "Unconditional damage type was not loaded");
+
+            helper.succeed();
+        });
+    }
+}

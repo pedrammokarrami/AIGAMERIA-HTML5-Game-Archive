@@ -1,0 +1,625 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "sm64pc-sm64ex",
+  "title": "sm64ex",
+  "category": "game-ports",
+  "subcategory": "pc-ports",
+  "kind": "game_source_port",
+  "platforms": [
+    "PC",
+    "Linux",
+    "Windows",
+    "macOS"
+  ],
+  "execution_targets": [
+    "Native"
+  ],
+  "maturity": "legacy",
+  "original_url": "https://github.com/sm64pc/sm64ex",
+  "repository_owner": "sm64pc",
+  "repository_name": "sm64ex",
+  "repository_full_name": "sm64pc/sm64ex",
+  "original_repository_input": "sm64pc/sm64ex",
+  "upstream_default_branch": "nightly",
+  "upstream_commit_sha": "d7ca2c04364a6dd0dac58b47151e04e26887e6f0",
+  "upstream_commit_url": "https://github.com/sm64pc/sm64ex/commit/d7ca2c04364a6dd0dac58b47151e04e26887e6f0",
+  "upstream_version": "nightly@d7ca2c04364a",
+  "upstream_description": "Fork of https://github.com/sm64-port/sm64-port with additional features.",
+  "upstream_stars": 1891,
+  "upstream_forks": 589,
+  "upstream_pushed_at": "2024-12-17T14:37:36Z",
+  "upstream_size_kb": 17064,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:48:58.201Z",
+  "local_directory": "source-vault/game-ports/pc-ports/sm64pc__sm64ex",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "9 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": null,
+    "name": "UNKNOWN",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "tools/ido5.3_compiler/LICENSE.md",
+      "tools/n64graphics_ci_dir/LICENSE"
+    ],
+    "upstream_license_api": null,
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "9 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Super Mario 64 PC port. Requires user-supplied ROM.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 3078,
+    "directory_count": 914,
+    "total_bytes": 44729394,
+    "source_file_count": 2948,
+    "source_bytes": 33367409,
+    "license_files": [
+      "tools/ido5.3_compiler/LICENSE.md",
+      "tools/n64graphics_ci_dir/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "enhancements/README.md",
+      "sound/README.md",
+      "tools/n64graphics_ci_dir/README.md"
+    ],
+    "build_files": [
+      "Makefile",
+      "tools/Makefile",
+      "tools/audiofile/Makefile",
+      "tools/sdk-tools/adpcm/Makefile",
+      "tools/sdk-tools/tabledesign/Makefile"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/bug_report.md",
+      "README.md",
+      "README_es_ES.md",
+      "README_ms_MY.md",
+      "README_pt_BR.md",
+      "README_zh_CN.md",
+      "SAVE_FORMAT.MD",
+      "enhancements/README.md",
+      "sound/README.md",
+      "src/pc/README-n64-fast32-engine.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 30,
+      ".md": 12,
+      ".split": 1,
+      ".c": 2597,
+      ".h": 295,
+      ".s": 11,
+      ".sh": 9,
+      ".json": 41,
+      ".py": 22,
+      ".txt": 5,
+      ".png": 1,
+      ".patch": 2,
+      ".inc": 3,
+      ".in": 4,
+      ".yaml": 30,
+      ".mk": 1,
+      ".sha1": 4,
+      ".ld": 1,
+      ".cpp": 6,
+      ".cc": 1,
+      ".1": 1,
+      ".license": 1
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".clang-tidy",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "CHANGES",
+      "Dockerfile",
+      "Doxyfile",
+      "Jenkinsfile",
+      "Makefile",
+      "Makefile.split",
+      "README.md",
+      "README_es_ES.md",
+      "README_ms_MY.md",
+      "README_pt_BR.md",
+      "README_zh_CN.md",
+      "SAVE_FORMAT.MD",
+      "actors",
+      "asm",
+      "asmdiff.jp.sh",
+      "assets",
+      "assets.json",
+      "bin",
+      "c2obj.py",
+      "charmap.txt",
+      "charmap_menu.txt",
+      "data",
+      "diff.py",
+      "diff_settings.py",
+      "doxygen",
+      "enhancements",
+      "extract_assets.py",
+      "first-diff.py",
+      "format.sh",
+      "include",
+      "levels",
+      "lib",
+      "obj2c.py",
+      "pisetup.sh",
+      "rename_sym.sh",
+      "sm64.eu.sha1",
+      "sm64.jp.sha1",
+      "sm64.ld",
+      "sm64.sh.sha1",
+      "sm64.us.sha1",
+      "sound",
+      "src",
+      "text",
+      "tools",
+      "undefined_syms.txt"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 9,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 1605268,
+    "removed_files_examples": [
+      {
+        "path": "lib/discord/libdiscord-rpc.so",
+        "bytes": 661560,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "lib/discord/libdiscord-rpc.dll",
+        "bytes": 399880,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "lib/discord/libdiscord-rpc.dylib",
+        "bytes": 273216,
+        "reason": "blocked_asset_extension:.dylib"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/libm.so",
+        "bytes": 111272,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/libgen.so",
+        "bytes": 69944,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/libexc.so",
+        "bytes": 29352,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/lib/libmalloc.so",
+        "bytes": 28216,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/lib/libmalloc_old.so",
+        "bytes": 28216,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/crt1.o",
+        "bytes": 3612,
+        "reason": "blocked_asset_extension:.o"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 77,
+    "present_count": 17,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "video_output_access",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "scripting",
+      "debugging_api",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/GL/glew.h",
+            "line": 1085,
+            "pattern": "glReadPixels",
+            "excerpt": "GLAPI void GLAPIENTRY glReadPixels (GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels);"
+          },
+          {
+            "path": "include/GL/glxew.h",
+            "line": 1083,
+            "pattern": "video_capture",
+            "excerpt": "/* -------------------------- GLX_NV_video_capture ------------------------- */"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/GL/wglew.h",
+            "line": 1154,
+            "pattern": "video_output",
+            "excerpt": "/* -------------------------- WGL_NV_video_output -------------------------- */"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/pc/configfile.c",
+            "line": 58,
+            "pattern": "gamepad",
+            "excerpt": "// Keyboard mappings (VK_ values, by default keyboard/gamepad/mouse)"
+          },
+          {
+            "path": "src/pc/controller/controller_sdl.h",
+            "line": 6,
+            "pattern": "gamepad",
+            "excerpt": "#define VK_BASE_SDL_GAMEPAD 0x1000"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "diff.py",
+            "line": 1008,
+            "pattern": "keyboard",
+            "excerpt": "except KeyboardInterrupt:"
+          },
+          {
+            "path": "include/PR/os_cont.h",
+            "line": 112,
+            "pattern": "mouse",
+            "excerpt": "#define\tCONT_TYPE_MOUSE\t\t0x0002"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/aifc_decode.c",
+            "line": 283,
+            "pattern": "savestate",
+            "excerpt": "s32 saveState[16];"
+          },
+          {
+            "path": "tools/sdk-tools/adpcm/vencode.c",
+            "line": 11,
+            "pattern": "savestate",
+            "excerpt": "s32 saveState[16];"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/aifc_decode.c",
+            "line": 283,
+            "pattern": "savestate",
+            "excerpt": "s32 saveState[16];"
+          },
+          {
+            "path": "tools/sdk-tools/adpcm/vencode.c",
+            "line": 11,
+            "pattern": "savestate",
+            "excerpt": "s32 saveState[16];"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/ido5.3_compiler/usr/lib/err.english.cc",
+            "line": 881,
+            "pattern": "scripting",
+            "excerpt": "Subscripting a non-array."
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/PR/os_message.h",
+            "line": 95,
+            "pattern": "breakpoint",
+            "excerpt": "#define OS_EVENT_CPU_BREAK        10    /* CPU breakpoint: used by rmon */"
+          },
+          {
+            "path": "src/pc/gfx/gfx_direct3d12.cpp",
+            "line": 101,
+            "pattern": "DebugInterface",
+            "excerpt": "PFN_D3D12_GET_DEBUG_INTERFACE D3D12GetDebugInterface;"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 27,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Build for Emscripten/WebGL"
+          },
+          {
+            "path": "src/pc/controller/controller_emscripten_keyboard.c",
+            "line": 4,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#include <emscripten/html5.h>"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/GL/eglew.h",
+            "line": 142,
+            "pattern": "android",
+            "excerpt": "typedef khronos_ssize_t EGLsizeiANDROID;"
+          },
+          {
+            "path": "include/GL/glew.h",
+            "line": 3124,
+            "pattern": "android",
+            "excerpt": "/* -------------------- GL_ANDROID_extension_pack_es31a -------------------- */"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/GL/glew.h",
+            "line": 114,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32)"
+          },
+          {
+            "path": "include/GL/wglew.h",
+            "line": 67,
+            "pattern": "WIN32",
+            "excerpt": "#  ifndef WIN32_LEAN_AND_MEAN"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 659,
+            "pattern": "pthread",
+            "excerpt": "LDFLAGS := $(BITS) -march=$(TARGET_ARCH) -Llib -lpthread $(BACKEND_LDFLAGS) -static"
+          },
+          {
+            "path": "actors/blargg/model.inc.c",
+            "line": 114,
+            "pattern": "X11",
+            "excerpt": "{{{   318,    -84,    267}, 0, {     0,      0}, {0x11, 0x25, 0x78, 0x00}}},"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 112,
+            "pattern": "macOS",
+            "excerpt": "# macOS overrides"
+          },
+          {
+            "path": "include/GL/glew.h",
+            "line": 1192,
+            "pattern": "__APPLE__",
+            "excerpt": "#  ifdef __APPLE__"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "actors/common1.h",
+            "line": 156,
+            "pattern": "ios",
+            "excerpt": "extern const GeoLayout marios_cap_geo[];"
+          },
+          {
+            "path": "actors/mario_cap/geo.inc.c",
+            "line": 2,
+            "pattern": "ios",
+            "excerpt": "const GeoLayout marios_cap_geo[] = {"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/pc/discord/discordrpc.c",
+            "line": 19,
+            "pattern": "LoadLibrary",
+            "excerpt": "# define dlopen(lib, flag) LoadLibrary(TEXT(lib))"
+          },
+          {
+            "path": "src/pc/gfx/gfx_direct3d11.cpp",
+            "line": 192,
+            "pattern": "LoadLibrary",
+            "excerpt": "d3d.d3d11_module = LoadLibraryW(L\"d3d11.dll\");"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/dxsdk/d3d12.h",
+            "line": 32,
+            "pattern": "no_window",
+            "excerpt": "#ifndef COM_NO_WINDOWS_H"
+          },
+          {
+            "path": "include/dxsdk/d3d12sdklayers.h",
+            "line": 32,
+            "pattern": "no_window",
+            "excerpt": "#ifndef COM_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 546,
+            "pattern": "bot",
+            "excerpt": "$(error Cannot link both SDL1 and SDL2 at the same time)"
+          },
+          {
+            "path": "actors/chair/model.inc.c",
+            "line": 21,
+            "pattern": "bot",
+            "excerpt": "#include \"actors/chair/chair_bottom.rgba16.inc.c\""
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 2948,
+    "scanned_bytes": 30409564,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 3024,
+    "scanned_bytes": 30013812,
+    "scan_truncated": false
+  },
+  "local_content_hash": "b6981fb6dd191be17138a8373c3416de080be9b3680de209c609dca98ea2fdb7",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

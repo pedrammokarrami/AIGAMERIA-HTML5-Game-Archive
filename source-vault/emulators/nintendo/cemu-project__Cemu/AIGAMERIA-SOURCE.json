@@ -1,0 +1,633 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "cemu-project-cemu",
+  "title": "Cemu",
+  "category": "emulators",
+  "subcategory": "nintendo",
+  "kind": "standalone_emulator",
+  "platforms": [
+    "Wii U"
+  ],
+  "execution_targets": [
+    "Native"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/cemu-project/Cemu",
+  "repository_owner": "cemu-project",
+  "repository_name": "Cemu",
+  "repository_full_name": "cemu-project/Cemu",
+  "original_repository_input": "cemu-project/Cemu",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "2a7f632d26fb1e3d02a07d6a8055c1bb2a391c13",
+  "upstream_commit_url": "https://github.com/cemu-project/Cemu/commit/2a7f632d26fb1e3d02a07d6a8055c1bb2a391c13",
+  "upstream_version": "main@2a7f632d26fb",
+  "upstream_description": "Cemu - Wii U emulator",
+  "upstream_stars": 10324,
+  "upstream_forks": 1155,
+  "upstream_pushed_at": "2026-12-17T11:45:41Z",
+  "upstream_size_kb": 29814,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:49:09.148Z",
+  "local_directory": "source-vault/emulators/nintendo/cemu-project__Cemu",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "MPL-2.0",
+    "spdx_identifier": "MPL-2.0",
+    "name": "Mozilla Public License 2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.txt",
+      "dependencies/ih264d/NOTICE"
+    ],
+    "upstream_license_api": {
+      "key": "mpl-2.0",
+      "name": "Mozilla Public License 2.0",
+      "spdx_id": "MPL-2.0",
+      "url": "https://api.github.com/licenses/mpl-2.0",
+      "node_id": "MDc6TGljZW5zZTE0"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Wii U emulator and debugger. Upstream submodules are not fetched to keep the snapshot bounded.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1573,
+    "directory_count": 239,
+    "total_bytes": 50060379,
+    "source_file_count": 1203,
+    "source_bytes": 19645644,
+    "license_files": [
+      "LICENSE.txt",
+      "dependencies/ih264d/NOTICE"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "dependencies/gamemode/CMakeLists.txt",
+      "dependencies/ih264d/CMakeLists.txt",
+      "dependencies/vcpkg_overlay_ports/wxwidgets/example/CMakeLists.txt",
+      "src/CMakeLists.txt",
+      "src/Cafe/CMakeLists.txt",
+      "src/Cemu/CMakeLists.txt",
+      "src/Common/CMakeLists.txt",
+      "src/audio/CMakeLists.txt",
+      "src/config/CMakeLists.txt",
+      "src/gui/CMakeLists.txt",
+      "src/gui/wxgui/CMakeLists.txt",
+      "src/imgui/CMakeLists.txt",
+      "src/input/CMakeLists.txt",
+      "src/resource/CMakeLists.txt",
+      "src/util/CMakeLists.txt"
+    ],
+    "test_markers": [],
+    "example_markers": [
+      "dependencies/vcpkg_overlay_ports/wxwidgets/example/CMakeLists.txt"
+    ],
+    "docs_markers": [
+      ".github/pull_request_template.md",
+      "BUILD.md",
+      "CODING_STYLE.md",
+      "CONTRIBUTING.md",
+      "README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/build.yml",
+      ".github/workflows/build_check.yml",
+      ".github/workflows/deploy_release.yml",
+      ".github/workflows/determine_release_version.yml",
+      ".github/workflows/generate_pot.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "dependencies/ZArchive",
+      "dependencies/cubeb",
+      "dependencies/vcpkg",
+      "dependencies/Vulkan-Headers",
+      "dependencies/imgui",
+      "dependencies/metal-cpp",
+      "dependencies/xbyak_aarch64"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 13,
+      ".yml": 6,
+      ".yaml": 2,
+      ".md": 5,
+      ".txt": 17,
+      ".json": 9,
+      ".ini": 236,
+      ".mo": 19,
+      ".ttf": 5,
+      ".natvis": 1,
+      ".cmake": 19,
+      ".h": 567,
+      ".c": 73,
+      ".s": 56,
+      ".patch": 12,
+      ".in": 2,
+      ".sh": 1,
+      ".desktop": 1,
+      ".xml": 2,
+      ".png": 21,
+      ".manifest": 1,
+      ".cpp": 458,
+      ".hpp": 9,
+      ".mm": 4,
+      ".icns": 1,
+      ".entitlements": 1,
+      ".rc": 1,
+      ".hpng": 15,
+      ".xpm": 5,
+      ".ico": 10,
+      ".nsi": 1
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".gdbinit",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      "BUILD.md",
+      "CMakeLists.txt",
+      "CMakeSettings.json",
+      "CODING_STYLE.md",
+      "CONTRIBUTING.md",
+      "LICENSE.txt",
+      "README.md",
+      "bin",
+      "boost.natvis",
+      "cmake",
+      "dependencies",
+      "dist",
+      "src",
+      "vcpkg.json"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "dependencies/ZArchive",
+      "dependencies/cubeb",
+      "dependencies/vcpkg",
+      "dependencies/Vulkan-Headers",
+      "dependencies/imgui",
+      "dependencies/metal-cpp",
+      "dependencies/xbyak_aarch64"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "fetch_submodules=false in catalog",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 95,
+    "present_count": 21,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.cpp",
+            "line": 269,
+            "pattern": "captureFrame",
+            "excerpt": "// HACK: for some reason, this variable ends up being initialized to some garbage data, even though its declared as bool m_captureFrame = false;"
+          },
+          {
+            "path": "src/Cafe/HW/Latte/Renderer/Metal/MetalRenderer.h",
+            "line": 462,
+            "pattern": "captureFrame",
+            "excerpt": "void CaptureFrame()"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp",
+            "line": 993,
+            "pattern": "screenshot",
+            "excerpt": "g_renderer->HandleScreenshotRequest(textureView, isPadView);"
+          },
+          {
+            "path": "src/Cafe/HW/Latte/Core/LatteThread.cpp",
+            "line": 170,
+            "pattern": "screenshot",
+            "excerpt": "g_renderer->CancelScreenshotRequest(); // keep the screenshot request queue empty"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Common/GLInclude/wglext.h",
+            "line": 791,
+            "pattern": "video_output",
+            "excerpt": "#ifndef WGL_NV_video_output"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/input/api/SDL/SDLControllerProvider.cpp",
+            "line": 52,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(&evt);"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Cafe/GameProfile/GameProfile.h",
+            "line": 28,
+            "pattern": "gamepad",
+            "excerpt": "[[nodiscard]] bool StartWithGamepadView() const { return m_startWithPadView; }"
+          },
+          {
+            "path": "src/Cafe/HW/Latte/Core/LatteOverlay.cpp",
+            "line": 194,
+            "pattern": "gamepad",
+            "excerpt": "ImGui::TextUnformatted((const char*)ICON_FA_GAMEPAD);"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp",
+            "line": 1035,
+            "pattern": "keyboard",
+            "excerpt": "bool showDRC = swkbd_hasKeyboardInputHook() == false && (isDRCPrimary ^ altScreenRequested);"
+          },
+          {
+            "path": "src/Cafe/IOSU/legacy/iosu_acp.cpp",
+            "line": 190,
+            "pattern": "keyboard",
+            "excerpt": "_xml_parseU32(menuElement, \"ext_dev_usb_keyboard\", &metaXml->ext_dev_usb_keyboard);"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Cafe/HW/Espresso/Debugger/GDBStub.cpp",
+            "line": 424,
+            "pattern": "readMemory",
+            "excerpt": "return CMDReadMemory(context);"
+          },
+          {
+            "path": "src/Cafe/HW/Espresso/Debugger/GDBStub.h",
+            "line": 218,
+            "pattern": "readMemory",
+            "excerpt": "void CMDReadMemory(std::unique_ptr<CommandContext>& context);"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/gui/wxgui/GraphicPacksWindow2.cpp",
+            "line": 384,
+            "pattern": "savestate",
+            "excerpt": "void GraphicPacksWindow2::SaveStateToConfig()"
+          },
+          {
+            "path": "src/gui/wxgui/GraphicPacksWindow2.h",
+            "line": 76,
+            "pattern": "savestate",
+            "excerpt": "void SaveStateToConfig();"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/gui/wxgui/GraphicPacksWindow2.cpp",
+            "line": 384,
+            "pattern": "savestate",
+            "excerpt": "void GraphicPacksWindow2::SaveStateToConfig()"
+          },
+          {
+            "path": "src/gui/wxgui/GraphicPacksWindow2.h",
+            "line": 76,
+            "pattern": "savestate",
+            "excerpt": "void SaveStateToConfig();"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Cafe/HW/Latte/Renderer/MetalView.mm",
+            "line": 9,
+            "pattern": "movie",
+            "excerpt": "// copied from https://github.com/KhronosGroup/MoltenVK/blob/master/Demos/Cube/macOS/DemoViewController.m"
+          },
+          {
+            "path": "src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h",
+            "line": 496,
+            "pattern": "replay",
+            "excerpt": "bool usingTracingTool{ false }; // frame debugger or other API replaying tool is used"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dependencies/DirectX_2010/XAudio2.h",
+            "line": 392,
+            "pattern": "debugger",
+            "excerpt": "UINT32 BreakMask;                   // Message types that will break into the debugger."
+          },
+          {
+            "path": "src/Cafe/CMakeLists.txt",
+            "line": 41,
+            "pattern": "debugger",
+            "excerpt": "HW/Espresso/Debugger/Debugger.cpp"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Cafe/IOSU/legacy/iosu_acp.cpp",
+            "line": 157,
+            "pattern": "rollback",
+            "excerpt": "_xml_parseU32(menuElement, \"save_no_rollback\", &metaXml->save_no_rollback);"
+          },
+          {
+            "path": "src/Cafe/IOSU/legacy/iosu_acp.h",
+            "line": 33,
+            "pattern": "rollback",
+            "excerpt": "/* +0x00E0 */ uint32be save_no_rollback;"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dependencies/vcpkg_overlay_ports_mac/libusb/portfile.cmake",
+            "line": 48,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "if(VCPKG_TARGET_IS_EMSCRIPTEN)"
+          },
+          {
+            "path": "src/Common/unix/fast_float.h",
+            "line": 137,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "|| defined(__EMSCRIPTEN__))"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dependencies/ih264d/common/arm/ih264_arm_memory_barrier.s",
+            "line": 3,
+            "pattern": "android",
+            "excerpt": "@ * Copyright (C) 2015 The Android Open Source Project"
+          },
+          {
+            "path": "dependencies/ih264d/common/arm/ih264_deblk_chroma_a9.s",
+            "line": 3,
+            "pattern": "android",
+            "excerpt": "@ * Copyright (C) 2015 The Android Open Source Project"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 53,
+            "pattern": "WIN32",
+            "excerpt": "if (WIN32)"
+          },
+          {
+            "path": "dependencies/ih264d/CMakeLists.txt",
+            "line": 186,
+            "pattern": "MSVC",
+            "excerpt": "if(NOT MSVC)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 106,
+            "pattern": "wayland",
+            "excerpt": "option(ENABLE_WAYLAND \"Build with Wayland support\" ON)"
+          },
+          {
+            "path": "cmake/FindWayland.cmake",
+            "line": 7,
+            "pattern": "wayland",
+            "excerpt": "FindWayland"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 4,
+            "pattern": "macOS",
+            "excerpt": "option(MACOS_BUNDLE \"The executable when built on macOS will be created as an application bundle\" OFF)"
+          },
+          {
+            "path": "dependencies/ih264d/CMakeLists.txt",
+            "line": 190,
+            "pattern": "macOS",
+            "excerpt": "target_sources(ih264d PRIVATE \"common/armv8/macos_arm_symbol_aliases.s\")"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 96,
+            "pattern": "Xcode",
+            "excerpt": "if(CMAKE_GENERATOR STREQUAL \"Xcode\")"
+          },
+          {
+            "path": "src/CMakeLists.txt",
+            "line": 103,
+            "pattern": "Xcode",
+            "excerpt": "if(APPLE AND CMAKE_GENERATOR STREQUAL \"Xcode\")"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dependencies/gamemode/lib/gamemode_client.h",
+            "line": 190,
+            "pattern": "dlopen",
+            "excerpt": "libgamemode = dlopen(\"libgamemode.so.0\", RTLD_NOW);"
+          },
+          {
+            "path": "dist/linux/appimage.sh",
+            "line": 13,
+            "pattern": "plugin",
+            "excerpt": "curl -sSfLO \"https://raw.githubusercontent.com/linuxdeploy/linuxdeploy-plugin-gtk/master/linuxdeploy-plugin-gtk.sh\""
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Cafe/OS/libs/nsyshid/Infinity.cpp",
+            "line": 234,
+            "pattern": "headless",
+            "excerpt": "{0x3D0920, {1, \"Headless Horseman's Horse\"}},"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dependencies/DirectX_2010/xma2defs.h",
+            "line": 24,
+            "pattern": "bot",
+            "excerpt": "// 'fmt' or 'XMA2' chunk (or both): A description of the XMA data's structure"
+          },
+          {
+            "path": "dependencies/ih264d/common/arm/ih264_ihadamard_scaling_a9.s",
+            "line": 170,
+            "pattern": "bot",
+            "excerpt": "@ *  Both DC blocks of U and v blocks are processesd"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1203,
+    "scanned_bytes": 15776329,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1459,
+    "scanned_bytes": 15347867,
+    "scan_truncated": false
+  },
+  "local_content_hash": "a97a9d4430052487d03344ce8eb4d17ba3e42fc9cf01e9dcd156c786c62016f2",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -1,0 +1,125 @@
+name: VRAM readback coherence
+
+# rhi_intf_read_vram skips blocking GPU->CPU readbacks, or splits them into
+# the dirty parts, using the per-block coherence map in rhi/rhi_coherence.h.
+# model: random op streams (draws, uploads, fills, wrapping rects, savestate
+# reads) check that the CPU VRAM copy always matches the GPU over every
+# requested rect, and that a game-shaped frame's savestate read moves under
+# a fifth of VRAM. Strict C89, ASan/UBSan, mingw-w64 under Wine.
+# rollback: both hardware renderers under one-frame rollback with the
+# Software Framebuffer off, every savestate read checked against a whole
+# re-read (tools/rhi_coherence/rollback_lanes.sh).
+# state load: with the Software Framebuffer on, a savestate load hands the
+# GPU only the VRAM it changed; loading a state straight back each frame
+# must leave the output and the upload work as they were
+# (tools/rhi_coherence/state_load_lanes.sh).
+# gl steady state: once warm, an OpenGL frame re-specifies no buffers and
+# creates no objects (tools/glhost/steady_state.sh).
+# vram copies: overlapping, wrapping and masked GP0(80h) copies over native
+# and rendered pixels, read back whole on both hardware renderers, must
+# equal a model of the hardware copy order (tools/glhost/copy_lanes.sh).
+# gl resolve: the end-of-frame resolve into native VRAM covers the tiles a
+# frame wrote, not their bounds, and VRAM still matches a model
+# (tools/glhost/resolve_lanes.sh).
+# managed rollback: with the savestate lifetime callbacks, one-frame
+# rollback at 4x on OpenGL and Software (inline and with raster workers)
+# draws and reads back what uninterrupted play does, and ordinary rollback
+# does not (tools/glhost/lifetime_lanes.sh); with PGXP on, on OpenGL and
+# Vulkan, the same for PGXP's shadows and vertex cache
+# (tools/glhost/pgxp_rollback_lanes.sh); and the Software renderer's VRAM
+# captures, which skip the pages no command marked, match VRAM on every
+# page they skip and after every restore (tools/glhost/sw_vram_verify.sh).
+# With the PGXP Depth Buffer, OpenGL and Vulkan depth test interpenetrating
+# geometry, Vulkan carries a depth group across a feedback split with no
+# validation message, and the GPU thread and rollback draw the same
+# (tools/pgxp_depth/lanes.sh).
+
+on:
+  push:
+    paths:
+      - 'rhi/**'
+      - 'mednafen/psx/gpu*'
+      - 'tools/gpu_thread/**'
+      - 'mednafen/state.c'
+      - 'mednafen/state.h'
+      - 'mednafen/page_pool.h'
+      - 'pgxp/**'
+      - 'libretro.c'
+      - 'tools/upscaler/gen_motion_exe.py'
+      - 'Makefile*'
+      - 'tools/rhi_coherence/**'
+      - 'tools/pgxp_depth/**'
+      - 'tools/vkhost/**'
+      - 'tools/glhost/**'
+      - '.github/workflows/rhi-coherence.yml'
+  pull_request:
+    paths:
+      - 'rhi/**'
+      - 'mednafen/psx/gpu*'
+      - 'tools/gpu_thread/**'
+      - 'mednafen/state.c'
+      - 'mednafen/state.h'
+      - 'mednafen/page_pool.h'
+      - 'pgxp/**'
+      - 'libretro.c'
+      - 'tools/upscaler/gen_motion_exe.py'
+      - 'Makefile*'
+      - 'tools/rhi_coherence/**'
+      - 'tools/pgxp_depth/**'
+      - 'tools/vkhost/**'
+      - 'tools/glhost/**'
+      - '.github/workflows/rhi-coherence.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux, C89 and ASan/UBSan
+        run: tools/rhi_coherence/run.sh
+      - name: Install mingw-w64 and Wine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 wine64 wine
+      - name: Windows (mingw-w64 under Wine)
+        run: CC=x86_64-w64-mingw32-gcc WINEDEBUG=-all RUN=wine tools/rhi_coherence/run.sh
+
+  rollback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Vulkan and GL (lavapipe, llvmpipe, validation layer)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential libvulkan-dev mesa-vulkan-drivers \
+            vulkan-validationlayers libgl1-mesa-dev libegl1-mesa-dev \
+            libgl1-mesa-dri python3
+      - name: Build the core
+        run: make -j"$(nproc)" HAVE_HW=1
+      - name: Rollback lanes
+        run: sh tools/rhi_coherence/rollback_lanes.sh "$PWD/mednafen_psx_hw_libretro.so"
+      - name: GPU thread band lanes' cache merge
+        run: sh tools/gpu_thread/merge_lanes.sh "$PWD/mednafen_psx_hw_libretro.so"
+      - name: State load lanes
+        run: sh tools/rhi_coherence/state_load_lanes.sh "$PWD/mednafen_psx_hw_libretro.so"
+      - name: OpenGL steady state
+        run: sh tools/glhost/steady_state.sh "$PWD/mednafen_psx_hw_libretro.so"
+      - name: VRAM copy lanes
+        run: sh tools/glhost/copy_lanes.sh "$PWD/mednafen_psx_hw_libretro.so"
+      - name: OpenGL resolve lanes
+        run: sh tools/glhost/resolve_lanes.sh "$PWD/mednafen_psx_hw_libretro.so"
+      - name: Managed rollback lanes
+        run: sh tools/glhost/lifetime_lanes.sh "$PWD/mednafen_psx_hw_libretro.so"
+      - name: PGXP rollback lanes
+        run: sh tools/glhost/pgxp_rollback_lanes.sh "$PWD/mednafen_psx_hw_libretro.so"
+      - name: PGXP depth buffer lanes
+        run: sh tools/pgxp_depth/lanes.sh "$PWD/mednafen_psx_hw_libretro.so"
+      - name: Software VRAM capture verification
+        run: sh tools/glhost/sw_vram_verify.sh "$PWD/mednafen_psx_hw_libretro.so"

@@ -1,0 +1,163 @@
+name: Source vault import and build probes
+
+on:
+  push:
+    branches:
+      - 'feature/source-vault-*'
+    paths:
+      - 'source-vault/source-catalog.json'
+      - 'source-vault/config.json'
+      - 'scripts/source-vault/**'
+      - '.github/workflows/source-vault.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: source-vault-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: Import source snapshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Discover upstream candidates (best effort)
+        continue-on-error: true
+        run: node scripts/source-vault/discover.mjs
+
+      - name: Import and update source snapshots
+        run: node scripts/source-vault/import.mjs --update
+
+      - name: Verify source integrity
+        if: always()
+        continue-on-error: true
+        run: node scripts/source-vault/verify-integrity.mjs
+
+      - name: Generate source vault manifest and reports
+        if: always()
+        run: node scripts/source-vault/generate-reports.mjs
+
+      - name: Upload import diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-vault-import-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            SOURCE-IMPORT-MANIFEST.json
+            SOURCE-VAULT-INDEX.md
+            ALL-EMULATORS.md
+            ALL-EMULATOR-CORES.md
+            ALL-GAME-PORTS.md
+            ALL-GAME-ENGINES.md
+            ALL-MODDING-PROJECTS.md
+            AI-GAMING-TOOLS.md
+            SOURCE-HEALTH-REPORT.md
+            BUILD-COMPATIBILITY-MATRIX.md
+            SOURCE-UPDATE-GUIDE.md
+            DISCOVERED-PROJECTS.md
+            source-vault/discovery-results.json
+            source-vault/source-manifests
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit imported source snapshots
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source vault import changes to commit."
+          else
+            git commit -m "chore: import universal gaming source snapshots [skip ci]"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            done
+          fi
+
+  build-probes:
+    name: Run lightweight build probes
+    needs: import
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out latest branch commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install lightweight build toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake pkg-config python3 python3-venv python3-pip \
+            libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev \
+            libxext-dev libxss-dev libxfixes-dev libxcomposite-dev libxdamage-dev libxtst-dev \
+            libgl1-mesa-dev libegl1-mesa-dev libdrm-dev libgbm-dev \
+            libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev \
+            xvfb
+
+      - name: Run lightweight build probes
+        run: xvfb-run -a node scripts/source-vault/build-probes.mjs
+
+      - name: Regenerate reports after build probes
+        if: always()
+        run: node scripts/source-vault/generate-reports.mjs
+
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-vault-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            SOURCE-IMPORT-MANIFEST.json
+            SOURCE-HEALTH-REPORT.md
+            BUILD-COMPATIBILITY-MATRIX.md
+            SOURCE-VAULT-INDEX.md
+            source-vault/source-manifests
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit build probe results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No build probe changes to commit."
+          else
+            git commit -m "chore: record source vault build probes [skip ci]"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            done
+          fi

@@ -1,0 +1,59 @@
+:root{
+  --bg:#000000;
+  --glass:rgba(255,255,255,0.05);
+  --border:rgba(255,255,255,0.12);
+  --text:#ffffff;
+  --muted:#888888;
+  --accent:#5b8cff;
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,system-ui,-apple-system,Arial;background:var(--bg);color:var(--text)}
+.app-dark a{color:var(--accent)}
+#app{display:flex;min-height:100vh}
+
+/* Sidebar */
+#sidebar{width:260px;padding:18px;display:flex;flex-direction:column;gap:14px;transition:width .25s}
+.brand .logo{font-weight:700;letter-spacing:2px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav-item{background:transparent;border:none;color:var(--text);padding:8px 10px;border-radius:8px;text-align:left;cursor:pointer}
+.nav-item:hover{background:rgba(255,255,255,0.02)}
+.sidebar-footer{margin-top:auto}
+#sidebar[collapsed]{width:72px}
+
+/* Main area */
+#main{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px;overflow:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px}
+.title{margin:0;font-size:18px;letter-spacing:4px}
+#search{background:transparent;border:1px solid var(--border);padding:8px 10px;border-radius:10px;color:var(--text);min-width:220px}
+
+/* Console buttons */
+.console-buttons{display:flex;gap:12px;padding:18px;border-radius:12px;align-items:center}
+.console-btn{padding:18px 28px;border-radius:12px;border:none;background:transparent;color:var(--text);cursor:pointer;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
+.console-btn.selected{box-shadow:0 8px 30px rgba(91,140,255,0.12);outline:1px solid rgba(91,140,255,0.18)}
+
+/* Cards */
+.card-row{padding:14px;border-radius:12px}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.card{width:220px;height:300px;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:default}
+.card .cover{height:160px;background:linear-gradient(180deg,rgba(0,0,0,0.2),rgba(255,255,255,0.02));border-radius:8px;display:flex;align-items:center;justify-content:center}
+.card h3{margin:0;font-size:14px}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.card .actions{margin-top:auto;display:flex;gap:8px}
+.action-btn{flex:1;padding:8px;border-radius:8px;border:none;background:rgba(255,255,255,0.03);color:var(--text);cursor:pointer}
+.action-btn.primary{background:var(--accent);color:#fff}
+
+/* Player */
+.player-body{display:flex;gap:12px}
+.emulator-container{flex:1;min-height:480px;background:#000;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#emulator-canvas{width:100%;height:100%;background:#000;display:block}
+.player-controls{width:320px;min-width:260px;padding:12px;border-radius:12px}
+.player-top{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px}
+
+/* Responsive */
+@media (max-width:900px){
+  #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:30;transform:translateX(0)}
+  #main{margin-left:80px}
+  #sidebar[collapsed]{transform:translateX(-220px)}
+  #sidebar-toggle{display:none}
+}

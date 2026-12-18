@@ -1,0 +1,201 @@
+#version 460
+#if defined(GL_AMD_gpu_shader_half_float)
+#extension GL_AMD_gpu_shader_half_float : require
+#elif defined(GL_EXT_shader_explicit_arithmetic_types_float16)
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#else
+#error No extension available for FP16.
+#endif
+#extension GL_EXT_shader_16bit_storage : require
+#extension GL_EXT_shader_atomic_float : require
+layout(local_size_x = 32, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 4, std430) writeonly buffer SSBO
+{
+    uint _m0[];
+} _20;
+
+layout(set = 0, binding = 5, std430) writeonly buffer _23_25
+{
+    uvec2 _m0[];
+} _25;
+
+layout(set = 0, binding = 0, rg16f) uniform image1D _8;
+layout(set = 0, binding = 1, rg16f) uniform image2D _11;
+layout(set = 0, binding = 2, rg16f) uniform image3D _14;
+layout(set = 0, binding = 3, rg16f) uniform image3D _15;
+
+void main()
+{
+    uint _42 = (packHalf2x16(vec2(46.5, 0.0)) << 16u) | packHalf2x16(vec2(45.5, 0.0));
+    f16vec2 _50 = imageAtomicAdd(_8, int(5u), unpackFloat2x16(_42));
+    _20._m0[101u] = packFloat2x16(_50);
+    f16vec2 _60 = imageAtomicAdd(_11, ivec2(uvec2(6u, 7u)), unpackFloat2x16(_42));
+    _20._m0[102u] = packFloat2x16(_60);
+    f16vec2 _71 = imageAtomicAdd(_14, ivec3(uvec3(8u, 9u, 10u)), unpackFloat2x16(_42));
+    _20._m0[103u] = packFloat2x16(_71);
+    f16vec2 _97 = imageAtomicAdd(_15, ivec3(uvec3(22u, 12u, 13u)), unpackFloat2x16((packHalf2x16(vec2(79.5, 0.0)) << 16u) | packHalf2x16(vec2(78.5, 0.0))));
+    f16vec2 _103 = imageAtomicAdd(_15, ivec3(uvec3(23u, 12u, 13u)), unpackFloat2x16((packHalf2x16(vec2(81.5, 0.0)) << 16u) | packHalf2x16(vec2(80.5, 0.0))));
+    _25._m0[105u] = uvec2(packFloat2x16(_97), packFloat2x16(_103));
+}
+
+
+#if 0
+// SPIR-V disassembly
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 110
+; Schema: 0
+OpCapability Shader
+OpCapability Float16
+OpCapability Image1D
+OpCapability StorageImageExtendedFormats
+OpCapability DenormPreserve
+OpCapability VulkanMemoryModel
+OpCapability AtomicFloat16VectorNV
+OpExtension "SPV_KHR_float_controls"
+OpExtension "SPV_NV_shader_atomic_fp16_vector"
+%31 = OpExtInstImport "GLSL.std.450"
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %8 %11 %14 %15 %20 %25
+OpExecutionMode %3 LocalSize 32 1 1
+OpExecutionMode %3 DenormPreserve 16
+OpName %3 "main"
+OpName %18 "SSBO"
+OpName %23 "SSBO"
+OpDecorate %8 DescriptorSet 0
+OpDecorate %8 Binding 0
+OpDecorate %11 DescriptorSet 0
+OpDecorate %11 Binding 1
+OpDecorate %14 DescriptorSet 0
+OpDecorate %14 Binding 2
+OpDecorate %15 DescriptorSet 0
+OpDecorate %15 Binding 3
+OpDecorate %17 ArrayStride 4
+OpMemberDecorate %18 0 Offset 0
+OpDecorate %18 Block
+OpDecorate %20 DescriptorSet 0
+OpDecorate %20 Binding 4
+OpDecorate %20 NonReadable
+OpDecorate %22 ArrayStride 8
+OpMemberDecorate %23 0 Offset 0
+OpDecorate %23 Block
+OpDecorate %25 DescriptorSet 0
+OpDecorate %25 Binding 5
+OpDecorate %25 NonReadable
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeFloat 32
+%6 = OpTypeImage %5 1D 0 0 0 2 Rg16f
+%7 = OpTypePointer UniformConstant %6
+%8 = OpVariable %7 UniformConstant
+%9 = OpTypeImage %5 2D 0 0 0 2 Rg16f
+%10 = OpTypePointer UniformConstant %9
+%11 = OpVariable %10 UniformConstant
+%12 = OpTypeImage %5 3D 0 0 0 2 Rg16f
+%13 = OpTypePointer UniformConstant %12
+%14 = OpVariable %13 UniformConstant
+%15 = OpVariable %13 UniformConstant
+%16 = OpTypeInt 32 0
+%17 = OpTypeRuntimeArray %16
+%18 = OpTypeStruct %17
+%19 = OpTypePointer StorageBuffer %18
+%20 = OpVariable %19 StorageBuffer
+%21 = OpTypeVector %16 2
+%22 = OpTypeRuntimeArray %21
+%23 = OpTypeStruct %22
+%24 = OpTypePointer StorageBuffer %23
+%25 = OpVariable %24 StorageBuffer
+%32 = OpConstant %5 46.5
+%34 = OpConstant %5 0
+%35 = OpTypeVector %5 2
+%38 = OpConstant %16 16
+%39 = OpConstant %5 45.5
+%43 = OpTypeFloat 16
+%44 = OpTypeVector %43 2
+%45 = OpConstant %16 5
+%46 = OpTypePointer Image %44
+%48 = OpConstant %16 0
+%52 = OpConstant %16 101
+%53 = OpTypePointer StorageBuffer %16
+%55 = OpConstant %16 6
+%56 = OpConstant %16 7
+%62 = OpConstant %16 102
+%64 = OpConstant %16 8
+%65 = OpConstant %16 9
+%66 = OpConstant %16 10
+%67 = OpTypeVector %16 3
+%73 = OpConstant %16 103
+%75 = OpConstant %5 79.5
+%79 = OpConstant %5 78.5
+%83 = OpConstant %5 81.5
+%87 = OpConstant %5 80.5
+%91 = OpConstant %16 22
+%92 = OpConstant %16 12
+%93 = OpConstant %16 13
+%99 = OpConstant %16 23
+%105 = OpConstant %16 105
+%107 = OpTypePointer StorageBuffer %21
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %109
+%109 = OpLabel
+%26 = OpLoad %12 %15
+%27 = OpLoad %12 %14
+%28 = OpLoad %9 %11
+%29 = OpLoad %6 %8
+%36 = OpCompositeConstruct %35 %32 %34
+%33 = OpExtInst %16 %31 PackHalf2x16 %36
+%37 = OpShiftLeftLogical %16 %33 %38
+%41 = OpCompositeConstruct %35 %39 %34
+%40 = OpExtInst %16 %31 PackHalf2x16 %41
+%42 = OpBitwiseOr %16 %37 %40
+%47 = OpImageTexelPointer %46 %8 %45 %48
+%49 = OpBitcast %44 %42
+%50 = OpAtomicFAddEXT %44 %47 %45 %48 %49
+%51 = OpBitcast %16 %50
+%54 = OpAccessChain %53 %20 %48 %52
+OpStore %54 %51 NonPrivatePointer
+%57 = OpCompositeConstruct %21 %55 %56
+%58 = OpImageTexelPointer %46 %11 %57 %48
+%59 = OpBitcast %44 %42
+%60 = OpAtomicFAddEXT %44 %58 %45 %48 %59
+%61 = OpBitcast %16 %60
+%63 = OpAccessChain %53 %20 %48 %62
+OpStore %63 %61 NonPrivatePointer
+%68 = OpCompositeConstruct %67 %64 %65 %66
+%69 = OpImageTexelPointer %46 %14 %68 %48
+%70 = OpBitcast %44 %42
+%71 = OpAtomicFAddEXT %44 %69 %45 %48 %70
+%72 = OpBitcast %16 %71
+%74 = OpAccessChain %53 %20 %48 %73
+OpStore %74 %72 NonPrivatePointer
+%77 = OpCompositeConstruct %35 %75 %34
+%76 = OpExtInst %16 %31 PackHalf2x16 %77
+%78 = OpShiftLeftLogical %16 %76 %38
+%81 = OpCompositeConstruct %35 %79 %34
+%80 = OpExtInst %16 %31 PackHalf2x16 %81
+%82 = OpBitwiseOr %16 %78 %80
+%85 = OpCompositeConstruct %35 %83 %34
+%84 = OpExtInst %16 %31 PackHalf2x16 %85
+%86 = OpShiftLeftLogical %16 %84 %38
+%89 = OpCompositeConstruct %35 %87 %34
+%88 = OpExtInst %16 %31 PackHalf2x16 %89
+%90 = OpBitwiseOr %16 %86 %88
+%94 = OpCompositeConstruct %67 %91 %92 %93
+%95 = OpImageTexelPointer %46 %15 %94 %48
+%96 = OpBitcast %44 %82
+%97 = OpAtomicFAddEXT %44 %95 %45 %48 %96
+%98 = OpBitcast %16 %97
+%100 = OpCompositeConstruct %67 %99 %92 %93
+%101 = OpImageTexelPointer %46 %15 %100 %48
+%102 = OpBitcast %44 %90
+%103 = OpAtomicFAddEXT %44 %101 %45 %48 %102
+%104 = OpBitcast %16 %103
+%106 = OpCompositeConstruct %21 %98 %104
+%108 = OpAccessChain %107 %25 %48 %105
+OpStore %108 %106 NonPrivatePointer
+OpReturn
+OpFunctionEnd
+#endif

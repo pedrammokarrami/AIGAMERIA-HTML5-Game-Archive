@@ -1,0 +1,736 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-libretro-common",
+  "title": "libretro-common API libraries",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_api",
+  "platforms": [
+    "Cross-platform"
+  ],
+  "execution_targets": [
+    "libretro API",
+    "RetroArch cores"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/libretro-common",
+  "repository_owner": "libretro",
+  "repository_name": "libretro-common",
+  "repository_full_name": "libretro/libretro-common",
+  "original_repository_input": "libretro/libretro-common",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "0dba3604873f41c37cd166dfb700a335743cc343",
+  "upstream_commit_url": "https://github.com/libretro/libretro-common/commit/0dba3604873f41c37cd166dfb700a335743cc343",
+  "upstream_version": "master@0dba3604873f",
+  "upstream_description": "Reusable coding blocks useful for libretro core and frontend development, written primarily in C. Permissively licensed.",
+  "upstream_stars": 185,
+  "upstream_forks": 102,
+  "upstream_pushed_at": "2026-12-16T15:30:58Z",
+  "upstream_size_kb": 24112,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:53:59.545Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__libretro-common",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "10 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": null,
+    "name": "UNKNOWN",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "formats/h264/COPYING.MIT",
+      "formats/h264/COPYING.OpenH264",
+      "formats/pyrowave/COPYING.MIT",
+      "formats/wma/COPYING.MIT",
+      "formats/wma/COPYING.MIT.WaxFlow",
+      "samples/formats/atrac9/COPYING.codebooks"
+    ],
+    "upstream_license_api": null,
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "10 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Shared libretro API support library and headers used by cores and frontends.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1687,
+    "directory_count": 428,
+    "total_bytes": 33123305,
+    "source_file_count": 1518,
+    "source_bytes": 31167069,
+    "license_files": [
+      "formats/h264/COPYING.MIT",
+      "formats/h264/COPYING.OpenH264",
+      "formats/pyrowave/COPYING.MIT",
+      "formats/wma/COPYING.MIT",
+      "formats/wma/COPYING.MIT.WaxFlow",
+      "samples/formats/atrac9/COPYING.codebooks"
+    ],
+    "readme_files": [
+      "formats/h264/README.licenses",
+      "formats/pyrowave/shaders/precompiled/README.md",
+      "formats/wma/README.md",
+      "glsym/README.md",
+      "samples/core_options/README.md",
+      "samples/formats/audio_transfer_tracks/README.md",
+      "samples/formats/av1/README.md",
+      "samples/formats/dvd/README.md",
+      "samples/formats/pyrowave/README.md",
+      "samples/formats/rrar/archives/README"
+    ],
+    "build_files": [
+      "audio/dsp_filters/Makefile",
+      "samples/atomic/retro_atomic_cxx11_old_stl/Makefile",
+      "samples/atomic/retro_atomic_extern_c_linkage/Makefile",
+      "samples/atomic/retro_atomic_inline_override/Makefile",
+      "samples/atomic/retro_atomic_ps2_backend/Makefile",
+      "samples/atomic/retro_atomic_test/Makefile",
+      "samples/atomic/retro_atomic_wiiu_backend/Makefile",
+      "samples/audio/audio_mixer_loop/Makefile",
+      "samples/audio/audio_mixer_rate_guard/Makefile",
+      "samples/audio/audio_mixer_voice_threads/Makefile",
+      "samples/audio/float_to_s16/Makefile",
+      "samples/audio/float_to_s32/Makefile",
+      "samples/audio/float_to_ulaw/Makefile",
+      "samples/audio/s16_to_float/Makefile",
+      "samples/compat/fnmatch/Makefile",
+      "samples/compat/snprintf/Makefile",
+      "samples/crypto/aes_hw/Makefile",
+      "samples/encodings/base64/Makefile",
+      "samples/encodings/crc32/Makefile",
+      "samples/encodings/crc32_gas/Makefile",
+      "samples/encodings/deflate/Makefile",
+      "samples/encodings/local_utf8/Makefile",
+      "samples/encodings/rbzip2/Makefile",
+      "samples/encodings/rzstd/Makefile",
+      "samples/encodings/shiftjis/Makefile"
+    ],
+    "test_markers": [
+      "audio/resampler/test/sinc_ref_float.c",
+      "audio/resampler/test/sinc_ref_float.h",
+      "audio/resampler/test/test_cc_int16.c",
+      "audio/resampler/test/test_nearest_int16.c",
+      "audio/resampler/test/test_sinc_int16.c",
+      "test/check_shim.h",
+      "test/compat/test_strl.c",
+      "test/crypto/crypto_threads_test.c",
+      "test/crypto/ec_first_use_test.c",
+      "test/crypto/test_crypto.c"
+    ],
+    "example_markers": [
+      "samples/atomic/retro_atomic_cxx11_old_stl/Makefile",
+      "samples/atomic/retro_atomic_cxx11_old_stl/old_stl/atomic",
+      "samples/atomic/retro_atomic_cxx11_old_stl/retro_atomic_cxx11_old_stl_test.cpp",
+      "samples/atomic/retro_atomic_extern_c_linkage/Makefile",
+      "samples/atomic/retro_atomic_extern_c_linkage/retro_atomic_extern_c_linkage_test.cpp",
+      "samples/atomic/retro_atomic_inline_override/Makefile",
+      "samples/atomic/retro_atomic_inline_override/retro_atomic_inline_override_test.c",
+      "samples/atomic/retro_atomic_ps2_backend/Makefile",
+      "samples/atomic/retro_atomic_ps2_backend/ps2stub/kernel.h",
+      "samples/atomic/retro_atomic_ps2_backend/ps2stub/kernel_stub.c"
+    ],
+    "docs_markers": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "audio/resampler/drivers/README.sinc_int16.md",
+      "formats/chd/FORMAT.md",
+      "formats/pyrowave/BACKENDS.md",
+      "formats/pyrowave/PROVENANCE.md",
+      "formats/pyrowave/STREAM.md",
+      "formats/pyrowave/shaders/precompiled/README.md",
+      "formats/wma/PROVENANCE.md",
+      "formats/wma/README.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 261,
+      ".md": 22,
+      ".test": 1,
+      ".c": 756,
+      ".s": 5,
+      ".dsp": 25,
+      ".h": 449,
+      ".t": 1,
+      ".py": 83,
+      ".asm": 1,
+      ".mit": 3,
+      ".openh264": 1,
+      ".licenses": 1,
+      ".inc": 5,
+      ".hlsl": 3,
+      ".comp": 6,
+      ".dxbc": 3,
+      ".dxil": 3,
+      ".metal": 3,
+      ".spv": 3,
+      ".json": 1,
+      ".waxflow": 1,
+      ".cpp": 4,
+      ".sh": 4,
+      ".yml": 3,
+      ".txt": 4,
+      ".yaml": 1,
+      ".codebooks": 1,
+      ".flac": 8,
+      ".mka": 1,
+      ".bin": 6,
+      ".rc": 2,
+      ".supp": 1,
+      ".mk": 1,
+      ".der": 3,
+      ".pem": 1,
+      ".java": 10
+    },
+    "top_level_entries": [
+      ".gitignore",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "Makefile.test",
+      "audio",
+      "cdrom",
+      "compat",
+      "crt",
+      "crypto",
+      "dynamic",
+      "encodings",
+      "fastjmp",
+      "faulthandler",
+      "features",
+      "file",
+      "formats",
+      "gfx",
+      "glsym",
+      "hash",
+      "include",
+      "jni",
+      "libco",
+      "link",
+      "lists",
+      "media",
+      "memmap",
+      "memory",
+      "net",
+      "playlists",
+      "queues",
+      "rthreads",
+      "samples",
+      "streams",
+      "string",
+      "test",
+      "time",
+      "tools",
+      "utils",
+      "vfs",
+      "vulkan"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 10,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 327365,
+    "removed_files_examples": [
+      {
+        "path": "samples/formats/rrar/archives/ppmd_lzss_conversion.rar",
+        "bytes": 176700,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "samples/formats/rrar/archives/filter.rar",
+        "bytes": 94301,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "samples/formats/rrar/archives/rar5_arm.rar",
+        "bytes": 41082,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "samples/formats/rrar/archives/compress_best.rar",
+        "bytes": 12186,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "samples/formats/rrar/archives/rar5_multiple_files_solid.rar",
+        "bytes": 677,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "samples/formats/rrar/archives/unicode.rar",
+        "bytes": 666,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "samples/formats/rrar/archives/rar5_blake2.rar",
+        "bytes": 642,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "samples/formats/rrar/archives/lowdist_reset.rar",
+        "bytes": 566,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "samples/formats/rrar/archives/rar5_compressed.rar",
+        "bytes": 436,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "samples/formats/rrar/archives/rar5_stored.rar",
+        "bytes": 109,
+        "reason": "blocked_asset_extension:.rar"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 91,
+    "present_count": 20,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "formats/chd/rchd.c",
+            "line": 3249,
+            "pattern": "av_frame",
+            "excerpt": "int rchd_av_parse(const uint8_t *data, size_t len, rchd_av_frame_t *out)"
+          },
+          {
+            "path": "formats/wav/rwav.c",
+            "line": 1069,
+            "pattern": "av_frame",
+            "excerpt": "int rwav_frame_extent(const rwav_t *wav, size_t frame, size_t frames,"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "encodings/encoding_deflate.c",
+            "line": 2524,
+            "pattern": "screenshot",
+            "excerpt": "* screenshots hold is nearly every position.  The fourth byte read"
+          },
+          {
+            "path": "formats/image_texture_scale.c",
+            "line": 101,
+            "pattern": "screenshot",
+            "excerpt": "* harmful: an Amiga save state screenshot drawn into a 960px box"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "features/features_cpu.c",
+            "line": 1652,
+            "pattern": "ffmpeg",
+            "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
+          },
+          {
+            "path": "formats/audio_transfer.c",
+            "line": 3637,
+            "pattern": "ffmpeg",
+            "excerpt": "* as rmp3's pull API (RMP3_DECODER_DELAY) and FFmpeg take it -"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/libretro.h",
+            "line": 136,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* @see retro_set_controller_port_device"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "file/config_file_io.c",
+            "line": 190,
+            "pattern": "gamepad",
+            "excerpt": "* here, which is the path a gamepad being plugged in takes."
+          },
+          {
+            "path": "include/libretro.h",
+            "line": 213,
+            "pattern": "gamepad",
+            "excerpt": "* Cores that emulate gamepads should use \\c RETRO_DEVICE_JOYPAD or \\c RETRO_DEVICE_ANALOG,"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "formats/mod/rmodtracker.c",
+            "line": 71,
+            "pattern": "keyboard",
+            "excerpt": "/* IT keyboard: semitones from the played key to the note the sample"
+          },
+          {
+            "path": "include/defines/cocoa_defines.h",
+            "line": 79,
+            "pattern": "mouse",
+            "excerpt": "#define NSEventTypeMouseMoved NSMouseMoved"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "encodings/encoding_deflate.c",
+            "line": 3325,
+            "pattern": "savestate",
+            "excerpt": "* on a savestate-like corpus)."
+          },
+          {
+            "path": "encodings/encoding_rzstd.c",
+            "line": 3617,
+            "pattern": "savestate",
+            "excerpt": "* the replay checkpoints and the savestate writer run on the frame's"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "encodings/encoding_deflate.c",
+            "line": 3325,
+            "pattern": "savestate",
+            "excerpt": "* on a savestate-like corpus)."
+          },
+          {
+            "path": "encodings/encoding_rzstd.c",
+            "line": 3617,
+            "pattern": "savestate",
+            "excerpt": "* the replay checkpoints and the savestate writer run on the frame's"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/audio_mixer.c",
+            "line": 3140,
+            "pattern": "replay",
+            "excerpt": "* stalls, the next mix must retry decoding rather than replay"
+          },
+          {
+            "path": "encodings/encoding_rzstd.c",
+            "line": 138,
+            "pattern": "replay",
+            "excerpt": "* replay, and 0.8x on long runs of one value, where it wins. That"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "faulthandler/faulthandler.c",
+            "line": 212,
+            "pattern": "debugger",
+            "excerpt": "* a debugger and a core dump want. */"
+          },
+          {
+            "path": "formats/vorbis/rvorbis.c",
+            "line": 447,
+            "pattern": "breakpoint",
+            "excerpt": "f->error=e; /* breakpoint for debugging */"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/conversion/float_to_s16.c",
+            "line": 328,
+            "pattern": "netplay",
+            "excerpt": "* on all targets (netplay / rewind / regression fixtures)."
+          },
+          {
+            "path": "audio/resampler/drivers/sinc_resampler_int16.c",
+            "line": 32,
+            "pattern": "netplay",
+            "excerpt": "*      bit-identical everywhere, which matters for netplay / rewind."
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "encodings/encoding_crc32.c",
+            "line": 97,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* every Clang build, which is every Apple, Android NDK, Emscripten and"
+          },
+          {
+            "path": "features/features_cpu.c",
+            "line": 181,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#ifdef __EMSCRIPTEN__"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cdrom/cdrom.c",
+            "line": 53,
+            "pattern": "android",
+            "excerpt": "#if defined(__linux__) && !defined(ANDROID)"
+          },
+          {
+            "path": "compat/compat_ifaddrs.c",
+            "line": 66,
+            "pattern": "android",
+            "excerpt": "/* Binding is a privileged operation under the SELinux policy Android"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/conversion/float_to_s16.c",
+            "line": 22,
+            "pattern": "MSVC",
+            "excerpt": "/* retro_environment.h spells MSVC's SSE/SSE2 targets as __SSE__/__SSE2__,"
+          },
+          {
+            "path": "audio/conversion/float_to_s32.c",
+            "line": 22,
+            "pattern": "MSVC",
+            "excerpt": "/* retro_environment.h spells MSVC's SSE/SSE2 targets as __SSE__/__SSE2__,"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/conversion/float_to_s16_neon.S",
+            "line": 86,
+            "pattern": "__linux__",
+            "excerpt": "#if defined(__linux__) && defined(__ELF__)"
+          },
+          {
+            "path": "audio/conversion/s16_to_float_neon.S",
+            "line": 82,
+            "pattern": "__linux__",
+            "excerpt": "#if defined(__linux__) && defined(__ELF__)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/dsp_filters/Makefile",
+            "line": 56,
+            "pattern": "macOS",
+            "excerpt": "MINVERFLAGS = -mmacosx-version-min=10.15 -stdlib=libc++ # macOS  (Metal, ARM 64bit)"
+          },
+          {
+            "path": "cdrom/cdrom.c",
+            "line": 64,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__APPLE__)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/audio_mixer.c",
+            "line": 1112,
+            "pattern": "ios",
+            "excerpt": "* large ratios. The buffer is zeroed so any undershoot tail reads as"
+          },
+          {
+            "path": "cdrom/cdrom.c",
+            "line": 76,
+            "pattern": "ios",
+            "excerpt": "* macOS 12 / iOS 15 SDKs.  When the deployment target predates that, the new"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/dsp_filter.c",
+            "line": 242,
+            "pattern": "plugin",
+            "excerpt": "/* Accept any supported ABI version. v1 plugins are float-only; v2 adds"
+          },
+          {
+            "path": "cdrom/cdrom.c",
+            "line": 71,
+            "pattern": "plugin",
+            "excerpt": "#include <IOKit/IOCFPlugIn.h>"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "encodings/encoding_utf.c",
+            "line": 1018,
+            "pattern": "headless",
+            "excerpt": "* (headless machines, containers, any process that never calls"
+          },
+          {
+            "path": "include/vulkan/vulkan_symbol_wrapper.h",
+            "line": 792,
+            "pattern": "headless",
+            "excerpt": "#ifdef VK_EXT_headless_surface"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/audio_mixer.c",
+            "line": 224,
+            "pattern": "bot",
+            "excerpt": "/* Both resampler APIs take the ratio as a double, and the s16"
+          },
+          {
+            "path": "audio/dsp_filters/Makefile",
+            "line": 85,
+            "pattern": "bot",
+            "excerpt": "ifeq ($(BUILDBOT),1)"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1518,
+    "scanned_bytes": 25737728,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1527,
+    "scanned_bytes": 24379106,
+    "scan_truncated": false
+  },
+  "local_content_hash": "367fa70a0f4894fddcab583680692406a9e2161292b66f80227eee18051ac195",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

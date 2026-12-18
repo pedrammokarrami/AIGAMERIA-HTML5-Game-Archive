@@ -1,0 +1,575 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-beetle-pce-fast-libretro",
+  "title": "Beetle PCE Fast libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "PC Engine",
+    "TurboGrafx-16",
+    "SuperGrafx"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/beetle-pce-fast-libretro",
+  "repository_owner": "libretro",
+  "repository_name": "beetle-pce-fast-libretro",
+  "repository_full_name": "libretro/beetle-pce-fast-libretro",
+  "original_repository_input": "libretro/beetle-pce-fast-libretro",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "2e08e70fdb558ad865b738d48ffab5b03c4716e7",
+  "upstream_commit_url": "https://github.com/libretro/beetle-pce-fast-libretro/commit/2e08e70fdb558ad865b738d48ffab5b03c4716e7",
+  "upstream_version": "master@2e08e70fdb55",
+  "upstream_description": "Standalone fork of Mednafen PCE Fast to libretro",
+  "upstream_stars": 35,
+  "upstream_forks": 68,
+  "upstream_pushed_at": "2026-11-27T11:15:08Z",
+  "upstream_size_kb": 28072,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:52:15.093Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__beetle-pce-fast-libretro",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "1 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING",
+      "deps/libchdr/LICENSE.txt",
+      "deps/lzma-19.00/LICENSE",
+      "deps/zstd/COPYING",
+      "deps/zstd/LICENSE",
+      "mednafen/tremor/COPYING"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "1 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Standalone fork of Mednafen PCE Fast for libretro.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 320,
+    "directory_count": 51,
+    "total_bytes": 5622408,
+    "source_file_count": 271,
+    "source_bytes": 5085751,
+    "license_files": [
+      "COPYING",
+      "deps/libchdr/LICENSE.txt",
+      "deps/lzma-19.00/LICENSE",
+      "deps/zstd/COPYING",
+      "deps/zstd/LICENSE",
+      "mednafen/tremor/COPYING"
+    ],
+    "readme_files": [
+      "README.md",
+      "deps/libchdr/README.md",
+      "deps/zlib-1.2.11/README",
+      "deps/zstd/README.md",
+      "deps/zstd/lib/README.md",
+      "mednafen/tremor/README"
+    ],
+    "build_files": [
+      "Makefile",
+      "deps/libchdr/CMakeLists.txt",
+      "deps/lzma-19.00/CMakeLists.txt",
+      "deps/lzma-19.00/lzma.vcxproj",
+      "deps/zlib-1.2.11/CMakeLists.txt",
+      "deps/zlib-1.2.11/Makefile",
+      "deps/zstd/Makefile",
+      "deps/zstd/Package.swift"
+    ],
+    "test_markers": [
+      "tests/test_invariant_cdrom.c"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md",
+      "deps/libchdr/README.md",
+      "deps/zlib-1.2.11/doc/algorithm.txt",
+      "deps/zlib-1.2.11/doc/rfc1950.txt",
+      "deps/zlib-1.2.11/doc/rfc1951.txt",
+      "deps/zlib-1.2.11/doc/rfc1952.txt",
+      "deps/zlib-1.2.11/doc/txtvsbin.txt",
+      "deps/zstd/CODE_OF_CONDUCT.md",
+      "deps/zstd/CONTRIBUTING.md",
+      "deps/zstd/README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/crowdin_prep.yml",
+      ".github/workflows/crowdin_translate.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 5,
+      "(no extension)": 18,
+      ".common": 1,
+      ".md": 7,
+      ".txt": 11,
+      ".h": 150,
+      ".c": 98,
+      ".t": 2,
+      ".vcxproj": 1,
+      ".filters": 1,
+      ".in": 4,
+      ".cmakein": 2,
+      ".3": 1,
+      ".pdf": 1,
+      ".swift": 1,
+      ".s": 1,
+      ".py": 12,
+      ".yaml": 1,
+      ".mk": 2,
+      ".cpp": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".travis.yml",
+      "COPYING",
+      "Makefile",
+      "Makefile.common",
+      "README.md",
+      "appveyor.yml",
+      "deps",
+      "intl",
+      "jni",
+      "libretro-common",
+      "libretro.c",
+      "libretro_core_options.h",
+      "libretro_core_options_intl.h",
+      "link.T",
+      "mednafen",
+      "tests"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 1,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 1457,
+    "removed_files_examples": [
+      {
+        "path": "deps/zlib-1.2.11/zlib.map",
+        "bytes": 1457,
+        "reason": "blocked_asset_extension:.map"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 77,
+    "present_count": 17,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 891,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          },
+          {
+            "path": "libretro.c",
+            "line": 2669,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned in_port, unsigned device)"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro.c",
+            "line": 2229,
+            "pattern": "gamepad",
+            "excerpt": "PCEINPUT_SetInput(i, \"gamepad\", (uint8_t*)&input_buf[i][0]);"
+          },
+          {
+            "path": "mednafen/pce_fast/input.c",
+            "line": 48,
+            "pattern": "gamepad",
+            "excerpt": "// GamepadIDII and GamepadIDII_DSR must be EXACTLY the same except for the RUN+SELECT exclusion in the latter."
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 90,
+            "pattern": "keyboard",
+            "excerpt": "* such as a joypad (with/without analog), mouse, keyboard, lightgun"
+          },
+          {
+            "path": "libretro.c",
+            "line": 1866,
+            "pattern": "mouse",
+            "excerpt": "static float mouse_sensitivity = 1.0f;"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/lzma-19.00/src/LzmaEnc.c",
+            "line": 293,
+            "pattern": "savestate",
+            "excerpt": "} CSaveState;"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2103,
+            "pattern": "retro_serialize",
+            "excerpt": "* supported. retro_serialize() will initially fail; retro_unserialize()"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/lzma-19.00/include/Delta.h",
+            "line": 11,
+            "pattern": "state_size",
+            "excerpt": "#define DELTA_STATE_SIZE 256"
+          },
+          {
+            "path": "deps/lzma-19.00/include/LzmaLib.h",
+            "line": 17,
+            "pattern": "state_size",
+            "excerpt": "for compression:   (dictSize * 11.5 + 6 MB) + state_size"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "mednafen/general.h",
+            "line": 19,
+            "pattern": "movie",
+            "excerpt": "MDFNMKF_MOVIE,"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/zlib-1.2.11/gzguts.h",
+            "line": 122,
+            "pattern": "debugger",
+            "excerpt": "(compile with -Dlocal if your debugger can't find static symbols) */"
+          },
+          {
+            "path": "deps/zlib-1.2.11/zutil.h",
+            "line": 41,
+            "pattern": "debugger",
+            "excerpt": "(compile with -Dlocal if your debugger can't find static symbols) */"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2099,
+            "pattern": "netplay",
+            "excerpt": "* implement frame-sensitive frontend features such as netplay or"
+          },
+          {
+            "path": "mednafen/git.h",
+            "line": 96,
+            "pattern": "netplay",
+            "excerpt": "MDFN_MSC__LAST = 0x3F\t// WARNING: Increasing(or having the enum'd value of a command greater than this :b) this will necessitate a change to the netplay protocol."
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 330,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Emscripten"
+          },
+          {
+            "path": "deps/zstd/lib/common/xxhash.h",
+            "line": 3267,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* Despite being a 32-bit platform, Clang (and emscripten) define this type"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/zstd/lib/common/xxhash.h",
+            "line": 2801,
+            "pattern": "android",
+            "excerpt": "* Android x86."
+          },
+          {
+            "path": "libretro-common/cdrom/cdrom.c",
+            "line": 51,
+            "pattern": "android",
+            "excerpt": "#if defined(__linux__) && !defined(ANDROID)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 429,
+            "pattern": "windows.h",
+            "excerpt": "WindowsSDKVersion ?= $(firstword $(foreach folder,$(subst $(subst \\,/,$(WindowsSdkDir)Include/),,$(wildcard $(call fix_path,$(WindowsSdkDir)Include\\*))),$(if $(wildcard $(call fix_path,$(WindowsSdkDir)Include/$(folder)/u"
+          },
+          {
+            "path": "deps/libchdr/CMakeLists.txt",
+            "line": 31,
+            "pattern": "MSVC",
+            "excerpt": "# MSVC x86/x64"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 299,
+            "pattern": "__linux__",
+            "excerpt": "DEFINES := -DSWITCH=1 -U__linux__ -U__linux -DRARCH_INTERNAL"
+          },
+          {
+            "path": "deps/libchdr/include/dr_libs/dr_flac.h",
+            "line": 1354,
+            "pattern": "__linux__",
+            "excerpt": "#ifdef __linux__"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 168,
+            "pattern": "macOS",
+            "excerpt": "MINVERSION += -mmacosx-version-min=10.7"
+          },
+          {
+            "path": "deps/zlib-1.2.11/zutil.h",
+            "line": 160,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 190,
+            "pattern": "Xcode",
+            "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
+          },
+          {
+            "path": "deps/libchdr/include/dr_libs/dr_flac.h",
+            "line": 180,
+            "pattern": "ios",
+            "excerpt": "The main opening APIs (`drflac_open()`, etc.) will fail if the header is not present. The presents a problem in certain scenarios such as broadcast style"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 116,
+            "pattern": "plugin",
+            "excerpt": "-flto=4 -fwhole-program -fuse-linker-plugin \\"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2377,
+            "pattern": "dlsym",
+            "excerpt": "* libretro entry points (static linking or dlsym)."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/lzma-19.00/include/Compiler.h",
+            "line": 10,
+            "pattern": "no_window",
+            "excerpt": "#define RPC_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/libchdr/include/dr_libs/dr_flac.h",
+            "line": 813,
+            "pattern": "bot",
+            "excerpt": "This function will automatically detect whether or not you are attempting to open a native or Ogg encapsulated FLAC, both of which should work seamlessly"
+          },
+          {
+            "path": "deps/lzma-19.00/include/Lzma86.h",
+            "line": 42,
+            "pattern": "bot",
+            "excerpt": "SZ_FILTER_AUTO - it tries both alternatives to select best."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 271,
+    "scanned_bytes": 3605903,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 285,
+    "scanned_bytes": 3530859,
+    "scan_truncated": false
+  },
+  "local_content_hash": "7e439ca02c96a5cb975d92b739a651c50c32463d57bd335423d87b78c208af35",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

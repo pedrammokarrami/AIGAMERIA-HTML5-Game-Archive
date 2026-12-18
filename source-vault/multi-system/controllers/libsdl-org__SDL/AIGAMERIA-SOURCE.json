@@ -1,0 +1,789 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libsdl-org-sdl",
+  "title": "SDL",
+  "category": "multi-system",
+  "subcategory": "controllers",
+  "kind": "input_controller_library",
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "iOS",
+    "Android",
+    "Browser"
+  ],
+  "execution_targets": [
+    "Native",
+    "Cross-platform input/video/audio"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libsdl-org/SDL",
+  "repository_owner": "libsdl-org",
+  "repository_name": "SDL",
+  "repository_full_name": "libsdl-org/SDL",
+  "original_repository_input": "libsdl-org/SDL",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "9a89670a990ab9310eb7314f9bc24e49855e9a9b",
+  "upstream_commit_url": "https://github.com/libsdl-org/SDL/commit/9a89670a990ab9310eb7314f9bc24e49855e9a9b",
+  "upstream_version": "main@9a89670a990a",
+  "upstream_description": "Simple DirectMedia Layer",
+  "upstream_stars": 17224,
+  "upstream_forks": 3245,
+  "upstream_pushed_at": "2026-12-18T00:39:56Z",
+  "upstream_size_kb": 142211,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:47:24.651Z",
+  "local_directory": "source-vault/multi-system/controllers/libsdl-org__SDL",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "1 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "PASSED",
+  "build_probe_configured": true,
+  "health_status": "BUILD_VERIFIED",
+  "license": {
+    "identifier": "Zlib",
+    "spdx_identifier": "Zlib",
+    "name": "zlib License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.txt",
+      "src/hidapi/LICENSE.txt",
+      "src/video/yuv2rgb/LICENSE",
+      "test/COPYING",
+      "test/LICENSE.txt"
+    ],
+    "upstream_license_api": {
+      "key": "zlib",
+      "name": "zlib License",
+      "spdx_id": "Zlib",
+      "url": "https://api.github.com/licenses/zlib",
+      "node_id": "MDc6TGljZW5zZTI3"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "1 non-source/asset files were excluded by the AIGAMERIA asset policy."
+  ],
+  "catalog_notes": "Cross-platform input, controller, audio and video layer used by emulators and source ports. Build probe compiles the library with CMake without tests.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 2433,
+    "directory_count": 568,
+    "total_bytes": 55788898,
+    "source_file_count": 1813,
+    "source_bytes": 38095265,
+    "license_files": [
+      "LICENSE.txt",
+      "src/hidapi/LICENSE.txt",
+      "src/video/yuv2rgb/LICENSE",
+      "test/COPYING",
+      "test/LICENSE.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "docs/README.md",
+      "examples/README.md",
+      "examples/asyncio/01-load-bitmaps/README.txt",
+      "examples/audio/01-simple-playback/README.txt",
+      "examples/audio/02-simple-playback-callback/README.txt",
+      "examples/audio/03-load-wav/README.txt",
+      "examples/audio/04-multiple-streams/README.txt",
+      "examples/audio/05-planar-data/README.txt",
+      "examples/camera/01-read-and-draw/README.txt"
+    ],
+    "build_files": [
+      ".github/cmake/CMakeLists.txt",
+      "CMakeLists.txt",
+      "VisualC/SDL.sln",
+      "VisualC/SDL/SDL.vcxproj",
+      "VisualC/SDL_test/SDL_test.vcxproj",
+      "VisualC/examples/asyncio/01-load-bitmaps/01-load-bitmaps.vcxproj",
+      "VisualC/examples/audio/01-simple-playback/01-simple-playback.vcxproj",
+      "VisualC/examples/audio/02-simple-playback-callback/02-simple-playback-callback.vcxproj",
+      "VisualC/examples/audio/03-load-wav/03-load-wav.vcxproj",
+      "VisualC/examples/audio/04-multiple-streams/04-multiple-streams.vcxproj",
+      "VisualC/examples/audio/05-planar-data/05-planar-data.vcxproj",
+      "VisualC/examples/camera/01-read-and-draw/01-read-and-draw.vcxproj",
+      "VisualC/examples/demo/01-snake/01-snake.vcxproj",
+      "VisualC/examples/demo/02-woodeneye-008/02-woodeneye-008.vcxproj",
+      "VisualC/examples/demo/03-infinite-monkeys/03-infinite-monkeys.vcxproj",
+      "VisualC/examples/demo/04-bytepusher/04-bytepusher.vcxproj",
+      "VisualC/examples/input/01-joystick-polling/01-joystick-polling.vcxproj",
+      "VisualC/examples/input/02-joystick-events/02-joystick-events.vcxproj",
+      "VisualC/examples/input/03-gamepad-polling/03-gamepad-polling.vcxproj",
+      "VisualC/examples/input/04-gamepad-events/04-gamepad-events.vcxproj",
+      "VisualC/examples/input/05-gamepad-rumble/05-gamepad-rumble.vcxproj",
+      "VisualC/examples/misc/01-power/01-power.vcxproj",
+      "VisualC/examples/misc/02-clipboard/02-clipboard.vcxproj",
+      "VisualC/examples/misc/03-locale/03-locale.vcxproj",
+      "VisualC/examples/misc/04-dialog/04-dialog.vcxproj"
+    ],
+    "test_markers": [
+      "VisualC/tests/checkkeys/checkkeys.vcxproj",
+      "VisualC/tests/loopwave/loopwave.vcxproj",
+      "VisualC/tests/testatomic/testatomic.vcxproj",
+      "VisualC/tests/testautomation/testautomation.vcxproj",
+      "VisualC/tests/testcontroller/testcontroller.vcxproj",
+      "VisualC/tests/testdialog/testdialog.vcxproj",
+      "VisualC/tests/testdraw/testdraw.vcxproj",
+      "VisualC/tests/testfile/testfile.vcxproj",
+      "VisualC/tests/testgl/testgl.vcxproj",
+      "VisualC/tests/testgles2/testgles2.vcxproj"
+    ],
+    "example_markers": [
+      "VisualC/examples/Examples.props",
+      "VisualC/examples/asyncio/01-load-bitmaps/01-load-bitmaps.vcxproj",
+      "VisualC/examples/audio/01-simple-playback/01-simple-playback.vcxproj",
+      "VisualC/examples/audio/02-simple-playback-callback/02-simple-playback-callback.vcxproj",
+      "VisualC/examples/audio/03-load-wav/03-load-wav.vcxproj",
+      "VisualC/examples/audio/04-multiple-streams/04-multiple-streams.vcxproj",
+      "VisualC/examples/audio/05-planar-data/05-planar-data.vcxproj",
+      "VisualC/examples/camera/01-read-and-draw/01-read-and-draw.vcxproj",
+      "VisualC/examples/demo/01-snake/01-snake.vcxproj",
+      "VisualC/examples/demo/02-woodeneye-008/02-woodeneye-008.vcxproj"
+    ],
+    "docs_markers": [
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CREDITS.md",
+      "INSTALL.md",
+      "README.md",
+      "Xcode/SDL/pkg-support/resources/INSTALL.md",
+      "Xcode/SDL/pkg-support/resources/framework/INSTALL.md",
+      "docs/INTRO-androidstudio.md",
+      "docs/INTRO-cmake.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/build.yml",
+      ".github/workflows/create-test-plan.py",
+      ".github/workflows/generic.yml",
+      ".github/workflows/release.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 25,
+      ".md": 64,
+      ".yml": 12,
+      ".txt": 78,
+      ".py": 20,
+      ".mk": 4,
+      ".props": 4,
+      ".vcxproj": 74,
+      ".filters": 6,
+      ".sln": 4,
+      ".sh": 21,
+      ".png": 99,
+      ".xml": 44,
+      ".config": 9,
+      ".cpp": 30,
+      ".plist": 4,
+      ".pbxproj": 2,
+      ".xcconfig": 3,
+      ".info": 1,
+      ".cmake": 44,
+      ".pdf": 1,
+      ".gradle": 3,
+      ".c": 758,
+      ".pro": 1,
+      ".java": 12,
+      ".properties": 2,
+      ".bat": 8,
+      ".cocci": 1,
+      ".pl": 7,
+      ".in": 25,
+      ".json": 10,
+      ".swift": 6,
+      ".modulemap": 1,
+      ".h": 757,
+      ".webp": 31,
+      ".lua": 1,
+      ".html": 3,
+      ".css": 1,
+      ".json5": 11,
+      ".ts": 3,
+      ".ets": 3,
+      ".m": 48,
+      ".cc": 16,
+      ".hpp": 4,
+      ".rc": 2,
+      ".exports": 1,
+      ".sym": 2,
+      ".hlsl": 34,
+      ".metal": 2,
+      ".am": 7,
+      ".ac": 1,
+      ".podspec": 1,
+      ".freebsd": 2,
+      ".haiku": 1,
+      ".linux": 2,
+      ".m4": 2,
+      ".build": 1,
+      ".mac": 1,
+      ".mingw": 2,
+      ".strings": 1,
+      ".icns": 1,
+      ".vcproj": 3,
+      ".rules": 1,
+      ".pp_data": 24,
+      ".rpt_desc": 48,
+      ".hlsli": 8,
+      ".wgsl": 7,
+      ".cg": 6,
+      ".masm": 2,
+      ".cs": 1,
+      ".js": 2,
+      ".dat": 1,
+      ".csv": 1,
+      ".xbm": 1,
+      ".markdown": 1,
+      ".wav": 2,
+      ".hex": 1
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".clang-tidy",
+      ".editorconfig",
+      ".github",
+      ".gitignore",
+      ".wikiheaders-options",
+      "AGENTS.md",
+      "Android.mk",
+      "BUGS.txt",
+      "CLAUDE.md",
+      "CMakeLists.txt",
+      "CREDITS.md",
+      "INSTALL.md",
+      "LICENSE.txt",
+      "README.md",
+      "VisualC",
+      "VisualC-GDK",
+      "WhatsNew.txt",
+      "Xcode",
+      "android-project",
+      "build-scripts",
+      "cmake",
+      "docs",
+      "examples",
+      "include",
+      "openharmony-project",
+      "src",
+      "test",
+      "wayland-protocols"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 1,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 54213,
+    "removed_files_examples": [
+      {
+        "path": "android-project/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 54213,
+        "reason": "blocked_asset_extension:.jar"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 100,
+    "present_count": 22,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/renderer/17-read-pixels/read-pixels.c",
+            "line": 9,
+            "pattern": "readPixels",
+            "excerpt": "* example of how to use SDL_RenderReadPixels()."
+          },
+          {
+            "path": "examples/save-rendering-to-bitmaps.h",
+            "line": 31,
+            "pattern": "readPixels",
+            "excerpt": "SDL_Surface *surface = SDL_RenderReadPixels(renderer, NULL);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/SDL3/SDL_filesystem.h",
+            "line": 256,
+            "pattern": "screenshot",
+            "excerpt": "* | SCREENSHOTS | Vista+  |           |      |            |       |            |"
+          },
+          {
+            "path": "src/events/scancodes_linux.h",
+            "line": 664,
+            "pattern": "screenshot",
+            "excerpt": "/* 634, 0x27a */    SDL_SCANCODE_UNKNOWN,            // KEY_SELECTIVE_SCREENSHOT"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/create-test-plan.py",
+            "line": 535,
+            "pattern": "ffmpeg",
+            "excerpt": "# testffmpeg"
+          },
+          {
+            "path": "cmake/FindFFmpeg.cmake",
+            "line": 103,
+            "pattern": "libavformat",
+            "excerpt": "find_component(AVFORMAT   libavformat   avformat libavformat/avformat.h)"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/SDL3/SDL_events.h",
+            "line": 46,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "* The app is free to generate their own events, too: SDL_PushEvent allows the"
+          },
+          {
+            "path": "include/SDL3/SDL_main.h",
+            "line": 442,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "* SDL_PushEvent. SDL itself will push events to the queue on the main thread."
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 464,
+            "pattern": "SDL_Joystick",
+            "excerpt": "set(SDL_JOYSTICK         OFF)"
+          },
+          {
+            "path": "android-project/app/src/main/java/org/libsdl/app/HIDDeviceUSB.java",
+            "line": 141,
+            "pattern": "gamepad",
+            "excerpt": "// back to the Android system gamepad functionality (and lose our paddles et al)."
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 2124,
+            "pattern": "keyboard",
+            "excerpt": "#include <linux/keyboard.h>"
+          },
+          {
+            "path": "Xcode/SDL/pkg-support/resources/CMake/SDL3Config.cmake",
+            "line": 11,
+            "pattern": "keyboard",
+            "excerpt": "DESCRIPTION \"low level access to audio, keyboard, mouse, joystick, and graphics hardware\""
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/joystick/hidapi/SDL_hidapi_wii.c",
+            "line": 58,
+            "pattern": "readMemory",
+            "excerpt": "k_eWiiInputReportIDs_ReadMemory = 0x21,"
+          },
+          {
+            "path": "test/win32/sdlprocdump.c",
+            "line": 460,
+            "pattern": "ReadProcessMemory",
+            "excerpt": "#define CHECKED_ReadProcessMemory(PROCESS, ADDRESS, BUFFER, COUNT, WHAT) \\"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/storage/01-user/user.c",
+            "line": 22,
+            "pattern": "savestate",
+            "excerpt": "typedef enum savestate_t"
+          },
+          {
+            "path": "src/video/SDL_bmp.c",
+            "line": 609,
+            "pattern": "savestate",
+            "excerpt": "} BMPSaveState;"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/storage/01-user/user.c",
+            "line": 24,
+            "pattern": "save_state",
+            "excerpt": "SAVE_STATE_UNSTARTED, /* blue */"
+          },
+          {
+            "path": "src/joystick/hidapi/SDL_hidapi_switch.c",
+            "line": 2725,
+            "pattern": "state_size",
+            "excerpt": "SDL_COMPILE_TIME_ASSERT(imuState_size, sizeof(imuState) == sizeof(packet->imuState));"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/SDL3/SDL_camera.h",
+            "line": 43,
+            "pattern": "movie",
+            "excerpt": "* not provide full-motion video encoded in a movie file format, although an"
+          },
+          {
+            "path": "include/SDL3/SDL_filesystem.h",
+            "line": 260,
+            "pattern": "movie",
+            "excerpt": "* Note that on macOS/iOS, the Videos folder is called \"Movies\"."
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build-scripts/wikiheaders.pl",
+            "line": 1517,
+            "pattern": "scripting",
+            "excerpt": "\"This causes problems for wikiheaders.pl and scripting language bindings.\\n\" ."
+          },
+          {
+            "path": "include/SDL3/SDL_atomic.h",
+            "line": 182,
+            "pattern": "scripting",
+            "excerpt": "* scripting language, etc. Also, some of the macro versions call this"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "build-scripts/harmonyos-tool.sh",
+            "line": 178,
+            "pattern": "debugger",
+            "excerpt": "# !!! FIXME: maybe this makes the process wait on launch until debugger is attached?"
+          },
+          {
+            "path": "include/SDL3/SDL_assert.h",
+            "line": 40,
+            "pattern": "debugger",
+            "excerpt": "*   the debugger, abort the program, ignore the failure once, ignore it for"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/SDL3/SDL_hints.h",
+            "line": 2790,
+            "pattern": "coop",
+            "excerpt": "* On macOS 14 and later, activation is cooperative: if the user has switched"
+          },
+          {
+            "path": "include/SDL3/SDL_mouse.h",
+            "line": 46,
+            "pattern": "multiplayer",
+            "excerpt": "* allowing for interesting input scenarios and multiplayer games. They can be"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/create-test-plan.py",
+            "line": 66,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "Emscripten = \"emscripten\""
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 74,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "include(\"${SDL3_SOURCE_DIR}/cmake/PreseedEmscriptenCache.cmake\")"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/create-test-plan.py",
+            "line": 65,
+            "pattern": "android",
+            "excerpt": "Android = \"android\""
+          },
+          {
+            "path": "Android.mk",
+            "line": 21,
+            "pattern": "android",
+            "excerpt": "$(wildcard $(LOCAL_PATH)/src/audio/android/*.c) \\"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/create-test-plan.py",
+            "line": 197,
+            "pattern": "WIN32",
+            "excerpt": "WIN32 = \"SDL3.dll\""
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 2430,
+            "pattern": "_WIN32",
+            "excerpt": "int main(int argc, char **argv) { return 0; }\" HAVE_WIN32_CC)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/create-test-plan.py",
+            "line": 523,
+            "pattern": "wayland",
+            "excerpt": "\"libwayland-dev\","
+          },
+          {
+            "path": "Android.mk",
+            "line": 80,
+            "pattern": "pthread",
+            "excerpt": "$(wildcard $(LOCAL_PATH)/src/thread/pthread/*.c) \\"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/create-test-plan.py",
+            "line": 33,
+            "pattern": "macOS",
+            "excerpt": "MacosLatest = \"macos-latest\""
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 129,
+            "pattern": "macOS",
+            "excerpt": "# Don't mistake macOS for unix"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/create-test-plan.py",
+            "line": 117,
+            "pattern": "Xcode",
+            "excerpt": "xcode: bool = False"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 2897,
+            "pattern": "UIKit",
+            "excerpt": "\"${SDL3_SOURCE_DIR}/src/power/uikit/*.m\""
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Android.mk",
+            "line": 55,
+            "pattern": "dlopen",
+            "excerpt": "$(wildcard $(LOCAL_PATH)/src/loadso/dlopen/*.c) \\"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 329,
+            "pattern": "dlopen",
+            "excerpt": "dep_option(SDL_DLOPEN_NOTES        \"Record dlopen dependencies in .note.dlopen section\" TRUE UNIX_SYS OFF)"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/process/windows/SDL_windowsprocess.c",
+            "line": 331,
+            "pattern": "no_window",
+            "excerpt": "creation_flags |= CREATE_NO_WINDOW;"
+          },
+          {
+            "path": "src/render/direct3d11/SDL_render_d3d11.c",
+            "line": 928,
+            "pattern": "no_window",
+            "excerpt": "IDXGIFactory_MakeWindowAssociation(data->dxgiFactory, hwnd, DXGI_MWA_NO_WINDOW_CHANGES);"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/create-test-plan.py",
+            "line": 669,
+            "pattern": "automation",
+            "excerpt": "\"testautomation-apk\","
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 482,
+            "pattern": "bot",
+            "excerpt": "message(FATAL_ERROR \"SDL_SHARED and SDL_STATIC cannot both be disabled\")"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1813,
+    "scanned_bytes": 29912031,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1944,
+    "scanned_bytes": 28910027,
+    "scan_truncated": false
+  },
+  "local_content_hash": "832eba8748f88609eeab6463ef0894b1ac1a34758b212a622f79eac49057a42c",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ],
+  "build_result": {
+    "status": "PASSED",
+    "probe_kind": "shell",
+    "commit_sha": "9a89670a990ab9310eb7314f9bc24e49855e9a9b",
+    "finished_at": "2026-12-18T00:59:59.164Z",
+    "duration_ms": 65204,
+    "log_path": "source-vault/source-manifests/build-logs/libsdl-org-sdl.log",
+    "failure_or_note": "All configured stages completed successfully.",
+    "stages": [
+      {
+        "name": "configure",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 22736
+      },
+      {
+        "name": "build",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 41515
+      }
+    ]
+  }
+}

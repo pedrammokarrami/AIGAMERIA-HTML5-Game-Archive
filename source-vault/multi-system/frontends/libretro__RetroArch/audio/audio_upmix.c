@@ -1,0 +1,1316 @@
+/*  RetroArch - A frontend for libretro.
+ *  Copyright (C) 2026 - The RetroArch team
+ *
+ *  RetroArch is free software: you can redistribute it and/or modify it under the terms
+ *  of the GNU General Public License as published by the Free Software Found-
+ *  ation, either version 3 of the License, or (at your option) any later version.
+ *
+ *  RetroArch is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+ *  without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+ *  PURPOSE.  See the GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License along with RetroArch.
+ *  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include <math.h>
+#include <string.h>
+
+/* retro_environment.h spells MSVC's SSE2 target as __SSE2__ */
+#include <retro_environment.h>
+#include <compat/intrinsics.h>
+
+#if defined(__SSE2__)
+#include <emmintrin.h>
+#elif defined(__ARM_NEON) || defined(__ARM_NEON__)
+#include <arm_neon.h>
+#elif defined(__ALTIVEC__)
+#include <altivec.h>
+#endif
+
+#include "audio_upmix.h"
+#include "audio_sample_convert.h"
+
+#define UPMIX_LFE_HZ      120.0
+#define UPMIX_CENTRE_GAIN 0.5f        /* -6 dB on the sum */
+#define UPMIX_REAR_GAIN   0.70710678f /* -3 dB */
+
+unsigned audio_layout_channels(uint32_t layout)
+{
+   unsigned n = 0;
+   while (layout)
+   {
+      layout &= layout - 1;
+      n++;
+   }
+   return n;
+}
+
+bool audio_layout_supported(uint32_t layout)
+{
+   return layout == AUDIO_LAYOUT_STEREO
+       || layout == AUDIO_LAYOUT_QUAD
+       || layout == AUDIO_LAYOUT_5POINT1
+       || layout == AUDIO_LAYOUT_5POINT1_SURROUND
+       || layout == AUDIO_LAYOUT_7POINT1;
+}
+
+#define AUDIO_KNOWN_POSITIONS 0x7FFu
+
+bool audio_layout_known(uint32_t layout)
+{
+   return layout != 0 && (layout & ~AUDIO_KNOWN_POSITIONS) == 0;
+}
+
+bool audio_layout_order(const uint32_t *pos, unsigned n,
+      uint32_t *layout, uint8_t *order, bool *identity)
+{
+   uint32_t mask = 0;
+   unsigned k;
+   if (!n || n > AUDIO_LAYOUT_ORDER_MAX)
+      return false;
+   for (k = 0; k < n; k++)
+   {
+      if (     (pos[k] & (pos[k] - 1u))
+            || !audio_layout_known(pos[k])
+            || (mask & pos[k]))
+         return false;
+      mask |= pos[k];
+   }
+   *identity = true;
+   for (k = 0; k < n; k++)
+   {
+      order[k] = (uint8_t)audio_layout_channels(mask & (pos[k] - 1u));
+      if (order[k] != k)
+         *identity = false;
+   }
+   *layout = mask;
+   return true;
+}
+
+void audio_layout_permute(void *out, const void *in, size_t frames,
+      unsigned channels, const uint8_t *order, unsigned sample_bytes)
+{
+   size_t f;
+   unsigned c;
+   if (sample_bytes == 4)
+   {
+      uint32_t       *o = (uint32_t*)out;
+      const uint32_t *i = (const uint32_t*)in;
+      uint32_t t[AUDIO_LAYOUT_ORDER_MAX];
+      for (f = 0; f < frames; f++, o += channels, i += channels)
+      {
+         for (c = 0; c < channels; c++)
+            t[c] = i[order[c]];
+         for (c = 0; c < channels; c++)
+            o[c] = t[c];
+      }
+   }
+   else
+   {
+      uint16_t       *o = (uint16_t*)out;
+      const uint16_t *i = (const uint16_t*)in;
+      uint16_t t[AUDIO_LAYOUT_ORDER_MAX];
+      for (f = 0; f < frames; f++, o += channels, i += channels)
+      {
+         for (c = 0; c < channels; c++)
+            t[c] = i[order[c]];
+         for (c = 0; c < channels; c++)
+            o[c] = t[c];
+      }
+   }
+}
+
+/* The fold's gains per position into left and right, in the
+ * position's bit order. */
+#define DOWNMIX_MINUS_3DB 0.70710678f
+
+static const float downmix_gain_table[11][2] = {
+      { 1.0f, 0.0f },              /* FL */
+      { 0.0f, 1.0f },              /* FR */
+      { DOWNMIX_MINUS_3DB, DOWNMIX_MINUS_3DB },/* FC */
+      { 0.0f, 0.0f },              /* LFE: dropped */
+      { DOWNMIX_MINUS_3DB, 0.0f },       /* BL */
+      { 0.0f, DOWNMIX_MINUS_3DB },       /* BR */
+      { DOWNMIX_MINUS_3DB, 0.0f },       /* FLC */
+      { 0.0f, DOWNMIX_MINUS_3DB },       /* FRC */
+      { 0.5f, 0.5f },              /* BC */
+      { DOWNMIX_MINUS_3DB, 0.0f },       /* SL */
+      { 0.0f, DOWNMIX_MINUS_3DB }        /* SR */
+};
+
+static void downmix_gains(uint32_t layout, float *gl, float *gr, unsigned *nslots)
+{
+   unsigned n = 0;
+   layout &= AUDIO_KNOWN_POSITIONS;
+   while (layout)
+   {
+      unsigned bit = compat_ctz(layout);
+      gl[n] = downmix_gain_table[bit][0];
+      gr[n] = downmix_gain_table[bit][1];
+      n++;
+      layout &= layout - 1;
+   }
+   /* mono: the one channel to both sides at unity */
+   if (n == 1)
+      gl[0] = gr[0] = 1.0f;
+   *nslots = n;
+}
+
+/* The scalar forms, which the vector arms follow lane for lane: each
+ * output adds the channels' products in channel order, so a pair of
+ * frames in a vector gives the scalar result bit for bit wherever the
+ * compiler does not fuse the multiply and add. */
+static void downmix_f32_scalar(float *out, int16_t *pcm, const float *in, size_t frames,
+      unsigned n, const float *gl, const float *gr, bool reverse)
+{
+   unsigned c;
+   size_t f;
+   for (f = 0; f < frames; f++)
+   {
+      size_t o = (reverse ? frames - 1 - f : f) * 2;
+      float l = 0.0f, r = 0.0f;
+      for (c = 0; c < n; c++)
+      {
+         l += in[c] * gl[c];
+         r += in[c] * gr[c];
+      }
+      if (pcm)
+      {
+         pcm[o] = (int16_t)audio_float_to_s16_sat(l);
+         pcm[o + 1] = (int16_t)audio_float_to_s16_sat(r);
+      }
+      else
+      {
+         out[o] = l;
+         out[o + 1] = r;
+      }
+      in    += n;
+   }
+}
+
+/* The int16 forms write int16 to @out, or with @outf set float to it:
+ * each folded sample as convert_s16_to_float() makes it, the exact
+ * widen and one multiply by @factor (gain / 32768). */
+static void downmix_s16_scalar(int16_t *out, float *outf, float factor,
+      const int16_t *in, size_t frames, unsigned n, const int32_t *ql,
+      const int32_t *qr, bool reverse)
+{
+   unsigned c;
+   size_t f;
+   for (f = 0; f < frames; f++)
+   {
+      size_t o = (reverse ? frames - 1 - f : f) * 2;
+      int64_t l = 0, r = 0;
+      for (c = 0; c < n; c++)
+      {
+         l += (int64_t)in[c] * ql[c];
+         r += (int64_t)in[c] * qr[c];
+      }
+      l = (l + 16384) >> 15;
+      r = (r + 16384) >> 15;
+      l = l > 32767 ? 32767 : l < -32768 ? -32768 : l;
+      r = r > 32767 ? 32767 : r < -32768 ? -32768 : r;
+      if (outf)
+      {
+         outf[o]     = (float)l * factor;
+         outf[o + 1] = (float)r * factor;
+      }
+      else
+      {
+         out[o]      = (int16_t)l;
+         out[o + 1]  = (int16_t)r;
+      }
+      in += n;
+   }
+}
+
+#if defined(__SSE2__) || defined(__ARM_NEON) || defined(__ARM_NEON__) || defined(__ALTIVEC__)
+static INLINE void downmix_narrow_four(int16_t *dst, const float *pair)
+{
+   unsigned i;
+   for (i = 0; i < 4; i++)
+      dst[i] = (int16_t)audio_float_to_s16_sat(pair[i]);
+}
+#endif
+
+/* Two frames a vector: lanes l0 r0 l1 r1, each channel's sample
+ * broadcast against its gains. */
+#if defined(__SSE2__)
+static size_t downmix_f32_simd(float *out, int16_t *pcm, const float *in, size_t frames,
+      unsigned n, const float *gl, const float *gr, bool reverse)
+{
+   __m128 g[11];
+   unsigned c;
+   size_t f;
+   for (c = 0; c < n; c++)
+      g[c] = _mm_setr_ps(gl[c], gr[c], gl[c], gr[c]);
+   for (f = 0; f + 2 <= frames; f += 2)
+   {
+      size_t o = (reverse ? frames - f - 2 : f) * 2;
+      const float *src = in + f * n;
+      const float *a = reverse ? src + n : src;
+      const float *b = reverse ? src : src + n;
+      __m128 acc     = _mm_setzero_ps();
+      for (c = 0; c < n; c++)
+         acc = _mm_add_ps(acc, _mm_mul_ps(
+                  _mm_setr_ps(a[c], a[c], b[c], b[c]), g[c]));
+      if (pcm)
+      {
+         float pair[4];
+         _mm_storeu_ps(pair, acc);
+         downmix_narrow_four(pcm + o, pair);
+      }
+      else
+         _mm_storeu_ps(out + o, acc);
+   }
+   return f;
+}
+
+/* Each product is made exact in 32 bits by _mm_madd_epi16 over the
+ * sample twice and the gain split into halves (a unit gain is 32768,
+ * which no int16 holds); the sums are widened to 64 bits, as the
+ * scalar form's are, before they can overflow. */
+static size_t downmix_s16_simd(int16_t *out, float *outf, float factor,
+      const int16_t *in, size_t frames, unsigned n, const int32_t *ql,
+      const int32_t *qr, bool reverse)
+{
+   __m128i g[11];
+   const __m128i half = _mm_set_epi32(0, 16384, 0, 16384);
+   const __m128 factor4 = _mm_set1_ps(factor);
+   unsigned c;
+   size_t f;
+   for (c = 0; c < n; c++)
+   {
+      int16_t la = (int16_t)(ql[c] >> 1), lb = (int16_t)(ql[c] - (ql[c] >> 1));
+      int16_t ra = (int16_t)(qr[c] >> 1), rb = (int16_t)(qr[c] - (qr[c] >> 1));
+      g[c] = _mm_setr_epi16(la, lb, ra, rb, la, lb, ra, rb);
+   }
+   for (f = 0; f + 2 <= frames; f += 2)
+   {
+      size_t o = (reverse ? frames - f - 2 : f) * 2;
+      const int16_t *src = in + f * n;
+      const int16_t *a = reverse ? src + n : src;
+      const int16_t *b = reverse ? src : src + n;
+      __m128i lo       = half;
+      __m128i hi       = half;
+      __m128i sat;
+      for (c = 0; c < n; c++)
+      {
+         __m128i v = _mm_cvtsi32_si128((int)((uint32_t)(uint16_t)a[c]
+               | ((uint32_t)(uint16_t)b[c] << 16)));
+         __m128i p, s;
+         v  = _mm_unpacklo_epi16(v, v);
+         v  = _mm_shuffle_epi32(v, _MM_SHUFFLE(1, 1, 0, 0));
+         p  = _mm_madd_epi16(v, g[c]);
+         s  = _mm_srai_epi32(p, 31);
+         lo = _mm_add_epi64(lo, _mm_unpacklo_epi32(p, s));
+         hi = _mm_add_epi64(hi, _mm_unpackhi_epi32(p, s));
+      }
+      /* The sums are under 2^34, so the shifted value is in the low
+       * dword of each lane whichever way the shift fills; the saturating
+       * pack is the clamp. */
+      lo  = _mm_shuffle_epi32(_mm_srli_epi64(lo, 15), _MM_SHUFFLE(3, 1, 2, 0));
+      hi  = _mm_shuffle_epi32(_mm_srli_epi64(hi, 15), _MM_SHUFFLE(3, 1, 2, 0));
+      sat = _mm_packs_epi32(_mm_unpacklo_epi64(lo, hi), lo);
+      if (outf)
+         _mm_storeu_ps(outf + o, _mm_mul_ps(_mm_cvtepi32_ps(
+                     _mm_srai_epi32(_mm_unpacklo_epi16(sat, sat), 16)),
+                  factor4));
+      else
+         _mm_storel_epi64((__m128i*)(out + o), sat);
+   }
+   return f;
+}
+#elif defined(__ARM_NEON) || defined(__ARM_NEON__)
+static size_t downmix_f32_simd(float *out, int16_t *pcm, const float *in, size_t frames,
+      unsigned n, const float *gl, const float *gr, bool reverse)
+{
+   float32x4_t g[11];
+   unsigned c;
+   size_t f;
+   for (c = 0; c < n; c++)
+   {
+      float32x2_t lr = vset_lane_f32(gr[c], vdup_n_f32(gl[c]), 1);
+      g[c]           = vcombine_f32(lr, lr);
+   }
+   for (f = 0; f + 2 <= frames; f += 2)
+   {
+      size_t o = (reverse ? frames - f - 2 : f) * 2;
+      const float *src = in + f * n;
+      const float *a = reverse ? src + n : src;
+      const float *b = reverse ? src : src + n;
+      float32x4_t acc  = vdupq_n_f32(0.0f);
+      for (c = 0; c < n; c++)
+         acc = vaddq_f32(acc, vmulq_f32(
+                  vcombine_f32(vdup_n_f32(a[c]), vdup_n_f32(b[c])), g[c]));
+      if (pcm)
+      {
+         float pair[4];
+         vst1q_f32(pair, acc);
+         downmix_narrow_four(pcm + o, pair);
+      }
+      else
+         vst1q_f32(out + o, acc);
+   }
+   return f;
+}
+
+/* vmlal_s32 widens each product to 64 bits, as the scalar form does;
+ * the rounding shift and the saturating narrows are its clamp. */
+static size_t downmix_s16_simd(int16_t *out, float *outf, float factor,
+      const int16_t *in, size_t frames, unsigned n, const int32_t *ql,
+      const int32_t *qr, bool reverse)
+{
+   int32x2_t g[11];
+   const int64x2_t half = vdupq_n_s64(16384);
+   unsigned c;
+   size_t f;
+   for (c = 0; c < n; c++)
+      g[c] = vset_lane_s32(qr[c], vdup_n_s32(ql[c]), 1);
+   for (f = 0; f + 2 <= frames; f += 2)
+   {
+      size_t o = (reverse ? frames - f - 2 : f) * 2;
+      const int16_t *src = in + f * n;
+      const int16_t *a = reverse ? src + n : src;
+      const int16_t *b = reverse ? src : src + n;
+      int64x2_t acc0   = half;
+      int64x2_t acc1   = half;
+      int32x4_t both;
+      for (c = 0; c < n; c++)
+      {
+         acc0 = vmlal_s32(acc0, vdup_n_s32(a[c]), g[c]);
+         acc1 = vmlal_s32(acc1, vdup_n_s32(b[c]), g[c]);
+      }
+      both = vcombine_s32(vqmovn_s64(vshrq_n_s64(acc0, 15)),
+            vqmovn_s64(vshrq_n_s64(acc1, 15)));
+      if (outf)
+         /* the int16 the narrow below makes, widened back exactly */
+         vst1q_f32(outf + o, vmulq_n_f32(vcvtq_f32_s32(
+                     vmovl_s16(vqmovn_s32(both))), factor));
+      else
+         vst1_s16(out + o, vqmovn_s32(both));
+   }
+   return f;
+}
+#elif defined(__ALTIVEC__)
+static size_t downmix_f32_simd(float *out, int16_t *pcm, const float *in, size_t frames,
+      unsigned n, const float *gl, const float *gr, bool reverse)
+{
+   union { vector float v; float f[4]; } g[11], v, acc;
+   unsigned c;
+   size_t f;
+   for (c = 0; c < n; c++)
+   {
+      g[c].f[0] = g[c].f[2] = gl[c];
+      g[c].f[1] = g[c].f[3] = gr[c];
+   }
+   for (f = 0; f + 2 <= frames; f += 2)
+   {
+      size_t o = (reverse ? frames - f - 2 : f) * 2;
+      const float *src = in + f * n;
+      const float *a = reverse ? src + n : src;
+      const float *b = reverse ? src : src + n;
+      acc.v          = (vector float)vec_splat_u32(0);
+      for (c = 0; c < n; c++)
+      {
+         v.f[0] = v.f[1] = a[c];
+         v.f[2] = v.f[3] = b[c];
+         acc.v  = vec_add(acc.v, vec_madd(v.v, g[c].v,
+                  (vector float)vec_splat_u32(0)));
+      }
+      if (pcm)
+         downmix_narrow_four(pcm + o, acc.f);
+      else
+         memcpy(out + o, acc.f, sizeof(acc.f));
+   }
+   return f;
+}
+
+/* No 64-bit lanes to widen the products into: the scalar form. */
+static size_t downmix_s16_simd(int16_t *out, float *outf, float factor,
+      const int16_t *in, size_t frames, unsigned n, const int32_t *ql,
+      const int32_t *qr, bool reverse)
+{
+   (void)reverse; (void)out; (void)outf; (void)factor; (void)in; (void)frames; (void)n;
+   (void)ql; (void)qr;
+   return 0;
+}
+#else
+static size_t downmix_f32_simd(float *out, int16_t *pcm, const float *in, size_t frames,
+      unsigned n, const float *gl, const float *gr, bool reverse)
+{
+   (void)reverse; (void)out; (void)pcm; (void)in; (void)frames; (void)n; (void)gl; (void)gr;
+   return 0;
+}
+
+static size_t downmix_s16_simd(int16_t *out, float *outf, float factor,
+      const int16_t *in, size_t frames, unsigned n, const int32_t *ql,
+      const int32_t *qr, bool reverse)
+{
+   (void)reverse; (void)out; (void)outf; (void)factor; (void)in; (void)frames; (void)n;
+   (void)ql; (void)qr;
+   return 0;
+}
+#endif
+
+static void downmix_f32_to(float *out, int16_t *pcm, const float *in, size_t frames, uint32_t layout, unsigned channels, bool reverse)
+{
+   float gl[11], gr[11];
+   unsigned n;
+   size_t done, tail;
+   downmix_gains(layout, gl, gr, &n);
+   if (n != channels)
+      return;
+   done = downmix_f32_simd(out, pcm, in, frames, n, gl, gr, reverse);
+   tail = reverse ? 0 : done * 2;
+   downmix_f32_scalar(out ? out + tail : NULL, pcm ? pcm + tail : NULL,
+         in + done * n, frames - done, n, gl, gr, reverse);
+}
+
+void audio_downmix_f32(float *out, const float *in, size_t frames, uint32_t layout, unsigned channels)
+{
+   downmix_f32_to(out, NULL, in, frames, layout, channels, false);
+}
+
+void audio_downmix_f32_to_s16(int16_t *out, const float *in, size_t frames,
+      uint32_t layout, unsigned channels)
+{
+   downmix_f32_to(NULL, out, in, frames, layout, channels, false);
+}
+
+static void downmix_s16_to(int16_t *out, float *outf, float factor,
+      const int16_t *in, size_t frames, uint32_t layout, unsigned channels, bool reverse)
+{
+   float gl[11], gr[11];
+   int32_t ql[11], qr[11];
+   unsigned n, c;
+   size_t done, tail;
+   downmix_gains(layout, gl, gr, &n);
+   if (n != channels)
+      return;
+   for (c = 0; c < n; c++)
+   {
+      ql[c] = (int32_t)(gl[c] * 32768.0f + 0.5f);
+      qr[c] = (int32_t)(gr[c] * 32768.0f + 0.5f);
+   }
+   done = downmix_s16_simd(out, outf, factor, in, frames, n, ql, qr, reverse);
+   tail = reverse ? 0 : done * 2;
+   downmix_s16_scalar(out ? out + tail : NULL,
+         outf ? outf + tail : NULL, factor, in + done * n,
+         frames - done, n, ql, qr, reverse);
+}
+
+void audio_downmix_s16(int16_t *out, const int16_t *in, size_t frames, uint32_t layout, unsigned channels)
+{
+   downmix_s16_to(out, NULL, 0.0f, in, frames, layout, channels, false);
+}
+
+void audio_downmix_s16_to_float(float *out, const int16_t *in, size_t frames,
+      uint32_t layout, unsigned channels, float gain)
+{
+   downmix_s16_to(NULL, out, gain / 0x8000, in, frames, layout, channels, false);
+}
+
+/* The SIMD fold still groups the same input frames; stores reverse
+ * stereo pairs, including the scalar tail at the start of the span. */
+void audio_downmix_rewind(void *out, bool output_float, const void *in,
+      bool input_float, size_t frames, uint32_t layout, unsigned channels)
+{
+   float *f = output_float ? (float*)out : NULL;
+   int16_t *i = output_float ? NULL : (int16_t*)out;
+   if (input_float)
+      downmix_f32_to(f, i, (const float*)in, frames, layout, channels, true);
+   else
+      downmix_s16_to(i, f, 1.0f / 32768.0f, (const int16_t*)in,
+            frames, layout, channels, true);
+}
+
+/* Insert silent speakers after the common prefix and pad the tail. */
+static INLINE void audio_layout_expand(int16_t *out, unsigned oc,
+      const int16_t *in, const float *fin, unsigned ic, unsigned prefix,
+      size_t frames, unsigned trailing)
+{
+   const unsigned gap = oc - ic - trailing;
+   size_t f;
+   for (f = 0; f < frames; f++, out += oc)
+   {
+      if (fin)
+      {
+         unsigned k;
+         for (k = 0; k < prefix; k++)
+            out[k] = (int16_t)audio_float_to_s16_sat(fin[f * ic + k]);
+         for (; k < ic; k++)
+            out[k + gap] = (int16_t)audio_float_to_s16_sat(fin[f * ic + k]);
+      }
+      else
+      {
+         memcpy(out, in + f * ic, prefix * sizeof(*out));
+         if (prefix < ic)
+            memcpy(out + prefix + gap, in + f * ic + prefix,
+                  (ic - prefix) * sizeof(*out));
+      }
+      memset(out + prefix, 0, gap * sizeof(*out));
+      if (trailing)
+         memset(out + oc - trailing, 0, trailing * sizeof(*out));
+   }
+}
+
+/* Quad stores FL, FR, then the back pair.
+ * Both 5.1 layouts store FL, FR, FC, LFE, then a surround pair.
+ * The 7.1 layout adds another surround pair at the end. The 5.0 and
+ * 7.0 layouts omit the LFE slot.
+ * Recorder folds quantize each input before weighting and truncate
+ * each contribution separately. */
+static INLINE void audio_layout_record_surround_fronts(int16_t *out,
+      const int16_t *in, const float *fin, size_t frames, unsigned channels,
+      unsigned out_channels)
+{
+   const unsigned surround = channels - (channels >= 7 ? 4 : 2);
+   const bool copy_lfe = out_channels == 3 && surround == 4;
+   const unsigned silent_channels = copy_lfe ? 0 : out_channels - 2;
+   size_t f;
+   for (f = 0; f < frames; f++, out += out_channels)
+   {
+      int32_t l, r, center, sl, sr;
+      if (fin)
+      {
+         l = audio_float_to_s16_sat(fin[0]);
+         r = audio_float_to_s16_sat(fin[1]);
+         center = channels == 4 ? 0 : audio_float_to_s16_sat(fin[2]);
+         sl = audio_float_to_s16_sat(fin[surround]);
+         sr = audio_float_to_s16_sat(fin[surround + 1]);
+         if (channels >= 7)
+         {
+            l += (int32_t)(audio_float_to_s16_sat(fin[surround + 2]) * DOWNMIX_MINUS_3DB);
+            r += (int32_t)(audio_float_to_s16_sat(fin[surround + 3]) * DOWNMIX_MINUS_3DB);
+         }
+         if (copy_lfe)
+            out[2] = (int16_t)audio_float_to_s16_sat(fin[3]);
+         fin += channels;
+      }
+      else
+      {
+         l = in[0];
+         r = in[1];
+         center = channels == 4 ? 0 : in[2];
+         sl = in[surround];
+         sr = in[surround + 1];
+         if (channels >= 7)
+         {
+            l += (int32_t)(in[surround + 2] * DOWNMIX_MINUS_3DB);
+            r += (int32_t)(in[surround + 3] * DOWNMIX_MINUS_3DB);
+         }
+         if (copy_lfe)
+            out[2] = in[3];
+         in += channels;
+      }
+      center = (int32_t)(center * DOWNMIX_MINUS_3DB);
+      l += center + (int32_t)(sl * DOWNMIX_MINUS_3DB);
+      r += center + (int32_t)(sr * DOWNMIX_MINUS_3DB);
+      out[0] = (int16_t)(l > 32767 ? 32767 : l < -32768 ? -32768 : l);
+      out[1] = (int16_t)(r > 32767 ? 32767 : r < -32768 ? -32768 : r);
+      if (silent_channels)
+         memset(out + 2, 0, silent_channels * sizeof(*out));
+   }
+}
+
+/* Keep the selected surround pair and fold the missing pair into FL/FR. */
+static INLINE void audio_layout_record_surround_pair(int16_t *out, unsigned back,
+      unsigned out_pair, unsigned keep,
+      const int16_t *in, const float *fin, size_t frames)
+{
+   const unsigned fold = keep == back ? back + 2 : back;
+   size_t f;
+   for (f = 0; f < frames; f++, out += out_pair + 2)
+   {
+      unsigned side;
+      for (side = 0; side < 2; side++)
+      {
+         size_t i = f * (back + 4) + side;
+         int32_t front, surround;
+         if (fin)
+         {
+            front = audio_float_to_s16_sat(fin[i]);
+            surround = audio_float_to_s16_sat(fin[i + fold]);
+            if (2 + side < out_pair)
+               out[2 + side] = 2 + side < back ? (int16_t)audio_float_to_s16_sat(fin[i + 2]) : 0;
+            out[out_pair + side] = (int16_t)audio_float_to_s16_sat(fin[i + keep]);
+         }
+         else
+         {
+            front = in[i];
+            surround = in[i + fold];
+            if (2 + side < out_pair)
+               out[2 + side] = 2 + side < back ? in[i + 2] : 0;
+            out[out_pair + side] = in[i + keep];
+         }
+         front += (int32_t)(surround * DOWNMIX_MINUS_3DB);
+         out[side] = (int16_t)(front > 32767 ? 32767 : front < -32768 ? -32768 : front);
+      }
+   }
+}
+
+/* Fold an unmatched surround pair into the fronts. Keep FC and any LFE. */
+static INLINE void audio_layout_record_unmatched_pair(int16_t *out, const int16_t *in,
+      const float *fin, size_t frames, unsigned channels)
+{
+   const unsigned surround = channels - 2;
+   size_t f;
+   for (f = 0; f < frames; f++, out += channels)
+   {
+      unsigned k;
+      for (k = 0; k < 2; k++)
+      {
+         size_t i = f * channels + k;
+         int32_t front = fin ? audio_float_to_s16_sat(fin[i]) : in[i];
+         int32_t rear = fin ? audio_float_to_s16_sat(fin[i + surround]) : in[i + surround];
+         front += (int32_t)(rear * DOWNMIX_MINUS_3DB);
+         out[k] = (int16_t)(front > 32767 ? 32767 : front < -32768 ? -32768 : front);
+         if (k + 2 < surround)
+            out[k + 2] = fin ? (int16_t)audio_float_to_s16_sat(fin[i + 2]) : in[i + 2];
+         out[k + surround] = 0;
+      }
+   }
+}
+
+static void audio_layout_remap_to_s16(int16_t *out, uint32_t out_layout,
+      const int16_t *in, const float *fin, uint32_t in_layout, size_t frames)
+{
+   const unsigned oc = audio_layout_channels(out_layout);
+   const unsigned ic = audio_layout_channels(in_layout);
+   struct { unsigned src, dst; } direct[11];
+   unsigned fold[11], direct_count = 0, fold_count = 0;
+   float gl[11], gr[11];    /* the fold of a source slot without a destination */
+   int  ol = -1, orr = -1;
+   unsigned dst = 0, n = 0, k;
+   uint32_t positions = (in_layout | out_layout) & AUDIO_KNOWN_POSITIONS;
+   uint32_t mapped = in_layout & out_layout & AUDIO_KNOWN_POSITIONS;
+   uint32_t known_input = in_layout & AUDIO_KNOWN_POSITIONS;
+   size_t f;
+   if (in && in_layout == out_layout)
+   {
+      memcpy(out, in, frames * ic * sizeof(int16_t));
+      return;
+   }
+   if ((in_layout == AUDIO_LAYOUT_5POINT1 || in_layout == AUDIO_LAYOUT_5POINT1_SURROUND ||
+            in_layout == AUDIO_LAYOUT_7POINT1) &&
+         out_layout == (in_layout & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+   {
+      /* FL, FR and FC precede the LFE; the surround pairs follow it. */
+      for (f = 0; f < frames; f++, out += oc)
+      {
+         size_t base = f * ic;
+         if (fin)
+         {
+            for (k = 0; k < 3; k++)
+               out[k] = (int16_t)audio_float_to_s16_sat(fin[base + k]);
+            for (; k < oc; k++)
+               out[k] = (int16_t)audio_float_to_s16_sat(fin[base + k + 1]);
+         }
+         else
+         {
+            memcpy(out, in + base, 3 * sizeof(*out));
+            memcpy(out + 3, in + base + 4, 2 * sizeof(*out));
+            if (in_layout == AUDIO_LAYOUT_7POINT1)
+               memcpy(out + 5, in + base + 6, 2 * sizeof(*out));
+         }
+      }
+      return;
+   }
+   if ((out_layout == AUDIO_LAYOUT_5POINT1 || out_layout == AUDIO_LAYOUT_5POINT1_SURROUND ||
+            out_layout == AUDIO_LAYOUT_7POINT1) &&
+         in_layout == (out_layout & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+   {
+      if (out_layout == AUDIO_LAYOUT_7POINT1)
+         audio_layout_expand(out, 8, in, fin, 7, 3, frames, 0);
+      else
+         audio_layout_expand(out, 6, in, fin, 5, 3, frames, 0);
+      return;
+   }
+   if (out_layout == AUDIO_LAYOUT_STEREO && ic == 1 && !mapped &&
+         (in_layout & AUDIO_KNOWN_POSITIONS))
+   {
+      /* downmix_gains folds any lone unmatched speaker into both fronts at unity. */
+      for (f = 0; f < frames; f++, out += 2)
+         out[0] = out[1] = fin ? (int16_t)audio_float_to_s16_sat(fin[f]) : in[f];
+      return;
+   }
+   /* FL and FR are the first two slots in every layout containing both.
+    * A stereo recording expanded to that layout has nothing to fold. */
+   if (in_layout == AUDIO_LAYOUT_STEREO && mapped == AUDIO_LAYOUT_STEREO && oc > 2)
+   {
+      audio_layout_expand(out, oc, in, fin, 2, 2, frames, 0);
+      return;
+   }
+   if (in_layout == (AUDIO_LAYOUT_STEREO | AUDIO_SPEAKER_LOW_FREQUENCY) &&
+         mapped == in_layout && oc > 3)
+   {
+      /* Only FC can precede LFE after the stereo pair. */
+      if (out_layout & AUDIO_SPEAKER_FRONT_CENTER)
+         audio_layout_expand(out, oc, in, fin, 3, 2, frames, oc - 4);
+      else
+         audio_layout_expand(out, oc, in, fin, 3, 3, frames, 0);
+      return;
+   }
+   if (in_layout == (AUDIO_LAYOUT_STEREO | AUDIO_SPEAKER_LOW_FREQUENCY) &&
+         mapped == AUDIO_LAYOUT_STEREO && oc > 2)
+   {
+      /* LFE has no stereo contribution. Only the front pair survives. */
+      for (f = 0; f < frames; f++, out += oc)
+      {
+         if (fin)
+         {
+            out[0] = (int16_t)audio_float_to_s16_sat(fin[3 * f]);
+            out[1] = (int16_t)audio_float_to_s16_sat(fin[3 * f + 1]);
+         }
+         else
+            memcpy(out, in + 3 * f, 2 * sizeof(*out));
+         memset(out + 2, 0, (oc - 2) * sizeof(*out));
+      }
+      return;
+   }
+   /* FL, FR, FC and optional LFE are a contiguous prefix in speaker order. */
+   if ((in_layout & ~AUDIO_SPEAKER_LOW_FREQUENCY) == (AUDIO_LAYOUT_STEREO | AUDIO_SPEAKER_FRONT_CENTER)
+         && mapped == in_layout && oc > ic)
+   {
+      if (in_layout & AUDIO_SPEAKER_LOW_FREQUENCY)
+         audio_layout_expand(out, oc, in, fin, 4, 4, frames, 0);
+      else
+         audio_layout_expand(out, oc, in, fin, 3, 3, frames, 0);
+      return;
+   }
+   if (in_layout == AUDIO_LAYOUT_QUAD &&
+         (out_layout == (AUDIO_LAYOUT_5POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY) ||
+          out_layout == (AUDIO_LAYOUT_7POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY)))
+   {
+      /* Insert FC between the quad pairs. In 7.0 the side pair is silent too. */
+      if (out_layout & AUDIO_SPEAKER_SIDE_LEFT)
+         audio_layout_expand(out, 7, in, fin, 4, 2, frames, 2);
+      else
+         audio_layout_expand(out, 5, in, fin, 4, 2, frames, 0);
+      return;
+   }
+   if (in_layout == AUDIO_LAYOUT_QUAD &&
+         (out_layout == AUDIO_LAYOUT_5POINT1 || out_layout == AUDIO_LAYOUT_7POINT1))
+   {
+      /* Insert silent FC and LFE between the front and back pairs. */
+      if (out_layout == AUDIO_LAYOUT_7POINT1)
+         audio_layout_expand(out, 8, in, fin, 4, 2, frames, 2);
+      else
+         audio_layout_expand(out, 6, in, fin, 4, 2, frames, 0);
+      return;
+   }
+   if (out_layout == (AUDIO_LAYOUT_7POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+   {
+      if (in_layout == AUDIO_LAYOUT_5POINT1 || in_layout == AUDIO_LAYOUT_5POINT1_SURROUND)
+      {
+         const unsigned keep = in_layout == AUDIO_LAYOUT_5POINT1 ? 3 : 5;
+         const unsigned silent = in_layout == AUDIO_LAYOUT_5POINT1 ? 5 : 3;
+         for (f = 0; f < frames; f++, out += 7)
+         {
+            size_t base = f * 6;
+            if (fin)
+            {
+               for (k = 0; k < 3; k++)
+                  out[k] = (int16_t)audio_float_to_s16_sat(fin[base + k]);
+               for (k = 0; k < 2; k++)
+                  out[keep + k] = (int16_t)audio_float_to_s16_sat(fin[base + 4 + k]);
+            }
+            else
+            {
+               memcpy(out, in + base, 3 * sizeof(*out));
+               memcpy(out + keep, in + base + 4, 2 * sizeof(*out));
+            }
+            out[silent] = out[silent + 1] = 0;
+         }
+         return;
+      }
+      if (in_layout == (AUDIO_LAYOUT_5POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+      {
+         audio_layout_expand(out, 7, in, fin, 5, 5, frames, 0);
+         return;
+      }
+      if (in_layout == (AUDIO_LAYOUT_5POINT1_SURROUND & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+      {
+         audio_layout_expand(out, 7, in, fin, 5, 3, frames, 0);
+         return;
+      }
+   }
+   if (out_layout == AUDIO_LAYOUT_7POINT1)
+   {
+      if (in_layout == (AUDIO_LAYOUT_5POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+      {
+         audio_layout_expand(out, 8, in, fin, 5, 3, frames, 2);
+         return;
+      }
+      if (in_layout == (AUDIO_LAYOUT_5POINT1_SURROUND & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+      {
+         audio_layout_expand(out, 8, in, fin, 5, 3, frames, 0);
+         return;
+      }
+   }
+   /* Back-channel 5.1 occupies speaker bits 0 through 5. */
+   if (in_layout == AUDIO_LAYOUT_5POINT1 && mapped == AUDIO_LAYOUT_5POINT1 && oc > 6)
+   {
+      audio_layout_expand(out, oc, in, fin, 6, 6, frames, 0);
+      return;
+   }
+   if (in_layout == AUDIO_LAYOUT_5POINT1_SURROUND && out_layout == AUDIO_LAYOUT_7POINT1)
+   {
+      audio_layout_expand(out, 8, in, fin, 6, 4, frames, 0);
+      return;
+   }
+   if ((out_layout & ~AUDIO_SPEAKER_LOW_FREQUENCY) == AUDIO_LAYOUT_STEREO &&
+         (in_layout & ~AUDIO_SPEAKER_LOW_FREQUENCY) == (AUDIO_LAYOUT_STEREO | AUDIO_SPEAKER_FRONT_CENTER))
+   {
+      for (f = 0; f < frames; f++, out += oc)
+      {
+         size_t i = f * ic;
+         int32_t center = fin ? audio_float_to_s16_sat(fin[i + 2]) : in[i + 2];
+         center = (int32_t)(center * DOWNMIX_MINUS_3DB);
+         for (k = 0; k < 2; k++)
+         {
+            int32_t front = center + (fin ? audio_float_to_s16_sat(fin[i + k]) : in[i + k]);
+            out[k] = (int16_t)(front > 32767 ? 32767 : front < -32768 ? -32768 : front);
+         }
+         if (oc == 3)
+            out[2] = ic == 3 ? 0 : (fin ? (int16_t)audio_float_to_s16_sat(fin[i + 3]) : in[i + 3]);
+      }
+      return;
+   }
+   if (out_layout == AUDIO_LAYOUT_STEREO && in_layout == AUDIO_LAYOUT_QUAD)
+   {
+      audio_layout_record_surround_fronts(out, in, fin, frames, 4, 2);
+      return;
+   }
+   if (out_layout == (AUDIO_LAYOUT_STEREO | AUDIO_SPEAKER_LOW_FREQUENCY))
+   {
+      if (in_layout == AUDIO_LAYOUT_QUAD)
+      {
+         audio_layout_record_surround_fronts(out, in, fin, frames, 4, 3);
+         return;
+      }
+      if (in_layout == (AUDIO_LAYOUT_5POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY) ||
+          in_layout == (AUDIO_LAYOUT_5POINT1_SURROUND & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+      {
+         audio_layout_record_surround_fronts(out, in, fin, frames, 5, 3);
+         return;
+      }
+      if (in_layout == (AUDIO_LAYOUT_7POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+      {
+         audio_layout_record_surround_fronts(out, in, fin, frames, 7, 3);
+         return;
+      }
+      if (in_layout == AUDIO_LAYOUT_5POINT1 || in_layout == AUDIO_LAYOUT_5POINT1_SURROUND)
+      {
+         if (fin)
+         {
+            for (f = 0; f < frames; f++, fin += 6, out += 3)
+            {
+               int32_t center = (int32_t)(audio_float_to_s16_sat(fin[2]) * DOWNMIX_MINUS_3DB);
+               for (k = 0; k < 2; k++)
+               {
+                  int32_t front = audio_float_to_s16_sat(fin[k]) + center;
+                  front += (int32_t)(audio_float_to_s16_sat(fin[4 + k]) * DOWNMIX_MINUS_3DB);
+                  out[k] = (int16_t)(front > 32767 ? 32767 : front < -32768 ? -32768 : front);
+               }
+               out[2] = (int16_t)audio_float_to_s16_sat(fin[3]);
+            }
+         }
+         else
+         {
+            for (f = 0; f < frames; f++, in += 6, out += 3)
+            {
+               int32_t center = (int32_t)(in[2] * DOWNMIX_MINUS_3DB);
+               for (k = 0; k < 2; k++)
+               {
+                  int32_t front = in[k] + center + (int32_t)(in[4 + k] * DOWNMIX_MINUS_3DB);
+                  out[k] = (int16_t)(front > 32767 ? 32767 : front < -32768 ? -32768 : front);
+               }
+               out[2] = in[3];
+            }
+         }
+         return;
+      }
+      if (in_layout == AUDIO_LAYOUT_7POINT1)
+      {
+         audio_layout_record_surround_fronts(out, in, fin, frames, 8, 3);
+         return;
+      }
+   }
+   if (in_layout == AUDIO_LAYOUT_QUAD &&
+         (out_layout | AUDIO_SPEAKER_LOW_FREQUENCY) == AUDIO_LAYOUT_5POINT1_SURROUND)
+   {
+      /* No back speakers in the destination. Fold BL/BR into FL/FR. */
+      if (out_layout & AUDIO_SPEAKER_LOW_FREQUENCY)
+         audio_layout_record_surround_fronts(out, in, fin, frames, 4, 6);
+      else
+         audio_layout_record_surround_fronts(out, in, fin, frames, 4, 5);
+      return;
+   }
+   if (out_layout == AUDIO_LAYOUT_STEREO &&
+         (in_layout == AUDIO_LAYOUT_5POINT1 || in_layout == AUDIO_LAYOUT_5POINT1_SURROUND))
+   {
+      audio_layout_record_surround_fronts(out, in, fin, frames, 6, 2);
+      return;
+   }
+   if (out_layout == AUDIO_LAYOUT_STEREO && in_layout == AUDIO_LAYOUT_7POINT1)
+   {
+      audio_layout_record_surround_fronts(out, in, fin, frames, 8, 2);
+      return;
+   }
+   if (out_layout == AUDIO_LAYOUT_STEREO &&
+         (in_layout == (AUDIO_LAYOUT_5POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY) ||
+          in_layout == (AUDIO_LAYOUT_5POINT1_SURROUND & ~AUDIO_SPEAKER_LOW_FREQUENCY)))
+   {
+      audio_layout_record_surround_fronts(out, in, fin, frames, 5, 2);
+      return;
+   }
+   if (out_layout == AUDIO_LAYOUT_STEREO &&
+         in_layout == (AUDIO_LAYOUT_7POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY))
+   {
+      audio_layout_record_surround_fronts(out, in, fin, frames, 7, 2);
+      return;
+   }
+   if (out_layout == AUDIO_LAYOUT_QUAD &&
+         (in_layout | AUDIO_SPEAKER_LOW_FREQUENCY) == AUDIO_LAYOUT_5POINT1_SURROUND)
+   {
+      /* Quad has back speakers. Fold the unmatched sides into the fronts. */
+      if (in_layout & AUDIO_SPEAKER_LOW_FREQUENCY)
+         audio_layout_record_surround_fronts(out, in, fin, frames, 6, 4);
+      else
+         audio_layout_record_surround_fronts(out, in, fin, frames, 5, 4);
+      return;
+   }
+   if (out_layout == AUDIO_LAYOUT_QUAD &&
+         (in_layout == AUDIO_LAYOUT_7POINT1 || in_layout == AUDIO_LAYOUT_5POINT1))
+   {
+      /* Both sources have a matching back pair. Fold center into both
+       * fronts and, for 7.1, add the corresponding side contribution. */
+      for (f = 0; f < frames; f++, out += 4)
+      {
+         size_t base = f * ic;
+         int32_t center = fin ? audio_float_to_s16_sat(fin[base + 2]) : in[base + 2];
+         center = (int32_t)(center * DOWNMIX_MINUS_3DB);
+         for (k = 0; k < 2; k++)
+         {
+            size_t i = base + k;
+            int32_t front = center + (fin ? audio_float_to_s16_sat(fin[i]) : in[i]);
+            if (in_layout == AUDIO_LAYOUT_7POINT1)
+            {
+               int32_t side = fin ? audio_float_to_s16_sat(fin[i + 6]) : in[i + 6];
+               front += (int32_t)(side * DOWNMIX_MINUS_3DB);
+            }
+            out[k] = (int16_t)(front > 32767 ? 32767 : front < -32768 ? -32768 : front);
+            out[k + 2] = fin ? (int16_t)audio_float_to_s16_sat(fin[i + 4]) : in[i + 4];
+         }
+      }
+      return;
+   }
+   if ((in_layout | AUDIO_SPEAKER_LOW_FREQUENCY) == AUDIO_LAYOUT_7POINT1 &&
+         (out_layout == AUDIO_LAYOUT_5POINT1 || out_layout == AUDIO_LAYOUT_5POINT1_SURROUND))
+   {
+      if (in_layout & AUDIO_SPEAKER_LOW_FREQUENCY)
+         audio_layout_record_surround_pair(out, 4, 4, out_layout == AUDIO_LAYOUT_5POINT1 ? 4 : 6,
+               in, fin, frames);
+      else
+         audio_layout_record_surround_pair(out, 3, 4, out_layout == AUDIO_LAYOUT_5POINT1 ? 3 : 5,
+               in, fin, frames);
+      return;
+   }
+   if ((in_layout | AUDIO_SPEAKER_LOW_FREQUENCY) == AUDIO_LAYOUT_7POINT1 &&
+         (out_layout == (AUDIO_LAYOUT_5POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY) ||
+          out_layout == (AUDIO_LAYOUT_5POINT1_SURROUND & ~AUDIO_SPEAKER_LOW_FREQUENCY)))
+   {
+      if (in_layout & AUDIO_SPEAKER_LOW_FREQUENCY)
+         audio_layout_record_surround_pair(out, 4, 3, (out_layout & AUDIO_SPEAKER_BACK_LEFT) ? 4 : 6,
+               in, fin, frames);
+      else
+         audio_layout_record_surround_pair(out, 3, 3, (out_layout & AUDIO_SPEAKER_BACK_LEFT) ? 3 : 5,
+               in, fin, frames);
+      return;
+   }
+   if ((in_layout == AUDIO_LAYOUT_5POINT1 && out_layout == AUDIO_LAYOUT_5POINT1_SURROUND)
+         || (in_layout == AUDIO_LAYOUT_5POINT1_SURROUND && out_layout == AUDIO_LAYOUT_5POINT1))
+   {
+      audio_layout_record_unmatched_pair(out, in, fin, frames, 6);
+      return;
+   }
+   if ((in_layout == (AUDIO_LAYOUT_5POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY) &&
+         out_layout == (AUDIO_LAYOUT_5POINT1_SURROUND & ~AUDIO_SPEAKER_LOW_FREQUENCY)) ||
+       (in_layout == (AUDIO_LAYOUT_5POINT1_SURROUND & ~AUDIO_SPEAKER_LOW_FREQUENCY) &&
+         out_layout == (AUDIO_LAYOUT_5POINT1 & ~AUDIO_SPEAKER_LOW_FREQUENCY)))
+   {
+      audio_layout_record_unmatched_pair(out, in, fin, frames, 5);
+      return;
+   }
+   /* Changing both surround position and LFE leaves just FL, FR and FC
+    * populated. The source pair is always the last two input slots. */
+   if ((in_layout ^ out_layout) == (AUDIO_SPEAKER_LOW_FREQUENCY |
+         AUDIO_SPEAKER_BACK_LEFT | AUDIO_SPEAKER_BACK_RIGHT |
+         AUDIO_SPEAKER_SIDE_LEFT | AUDIO_SPEAKER_SIDE_RIGHT) &&
+         ((in_layout | AUDIO_SPEAKER_LOW_FREQUENCY) == AUDIO_LAYOUT_5POINT1 ||
+          (in_layout | AUDIO_SPEAKER_LOW_FREQUENCY) == AUDIO_LAYOUT_5POINT1_SURROUND))
+   {
+      for (f = 0; f < frames; f++, out += oc)
+      {
+         size_t base = f * ic;
+         for (k = 0; k < 2; k++)
+         {
+            size_t i = base + k, rear = i + ic - 2;
+            int32_t front = fin ? audio_float_to_s16_sat(fin[i]) : in[i];
+            int32_t sample = fin ? audio_float_to_s16_sat(fin[rear]) : in[rear];
+            front += (int32_t)(sample * DOWNMIX_MINUS_3DB);
+            out[k] = (int16_t)(front > 32767 ? 32767 : front < -32768 ? -32768 : front);
+         }
+         out[2] = fin ? (int16_t)audio_float_to_s16_sat(fin[base + 2]) : in[base + 2];
+         out[3] = out[4] = 0;
+         if (oc == 6)
+            out[5] = 0;
+      }
+      return;
+   }
+   /* Only the front left and right slots receive folded channels.
+    * A lone destination elsewhere takes its matching source or silence. */
+   if (oc == 1 && !(out_layout & AUDIO_LAYOUT_STEREO))
+   {
+      if (mapped)
+      {
+         unsigned slot = audio_layout_channels(in_layout & (mapped - 1));
+         for (f = 0; f < frames; f++)
+            out[f] = fin ? (int16_t)audio_float_to_s16_sat(fin[f * ic + slot])
+                         : in[f * ic + slot];
+      }
+      else if (frames)
+         memset(out, 0, frames * sizeof(*out));
+      return;
+   }
+   if ((in_layout & ~out_layout) && (out_layout & AUDIO_LAYOUT_STEREO))
+   {
+      if (out_layout & AUDIO_SPEAKER_FRONT_LEFT)  ol  = 0;
+      if (out_layout & AUDIO_SPEAKER_FRONT_RIGHT) orr = (out_layout & AUDIO_SPEAKER_FRONT_LEFT) ? 1 : 0;
+   }
+   while (positions)
+   {
+      uint32_t p = positions & -positions;
+      positions &= positions - 1;
+      if (in_layout & p)
+      {
+         if (out_layout & p)
+         {
+            direct[direct_count].src = n;
+            direct[direct_count++].dst = dst;
+         }
+         else if (ol >= 0 || orr >= 0)
+         {
+            unsigned bit = compat_ctz(p);
+            gl[n] = known_input == p ? 1.0f : downmix_gain_table[bit][0];
+            gr[n] = known_input == p ? 1.0f : downmix_gain_table[bit][1];
+            if ((ol >= 0 && gl[n] != 0.0f) || (orr >= 0 && gr[n] != 0.0f))
+               fold[fold_count++] = n;
+         }
+         n++;
+      }
+      if (out_layout & p)
+         dst++;
+   }
+   if (!direct_count && !fold_count)
+   {
+      if (frames && oc)
+         memset(out, 0, frames * oc * sizeof(*out));
+      return;
+   }
+   if (!fold_count && oc == 2 && direct_count == 1)
+   {
+      const unsigned src = direct[0].src, dst = direct[0].dst;
+      for (f = 0; f < frames; f++, out += 2)
+      {
+         size_t i = f * ic + src;
+         out[dst] = fin ? (int16_t)audio_float_to_s16_sat(fin[i]) : in[i];
+         out[1 - dst] = 0;
+      }
+      return;
+   }
+   if (!fold_count && oc == 2 && direct_count == 2)
+   {
+      /* Both outputs are assigned in speaker order by the map above. */
+      const unsigned first = direct[0].src, second = direct[1].src;
+      if (fin)
+         for (f = 0; f < frames; f++, out += 2)
+         {
+            out[0] = (int16_t)audio_float_to_s16_sat(fin[f * ic + first]);
+            out[1] = (int16_t)audio_float_to_s16_sat(fin[f * ic + second]);
+         }
+      else if (second == first + 1)
+         for (f = 0; f < frames; f++, out += 2)
+            memcpy(out, in + f * ic + first, 2 * sizeof(*out));
+      else
+         for (f = 0; f < frames; f++, out += 2)
+         {
+            out[0] = in[f * ic + first];
+            out[1] = in[f * ic + second];
+         }
+      return;
+   }
+   for (f = 0; f < frames; f++)
+   {
+      int32_t l = 0, r = 0;
+      /* If every destination has a source, the loop assigns every
+       * slot before the folded contributions are added. */
+      if (mapped != out_layout)
+         memset(out, 0, oc * sizeof(int16_t));
+      for (k = 0; k < direct_count; k++)
+      {
+         size_t i = f * ic + direct[k].src;
+         out[direct[k].dst] = fin ? (int16_t)audio_float_to_s16_sat(fin[i]) : in[i];
+      }
+      for (k = 0; k < fold_count; k++)
+      {
+         unsigned slot = fold[k];
+         size_t i = f * ic + slot;
+         int16_t sample = fin ? (int16_t)audio_float_to_s16_sat(fin[i]) : in[i];
+         l += (int32_t)(sample * gl[slot]);
+         r += (int32_t)(sample * gr[slot]);
+      }
+      if (ol >= 0 && l)
+      {
+         int32_t v = out[ol] + l;
+         out[ol] = (int16_t)(v > 32767 ? 32767 : v < -32768 ? -32768 : v);
+      }
+      if (orr >= 0 && r)
+      {
+         int32_t v = out[orr] + r;
+         out[orr] = (int16_t)(v > 32767 ? 32767 : v < -32768 ? -32768 : v);
+      }
+      out += oc;
+   }
+}
+
+void audio_layout_remap_s16(int16_t *out, uint32_t out_layout,
+      const int16_t *in, uint32_t in_layout, size_t frames)
+{
+   audio_layout_remap_to_s16(out, out_layout, in, NULL, in_layout, frames);
+}
+
+void audio_layout_remap_f32_to_s16(int16_t *out, uint32_t out_layout,
+      const float *in, uint32_t in_layout, size_t frames)
+{
+   audio_layout_remap_to_s16(out, out_layout, NULL, in, in_layout, frames);
+}
+
+/* The slot of a position in a frame of the layout: the count of set
+ * bits below it, or -1 when the layout lacks it. */
+static int upmix_slot(uint32_t layout, uint32_t position)
+{
+   if (!(layout & position))
+      return -1;
+   return (int)audio_layout_channels(layout & (position - 1u));
+}
+
+bool audio_upmix_init(audio_upmix_t *up, uint32_t layout, unsigned rate)
+{
+   double x;
+   memset(up, 0, sizeof(*up));
+   up->layout   = AUDIO_LAYOUT_STEREO;
+   up->channels = 2;
+   up->fl = 0; up->fr = 1;
+   up->fc = up->lfe = up->bl = up->br = up->sl = up->sr = -1;
+   if (!audio_layout_supported(layout))
+      return false;
+   if (layout == AUDIO_LAYOUT_STEREO)
+      return true;
+   if (!rate)
+      rate = 48000;
+   /* One-pole low-pass: y += a * (x - y), a from the corner. */
+   x             = exp(-2.0 * 3.14159265358979 * UPMIX_LFE_HZ / (double)rate);
+   up->lfe_coeff = (float)(1.0 - x);
+   up->lfe_coeff_q30 = (int32_t)((1.0 - x) * 1073741824.0 + 0.5);
+   up->lfe_state_q30 = 0;
+   up->layout    = layout;
+   up->channels  = audio_layout_channels(layout);
+   up->fl  = upmix_slot(layout, AUDIO_SPEAKER_FRONT_LEFT);
+   up->fr  = upmix_slot(layout, AUDIO_SPEAKER_FRONT_RIGHT);
+   up->fc  = upmix_slot(layout, AUDIO_SPEAKER_FRONT_CENTER);
+   up->lfe = upmix_slot(layout, AUDIO_SPEAKER_LOW_FREQUENCY);
+   up->bl  = upmix_slot(layout, AUDIO_SPEAKER_BACK_LEFT);
+   up->br  = upmix_slot(layout, AUDIO_SPEAKER_BACK_RIGHT);
+   up->sl  = upmix_slot(layout, AUDIO_SPEAKER_SIDE_LEFT);
+   up->sr  = upmix_slot(layout, AUDIO_SPEAKER_SIDE_RIGHT);
+   return true;
+}
+
+void audio_upmix_process_s16(audio_upmix_t *up, int16_t *out, const int16_t *in, size_t frames)
+{
+   size_t i;
+   int64_t lfe = up->lfe_state_q30;   /* the state: an int16 in Q30 */
+   const int64_t a = up->lfe_coeff_q30;
+   const int32_t centre = (int32_t)(UPMIX_CENTRE_GAIN * 32768.0f + 0.5f);
+   const int32_t rear   = (int32_t)(UPMIX_REAR_GAIN * 32768.0f + 0.5f);
+   const unsigned ch = up->channels;
+
+   if (up->layout == AUDIO_LAYOUT_STEREO)
+   {
+      memcpy(out, in, frames * 2 * sizeof(int16_t));
+      return;
+   }
+   for (i = 0; i < frames; i++)
+   {
+      int32_t l = in[2 * i], r = in[2 * i + 1];
+      /* the centre: (l + r) * gain, rounded; in Q15 for the filter */
+      int32_t m_q15 = (l + r) * centre;                 /* |l+r| < 2^16, centre 2^14: fits */
+      int32_t m     = (m_q15 + 16384) >> 15;
+      out[up->fl] = (int16_t)l;
+      out[up->fr] = (int16_t)r;
+      if (up->fc  >= 0) out[up->fc]  = (int16_t)m;
+      if (up->lfe >= 0)
+      {
+         /* lfe += a * (m - lfe): the state in Q30, the coefficient in
+          * Q30, the difference taken to Q15 for the product to fit in
+          * 64 bits. A Q15 coefficient was five LSB off on a 60 Hz
+          * tone: at a hundredth, its own rounding was a tenth of a
+          * percent of the cutoff. */
+         lfe += (a * (((int64_t)m_q15 * 32768 - lfe) >> 15)) >> 15;
+         out[up->lfe] = (int16_t)((lfe + (1 << 29)) >> 30);
+      }
+      if (up->bl  >= 0) out[up->bl]  = (int16_t)((l * rear + 16384) >> 15);
+      if (up->br  >= 0) out[up->br]  = (int16_t)((r * rear + 16384) >> 15);
+      if (up->sl  >= 0) out[up->sl]  = (int16_t)((l * rear + 16384) >> 15);
+      if (up->sr  >= 0) out[up->sr]  = (int16_t)((r * rear + 16384) >> 15);
+      out += ch;
+   }
+   up->lfe_state_q30 = lfe;
+}
+
+void audio_upmix_process(audio_upmix_t *up, float *out, const float *in, size_t frames)
+{
+   size_t i;
+   float  lfe   = up->lfe_state;
+   const float a = up->lfe_coeff;
+   const unsigned ch = up->channels;
+
+   if (up->layout == AUDIO_LAYOUT_STEREO)
+   {
+      memcpy(out, in, frames * 2 * sizeof(float));
+      return;
+   }
+   for (i = 0; i < frames; i++)
+   {
+      float l = in[2 * i], r = in[2 * i + 1];
+      float m = (l + r) * UPMIX_CENTRE_GAIN;
+      out[up->fl] = l;
+      out[up->fr] = r;
+      if (up->fc  >= 0) out[up->fc]  = m;
+      if (up->lfe >= 0)
+      {
+         lfe += a * (m - lfe);
+         out[up->lfe] = lfe;
+      }
+      if (up->bl  >= 0) out[up->bl]  = l * UPMIX_REAR_GAIN;
+      if (up->br  >= 0) out[up->br]  = r * UPMIX_REAR_GAIN;
+      if (up->sl  >= 0) out[up->sl]  = l * UPMIX_REAR_GAIN;
+      if (up->sr  >= 0) out[up->sr]  = r * UPMIX_REAR_GAIN;
+      out += ch;
+   }
+   up->lfe_state = lfe;
+}

@@ -1,0 +1,227 @@
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 190
+; Schema: 0
+OpCapability Shader
+OpCapability StorageBufferArrayDynamicIndexing
+OpCapability VulkanMemoryModel
+OpCapability RawAccessChainsNV
+OpExtension "SPV_NV_raw_access_chains"
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %11 %14
+OpExecutionMode %3 LocalSize 64 1 1
+OpName %3 "main"
+OpName %7 "SSBO"
+OpName %32 "ByteAddressMask"
+OpName %30 "index"
+OpName %31 "stride"
+OpDecorate %6 ArrayStride 4
+OpMemberDecorate %7 0 Offset 0
+OpDecorate %7 Block
+OpDecorate %11 DescriptorSet 0
+OpDecorate %11 Binding 0
+OpDecorate %14 BuiltIn GlobalInvocationId
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeRuntimeArray %5
+%7 = OpTypeStruct %6
+%8 = OpConstant %5 2
+%9 = OpTypeArray %7 %8
+%10 = OpTypePointer StorageBuffer %9
+%11 = OpVariable %10 StorageBuffer
+%12 = OpTypeVector %5 3
+%13 = OpTypePointer Input %12
+%14 = OpVariable %13 Input
+%15 = OpTypePointer Input %5
+%17 = OpConstant %5 0
+%20 = OpConstant %5 6
+%21 = OpTypePointer StorageBuffer %7
+%23 = OpTypeFloat 32
+%24 = OpTypeVector %23 4
+%25 = OpTypePointer StorageBuffer %24
+%28 = OpConstant %5 4
+%29 = OpTypeFunction %5 %5 %5
+%35 = OpConstant %5 4294967295
+%38 = OpConstant %5 16
+%48 = OpConstant %5 1
+%63 = OpConstant %5 48
+%67 = OpConstant %5 3
+%75 = OpConstant %23 4
+%101 = OpConstant %5 32
+%113 = OpConstant %5 80
+%117 = OpConstant %5 5
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %189
+%189 = OpLabel
+%16 = OpAccessChain %15 %14 %17
+%18 = OpLoad %5 %16
+%19 = OpShiftLeftLogical %5 %18 %20
+%22 = OpAccessChain %21 %11 %17
+%27 = OpIMul %5 %18 %28
+%37 = OpFunctionCall %5 %32 %27 %38
+%26 = OpRawAccessChainNV %25 %22 %38 %37 %17 RobustnessPerElementNV
+%39 = OpLoad %24 %26 Aligned|NonPrivatePointer 16
+%40 = OpCompositeExtract %23 %39 0
+%41 = OpCompositeExtract %23 %39 1
+%42 = OpCompositeExtract %23 %39 2
+%43 = OpCompositeExtract %23 %39 3
+%44 = OpBitwiseOr %5 %19 %38
+%46 = OpIMul %5 %18 %28
+%47 = OpIAdd %5 %46 %48
+%49 = OpFunctionCall %5 %32 %47 %38
+%45 = OpRawAccessChainNV %25 %22 %38 %49 %17 RobustnessPerElementNV
+%50 = OpLoad %24 %45 Aligned|NonPrivatePointer 16
+%51 = OpCompositeExtract %23 %50 0
+%52 = OpCompositeExtract %23 %50 1
+%53 = OpCompositeExtract %23 %50 2
+%54 = OpCompositeExtract %23 %50 3
+%55 = OpIAdd %5 %44 %38
+%56 = OpRawAccessChainNV %25 %22 %17 %17 %55 RobustnessPerComponentNV
+%57 = OpLoad %24 %56 Aligned|NonPrivatePointer 4
+%58 = OpCompositeExtract %23 %57 0
+%59 = OpCompositeExtract %23 %57 1
+%60 = OpCompositeExtract %23 %57 2
+%61 = OpCompositeExtract %23 %57 3
+%62 = OpBitwiseOr %5 %19 %63
+%65 = OpIMul %5 %18 %28
+%66 = OpIAdd %5 %65 %67
+%68 = OpFunctionCall %5 %32 %66 %38
+%64 = OpRawAccessChainNV %25 %22 %38 %68 %17 RobustnessPerElementNV
+%69 = OpLoad %24 %64 Aligned|NonPrivatePointer 16
+%70 = OpCompositeExtract %23 %69 0
+%71 = OpCompositeExtract %23 %69 1
+%72 = OpCompositeExtract %23 %69 2
+%73 = OpCompositeExtract %23 %69 3
+%74 = OpFAdd %23 %40 %75
+%76 = OpFAdd %23 %41 %75
+%77 = OpFAdd %23 %42 %75
+%78 = OpFAdd %23 %43 %75
+%79 = OpFAdd %23 %51 %75
+%80 = OpFAdd %23 %52 %75
+%81 = OpFAdd %23 %53 %75
+%82 = OpFAdd %23 %54 %75
+%83 = OpFAdd %23 %58 %75
+%84 = OpFAdd %23 %59 %75
+%85 = OpFAdd %23 %60 %75
+%86 = OpFAdd %23 %61 %75
+%87 = OpFAdd %23 %70 %75
+%88 = OpFAdd %23 %71 %75
+%89 = OpFAdd %23 %72 %75
+%90 = OpFAdd %23 %73 %75
+%92 = OpIMul %5 %18 %28
+%93 = OpFunctionCall %5 %32 %92 %38
+%91 = OpRawAccessChainNV %25 %22 %38 %93 %17 RobustnessPerElementNV
+%94 = OpCompositeConstruct %24 %74 %79 %83 %87
+OpStore %91 %94 Aligned|NonPrivatePointer 16
+%96 = OpIMul %5 %18 %28
+%97 = OpIAdd %5 %96 %48
+%98 = OpFunctionCall %5 %32 %97 %38
+%95 = OpRawAccessChainNV %25 %22 %38 %98 %17 RobustnessPerElementNV
+%99 = OpCompositeConstruct %24 %76 %80 %84 %88
+OpStore %95 %99 Aligned|NonPrivatePointer 16
+%100 = OpBitwiseOr %5 %19 %101
+%103 = OpIMul %5 %18 %28
+%104 = OpIAdd %5 %103 %8
+%105 = OpFunctionCall %5 %32 %104 %38
+%102 = OpRawAccessChainNV %25 %22 %38 %105 %17 RobustnessPerElementNV
+%106 = OpCompositeConstruct %24 %77 %81 %85 %89
+OpStore %102 %106 Aligned|NonPrivatePointer 16
+%108 = OpIMul %5 %18 %28
+%109 = OpIAdd %5 %108 %67
+%110 = OpFunctionCall %5 %32 %109 %38
+%107 = OpRawAccessChainNV %25 %22 %38 %110 %17 RobustnessPerElementNV
+%111 = OpCompositeConstruct %24 %78 %82 %86 %90
+OpStore %107 %111 Aligned|NonPrivatePointer 16
+%112 = OpIMul %5 %18 %113
+%114 = OpAccessChain %21 %11 %48
+%116 = OpIMul %5 %18 %117
+%118 = OpFunctionCall %5 %32 %116 %38
+%115 = OpRawAccessChainNV %25 %114 %38 %118 %17 RobustnessPerElementNV
+%119 = OpLoad %24 %115 Aligned|NonPrivatePointer 16
+%120 = OpCompositeExtract %23 %119 0
+%121 = OpCompositeExtract %23 %119 1
+%122 = OpCompositeExtract %23 %119 2
+%123 = OpCompositeExtract %23 %119 3
+%124 = OpIAdd %5 %112 %38
+%126 = OpIMul %5 %18 %117
+%127 = OpIAdd %5 %126 %48
+%128 = OpFunctionCall %5 %32 %127 %38
+%125 = OpRawAccessChainNV %25 %114 %38 %128 %17 RobustnessPerElementNV
+%129 = OpLoad %24 %125 Aligned|NonPrivatePointer 16
+%130 = OpCompositeExtract %23 %129 0
+%131 = OpCompositeExtract %23 %129 1
+%132 = OpCompositeExtract %23 %129 2
+%133 = OpCompositeExtract %23 %129 3
+%134 = OpIAdd %5 %112 %101
+%136 = OpIMul %5 %18 %117
+%137 = OpIAdd %5 %136 %8
+%138 = OpFunctionCall %5 %32 %137 %38
+%135 = OpRawAccessChainNV %25 %114 %38 %138 %17 RobustnessPerElementNV
+%139 = OpLoad %24 %135 Aligned|NonPrivatePointer 16
+%140 = OpCompositeExtract %23 %139 0
+%141 = OpCompositeExtract %23 %139 1
+%142 = OpCompositeExtract %23 %139 2
+%143 = OpCompositeExtract %23 %139 3
+%144 = OpIAdd %5 %112 %63
+%146 = OpIMul %5 %18 %117
+%147 = OpIAdd %5 %146 %67
+%148 = OpFunctionCall %5 %32 %147 %38
+%145 = OpRawAccessChainNV %25 %114 %38 %148 %17 RobustnessPerElementNV
+%149 = OpLoad %24 %145 Aligned|NonPrivatePointer 16
+%150 = OpCompositeExtract %23 %149 0
+%151 = OpCompositeExtract %23 %149 1
+%152 = OpCompositeExtract %23 %149 2
+%153 = OpCompositeExtract %23 %149 3
+%154 = OpFAdd %23 %120 %75
+%155 = OpFAdd %23 %121 %75
+%156 = OpFAdd %23 %122 %75
+%157 = OpFAdd %23 %123 %75
+%158 = OpFAdd %23 %130 %75
+%159 = OpFAdd %23 %131 %75
+%160 = OpFAdd %23 %132 %75
+%161 = OpFAdd %23 %133 %75
+%162 = OpFAdd %23 %140 %75
+%163 = OpFAdd %23 %141 %75
+%164 = OpFAdd %23 %142 %75
+%165 = OpFAdd %23 %143 %75
+%166 = OpFAdd %23 %150 %75
+%167 = OpFAdd %23 %151 %75
+%168 = OpFAdd %23 %152 %75
+%169 = OpFAdd %23 %153 %75
+%171 = OpIMul %5 %18 %117
+%172 = OpFunctionCall %5 %32 %171 %38
+%170 = OpRawAccessChainNV %25 %114 %38 %172 %17 RobustnessPerElementNV
+%173 = OpCompositeConstruct %24 %154 %158 %162 %166
+OpStore %170 %173 Aligned|NonPrivatePointer 16
+%175 = OpIMul %5 %18 %117
+%176 = OpIAdd %5 %175 %48
+%177 = OpFunctionCall %5 %32 %176 %38
+%174 = OpRawAccessChainNV %25 %114 %38 %177 %17 RobustnessPerElementNV
+%178 = OpCompositeConstruct %24 %155 %159 %163 %167
+OpStore %174 %178 Aligned|NonPrivatePointer 16
+%180 = OpIMul %5 %18 %117
+%181 = OpIAdd %5 %180 %8
+%182 = OpFunctionCall %5 %32 %181 %38
+%179 = OpRawAccessChainNV %25 %114 %38 %182 %17 RobustnessPerElementNV
+%183 = OpCompositeConstruct %24 %156 %160 %164 %168
+OpStore %179 %183 Aligned|NonPrivatePointer 16
+%185 = OpIMul %5 %18 %117
+%186 = OpIAdd %5 %185 %67
+%187 = OpFunctionCall %5 %32 %186 %38
+%184 = OpRawAccessChainNV %25 %114 %38 %187 %17 RobustnessPerElementNV
+%188 = OpCompositeConstruct %24 %157 %161 %165 %169
+OpStore %184 %188 Aligned|NonPrivatePointer 16
+OpReturn
+OpFunctionEnd
+%32 = OpFunction %5 None %29
+%30 = OpFunctionParameter %5
+%31 = OpFunctionParameter %5
+%33 = OpLabel
+%34 = OpUDiv %5 %35 %31
+%36 = OpBitwiseAnd %5 %30 %34
+OpReturnValue %36
+OpFunctionEnd
+

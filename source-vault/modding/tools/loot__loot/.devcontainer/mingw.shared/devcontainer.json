@@ -1,0 +1,14 @@
+{
+  "name": "LOOT (Linux, MinGW shared cross-compile)",
+  "build": {
+    "dockerfile": "./Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [5901, 6080],
+  "runArgs": [
+    "--userns=keep-id",
+  ],
+  "postCreateCommand": "/home/vscode/install_inno_setup.sh"
+}

@@ -1,0 +1,30 @@
+--- src/decompiled/Terraria/Graphics/TileBatch.cs
++++ src/Terraria/Terraria/Graphics/TileBatch.cs
+@@ -496,7 +_,7 @@
+ 		_queuedSpriteCount = 0;
+ 	}
+ 
+-	private void RenderBatch(Texture2D texture, SpriteData[] sprites, int offset, int count)
++	private unsafe void RenderBatch(Texture2D texture, SpriteData[] sprites, int offset, int count)
+ 	{
+ 		_graphicsDevice.Textures[0] = texture;
+ 		while (count > 0) {
+@@ -514,8 +_,18 @@
+ 			}
+ 
+ 			FillVertexBuffer(texture, sprites, offset, num, 0);
++
++			// Decompiler bug: change Unsafe.SizeOf<T> calls to unsafe
++			// sizeof(T) expressions.  Also requires making the containing
++			// method unsafe.
++
++			/*
+ 			int offsetInBytes = _vertexBufferPosition * System.Runtime.CompilerServices.Unsafe.SizeOf<VertexPositionColorTexture>() * 4;
+ 			_vertexBuffer.SetData(offsetInBytes, _vertices, 0, num * 4, System.Runtime.CompilerServices.Unsafe.SizeOf<VertexPositionColorTexture>(), options);
++			*/
++			int offsetInBytes = _vertexBufferPosition * sizeof(VertexPositionColorTexture) * 4;
++			_vertexBuffer.SetData(offsetInBytes, _vertices, 0, num * 4, sizeof(VertexPositionColorTexture), options);
++
+ 			int minVertexIndex = _vertexBufferPosition * 4;
+ 			int numVertices = num * 4;
+ 			int startIndex = _vertexBufferPosition * 6;

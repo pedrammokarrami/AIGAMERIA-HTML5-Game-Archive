@@ -1,0 +1,346 @@
+#version 460
+#if defined(GL_AMD_gpu_shader_half_float)
+#extension GL_AMD_gpu_shader_half_float : require
+#elif defined(GL_EXT_shader_explicit_arithmetic_types_float16)
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#else
+#error No extension available for FP16.
+#endif
+#extension GL_EXT_shader_16bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int8 : require
+#extension GL_EXT_shader_8bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int16 : require
+#extension GL_KHR_cooperative_matrix : require
+#extension GL_KHR_memory_scope_semantics : require
+#extension GL_EXT_spirv_intrinsics : require
+#extension GL_KHR_shader_subgroup_basic : require
+layout(local_size_x = 32, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, std430) restrict readonly buffer SSBO
+{
+    uint8_t _m0[];
+} _21;
+
+layout(set = 0, binding = 0, std430) writeonly buffer _23_25
+{
+    uint8_t _m0[];
+} _25;
+
+shared uint LDSTransposeScratch[256];
+
+spirv_instruction(set = "GLSL.std.450", id = 81) float16_t spvNClamp(float16_t, float16_t, float16_t);
+spirv_instruction(set = "GLSL.std.450", id = 81) f16vec2 spvNClamp(f16vec2, f16vec2, f16vec2);
+spirv_instruction(set = "GLSL.std.450", id = 81) f16vec3 spvNClamp(f16vec3, f16vec3, f16vec3);
+spirv_instruction(set = "GLSL.std.450", id = 81) f16vec4 spvNClamp(f16vec4, f16vec4, f16vec4);
+
+coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> CoopMatSaturateFP8(coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _55)
+{
+    uint _62;
+    _62 = 0u;
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> coop_output;
+    for (;;)
+    {
+        uint _63 = _62 + 1u;
+        coop_output[_62] = spvNClamp(_55[_62], float16_t(-448.0), float16_t(448.0));
+        if (_63 < uint(coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator>(0).length()))
+        {
+            _62 = _63;
+        }
+        else
+        {
+            break;
+        }
+    }
+    return coop_output;
+}
+
+coopmat<uint8_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseB> CoopMatFP16toFP8(coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseB> _89)
+{
+    uint _97;
+    _97 = 0u;
+    coopmat<uint8_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseB> coop_output;
+    for (;;)
+    {
+        uint _98 = _97 + 2u;
+        uint _99 = _97 + 1u;
+        f16vec2 _104 = f16vec2(_89[_97], _89[_99]);
+        u8vec2 _123 = u8vec2(((float16BitsToUint16(_104 * f16vec2(float16_t(0.00390625))) + u16vec2(63)) >> u16vec2(7)) | ((float16BitsToUint16(_104) >> u16vec2(8)) & u16vec2(128)));
+        coop_output[_97] = _123.x;
+        coop_output[_99] = _123.y;
+        if (_98 < uint(coopmat<uint8_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseB>(0).length()))
+        {
+            _97 = _98;
+        }
+        else
+        {
+            break;
+        }
+    }
+    return coop_output;
+}
+
+void main()
+{
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _30;
+    coopMatLoad(_30, _21._m0, 0u, 32u, gl_CooperativeMatrixLayoutColumnMajor);
+    uint _38 = gl_SubgroupID * 256u;
+    subgroupMemoryBarrierShared();
+    subgroupBarrier();
+    coopMatStore(_30, LDSTransposeScratch, _38, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+    subgroupMemoryBarrierShared();
+    subgroupBarrier();
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseA> _42;
+    coopMatLoad(_42, LDSTransposeScratch, _38, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+    uint _44 = gl_SubgroupID * 256u;
+    subgroupMemoryBarrierShared();
+    subgroupBarrier();
+    coopMatStore(_30, LDSTransposeScratch, _44, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+    subgroupMemoryBarrierShared();
+    subgroupBarrier();
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseB> _46;
+    coopMatLoad(_46, LDSTransposeScratch, _44, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+    coopmat<float, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _48 = coopMatMulAdd(_42, _46, coopmat<float, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator>(_30), 0);
+    coopMatStore(_48, _25._m0, 0u, 64u, gl_CooperativeMatrixLayoutColumnMajor);
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _74 = coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator>(_48);
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _75 = CoopMatSaturateFP8(_74);
+    uint _77 = gl_SubgroupID * 256u;
+    subgroupMemoryBarrierShared();
+    subgroupBarrier();
+    coopMatStore(_75, LDSTransposeScratch, _77, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+    subgroupMemoryBarrierShared();
+    subgroupBarrier();
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseB> _79;
+    coopMatLoad(_79, LDSTransposeScratch, _77, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseB> _131 = _79;
+    coopMatStore(CoopMatFP16toFP8(_131), _25._m0, 1024u, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+    uint _134 = gl_SubgroupID * 256u;
+    subgroupMemoryBarrierShared();
+    subgroupBarrier();
+    coopMatStore(_79, LDSTransposeScratch, _134, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+    subgroupMemoryBarrierShared();
+    subgroupBarrier();
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _136;
+    coopMatLoad(_136, LDSTransposeScratch, _134, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+    coopMatStore(coopmat<float, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator>(_136), _25._m0, 2048u, 64u, gl_CooperativeMatrixLayoutColumnMajor);
+}
+
+
+#if 0
+// SPIR-V disassembly
+// WaveSize(32)
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 141
+; Schema: 0
+OpCapability Shader
+OpCapability Float16
+OpCapability Int16
+OpCapability Int8
+OpCapability GroupNonUniform
+OpCapability StorageBuffer8BitAccess
+OpCapability DenormPreserve
+OpCapability VulkanMemoryModel
+OpCapability CooperativeMatrixKHR
+OpExtension "SPV_KHR_8bit_storage"
+OpExtension "SPV_KHR_cooperative_matrix"
+OpExtension "SPV_KHR_float_controls"
+%67 = OpExtInstImport "GLSL.std.450"
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %15 "main" %21 %25 %34 %36
+OpExecutionMode %15 LocalSize 32 1 1
+OpExecutionMode %15 DenormPreserve 16
+OpName %15 "main"
+OpName %19 "SSBO"
+OpName %23 "SSBO"
+OpName %34 "LDSTransposeScratch"
+OpName %56 "CoopMatSaturateFP8"
+OpName %58 "coop_output"
+OpName %90 "CoopMatFP16toFP8"
+OpName %93 "coop_output"
+OpDecorate %18 ArrayStride 1
+OpMemberDecorate %19 0 Offset 0
+OpDecorate %19 Block
+OpDecorate %21 DescriptorSet 0
+OpDecorate %21 Binding 0
+OpDecorate %21 NonWritable
+OpDecorate %21 Restrict
+OpDecorate %22 ArrayStride 1
+OpMemberDecorate %23 0 Offset 0
+OpDecorate %23 Block
+OpDecorate %25 DescriptorSet 0
+OpDecorate %25 Binding 0
+OpDecorate %25 NonReadable
+OpDecorate %36 BuiltIn SubgroupId
+%1 = OpTypeFloat 16
+%2 = OpTypeInt 32 0
+%3 = OpConstant %2 2
+%4 = OpConstant %2 16
+%6 = OpConstant %2 3
+%5 = OpTypeCooperativeMatrixKHR %1 %6 %4 %4 %3
+%7 = OpConstant %2 0
+%8 = OpTypeCooperativeMatrixKHR %1 %6 %4 %4 %7
+%9 = OpConstant %2 1
+%10 = OpTypeCooperativeMatrixKHR %1 %6 %4 %4 %9
+%11 = OpTypeFloat 32
+%12 = OpTypeCooperativeMatrixKHR %11 %6 %4 %4 %3
+%13 = OpTypeVoid
+%14 = OpTypeFunction %13
+%17 = OpTypeInt 8 0
+%18 = OpTypeRuntimeArray %17
+%19 = OpTypeStruct %18
+%20 = OpTypePointer StorageBuffer %19
+%21 = OpVariable %20 StorageBuffer
+%22 = OpTypeRuntimeArray %17
+%23 = OpTypeStruct %22
+%24 = OpTypePointer StorageBuffer %23
+%25 = OpVariable %24 StorageBuffer
+%27 = OpTypePointer StorageBuffer %17
+%29 = OpConstant %2 32
+%31 = OpConstant %2 256
+%32 = OpTypeArray %2 %31
+%33 = OpTypePointer Workgroup %32
+%34 = OpVariable %33 Workgroup
+%35 = OpTypePointer Input %2
+%36 = OpVariable %35 Input
+%39 = OpTypePointer Workgroup %2
+%41 = OpConstant %2 24840
+%50 = OpConstant %2 64
+%52 = OpTypeBool
+%53 = OpTypePointer Function %5
+%54 = OpTypeFunction %5 %53
+%64 = OpTypePointer Function %1
+%69 = OpConstant %1 -0x1.cp+8
+%70 = OpConstant %1 0x1.cp+8
+%81 = OpConstant %2 1024
+%82 = OpTypeCooperativeMatrixKHR %17 %6 %4 %4 %9
+%83 = OpTypeInt 16 0
+%84 = OpTypeVector %1 2
+%85 = OpTypeVector %83 2
+%86 = OpTypeVector %17 2
+%87 = OpTypePointer Function %10
+%88 = OpTypeFunction %82 %87
+%92 = OpTypePointer Function %82
+%107 = OpConstant %83 8
+%108 = OpConstantComposite %85 %107 %107
+%110 = OpConstant %83 128
+%111 = OpConstantComposite %85 %110 %110
+%113 = OpConstant %1 0x1p-8
+%114 = OpConstantComposite %84 %113 %113
+%117 = OpConstant %83 63
+%118 = OpConstantComposite %85 %117 %117
+%120 = OpConstant %83 7
+%121 = OpConstantComposite %85 %120 %120
+%124 = OpTypePointer Function %17
+%139 = OpConstant %2 2048
+%15 = OpFunction %13 None %14
+%16 = OpLabel
+%74 = OpVariable %53 Function
+%131 = OpVariable %87 Function
+OpBranch %140
+%140 = OpLabel
+%28 = OpAccessChain %27 %21 %7 %7
+%30 = OpCooperativeMatrixLoadKHR %5 %28 %9 %29 NonPrivatePointer
+%37 = OpLoad %2 %36
+%38 = OpIMul %2 %37 %31
+%40 = OpInBoundsAccessChain %39 %34 %38
+OpControlBarrier %6 %6 %41
+OpCooperativeMatrixStoreKHR %40 %30 %9 %4 NonPrivatePointer
+OpControlBarrier %6 %6 %41
+%42 = OpCooperativeMatrixLoadKHR %8 %40 %9 %4 NonPrivatePointer
+%43 = OpLoad %2 %36
+%44 = OpIMul %2 %43 %31
+%45 = OpInBoundsAccessChain %39 %34 %44
+OpControlBarrier %6 %6 %41
+OpCooperativeMatrixStoreKHR %45 %30 %9 %4 NonPrivatePointer
+OpControlBarrier %6 %6 %41
+%46 = OpCooperativeMatrixLoadKHR %10 %45 %9 %4 NonPrivatePointer
+%47 = OpFConvert %12 %30
+%48 = OpCooperativeMatrixMulAddKHR %12 %42 %46 %47
+%49 = OpAccessChain %27 %25 %7 %7
+OpCooperativeMatrixStoreKHR %49 %48 %9 %50 NonPrivatePointer
+%51 = OpFConvert %5 %48
+OpStore %74 %51
+%75 = OpFunctionCall %5 %56 %74
+%76 = OpLoad %2 %36
+%77 = OpIMul %2 %76 %31
+%78 = OpInBoundsAccessChain %39 %34 %77
+OpControlBarrier %6 %6 %41
+OpCooperativeMatrixStoreKHR %78 %75 %9 %4 NonPrivatePointer
+OpControlBarrier %6 %6 %41
+%79 = OpCooperativeMatrixLoadKHR %10 %78 %9 %4 NonPrivatePointer
+%80 = OpAccessChain %27 %25 %7 %81
+OpStore %131 %79
+%132 = OpFunctionCall %82 %90 %131
+OpCooperativeMatrixStoreKHR %80 %132 %9 %4 NonPrivatePointer
+%133 = OpLoad %2 %36
+%134 = OpIMul %2 %133 %31
+%135 = OpInBoundsAccessChain %39 %34 %134
+OpControlBarrier %6 %6 %41
+OpCooperativeMatrixStoreKHR %135 %79 %9 %4 NonPrivatePointer
+OpControlBarrier %6 %6 %41
+%136 = OpCooperativeMatrixLoadKHR %5 %135 %9 %4 NonPrivatePointer
+%137 = OpFConvert %12 %136
+%138 = OpAccessChain %27 %25 %7 %139
+OpCooperativeMatrixStoreKHR %138 %137 %9 %50 NonPrivatePointer
+OpReturn
+OpFunctionEnd
+%56 = OpFunction %5 None %54
+%55 = OpFunctionParameter %53
+%57 = OpLabel
+%58 = OpVariable %53 Function
+%59 = OpCooperativeMatrixLengthKHR %2 %5
+OpBranch %60
+%60 = OpLabel
+%62 = OpPhi %2 %7 %57 %63 %60
+%63 = OpIAdd %2 %62 %9
+%65 = OpInBoundsAccessChain %64 %55 %62
+%66 = OpLoad %1 %65
+%68 = OpExtInst %1 %67 NClamp %66 %69 %70
+%71 = OpInBoundsAccessChain %64 %58 %62
+OpStore %71 %68
+%72 = OpULessThan %52 %63 %59
+OpLoopMerge %61 %60 None
+OpBranchConditional %72 %60 %61
+%61 = OpLabel
+%73 = OpLoad %5 %58
+OpReturnValue %73
+OpFunctionEnd
+%90 = OpFunction %82 None %88
+%89 = OpFunctionParameter %87
+%91 = OpLabel
+%93 = OpVariable %92 Function
+%94 = OpCooperativeMatrixLengthKHR %2 %82
+OpBranch %95
+%95 = OpLabel
+%97 = OpPhi %2 %7 %91 %98 %95
+%98 = OpIAdd %2 %97 %3
+%99 = OpIAdd %2 %97 %9
+%100 = OpInBoundsAccessChain %64 %89 %97
+%101 = OpLoad %1 %100
+%102 = OpInBoundsAccessChain %64 %89 %99
+%103 = OpLoad %1 %102
+%104 = OpCompositeConstruct %84 %101 %103
+%105 = OpBitcast %85 %104
+%106 = OpShiftRightLogical %85 %105 %108
+%109 = OpBitwiseAnd %85 %106 %111
+%112 = OpFMul %84 %104 %114
+%115 = OpBitcast %85 %112
+%116 = OpIAdd %85 %115 %118
+%119 = OpShiftRightLogical %85 %116 %121
+%122 = OpBitwiseOr %85 %119 %109
+%123 = OpUConvert %86 %122
+%125 = OpInBoundsAccessChain %124 %93 %97
+%126 = OpCompositeExtract %17 %123 0
+OpStore %125 %126
+%127 = OpInBoundsAccessChain %124 %93 %99
+%128 = OpCompositeExtract %17 %123 1
+OpStore %127 %128
+%129 = OpULessThan %52 %98 %94
+OpLoopMerge %96 %95 None
+OpBranchConditional %129 %95 %96
+%96 = OpLabel
+%130 = OpLoad %82 %93
+OpReturnValue %130
+OpFunctionEnd
+#endif

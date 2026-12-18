@@ -1,0 +1,28 @@
+{
+    "compilerOptions": {
+        "module": "commonjs",
+        "target": "es2018",
+        "lib": ["dom", "dom.iterable", "es2015", "es2016", "es2017", "es2018"],
+        "noImplicitAny": false,
+        "typeRoots": ["node_modules/@types"],
+        "outDir": "dist",
+        "allowSyntheticDefaultImports": true,
+        "allowJs": true,
+        "checkJs": true,
+        "alwaysStrict": true,
+        "forceConsistentCasingInFileNames": true,
+        "noFallthroughCasesInSwitch": true,
+        "strictNullChecks": true,
+        "sourceMap": true,
+        "experimentalDecorators": true,
+        "baseUrl": ".",
+        "jsx": "react",
+        "paths": {
+            "@rws/*": ["packages/*"],
+        }
+    },
+    "exclude": [
+        "node_modules",
+        "dist"
+    ]
+}

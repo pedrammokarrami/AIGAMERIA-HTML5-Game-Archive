@@ -18,7 +18,13 @@
     "build:catalog": "node scripts/build-catalog.mjs",
     "test": "playwright test",
     "verify": "npm run validate && npm run test",
-    "apply:verification": "node scripts/apply-verification.mjs"
+    "apply:verification": "node scripts/apply-verification.mjs",
+    "vault:discover": "node scripts/source-vault/discover.mjs",
+    "vault:import": "node scripts/source-vault/import.mjs --update",
+    "vault:verify": "node scripts/source-vault/verify-integrity.mjs",
+    "vault:build": "node scripts/source-vault/build-probes.mjs",
+    "vault:reports": "node scripts/source-vault/generate-reports.mjs",
+    "vault:all": "node scripts/source-vault/import.mjs --update && node scripts/source-vault/build-probes.mjs && node scripts/source-vault/generate-reports.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

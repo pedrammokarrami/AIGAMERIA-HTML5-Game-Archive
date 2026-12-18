@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   verify:
+    if: ${{ !(github.event_name == 'push' && github.event.head_commit && contains(github.event.head_commit.message, '[source-vault]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:

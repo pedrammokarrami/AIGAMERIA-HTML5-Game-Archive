@@ -1,0 +1,566 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "n64decomp-sm64",
+  "title": "Super Mario 64 decompilation",
+  "category": "game-engines",
+  "subcategory": "reverse-engineered-engines",
+  "kind": "decompilation_project",
+  "platforms": [
+    "Nintendo 64"
+  ],
+  "execution_targets": [
+    "Source reference",
+    "Matching build"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/n64decomp/sm64",
+  "repository_owner": "n64decomp",
+  "repository_name": "sm64",
+  "repository_full_name": "n64decomp/sm64",
+  "original_repository_input": "n64decomp/sm64",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "9921382a68bb0c865e5e45eb594d9c64db59b1af",
+  "upstream_commit_url": "https://github.com/n64decomp/sm64/commit/9921382a68bb0c865e5e45eb594d9c64db59b1af",
+  "upstream_version": "master@9921382a68bb",
+  "upstream_description": "A Super Mario 64 decompilation, brought to you by a bunch of clever folks.",
+  "upstream_stars": 9013,
+  "upstream_forks": 1710,
+  "upstream_pushed_at": "2024-02-04T10:26:16Z",
+  "upstream_size_kb": 25614,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:43:49.303Z",
+  "local_directory": "source-vault/game-engines/reverse-engineered-engines/n64decomp__sm64",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "7 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "CC0-1.0",
+    "spdx_identifier": "CC0-1.0",
+    "name": "Creative Commons Zero v1.0 Universal",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.md",
+      "tools/asm-processor/LICENSE",
+      "tools/ido-static-recomp/tools/rabbitizer/LICENSE",
+      "tools/ido5.3_compiler/LICENSE.md",
+      "tools/sm64tools/n64graphics_ci_dir/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "cc0-1.0",
+      "name": "Creative Commons Zero v1.0 Universal",
+      "spdx_id": "CC0-1.0",
+      "url": "https://api.github.com/licenses/cc0-1.0",
+      "node_id": "MDc6TGljZW5zZTY="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "7 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Reverse-engineering decompilation reference. Requires user-supplied ROM.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 3403,
+    "directory_count": 947,
+    "total_bytes": 53303639,
+    "source_file_count": 3131,
+    "source_bytes": 33034001,
+    "license_files": [
+      "LICENSE.md",
+      "tools/asm-processor/LICENSE",
+      "tools/ido-static-recomp/tools/rabbitizer/LICENSE",
+      "tools/ido5.3_compiler/LICENSE.md",
+      "tools/sm64tools/n64graphics_ci_dir/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "enhancements/README.md",
+      "sound/README.md",
+      "tools/asm-processor/README.md",
+      "tools/ido-static-recomp/README.md",
+      "tools/ido-static-recomp/tools/rabbitizer/README.md",
+      "tools/sdk-tools/README.md",
+      "tools/sm64tools/n64graphics_ci_dir/README.md"
+    ],
+    "build_files": [
+      "Makefile",
+      "tools/Makefile",
+      "tools/audiofile/Makefile",
+      "tools/ido-static-recomp/Makefile",
+      "tools/ido-static-recomp/tools/rabbitizer/Makefile",
+      "tools/ido-static-recomp/tools/rabbitizer/pyproject.toml",
+      "tools/ido-static-recomp/tools/rabbitizer/setup.cfg",
+      "tools/ido-static-recomp/tools/rabbitizer/setup.py",
+      "tools/sdk-tools/adpcm/Makefile",
+      "tools/sdk-tools/tabledesign/Makefile",
+      "tools/sm64tools/Makefile"
+    ],
+    "test_markers": [
+      "tools/asm-processor/tests/ascii.c",
+      "tools/asm-processor/tests/ascii.objdump",
+      "tools/asm-processor/tests/comments.c",
+      "tools/asm-processor/tests/comments.objdump",
+      "tools/asm-processor/tests/force.c",
+      "tools/asm-processor/tests/force.objdump",
+      "tools/asm-processor/tests/kpic-o1.c",
+      "tools/asm-processor/tests/kpic-o1.objdump",
+      "tools/asm-processor/tests/kpic-o2.c",
+      "tools/asm-processor/tests/kpic-o2.objdump"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "LICENSE.md",
+      "README.md",
+      "enhancements/README.md",
+      "sound/README.md",
+      "tools/asm-processor/README.md",
+      "tools/ido-static-recomp/DOCS.md",
+      "tools/ido-static-recomp/README.md",
+      "tools/ido-static-recomp/tools/rabbitizer/README.md",
+      "tools/ido5.3_compiler/LICENSE.md",
+      "tools/sdk-tools/README.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 49,
+      ".md": 11,
+      ".split": 1,
+      ".c": 2746,
+      ".h": 280,
+      ".s": 42,
+      ".json": 41,
+      ".txt": 3,
+      ".py": 16,
+      ".png": 1,
+      ".js": 1,
+      ".patch": 6,
+      ".bin": 25,
+      ".sh": 10,
+      ".inc": 63,
+      ".in": 4,
+      ".yaml": 30,
+      ".mk": 2,
+      ".sha1": 5,
+      ".ld": 1,
+      ".cpp": 12,
+      ".objdump": 22,
+      ".d": 1,
+      ".p": 1,
+      ".yml": 2,
+      ".hpp": 10,
+      ".toml": 1,
+      ".pyi": 12,
+      ".typed": 1,
+      ".cfg": 1,
+      ".cc": 1,
+      ".1": 1,
+      ".license": 1
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".clang-tidy",
+      ".gitattributes",
+      ".gitignore",
+      "CHANGES",
+      "Dockerfile",
+      "Doxyfile",
+      "Jenkinsfile",
+      "LICENSE.md",
+      "Makefile",
+      "Makefile.split",
+      "README.md",
+      "actors",
+      "asm",
+      "assets",
+      "assets.json",
+      "bin",
+      "charmap.txt",
+      "charmap_menu.txt",
+      "data",
+      "diff.py",
+      "diff_settings.py",
+      "doxygen",
+      "enhancements",
+      "extract_assets.py",
+      "first-diff.py",
+      "format.sh",
+      "include",
+      "levels",
+      "lib",
+      "rename_sym.sh",
+      "rsp",
+      "sm64.cn.sha1",
+      "sm64.eu.sha1",
+      "sm64.jp.sha1",
+      "sm64.ld",
+      "sm64.sh.sha1",
+      "sm64.us.sha1",
+      "sound",
+      "src",
+      "text",
+      "tools",
+      "undefined_syms.txt",
+      "util.mk"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 7,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 6622156,
+    "removed_files_examples": [
+      {
+        "path": "tools/ique_ld/libbfd-2.30.so",
+        "bytes": 6351544,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/libm.so",
+        "bytes": 111272,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/libgen.so",
+        "bytes": 69944,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/libexc.so",
+        "bytes": 29352,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/lib/libmalloc.so",
+        "bytes": 28216,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/lib/libmalloc_old.so",
+        "bytes": 28216,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/crt1.o",
+        "bytes": 3612,
+        "reason": "blocked_asset_extension:.o"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 50,
+    "present_count": 11,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "scripting",
+      "debugging_api",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "diff.py",
+            "line": 1521,
+            "pattern": "keyboard",
+            "excerpt": "except KeyboardInterrupt:"
+          },
+          {
+            "path": "include/PR/os.h",
+            "line": 291,
+            "pattern": "mouse",
+            "excerpt": "#define    CONT_TYPE_MOUSE        0x0002"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/aifc_decode.c",
+            "line": 275,
+            "pattern": "savestate",
+            "excerpt": "s32 saveState[16];"
+          },
+          {
+            "path": "tools/sdk-tools/adpcm/vencode.c",
+            "line": 11,
+            "pattern": "savestate",
+            "excerpt": "s32 saveState[16];"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/aifc_decode.c",
+            "line": 275,
+            "pattern": "savestate",
+            "excerpt": "s32 saveState[16];"
+          },
+          {
+            "path": "tools/sdk-tools/adpcm/vencode.c",
+            "line": 11,
+            "pattern": "savestate",
+            "excerpt": "s32 saveState[16];"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/ido5.3_compiler/usr/lib/err.english.cc",
+            "line": 881,
+            "pattern": "scripting",
+            "excerpt": "Subscripting a non-array."
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/PR/R4300.h",
+            "line": 221,
+            "pattern": "breakpoint",
+            "excerpt": "#define\tEXC_BREAK\tEXC_CODE(9)\t/* BREAKpoint */"
+          },
+          {
+            "path": "include/PR/os_message.h",
+            "line": 98,
+            "pattern": "breakpoint",
+            "excerpt": "#define OS_EVENT_CPU_BREAK        10    /* CPU breakpoint: used by rmon */"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/sm64tools/stb/stb_image.h",
+            "line": 211,
+            "pattern": "android",
+            "excerpt": "// (at least this is true for iOS and Android). Therefore, the NEON support is"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/armips.cpp",
+            "line": 983,
+            "pattern": "MSVC",
+            "excerpt": "// Special 0-arg version - MSVC says zero-sized C array in struct is nonstandard"
+          },
+          {
+            "path": "tools/ido-static-recomp/libc_impl.c",
+            "line": 17,
+            "pattern": "windows.h",
+            "excerpt": "#include <windows.h>"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dockerfile",
+            "line": 5,
+            "pattern": "linux",
+            "excerpt": "binutils-mips-linux-gnu \\"
+          },
+          {
+            "path": "Makefile",
+            "line": 310,
+            "pattern": "linux",
+            "excerpt": "ifneq      ($(call find-command,mips-linux-gnu-ld),)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/armips.cpp",
+            "line": 237,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          },
+          {
+            "path": "tools/audiofile/audiofile.cpp",
+            "line": 917,
+            "pattern": "__APPLE__",
+            "excerpt": "defined(__APPLE__) || \\"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "actors/common1.h",
+            "line": 156,
+            "pattern": "ios",
+            "excerpt": "extern const GeoLayout marios_cap_geo[];"
+          },
+          {
+            "path": "actors/mario_cap/geo.inc.c",
+            "line": 2,
+            "pattern": "ios",
+            "excerpt": "const GeoLayout marios_cap_geo[] = {"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": false,
+        "evidence": []
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "actors/chair/model.inc.c",
+            "line": 21,
+            "pattern": "bot",
+            "excerpt": "#include \"actors/chair/chair_bottom.rgba16.inc.c\""
+          },
+          {
+            "path": "actors/group0.h",
+            "line": 235,
+            "pattern": "bot",
+            "excerpt": "extern const Gfx mario_right_hand_cap_bottom_dl[];"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 3131,
+    "scanned_bytes": 30648770,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 3207,
+    "scanned_bytes": 30134501,
+    "scan_truncated": false
+  },
+  "local_content_hash": "f023e85b548eb798e4cd1fa7d4013d1483bd04d79d1b907adab2d4d0f60c22d7",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

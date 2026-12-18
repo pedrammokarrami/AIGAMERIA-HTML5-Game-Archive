@@ -1,0 +1,13 @@
+--- a/net/minecraft/client/particle/ParticleResources.java
++++ b/net/minecraft/client/particle/ParticleResources.java
+@@ -324,6 +_,10 @@
+         return (ParticleProvider<T>)this.providers.get(options.getType());
+     }
+ 
++    public <T extends ParticleOptions> @Nullable ParticleProvider<T> getProvider(ParticleType<T> type) {
++        return (ParticleProvider<T>)this.providers.get(type);
++    }
++
+     @OnlyIn(Dist.CLIENT)
+     private static class MutableSpriteSet implements SpriteSet {
+         private List<TextureAtlasSprite> sprites;

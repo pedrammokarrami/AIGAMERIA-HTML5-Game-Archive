@@ -1,0 +1,604 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "copy-v86",
+  "title": "v86",
+  "category": "emulators",
+  "subcategory": "dos",
+  "kind": "browser_x86_emulator",
+  "platforms": [
+    "x86 PC",
+    "DOS",
+    "Windows compatibility"
+  ],
+  "execution_targets": [
+    "Browser",
+    "WebAssembly"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/copy/v86",
+  "repository_owner": "copy",
+  "repository_name": "v86",
+  "repository_full_name": "copy/v86",
+  "original_repository_input": "copy/v86",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "3d290f2fcdde31e41a70374fc87fc6ba19bc6849",
+  "upstream_commit_url": "https://github.com/copy/v86/commit/3d290f2fcdde31e41a70374fc87fc6ba19bc6849",
+  "upstream_version": "master@3d290f2fcdde",
+  "upstream_description": "x86 PC emulator and x86-to-wasm JIT, running in the browser",
+  "upstream_stars": 23835,
+  "upstream_forks": 1989,
+  "upstream_pushed_at": "2026-11-27T23:54:39Z",
+  "upstream_size_kb": 16890,
+  "upstream_language": "JavaScript",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:42:37.347Z",
+  "local_directory": "source-vault/emulators/dos/copy__v86",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "6 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "BSD-2-Clause",
+    "spdx_identifier": "BSD-2-Clause",
+    "name": "BSD 2-Clause \"Simplified\" License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "LICENSE.MIT",
+      "bios/COPYING.LESSER",
+      "tests/qemu/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "bsd-2-clause",
+      "name": "BSD 2-Clause \"Simplified\" License",
+      "spdx_id": "BSD-2-Clause",
+      "url": "https://api.github.com/licenses/bsd-2-clause",
+      "node_id": "MDc6TGljZW5zZTQ="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "6 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "3 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts."
+  ],
+  "catalog_notes": "x86 PC emulator and x86-to-wasm JIT that runs in the browser. Supports user-supplied disk images only.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 588,
+    "directory_count": 47,
+    "total_bytes": 6250246,
+    "source_file_count": 528,
+    "source_bytes": 6084429,
+    "license_files": [
+      "LICENSE",
+      "LICENSE.MIT",
+      "bios/COPYING.LESSER",
+      "tests/qemu/LICENSE"
+    ],
+    "readme_files": [
+      "Readme.md",
+      "tests/Readme.md",
+      "tests/expect/readme.md",
+      "tests/jit-paging/README.md",
+      "tests/kvm-unit-tests/README.md",
+      "tests/kvm-unit-tests/lib/libfdt/README",
+      "tests/kvm-unit-tests/x86/README",
+      "tests/nasm/Readme.md",
+      "tests/qemu/Readme.md",
+      "tools/docker/README.md"
+    ],
+    "build_files": [
+      "Cargo.toml",
+      "Makefile",
+      "package.json",
+      "tests/expect/tests/Makefile",
+      "tests/jit-paging/Makefile",
+      "tests/kvm-unit-tests/Makefile",
+      "tests/kvm-unit-tests/x86/Makefile",
+      "tests/qemu/Makefile"
+    ],
+    "test_markers": [
+      "tests/Readme.md",
+      "tests/api/2g-mem.js",
+      "tests/api/cdrom-insert-eject.js",
+      "tests/api/clean-shutdown.js",
+      "tests/api/floppy.js",
+      "tests/api/iso9660.js",
+      "tests/api/parallel.js",
+      "tests/api/pic.js",
+      "tests/api/reboot-buildroot.js",
+      "tests/api/reboot.js"
+    ],
+    "example_markers": [
+      "examples/alpine.html",
+      "examples/arch.html",
+      "examples/async_load.html",
+      "examples/basic.html",
+      "examples/broadcast-network.html",
+      "examples/debian-9p.html",
+      "examples/debian-raw-disk.html",
+      "examples/destroy.html",
+      "examples/lang.html",
+      "examples/lua.html"
+    ],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/issue.md",
+      "Readme.md",
+      "docs/.gitignore",
+      "docs/archlinux.md",
+      "docs/dos.md",
+      "docs/filesystem.md",
+      "docs/how-it-works.md",
+      "docs/linux-9p-image.md",
+      "docs/modem.md",
+      "docs/networking.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/ci.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".toml": 3,
+      "(no extension)": 28,
+      ".json": 5,
+      ".md": 22,
+      ".yml": 1,
+      ".mit": 1,
+      ".lesser": 1,
+      ".sh": 6,
+      ".config": 2,
+      ".html": 19,
+      ".txt": 1,
+      ".mjs": 3,
+      ".js": 101,
+      ".c": 88,
+      ".rs": 42,
+      ".asm": 147,
+      ".wast": 24,
+      ".cc": 7,
+      ".hh": 4,
+      ".h": 63,
+      ".libfdt": 1,
+      ".lds": 3,
+      ".s": 6,
+      ".common": 1,
+      ".i386": 1,
+      ".x86_64": 1,
+      ".inc": 2,
+      ".py": 3,
+      ".css": 1,
+      ".ts": 1
+    },
+    "top_level_entries": [
+      ".cargo",
+      ".devcontainer",
+      ".editorconfig",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".rustfmt.toml",
+      ".vscode",
+      "Cargo.toml",
+      "LICENSE",
+      "LICENSE.MIT",
+      "Makefile",
+      "Readme.md",
+      "bios",
+      "debug.html",
+      "docs",
+      "eslint.config.mjs",
+      "examples",
+      "gen",
+      "index.html",
+      "lib",
+      "manifest.json",
+      "package.json",
+      "src",
+      "tests",
+      "tools",
+      "v86.css",
+      "v86.d.ts"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 6,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 577536,
+    "removed_files_examples": [
+      {
+        "path": "bios/seabios-debug.bin",
+        "bytes": 262144,
+        "reason": "bios_or_rom_binary"
+      },
+      {
+        "path": "bios/seabios.bin",
+        "bytes": 131072,
+        "reason": "bios_or_rom_binary"
+      },
+      {
+        "path": "bios/bochs-bios.bin",
+        "bytes": 65536,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "bios/bochs-vgabios.bin",
+        "bytes": 43008,
+        "reason": "bios_or_rom_binary"
+      },
+      {
+        "path": "bios/vgabios-debug.bin",
+        "bytes": 39424,
+        "reason": "bios_or_rom_binary"
+      },
+      {
+        "path": "bios/vgabios.bin",
+        "bytes": 36352,
+        "reason": "bios_or_rom_binary"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 59,
+    "present_count": 13,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "debug.html",
+            "line": 267,
+            "pattern": "screenshot",
+            "excerpt": "<button id=\"take_screenshot\">Take screenshot</button>"
+          },
+          {
+            "path": "index.html",
+            "line": 359,
+            "pattern": "screenshot",
+            "excerpt": "<button id=\"take_screenshot\">Take screenshot</button>"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 88,
+            "pattern": "keyboard",
+            "excerpt": "BROWSER_FILES=screen.js keyboard.js mouse.js speaker.js serial.js \\"
+          },
+          {
+            "path": "debug.html",
+            "line": 288,
+            "pattern": "keyboard",
+            "excerpt": "<textarea class=\"phone_keyboard\"></textarea>"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/browser/starter.js",
+            "line": 1533,
+            "pattern": "read_memory",
+            "excerpt": "V86.prototype.read_memory = function(offset, length)"
+          },
+          {
+            "path": "v86.d.ts",
+            "line": 858,
+            "pattern": "read_memory",
+            "excerpt": "read_memory(offset: number, length: number): Uint8Array;"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "debug.html",
+            "line": 260,
+            "pattern": "save_state",
+            "excerpt": "<button id=\"save_state\">Save State</button>"
+          },
+          {
+            "path": "examples/arch.html",
+            "line": 36,
+            "pattern": "save_state",
+            "excerpt": "const new_state = await emulator.save_state();"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tests/kvm-unit-tests/lib/linux/pci_regs.h",
+            "line": 705,
+            "pattern": "replay",
+            "excerpt": "#define  PCI_ERR_COR_REP_ROLL\t0x00000100\t/* REPLAY_NUM Rollover */"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "debug.html",
+            "line": 15,
+            "pattern": "debugger",
+            "excerpt": "<h4>Debugger</h4>"
+          },
+          {
+            "path": "eslint.config.mjs",
+            "line": 94,
+            "pattern": "debugger",
+            "excerpt": "//\"no-debugger\": \"error\","
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".devcontainer/Dockerfile",
+            "line": 9,
+            "pattern": "wasm32",
+            "excerpt": "/root/.cargo/bin/rustup target add wasm32-unknown-unknown && \\"
+          },
+          {
+            "path": "Makefile",
+            "line": 402,
+            "pattern": "WebAssembly",
+            "excerpt": "wget -nv -P build https://github.com/WebAssembly/wabt/archive/1.0.6.zip"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "index.html",
+            "line": 82,
+            "pattern": "android",
+            "excerpt": "<a class=\"tr\" href=\"?profile=android\" id=\"start_android\"><span>Android</span> <span>54+ MB</span> <span><div class=gui_icon></div></span> <span>Linux</span> <span>32-bit</span> <span>Modern</span> <span>Open-source</span"
+          },
+          {
+            "path": "src/browser/main.js",
+            "line": 1266,
+            "pattern": "android",
+            "excerpt": "id: \"android\","
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "index.html",
+            "line": 145,
+            "pattern": "WIN32",
+            "excerpt": "<a class=\"tr\" href=\"?profile=mobius\" id=\"start_mobius\"><span>Mobius</span> <span>1.3 MB</span> <span><div class=tui_icon></div></span> <span>Custom</span> <span>32-bit</span> <span>Modern</span> <span>Open-source</span> "
+          },
+          {
+            "path": "lib/zstd/zstddeclib.c",
+            "line": 420,
+            "pattern": "WIN32",
+            "excerpt": "#if defined(_MSC_VER) || (defined(__INTEL_COMPILER) && defined(WIN32))"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "debug.html",
+            "line": 39,
+            "pattern": "linux",
+            "excerpt": "<button id=\"start_linux26\">Linux 2.6 (Buildroot)</button>"
+          },
+          {
+            "path": "examples/arch.html",
+            "line": 2,
+            "pattern": "linux",
+            "excerpt": "<title>Archlinux</title>"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": false,
+        "evidence": []
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "bios/fetch-and-build-seabios.sh",
+            "line": 2,
+            "pattern": "ios",
+            "excerpt": "git clone https://git.seabios.org/seabios.git || true"
+          },
+          {
+            "path": "debug.html",
+            "line": 66,
+            "pattern": "ios",
+            "excerpt": "<button id=\"start_kolibrios\">KolibriOS</button>"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/docker/debian/Dockerfile",
+            "line": 29,
+            "pattern": "plugin",
+            "excerpt": "thunar-archive-plugin xfce4-taskmanager ristretto \\"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 9,
+            "pattern": "bot",
+            "excerpt": "# Only the dependencies common to both generate_{jit,interpreter}.js"
+          },
+          {
+            "path": "debug.html",
+            "line": 343,
+            "pattern": "bot",
+            "excerpt": "<br style=\"clear: both\"><br>"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 528,
+    "scanned_bytes": 4345934,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 3,
+    "high_count": 0,
+    "medium_count": 3,
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": ".devcontainer/Dockerfile",
+        "line": 7,
+        "excerpt": "RUN curl https://sh.rustup.rs -sSf | sh -s -- -y"
+      },
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "tools/docker/exec/Dockerfile",
+        "line": 6,
+        "excerpt": "RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y && PATH=\"${HOME}/.cargo/bin:${PATH}\" rustup target add wasm32-unknown-unknown"
+      },
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "tools/docker/test-image/Dockerfile",
+        "line": 8,
+        "excerpt": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y && \\"
+      }
+    ],
+    "scanned_files": 536,
+    "scanned_bytes": 4157786,
+    "scan_truncated": false
+  },
+  "local_content_hash": "b920b4cc26756241465ef6d76ef4e7334f632ad6197dd659ab589a018b2d8356",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

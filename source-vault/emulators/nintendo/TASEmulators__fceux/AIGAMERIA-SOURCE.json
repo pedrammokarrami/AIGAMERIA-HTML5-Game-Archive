@@ -1,0 +1,892 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "tasemulators-fceux",
+  "title": "FCEUX",
+  "category": "emulators",
+  "subcategory": "nintendo",
+  "kind": "standalone_emulator",
+  "platforms": [
+    "NES",
+    "Famicom"
+  ],
+  "execution_targets": [
+    "Native"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/TASEmulators/fceux",
+  "repository_owner": "TASEmulators",
+  "repository_name": "fceux",
+  "repository_full_name": "TASEmulators/fceux",
+  "original_repository_input": "TASEmulators/fceux",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "906dc84312dff734d602ea54d588a93bd388a7f0",
+  "upstream_commit_url": "https://github.com/TASEmulators/fceux/commit/906dc84312dff734d602ea54d588a93bd388a7f0",
+  "upstream_version": "master@906dc84312df",
+  "upstream_description": "FCEUX, a NES Emulator",
+  "upstream_stars": 1594,
+  "upstream_forks": 329,
+  "upstream_pushed_at": "2026-12-17T14:19:05Z",
+  "upstream_size_kb": 128526,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:44:59.116Z",
+  "local_directory": "source-vault/emulators/nintendo/TASEmulators__fceux",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "98 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING",
+      "fceux-server/COPYING",
+      "src/rcheevos/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "98 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "2 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts."
+  ],
+  "catalog_notes": "NES/Famicom emulator and TAS tooling.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 2676,
+    "directory_count": 148,
+    "total_bytes": 35241235,
+    "source_file_count": 1661,
+    "source_bytes": 19834196,
+    "license_files": [
+      "COPYING",
+      "fceux-server/COPYING",
+      "src/rcheevos/LICENSE"
+    ],
+    "readme_files": [
+      "README",
+      "documentation/tech/readme.now",
+      "documentation/tech/readme.sound",
+      "fceux-server/README",
+      "readme.md",
+      "src/drivers/Qt/readme.md",
+      "src/drivers/win/7zip/readme.txt",
+      "src/drivers/win/zlib/readme",
+      "src/fir/README",
+      "src/lua/README"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "fceux-server/Makefile",
+      "src/CMakeLists.txt",
+      "src/drivers/win/zlib/makefile",
+      "src/fir/Makefile",
+      "src/lua/src/Makefile",
+      "vc/vc14_fceux.sln",
+      "vc/vc14_fceux.vcxproj"
+    ],
+    "test_markers": [
+      "tests/gui/presentation_capture.py",
+      "tests/gui/rom_suite.json",
+      "tests/gui/run_presentation.py",
+      "tests/gui/run_rom_suite.py",
+      "tests/gui/run_scenario.py",
+      "tests/gui/scenarios/instr_test_v5.json",
+      "tests/gui/test_presentation.py",
+      "tests/gui/test_runners.py"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/bug_report.md",
+      "documentation/TODO-PROJECT",
+      "documentation/Videolog.txt",
+      "documentation/cheat.html",
+      "documentation/faq",
+      "documentation/fceux-net-server.6",
+      "documentation/fceux.6",
+      "documentation/fcs.txt",
+      "documentation/fm2.txt",
+      "documentation/porting.txt"
+    ],
+    "ci_markers": [
+      ".github/workflows/linux.yml",
+      ".github/workflows/macos.yml",
+      ".github/workflows/windows-legacy.yml",
+      ".github/workflows/windows-qt.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".md": 3,
+      ".yml": 8,
+      "(no extension)": 31,
+      ".json": 12,
+      ".txt": 35,
+      ".html": 531,
+      ".6": 2,
+      ".css": 40,
+      ".now": 1,
+      ".sound": 1,
+      ".conf": 1,
+      ".cpp": 425,
+      ".h": 363,
+      ".desktop": 1,
+      ".icns": 1,
+      ".png": 675,
+      ".ico": 4,
+      ".rc": 2,
+      ".chm": 2,
+      ".lua": 60,
+      ".pal": 25,
+      ".bat": 10,
+      ".pl": 6,
+      ".sh": 8,
+      ".qpal": 5,
+      ".qss": 5,
+      ".svg": 12,
+      ".qrc": 2,
+      ".cmake": 3,
+      ".py": 9,
+      ".ps1": 1,
+      ".c": 87,
+      ".stash": 1,
+      ".frag": 1,
+      ".vert": 1,
+      ".manifest": 1,
+      ".hpp": 2,
+      ".bmp": 104,
+      ".mms": 1,
+      ".coef": 6,
+      ".scm": 6,
+      ".vcproj": 1,
+      ".inc": 2,
+      ".natvis": 2,
+      ".hnd": 3,
+      ".js": 15,
+      ".sln": 1,
+      ".vcxproj": 1,
+      ".filters": 1,
+      ".jpg": 2,
+      ".htm": 80,
+      ".gif": 52,
+      ".eot": 2,
+      ".ttf": 2,
+      ".woff": 2,
+      ".woff2": 2,
+      ".php": 14
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".vscode",
+      "CMakeLists.txt",
+      "CNAME",
+      "COPYING",
+      "ChangeLog",
+      "INSTALL",
+      "NEWS",
+      "NewPPUtests.txt",
+      "README",
+      "_config.yml",
+      "azure-pipelines.yml",
+      "changelog.txt",
+      "documentation",
+      "doxygen",
+      "fceux-server",
+      "fceux.desktop",
+      "fceux.icns",
+      "fceux.png",
+      "fceux1.png",
+      "icons",
+      "index.html",
+      "output",
+      "pipelines",
+      "qss",
+      "readme.md",
+      "resources.qrc",
+      "scripts",
+      "src",
+      "tests",
+      "vc",
+      "vcpkg",
+      "web"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 98,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 32187484,
+    "removed_files_examples": [
+      {
+        "path": "src/drivers/win/lua/x64/luaperks.lib",
+        "bytes": 11289942,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "src/drivers/win/lua/win32/luaperks.lib",
+        "bytes": 9155520,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "fceux-server/cygwin1.dll",
+        "bytes": 2608311,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/drivers/win/7z_64.dll",
+        "bytes": 1679360,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/drivers/libretro/fceux_libretro.so",
+        "bytes": 1224256,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "src/drivers/win/7z.dll",
+        "bytes": 941568,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/drivers/win/directx/x64/dxguid.lib",
+        "bytes": 599690,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "src/drivers/win/directx/dxguid.lib",
+        "bytes": 565850,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "src/drivers/win/lua/x64/lua5.1.dll",
+        "bytes": 314880,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "vc/upx.exe",
+        "bytes": 271872,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "web/help/js/hndsd.min.js",
+        "bytes": 240609,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "src/drivers/win/directx/x64/dinput.lib",
+        "bytes": 193902,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "output/lua5.1.dll",
+        "bytes": 167936,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/drivers/win/lua/win32/lua5.1.dll",
+        "bytes": 167936,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/drivers/win/directx/dinput.lib",
+        "bytes": 161464,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "vc/pscp.exe",
+        "bytes": 147968,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "web/help/taseditor/js/hndsd.min.js",
+        "bytes": 145117,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor/vendors/jstree-3.3.10/jstree.min.js",
+        "bytes": 140254,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/vendors/jstree-3.3.10/jstree.min.js",
+        "bytes": 140254,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor/vendors/interactjs-1.9.22/interact.min.js",
+        "bytes": 130423,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/vendors/interactjs-1.9.22/interact.min.js",
+        "bytes": 130423,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor/vendors/bootstrap-3.4.1/css/bootstrap.min.css",
+        "bytes": 121411,
+        "reason": "blocked_asset_extension:.min.css"
+      },
+      {
+        "path": "web/help/vendors/bootstrap-3.4.1/css/bootstrap.min.css",
+        "bytes": 121411,
+        "reason": "blocked_asset_extension:.min.css"
+      },
+      {
+        "path": "web/help/taseditor/js/jquery.min.js",
+        "bytes": 93867,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor-ru/js/jquery.min.js",
+        "bytes": 93867,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor/js/jquery-ui-1.8.17.custom.min.js",
+        "bytes": 93367,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor-ru/js/jquery-ui-1.8.17.custom.min.js",
+        "bytes": 93367,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor/vendors/jquery-3.5.1/jquery.min.js",
+        "bytes": 89476,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/vendors/jquery-3.5.1/jquery.min.js",
+        "bytes": 89476,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "fceux-server/fceux-net-server.exe",
+        "bytes": 86673,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "vc/zip.exe",
+        "bytes": 63488,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "web/help/taseditor/js/jquery.dynatree.min.js",
+        "bytes": 53995,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor-ru/js/jquery.dynatree.min.js",
+        "bytes": 53995,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/vendors/uri-1.19.2/uri.min.js",
+        "bytes": 48224,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor/vendors/uri-1.19.2/uri.min.js",
+        "bytes": 48086,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor/vendors/bootstrap-3.4.1/js/bootstrap.min.js",
+        "bytes": 39680,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/vendors/bootstrap-3.4.1/js/bootstrap.min.js",
+        "bytes": 39680,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "web/help/taseditor/vendors/jstree-3.3.10/themes/default-dark/style.min.css",
+        "bytes": 29887,
+        "reason": "blocked_asset_extension:.min.css"
+      },
+      {
+        "path": "web/help/vendors/jstree-3.3.10/themes/default-dark/style.min.css",
+        "bytes": 29887,
+        "reason": "blocked_asset_extension:.min.css"
+      },
+      {
+        "path": "web/help/taseditor/vendors/jstree-3.3.10/themes/default/style.min.css",
+        "bytes": 27281,
+        "reason": "blocked_asset_extension:.min.css"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 95,
+    "present_count": 21,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/Qt/AviRecord.cpp",
+            "line": 870,
+            "pattern": "av_frame",
+            "excerpt": "av_frame_free(&frame); frame = NULL;"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/configuration.html",
+            "line": 2,
+            "pattern": "screenshot",
+            "excerpt": "<code>fcs</code> (save states), <code>snaps</code> (screenshots), <code>gameinfo</code>, <code>sav</code> (game saves),"
+          },
+          {
+            "path": "documentation/qt-guide/pages/dockable-widgets.html",
+            "line": 24,
+            "pattern": "screenshot",
+            "excerpt": "with its neighbors on both sides. Each cell shows the screenshot stored in the state, scaled to fit, and the slot"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/movie-options.html",
+            "line": 62,
+            "pattern": "ffmpeg",
+            "excerpt": "<li><strong>libav (ffmpeg)</strong>: uses the FFmpeg libraries. Available only in builds with FFmpeg"
+          },
+          {
+            "path": "pipelines/linux_build.sh",
+            "line": 89,
+            "pattern": "libavformat",
+            "excerpt": "sudo apt-get --assume-yes  install libavformat-dev"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/Qt/keyscan.cpp",
+            "line": 1721,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(&sdlev);"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/command-line.html",
+            "line": 12,
+            "pattern": "gamepad",
+            "excerpt": "<tr><td><code>--input1</code>, <code>--input2</code></td><td>device</td><td>Device on port 1 or 2: <code>gamepad</code>, <code>zapper</code>, <code>powerpad.0</code>, <code>powerpad.1</code>, <code>arkanoid</code>.</td><"
+          },
+          {
+            "path": "documentation/qt-guide/pages/family-keyboard.html",
+            "line": 43,
+            "pattern": "gamepad",
+            "excerpt": "<tr><td><strong>Map Key Binding...</strong></td><td>Assigns a PC key or gamepad control to this key; see"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/command-line.html",
+            "line": 13,
+            "pattern": "keyboard",
+            "excerpt": "<tr><td><code>--input3</code>, <code>--input4</code></td><td>device</td><td>Famicom expansion device: <code>quizking</code>, <code>hypershot</code>, <code>mahjong</code>, <code>toprider</code>, <code>ftrainer</code>, <co"
+          },
+          {
+            "path": "documentation/qt-guide/pages/debugger.html",
+            "line": 62,
+            "pattern": "keyboard",
+            "excerpt": "<h3 id=\"disassembly-keys\">Keyboard</h3>"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/Qt/RetroAchievements/RetroAchievements.cpp",
+            "line": 235,
+            "pattern": "readMemory",
+            "excerpt": "client = rc_client_create(&RetroAchievements::readMemory, &RetroAchievements::serverCall);"
+          },
+          {
+            "path": "src/drivers/Qt/RetroAchievements/RetroAchievements.h",
+            "line": 253,
+            "pattern": "readMemory",
+            "excerpt": "static uint32_t RC_CCONV readMemory(uint32_t address, uint8_t *buffer, uint32_t numBytes, rc_client_t *client);"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/command-line.html",
+            "line": 20,
+            "pattern": "savestate",
+            "excerpt": "<tr><td><code>--savestate</code></td><td>0-9</td><td>Save to this state slot when the game is closed. A number above 9 disables saving.</td></tr>"
+          },
+          {
+            "path": "documentation/qt-guide/pages/javascript-api.html",
+            "line": 136,
+            "pattern": "savestate",
+            "excerpt": "<tr><td><code>movie.isPowerOn()</code>, <code>movie.isFromSaveState()</code></td><td>Test whether the active movie started from power-on (including Save RAM starts) or an embedded save state, respectively. Both return <c"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/command-line.html",
+            "line": 20,
+            "pattern": "savestate",
+            "excerpt": "<tr><td><code>--savestate</code></td><td>0-9</td><td>Save to this state slot when the game is closed. A number above 9 disables saving.</td></tr>"
+          },
+          {
+            "path": "documentation/qt-guide/pages/javascript-api.html",
+            "line": 136,
+            "pattern": "savestate",
+            "excerpt": "<tr><td><code>movie.isPowerOn()</code>, <code>movie.isFromSaveState()</code></td><td>Test whether the active movie started from power-on (including Save RAM starts) or an embedded save state, respectively. Both return <c"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/cheat.html",
+            "line": 33,
+            "pattern": "replay",
+            "excerpt": "such as done by the Game Genie and Pro Action Replay.  It is required"
+          },
+          {
+            "path": "documentation/qt-guide/pages/board-control.html",
+            "line": 28,
+            "pattern": "movie",
+            "excerpt": "recorded in movies and sent over netplay.</td></tr>"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/index.html",
+            "line": 18,
+            "pattern": "scripting",
+            "excerpt": "<li><a href=\"lua-scripting.html\">Lua Scripting</a> and the <a href=\"lua-api.html\">Lua API Reference</a>: run scripts and look up functions.</li>"
+          },
+          {
+            "path": "documentation/qt-guide/pages/javascript.html",
+            "line": 4,
+            "pattern": "scripting",
+            "excerpt": "<a href=\"lua-scripting.html\">Lua Scripting</a>.</p>"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/code-data-logger.html",
+            "line": 129,
+            "pattern": "debugger",
+            "excerpt": "<li>The <a href=\"debugger.html\">Debugger</a> shows the code/data marks of each line in the disassembly while a log"
+          },
+          {
+            "path": "documentation/qt-guide/pages/debug-symbols.html",
+            "line": 2,
+            "pattern": "debugger",
+            "excerpt": "<a href=\"debugger.html\">Debugger</a> shows them in the disassembly and replaces numeric operands with the names,"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/board-control.html",
+            "line": 28,
+            "pattern": "netplay",
+            "excerpt": "recorded in movies and sent over netplay.</td></tr>"
+          },
+          {
+            "path": "documentation/qt-guide/pages/command-line.html",
+            "line": 72,
+            "pattern": "netplay",
+            "excerpt": "<h2 id=\"netplay\">NetPlay</h2>"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/rcheevos/src/rcheevos/consoleinfo.c",
+            "line": 978,
+            "pattern": "WebAssembly",
+            "excerpt": "/* fantasy console that runs specifically designed WebAssembly games */"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": false,
+        "evidence": []
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/about.html",
+            "line": 21,
+            "pattern": "WIN32",
+            "excerpt": "<p>Documentation for the Win32 interface and for older releases remains available at"
+          },
+          {
+            "path": "documentation/qt-guide/pages/index.html",
+            "line": 7,
+            "pattern": "WIN32",
+            "excerpt": "The older Win32 interface has its own documentation at"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/avi-riff-viewer.html",
+            "line": 66,
+            "pattern": "linux",
+            "excerpt": "<div class=\"note\">The shortcuts shown are the usual ones on Linux and Windows; <strong>Open</strong> and"
+          },
+          {
+            "path": "documentation/qt-guide/pages/configuration.html",
+            "line": 22,
+            "pattern": "linux",
+            "excerpt": "<li>Windows, Linux and unbundled macOS executables: a <code>config</code> folder one level above the executable"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/configuration.html",
+            "line": 22,
+            "pattern": "macOS",
+            "excerpt": "<li>Windows, Linux and unbundled macOS executables: a <code>config</code> folder one level above the executable"
+          },
+          {
+            "path": "documentation/qt-guide/pages/gui-config.html",
+            "line": 31,
+            "pattern": "macOS",
+            "excerpt": "supports one, for example the global menu bar on macOS. Applied to the main window immediately"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/configuration.html",
+            "line": 40,
+            "pattern": "ios",
+            "excerpt": "<h2 id=\"bios\">BIOS files</h2>"
+          },
+          {
+            "path": "documentation/qt-guide/pages/getting-started.html",
+            "line": 13,
+            "pattern": "ios",
+            "excerpt": "<p>Famicom Disk System games need a BIOS image. Use <strong>Emulation &gt; FDS &gt; Load BIOS</strong>"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "scripts/macOSX_BundleFix.pl",
+            "line": 86,
+            "pattern": "plugin",
+            "excerpt": "@dirs = (\"Contents/MacOS\", \"Contents/Frameworks\", \"Contents/PlugIns\") unless @dirs;"
+          },
+          {
+            "path": "scripts/macOSX_ValidateBundle.pl",
+            "line": 32,
+            "pattern": "plugin",
+            "excerpt": "# Qt loads plugins dynamically, so they may not be reachable from an executable's load commands."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/profiler.html",
+            "line": 139,
+            "pattern": "headless",
+            "excerpt": "requirement. It needs a desktop session and local recent-ROM history, so it is not part of ordinary headless CI.</p>"
+          },
+          {
+            "path": "src/drivers/win/directx/ddraw.h",
+            "line": 35,
+            "pattern": "no_window",
+            "excerpt": "#define COM_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "documentation/qt-guide/pages/code-data-logger.html",
+            "line": 39,
+            "pattern": "bot",
+            "excerpt": "<p>A byte used both ways counts as code and as data. Below the counters, a label shows whether the logger is running"
+          },
+          {
+            "path": "documentation/qt-guide/pages/debug-symbols.html",
+            "line": 136,
+            "pattern": "bot",
+            "excerpt": "<li>The address is followed by <code>#</code>, the name, another <code>#</code> and the comment. Both <code>#</code>"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1661,
+    "scanned_bytes": 19076727,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 2,
+    "high_count": 0,
+    "medium_count": 2,
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "pipelines/linux_build.sh",
+        "line": 138,
+        "excerpt": "curl -sflL 'https://raw.githubusercontent.com/appveyor/ci/master/scripts/enable-ssh.sh' | bash -e -"
+      },
+      {
+        "id": "download_pipe_shell",
+        "severity": "medium",
+        "path": "pipelines/macOS_build.sh",
+        "line": 157,
+        "excerpt": "curl -sflL 'https://raw.githubusercontent.com/appveyor/ci/master/scripts/enable-ssh.sh' | bash -e -"
+      }
+    ],
+    "scanned_files": 1715,
+    "scanned_bytes": 18948382,
+    "scan_truncated": false
+  },
+  "local_content_hash": "01081700073a740988b6a66e0e641e3177fcf5c68bbe740bb508ca6d475dccc1",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

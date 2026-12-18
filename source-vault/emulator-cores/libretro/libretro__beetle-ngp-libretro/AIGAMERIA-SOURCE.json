@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-beetle-ngp-libretro",
+  "title": "Beetle Neo Geo Pocket libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Neo Geo Pocket",
+    "Neo Geo Pocket Color"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/beetle-ngp-libretro",
+  "repository_owner": "libretro",
+  "repository_name": "beetle-ngp-libretro",
+  "repository_full_name": "libretro/beetle-ngp-libretro",
+  "original_repository_input": "libretro/beetle-ngp-libretro",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "a50d5ac288a81f2104ddf43195a4efdd15c72227",
+  "upstream_commit_url": "https://github.com/libretro/beetle-ngp-libretro/commit/a50d5ac288a81f2104ddf43195a4efdd15c72227",
+  "upstream_version": "master@a50d5ac288a8",
+  "upstream_description": "Standalone port of Mednafen NGP to the libretro API, itself a fork of Neopop.",
+  "upstream_stars": 16,
+  "upstream_forks": 61,
+  "upstream_pushed_at": "2026-06-14T18:21:49Z",
+  "upstream_size_kb": 24599,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:53:30.169Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__beetle-ngp-libretro",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-2.0",
+    "spdx_identifier": "GPL-2.0",
+    "name": "GNU General Public License v2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-2.0",
+      "name": "GNU General Public License v2.0",
+      "spdx_id": "GPL-2.0",
+      "url": "https://api.github.com/licenses/gpl-2.0",
+      "node_id": "MDc6TGljZW5zZTg="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Neo Geo Pocket / Color libretro core.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 119,
+    "directory_count": 26,
+    "total_bytes": 1086801,
+    "source_file_count": 111,
+    "source_bytes": 1057051,
+    "license_files": [
+      "COPYING"
+    ],
+    "readme_files": [
+      "readme.md"
+    ],
+    "build_files": [
+      "Makefile"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "readme.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 3,
+      ".yml": 3,
+      ".common": 1,
+      ".mk": 2,
+      ".c": 37,
+      ".h": 66,
+      ".t": 1,
+      ".cpp": 5,
+      ".md": 1
+    },
+    "top_level_entries": [
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".travis.yml",
+      "COPYING",
+      "Makefile",
+      "Makefile.common",
+      "appveyor.yml",
+      "jni",
+      "libretro-common",
+      "libretro.c",
+      "libretro_core_options.h",
+      "link.T",
+      "mednafen",
+      "readme.md"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 59,
+    "present_count": 13,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "input_injection",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 888,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          },
+          {
+            "path": "libretro.c",
+            "line": 664,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned in_port, unsigned device)"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 90,
+            "pattern": "keyboard",
+            "excerpt": "* such as a joypad (with/without analog), mouse, keyboard, lightgun"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2100,
+            "pattern": "retro_serialize",
+            "excerpt": "* supported. retro_serialize() will initially fail; retro_unserialize()"
+          },
+          {
+            "path": "libretro.c",
+            "line": 721,
+            "pattern": "retro_serialize",
+            "excerpt": "size_t retro_serialize_size(void)"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 1059,
+            "pattern": "savestate",
+            "excerpt": "* Bit 2 (value 4): Use Fast Savestates."
+          },
+          {
+            "path": "mednafen/ngp/T6W28_Apu.cpp",
+            "line": 358,
+            "pattern": "save_state",
+            "excerpt": "void T6W28_Apu::save_state(T6W28_ApuState *ret)"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": false,
+        "evidence": []
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2096,
+            "pattern": "netplay",
+            "excerpt": "* implement frame-sensitive frontend features such as netplay or"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 341,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Emscripten"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "jni/Application.mk",
+            "line": 3,
+            "pattern": "android",
+            "excerpt": "APP_PLATFORM := android-9"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 85,
+            "pattern": "android",
+            "excerpt": "#if !(defined(__linux__) && !defined(ANDROID))"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 462,
+            "pattern": "WIN32",
+            "excerpt": "MSVCBINDIRPREFIX = $(XEDK)/bin/win32"
+          },
+          {
+            "path": "libretro-common/compat/compat_posix_string.c",
+            "line": 27,
+            "pattern": "_WIN32",
+            "excerpt": "#ifdef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 310,
+            "pattern": "__linux__",
+            "excerpt": "DEFINES := -DSWITCH=1 -U__linux__ -U__linux -DRARCH_INTERNAL"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 85,
+            "pattern": "__linux__",
+            "excerpt": "#if !(defined(__linux__) && !defined(ANDROID))"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 180,
+            "pattern": "macOS",
+            "excerpt": "fpic += -mmacosx-version-min=10.5"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 38,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 201,
+            "pattern": "Xcode",
+            "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
+          },
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 1353,
+            "pattern": "ios",
+            "excerpt": "* is used consistently throughout for the iOS bundle path */"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 129,
+            "pattern": "plugin",
+            "excerpt": "-flto=4 -fwhole-program -fuse-linker-plugin \\"
+          },
+          {
+            "path": "libretro-common/include/libretro.h",
+            "line": 2374,
+            "pattern": "dlsym",
+            "excerpt": "* libretro entry points (static linking or dlsym)."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro-common/file/file_path.c",
+            "line": 866,
+            "pattern": "bot",
+            "excerpt": "* Both @path and @base are assumed to be absolute paths without \".\" or \"..\"."
+          },
+          {
+            "path": "libretro-common/include/compat/msvc.h",
+            "line": 53,
+            "pattern": "bot",
+            "excerpt": "#undef UNICODE /* Do not bother with UNICODE at this time. */"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 111,
+    "scanned_bytes": 985914,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 114,
+    "scanned_bytes": 953594,
+    "scan_truncated": false
+  },
+  "local_content_hash": "421e09dc738719a7550cd8c0b0ec555b772f64044f000a2074efffb92d43701b",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

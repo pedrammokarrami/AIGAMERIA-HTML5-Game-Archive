@@ -1,0 +1,649 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-genesis-plus-gx",
+  "title": "Genesis Plus GX libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Sega Master System",
+    "Sega Genesis / Mega Drive",
+    "Sega CD",
+    "Sega Game Gear",
+    "Sega 32X"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS",
+    "WebRetro"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/Genesis-Plus-GX",
+  "repository_owner": "libretro",
+  "repository_name": "Genesis-Plus-GX",
+  "repository_full_name": "libretro/Genesis-Plus-GX",
+  "original_repository_input": "libretro/Genesis-Plus-GX",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "51348f65738b0c75f4b8b4488fbc67645e3769af",
+  "upstream_commit_url": "https://github.com/libretro/Genesis-Plus-GX/commit/51348f65738b0c75f4b8b4488fbc67645e3769af",
+  "upstream_version": "master@51348f65738b",
+  "upstream_description": "An enhanced port of Genesis Plus - accurate & portable Sega 8/16 bit emulator",
+  "upstream_stars": 97,
+  "upstream_forks": 96,
+  "upstream_pushed_at": "2026-11-25T10:49:05Z",
+  "upstream_size_kb": 287706,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:49:12.594Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__Genesis-Plus-GX",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "4 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.txt",
+      "core/cd_hw/libchdr/LICENSE.txt",
+      "core/cd_hw/libchdr/deps/libFLAC/COPYING.Xiph",
+      "core/ntsc/license.txt",
+      "core/sound/minimp3/LICENSE.txt",
+      "core/sound/tremor/COPYING",
+      "gcw0/opk-data/LICENSE.txt",
+      "gx/utils/wiidrc/LICENSE",
+      "libretro/deps/libchdr/LICENSE.txt",
+      "libretro/deps/lzma-19.00/LICENSE",
+      "libretro/deps/zstd/COPYING",
+      "libretro/deps/zstd/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "4 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Enhanced portable Sega 8/16-bit emulator for libretro.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 717,
+    "directory_count": 92,
+    "total_bytes": 22549904,
+    "source_file_count": 479,
+    "source_bytes": 12744654,
+    "license_files": [
+      "LICENSE.txt",
+      "core/cd_hw/libchdr/LICENSE.txt",
+      "core/cd_hw/libchdr/deps/libFLAC/COPYING.Xiph",
+      "core/ntsc/license.txt",
+      "core/sound/minimp3/LICENSE.txt",
+      "core/sound/tremor/COPYING",
+      "gcw0/opk-data/LICENSE.txt",
+      "gx/utils/wiidrc/LICENSE",
+      "libretro/deps/libchdr/LICENSE.txt",
+      "libretro/deps/lzma-19.00/LICENSE",
+      "libretro/deps/zstd/COPYING",
+      "libretro/deps/zstd/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "builds/README.md",
+      "core/cd_hw/libchdr/README.md",
+      "core/cd_hw/libchdr/deps/libFLAC/README",
+      "core/cd_hw/libchdr/deps/zlib/README",
+      "core/m68k/readme.txt",
+      "core/ntsc/readme.txt",
+      "core/sound/minimp3/README.md",
+      "core/sound/tremor/README",
+      "gx/docs/README.doc"
+    ],
+    "build_files": [
+      "gcw0/Makefile",
+      "libretro/deps/libchdr/CMakeLists.txt",
+      "libretro/deps/lzma-19.00/CMakeLists.txt",
+      "libretro/deps/lzma-19.00/lzma.vcxproj",
+      "libretro/deps/zstd/Makefile",
+      "libretro/deps/zstd/Package.swift",
+      "libretro/libretro_msvc/genesis_plus_gx_libretro.vcxproj",
+      "libretro/libretro_msvc/libretro_msvc.sln",
+      "libretro/libretro_msvc/msvc-2017.sln",
+      "libretro/libretro_msvc/msvc-2017/msvc-2017.vcxproj",
+      "libretro/msvc/gx_vstudio.vcxproj",
+      "libretro/msvc/msvc-2017.sln",
+      "libretro/msvc/msvc-2017/msvc-2017.vcxproj",
+      "psp2/Makefile",
+      "sdl/gx_vstudio/gx_vstudio.sln",
+      "sdl/gx_vstudio/gx_vstudio.vcxproj"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md",
+      "builds/README.md",
+      "core/cd_hw/libchdr/README.md",
+      "core/cd_hw/libchdr/deps/lzma/DOC/lzma-history.txt",
+      "core/cd_hw/libchdr/deps/lzma/DOC/lzma-sdk.txt",
+      "core/cd_hw/libchdr/deps/lzma/DOC/lzma-specification.txt",
+      "core/cd_hw/libchdr/deps/lzma/DOC/lzma.txt",
+      "core/sound/minimp3/README.md",
+      "gx/docs/README.doc",
+      "gx/docs/README.pdf"
+    ],
+    "ci_markers": [
+      ".github/workflows/crowdin_prep.yml",
+      ".github/workflows/crowdin_translate.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 5,
+      "(no extension)": 28,
+      ".txt": 25,
+      ".gc": 1,
+      ".low-mem": 1,
+      ".libretro": 1,
+      ".wii": 1,
+      ".md": 15,
+      ".c": 188,
+      ".h": 270,
+      ".xiph": 1,
+      ".in": 3,
+      ".png": 126,
+      ".ttf": 1,
+      ".desktop": 1,
+      ".sh": 1,
+      ".doc": 1,
+      ".pdf": 1,
+      ".pcm": 3,
+      ".py": 10,
+      ".yaml": 1,
+      ".common": 1,
+      ".t": 2,
+      ".vcxproj": 6,
+      ".filters": 6,
+      ".swift": 1,
+      ".s": 1,
+      ".mk": 2,
+      ".cpp": 1,
+      ".user": 3,
+      ".sln": 4,
+      ".def": 1,
+      ".json": 1,
+      ".sdl1": 1,
+      ".sdl2": 1,
+      ".rc": 1,
+      ".ico": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".travis.yml",
+      "HISTORY.txt",
+      "LICENSE.txt",
+      "Makefile.gc",
+      "Makefile.gc.low-mem",
+      "Makefile.libretro",
+      "Makefile.wii",
+      "README.md",
+      "appveyor.yml",
+      "builds",
+      "core",
+      "gcw0",
+      "gx",
+      "intl",
+      "libretro",
+      "psp2",
+      "sdl",
+      "wiki"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 4,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 15876445,
+    "removed_files_examples": [
+      {
+        "path": "builds/genplus_wii.dol",
+        "bytes": 4506272,
+        "reason": "blocked_asset_extension:.dol"
+      },
+      {
+        "path": "builds/genplus_cube.dol",
+        "bytes": 4157088,
+        "reason": "blocked_asset_extension:.dol"
+      },
+      {
+        "path": "builds/genplus_cube_low-mem.dol",
+        "bytes": 4155904,
+        "reason": "blocked_asset_extension:.dol"
+      },
+      {
+        "path": "builds/genesis_plus_gx_libretro.dll",
+        "bytes": 3057181,
+        "reason": "blocked_asset_extension:.dll"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 82,
+    "present_count": 18,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "gcw0/main.c",
+            "line": 1171,
+            "pattern": "screenshot",
+            "excerpt": "SDL_Surface* screenshot;"
+          },
+          {
+            "path": "gx/fileio/file_load.c",
+            "line": 346,
+            "pattern": "screenshot",
+            "excerpt": "/* update game basename (for screenshot, save & cheat files) */"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "gcw0/main.c",
+            "line": 556,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(&event);"
+          },
+          {
+            "path": "libretro/libretro-common/include/libretro.h",
+            "line": 887,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cart_hw/eeprom_i2c.c",
+            "line": 40,
+            "pattern": "gamepad",
+            "excerpt": "#include \"gamepad.h\""
+          },
+          {
+            "path": "core/input_hw/gamepad.c",
+            "line": 41,
+            "pattern": "gamepad",
+            "excerpt": "#include \"gamepad.h\""
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cart_hw/md_cart.c",
+            "line": 213,
+            "pattern": "mouse",
+            "excerpt": "/* Huan Le Tao Qi Shu - Smart Mouse */"
+          },
+          {
+            "path": "core/cart_hw/sms_cart.c",
+            "line": 267,
+            "pattern": "mouse",
+            "excerpt": "{0x59840FD6, 0, 0, 0,  MAPPER_SEGA, SYSTEM_GGMS,        REGION_USA}, /* Castle of Illusion - Starring Mickey Mouse [SMS-GG] */"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cd_hw/cdd.c",
+            "line": 251,
+            "pattern": "savestate",
+            "excerpt": "/* 4-bit pending flag and 4-bit CDD status are saved together (to maintain backward savestate compatibility) */"
+          },
+          {
+            "path": "core/cd_hw/libchdr/deps/lzma/LzmaEnc.c",
+            "line": 296,
+            "pattern": "savestate",
+            "excerpt": "} CSaveState;"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cd_hw/cdd.c",
+            "line": 251,
+            "pattern": "savestate",
+            "excerpt": "/* 4-bit pending flag and 4-bit CDD status are saved together (to maintain backward savestate compatibility) */"
+          },
+          {
+            "path": "core/cd_hw/libchdr/deps/lzma/LzmaEnc.c",
+            "line": 296,
+            "pattern": "savestate",
+            "excerpt": "} CSaveState;"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cart_hw/areplay.c",
+            "line": 3,
+            "pattern": "replay",
+            "excerpt": "*  Action Replay / Pro Action Replay hardware support"
+          },
+          {
+            "path": "core/cart_hw/areplay.h",
+            "line": 3,
+            "pattern": "replay",
+            "excerpt": "*  Action Replay / Pro Action Replay hardware support"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cart_hw/svp/ssp16.c",
+            "line": 197,
+            "pattern": "debugger",
+            "excerpt": "/*#define USE_DEBUGGER*/"
+          },
+          {
+            "path": "core/cd_hw/libchdr/deps/zlib/gzguts.h",
+            "line": 118,
+            "pattern": "debugger",
+            "excerpt": "(compile with -Dlocal if your debugger can't find static symbols) */"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/m68k/s68kcpu.c",
+            "line": 523,
+            "pattern": "rollback",
+            "excerpt": "/* Rollback to previously held instruction */"
+          },
+          {
+            "path": "libretro/libretro-common/include/libretro.h",
+            "line": 2013,
+            "pattern": "netplay",
+            "excerpt": "* implement frame-sensitive frontend features such as netplay or"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/deps/zstd/lib/common/xxhash.h",
+            "line": 3267,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* Despite being a 32-bit platform, Clang (and emscripten) define this type"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/deps/zstd/lib/common/xxhash.h",
+            "line": 2801,
+            "pattern": "android",
+            "excerpt": "* Android x86."
+          },
+          {
+            "path": "libretro/libretro-common/cdrom/cdrom.c",
+            "line": 50,
+            "pattern": "android",
+            "excerpt": "#if defined(__linux__) && !defined(ANDROID)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cd_hw/libchdr/deps/libFLAC/include/FLAC/assert.h",
+            "line": 36,
+            "pattern": "MSVC",
+            "excerpt": "/* we need this since some compilers (like MSVC) leave assert()s on release code (and we don't want to use their ASSERT) */"
+          },
+          {
+            "path": "core/cd_hw/libchdr/deps/libFLAC/include/FLAC/export.h",
+            "line": 52,
+            "pattern": "MSVC",
+            "excerpt": "*  If you are compiling with MSVC and will link to the static library"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cart_hw/megasd.c",
+            "line": 520,
+            "pattern": "X11",
+            "excerpt": "case 0x11:  /* Play specified CDDA track and stop */"
+          },
+          {
+            "path": "core/cart_hw/sms_cart.c",
+            "line": 52,
+            "pattern": "X11",
+            "excerpt": "#define MAPPER_SEGA_X           (0x11)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cd_hw/libchdr/deps/zlib/zutil.h",
+            "line": 162,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          },
+          {
+            "path": "libretro/deps/zlib-1.2.11/zutil.h",
+            "line": 162,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cart_hw/sms_cart.c",
+            "line": 231,
+            "pattern": "ios",
+            "excerpt": "{0xC5A67B95, 0, 0, 0,  MAPPER_NONE, SYSTEM_SGII, REGION_JAPAN_NTSC}, /* Othello Multivision BIOS */"
+          },
+          {
+            "path": "core/cd_hw/cdc.c",
+            "line": 854,
+            "pattern": "ios",
+            "excerpt": "/* clear !VALST (note: this is not 100% correct but BIOS do not seem to care) */"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/libretro-common/include/libretro.h",
+            "line": 2291,
+            "pattern": "dlsym",
+            "excerpt": "* libretro entry points (static linking or dlsym)."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cd_hw/libchdr/deps/lzma/Compiler.h",
+            "line": 10,
+            "pattern": "no_window",
+            "excerpt": "#define RPC_NO_WINDOWS_H"
+          },
+          {
+            "path": "libretro/deps/lzma-19.00/include/Compiler.h",
+            "line": 10,
+            "pattern": "no_window",
+            "excerpt": "#define RPC_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "core/cart_hw/eeprom_i2c.c",
+            "line": 768,
+            "pattern": "bot",
+            "excerpt": "/* custom bankshifting when both /LWR and /UWR are asserted */"
+          },
+          {
+            "path": "core/cart_hw/md_cart.c",
+            "line": 2162,
+            "pattern": "bot",
+            "excerpt": "Other games support both 64KB or 128KB mapping so it's not clear what exact board they are using but none require SRAM so we use 64KB mapper by default."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 479,
+    "scanned_bytes": 8108114,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 509,
+    "scanned_bytes": 8177058,
+    "scan_truncated": false
+  },
+  "local_content_hash": "80e7694dc4ab243f3a80804892e0ac2cfcbc2f3244c8da16b0adc669028268a1",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

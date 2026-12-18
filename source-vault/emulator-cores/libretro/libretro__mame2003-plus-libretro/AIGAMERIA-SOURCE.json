@@ -1,0 +1,692 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-mame2003-plus-libretro",
+  "title": "MAME 2003-Plus libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "Arcade",
+    "MAME 0.78-era systems"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/mame2003-plus-libretro",
+  "repository_owner": "libretro",
+  "repository_name": "mame2003-plus-libretro",
+  "repository_full_name": "libretro/mame2003-plus-libretro",
+  "original_repository_input": "libretro/mame2003-plus-libretro",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "d2231edba07c03c502f131241aa6a7d5138767b2",
+  "upstream_commit_url": "https://github.com/libretro/mame2003-plus-libretro/commit/d2231edba07c03c502f131241aa6a7d5138767b2",
+  "upstream_version": "master@d2231edba07c",
+  "upstream_description": "Updated 2018 version of MAME (0.78) for libretro. with added game support plus many fixes and improvements",
+  "upstream_stars": 282,
+  "upstream_forks": 163,
+  "upstream_pushed_at": "2026-12-18T00:49:25Z",
+  "upstream_size_kb": 138911,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:53:51.850Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__mame2003-plus-libretro",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "9 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.md",
+      "src/lib/libchdr/LICENSE.txt",
+      "src/lib/libchdr/deps/lzma/LICENSE",
+      "src/lib/sljit/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "9 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Lightweight MAME-derived arcade core; practical alternative to importing the huge full MAME repository.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 3059,
+    "directory_count": 199,
+    "total_bytes": 97440247,
+    "source_file_count": 2987,
+    "source_bytes": 82573499,
+    "license_files": [
+      "LICENSE.md",
+      "src/lib/libchdr/LICENSE.txt",
+      "src/lib/libchdr/deps/lzma/LICENSE",
+      "src/lib/sljit/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "src/lib/libchdr/README.md",
+      "src/libretro-common/glsym/README.md",
+      "src/libretro-common/samples/core_options/README.md"
+    ],
+    "build_files": [
+      "Makefile",
+      "src/cpu/tms34010/makefile",
+      "src/libretro-common/audio/dsp_filters/Makefile",
+      "src/libretro-common/samples/compat/fnmatch/Makefile",
+      "src/libretro-common/samples/compat/snprintf/Makefile",
+      "src/libretro-common/samples/file/config_file/Makefile",
+      "src/libretro-common/samples/formats/png/Makefile",
+      "src/libretro-common/samples/formats/xml/Makefile",
+      "src/libretro-common/samples/net/Makefile",
+      "src/libretro-common/samples/streams/rzip/Makefile",
+      "tools/bin2c/Makefile",
+      "tools/datmagic/Makefile",
+      "tools/vfs_test/Makefile"
+    ],
+    "test_markers": [
+      "src/libretro-common/test/hash/test_hash.c",
+      "src/libretro-common/test/lists/test_linked_list.c",
+      "src/libretro-common/test/queues/test_generic_queue.c",
+      "src/libretro-common/test/string/test_stdstring.c",
+      "src/libretro-common/test/utils/test_utils.c"
+    ],
+    "example_markers": [
+      "src/libretro-common/samples/compat/fnmatch/Makefile",
+      "src/libretro-common/samples/compat/fnmatch/compat_fnmatch_test.c",
+      "src/libretro-common/samples/compat/snprintf/Makefile",
+      "src/libretro-common/samples/compat/snprintf/snprintf_test.c",
+      "src/libretro-common/samples/core_options/README.md",
+      "src/libretro-common/samples/core_options/example_categories/conversion_scripts/core_option_regex.py",
+      "src/libretro-common/samples/core_options/example_categories/conversion_scripts/v1_to_v2_converter.py",
+      "src/libretro-common/samples/core_options/example_categories/libretro_core_options.h",
+      "src/libretro-common/samples/core_options/example_categories/libretro_core_options_intl.h",
+      "src/libretro-common/samples/core_options/example_default/libretro_core_options.h"
+    ],
+    "docs_markers": [
+      ".github/CONTRIBUTING.md",
+      ".github/pull_request_template.md",
+      "CHANGELOG.md",
+      "LICENSE.md",
+      "README.md",
+      "docs/capcom-cps3.md",
+      "docs/cave-cv1000.md",
+      "docs/sega-model1.md",
+      "docs/sega-model2.md",
+      "src/lib/libchdr/README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/msvc-windows-h.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 20,
+      ".md": 12,
+      ".yml": 2,
+      ".old": 1,
+      ".common": 1,
+      ".split": 1,
+      ".mk": 2,
+      ".t": 2,
+      ".ini": 1,
+      ".dat": 3,
+      ".h": 748,
+      ".c": 2208,
+      ".txt": 10,
+      ".s": 8,
+      ".mak": 2,
+      ".inc": 2,
+      ".test": 1,
+      ".dsp": 18,
+      ".py": 5,
+      ".cpp": 2,
+      ".nasm": 6,
+      ".am": 2,
+      ".sh": 2
+    },
+    "top_level_entries": [
+      ".editorconfig",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      "CHANGELOG.md",
+      "CHANGELOG.old",
+      "LICENSE.md",
+      "Makefile",
+      "Makefile.common",
+      "Makefile.split",
+      "README.md",
+      "docs",
+      "jni",
+      "link.T",
+      "metadata",
+      "precompile",
+      "src",
+      "tools"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 9,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 37897769,
+    "removed_files_examples": [
+      {
+        "path": "metadata/mame2003-plus.xml",
+        "bytes": 23465173,
+        "reason": "file_over_20mb"
+      },
+      {
+        "path": "metadata/artwork/invaders.zip",
+        "bytes": 4324198,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "metadata/artwork/frogs.zip",
+        "bytes": 2832731,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "metadata/artwork/dotron.zip",
+        "bytes": 2010009,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "metadata/artwork/omegrace.zip",
+        "bytes": 1754523,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "metadata/artwork/solarq.zip",
+        "bytes": 1342645,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "metadata/artwork/warrior.zip",
+        "bytes": 1125335,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "metadata/artwork/blueshrk.zip",
+        "bytes": 925914,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "metadata/artwork/skydiver.zip",
+        "bytes": 117241,
+        "reason": "blocked_asset_extension:.zip"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 95,
+    "present_count": 21,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/libretro-common/formats/wav/rwav.c",
+            "line": 1069,
+            "pattern": "av_frame",
+            "excerpt": "int rwav_frame_extent(const rwav_t *wav, size_t frame, size_t frames,"
+          },
+          {
+            "path": "src/libretro-common/glsym/glsym_gl.c",
+            "line": 288,
+            "pattern": "readPixels",
+            "excerpt": "SYM(ReadPixels),"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/artwork.c",
+            "line": 999,
+            "pattern": "screenshot",
+            "excerpt": "artwork_override_screenshot_params - override"
+          },
+          {
+            "path": "src/artwork.h",
+            "line": 168,
+            "pattern": "screenshot",
+            "excerpt": "void artwork_override_screenshot_params(struct mame_bitmap **bitmap, struct rectangle *rect, UINT32 *rgb_components);"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/drivers/gottlieb.c",
+            "line": 157,
+            "pattern": "video_output",
+            "excerpt": "extern WRITE8_HANDLER( gottlieb_video_outputs_w );"
+          },
+          {
+            "path": "src/libretro-common/features/features_cpu.c",
+            "line": 1652,
+            "pattern": "ffmpeg",
+            "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/libretro-common/include/libretro.h",
+            "line": 136,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* @see retro_set_controller_port_device"
+          },
+          {
+            "path": "src/mame2003/mame2003.c",
+            "line": 801,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned in_port, unsigned device)"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/libretro-common/include/libretro.h",
+            "line": 213,
+            "pattern": "gamepad",
+            "excerpt": "* Cores that emulate gamepads should use \\c RETRO_DEVICE_JOYPAD or \\c RETRO_DEVICE_ANALOG,"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/cheat.c",
+            "line": 17,
+            "pattern": "keyboard",
+            "excerpt": "*\t\t  direct keyboard input"
+          },
+          {
+            "path": "src/controls.c",
+            "line": 2671,
+            "pattern": "keyboard",
+            "excerpt": "\"This game uses a musical 'keyboard' and Turntable. The keyboard is actually 5 trivia buttons rotated 90 degrees, arranged like a section of a piano.    This game has a 6th button next to the start buttons on the control"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/cpu/m68000/m68k.h",
+            "line": 160,
+            "pattern": "read_memory",
+            "excerpt": "unsigned int  m68k_read_memory_8(unsigned int address);"
+          },
+          {
+            "path": "src/cpu/m68000/m68kcpu.h",
+            "line": 1063,
+            "pattern": "read_memory",
+            "excerpt": "return m68k_read_memory_8(ADDRESS_68K(address));"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/includes/neogeo.h",
+            "line": 15,
+            "pattern": "savestate",
+            "excerpt": "void neogeo_register_main_savestate(void);"
+          },
+          {
+            "path": "src/lib/libchdr/deps/lzma/LzmaEnc.c",
+            "line": 295,
+            "pattern": "savestate",
+            "excerpt": "} CSaveState;"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/cpu/h83002/h83002.c",
+            "line": 717,
+            "pattern": "statesave",
+            "excerpt": "static void h8_onstatesave(void)"
+          },
+          {
+            "path": "src/cpu/m37710/m37710.c",
+            "line": 1079,
+            "pattern": "save_state",
+            "excerpt": "static void m37710_save_state(void)"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/driver.c",
+            "line": 2295,
+            "pattern": "movie",
+            "excerpt": "/*  6/1995 Street Fighter - the Movie - see below among \"Incredible Technologies\" games */"
+          },
+          {
+            "path": "src/drivers/8080bw_drivers.c",
+            "line": 2605,
+            "pattern": "replay",
+            "excerpt": "PORT_DIPNAME( 0x60, 0x20, \"Replay\" )"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 6,
+            "pattern": "debugger",
+            "excerpt": "DEBUGGER      ?= 0"
+          },
+          {
+            "path": "src/cpu/adsp2100/adsp2100.c",
+            "line": 1783,
+            "pattern": "debugger",
+            "excerpt": "**\tDEBUGGER DEFINITIONS"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 843,
+            "pattern": "netplay",
+            "excerpt": "# (netplay between them, save states and RunAhead)"
+          },
+          {
+            "path": "src/controls.c",
+            "line": 8,
+            "pattern": "multiplayer",
+            "excerpt": "/* By default we assume that multiplayer games use the same button names for the different"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 541,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Emscripten"
+          },
+          {
+            "path": "src/libretro-common/encodings/encoding_crc32.c",
+            "line": 97,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* every Clang build, which is every Apple, Android NDK, Emscripten and"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 340,
+            "pattern": "android",
+            "excerpt": "# Android ARM-v7"
+          },
+          {
+            "path": "jni/Android.mk",
+            "line": 11,
+            "pattern": "android",
+            "excerpt": "COREFLAGS := $(DEFS) $(COREDEFINES) $(CPUDEFS) $(SOUNDDEFS) $(ASMDEFS) $(DBGDEFS) -ffast-math -funroll-loops -DANDROID -DHAVE_ZLIB -DHAVE_COMPRESSION $(INCFLAGS)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 773,
+            "pattern": "_WIN32",
+            "excerpt": "CFLAGS += -D__WIN32__"
+          },
+          {
+            "path": "src/cpu/i960/i960.c",
+            "line": 320,
+            "pattern": "MSVC",
+            "excerpt": "otherwise (MSVC before 2013, strict C89 builds)."
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 412,
+            "pattern": "__linux__",
+            "excerpt": "DEFINES := -DSWITCH=1 -U__linux__ -U__linux -DRARCH_INTERNAL -DHAVE_LIBNX"
+          },
+          {
+            "path": "src/cpu/adsp2100/2100dasm.c",
+            "line": 334,
+            "pattern": "X11",
+            "excerpt": "case 0x11:"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 110,
+            "pattern": "macOS",
+            "excerpt": "# MacOS X"
+          },
+          {
+            "path": "src/driver_split.c",
+            "line": 869,
+            "pattern": "darwin",
+            "excerpt": "DRIVER( darwin )\t/* (c) 1986 Data East Corporation (Japan) */"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 141,
+            "pattern": "Xcode",
+            "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
+          },
+          {
+            "path": "src/bootstrap.h",
+            "line": 94,
+            "pattern": "ios",
+            "excerpt": "extern const struct bin2cFILE viostorm_bootstrap;"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 262,
+            "pattern": "plugin",
+            "excerpt": "-flto=4 -fwhole-program -fuse-linker-plugin \\"
+          },
+          {
+            "path": "src/drivers/eolith.c",
+            "line": 1005,
+            "pattern": "plugin",
+            "excerpt": "/* Gradiation Gift Ver 2.0   99. 6.15 plugin sound board */"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/lib/libchdr/deps/lzma/Compiler.h",
+            "line": 10,
+            "pattern": "no_window",
+            "excerpt": "#define RPC_NO_WINDOWS_H"
+          },
+          {
+            "path": "src/libretro-common/encodings/encoding_utf.c",
+            "line": 985,
+            "pattern": "headless",
+            "excerpt": "* (headless machines, containers, any process that never calls"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 888,
+            "pattern": "bot",
+            "excerpt": "# buildbot's MSVC lanes are 2005 and 2010: nothing would use the threads)"
+          },
+          {
+            "path": "src/artwork.c",
+            "line": 52,
+            "pattern": "bot",
+            "excerpt": "position   = [left],[top],[right],[bottom]"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 2987,
+    "scanned_bytes": 66848442,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1380,
+    "scanned_bytes": 41949827,
+    "scan_truncated": true
+  },
+  "local_content_hash": "48d2697f58c6cf37658c1ef74173fe33039d8c213d4d0b6f3847ac5c547d5a07",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -1,0 +1,633 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-snes9x",
+  "title": "Snes9x libretro core",
+  "category": "emulator-cores",
+  "subcategory": "libretro",
+  "kind": "libretro_core",
+  "platforms": [
+    "SNES",
+    "Super Famicom"
+  ],
+  "execution_targets": [
+    "libretro",
+    "RetroArch",
+    "EmulatorJS",
+    "WebRetro"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/snes9x",
+  "repository_owner": "libretro",
+  "repository_name": "snes9x",
+  "repository_full_name": "libretro/snes9x",
+  "original_repository_input": "libretro/snes9x",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "af870e0e46e02c64818d02db221040cc06d4aafc",
+  "upstream_commit_url": "https://github.com/libretro/snes9x/commit/af870e0e46e02c64818d02db221040cc06d4aafc",
+  "upstream_version": "master@af870e0e46e0",
+  "upstream_description": "Snes9x - Portable Super Nintendo Entertainment System (TM) emulator",
+  "upstream_stars": 62,
+  "upstream_forks": 80,
+  "upstream_pushed_at": "2026-12-13T20:34:49Z",
+  "upstream_size_kb": 20964,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:48:53.892Z",
+  "local_directory": "source-vault/emulator-cores/libretro/libretro__snes9x",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Snes9x libretro core.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 196,
+    "directory_count": 32,
+    "total_bytes": 4829359,
+    "source_file_count": 181,
+    "source_bytes": 4724746,
+    "license_files": [
+      "LICENSE"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [
+      "libretro/Makefile",
+      "tests/Makefile"
+    ],
+    "test_markers": [
+      "tests/.gitignore",
+      "tests/Makefile",
+      "tests/dsp1_test.c",
+      "tests/dsp4_test.c",
+      "tests/overclock_test.c"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "AGENTS.md",
+      "README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/tests.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 3,
+      "(no extension)": 7,
+      ".h": 99,
+      ".md": 2,
+      ".cpp": 37,
+      ".hpp": 4,
+      ".c": 37,
+      ".txt": 1,
+      ".common": 1,
+      ".mk": 2,
+      ".inc": 1,
+      ".def": 1,
+      ".t": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      "65c816.h",
+      "AGENTS.md",
+      "LICENSE",
+      "README.md",
+      "appveyor.yml",
+      "apu",
+      "bml.cpp",
+      "bml.h",
+      "bsflash.c",
+      "bsflash.h",
+      "bsx.c",
+      "bsx.h",
+      "bytestream.h",
+      "c4.h",
+      "c4emu.c",
+      "cheats.h",
+      "cheats2.cpp",
+      "clip.cpp",
+      "controls.cpp",
+      "controls.h",
+      "cpu.cpp",
+      "cpuaddr.h",
+      "cpuexec.cpp",
+      "cpuexec.h",
+      "cpumacro.h",
+      "cpuops.cpp",
+      "cpuops.h",
+      "crosshairs.cpp",
+      "crosshairs.h",
+      "debug.h",
+      "display.h",
+      "dma.cpp",
+      "dma.h",
+      "dsp.c",
+      "dsp.h",
+      "filter",
+      "font.h",
+      "fscompat.cpp",
+      "fscompat.h",
+      "fxemu.c",
+      "fxemu.h",
+      "fxinst.h",
+      "getset.h",
+      "gfx.cpp",
+      "gfx.h",
+      "globals.cpp",
+      "language.h",
+      "libretro",
+      "loadzip.cpp",
+      "memmap.cpp",
+      "memmap.h",
+      "messages.h",
+      "missing.h",
+      "msu1.c",
+      "msu1.h",
+      "obc1.c",
+      "obc1.h",
+      "pixform.h",
+      "port.h",
+      "ppu.cpp",
+      "ppu.h",
+      "s9xbridge.h",
+      "sa1.cpp",
+      "sa1.h",
+      "sa1cpu.cpp",
+      "sa1hw.c",
+      "sa1hw.h",
+      "sdd1.c",
+      "sdd1.h",
+      "seta.c",
+      "seta.h",
+      "sha256.cpp",
+      "sha256.h",
+      "snapshot.cpp",
+      "snapshot.h",
+      "snes9x.h",
+      "spc7110.c",
+      "spc7110.h",
+      "spc7110dec.h",
+      "spc7110emu.h",
+      "srtc.c",
+      "srtc.h",
+      "tests",
+      "tile.c",
+      "tile.h",
+      "zipfile.c",
+      "zipfile.h"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 86,
+    "present_count": 19,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "fscompat.h",
+            "line": 20,
+            "pattern": "screenshot",
+            "excerpt": "SCREENSHOT_DIR,"
+          },
+          {
+            "path": "libretro/libretro-common/encodings/encoding_deflate.c",
+            "line": 2524,
+            "pattern": "screenshot",
+            "excerpt": "* screenshots hold is nearly every position.  The fourth byte read"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/libretro-common/features/features_cpu.c",
+            "line": 1424,
+            "pattern": "ffmpeg",
+            "excerpt": "/* SSE also implies MMXEXT (according to FFmpeg source). */"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/libretro.cpp",
+            "line": 1191,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
+          },
+          {
+            "path": "libretro/libretro.h",
+            "line": 136,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* @see retro_set_controller_port_device"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/libretro.h",
+            "line": 213,
+            "pattern": "gamepad",
+            "excerpt": "* Cores that emulate gamepads should use \\c RETRO_DEVICE_JOYPAD or \\c RETRO_DEVICE_ANALOG,"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "controls.cpp",
+            "line": 35,
+            "pattern": "mouse",
+            "excerpt": "#define MOUSE0\t\t\t\t\t8"
+          },
+          {
+            "path": "controls.h",
+            "line": 11,
+            "pattern": "mouse",
+            "excerpt": "#define S9xButtonMouse\t\t\t2"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/apu.cpp",
+            "line": 240,
+            "pattern": "savestate",
+            "excerpt": "void S9xAPUSaveState(uint8 *block)"
+          },
+          {
+            "path": "apu/apu.h",
+            "line": 28,
+            "pattern": "savestate",
+            "excerpt": "void S9xAPUSaveState (uint8 *);"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/apu.cpp",
+            "line": 244,
+            "pattern": "save_state",
+            "excerpt": "SNES::smp.save_state(&ptr);"
+          },
+          {
+            "path": "apu/apu.h",
+            "line": 14,
+            "pattern": "save_state",
+            "excerpt": "#define SPC_SAVE_STATE_BLOCK_SIZE (1024 * 65)"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cheats2.cpp",
+            "line": 349,
+            "pattern": "replay",
+            "excerpt": "bool S9xProActionReplayToRaw(const std::string &code, uint32 &address, uint8 &byte)"
+          },
+          {
+            "path": "libretro/libretro.cpp",
+            "line": 2297,
+            "pattern": "replay",
+            "excerpt": "Preemptive Frames replays frames with audio suspended and"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/bapu/dsp/blargg_config.h",
+            "line": 8,
+            "pattern": "debugger",
+            "excerpt": "#if !defined(DEBUGGER) && !defined(_DEBUG)"
+          },
+          {
+            "path": "apu/bapu/smp/core.cpp",
+            "line": 61,
+            "pattern": "debugger",
+            "excerpt": "#ifdef DEBUGGER"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "controls.cpp",
+            "line": 403,
+            "pattern": "multiplayer",
+            "excerpt": "if (!Settings.MultiPlayer5Master)"
+          },
+          {
+            "path": "fxemu.c",
+            "line": 4636,
+            "pattern": "netplay",
+            "excerpt": "* platforms for deterministic emulation (netplay/savestates/runahead).  The"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/Makefile",
+            "line": 362,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Emscripten"
+          },
+          {
+            "path": "libretro/libretro-common/encodings/encoding_crc32.c",
+            "line": 84,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "* every Clang build, which is every Apple, Android NDK, Emscripten and"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/jni/Android.mk",
+            "line": 7,
+            "pattern": "android",
+            "excerpt": "COREFLAGS := -DANDROID -D__LIBRETRO__ -DSKIP_STDIO_REDEFINES $(INCFLAGS)"
+          },
+          {
+            "path": "libretro/libretro-common/encodings/encoding_crc32.c",
+            "line": 60,
+            "pattern": "android",
+            "excerpt": "* branch Android, Linux ARM, iOS and tvOS would take the table path"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/bapu/dsp/blargg_common.h",
+            "line": 89,
+            "pattern": "MSVC",
+            "excerpt": "// MSVC6 (_MSC_VER < 1300) fails for use of __LINE__ when /Zl is specified"
+          },
+          {
+            "path": "c4.h",
+            "line": 135,
+            "pattern": "WIN32",
+            "excerpt": "Win32 GUI code"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/bapu/smp/core/oppseudo_pc.cpp",
+            "line": 342,
+            "pattern": "X11",
+            "excerpt": "case 0x11: {"
+          },
+          {
+            "path": "apu/bapu/smp/debugger/disassembler.cpp",
+            "line": 46,
+            "pattern": "X11",
+            "excerpt": "case 0x11: sprintf(t, \"tcall 1\");                                    break;"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/Makefile",
+            "line": 121,
+            "pattern": "macOS",
+            "excerpt": "MINVERSION = -mmacosx-version-min=10.1"
+          },
+          {
+            "path": "libretro/libretro-common/compat/compat_strl.c",
+            "line": 30,
+            "pattern": "__APPLE__",
+            "excerpt": "#if !(defined(__MACH__) && defined(__APPLE__))"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/apu.cpp",
+            "line": 97,
+            "pattern": "ios",
+            "excerpt": "uint32 S9xGetAudioSampleRate(void)"
+          },
+          {
+            "path": "apu/apu.h",
+            "line": 39,
+            "pattern": "ios",
+            "excerpt": "uint32 S9xGetAudioSampleRate (void);"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/libretro-common/include/vfs/vfs.h",
+            "line": 261,
+            "pattern": "plugin",
+            "excerpt": "void *iokit_plugin;   /* IOCFPlugInInterface ** */"
+          },
+          {
+            "path": "tests/dsp1_test.c",
+            "line": 111,
+            "pattern": "LoadLibrary",
+            "excerpt": "void *lib = (void*)LoadLibraryA(path);"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/libretro-common/encodings/encoding_utf.c",
+            "line": 850,
+            "pattern": "headless",
+            "excerpt": "* (headless machines, containers, any process that never calls"
+          },
+          {
+            "path": "spc7110.c",
+            "line": 342,
+            "pattern": "headless",
+            "excerpt": "* headless, heavy load) and jumps on savestate load -- which is exactly"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/bapu/dsp/SPC_DSP.cpp",
+            "line": 1041,
+            "pattern": "bot",
+            "excerpt": "// (save sample for next clock so we can output both together)"
+          },
+          {
+            "path": "apu/resampler.h",
+            "line": 174,
+            "pattern": "bot",
+            "excerpt": "assert((num_samples & 1) == 0); // resampler always processes both stereo samples"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 181,
+    "scanned_bytes": 3280579,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 185,
+    "scanned_bytes": 3123359,
+    "scan_truncated": false
+  },
+  "local_content_hash": "0e864600fa843b3c792e90974b88ce7fd58577205e71c2b2092b82d4fc4e357f",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}
