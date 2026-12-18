@@ -1,0 +1,14 @@
+$ gcc -O2 -Wall -Wextra -std=c11 -o /home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/.build/libretro-host /home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/native/libretro-host.c -ldl
+cwd: .
+timeout_ms: 120000
+
+/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/native/libretro-host.c: In function ‘print_capabilities_object’:
+/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/native/libretro-host.c:388:12: warning: too many arguments for format [-Wformat-extra-args]
+  388 |     printf(",\"video_format\":", stdout);
+      |            ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/native/libretro-host.c: At top level:
+/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/native/libretro-host.c:113:13: warning: ‘g_rom_path’ defined but not used [-Wunused-variable]
+  113 | static char g_rom_path[MAX_PATH_LEN] = "";
+      |             ^~~~~~~~~~
+
+[exit] code=0 signal=none timed_out=false

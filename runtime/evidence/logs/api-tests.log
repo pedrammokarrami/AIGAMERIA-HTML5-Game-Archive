@@ -1,0 +1,26 @@
+$ /opt/hostedtoolcache/node/22.23.5/x64/bin/node --test runtime/test/api.test.mjs
+cwd: .
+timeout_ms: 360000
+
+TAP version 13
+# [runtime-api] e237ed77-10b2-463e-a682-5ff131bdf07d INVALID_ENVIRONMENT_OS: environment.os is not a supported detection value.
+# [runtime-api] f426a18f-0f83-4df3-9a8a-c8afa8f7909f UNKNOWN_FIELD: Unknown field "unexpected" in launch request.
+# [runtime-api] 108104ba-54f4-415b-ba9b-16e8cf47a7c7 UNSAFE_PATH: game_file contains an unsafe or unsupported path segment.
+# [runtime-api] 06d32fe4-28e1-47b5-a1b4-6d1b0f3b1d11 UNSAFE_PATH: game_file contains an unsafe or unsupported path segment.
+# Subtest: runtime API enforces auth, resolves, installs, launches and controls a real FCEUmm session with audit logs
+ok 1 - runtime API enforces auth, resolves, installs, launches and controls a real FCEUmm session with audit logs
+  ---
+  duration_ms: 199.087173
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 273.317515
+
+[exit] code=0 signal=none timed_out=false
