@@ -1,0 +1,58 @@
+--- a/net/minecraft/world/level/material/LavaFluid.java
++++ b/net/minecraft/world/level/material/LavaFluid.java
+@@ -78,7 +_,7 @@
+                     BlockState blockState = level.getBlockState(testPos);
+                     if (blockState.isAir()) {
+                         if (this.hasFlammableNeighbours(level, testPos)) {
+-                            level.setBlockAndUpdate(testPos, BaseFireBlock.getState(level, testPos));
++                            level.setBlockAndUpdate(testPos, net.minecraftforge.event.ForgeEventFactory.fireFluidPlaceBlockEvent(level, testPos, pos, Blocks.FIRE.defaultBlockState()));
+                             return;
+                         }
+                     } else if (blockState.is(BlockTags.BLOCKS_LAVA_FIRE_SPREAD)) {
+@@ -92,8 +_,8 @@
+                         return;
+                     }
+ 
+-                    if (level.isEmptyBlock(testPos.above()) && this.isFlammable(level, testPos)) {
+-                        level.setBlockAndUpdate(testPos.above(), BaseFireBlock.getState(level, testPos));
++                    if (level.isEmptyBlock(testPos.above()) && this.isFlammable(level, testPos, Direction.UP)) {
++                        level.setBlockAndUpdate(testPos.above(), net.minecraftforge.event.ForgeEventFactory.fireFluidPlaceBlockEvent(level, testPos.above(), pos, Blocks.FIRE.defaultBlockState()));
+                     }
+                 }
+             }
+@@ -114,7 +_,7 @@
+ 
+     private boolean hasFlammableNeighbours(final LevelReader level, final BlockPos pos) {
+         for (Direction direction : Direction.values()) {
+-            if (this.isFlammable(level, pos.relative(direction))) {
++            if (this.isFlammable(level, pos.relative(direction), direction.getOpposite())) {
+                 return true;
+             }
+         }
+@@ -122,10 +_,17 @@
+         return false;
+     }
+ 
++    /** @deprecated Forge: use {@link LavaFluid#isFlammable(LevelReader,BlockPos,Direction)} instead */
+     private boolean isFlammable(final LevelReader level, final BlockPos pos) {
+         return level.isInsideBuildHeight(pos.getY()) && !level.hasChunkAt(pos) ? false : level.getBlockState(pos).ignitedByLava();
+     }
+ 
++    private boolean isFlammable(final LevelReader level, final BlockPos pos, Direction face) {
++        return level.isInsideBuildHeight(pos.getY()) && !level.hasChunkAt(pos)
++            ? false
++            : level.getBlockState(pos).ignitedByLava() && level.getBlockState(pos).isFlammable(level, pos, face);
++     }
++
+     @Override
+     protected void beforeDestroyingBlock(final LevelAccessor level, final BlockPos pos, final BlockState state) {
+         this.fizz(level, pos);
+@@ -186,7 +_,7 @@
+             FluidState fluidState = level.getFluidState(pos);
+             if (fluidState.is(FluidTags.WATER)) {
+                 if (state.getBlock() instanceof LiquidBlock) {
+-                    level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
++                    level.setBlockAndUpdate(pos, net.minecraftforge.event.ForgeEventFactory.fireFluidPlaceBlockEvent(level, pos, pos, Blocks.STONE.defaultBlockState()));
+                 }
+ 
+                 this.fizz(level, pos);

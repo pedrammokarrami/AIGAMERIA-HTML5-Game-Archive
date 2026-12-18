@@ -1,0 +1,138 @@
+--- a/net/minecraft/client/renderer/extract/LevelExtractor.java
++++ b/net/minecraft/client/renderer/extract/LevelExtractor.java
+@@ -87,6 +_,7 @@
+ @OnlyIn(Dist.CLIENT)
+ public class LevelExtractor implements ResourceManagerReloadListener {
+     private static final float CHUNK_VISIBILITY_THRESHOLD = 0.3F;
++    private static final net.minecraft.util.RandomSource BREAKING_RANDOM = net.minecraft.util.RandomSource.create(); // Forge: Used to collect the parts for the block breaking animation
+     private final Minecraft minecraft;
+     private final LevelRenderer levelRenderer;
+     private @Nullable ClientLevel level;
+@@ -192,7 +_,7 @@
+         profiler.popPush("entities");
+         this.extractVisibleEntities(camera, cullFrustum, deltaTracker, this.levelRenderState);
+         profiler.popPush("blockEntities");
+-        this.extractVisibleBlockEntities(camera, worldPartialTicks, this.levelRenderState);
++        this.extractVisibleBlockEntities(camera, worldPartialTicks, this.levelRenderState, cullFrustum);
+         profiler.popPush("blockOutline");
+         this.extractBlockOutline(camera, this.levelRenderState);
+         profiler.popPush("blockBreaking");
+@@ -315,7 +_,7 @@
+         return this.levelRenderer.entityRenderDispatcher().extractEntity(entity, partialTickTime);
+     }
+ 
+-    private void extractVisibleBlockEntities(final Camera camera, final float deltaPartialTick, final LevelRenderState levelRenderState) {
++    private void extractVisibleBlockEntities(final Camera camera, final float deltaPartialTick, final LevelRenderState levelRenderState, final Frustum frustum) {
+         Vec3 cameraPos = camera.position();
+         double camX = cameraPos.x();
+         double camY = cameraPos.y();
+@@ -327,6 +_,7 @@
+             List<BlockEntity> renderableBlockEntities = section.getSectionMesh().getRenderableBlockEntities();
+             if (!renderableBlockEntities.isEmpty() && !(section.getVisibility(Util.getMillis(), chunkFadeDuration) < 0.3F)) {
+                 for (BlockEntity blockEntity : renderableBlockEntities) {
++                    if (!frustum.isVisible(blockEntity.getRenderBoundingBox())) continue;
+                     BlockPos blockPos = blockEntity.getBlockPos();
+                     SortedSet<BlockDestructionProgress> progresses = this.level.destructionProgress().get(blockPos.asLong());
+                     ModelFeatureRenderer.CrumblingOverlay breakProgress;
+@@ -356,6 +_,7 @@
+             if (blockEntity.isRemoved()) {
+                 iterator.remove();
+             } else {
++                if (!frustum.isVisible(blockEntity.getRenderBoundingBox())) continue;
+                 BlockEntityRenderState state = this.levelRenderer
+                     .blockEntityRenderDispatcher()
+                     .tryExtractRenderState(blockEntity, deltaPartialTick, null, true);
+@@ -373,13 +_,21 @@
+         double camZ = cameraPos.z();
+         levelRenderState.blockBreakingRenderStates.clear();
+ 
++        var blockStateModels = this.minecraft.getModelManager().getBlockStateModelSet();
++
+         for (Entry<SortedSet<BlockDestructionProgress>> entry : this.level.destructionProgress().long2ObjectEntrySet()) {
+             BlockPos pos = BlockPos.of(entry.getLongKey());
+             if (!(pos.distToCenterSqr(camX, camY, camZ) > 1024.0)) {
+                 SortedSet<BlockDestructionProgress> progresses = entry.getValue();
+                 if (progresses != null && !progresses.isEmpty()) {
+                     int progress = progresses.last().getProgress();
+-                    levelRenderState.blockBreakingRenderStates.add(new BlockBreakingRenderState(pos, this.level.getBlockState(pos), progress));
++                    // Forge: Part collection is moved from `LevelRenderer#submitBlockDestroyAnimation` to extraction stage to provide level context to the model
++                    BlockState state = this.level.getBlockState(pos);
++                    BlockStateModel model = blockStateModels.get(state);
++                    List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> parts = new java.util.ArrayList<>();
++                    BREAKING_RANDOM.setSeed(state.getSeed(pos));
++                    model.collectParts(this.level, pos, state, BREAKING_RANDOM, parts);
++                    levelRenderState.blockBreakingRenderStates.add(new BlockBreakingRenderState(pos, state, progress, parts));
+                 }
+             }
+         }
+@@ -387,6 +_,12 @@
+ 
+     private void extractBlockOutline(final Camera camera, final LevelRenderState levelRenderState) {
+         levelRenderState.blockOutlineRenderState = null;
++        var custom = net.minecraftforge.client.ForgeHooksClient.onExtractBlockOutline(this, camera, levelRenderState, this.minecraft.hitResult);
++        if (custom != null) {
++            levelRenderState.blockOutlineRenderState = new BlockOutlineRenderState(BlockPos.ZERO, false, false, net.minecraft.world.phys.shapes.Shapes.empty(), null, null, null, custom);
++            return;
++        }
++
+         if (this.minecraft.hitResult instanceof BlockHitResult blockHitResult) {
+             if (blockHitResult.getType() != HitResult.Type.MISS) {
+                 BlockPos pos = blockHitResult.getBlockPos();
+@@ -455,24 +_,32 @@
+                 }
+ 
+                 if (!(camera.entity() instanceof LivingEntity livingEntity && livingEntity.isSleeping())) {
+-                    BlockState viewBlockingState = getViewBlockingState(player, camera.getCullFrustum());
++                    var overlay = getOverlayBlock(player, camera.getCullFrustum());
++                    BlockState viewBlockingState = overlay == null ? null : overlay.state();
+                     if (viewBlockingState != null) {
+                         TextureAtlasSprite sprite = this.minecraft.getModelManager().getBlockStateModelSet().getParticleMaterial(viewBlockingState).sprite();
+                         state.blockOverlay = new PlayerRenderState.BlockOverlay(
+                             sprite.atlasLocation(), sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1()
+                         );
++                        state.customBlockOverlay = net.minecraftforge.client.ForgeHooksClient.renderBlockOverlay(player, overlay.state(), overlay.pos());
+                     }
+ 
+                     if (this.minecraft.options.getCameraType().isFirstPerson()) {
+                         state.isEyeInWater = player.isEyeInFluid(FluidTags.WATER);
+                         state.isOnFire = player.isOnFire();
+-                        if (state.isEyeInWater) {
++                        if (state.isEyeInWater || !player.getEyeInFluidType().isAir()) {
+                             BlockPos eyePos = BlockPos.containing(player.getEyePosition());
+                             float brightness = Lightmap.getBrightness(player.level().dimensionType(), player.level().getMaxLocalRawBrightness(eyePos));
+                             state.waterOverlay = new PlayerRenderState.WaterOverlay(
+                                 ARGB.colorFromFloat(0.1F, brightness, brightness, brightness), -player.getYRot() / 64.0F, player.getXRot() / 64.0F
+                             );
++                            if (state.isEyeInWater)
++                                state.customFluidOverlay = net.minecraftforge.client.ForgeHooksClient.renderWaterOverlay(player, state);
++                            else
++                                state.customFluidOverlay = net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions.of(player.getEyeInFluidType()).renderOverlay(this.minecraft, state);
+                         }
++                        if (state.isOnFire)
++                            state.customFireOverlay = net.minecraftforge.client.ForgeHooksClient.renderFireOverlay(player);
+                     }
+                 }
+             } else {
+@@ -486,11 +_,20 @@
+             return null;
+         }
+ 
++        var ret = getOverlayBlock(player, frustum);
++        return ret == null ? null : ret.state();
++    }
++
++    private record OverlayInfo(BlockState state, BlockPos pos) {}
++    private static @Nullable OverlayInfo getOverlayBlock(final LocalPlayer player, final Frustum frustum) {
++        if (player.noPhysics) // Spectator mode gets no overlays
++            return null;
++
+         AABB nearPlaneBB = frustum.getNearPlaneBounds().move(frustum.getCamX(), frustum.getCamY(), frustum.getCamZ());
+-        MutableObject<BlockState> outState = new MutableObject<>();
++        MutableObject<OverlayInfo> outState = new MutableObject<>();
+         player.level().findBlocksIn(nearPlaneBB).filterState(state -> state.getRenderShape() != RenderShape.INVISIBLE).forEachUntil((pos, state) -> {
+             if (state.isViewBlocking(player.level(), pos, nearPlaneBB)) {
+-                outState.setValue(state);
++                outState.setValue(new OverlayInfo(state, pos.immutable()));
+                 return Continuation.ABORT;
+             } else {
+                 return Continuation.CONTINUE;

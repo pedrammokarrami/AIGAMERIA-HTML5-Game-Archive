@@ -1,0 +1,58 @@
+/*  LOOT
+
+    A modding utility for Starfield and some Elder Scrolls and Fallout games.
+
+    Copyright (C) 2013-2026 Oliver Hamlet
+
+    This file is part of LOOT.
+
+    LOOT is free software: you can redistribute
+    it and/or modify it under the terms of the GNU General Public License
+    as published by the Free Software Foundation, either version 3 of
+    the License, or (at your option) any later version.
+
+    LOOT is distributed in the hope that it will
+    be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with LOOT.  If not, see
+    <https://www.gnu.org/licenses/>.
+    */
+#ifndef LOOT_GUI_HELPERS
+#define LOOT_GUI_HELPERS
+
+#include <filesystem>
+#include <optional>
+#include <vector>
+
+namespace loot {
+#ifdef _WIN32
+std::wstring toWinWide(std::string_view str);
+
+std::string fromWinWide(std::wstring_view wstr);
+#endif
+
+std::vector<std::string> getPreferredUILanguages();
+
+std::vector<std::filesystem::path> getDriveRootPaths();
+
+std::optional<std::filesystem::path> findXboxGamingRootPath(
+    const std::filesystem::path& driveRootPath);
+
+// Compare strings as if they're filenames, respecting filesystem case
+// insensitivity on Windows. Returns -1 if lhs < rhs, 0 if lhs == rhs, and 1 if
+// lhs > rhs. The comparison may give different results on Linux, but is still
+// locale-invariant.
+int compareFilenames(std::string_view lhs, std::string_view rhs);
+
+std::filesystem::path getExecutableDirectory();
+
+std::filesystem::path getUserProfilePath();
+
+std::filesystem::path getLocalAppDataPath();
+
+std::string crcToString(uint32_t crc);
+}
+#endif

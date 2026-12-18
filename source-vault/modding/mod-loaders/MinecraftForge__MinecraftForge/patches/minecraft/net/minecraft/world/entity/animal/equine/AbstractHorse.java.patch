@@ -1,0 +1,78 @@
+--- a/net/minecraft/world/entity/animal/equine/AbstractHorse.java
++++ b/net/minecraft/world/entity/animal/equine/AbstractHorse.java
+@@ -145,6 +_,7 @@
+         }
+ 
+         this.addBehaviourGoals();
++        this.itemHandler = net.minecraftforge.common.util.LazyOptional.of(() -> new net.minecraftforge.items.wrapper.InvWrapper(this.inventory));
+     }
+ 
+     protected void addBehaviourGoals() {
+@@ -280,17 +_,20 @@
+ 
+     @Override
+     public boolean causeFallDamage(final double fallDistance, final float damageModifier, final DamageSource damageSource) {
+-        if (fallDistance > 1.0) {
++        var event = net.minecraftforge.event.ForgeEventFactory.onLivingFall(this, fallDistance, damageModifier);
++        if (event == null) return false;
++
++        if (event.getDistance() > 1.0) {
+             this.playSound(this.isBaby() ? SoundEvents.HORSE_LAND_BABY : SoundEvents.HORSE_LAND, 0.4F, 1.0F);
+         }
+ 
+-        int dmg = this.calculateFallDamage(fallDistance, damageModifier);
++        int dmg = this.calculateFallDamage(event.getDistance(), event.getDamageMultiplier());
+         if (dmg <= 0) {
+             return false;
+         }
+ 
+         this.hurt(damageSource, dmg);
+-        this.propagateFallToPassengers(fallDistance, damageModifier, damageSource);
++        this.propagateFallToPassengers(event.getDistance(), event.getDamageMultiplier(), damageSource);
+         this.playBlockFallSound();
+         return true;
+     }
+@@ -346,7 +_,7 @@
+         if (!blockState.liquid()) {
+             BlockState aboveState = this.level().getBlockState(pos.above());
+             BlockState stepSoundBlockState = aboveState.is(Blocks.SNOW) ? aboveState : blockState;
+-            Optional<Holder<BlockSoundSet>> blockSoundSetHolder = stepSoundBlockState.getSoundsAsHolder(this.level());
++            Optional<Holder<BlockSoundSet>> blockSoundSetHolder = stepSoundBlockState.getSoundsAsHolder(this.level(), pos, this);
+             BlockSoundSet blockSoundSet = blockSoundSetHolder.map(Holder::value).orElse(BlockSoundSet.EMPTY);
+             if (this.isVehicle() && this.canGallop) {
+                 this.gallopSoundCounter++;
+@@ -769,6 +_,7 @@
+             float cos = Mth.cos(this.getYRot() * (float) (Math.PI / 180.0));
+             this.addDeltaMovement(-0.4F * sin * amount, 0.0, 0.4F * cos * amount);
+         }
++        net.minecraftforge.common.ForgeHooks.onLivingJump(this);
+     }
+ 
+     protected void playJumpSound() {
+@@ -1019,6 +_,26 @@
+ 
+     public boolean hasInventoryChanged(final Container oldInventory) {
+         return this.inventory != oldInventory;
++    }
++
++    private net.minecraftforge.common.util.LazyOptional<?> itemHandler = null;
++
++    @Override
++    public <T> net.minecraftforge.common.util.LazyOptional<T> getCapability(net.minecraftforge.common.capabilities.Capability<T> capability, net.minecraft.core.@Nullable Direction facing) {
++        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER && itemHandler != null && this.isAlive()) {
++            return itemHandler.cast();
++        }
++        return super.getCapability(capability, facing);
++    }
++
++    @Override
++    public void invalidateCaps() {
++        super.invalidateCaps();
++        if (itemHandler != null) {
++           var oldHandler = itemHandler;
++           itemHandler = null;
++           oldHandler.invalidate();
++        }
+     }
+ 
+     public int getAmbientStandInterval() {

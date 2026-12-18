@@ -1,0 +1,204 @@
+app-id: io.github.loot.loot
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+command: LOOT
+finish-args:
+  - --device=dri
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  # Steam package data.
+  - --filesystem=xdg-data/Steam:ro
+  # Steam package default library paths.
+  - --filesystem=xdg-data/Steam/steamapps/common
+  - --filesystem=xdg-data/Steam/steamapps/compatdata
+  - --filesystem=~/.steam/steam/steamapps/common
+  # Steam Flatpak data.
+  - --filesystem=~/.var/app/com.valvesoftware.Steam/.local/share/Steam:ro
+  # Steam Flatpak default library paths.
+  - --filesystem=~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common
+  - --filesystem=~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/compatdata
+  # Steam Deck SD card mount point parent path.
+  - --filesystem=/run/media
+  # Heroic Games Launcher package config.
+  - --filesystem=xdg-config/heroic:ro
+  # Heroic Games Launcher Flatpak config.
+  - --filesystem=~/.var/app/com.heroicgameslauncher.hgl/config/heroic:ro
+  # Heroic Games Launcher default games install path.
+  - --filesystem=~/Games/Heroic
+  # OpenMW's Ubuntu, Debian, Arch and OpenSUSE packages install its global
+  # config files under /etc/openmw.
+  - --filesystem=host-etc:ro
+  # OpenMW's Ubuntu, Debian, Arch and OpenSUSE packages install its global data
+  # and executable files under /usr.
+  - --filesystem=host-os:ro
+  # OpenMW user config for Ubuntu, Debian, Arch and OpenSUSE packages
+  - --filesystem=xdg-config/openmw/openmw.cfg
+  # OpenMW user data for Ubuntu, Debian, Arch and OpenSUSE packages
+  - --filesystem=xdg-data/openmw:ro
+  # OpenMW system Flatpak install path
+  - --filesystem=/var/lib/flatpak/app/org.openmw.OpenMW:ro
+  # OpenMW user Flatpak install path
+  - --filesystem=~/.local/share/flatpak/app/org.openmw.OpenMW:ro
+  # OpenMW Flatpak user config
+  - --filesystem=~/.var/app/org.openmw.OpenMW/config/openmw/openmw.cfg
+  # OpenMW Flatpak user data
+  - --filesystem=~/.var/app/org.openmw.OpenMW/data/openmw:ro
+
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+modules:
+  - name: OGDF
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DOGDF_ARCH=x86-64
+    sources:
+      - type: archive
+        url: https://ogdf.uos.de/wp-content/uploads/2025/10/ogdf.v2025.10.zip
+        sha256: 54f8fc9c2b44b3e4f34ca85be3ae77ce2a309337397662c1432a960367522ccb
+
+  - name: Boost
+    buildsystem: simple
+    build-commands:
+      - ./bootstrap.sh --prefix=/app
+      - ./b2 link=static runtime-link=shared variant=release debug-symbols=on cxxflags="-std=c++17 -fPIC" --with-locale install
+    sources:
+      - type: archive
+        url: https://archives.boost.io/release/1.91.0/source/boost_1_91_0.tar.bz2
+        sha256: de5e6b0e4913395c6bdfa90537febd9028ea4c0735d2cdb0cd9b45d5f51264f5
+
+  - name: libtbb
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DTBB_TEST=OFF
+    sources:
+      - type: archive
+        url: https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.2.0.tar.gz
+        sha256: 80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c
+
+  - name: minizip-ng
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DMZ_ZLIB=ON
+      - -DMZ_BZIP2=OFF
+      - -DMZ_LZMA=OFF
+      - -DMZ_PPMD=OFF
+      - -DMZ_ZSTD=OFF
+      - -DMZ_FETCH_LIBS=OFF
+      - -DMZ_PKCRYPT=OFF
+      - -DMZ_WZAES=OFF
+      - -DMZ_OPENSSL=OFF
+      - -DMZ_LIBBSD=OFF
+      - -DMZ_SANITIZER=OFF
+      - -DMZ_SIGNING=OFF
+      - -DMZ_COMPRESS_ONLY=ON
+    sources:
+      - type: archive
+        url: https://github.com/zlib-ng/minizip-ng/archive/refs/tags/4.2.2.tar.gz
+        sha256: 71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac
+
+  - name: tomlplusplus
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+    sources:
+      - type: archive
+        url: https://github.com/marzer/tomlplusplus/archive/v3.5.1.tar.gz
+        sha256: 4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b
+
+  - name: spdlog
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DSPDLOG_BUILD_EXAMPLE=OFF
+      - -DSPDLOG_BUILD_PIC=ON
+      - -DSPDLOG_FMT_EXTERNAL=ON
+    sources:
+      - type: archive
+        url: https://github.com/gabime/spdlog/archive/refs/tags/v1.17.0.tar.gz
+        sha256: d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744
+
+  - name: libloot
+    buildsystem: cmake-ninja
+    builddir: true
+    subdir: cpp
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/libloot/cargo
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DLIBLOOT_BUILD_TESTS=OFF
+      - -DLIBLOOT_INSTALL_DOCS=OFF
+    sources:
+      # Use the Git repository so that libloot's commit hash gets embedded in the build.
+      - type: git
+        url: https://github.com/loot/libloot.git
+        tag: 0.29.8
+        commit: d0cda3f8eea61899e86aadc8be8627c6c8e2a69d
+      # Generated using scripts/generate_manifests.sh
+      - ../../build/flatpak-manifests/libloot.json
+
+  - name: svg_to_ico
+    buildsystem: simple
+    build-commands:
+      - tar -xf svg_to_ico.tar.xz
+      - install -D svg_to_ico /app/bin/svg_to_ico
+    sources:
+      - type: file
+        url: https://github.com/Ortham/svg_to_ico/releases/download/1.3.1/svg_to_ico.tar.xz
+        sha256: 04897b6384e7c3141c8343335b66bde3b184d7d65940980c38689b3ef4453f2f
+
+  - name: LOOT
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DLOOT_BUILD_TESTS=OFF
+      - -DFETCHCONTENT_SOURCE_DIR_VALVEFILEVDF=/run/build/LOOT/ValveFileVDF
+    build-commands:
+      - install -D LOOT /app/bin/LOOT
+      - install -D ../resources/linux/loot-uri-handler.py /app/bin/loot-uri-handler.py
+      - python ../scripts/localise_linux_metadata.py .
+      - install -D io.github.loot.loot.metainfo.xml /app/share/metainfo/io.github.loot.loot.metainfo.xml
+      - install -D io.github.loot.loot.desktop /app/share/applications/io.github.loot.loot.desktop
+      - install -D ../resources/linux/io.github.loot.loot-uri-handler.desktop /app/share/applications/io.github.loot.loot-uri-handler.desktop
+      - install -D ../resources/icons/loot.svg /app/share/icons/hicolor/scalable/apps/io.github.loot.loot.svg
+      - cd ..; python scripts/po_to_mo.py
+      - for path in ../resources/l10n/*/LC_MESSAGES/loot.mo; do install -D "$path" "/app/share/locale/${path#../resources/l10n/}"; done
+      - sphinx-build -b html ../docs /app/share/doc/loot
+    no-make-install: true
+    modules:
+      # Generated using scripts/generate_manifests.sh
+      - ../../build/flatpak-manifests/docs.json
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .github
+          - build
+      - type: archive
+        url: https://github.com/TinyTinni/ValveFileVDF/archive/refs/tags/v1.1.0.tar.gz
+        sha256: 9149a6b01ca857f49f5660d608639acd579542bf862ad23e9cbf4c1e80ade55e
+        dest: ValveFileVDF
+cleanup:
+  - /bin/svg_to_ico
+  - /include
+  - /lib/cmake
+  - /lib/*.a
+  - /lib/pkgconfig
+  - /lib/python3.10
+  - /lib/x86_64-linux-gnu
+  - /share/doc/libogdf
+  - /share/doc/TBB
+  - /share/tomlplusplus

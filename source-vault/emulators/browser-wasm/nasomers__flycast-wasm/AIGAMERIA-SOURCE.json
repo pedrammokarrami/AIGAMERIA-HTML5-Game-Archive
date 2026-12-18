@@ -32,8 +32,8 @@
   "upstream_size_kb": 1724,
   "upstream_language": "JavaScript",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:41:15.689Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:54:10.833Z",
   "local_directory": "source-vault/emulators/browser-wasm/nasomers__flycast-wasm",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -67,8 +67,8 @@
   "catalog_notes": "Experimental Dreamcast emulator in WebAssembly. No playable claim without execution evidence.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -280,12 +280,6 @@
             "line": 23,
             "pattern": "EMSCRIPTEN",
             "excerpt": "#ifdef __EMSCRIPTEN__"
-          },
-          {
-            "path": "patches/rec_wasm.cpp",
-            "line": 5,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "//   - Operates on Sh4Context in shared Emscripten linear memory"
           }
         ]
       },
@@ -314,12 +308,6 @@
             "line": 48,
             "pattern": "X11",
             "excerpt": "FLY_EVT_TIMESLICE_END    = 0x11,"
-          },
-          {
-            "path": "patches/wasm_test_chain.h",
-            "line": 328,
-            "pattern": "X11",
-            "excerpt": "const u32 B = CHAIN_BASE + 0x110;"
           }
         ]
       },
@@ -372,12 +360,6 @@
             "line": 350,
             "pattern": "bot",
             "excerpt": "// Step 19 confirmed: 0x1BF (MEMORY native, was both readm+writem) → BLANK."
-          },
-          {
-            "path": "patches/wasm_test_chain.h",
-            "line": 25,
-            "pattern": "bot",
-            "excerpt": "//   #2  COND both-targets-in-chain routing (discoverChain's \"safe\" comment is"
           }
         ]
       }
@@ -401,6 +383,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "ae9afa24c2a2fea7cc2b1a82dcea8e14229eb3f4900f2cd098be40ec0827b4af",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

@@ -1,0 +1,2386 @@
+/* One active browser. The render thread only reads the published page,
+ * never the directory list, which can be replaced during navigation. */
+#define MENU_TILES_MAX 32
+#define MENU_TILES_FADE_US 150000
+typedef struct menu_tile
+{
+   char name[256];
+   size_t index;
+   int64_t duration_us;
+   uint64_t bytes;
+   bool folder, poster, parent, movie, music, archive, image;
+} menu_tile_t;
+
+typedef struct menu_tile_sort
+{
+   unsigned key, focus, density;
+   float opening, density_position;
+   bool available, open, descending;
+} menu_tile_sort_t;
+
+#define TILE_PATH_MAX 6
+enum menu_tile_button
+{
+   TILE_BACK, TILE_SEARCH, TILE_CLEAR, TILE_SORT, TILE_VIEW, TILE_ENTRY, TILE_CRUMB,
+   TILE_BUTTONS = TILE_CRUMB + TILE_PATH_MAX - 1
+};
+
+typedef struct menu_tile_page
+{
+   menu_tile_sort_t sort;
+   menu_tile_t items[MENU_TILES_MAX];
+   char title[256];
+   unsigned search_depth;
+   unsigned browser_status;
+   bool search_button;
+   unsigned dims, columns, rows, header, unit, height, count;
+   size_t start, total, selected;
+   int hover;
+   unsigned pressed_entry;
+   uint8_t feedback[TILE_BUTTONS];
+   int mouse_x, mouse_y;
+   float switch_alpha;
+   float focus_dx, focus_dy;
+   bool available, grid, stacked, folder_previews;
+} menu_tile_page_t;
+
+static menu_tile_page_t tiles, tiles_pending, tiles_view;
+/* The producer owns tiles_dirty. Access tiles_pending_dirty only under
+ * tiles_lock so a missed frame never loses a pending page change. */
+static bool tiles_dirty, tiles_pending_dirty;
+static retro_atomic_int_t tiles_lock, tiles_active;
+static gfx_thumbnail_t tiles_art[MENU_TILES_MAX];
+static bool tiles_initialized, tiles_in_archive;
+#define MENU_TILES_EMPTY_PRESS (-4)
+#define MENU_TILES_SORT_BUTTON (-5)
+#define MENU_TILES_SEARCH_BUTTON (-12)
+#define MENU_TILES_CLEAR_BUTTON (-13)
+#define MENU_TILES_SORT_FIRST (-6)
+#define MENU_TILES_SORT_ROWS (MENU_BROWSER_SORT_LAST + 1)
+#define MENU_TILES_DENSITY_FIRST (-14)
+#define MENU_TILES_DENSITY_LABEL (-17)
+static int tiles_press = -1, tiles_y;
+static retro_time_t tiles_feedback_time;
+static uintptr_t tiles_path;
+static uintptr_t tiles_return_path;
+static retro_time_t tiles_switch_start;
+static retro_time_t tiles_sort_start;
+static retro_time_t tiles_density_start;
+static float tiles_density_from;
+static struct
+{
+   retro_time_t start;
+   size_t target;
+   float dx, dy;
+} tiles_focus;
+static retro_time_t tiles_folder_ready;
+static uintptr_t tiles_switch_path;
+static size_t tiles_first_row;
+static size_t tiles_column_offset;
+
+#define TILE_PATH_HIT (-20)
+typedef struct tile_path_bar
+{
+   int x, y, width, height, count;
+   bool skipped;
+   struct
+   {
+      char name[1024]; /* Room for 255 four-byte UTF-8 characters. */
+      int left, width;
+      size_t end;
+   } part[TILE_PATH_MAX];
+} tile_path_bar_t;
+
+/* Only publish labels and geometry when the path or layout changes.
+ * The renderer never follows pointers into the browser stack. */
+static tile_path_bar_t tile_bar, tile_bar_pending, tile_bar_view;
+static bool tile_bar_dirty, tile_bar_pending_dirty;
+static bool tile_bar_measure;
+static size_t tile_bar_skip, tile_bar_next;
+static int tile_bar_x, tile_bar_y, tile_bar_w, tile_bar_h;
+
+void menu_tiles_list_header(int x, int y, int width, int height)
+{
+   tile_bar_x = x;
+   tile_bar_y = y;
+   tile_bar_w = width;
+   tile_bar_h = height;
+}
+
+/* Keep the title, breadcrumbs and counter clear of the trailing actions. */
+static int menu_tiles_title_width(const menu_tile_page_t *page)
+{
+   int u = page->header;
+   int w = VIDEO_SCALE_W(page->dims);
+   return w - (2 + page->sort.available + page->search_button + (page->search_depth != 0) +
+         (w >= 10*u ? 2 : 0))*u - u/4;
+}
+
+static void menu_tiles_path_layout(const char *path, bool enabled)
+{
+   int u = tiles.header;
+   int x = tiles.grid ? u : tile_bar_x;
+   int y = tiles.grid ? 0 : tile_bar_y;
+   int w = tiles.grid ? menu_tiles_title_width(&tiles) : tile_bar_w;
+   int h = tiles.grid ? u : tile_bar_h;
+   int i, n, slots, left, space;
+   size_t start[TILE_PATH_MAX], end[TILE_PATH_MAX], pos, root, depth = 0;
+   bool more;
+   if (!enabled || h <= 0 || w < 3*h)
+      w = 0;
+   if ((uintptr_t)path == tiles_path && tile_bar.x == x && tile_bar.y == y
+         && tile_bar.width == w && tile_bar.height == h)
+      return;
+   if ((uintptr_t)path != tiles_path)
+      tile_bar_skip = 0;
+   tile_bar_dirty = true;
+   memset(tiles.feedback + TILE_CRUMB, 0, TILE_BUTTONS - TILE_CRUMB);
+   tile_bar.count = 0;
+   tile_bar.skipped = tile_bar_skip != 0;
+   tile_bar.x = x;
+   tile_bar.y = y;
+   tile_bar.width = w;
+   tile_bar.height = h;
+   if (!w)
+      return;
+   /* Only local absolute paths have a predictable drive/root boundary.
+    * Do not turn virtual paths, archive members or shares into links. */
+   if (path[0] == '/' && !PATH_CHAR_IS_SLASH(path[1]))
+      root = 1;
+#ifdef _WIN32
+   else if (path[0] && path[1] == ':' && PATH_CHAR_IS_SLASH(path[2]))
+      root = 3;
+#endif
+   else
+      return;
+   pos = strlen(path);
+   while (pos > root && PATH_CHAR_IS_SLASH(path[pos-1]))
+      pos--;
+   if (pos <= root || pos >= PATH_MAX_LENGTH)
+      return;
+   /* Reserve a slot for cycling back to the nearest ancestors even
+    * when the last page happens to be exactly full. */
+   slots = MIN(TILE_PATH_MAX - (tile_bar_skip ? 1 : 0), MAX(2,w/(2*h)));
+   n = 0;
+   while (pos > root)
+   {
+      size_t last = pos;
+      while (pos > root && !PATH_CHAR_IS_SLASH(path[pos-1]))
+         pos--;
+      if (!depth || depth > tile_bar_skip)
+      {
+         start[n] = pos;
+         end[n++] = last;
+      }
+      depth++;
+      while (pos > root && PATH_CHAR_IS_SLASH(path[pos-1]))
+         pos--;
+      if (n == slots)
+         break;
+   }
+   more = pos > root || (n == slots && (root != 1 || frontend_driver_root_in_drive_list()));
+   if (pos == root && n < slots && (root != 1 || frontend_driver_root_in_drive_list()))
+   {
+      start[n] = 0;
+      end[n++] = root;
+   }
+   left = x;
+   space = w;
+   /* The leading ellipsis cycles through older ancestors. Always keep
+    * the current folder at the trailing edge, even on narrow screens. */
+   if (more || tile_bar_skip)
+   {
+      if (more && n == slots && slots > 2 && !tile_bar_skip)
+         n--;
+      tile_bar_next = more ? tile_bar_skip+n-1 : 0;
+      tile_bar.part[0].left = left;
+      tile_bar.part[0].width = h;
+      tile_bar.part[0].end = 0;
+      strlcpy(tile_bar.part[0].name,"...",sizeof(tile_bar.part[0].name));
+      tile_bar.count++;
+      left += h;
+      space -= h;
+   }
+   for (i = n-1; i >= 0; i--)
+   {
+      int k = tile_bar.count++;
+      size_t len = MIN(end[i]-start[i],sizeof(tile_bar.part[k].name)-1);
+      int width = i ? MIN(space/(i+1),MAX(h,(int)len*h/4+h)) : space;
+      while (len && ((unsigned char)path[start[i]+len] & 0xC0) == 0x80)
+         len--;
+      memcpy(tile_bar.part[k].name,path+start[i],len);
+      tile_bar.part[k].name[len] = '\0';
+      tile_bar.part[k].left = left;
+      tile_bar.part[k].width = width;
+      tile_bar.part[k].end = end[i];
+      left += width;
+      space -= width;
+   }
+}
+
+/* Main thread only. The listing owns its strings and a refresh can
+ * replace them with a partial preview before the final order arrives. */
+static char *tiles_sort_name;
+static unsigned tiles_sort_type;
+
+static void menu_tiles_forget_sort_name(void)
+{
+   free(tiles_sort_name);
+   tiles_sort_name = NULL;
+}
+
+/* Bound the history independently of directory size and nesting depth. */
+#define MENU_TILES_HISTORY 16
+static struct menu_tile_position
+{
+   uintptr_t path;
+   size_t first_row, total;
+   unsigned dims;
+} tiles_history[MENU_TILES_HISTORY];
+
+/* A row entering the viewport reuses the slots of the row leaving it.
+ * Thumbnail callbacks retain their original addresses while scrolling. */
+static unsigned menu_tile_slot(const menu_tile_page_t *page, unsigned i)
+{
+   return (unsigned)((page->start + i) % (page->columns * page->rows));
+}
+
+static void menu_tiles_copy_input(menu_tile_page_t *dst, const menu_tile_page_t *src)
+{
+   dst->selected = src->selected;
+   dst->focus_dx = src->focus_dx;
+   dst->focus_dy = src->focus_dy;
+   dst->hover = src->hover;
+   dst->pressed_entry = src->pressed_entry;
+   memcpy(dst->feedback, src->feedback, sizeof(dst->feedback));
+   dst->mouse_x = src->mouse_x;
+   dst->mouse_y = src->mouse_y;
+}
+
+static void menu_tiles_publish(void)
+{
+   if (!tiles.available)
+   {
+      retro_atomic_store_release_int(&tiles_active, 0);
+      return;
+   }
+   if (retro_atomic_cas_int(&tiles_lock, 0, 1))
+   {
+      if (tiles.grid)
+      {
+         if (tiles_dirty || !tiles_pending.grid)
+         {
+            tiles_pending = tiles;
+            tiles_pending_dirty = true;
+            tiles_dirty = false;
+         }
+         else
+            menu_tiles_copy_input(&tiles_pending, &tiles);
+      }
+      else
+      {
+         tiles_pending.available = tiles.available;
+         tiles_pending.grid = false;
+         tiles_pending.header = tiles.header;
+         menu_tiles_copy_input(&tiles_pending, &tiles);
+         tiles_pending.dims = tiles.dims;
+      }
+      tiles_pending.switch_alpha = tiles.switch_alpha;
+      tiles_pending.sort = tiles.sort;
+      if (tile_bar_dirty)
+      {
+         tile_bar_pending = tile_bar;
+         tile_bar_pending_dirty = true;
+         tile_bar_dirty = false;
+      }
+      retro_atomic_store_release_int(&tiles_active, tiles.available);
+      retro_atomic_store_release_int(&tiles_lock, 0);
+   }
+}
+
+/* List view and fullscreen media release previews temporarily. Keep
+ * ancestor positions until the browser itself is reset. */
+static void menu_tiles_release_page(void)
+{
+   unsigned i;
+   menu_tiles_forget_sort_name();
+   if (tiles_initialized)
+      for (i = 0; i < MENU_TILES_MAX; i++)
+         gfx_thumbnail_reset(&tiles_art[i]);
+   tiles_initialized = false;
+   tiles_column_offset = 0;
+   tiles.available = tiles.grid = false;
+   tiles_focus.start = 0;
+   tiles.focus_dx = tiles.focus_dy = 0;
+   memset(tiles.feedback, 0, sizeof(tiles.feedback));
+   tiles_feedback_time = 0;
+   tiles.sort.open = false;
+   tiles_press = -1;
+   tiles_path = 0;
+   tiles_return_path = 0;
+   menu_tiles_publish();
+}
+
+void menu_tiles_reset(void)
+{
+   tiles_switch_start = 0;
+   memset(tiles_history, 0, sizeof(tiles_history));
+   menu_tiles_release_page();
+}
+
+static bool menu_tiles_archive_label(const char *label)
+{
+   return string_is_equal(label, MENU_ENUM_LABEL_DEFERRED_ARCHIVE_OPEN_STR)
+       || string_is_equal(label, MENU_ENUM_LABEL_DEFERRED_ARCHIVE_OPEN_DETECT_CORE_STR);
+}
+
+static bool menu_tiles_context(file_list_t **out, const char **path)
+{
+   struct menu_state *st = menu_state_get_ptr();
+   file_list_t *stack, *list;
+   const char *label;
+   if (!st->entries.list || menu_input_dialog_get_display_kb())
+      return false;
+   stack = MENU_LIST_GET(st->entries.list, 0);
+   list = MENU_LIST_GET_SELECTION(st->entries.list, 0);
+   if (!stack || !stack->size || !list || !list->size)
+      return false;
+   label = stack->list[stack->size - 1].label;
+   *path = stack->list[stack->size - 1].path;
+   *out = list;
+   return label && *path && **path &&
+         (list->list[0].type == FILE_TYPE_PARENT_DIRECTORY
+          || string_is_equal(label, MENU_ENUM_LABEL_FAVORITES_STR)
+          || menu_tiles_archive_label(label));
+}
+
+/* Tiles adds a density control below the five common sort options. */
+typedef struct menu_sort_box
+{
+   int x, y, width, row, rows;
+} menu_sort_box_t;
+
+static menu_sort_box_t menu_tiles_sort_box(const menu_tile_page_t *page)
+{
+   menu_sort_box_t box;
+   int w = VIDEO_SCALE_W(page->dims), h = VIDEO_SCALE_H(page->dims);
+   int u = page->header, pad = u/6;
+   int bottom = page->grid ? h : h-2*u;
+   int top = page->grid ? u : 0;
+   box.rows = MENU_TILES_SORT_ROWS + (page->grid ? 2 : 0);
+   box.row = MIN(u,(bottom-top-2*pad)/(box.rows+1));
+   box.width = MIN((page->grid ? 8 : 7)*u,w-2*pad);
+   box.x = MAX(pad,w-box.width-(page->grid ? pad : u));
+   box.y = page->grid ? top+pad : bottom-pad-box.row*(box.rows+1);
+   return box;
+}
+
+static int menu_tiles_hit(int x, int y)
+{
+   int w = VIDEO_SCALE_W(tiles.dims);
+   int h = tiles.header;
+   unsigned column, index;
+   if (x < 0 || y < 0 || x >= w || y >= (int)VIDEO_SCALE_H(tiles.dims))
+      return -1;
+   if (tiles.sort.open)
+   {
+      menu_sort_box_t box = menu_tiles_sort_box(&tiles);
+      int offset = y-box.y-box.row;
+      if (x >= box.x && x < box.x+box.width &&
+            offset >= 0 && offset < box.rows*box.row)
+      {
+         if (offset >= MENU_TILES_SORT_ROWS*box.row)
+         {
+            int pad = box.row/4;
+            int dx = x-box.x-pad;
+            int width = box.width-2*pad;
+            if (offset < (MENU_TILES_SORT_ROWS+1)*box.row || dx < 0 || dx >= width)
+               return MENU_TILES_DENSITY_LABEL;
+            return MENU_TILES_DENSITY_FIRST - ((dx+1)*MENU_TILE_DENSITY_LAST-1)/width;
+         }
+         return MENU_TILES_SORT_FIRST - offset/box.row;
+      }
+      return -1;
+   }
+   if (tiles.sort.available)
+   {
+      int i;
+      int sx = w - (tiles.grid ? 2 : 3)*h;
+      int sy = tiles.grid ? 0 : (int)VIDEO_SCALE_H(tiles.dims)-2*h;
+      if (y >= tile_bar.y && y < tile_bar.y+tile_bar.height)
+         for (i = 0; i+1 < tile_bar.count; i++)
+            if (x >= tile_bar.part[i].left && x < tile_bar.part[i].left+tile_bar.part[i].width)
+               return TILE_PATH_HIT-i;
+      if (x >= sx && x < sx+h && y >= sy && y < sy+h)
+         return MENU_TILES_SORT_BUTTON;
+   }
+   if (!tiles.grid)
+      return (x >= w-2*h && x < w-h && y >= (int)VIDEO_SCALE_H(tiles.dims)-2*h
+            && y < (int)VIDEO_SCALE_H(tiles.dims)-h) ? -2 : -1;
+   if (y < h)
+   {
+      if (x >= w - h) return -2;
+      if (tiles.search_button && x >= w-3*h) return MENU_TILES_SEARCH_BUTTON;
+      if (x < h) return -3;
+      if (tiles.search_depth && x < 2*h) return MENU_TILES_CLEAR_BUTTON;
+      return -1;
+   }
+   /* Match the integer cell width used by menu_tiles_frame. Ignore
+    * leftover pixels instead of wrapping them onto the next row. */
+   column = x / (w / tiles.columns);
+   if (column >= tiles.columns)
+      return -1;
+   index = (y-h) / tiles.height * tiles.columns + column;
+   return index < tiles.count ? (int)index : -1;
+}
+
+static void menu_tiles_update_buttons(struct menu_state *st, unsigned dims,
+      const settings_t *settings)
+{
+   static const int hits[TILE_ENTRY] = {
+      -3, MENU_TILES_SEARCH_BUTTON, MENU_TILES_CLEAR_BUTTON, MENU_TILES_SORT_BUTTON, -2
+   };
+   unsigned pos = st->input_state.pointer.pos;
+   unsigned pd = st->driver_ctx->set_texture ? disp_get_ptr()->framebuf_dims : dims;
+   bool mouse = st->input_state.pointer.type == MENU_POINTER_MOUSE;
+   bool down = tiles_press != -1 && !(st->input_state.pointer.flags & MENU_INP_PTR_FLG_DRAGGED);
+   int hit = -1, step = 0;
+   retro_time_t now = 0;
+   unsigned i;
+   tiles.mouse_x = tiles.mouse_y = -1;
+   if ((mouse || down) && VIDEO_SCALE_W(pd) && VIDEO_SCALE_H(pd))
+   {
+      int x = VIDEO_POS_X(pos)*VIDEO_SCALE_W(dims)/VIDEO_SCALE_W(pd);
+      int y = VIDEO_POS_Y(pos)*VIDEO_SCALE_H(dims)/VIDEO_SCALE_H(pd);
+      hit = menu_tiles_hit(x, y);
+      if (tiles_press >= 0 && abs(y-tiles_y) > (int)tiles.height/2)
+         down = false;
+      if (mouse)
+      {
+         tiles.mouse_x = x;
+         tiles.mouse_y = y;
+      }
+   }
+   tiles.hover = mouse ? hit : -1;
+   /* Blend from the current level so a quick reversal never jumps.
+    * 100 is the theme hover colour, 200 is a held press. */
+   for (i = 0; i < TILE_CRUMB + (unsigned)MAX(0,tile_bar.count-1); i++)
+   {
+      int level = tiles.feedback[i];
+      int target = 0;
+      if (i == TILE_ENTRY)
+      {
+         /* Only one tile can be held. Keep its index through release,
+          * but never carry the previous tint into a different cell. */
+         if (tiles.grid && down && hit >= 0 && tiles_press == hit
+               && string_is_equal(st->driver_ctx->ident, "glui"))
+         {
+            if (tiles.pressed_entry != (unsigned)hit)
+               level = 0;
+            tiles.pressed_entry = (unsigned)hit;
+            target = 200;
+         }
+      }
+      else
+      {
+         int id = i >= TILE_CRUMB ? TILE_PATH_HIT - ((int)i - TILE_CRUMB) : hits[i];
+         if (down && hit == id && tiles_press == hit)
+            target = 200;
+         else if (tiles.hover == id || (i == TILE_SORT && tiles.sort.open))
+            target = 100;
+      }
+      if (level == target)
+         continue;
+      if (!step)
+      {
+         step = 200;
+         if (settings->uints.menu_materialui_transition_animation != MATERIALUI_TRANSITION_ANIM_NONE
+               && string_is_equal(st->driver_ctx->ident, "glui"))
+         {
+            retro_time_t elapsed;
+            now = menu_driver_get_current_time();
+            elapsed = now - tiles_feedback_time;
+            step = !tiles_feedback_time ? 16 : (int)MIN(200, MAX(1, elapsed / 1000));
+         }
+      }
+      tiles.feedback[i] = level < target ? MIN(target, level + step*(target == 200 ? 3 : 1))
+                                         : MAX(target, level - step*(i == TILE_ENTRY ? 2 : 1));
+   }
+   tiles_feedback_time = now;
+}
+
+static void menu_tiles_select(size_t index)
+{
+   struct menu_state *st = menu_state_get_ptr();
+   if (index == st->selection_ptr) return;
+   st->selection_ptr = index;
+   if (st->driver_ctx->navigation_set)
+      st->driver_ctx->navigation_set(st->userdata, true);
+}
+
+static size_t menu_tiles_last_start(const menu_tile_page_t *page)
+{
+   size_t rows = (page->total - 1) / page->columns + 1;
+   return rows > page->rows ? rows - page->rows : 0;
+}
+
+bool menu_tiles_scroll(int rows)
+{
+   file_list_t *list;
+   const char *path;
+   size_t first, end, selected;
+   if (tiles.sort.open)
+      return true;
+   if (tiles_sort_name && rows)
+      menu_tiles_forget_sort_name();
+   if (!tiles.grid || !menu_tiles_context(&list, &path)
+         || (uintptr_t)path != tiles_path || list->size != tiles.total)
+      return false;
+   tiles_column_offset = 0;
+   tiles_first_row = (size_t)MAX(0, (int64_t)tiles_first_row + rows);
+   tiles_first_row = MIN(tiles_first_row, menu_tiles_last_start(&tiles));
+   first = tiles_first_row * tiles.columns;
+   end = MIN(first + tiles.columns * tiles.rows, list->size);
+   selected = menu_state_get_ptr()->selection_ptr;
+   if (selected < first)
+      menu_tiles_select(MIN(first + selected % tiles.columns, end - 1));
+   else if (selected >= end)
+      menu_tiles_select(end - tiles.columns + selected % tiles.columns);
+   return true;
+}
+
+/* Main-thread activation only. Native list geometry is frozen while
+ * the grid owns the viewport. Never accept a tile from a previous folder. */
+bool menu_tiles_activation_visible(size_t index, bool list_visible)
+{
+   file_list_t *list;
+   const char *path;
+   if (!tiles.grid)
+      return list_visible;
+   return index >= tiles.start && index - tiles.start < tiles.count
+         && menu_tiles_context(&list, &path) && (uintptr_t)path == tiles_path
+         && index < list->size;
+}
+
+static void menu_tiles_set_density(unsigned density)
+{
+   settings_t *settings = config_get_ptr();
+   tiles.sort.focus = MENU_TILES_SORT_ROWS;
+   if (settings->uints.menu_file_browser_tile_density != density)
+   {
+      /* Retarget from the last displayed position, even on a reversal. */
+      tiles_density_from = tiles.sort.density_position;
+      tiles_density_start = menu_driver_get_current_time();
+      tiles.sort.density = density;
+      settings->uints.menu_file_browser_tile_density = density;
+      settings->flags |= SETTINGS_FLG_MODIFIED;
+   }
+}
+
+bool menu_tiles_sort_action(enum menu_action action)
+{
+   menu_tile_sort_t *sort = &tiles.sort;
+   file_list_t *list;
+   const char *path;
+   settings_t *settings;
+   struct menu_state *st;
+   /* New navigation during a deferred sort takes priority. */
+   if (tiles_sort_name && action != MENU_ACTION_NOOP)
+      menu_tiles_forget_sort_name();
+   if (!tiles.available || !sort->available ||
+         (!sort->open && action != MENU_ACTION_CYCLE_THUMBNAIL_PRIMARY
+                      && action != MENU_ACTION_CYCLE_THUMBNAIL_SECONDARY))
+      return false;
+   if (!menu_tiles_context(&list,&path) || (uintptr_t)path != tiles_path
+         || !list->browser_sortable)
+      return false;
+   tiles_press = -1;
+   if (!sort->open)
+   {
+      sort->open = true;
+      tiles_density_start = 0;
+      sort->focus = sort->key;
+      tiles_sort_start = menu_driver_get_current_time();
+      return true;
+   }
+   switch (action)
+   {
+      case MENU_ACTION_UP:
+         sort->focus = sort->focus ? sort->focus-1 : MENU_TILES_SORT_ROWS+tiles.grid-1u;
+         return true;
+      case MENU_ACTION_DOWN:
+         sort->focus = (sort->focus+1) % (MENU_TILES_SORT_ROWS+tiles.grid);
+         return true;
+      case MENU_ACTION_LEFT:
+      case MENU_ACTION_RIGHT:
+         if (sort->focus != MENU_TILES_SORT_ROWS)
+            return true;
+         break;
+      case MENU_ACTION_CANCEL:
+         sort->open = false;
+         return true;
+      case MENU_ACTION_SELECT:
+      case MENU_ACTION_OK:
+         break;
+      default:
+         return true;
+   }
+   if (tiles.grid && sort->focus == MENU_TILES_SORT_ROWS)
+   {
+      unsigned delta = action == MENU_ACTION_LEFT ? MENU_TILE_DENSITY_LAST-1 : 1;
+      menu_tiles_set_density((sort->density + delta) % MENU_TILE_DENSITY_LAST);
+      return true;
+   }
+   settings = config_get_ptr();
+   /* Keep the toggle visible while the directory is reordered. */
+   sort->open = sort->focus == MENU_BROWSER_SORT_LAST &&
+         settings->bools.menu_materialui_switch_icons &&
+         string_is_equal(menu_state_get_ptr()->driver_ctx->ident, "glui");
+   if (sort->focus == MENU_BROWSER_SORT_LAST)
+      settings->bools.menu_file_browser_descending = !sort->descending;
+   else if (sort->focus != sort->key)
+      settings->uints.menu_file_browser_sort = sort->focus;
+   else
+      return true;
+   settings->flags |= SETTINGS_FLG_MODIFIED;
+   st = menu_state_get_ptr();
+   st->flags |= MENU_ST_FLAG_ENTRIES_NEED_REFRESH | MENU_ST_FLAG_PREVENT_POPULATE;
+   tiles_column_offset = 0;
+   if (st->selection_ptr < list->size)
+   {
+      const struct item_file *item = &list->list[st->selection_ptr];
+      if (item->path && item->type != FILE_TYPE_PARENT_DIRECTORY)
+      {
+         tiles_sort_name = strdup(item->path);
+         tiles_sort_type = item->type;
+      }
+   }
+   return true;
+}
+
+bool menu_tiles_action(enum menu_action action)
+{
+   struct menu_state *st = menu_state_get_ptr();
+   file_list_t *list;
+   const char *path;
+   size_t i = st->selection_ptr, step = tiles.columns;
+   if (!tiles.available || action == MENU_ACTION_NOOP
+         || (!tiles.grid && action != MENU_ACTION_START)
+         || !menu_tiles_context(&list, &path) || i >= list->size)
+      return false;
+   if (action == MENU_ACTION_START)
+   {
+      settings_t *settings = config_get_ptr();
+      settings->uints.menu_file_browser_view =
+            settings->uints.menu_file_browser_view == MENU_FILE_BROWSER_VIEW_TILES
+            ? MENU_FILE_BROWSER_VIEW_LIST : MENU_FILE_BROWSER_VIEW_TILES;
+      settings->flags |= SETTINGS_FLG_MODIFIED;
+      if (settings->uints.menu_materialui_transition_animation != MATERIALUI_TRANSITION_ANIM_NONE
+            && string_is_equal(st->driver_ctx->ident, "glui"))
+      {
+         tiles_switch_start = menu_driver_get_current_time();
+         tiles_switch_path = (uintptr_t)path;
+      }
+      tiles_press = -1;
+      return true;
+   }
+   if (!tiles.grid) return false;
+   /* Remember the missing columns when Down lands on a short final
+    * row. Repeated Down at the edge must not lose the return column. */
+   if (action != MENU_ACTION_DOWN && action != MENU_ACTION_UP)
+      tiles_column_offset = 0;
+   switch (action)
+   {
+      case MENU_ACTION_LEFT: if (i) i--; break;
+      case MENU_ACTION_RIGHT: if (i+1 < list->size) i++; break;
+      case MENU_ACTION_UP:
+         if (i >= step)
+            i = i - step + (i == list->size - 1 ? tiles_column_offset : 0);
+         tiles_column_offset = 0;
+         break;
+      case MENU_ACTION_DOWN:
+         if (i / step < (list->size-1) / step)
+         {
+            size_t next = MIN(i + step, list->size-1);
+            tiles_column_offset = i + step - next;
+            i = next;
+         }
+         break;
+      case MENU_ACTION_SCROLL_UP:
+         tiles_first_row = tiles_first_row > tiles.rows ? tiles_first_row - tiles.rows : 0;
+         i = i > step*tiles.rows ? i-step*tiles.rows : 0;
+         break;
+      case MENU_ACTION_SCROLL_DOWN:
+         tiles_first_row = MIN(tiles_first_row + tiles.rows, menu_tiles_last_start(&tiles));
+         i = MIN(i+step*tiles.rows, list->size-1);
+         break;
+      default: return false;
+   }
+   /* Only directional input moves the highlight. Keep logical selection
+    * immediate and use cell units so drawing and hit testing stay separate. */
+   if (i != st->selection_ptr)
+   {
+      size_t from = st->selection_ptr;
+      tiles_focus.start = 0;
+      if (action != MENU_ACTION_SCROLL_UP && action != MENU_ACTION_SCROLL_DOWN
+            && from == tiles.selected && (from / step == i / step || from % step == i % step)
+            && config_get_ptr()->uints.menu_materialui_transition_animation != MATERIALUI_TRANSITION_ANIM_NONE
+            && string_is_equal(st->driver_ctx->ident, "glui"))
+      {
+         tiles_focus.dx = (int)(from % step) - (int)(i % step);
+         tiles_focus.dy = (int)(from / step) - (int)(i / step);
+         /* Reverse from the displayed position on quick direction changes. */
+         if (tiles_focus.dx * tiles.focus_dx < 0)
+            tiles_focus.dx += tiles.focus_dx;
+         if (tiles_focus.dy * tiles.focus_dy < 0)
+            tiles_focus.dy += tiles.focus_dy;
+         tiles_focus.target = i;
+         tiles_focus.start = menu_driver_get_current_time();
+      }
+   }
+   menu_tiles_select(i);
+   return true;
+}
+
+static int menu_tiles_jump(struct menu_state *st, const char *path, int index)
+{
+   file_list_t *stack = MENU_LIST_GET(st->entries.list,0);
+   const char *label = stack->list[stack->size-1].label;
+   size_t i, end = tile_bar.part[index].end;
+   char target[PATH_MAX_LENGTH];
+   if (!end)
+   {
+      tile_bar_skip = tile_bar_next;
+      tile_bar.width = -1;
+      return 0;
+   }
+   if (end >= sizeof(target) || end >= strlen(path))
+      return 0;
+   memcpy(target,path,end);
+   target[end] = '\0';
+   /* Reuse the saved cursor for visited directories. Pop intermediate
+    * levels silently and refresh only the final destination. */
+   for (i = stack->size-1; i > 1; i--)
+   {
+      const struct item_file *item = &stack->list[i-1];
+      size_t len;
+      if (!item->path || !string_is_equal(item->label,label))
+         break;
+      len = strlen(item->path);
+      while (len > end && PATH_CHAR_IS_SLASH(item->path[len-1]))
+         len--;
+      if (len == end && !memcmp(item->path,target,end))
+      {
+         while (stack->size > i)
+            menu_entries_pop_stack(&st->selection_ptr,0,stack->size == i+1);
+         return 0;
+      }
+   }
+   return generic_action_ok_displaylist_push(NULL,target,label,FILE_TYPE_DIRECTORY,
+         st->selection_ptr,0,ACTION_OK_DL_CONTENT_LIST);
+}
+
+bool menu_tiles_pointer(int x, int y, unsigned dims, bool down, int *result)
+{
+   struct menu_state *st = menu_state_get_ptr();
+   int hit, pressed = tiles_press;
+   file_list_t *list;
+   const char *path;
+   menu_entry_t entry;
+   if (!tiles.available || !VIDEO_SCALE_W(dims) || !VIDEO_SCALE_H(dims)
+         || !menu_tiles_context(&list, &path))
+      return false;
+   x = x * VIDEO_SCALE_W(tiles.dims) / VIDEO_SCALE_W(dims);
+   y = y * VIDEO_SCALE_H(tiles.dims) / VIDEO_SCALE_H(dims);
+   hit = menu_tiles_hit(x, y);
+   if (down && tiles_sort_name)
+      menu_tiles_forget_sort_name();
+   tiles_press = down ? hit : -1;
+   if (hit <= TILE_PATH_HIT || (!down && pressed <= TILE_PATH_HIT))
+   {
+      *result = 0;
+      if (!down && hit == pressed && (uintptr_t)path == tiles_path &&
+            !(st->input_state.pointer.flags & MENU_INP_PTR_FLG_DRAGGED))
+         *result = menu_tiles_jump(st,path,TILE_PATH_HIT-hit);
+      return true;
+   }
+   if (tiles.sort.open || hit == MENU_TILES_SORT_BUTTON ||
+         (!down && pressed == MENU_TILES_SORT_BUTTON))
+   {
+      *result = 0;
+      if (down || pressed != hit || (st->input_state.pointer.flags & MENU_INP_PTR_FLG_DRAGGED))
+         return true;
+      if (!tiles.sort.open)
+         return menu_tiles_sort_action(MENU_ACTION_CYCLE_THUMBNAIL_PRIMARY);
+      if (hit == MENU_TILES_DENSITY_LABEL)
+         return true;
+      if (tiles.grid && hit <= MENU_TILES_DENSITY_FIRST &&
+            hit > MENU_TILES_DENSITY_FIRST - MENU_TILE_DENSITY_LAST)
+      {
+         menu_tiles_set_density(MENU_TILES_DENSITY_FIRST-hit);
+         return true;
+      }
+      if (hit <= MENU_TILES_SORT_FIRST)
+      {
+         tiles.sort.focus = MENU_TILES_SORT_FIRST-hit;
+         return menu_tiles_sort_action(MENU_ACTION_OK);
+      }
+      tiles.sort.open = false;
+      return true;
+   }
+   if (!tiles.grid && hit != -2 && (down || pressed != -2)) return false;
+   *result = 0;
+   if (down)
+   {
+      /* Empty cells can start a scroll, but never activate an entry. */
+      if (tiles.grid && hit == -1 && y >= (int)tiles.header)
+         tiles_press = MENU_TILES_EMPTY_PRESS;
+      tiles_y = y;
+      return true;
+   }
+   if (tiles.grid && (pressed >= 0 || pressed == MENU_TILES_EMPTY_PRESS)
+         && abs(y-tiles_y) > (int)tiles.height/2)
+      return menu_tiles_scroll((tiles_y-y + (y < tiles_y ? 1 : -1)
+               * (int)tiles.height/2) / (int)tiles.height);
+   /* A drag may finish inside the same wide tile it started on. */
+   if (st->input_state.pointer.flags & MENU_INP_PTR_FLG_DRAGGED)
+      return true;
+   if (pressed != hit || hit == -1) return true;
+   if (hit == -2) return menu_tiles_action(MENU_ACTION_START);
+   if (hit == MENU_TILES_SEARCH_BUTTON)
+   {
+      *result = menu_input_dialog_start_search() ? 0 : -1;
+      return true;
+   }
+   if (hit == MENU_TILES_CLEAR_BUTTON)
+   {
+      const menu_search_terms_t *terms = menu_entries_search_get_terms();
+      /* Clear only the displayed term. A stale release must never
+       * navigate out of the directory. */
+      if ((uintptr_t)path != tiles_path || !terms || !terms->size
+            || terms->size != tiles.search_depth)
+         return true;
+      hit = -3;
+   }
+   if (hit >= 0)
+   {
+      if (tiles.start + hit >= list->size || (uintptr_t)path != tiles_path)
+         return true;
+      menu_tiles_select(tiles.start + hit);
+   }
+   MENU_ENTRY_INITIALIZE(entry);
+   entry.flags |= MENU_ENTRY_FLAG_PATH_ENABLED | MENU_ENTRY_FLAG_LABEL_ENABLED;
+   menu_entry_get(&entry, 0, st->selection_ptr, NULL, true);
+   *result = menu_entry_action(&entry, st->selection_ptr,
+         hit == -3 ? MENU_ACTION_CANCEL : MENU_ACTION_OK);
+   return true;
+}
+
+bool menu_tiles_update(unsigned dims, bool blocked)
+{
+   struct menu_state *st = menu_state_get_ptr();
+   file_list_t *list;
+   const char *path;
+   unsigned w = VIDEO_SCALE_W(dims), h = VIDEO_SCALE_H(dims);
+   unsigned i, header, unit, capacity, requests = 0;
+   unsigned folders[2], folder_count = 0;
+   unsigned old_rows = tiles.rows;
+   unsigned old_row = 0;
+   uintptr_t previous_path = tiles.grid ? tiles_path : tiles_return_path;
+   size_t start;
+   settings_t *settings;
+   bool changed, restore, resized, grid;
+   const menu_search_terms_t *search;
+   unsigned search_depth;
+   bool search_button;
+   if (blocked || w < 160 || h < 120 || !menu_tiles_context(&list, &path))
+   {
+      tiles_switch_start = 0;
+      if (tiles.available)
+      {
+         /* Release preview textures during fullscreen playback, but keep
+          * the first row for a return to the same directory and layout. */
+         uintptr_t resume = blocked && tiles.grid ? tiles_path : 0;
+         if (blocked)
+            menu_tiles_release_page();
+         else
+            menu_tiles_reset();
+         tiles_return_path = resume;
+      }
+      if (!blocked)
+         tiles_return_path = 0;
+      return false;
+   }
+   if (tiles_sort_name)
+   {
+      if (tiles_path != (uintptr_t)path)
+         menu_tiles_forget_sort_name();
+      else if (list->browser_sortable && !(st->flags & MENU_ST_FLAG_ENTRIES_NEED_REFRESH))
+      {
+         size_t index;
+         for (index = 0; index < list->size; index++)
+            if (list->list[index].type == tiles_sort_type &&
+                  string_is_equal(list->list[index].path, tiles_sort_name))
+               break;
+         menu_tiles_forget_sort_name();
+         menu_tiles_select(index < list->size ? index : MIN(st->selection_ptr,list->size-1));
+      }
+   }
+   /* Fade in the new layout without keeping the outgoing page alive. */
+   tiles.switch_alpha = 0.0f;
+   if (tiles_switch_start)
+   {
+      retro_time_t elapsed = menu_driver_get_current_time() - tiles_switch_start;
+      if (elapsed < 0 || elapsed >= MENU_TILES_FADE_US || tiles_switch_path != (uintptr_t)path)
+         tiles_switch_start = 0;
+      else
+      {
+         float remaining = 1.0f - (float)elapsed / MENU_TILES_FADE_US;
+         tiles.switch_alpha = 0.8f * remaining * remaining;
+      }
+   }
+   restore = tiles_return_path == (uintptr_t)path
+         && dims == tiles.dims && tiles.total == list->size;
+   tiles_return_path = 0;
+   header = MAX(32, MIN(w/(h >= w ? 8 : 6), h/13));
+   unit = header;
+   settings = config_get_ptr();
+   grid = settings->uints.menu_file_browser_view == MENU_FILE_BROWSER_VIEW_TILES;
+   tiles.sort.available = list->browser_sortable;
+   search = menu_entries_search_get_terms();
+   search_depth = search ? (unsigned)search->size : 0;
+   search_button = grid && list->browser_sortable && !settings->bools.menu_disable_search_button;
+   if (search_depth && w < 6*header)
+      search_button = false;
+   if (!tiles.sort.available || tiles_path != (uintptr_t)path || grid != tiles.grid)
+      tiles.sort.open = false;
+   /* Only the scrim and focus inset change. Rows stay at their final
+    * positions so pointer and controller input work throughout opening. */
+   tiles.sort.opening = 0.0f;
+   if (tiles.sort.open && tiles_sort_start)
+   {
+      retro_time_t elapsed = menu_driver_get_current_time() - tiles_sort_start;
+      if (elapsed < 0 || elapsed >= MENU_TILES_FADE_US
+            || settings->uints.menu_materialui_transition_animation == MATERIALUI_TRANSITION_ANIM_NONE
+            || !string_is_equal(st->driver_ctx->ident, "glui"))
+         tiles_sort_start = 0;
+      else
+      {
+         float remaining = 1.0f - (float)elapsed / MENU_TILES_FADE_US;
+         tiles.sort.opening = remaining * remaining;
+      }
+   }
+   tiles.sort.key = settings->uints.menu_file_browser_sort;
+   if (tiles.sort.key >= MENU_BROWSER_SORT_LAST)
+      tiles.sort.key = MENU_BROWSER_SORT_NAME;
+   tiles.sort.descending = settings->bools.menu_file_browser_descending;
+   if (grid)
+   {
+      /* Scale only the cells. Keep header hit targets independent of density. */
+      tiles.sort.density = settings->uints.menu_file_browser_tile_density;
+      if (tiles.sort.density >= MENU_TILE_DENSITY_LAST)
+         tiles.sort.density = MENU_TILE_DENSITY_STANDARD;
+      tiles.sort.density_position = (float)tiles.sort.density;
+      if (tiles_density_start)
+      {
+         retro_time_t elapsed = menu_driver_get_current_time() - tiles_density_start;
+         if (!tiles.sort.open || elapsed < 0 || elapsed >= 120000
+               || settings->uints.menu_materialui_transition_animation == MATERIALUI_TRANSITION_ANIM_NONE
+               || !string_is_equal(st->driver_ctx->ident, "glui"))
+            tiles_density_start = 0;
+         else
+         {
+            float remaining = 1.0f - (float)elapsed / 120000.0f;
+            tiles.sort.density_position += (tiles_density_from - tiles.sort.density)
+                  * remaining * remaining;
+         }
+      }
+      switch (tiles.sort.density)
+      {
+         case MENU_TILE_DENSITY_COMPACT:
+            unit = MAX(32, header * 4 / 5);
+            break;
+         case MENU_TILE_DENSITY_LARGE:
+            unit = MIN(header * 4 / 3, w / 4);
+            break;
+      }
+   }
+   changed = !tiles.grid || dims != tiles.dims || unit != tiles.unit || tiles_path != (uintptr_t)path
+         || tiles.search_depth != search_depth || tiles.search_button != search_button
+         || tiles.browser_status != list->browser_status
+         || tiles.total != list->size;
+   tiles.browser_status = list->browser_status;
+   tiles.search_depth = search_depth;
+   tiles.search_button = search_button;
+   resized = tiles.grid && (dims != tiles.dims || unit != tiles.unit) && tiles_path == (uintptr_t)path
+         && tiles.total == list->size && tiles.selected == st->selection_ptr;
+   if (resized)
+      old_row = (unsigned)((tiles.selected - tiles.start) / tiles.columns);
+   /* List can enter or leave a folder while the grid is suspended. */
+   if (tiles_path != (uintptr_t)path && !restore)
+   {
+      file_list_t *stack = MENU_LIST_GET(st->entries.list, 0);
+      size_t depth = stack->size - 1;
+      struct menu_tile_position *pos = &tiles_history[depth % MENU_TILES_HISTORY];
+      if (previous_path && depth && (uintptr_t)stack->list[depth-1].path == previous_path)
+      {
+         struct menu_tile_position *parent = &tiles_history[(depth-1) % MENU_TILES_HISTORY];
+         parent->path = previous_path;
+         parent->first_row = tiles_first_row;
+         parent->total = tiles.total;
+         parent->dims = tiles.dims;
+      }
+      if (pos->path == (uintptr_t)path && pos->dims == dims && pos->total == list->size)
+      {
+         tiles_first_row = pos->first_row;
+         tiles.total = pos->total;
+         restore = true;
+      }
+      pos->path = 0;
+   }
+   tiles.available = true;
+   tiles.dims = dims;
+   tiles.header = header;
+   tiles.grid = grid;
+   {
+      file_list_t *stack = MENU_LIST_GET(st->entries.list,0);
+      menu_tiles_path_layout(path, list->browser_sortable && !search_depth &&
+            (grid || string_is_equal(st->driver_ctx->ident,"glui")) &&
+            !menu_tiles_archive_label(stack->list[stack->size-1].label));
+   }
+   if (!tiles.grid)
+   {
+      /* Retain the grid's first row across a visit to List. The normal
+       * visibility checks below still follow a changed selection. */
+      if (tiles_initialized)
+      {
+         menu_tiles_release_page();
+         tiles.available = true;
+      }
+      if (!changed || restore)
+         tiles_return_path = (uintptr_t)path;
+      tiles_path = (uintptr_t)path;
+      menu_tiles_update_buttons(st, dims, settings);
+      menu_tiles_publish();
+      return false;
+   }
+   tiles.unit = unit;
+   tiles.columns = MAX(1, MIN(4, w/(unit*5)));
+   /* In portrait, put the name below the art so the alternate view
+    * still offers two columns without squeezing the metadata. */
+   tiles.stacked = tiles.columns == 1 && w >= 7*unit && h >= w;
+   if (tiles.stacked)
+      tiles.columns = 2;
+   tiles.rows = MAX(1, MIN(MENU_TILES_MAX/4, (h-header)/((tiles.stacked ? 4 : 2)*unit)));
+   tiles.height = (h-header)/tiles.rows;
+   if (tiles.browser_status && tiles.rows == 1 && tiles.columns == 1
+         && tiles.height >= 2*header)
+      tiles.height -= header;
+   tiles.total = list->size;
+   tiles.selected = MIN(st->selection_ptr, list->size-1);
+   capacity = tiles.rows * tiles.columns;
+   /* Keep the selection at the same relative height across reflow. */
+   if (resized)
+   {
+      size_t row = tiles.selected / tiles.columns;
+      unsigned offset = old_rows > 1
+            ? (old_row * (tiles.rows - 1) + (old_rows - 1) / 2) / (old_rows - 1)
+            : 0;
+      tiles_first_row = row > offset ? row - offset : 0;
+      restore = true;
+   }
+   if ((changed && !restore) || tiles.selected / tiles.columns < tiles_first_row)
+      tiles_first_row = tiles.selected / tiles.columns;
+   else if (tiles.selected / tiles.columns >= tiles_first_row + tiles.rows)
+      tiles_first_row = tiles.selected / tiles.columns + 1 - tiles.rows;
+   tiles_first_row = MIN(tiles_first_row, menu_tiles_last_start(&tiles));
+   start = tiles_first_row * tiles.columns;
+   if (changed || start != tiles.start)
+   {
+      tiles_folder_ready = menu_driver_get_current_time() + 250000;
+      tiles_dirty = true;
+      tiles_press = -1;
+      tiles.feedback[TILE_ENTRY] = 0;
+      tiles_focus.start = 0;
+   }
+   tiles.focus_dx = tiles.focus_dy = 0;
+   if (tiles_focus.start)
+   {
+      retro_time_t elapsed = menu_driver_get_current_time() - tiles_focus.start;
+      if (elapsed < 0 || elapsed >= 120000 || tiles.selected != tiles_focus.target
+            || tiles_press != -1 || tiles.sort.open
+            || settings->uints.menu_materialui_transition_animation == MATERIALUI_TRANSITION_ANIM_NONE)
+         tiles_focus.start = 0;
+      else
+      {
+         float remaining = 1.0f - (float)elapsed / 120000.0f;
+         tiles.focus_dx = tiles_focus.dx * remaining * remaining;
+         tiles.focus_dy = tiles_focus.dy * remaining * remaining;
+      }
+   }
+   tiles.start = start;
+   tiles.count = (unsigned)MIN(list->size-start, capacity);
+   tiles_path = (uintptr_t)path;
+   if (!tiles_initialized)
+   {
+      for (i = 0; i < MENU_TILES_MAX; i++)
+         gfx_thumbnail_init_blank(&tiles_art[i]);
+      tiles_initialized = true;
+   }
+   if (changed)
+   {
+      file_list_t *stack = MENU_LIST_GET(st->entries.list, 0);
+      tiles_in_archive = menu_tiles_archive_label(stack->list[stack->size-1].label);
+      tiles_column_offset = 0;
+      if (search_depth)
+         strlcpy(tiles.title,search->terms[search_depth-1],sizeof(tiles.title));
+      else
+         strlcpy(tiles.title, *path_basename(path) ? path_basename(path) : path, sizeof(tiles.title));
+      for (i = 0; i < MENU_TILES_MAX; i++)
+      {
+         size_t index = tiles.items[i].index;
+         /* Keep pending callbacks and textures in place only when the
+          * same entry still owns this slot after reflow. */
+         if (resized && index >= start && index - start < tiles.count
+               && index % capacity == i)
+            continue;
+         gfx_thumbnail_reset(&tiles_art[i]);
+         tiles.items[i].index = SIZE_MAX;
+      }
+   }
+   if (tiles.folder_previews != settings->bools.menu_file_browser_folder_previews)
+   {
+      tiles.folder_previews = settings->bools.menu_file_browser_folder_previews;
+      tiles_dirty = true;
+      /* Invalidate folder callbacks without disturbing file previews or focus. */
+      for (i = 0; i < MENU_TILES_MAX; i++)
+         if (tiles.items[i].folder && tiles.items[i].index != SIZE_MAX)
+         {
+            gfx_thumbnail_reset(&tiles_art[i]);
+            tiles.items[i].index = SIZE_MAX;
+         }
+   }
+   menu_tiles_update_buttons(st, dims, settings);
+   /* Keep outstanding decodes bounded, including video tasks whose
+    * transfer remains resident until the first frame is ready. */
+   for (i = 0; i < tiles.count; i++)
+      if (retro_atomic_load_acquire_int(&tiles_art[menu_tile_slot(&tiles, i)].status)
+            == GFX_THUMBNAIL_STATUS_PENDING)
+         requests++;
+   for (i = 0; i < tiles.count; i++)
+   {
+      unsigned slot = menu_tile_slot(&tiles, i);
+      menu_tile_t *tile = &tiles.items[slot];
+      const char *name = list->list[start+i].path;
+      unsigned type = list->list[start+i].type;
+      if (!name) name = "";
+      if (tile->index != start+i || strncmp(tile->name, name, sizeof(tile->name)-1))
+      {
+         enum image_type_enum format;
+         tiles_dirty = true;
+         if (tile->index != SIZE_MAX)
+            gfx_thumbnail_reset(&tiles_art[slot]);
+         tile->index = start+i;
+         strlcpy(tile->name, name, sizeof(tile->name));
+         tile->duration_us = 0;
+         tile->bytes = 0;
+         tile->parent = type == FILE_TYPE_PARENT_DIRECTORY;
+         tile->music = type == FILE_TYPE_MUSIC;
+         tile->archive = type == FILE_TYPE_CARCHIVE ||
+               (type == FILE_TYPE_PLAIN && path_extension_is_compressed(path_get_extension(name)));
+         tile->folder = type == FILE_TYPE_DIRECTORY || tile->parent;
+         format = tile->folder ? IMAGE_TYPE_NONE : image_texture_get_type(name);
+         tile->movie = type == FILE_TYPE_MOVIE || format == IMAGE_TYPE_WEBM
+                     || format == IMAGE_TYPE_MP4;
+         tile->image = !tile->movie && (type == FILE_TYPE_IMAGEVIEWER
+                     || type == FILE_TYPE_IMAGE || format != IMAGE_TYPE_NONE);
+         /* Archive members retain media types but cannot be opened
+          * by joining the archive filename and member as a directory. */
+         tile->poster = !tiles_in_archive && (tile->image || tile->movie
+               || (tile->folder && !tile->parent && *name && name[0] != '.'));
+      }
+      if (tile->poster && !tile->folder && requests < 2)
+      {
+         char full[PATH_MAX_LENGTH];
+         fill_pathname_join(full, path, name, sizeof(full));
+         gfx_thumbnail_request_poster(full, &tiles_art[slot], &tile->duration_us, &tile->bytes);
+         tile->poster = false;
+         requests++;
+      }
+      if (gfx_thumbnail_reset_if_orphaned(&tiles_art[slot]))
+         tile->poster = true;
+      if (tiles.folder_previews && tile->folder && tile->poster && folder_count < 2)
+         folders[folder_count++] = i;
+      /* Poster tasks fill these fields after the initial publication.
+       * Only the producer writes the pending snapshot. */
+      if (tile->bytes != tiles_pending.items[slot].bytes
+            || tile->duration_us != tiles_pending.items[slot].duration_us)
+         tiles_dirty = true;
+   }
+   /* Files first. Do not start folder scans while scrolling. */
+   if (folder_count && requests < 2 && menu_driver_get_current_time() >= tiles_folder_ready)
+   {
+      for (i = 0; i < folder_count && requests < 2; i++)
+      {
+         unsigned slot = menu_tile_slot(&tiles,folders[i]);
+         const char *name = list->list[start+folders[i]].path;
+         char full[PATH_MAX_LENGTH];
+         tiles.items[slot].poster = false;
+         if (!name || strlen(path) + strlen(name) + 2 > sizeof(full))
+            continue;
+         fill_pathname_join(full,path,name,sizeof(full));
+         gfx_thumbnail_request_poster(full,&tiles_art[slot],NULL,NULL);
+         requests++;
+      }
+   }
+   menu_tiles_publish();
+   return true;
+}
+
+static void menu_tile_quad(video_frame_info_t *info, int x, int y, int w, int h,
+      unsigned rgb, float alpha, uintptr_t *texture)
+{
+   float color[16];
+   int i;
+   for (i = 0; i < 16; i += 4)
+   {
+      color[i]   = (rgb >> 16) / 255.0f;
+      color[i+1] = ((rgb >> 8) & 255) / 255.0f;
+      color[i+2] = (rgb & 255) / 255.0f;
+      color[i+3] = alpha;
+   }
+   gfx_display_draw_quad(disp_get_ptr(), info->userdata, info->dims,
+         x, y, VIDEO_SCALE_PACK(w,h), info->dims, color, texture);
+}
+
+static void menu_tile_rect(video_frame_info_t *info, int x, int y, int w, int h, unsigned rgb)
+{
+   menu_tile_quad(info,x,y,w,h,rgb,1.0f,NULL);
+}
+
+void menu_tiles_draw_transition(video_frame_info_t *info, unsigned background)
+{
+   if (tiles_view.available && tiles_view.switch_alpha > 0.0f
+         && tiles_view.dims == info->dims)
+      menu_tile_quad(info,0,0,VIDEO_SCALE_W(info->dims),VIDEO_SCALE_H(info->dims),
+            background,tiles_view.switch_alpha,NULL);
+}
+
+static void menu_tiles_viewport(video_frame_info_t *info, bool begin)
+{
+   gfx_display_t *disp = disp_get_ptr();
+   video_driver_state_t *video = video_state_get_ptr();
+   if (!begin)
+   {
+      gfx_display_flush_batch(disp);
+      if (disp->dispctx->blend_end) disp->dispctx->blend_end(info->userdata);
+   }
+   if (video->current_video && video->current_video->set_viewport)
+      video->current_video->set_viewport(video->data, info->dims, begin, !begin);
+   if (begin && disp->dispctx->blend_begin) disp->dispctx->blend_begin(info->userdata);
+}
+
+typedef struct menu_tile_icons
+{
+   unsigned tab, folder, archive, zipper, music, image_ink, image, file, file_ink, video;
+} menu_tile_icons_t;
+
+static const menu_tile_icons_t menu_tile_dark_ink = {
+   0x794500, 0xAC6900, 0xA74519, 0xFFFFFF, 0x6844A0, 0xFFFFFF, 0x266682, 0x526B78, 0xFFFFFF, 0x00695C
+};
+static const menu_tile_icons_t menu_tile_light_ink = {
+   0xD89D26, 0xFFD570, 0xFFB478, 0x57331F, 0xC4B5FD, 0x183E58, 0x93D5F5, 0x8FAABA, 0x304655, 0x7BDBCA
+};
+
+static const menu_tiles_theme_t menu_tiles_default_theme = {
+   0x181A1E, 0x252A31, 0x284C60, 0x31383E, 0x79E1DB, 0x79E1DB,
+   0x304655, 0x226E76, 0xFFFFFF,
+   0xFFFFFFFF, 0xBFD5E6FF, 0xFFFFFFFF, 0xFFFFFFFF, 0xBFD5E6FF, 0xBFD5E6FF,
+   NULL, NULL, NULL, 0, 0, 0, 0, 0, {0, 0}, {0, 0}, 0, 0, NULL
+};
+
+/* The list button is drawn later in the same render pass. */
+static unsigned tiles_button_fg;
+/* Render-thread resources for the List overlay later in this frame. */
+static const menu_tiles_theme_t *tiles_theme;
+static float tiles_sort_progress = -1.0f;
+static const font_data_t *tiles_font;
+static uintptr_t tiles_cursor;
+static float tiles_cursor_size;
+static void menu_tiles_draw_sort(video_frame_info_t *info);
+static int tiles_list_search_x = -1;
+static void menu_tiles_draw_action_tip(video_frame_info_t *info, int x, int y, int u);
+
+static void menu_tiles_surface(video_frame_info_t *info, int x, int y,
+      int w, int h, int radius, unsigned rgb)
+{
+   if (tiles_theme->draw_highlight && radius > 0)
+   {
+      gfx_display_t *disp = disp_get_ptr();
+      gfx_display_flush_batch(disp);
+      gfx_display_blend_begin(disp->dispctx,info->userdata);
+      tiles_theme->draw_highlight(tiles_theme->userdata,info,x,y,w,h,radius,rgb);
+   }
+   else
+      menu_tile_rect(info,x,y,w,h,rgb);
+}
+
+static unsigned menu_tiles_mix_color(unsigned base, unsigned end, unsigned level)
+{
+   unsigned shift, rgb = 0;
+   for (shift = 0; shift < 24; shift += 8)
+      rgb |= ((((base >> shift) & 255) * (100-level) +
+               ((end >> shift) & 255) * level + 50) / 100) << shift;
+   return rgb;
+}
+
+static unsigned menu_tiles_button_color(enum menu_tile_button button)
+{
+   unsigned level = tiles_view.feedback[button];
+   unsigned base = button == TILE_BACK ? tiles_theme->header : tiles_theme->button;
+   unsigned end = button == TILE_BACK ? tiles_theme->button : tiles_theme->button_hover;
+   if (!level) return base;
+   if (level == 100) return end;
+   if (level > 100)
+   {
+      base = end;
+      end = tiles_theme->button_icon;
+      level = (level - 100) / 8;
+   }
+   return menu_tiles_mix_color(base, end, level);
+}
+
+static void menu_tiles_draw_search(video_frame_info_t *info, int x, int u)
+{
+   uintptr_t icon = tiles_theme->search_icon;
+   unsigned bg = menu_tiles_button_color(TILE_SEARCH);
+   menu_tiles_surface(info,x+2,2,u-4,u-4,u/3,bg);
+   if (icon)
+      menu_tile_quad(info,x,0,u,u,tiles_button_fg,1.0f,&icon);
+   else
+   {
+      /* Small pixel magnifier for drivers without a search texture. */
+      int d = MAX(1,u/16), i;
+      int left = x+(u-10*d)/2, top = (u-10*d)/2;
+      for (i = 0; i < 2; i++)
+      {
+         menu_tile_rect(info,left+2*d,top+i*6*d,3*d,d,tiles_button_fg);
+         menu_tile_rect(info,left+i*6*d,top+2*d,d,3*d,tiles_button_fg);
+         menu_tile_rect(info,left+d,top+(1+4*i)*d,d,d,tiles_button_fg);
+         menu_tile_rect(info,left+5*d,top+(1+4*i)*d,d,d,tiles_button_fg);
+      }
+      for (i = 6; i < 10; i++)
+         menu_tile_rect(info,left+i*d,top+i*d,d,d,tiles_button_fg);
+   }
+   if (tiles_view.search_depth)
+      menu_tile_rect(info,x+u/3,u-u/6,u/3,MAX(1,u/16),tiles_button_fg);
+}
+
+static void menu_tiles_draw_button(video_frame_info_t *info)
+{
+   int u = tiles_view.header, x = VIDEO_SCALE_W(info->dims) - (tiles_view.grid ? u : 2*u);
+   int i, d = u/5;
+   int y = tiles_view.grid ? 0 : (int)VIDEO_SCALE_H(info->dims)-2*u;
+   uintptr_t view = tiles_theme->view_icon[tiles_view.grid];
+   if (tiles_view.grid && tiles_view.search_button)
+      menu_tiles_draw_search(info,x-2*u,u);
+   if (tiles_view.sort.available)
+   {
+      uintptr_t sort = tiles_theme->sort_icon[tiles_view.sort.descending];
+      unsigned bg = menu_tiles_button_color(TILE_SORT);
+      menu_tiles_surface(info,x-u+2,y+2,u-4,u-4,u/3,bg);
+      if (sort)
+         menu_tile_quad(info,x-u+u/4,y+u/4,u/2,u/2,tiles_button_fg,1.0f,&sort);
+      else
+         for (i = 0; i < 3; i++)
+            menu_tile_rect(info,x-u+u/4,y+u/4+i*d,
+                  u/2-(tiles_view.sort.descending ? 2-i : i)*u/6,MAX(2,d/2),tiles_button_fg);
+   }
+   menu_tiles_surface(info,x+2,y+2,u-4,u-4,u/3,menu_tiles_button_color(TILE_VIEW));
+   if (view)
+      menu_tile_quad(info,x+u/4,y+u/4,u/2,u/2,tiles_button_fg,1.0f,&view);
+   else
+   {
+      for (i = 0; i < (tiles_view.grid ? 3 : 4); i++)
+      {
+         if (tiles_view.grid)
+            menu_tile_rect(info, x+u/4, u/4+i*d, u/2, MAX(2,d/2), tiles_button_fg);
+         else
+            menu_tile_rect(info, x+u/4+(i%2)*(u/2-d), y+u/4+(i/2)*(u/2-d), d,d,tiles_button_fg);
+      }
+   }
+   if (tiles_view.sort.open && tiles_font && tiles_font->size > 0)
+      menu_tiles_draw_sort(info);
+   menu_tiles_draw_action_tip(info,x,y,u);
+}
+
+static void menu_tiles_draw_cursor(video_frame_info_t *info,
+      uintptr_t cursor, float cursor_size)
+{
+   int w = VIDEO_SCALE_W(info->dims), h = VIDEO_SCALE_H(info->dims);
+   int u = tiles_view.header;
+   if (info->menu_mouse_enable && (info->fullscreen || info->input_driver_grab_mouse_state)
+         && (unsigned)tiles_view.mouse_x < (unsigned)w
+         && (unsigned)tiles_view.mouse_y < (unsigned)h)
+   {
+      int x = tiles_view.mouse_x, y = tiles_view.mouse_y;
+      if (cursor && cursor_size >= 1.0f)
+      {
+         static float white[16] = {1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1};
+         gfx_display_draw_cursor(disp_get_ptr(),info->userdata,info->dims,
+               true,white,cursor_size,cursor,x,y);
+      }
+      else
+      {
+         int r = MAX(5, u/5);
+         int b = MAX(1, r/7);
+         menu_tile_rect(info,x-r-b,y-2*b,2*(r+b),4*b,0);
+         menu_tile_rect(info,x-2*b,y-r-b,4*b,2*(r+b),0);
+         menu_tile_rect(info,x-r,y-b,2*r,2*b,0xFFFFFF);
+         menu_tile_rect(info,x-b,y-r,2*b,2*r,0xFFFFFF);
+      }
+   }
+}
+
+void menu_tiles_button(video_frame_info_t *info)
+{
+   if (!tiles_view.available || tiles_view.grid || !retro_atomic_load_acquire_int(&tiles_active)
+         || tiles_view.dims != info->dims || !disp_get_ptr()->dispctx)
+      return;
+   menu_tiles_viewport(info, true);
+   menu_tiles_draw_button(info);
+   /* List drivers draw their pointer before this overlay. */
+   if (tiles_view.sort.open || tiles_view.hover == MENU_TILES_SORT_BUTTON
+         || tiles_view.hover == -2)
+      menu_tiles_draw_cursor(info,tiles_cursor,tiles_cursor_size);
+   menu_tiles_viewport(info, false);
+}
+
+/* Measure in the driver's font and split only at UTF-8 boundaries. */
+static size_t menu_tile_fit(const font_data_t *font, const char *text,
+      size_t n, int space, float scale)
+{
+   size_t lo = 0, hi = n;
+   while (lo < hi)
+   {
+      size_t mid = (lo + hi + 1) / 2;
+      size_t end = mid;
+      while (end && ((unsigned char)text[end] & 0xC0) == 0x80) end--;
+      if (!end || font_driver_get_message_width((void*)font,text,end,scale) <= space)
+         lo = mid;
+      else
+         hi = mid-1;
+   }
+   while (lo && ((unsigned char)text[lo] & 0xC0) == 0x80) lo--;
+   return lo;
+}
+
+static void menu_tile_clip(const font_data_t *font, char *name, size_t capacity,
+      int width, float scale)
+{
+   size_t n = strlen(name);
+   if (font_driver_get_message_width((void*)font,name,n,scale) > width)
+   {
+      int space = width - font_driver_get_message_width((void*)font,"...",3,scale);
+      n = menu_tile_fit(font,name,MIN(n,capacity-4),space,scale);
+      memcpy(name+n, "...", 4);
+   }
+}
+
+/* Only the render thread reads or updates these tooltip layouts. */
+typedef struct menu_tile_tip
+{
+   int part, x, y, width, rows, line, pad;
+   retro_time_t ready;
+   char text[sizeof(tile_bar_view.part[0].name)+16];
+} menu_tile_tip_t;
+
+static menu_tile_tip_t tile_tip, file_tip;
+
+static void menu_tiles_layout_tip(video_frame_info_t *info,
+      const font_data_t *font, float scale, menu_tile_tip_t *tip,
+      const char *src, int left, int top, int height, int pad)
+{
+   char *dst = tip->text;
+   int w = VIDEO_SCALE_W(info->dims), h = VIDEO_SCALE_H(info->dims);
+   int space = w-4*pad;
+   tip->ready = info->frame_time + 400000;
+   tip->pad = pad;
+   tip->line = MAX(1,height*2/3);
+   tip->y = top;
+   tip->width = 0;
+   while (*src && tip->rows < 16 &&
+         tip->y+(tip->rows+1)*tip->line+3*pad <= h)
+   {
+      size_t n = menu_tile_fit(font,src,strlen(src),space,scale);
+      int measured;
+      if (!n)
+         break;
+      if (src[n] && (tip->rows == 15 ||
+            tip->y+(tip->rows+2)*tip->line+3*pad > h))
+      {
+         strlcpy(dst,src,sizeof(tip->text)-(dst-tip->text));
+         menu_tile_clip(font,dst,sizeof(tip->text)-(dst-tip->text),space,scale);
+      }
+      else
+      {
+         memcpy(dst,src,n);
+         dst[n] = '\0';
+      }
+      measured = font_driver_get_message_width((void*)font,dst,strlen(dst),scale);
+      tip->width = MAX(tip->width,measured);
+      tip->rows++;
+      src += n;
+      dst += n+1;
+   }
+   tip->x = MAX(pad,MIN(left,w-tip->width-3*pad));
+}
+
+static void menu_tiles_draw_tip(video_frame_info_t *info,
+      const font_data_t *font, float scale, unsigned color,
+      const menu_tile_tip_t *tip)
+{
+   const char *text = tip->text;
+   int row;
+   if (!tip->rows || info->frame_time < tip->ready)
+      return;
+   menu_tiles_surface(info,tip->x,tip->y,tip->width+2*tip->pad,
+         tip->rows*tip->line+2*tip->pad,tip->pad,color >> 8);
+   if (!tiles_view.grid)
+      gfx_display_blend_end(disp_get_ptr()->dispctx,info->userdata);
+   for (row = 0; row < tip->rows; row++)
+   {
+      gfx_display_draw_text(font,text,tip->x+tip->pad,
+            tip->y+tip->pad+row*tip->line+tip->line*3/4,
+            info->dims,(tiles_theme->header << 8) | 255,TEXT_ALIGN_LEFT,
+            scale,false,0.0f,false);
+      text += strlen(text)+1;
+   }
+}
+
+static void menu_tiles_draw_action_tip(video_frame_info_t *info, int x, int y, int u)
+{
+   static menu_tile_tip_t tip;
+   static unsigned last_dims;
+   static int last_x, last_y, last_unit;
+   static const font_data_t *last_font;
+   enum msg_hash_enums label;
+   int pad = u/6;
+   float scale;
+   bool above = !tiles_view.grid;
+   if (!tiles_theme->chevron_icon || tiles_view.sort.open ||
+         !tiles_font || tiles_font->size <= 0 || !u)
+      goto hide;
+   if (tiles_view.hover == -2)
+      label = tiles_view.grid ? MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_VIEW_LIST
+                              : MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_VIEW_TILES;
+   else if (tiles_view.hover == MENU_TILES_SORT_BUTTON && tiles_view.sort.available)
+   {
+      label = MENU_ENUM_LABEL_VALUE_PLAYLIST_MANAGER_SORT_MODE;
+      x -= u;
+   }
+   else if (tiles_view.grid && tiles_view.search_button &&
+         tiles_view.hover == MENU_TILES_SEARCH_BUTTON)
+   {
+      label = MENU_ENUM_LABEL_VALUE_SEARCH;
+      x -= 2*u;
+   }
+   else if (!tiles_view.grid && tiles_list_search_x >= 0)
+   {
+      label = MENU_ENUM_LABEL_VALUE_SEARCH;
+      x = tiles_list_search_x;
+      y = tile_bar_view.y+tile_bar_view.height-u;
+      above = false;
+   }
+   else
+      goto hide;
+   scale = 0.39f*u/tiles_font->size;
+   if (tip.part != (int)label || last_dims != info->dims ||
+         last_unit != u || last_x != x || last_y != y || last_font != tiles_font)
+   {
+      int w = VIDEO_SCALE_W(info->dims);
+      last_dims = info->dims;
+      last_x = x;
+      last_y = y;
+      last_unit = u;
+      last_font = tiles_font;
+      tip.part = (int)label;
+      tip.rows = 0;
+      menu_tiles_layout_tip(info,tiles_font,scale,&tip,msg_hash_to_str(label),
+            x,above ? pad : y+u+pad,u,pad);
+      tip.x = MAX(pad,MIN(x+(u-tip.width)/2-pad,w-tip.width-3*pad));
+      if (above)
+         tip.y = MAX(pad,y-tip.rows*tip.line-3*pad);
+   }
+   menu_tiles_draw_tip(info,tiles_font,scale,tiles_theme->header_text,&tip);
+   return;
+hide:
+   tip.part = -1;
+}
+
+/* Render-thread only. Offsets refer to the current snapshot's UTF-8
+ * names and are discarded whenever a new page or font arrives. */
+bool menu_tiles_draw_path(const font_data_t *font, video_frame_info_t *info,
+      int baseline, float scale, unsigned color, int search_hover_x)
+{
+   unsigned dims = info->dims;
+   const tile_path_bar_t *bar = &tile_bar_view;
+   static char text[TILE_PATH_MAX][sizeof(bar->part[0].name)+3];
+   static int chip_width[TILE_PATH_MAX];
+   static const font_data_t *last_font;
+   static float last_scale;
+   int i, tip = -1, pad = bar->height/6;
+   bool measure = tile_bar_measure || font != last_font || scale != last_scale;
+   tiles_list_search_x = search_hover_x;
+   if (!tiles_view.available || !tiles_view.sort.available || tiles_view.dims != dims
+         || bar->count < 2 || !font)
+   {
+      tile_tip.rows = 0;
+      tile_tip.part = -1;
+      return false;
+   }
+   for (i = 0; i < bar->count; i++)
+   {
+      bool current = i+1 == bar->count;
+      bool hover = tiles_view.hover == TILE_PATH_HIT-i;
+      int left = bar->part[i].left;
+      int width = bar->part[i].width;
+      unsigned level = current ? 0 : tiles_view.feedback[TILE_CRUMB+i];
+      if (measure)
+      {
+         strlcpy(text[i],bar->part[i].name,sizeof(text[i]));
+         menu_tile_clip(font,text[i],sizeof(text[i]),width-(current ? pad : 3*pad),scale);
+         if (!current)
+         {
+            int measured = font_driver_get_message_width((void*)font,text[i],strlen(text[i]),scale);
+            chip_width[i] = MIN(width-2*pad,measured+2*pad);
+         }
+      }
+      if (!tiles_view.sort.open && tiles_theme->chevron_icon &&
+          tiles_view.mouse_y >= bar->y && tiles_view.mouse_y < bar->y+bar->height &&
+          tiles_view.mouse_x >= left && tiles_view.mouse_x < left+(current ? width : chip_width[i]) &&
+          strcmp(text[i],bar->part[i].name))
+         tip = i;
+      if (level && tiles_theme->draw_highlight)
+      {
+         int height = bar->height-2*pad;
+         unsigned fill = menu_tiles_mix_color(tiles_theme->header,color >> 8,level/10);
+         menu_tiles_surface(info,left,bar->y+pad,chip_width[i],height,
+               MIN(height,chip_width[i])/2,fill);
+         if (!tiles_view.grid)
+            gfx_display_blend_end(disp_get_ptr()->dispctx,info->userdata);
+      }
+      gfx_display_draw_text(font,text[i],left+pad,baseline,dims,
+            current || hover || level ? color : (color & 0xFFFFFF00) | 0xC0,
+            TEXT_ALIGN_LEFT,scale,false,0.0f,false);
+      if (!current)
+      {
+         bool skipped = bar->skipped && i+2 == bar->count;
+         uintptr_t icon = tiles_theme->chevron_icon;
+         if (icon && !skipped)
+         {
+            int size = bar->height/2;
+            menu_tile_quad(info,left+width-pad-size/2,bar->y+(bar->height-size)/2,
+                  size,size,color >> 8,0.60f,&icon);
+         }
+         else
+            gfx_display_draw_text(font,skipped ? "..." : ">",left+width-2*pad,
+                  baseline,dims,(color & 0xFFFFFF00) | 0x99,TEXT_ALIGN_LEFT,scale,false,0.0f,false);
+      }
+   }
+   if (measure || tip != tile_tip.part)
+   {
+      tile_tip.part = tip;
+      tile_tip.rows = 0;
+      if (tip >= 0)
+         menu_tiles_layout_tip(info,font,scale,&tile_tip,bar->part[tip].name,
+               bar->part[tip].left,bar->y+bar->height+pad,bar->height,pad);
+   }
+   if (!tiles_view.grid)
+      menu_tiles_draw_tip(info,font,scale,color,&tile_tip);
+   tile_bar_measure = false;
+   last_font = font;
+   last_scale = scale;
+   return true;
+}
+
+static void menu_tiles_draw_density(video_frame_info_t *info,
+      const menu_sort_box_t *box, unsigned panel, float scale)
+{
+   static const enum msg_hash_enums labels[] = {
+      MENU_ENUM_LABEL_VALUE_MENU_TILE_DENSITY_COMPACT,
+      MENU_ENUM_LABEL_VALUE_MENU_TILE_DENSITY_STANDARD,
+      MENU_ENUM_LABEL_VALUE_MENU_TILE_DENSITY_LARGE
+   };
+   const menu_tiles_theme_t *t = tiles_theme;
+   int r = box->row, pad = r/4, x = box->x+pad, y = box->y+box->rows*r;
+   int width = box->width-2*pad, h = (r-pad/2) & ~1;
+   bool focus = tiles_view.sort.focus == MENU_TILES_SORT_ROWS;
+   int border = focus ? MAX(2,r/20) : MAX(1,r/32);
+   int radius = MAX(1,h/2-1);
+   unsigned outline = focus ? t->accent : menu_tiles_mix_color(panel,t->text >> 8,40);
+   float position = tiles_view.sort.density_position;
+   bool moving = position != (float)tiles_view.sort.density;
+   int i;
+   menu_tiles_surface(info,x,y,width,h,radius,outline);
+   menu_tiles_surface(info,x+border,y+border,width-2*border,h-2*border,radius-border,panel);
+   if (moving)
+   {
+      /* Slide behind the fixed labels. Round only the edge nearest
+       * an end cap so the fill stays inside the control's outline. */
+      int left = MAX(border,(int)(width*position/MENU_TILE_DENSITY_LAST));
+      int right = MIN(width-border,(int)(width*(position+1)/MENU_TILE_DENSITY_LAST));
+      int edge = radius - MIN(left,width-right);
+      int mid = x+(left+right)/2;
+      if (edge > 0)
+      {
+         menu_tiles_surface(info,x+left,y+border,right-left,h-2*border,edge,t->selection);
+         if (left < width-right) left += edge;
+         else right -= edge;
+      }
+      menu_tile_rect(info,x+left,y+border,right-left,h-2*border,t->selection);
+      menu_tile_rect(info,mid-pad,y+h-border-MAX(2,r/10),2*pad,MAX(1,r/24),t->selected_text >> 8);
+   }
+   scale *= MIN(0.9f,width/(8.0f*r));
+   for (i = 0; i < MENU_TILE_DENSITY_LAST; i++)
+   {
+      int left = x+width*i/MENU_TILE_DENSITY_LAST;
+      int right = x+width*(i+1)/MENU_TILE_DENSITY_LAST;
+      bool active = i == (int)(position+0.5f);
+      bool hover = tiles_view.hover == MENU_TILES_DENSITY_FIRST-i;
+      unsigned ink = active ? t->selected_text : t->text;
+      char label[256];
+      if (!moving && (active || hover))
+      {
+         unsigned fill = active ? t->selection : menu_tiles_mix_color(panel,t->text >> 8,8);
+         int l = left + (i == 0 ? border : 0);
+         int end = right - (i == MENU_TILE_DENSITY_LAST-1 ? border : 0);
+         if (i == 0 || i == MENU_TILE_DENSITY_LAST-1)
+         {
+            menu_tiles_surface(info,l,y+border,end-l,h-2*border,radius-border,fill);
+            if (i == 0) l = end-radius;
+            else end = l+radius;
+         }
+         menu_tile_rect(info,l,y+border,end-l,h-2*border,fill);
+      }
+      if (i)
+         menu_tile_rect(info,left,y+border,MAX(1,r/32),h-2*border,outline);
+      if (active && !moving)
+         menu_tile_rect(info,(left+right)/2-pad,y+h-border-MAX(2,r/10),2*pad,MAX(1,r/24),ink >> 8);
+      strlcpy(label,msg_hash_to_str(labels[i]),sizeof(label));
+      menu_tile_clip(tiles_font,label,sizeof(label),right-left-pad,scale);
+      gfx_display_draw_text(tiles_font,label,(left+right)/2,y+h/2+r/8,info->dims,
+            ink,TEXT_ALIGN_CENTER,scale,false,0.0f,false);
+   }
+}
+
+static void menu_tiles_draw_sort(video_frame_info_t *info)
+{
+   static const enum msg_hash_enums labels[] = {
+      MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_SORT,
+      MENU_ENUM_LABEL_VALUE_MENU_BROWSER_SORT_NAME,
+      MENU_ENUM_LABEL_VALUE_MENU_BROWSER_SORT_DATE,
+      MENU_ENUM_LABEL_VALUE_MENU_BROWSER_SORT_SIZE,
+      MENU_ENUM_LABEL_VALUE_MENU_BROWSER_SORT_TYPE,
+      MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_DESCENDING,
+      MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_TILE_DENSITY
+   };
+   const menu_tiles_theme_t *t = tiles_theme;
+   menu_sort_box_t box = menu_tiles_sort_box(&tiles_view);
+   int i, r = box.row, p = r/4;
+   int height = (box.rows+1)*r;
+   float scale = 0.39f*r/tiles_font->size;
+   float opening = tiles_view.sort.opening;
+   unsigned panel = t->draw_highlight
+         ? menu_tiles_mix_color(t->background,t->text >> 8,5) : t->background;
+   menu_tile_quad(info,0,0,VIDEO_SCALE_W(info->dims),VIDEO_SCALE_H(info->dims),
+         0,0.22f*(1.0f-opening),NULL);
+   menu_tiles_surface(info,box.x,box.y,box.width,height,r/2,panel);
+   menu_tile_quad(info,box.x+p,box.y+MENU_TILES_SORT_ROWS*r,box.width-2*p,1,
+         t->text >> 8,0.18f,NULL);
+   for (i = 0; i <= MENU_TILES_SORT_ROWS + tiles_view.grid; i++)
+   {
+      int y = box.y+i*r;
+      int label_width = box.width-r-p*2;
+      unsigned ink = i || t->draw_highlight ? t->text : t->hint;
+      float label_scale = !i && t->draw_highlight ? scale*1.1f : scale;
+      char label[256];
+      if (i && i <= MENU_TILES_SORT_ROWS)
+      {
+         unsigned index = i-1;
+         bool focus = index == tiles_view.sort.focus;
+         bool hover = tiles_view.hover == MENU_TILES_SORT_FIRST-(i-1);
+         bool checked = index == MENU_BROWSER_SORT_LAST
+               ? tiles_view.sort.descending : index == tiles_view.sort.key;
+         if (focus || hover)
+         {
+            int inset = p/2 + (int)(opening*p);
+            unsigned fill = focus ? t->selection : t->hover;
+            if (t->draw_highlight && !focus)
+               fill = menu_tiles_mix_color(panel,t->text >> 8,8);
+            menu_tiles_surface(info,box.x+inset,y+2,box.width-2*inset,r-4,(r-4)/2,fill);
+            ink = focus ? t->selected_text : t->text;
+         }
+         if (index == MENU_BROWSER_SORT_LAST && t->draw_switch && r >= 20)
+         {
+            unsigned size = r*4/5;
+            gfx_display_t *disp = disp_get_ptr();
+            gfx_display_flush_batch(disp);
+            gfx_display_blend_begin(disp->dispctx,info->userdata);
+            label_width -= p + p/2;
+            t->draw_switch(t->userdata,info,box.x+box.width-r-p/2,
+                  y+(r-(int)size)/2,size,checked,&tiles_sort_progress);
+         }
+         else if (checked && t->check_icon)
+         {
+            uintptr_t check = t->check_icon;
+            menu_tile_quad(info,box.x+box.width-r-p/2,y,r,r,ink >> 8,1.0f,&check);
+         }
+         else if (checked)
+         {
+            int x = box.x+box.width-r*3/4;
+            int d = MAX(1,r/16), j;
+            for (j = 0; j < 8; j++)
+               menu_tile_rect(info,x+j*d,y+r/2+(2-abs(j-2))*d,d,2*d,ink >> 8);
+         }
+      }
+      strlcpy(label,msg_hash_to_str(labels[i]),sizeof(label));
+      menu_tile_clip(tiles_font,label,sizeof(label),label_width,label_scale);
+      gfx_display_draw_text(tiles_font,label,box.x+p*2,y+r*2/3,info->dims,
+            ink,TEXT_ALIGN_LEFT,label_scale,false,0.0f,false);
+   }
+   if (tiles_view.grid)
+      menu_tiles_draw_density(info,&box,panel,scale);
+}
+
+typedef struct menu_tile_lines
+{
+   char detail[80];
+   uint16_t split, tail, keep;
+   bool wrapped, clipped;
+} menu_tile_lines_t;
+
+static void menu_tile_measure(menu_tile_lines_t *lines, const menu_tile_t *tile,
+      const font_data_t *font, int width, float scale)
+{
+   const char *name = tile->name;
+   size_t len = strlen(name);
+   size_t split, cut;
+   memset(lines, 0, sizeof(*lines));
+   if (tile->bytes && width > 0)
+   {
+      char duration[24] = {0};
+      if (tile->duration_us > 0)
+         menu_media_controls_time(duration,sizeof(duration),tile->duration_us);
+      snprintf(lines->detail,sizeof(lines->detail),"%s%s%.1f %s",duration,*duration ? "   " : "",
+            tile->bytes >= 1048576 ? tile->bytes/1048576.0 : tile->bytes/1024.0,
+            tile->bytes >= 1048576 ? "MB" : "KB");
+      menu_tile_clip(font,lines->detail,sizeof(lines->detail),width,scale*0.82f);
+   }
+   lines->wrapped = font_driver_get_message_width((void*)font,name,len,scale) > width;
+   if (!lines->wrapped)
+      return;
+   split = menu_tile_fit(font,name,len,width,scale);
+   cut = split;
+   /* Prefer a nearby separator. Keep the extension together. */
+   while (cut > split/3 && !strchr(" _-",name[cut-1])) cut--;
+   if (cut > split/3 && (cut > split/2 ||
+         font_driver_get_message_width((void*)font,name+cut,len-cut,scale) <= width))
+      split = cut;
+   else if (!tile->folder)
+   {
+      const char *dot = strrchr(name,'.');
+      if (dot && (size_t)(dot-name) > split/2 && dot <= name+split)
+         split = dot-name;
+   }
+   lines->split = (uint16_t)split;
+   while (name[split] == ' ') split++;
+   lines->tail = (uint16_t)split;
+   name += split;
+   len -= split;
+   lines->clipped = font_driver_get_message_width((void*)font,name,len,scale) > width;
+   if (lines->clipped)
+   {
+      int space = width - font_driver_get_message_width((void*)font,"...",3,scale);
+      lines->keep = (uint16_t)menu_tile_fit(font,name,len,space,scale);
+   }
+}
+
+/* Keep the first line anchored. Measure the next page only when due.
+ * The render thread owns one cache for the active tile. */
+static const char *menu_tile_reveal(const font_data_t *font, const char *name,
+      size_t keep, int width, float scale, retro_time_t now, retro_time_t *next)
+{
+   static char page[sizeof(tiles_view.items[0].name)+3];
+   static size_t offset;
+   size_t len, fit;
+   bool ellipsis = true;
+   if (*next && now < *next)
+      return page;
+   if (!*next || !name[offset])
+      offset = 0;
+   name += offset;
+   len = strlen(name);
+   fit = keep;
+   if (offset)
+   {
+      fit = menu_tile_fit(font,name,len,width,scale);
+      if (fit < len)
+      {
+         int dots = font_driver_get_message_width((void*)font,"...",3,scale);
+         size_t shorter = menu_tile_fit(font,name,len,width-dots,scale);
+         if (shorter)
+            fit = shorter;
+         else
+            ellipsis = false;
+      }
+   }
+   if (fit < len)
+   {
+      size_t cut = fit;
+      while (cut > fit/2 && !strchr(" _-",name[cut-1]))
+         cut--;
+      if (cut > fit/2)
+         fit = cut;
+   }
+   memcpy(page,name,fit);
+   page[fit] = '\0';
+   if (ellipsis && fit < len)
+      memcpy(page+fit,"...",4);
+   *next = now + (offset ? 2000000 : 1400000);
+   while (name[fit] == ' ')
+      fit++;
+   offset += fit;
+   return page;
+}
+
+static void menu_tiles_highlight(video_frame_info_t *info, int x, int y,
+      int cw, int rh, unsigned fill, bool selected)
+{
+   const menu_tiles_theme_t *theme = tiles_theme;
+   int radius = theme->draw_highlight ? MIN((int)tiles_view.header/4, (MIN(cw,rh)-6)/3) : 0;
+   if (radius > 0)
+      theme->draw_highlight(theme->userdata,info,x+3,y+3,cw-6,rh-6,radius,fill);
+   else
+      menu_tile_rect(info,x+3,y+3,cw-6,rh-6,fill);
+   if (selected)
+      menu_tile_rect(info,x+3,y+3+radius,3,rh-6-2*radius,theme->accent);
+}
+
+bool menu_tiles_frame(video_frame_info_t *info, const font_data_t *font,
+      uintptr_t cursor, float cursor_size, const menu_tiles_theme_t *theme)
+{
+   static menu_tile_lines_t lines[MENU_TILES_MAX];
+   static retro_time_t reveal_at;
+   static size_t reveal_index;
+   static int last_hover = -1;
+   static bool use_hover;
+   static const font_data_t *last_font;
+   static float last_scale, last_header_scale;
+   static bool measure;
+   unsigned i;
+   int w = VIDEO_SCALE_W(info->dims), h = VIDEO_SCALE_H(info->dims);
+   int u, cw, rh, pad;
+   int hovered_file = -1;
+   bool moving;
+   float scale, header_scale;
+   static char position[64], title[sizeof(tiles_view.title)+3];
+   static char status[256];
+   static size_t last_selected, last_total;
+   static int last_unit;
+   tiles_list_search_x = -1;
+   if (!retro_atomic_load_acquire_int(&tiles_active))
+   {
+      reveal_at = 0;
+      tiles_view.available = false;
+      tiles_sort_progress = -1.0f;
+      tiles_view.grid = false;
+      return false;
+   }
+   if (retro_atomic_cas_int(&tiles_lock, 0, 1))
+   {
+      if (tiles_pending.grid)
+      {
+         if (tiles_pending_dirty || !tiles_view.grid)
+         {
+            tiles_view = tiles_pending;
+            tiles_pending_dirty = false;
+            measure = true;
+         }
+         else
+            menu_tiles_copy_input(&tiles_view, &tiles_pending);
+      }
+      else
+      {
+         tiles_view.available = tiles_pending.available;
+         tiles_view.grid = false;
+         tiles_view.header = tiles_pending.header;
+         menu_tiles_copy_input(&tiles_view, &tiles_pending);
+         tiles_view.dims = tiles_pending.dims;
+      }
+      tiles_view.switch_alpha = tiles_pending.switch_alpha;
+      if (tiles_view.sort.available != tiles_pending.sort.available)
+         measure = true;
+      tiles_view.sort = tiles_pending.sort;
+      if (tile_bar_pending_dirty)
+      {
+         tile_bar_view = tile_bar_pending;
+         tile_bar_measure = true;
+         tile_bar_pending_dirty = false;
+      }
+      retro_atomic_store_release_int(&tiles_lock, 0);
+   }
+   if (!theme)
+      theme = &menu_tiles_default_theme;
+   tiles_theme = theme;
+   if (!tiles_view.sort.open || !theme->draw_switch)
+      tiles_sort_progress = -1.0f;
+   tiles_font = font;
+   tiles_cursor = cursor;
+   tiles_cursor_size = cursor_size;
+   tiles_button_fg = theme->button_icon;
+   if (!tiles_view.grid || tiles_view.dims != info->dims || !font || font->size <= 0
+         || !disp_get_ptr()->dispctx)
+   {
+      reveal_at = 0;
+      return false;
+   }
+   u = tiles_view.header;
+   cw = w / tiles_view.columns;
+   rh = tiles_view.height;
+   pad = u/4;
+   header_scale = u * ((h >= w && w >= 7*u && w < 10*u) ? 0.35f : 0.39f) / font->size;
+   scale = tiles_view.unit * (tiles_view.stacked ? 0.35f : 0.39f) / font->size;
+   if (last_font != font || last_scale != scale || last_header_scale != header_scale)
+      measure = true;
+   /* Controller navigation takes precedence over a parked mouse. */
+   if (tiles_view.hover != last_hover)
+      use_hover = tiles_view.hover >= 0;
+   else if (last_selected != tiles_view.selected)
+      use_hover = false;
+   last_hover = tiles_view.hover;
+   if (measure || reveal_index != (use_hover
+            ? tiles_view.start + tiles_view.hover : tiles_view.selected))
+   {
+      reveal_index = use_hover ? tiles_view.start + tiles_view.hover : tiles_view.selected;
+      reveal_at = 0;
+   }
+   menu_tiles_viewport(info, true);
+   menu_tile_rect(info,0,0,w,h,theme->background);
+   menu_tile_rect(info,0,0,w,u,theme->header);
+   if (tiles_view.feedback[TILE_BACK])
+      menu_tile_rect(info,0,0,u,u,menu_tiles_button_color(TILE_BACK));
+   if (measure)
+   {
+      strlcpy(title,tiles_view.title,sizeof(title));
+      menu_tile_clip(font,title,sizeof(title),menu_tiles_title_width(&tiles_view),header_scale);
+      if (tiles_view.browser_status)
+      {
+         int left = tiles_view.rows == 1 && tiles_view.columns > 1 ? cw : 0;
+         strlcpy(status, msg_hash_to_str((enum msg_hash_enums)tiles_view.browser_status),
+               sizeof(status));
+         if (w-left > 2*pad)
+            menu_tile_clip(font,status,sizeof(status),w-left-2*pad,header_scale);
+      }
+   }
+   if (last_selected != tiles_view.selected || last_total != tiles_view.total
+         || last_unit != u || last_font != font || last_header_scale != header_scale)
+   {
+      snprintf(position,sizeof(position),"%u/%u",(unsigned)tiles_view.selected+1,
+            (unsigned)tiles_view.total);
+      menu_tile_clip(font,position,sizeof(position),2*u-pad,header_scale*0.8f);
+      last_selected = tiles_view.selected;
+      last_total = tiles_view.total;
+      last_unit = u;
+   }
+   if (theme->back_icon)
+   {
+      uintptr_t back = theme->back_icon;
+      menu_tile_quad(info,0,0,u,u,
+            tiles_view.feedback[TILE_BACK] >= 50 ? theme->button_icon : theme->header_text >> 8,1.0f,&back);
+   }
+   else
+      gfx_display_draw_text(font,"<",pad,u*7/10,info->dims,
+            tiles_view.feedback[TILE_BACK] >= 50 ? (theme->button_icon << 8) | 255 : theme->header_text,TEXT_ALIGN_LEFT,
+            header_scale,false,0.0f,false);
+   {
+      bool trail = menu_tiles_draw_path(font,info,u*7/10,header_scale,theme->header_text,-1);
+      if (tiles_view.search_depth)
+      {
+         uintptr_t icon = theme->clear_icon;
+         unsigned bg = menu_tiles_button_color(TILE_CLEAR);
+         menu_tiles_surface(info,u+2,2,u-4,u-4,u/3,bg);
+         if (icon)
+            menu_tile_quad(info,u+u/6,u/6,u*2/3,u*2/3,tiles_button_fg,1.0f,&icon);
+         else
+            gfx_display_draw_text(font,"X",u+u/2,u*7/10,info->dims,
+                  (tiles_button_fg << 8) | 255,TEXT_ALIGN_CENTER,header_scale,false,0.0f,false);
+      }
+      if (!trail && menu_tiles_title_width(&tiles_view) > 0)
+         gfx_display_draw_text(font,title,tiles_view.search_depth ? 2*u+u/6 : u,
+               u*7/10,info->dims,theme->header_text,TEXT_ALIGN_LEFT,header_scale,false,0.0f,false);
+      if (w >= 10*u && !tiles_view.browser_status)
+         gfx_display_draw_text(font,position,w-(3+tiles_view.sort.available+tiles_view.search_button)*u,u*7/10,
+               info->dims,theme->counter,TEXT_ALIGN_LEFT,header_scale*0.8f,false,0.0f,false);
+   }
+   /* Parent Directory remains a normal tile. Keep status text outside
+    * its hit target, even on a short, single-row display. */
+   if (tiles_view.browser_status && tiles_view.total == 1)
+   {
+      int left = tiles_view.rows == 1 && tiles_view.columns > 1 ? cw : 0;
+      int top  = left ? u : u+rh;
+      if (w-left > 2*pad && h-top >= u/2)
+         gfx_display_draw_text(font,status,(left+w)/2,(top+h)/2+u/8,
+               info->dims,theme->hint,TEXT_ALIGN_CENTER,header_scale,false,0.0f,false);
+   }
+   pad = tiles_view.unit/4;
+   /* Draw before either cell's contents so moving left or up cannot
+    * cover the previous tile's icon or label. */
+   moving = tiles_view.focus_dx != 0 || tiles_view.focus_dy != 0;
+   if (moving)
+   {
+      unsigned target = (unsigned)(tiles_view.selected - tiles_view.start);
+      int x = (int)((target % tiles_view.columns + tiles_view.focus_dx)*cw + 0.5f);
+      int y = (int)((target / tiles_view.columns + tiles_view.focus_dy)*rh + 0.5f);
+      if ((unsigned)tiles_view.hover < tiles_view.count && (unsigned)tiles_view.hover != target)
+      {
+         unsigned hover = (unsigned)tiles_view.hover;
+         menu_tiles_highlight(info,hover%tiles_view.columns*cw,u+hover/tiles_view.columns*rh,
+               cw,rh,theme->hover,false);
+      }
+      menu_tiles_highlight(info,x,u+y,cw,rh,theme->selection,true);
+   }
+   for (i = 0; i < tiles_view.count; i++)
+   {
+      unsigned slot = menu_tile_slot(&tiles_view, i);
+      const menu_tile_t *tile = &tiles_view.items[slot];
+      int x = i%tiles_view.columns*cw, y = u+i/tiles_view.columns*rh;
+      bool stacked = tiles_view.stacked;
+      int unit = tiles_view.unit;
+      int size = stacked ? MIN(rh-2*unit-pad,cw-2*pad) : MIN(rh-2*pad, unit*3/2);
+      int top = y + (stacked ? pad : (rh-size)/2);
+      int tx = x + (stacked ? pad : size+2*pad);
+      int tw = cw - (stacked ? 2*pad : size+3*pad);
+      bool selected = tiles_view.start+i == tiles_view.selected;
+      unsigned press = i == tiles_view.pressed_entry ? tiles_view.feedback[TILE_ENTRY] : 0;
+      unsigned text_color = selected ? theme->selected_text : theme->text;
+      unsigned surface = selected ? theme->selection :
+            (int)i == tiles_view.hover ? theme->hover : theme->background;
+      uintptr_t texture = 0;
+      bool preview = (tile->image || tile->movie) &&
+            retro_atomic_load_acquire_int(&tiles_art[slot].status) == GFX_THUMBNAIL_STATUS_AVAILABLE;
+      bool folder_preview = tiles_view.folder_previews && tile->folder && !tile->parent &&
+            retro_atomic_load_acquire_int(&tiles_art[slot].status) == GFX_THUMBNAIL_STATUS_AVAILABLE;
+      const menu_tile_icons_t *icons = (3 * (surface >> 16) +
+            6 * ((surface >> 8) & 255) + (surface & 255) >= 1500)
+            ? &menu_tile_dark_ink : &menu_tile_light_ink;
+      if (!moving && (selected || (int)i == tiles_view.hover || press))
+      {
+         unsigned fill = press ? menu_tiles_mix_color(surface, text_color >> 8, press*12/200)
+                               : surface;
+         menu_tiles_highlight(info,x,y,cw,rh,fill,selected);
+      }
+      x += stacked ? (cw-size)/2 : pad;
+      if (!preview && theme->icon_texture)
+         texture = theme->icon_texture(theme->userdata,
+               tile->parent ? FILE_TYPE_PARENT_DIRECTORY :
+               tile->folder ? FILE_TYPE_DIRECTORY :
+               tile->archive ? FILE_TYPE_CARCHIVE :
+               tile->music ? FILE_TYPE_MUSIC :
+               tile->movie ? FILE_TYPE_MOVIE :
+               tile->image ? FILE_TYPE_IMAGE : FILE_TYPE_PLAIN);
+      if (preview)
+         gfx_thumbnail_draw_rounded(info->userdata,info->dims,&tiles_art[slot],stacked ? tx : x,top,
+               VIDEO_SCALE_PACK(stacked ? tw : size,size),theme->draw_highlight ? unit/5 : 0);
+      else if (texture)
+      {
+         unsigned rgb = tile->parent ? theme->accent :
+               tile->folder ? icons->folder : tile->archive ? icons->archive :
+               tile->music ? icons->music : tile->movie ? icons->video :
+               tile->image ? icons->image : icons->file;
+         int inset = 0;
+         /* Reuse the rounded mask as a single tinted quad. Keep the
+          * full folder silhouette behind any embedded preview. */
+         if (theme->icon_backplate && !folder_preview && size >= 32)
+         {
+            uintptr_t mask = theme->icon_backplate;
+            inset = size/6;
+            menu_tile_quad(info,x,top,size,size,rgb,0.14f,&mask);
+         }
+         menu_tile_quad(info,x+inset,top+inset,size-2*inset,size-2*inset,rgb,1.0f,&texture);
+      }
+      else if (tile->parent)
+      {
+         /* A stepped up arrow shares the grid's batched rectangles. */
+         int d = MAX(1, size/12);
+         int centre = x + size/2;
+         int y0 = top + (size-9*d)/2;
+         int j;
+         for (j = 0; j < 5; j++)
+            menu_tile_rect(info,centre-j*d-d/2,y0+j*d,(2*j+1)*d,d,theme->accent);
+         menu_tile_rect(info,centre-d-d/2,y0+5*d,3*d,4*d,theme->accent);
+      }
+      else if (tile->folder)
+      {
+         menu_tile_rect(info,x,top+size/8,size*2/5,size/5,icons->tab);
+         menu_tile_rect(info,x,top+size/4,size,size*5/8,icons->folder);
+      }
+      else if (tile->archive)
+      {
+         int d = MAX(1, size/14);
+         int centre = x + size/2;
+         int y0 = top + (size-12*d)/2;
+         int j;
+         menu_tile_rect(info,centre-5*d,y0,10*d,12*d,icons->archive);
+         for (j = 0; j < 6; j++)
+            menu_tile_rect(info,centre-2*d+(j&1)*d,y0+j*d,3*d,d,icons->zipper);
+         menu_tile_rect(info,centre-2*d,y0+6*d,4*d,4*d,icons->zipper);
+         menu_tile_rect(info,centre-d,y0+7*d,2*d,2*d,icons->archive);
+      }
+      else if (tile->music)
+      {
+         /* Beamed notes use the same batched rectangles as folders. */
+         int d = MAX(1, size/14);
+         int left = x + (size-11*d)/2;
+         int y0 = top + (size-11*d)/2;
+         unsigned ink = icons->music;
+         menu_tile_rect(info,left+3*d,y0,8*d,2*d,ink);
+         menu_tile_rect(info,left+3*d,y0+2*d,2*d,6*d,ink);
+         menu_tile_rect(info,left+9*d,y0+2*d,2*d,5*d,ink);
+         menu_tile_rect(info,left,y0+8*d,5*d,3*d,ink);
+         menu_tile_rect(info,left+6*d,y0+7*d,5*d,3*d,ink);
+      }
+      else if (tile->image)
+      {
+         /* A landscape identifies images even when no preview is available. */
+         int d = MAX(1, size/14);
+         int left = x + (size-14*d)/2;
+         int y0 = top + (size-11*d)/2;
+         unsigned ink = icons->image_ink;
+         menu_tile_rect(info,left,y0,14*d,11*d,icons->image);
+         menu_tile_rect(info,left+2*d,y0+2*d,2*d,2*d,ink);
+         menu_tile_rect(info,left+8*d,y0+5*d,2*d,d,ink);
+         menu_tile_rect(info,left+7*d,y0+6*d,4*d,d,ink);
+         menu_tile_rect(info,left+4*d,y0+6*d,d,d,ink);
+         menu_tile_rect(info,left+3*d,y0+7*d,9*d,d,ink);
+         menu_tile_rect(info,left+2*d,y0+8*d,11*d,d,ink);
+      }
+      else
+      {
+         menu_tile_rect(info,x+size/5,top+size/10,size*3/5,size*4/5,icons->file);
+         menu_tile_rect(info,x+size/3,top+size/3,size/3,2,icons->file_ink);
+         menu_tile_rect(info,x+size/3,top+size/2,size/3,2,icons->file_ink);
+      }
+      if (folder_preview)
+         gfx_thumbnail_draw(info->userdata,info->dims,&tiles_art[slot],
+               x+size/5,top+size/3,VIDEO_SCALE_PACK(size*3/5,size*5/12),
+               GFX_THUMBNAIL_ALIGN_CENTRE,1,1,NULL);
+      if (tile->movie && preview && theme->play_icon && theme->icon_backplate)
+      {
+         /* Anchor to the fitted poster, including portrait and letterboxed
+          * videos. The play icon has a transparent triangle at its centre. */
+         uintptr_t mask = theme->icon_backplate, play = theme->play_icon;
+         int width = stacked ? tw : size;
+         int left = stacked ? tx : x;
+         int diameter, margin;
+         float pw, ph;
+         int bx, by;
+         gfx_thumbnail_get_draw_dimensions(&tiles_art[slot],
+               VIDEO_SCALE_PACK(width,size),1.0f,&pw,&ph);
+         diameter = MAX(14, MIN(unit/2, (int)MIN(pw,ph)*2/3));
+         margin = MAX(1, diameter/10);
+         bx = left + (width+(int)pw)/2 - diameter - margin;
+         by = top + (size+(int)ph)/2 - diameter - margin;
+         bx = MAX(left,bx);
+         by = MAX(top,by);
+         menu_tile_quad(info,bx,by,diameter,diameter,0x101418,0.90f,&mask);
+         menu_tile_quad(info,bx,by,diameter,diameter,0xFFFFFF,1.0f,&play);
+      }
+      else if (tile->movie && !texture)
+      {
+         /* Mark videos even while a poster is pending or unavailable. */
+         int d = MAX(1, MIN(size/3, unit/2)/10);
+         int bx = (stacked ? tx+tw : x+size) - 10*d;
+         int by = top + size*5/6 - 9*d;
+         int j;
+         menu_tile_rect(info,bx,by,10*d,9*d,0x79E1DB);
+         for (j = 0; j < 4; j++)
+            menu_tile_rect(info,bx+(3+j)*d,by+(1+j)*d,d,(7-2*j)*d,0x181A1E);
+      }
+      {
+         int baseline = stacked ? top+size+3*pad
+            : y+rh/2+unit/7 - (tile->bytes ? pad : 0);
+         enum text_alignment align = stacked ? TEXT_ALIGN_CENTER : TEXT_ALIGN_LEFT;
+         char text[sizeof(tile->name)+3];
+         const char *name = tile->name;
+         const menu_tile_lines_t *line = &lines[slot];
+         if (stacked)
+            tx += tw/2;
+         if (measure)
+            menu_tile_measure(&lines[slot],tile,font,tw,scale);
+         if (line->wrapped)
+         {
+            memcpy(text,name,line->split);
+            text[line->split] = '\0';
+            gfx_display_draw_text(font,text,tx,stacked ? baseline : baseline-pad,info->dims,
+                  text_color,align,scale,false,0.0f,false);
+            baseline += stacked ? 2*pad : pad;
+            name += line->tail;
+            if (line->clipped)
+            {
+               memcpy(text,name,line->keep);
+               memcpy(text+line->keep,"...",4);
+               if (use_hover && (int)i == tiles_view.hover && theme->chevron_icon &&
+                     !tiles_view.sort.open && !press && !moving)
+                  hovered_file = (int)i;
+               name = hovered_file != (int)i && tiles_view.start+i == reveal_index && line->keep
+                     ? menu_tile_reveal(font,name,line->keep,tw,scale,
+                           info->frame_time,&reveal_at) : text;
+            }
+         }
+         if (tw > 0)
+            gfx_display_draw_text(font,name,tx,baseline,info->dims,
+                  text_color,align,scale,false,0.0f,false);
+         if (tile->bytes && tw > 0)
+            gfx_display_draw_text(font,line->detail,tx,baseline+2*pad,info->dims,
+                  selected ? theme->selected_hint : theme->hint,align,scale*0.82f,false,0.0f,false);
+      }
+   }
+   if (measure || file_tip.part != hovered_file)
+   {
+      file_tip.part = hovered_file;
+      file_tip.rows = 0;
+      if (hovered_file >= 0)
+      {
+         unsigned slot = menu_tile_slot(&tiles_view,hovered_file);
+         int left = hovered_file%tiles_view.columns*cw;
+         int top = u+hovered_file/tiles_view.columns*rh;
+         int gap = u/6;
+         int below = top+rh+gap;
+         menu_tiles_layout_tip(info,font,header_scale,&file_tip,
+               tiles_view.items[slot].name,left,u+gap,u,gap);
+         if (below+file_tip.rows*file_tip.line+3*gap <= h)
+            file_tip.y = below;
+         else
+            file_tip.y = MAX(u+gap,top-file_tip.rows*file_tip.line-3*gap);
+      }
+   }
+   measure = false;
+   last_font = font;
+   last_scale = scale;
+   last_header_scale = header_scale;
+   if (tiles_view.total > tiles_view.count)
+   {
+      size_t last = menu_tiles_last_start(&tiles_view);
+      int height = MAX(u/2, (int)((h-u)*tiles_view.rows / (last+tiles_view.rows)));
+      int offset = (int)((uint64_t)(h-u-height) * (tiles_view.start/tiles_view.columns) / last);
+      menu_tile_rect(info,w-3,u+offset,3,height,theme->scrollbar);
+   }
+   menu_tiles_draw_transition(info,theme->background);
+   menu_tiles_draw_tip(info,font,header_scale,theme->header_text,&tile_tip);
+   menu_tiles_draw_tip(info,font,header_scale,theme->header_text,&file_tip);
+   menu_tiles_draw_button(info);
+   menu_tiles_draw_cursor(info,cursor,cursor_size);
+   menu_tiles_viewport(info, false);
+   return true;
+}
