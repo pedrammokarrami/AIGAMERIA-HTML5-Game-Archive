@@ -1,0 +1,7 @@
+$ /opt/hostedtoolcache/node/22.24.0/x64/bin/node -e "const fs=require(\"node:fs\");const c=require(\"node:crypto\");const p=process.argv[1];const b=fs.readFileSync(p);if(b.length<1000)process.exit(2);console.log(JSON.stringify({bytes:b.length,sha256:c.createHash(\"sha256\").update(b).digest(\"hex\")}));" /home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/.build/cores/fceumm_libretro.so
+cwd: .
+timeout_ms: 60000
+
+{"bytes":4770232,"sha256":"add385e5cdca33c2eb5efa33a69916aa3fe1b84e7e78ecf4efce0c37ab04d98b"}
+
+[exit] code=0 signal=none timed_out=false

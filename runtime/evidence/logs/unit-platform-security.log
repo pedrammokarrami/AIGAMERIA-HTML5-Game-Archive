@@ -1,0 +1,96 @@
+$ /opt/hostedtoolcache/node/22.24.0/x64/bin/node --test runtime/test/platform-detector.test.mjs runtime/test/security.test.mjs
+cwd: .
+timeout_ms: 180000
+
+TAP version 13
+# Subtest: browser platform detection identifies Windows Chrome without inventing native execution
+ok 1 - browser platform detection identifies Windows Chrome without inventing native execution
+  ---
+  duration_ms: 0.889462
+  type: 'test'
+  ...
+# Subtest: browser platform detection identifies Linux, macOS, Android and iOS with honest limitations
+ok 2 - browser platform detection identifies Linux, macOS, Android and iOS with honest limitations
+  ---
+  duration_ms: 1.257256
+  type: 'test'
+  ...
+# Subtest: unknown and iOS browser environments do not overclaim architecture or JIT
+ok 3 - unknown and iOS browser environments do not overclaim architecture or JIT
+  ---
+  duration_ms: 0.177738
+  type: 'test'
+  ...
+# Subtest: node environment detection reports the server platform, not the user device
+ok 4 - node environment detection reports the server platform, not the user device
+  ---
+  duration_ms: 0.194183
+  type: 'test'
+  ...
+# Subtest: environment normalization and system aliases are strict
+ok 5 - environment normalization and system aliases are strict
+  ---
+  duration_ms: 0.415968
+  type: 'test'
+  ...
+# Subtest: archive guard rejects traversal, absolute paths, symlinks and duplicate members
+ok 6 - archive guard rejects traversal, absolute paths, symlinks and duplicate members
+  ---
+  duration_ms: 1.758814
+  type: 'test'
+  ...
+# Subtest: safe path helpers reject traversal and prototype-polluting JSON keys
+not ok 7 - safe path helpers reject traversal and prototype-polluting JSON keys
+  ---
+  duration_ms: 1.676559
+  type: 'test'
+  location: '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/security.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /unsafe/i. Input:
+    
+    'RuntimeSecurityError: game_file must be a safe relative POSIX path.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'game_file must be a safe relative POSIX path.'
+  stack: |-
+    assertSafeRelativePath (file:///home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/core/security/safe-paths.mjs:27:11)
+    file:///home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/security.test.mjs:34:23
+    getActual (node:assert:609:5)
+    Function.throws (node:assert:757:24)
+    TestContext.<anonymous> (file:///home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/security.test.mjs:34:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/security.test.mjs:34:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: bearer auth enforces read/write scopes and rate limiting
+ok 8 - bearer auth enforces read/write scopes and rate limiting
+  ---
+  duration_ms: 0.502789
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53.709117
+
+[exit] code=1 signal=none timed_out=false

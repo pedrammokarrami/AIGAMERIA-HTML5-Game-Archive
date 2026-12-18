@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T09:08:28.728Z",
+  "runtime_verification": {
+    "schema_version": "1.0.0",
+    "started_at": "2026-12-18T09:08:28.698Z",
+    "test_command": "node --test runtime/test/adapter-lifecycle.test.mjs",
+    "adapter": "libretro-native-host",
+    "result": "PASS",
+    "steps": [
+      {
+        "op": "initialize",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.717Z",
+        "summary": {
+          "library_name": "FCEUmm",
+          "library_version": "(SVN) b337715ec",
+          "valid_extensions": "fds|nes|unf|unif",
+          "input_supported": true,
+          "video_callback": true,
+          "audio_callback": true
+        }
+      },
+      {
+        "op": "getCapabilities",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.717Z",
+        "summary": {
+          "operations": {
+            "initialize": true,
+            "configure": true,
+            "loadGame": true,
+            "start": true,
+            "pause": true,
+            "resume": true,
+            "stop": true,
+            "reset": true,
+            "saveState": true,
+            "loadState": true,
+            "getStatus": true,
+            "getCapabilities": true,
+            "shutdown": true,
+            "inputEvents": true
+          },
+          "save_state_supported": true,
+          "reset_supported": true,
+          "memory_access_supported": true
+        }
+      },
+      {
+        "op": "configure",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.718Z",
+        "summary": {
+          "configured": true,
+          "input_profile": "fceumm-test-profile"
+        }
+      },
+      {
+        "op": "loadGame",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.720Z",
+        "summary": {
+          "rom_bytes": 24592,
+          "width": 256,
+          "height": 240,
+          "fps": 60.099827,
+          "sample_rate": 48000,
+          "serialize_size": 13758
+        }
+      },
+      {
+        "op": "start",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.720Z",
+        "summary": {
+          "first_frame": {
+            "ok": true,
+            "op": "run",
+            "frames_executed": 1,
+            "frames_this_run": 1,
+            "video_frames": 1,
+            "audio_frames": 798,
+            "duration_ms": 0,
+            "measured_fps": 0,
+            "state": "running"
+          }
+        }
+      },
+      {
+        "op": "step(5)",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.721Z",
+        "summary": {
+          "frames_executed": 6,
+          "video_frames": 6,
+          "audio_frames": 4791,
+          "duration_ms": 0,
+          "measured_fps": 0
+        }
+      },
+      {
+        "op": "input + step(1)",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.721Z",
+        "summary": {
+          "input_command": {
+            "ok": true,
+            "op": "input",
+            "port": 0,
+            "index": 0,
+            "id": 8,
+            "value": 1
+          },
+          "frames_executed": 7
+        }
+      },
+      {
+        "op": "pause",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.722Z",
+        "summary": {
+          "state": "paused",
+          "frames_executed": 7
+        }
+      },
+      {
+        "op": "resume + step(2)",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.722Z",
+        "summary": {
+          "frames_executed": 9,
+          "video_frames": 9
+        }
+      },
+      {
+        "op": "reset",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.722Z",
+        "summary": {
+          "ok": true,
+          "op": "reset",
+          "resets": 1,
+          "state": "running"
+        }
+      },
+      {
+        "op": "saveState",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.723Z",
+        "summary": {
+          "bytes": 13758,
+          "sha256": "4a0baf963ad7f0fb000b5aa2a12661d5e0c227b218fdfe319894e3fa54f05dfa",
+          "path": "slot-test.state"
+        }
+      },
+      {
+        "op": "loadState",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.723Z",
+        "summary": {
+          "ok": true,
+          "op": "loadState",
+          "bytes": 13758,
+          "serialize_size": 13758
+        }
+      },
+      {
+        "op": "stop",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.724Z",
+        "summary": {
+          "state": "stopped",
+          "frames_executed": 9
+        }
+      },
+      {
+        "op": "getCapabilities(after load)",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.724Z",
+        "summary": {
+          "save_state_supported": true,
+          "reset_supported": true,
+          "serialized_size": 13758,
+          "operations": {
+            "initialize": true,
+            "configure": true,
+            "loadGame": true,
+            "start": true,
+            "pause": true,
+            "resume": true,
+            "stop": true,
+            "reset": true,
+            "saveState": true,
+            "loadState": true,
+            "getStatus": true,
+            "getCapabilities": true,
+            "shutdown": true,
+            "inputEvents": true
+          }
+        }
+      },
+      {
+        "op": "shutdown",
+        "ok": true,
+        "timestamp": "2026-12-18T09:08:28.728Z",
+        "summary": {
+          "state": "SHUTDOWN",
+          "process_running": false
+        }
+      }
+    ],
+    "limitations": [
+      "Runtime and functional verification apply only to FCEUmm on this tested Linux x64 environment.",
+      "The ROM is a generated homebrew test fixture, not a commercial game.",
+      "The host counts video callbacks and discards pixels in headless mode; no visual/audio correctness or performance on a desktop is claimed.",
+      "Browser, Windows, macOS, Android and iOS execution through this adapter are not verified by this test."
+    ],
+    "runtime_id": "libretro-libretro-fceumm",
+    "display_name": "FCEUmm libretro core",
+    "source_repository": "libretro/libretro-fceumm",
+    "source_commit_sha": "fb919fb6fa881aaa6279b765d480220579e5c606",
+    "adapter_id": "libretro-native-host",
+    "platform": "linux-x86_64",
+    "process": {
+      "isolation": "separate child process",
+      "cwd": "per-session temporary workspace",
+      "environment": "minimal PATH/HOME/LANG/LC_ALL/AIGAMERIA_RUNTIME_CHILD",
+      "prlimit_applied": false,
+      "prlimit_path": null
+    },
+    "host": {
+      "path": "runtime/.build/libretro-host",
+      "bytes": 44144,
+      "sha256": "a06898225878ad04b023c2794400e11b825212d92b4ce46eca8332cdef9fca07"
+    },
+    "core": {
+      "path": "runtime/.build/cores/fceumm_libretro.so",
+      "bytes": 4770232,
+      "sha256": "add385e5cdca33c2eb5efa33a69916aa3fe1b84e7e78ecf4efce0c37ab04d98b"
+    },
+    "test_rom": {
+      "description": "AIGAMERIA-generated iNES header + 16 KiB PRG + 8 KiB CHR homebrew test fixture (SEI/CLD/JMP loop); no commercial ROM.",
+      "bytes": 24592,
+      "sha256": "3a0f56387c6a9ac061cff7796a7e555459b00aae478a96a03202b89772820a3d"
+    },
+    "library_name": "FCEUmm",
+    "library_version": "(SVN) b337715ec",
+    "valid_extensions": "fds|nes|unf|unif",
+    "frames_executed": 9,
+    "video_frames": 9,
+    "audio_frames": 7187,
+    "state_bytes": 13758,
+    "state_sha256": "4a0baf963ad7f0fb000b5aa2a12661d5e0c227b218fdfe319894e3fa54f05dfa",
+    "save_load_round_trip": true,
+    "reset_performed": true,
+    "input_command_accepted": true,
+    "operations": {
+      "initialize": true,
+      "configure": true,
+      "loadGame": true,
+      "start": true,
+      "pause": true,
+      "resume": true,
+      "stop": true,
+      "reset": true,
+      "saveState": true,
+      "loadState": true,
+      "getStatus": true,
+      "getCapabilities": true,
+      "shutdown": true,
+      "inputEvents": true
+    },
+    "verification_levels": {
+      "SOURCE_VERIFIED": true,
+      "BUILD_VERIFIED": true,
+      "RUNTIME_VERIFIED": true,
+      "FUNCTIONALLY_VERIFIED": true
+    },
+    "performance": {
+      "status": "MEASURED_LOCAL_HEADLESS_TEST",
+      "frames_executed": 9,
+      "duration_ms": 0,
+      "measured_fps_from_last_step": 0,
+      "scope": "Generated homebrew NES test fixture in an isolated native libretro host; not a game benchmark or mobile performance claim."
+    },
+    "logs": {
+      "adapter_log": "runtime/evidence/logs/adapter-fceumm.log.jsonl",
+      "core_build_log": "runtime/evidence/logs/build-fceumm-core.log",
+      "host_build_log": "runtime/evidence/logs/build-libretro-host.log",
+      "adapter_log_lines": 47
+    },
+    "finished_at": "2026-12-18T09:08:28.728Z"
+  },
+  "test_result": "PASS"
+}
