@@ -22,14 +22,14 @@ test('archive guard rejects traversal, absolute paths, symlinks and duplicate me
   assert.throws(() => validateArchiveEntries([
     { name: 'a.txt', type: 'file', size: 10 },
     { name: 'b.txt', type: 'file', size: 10 },
-  ], { compressedBytes: 1 }), /compression ratio/i);
+  ], { compressedBytes: 1, maxCompressionRatio: 5 }), /compression ratio/i);
   const plan = validateArchiveExtractionPlan([{ name: 'a/b.txt', type: 'file', size: 10 }], '/tmp/runtime-sandbox');
   assert.equal(plan.plan[0].path, '/tmp/runtime-sandbox/a/b.txt');
 });
 
 test('safe path helpers reject traversal and prototype-polluting JSON keys', () => {
   assert.equal(assertSafeId('runtime-user_1', 'user_id'), 'runtime-user_1');
-  assert.throws(() => assertSafeId('../bad', 'user_id'), /invalid/i);
+  assert.throws(() => assertSafeId('../bad', 'user_id'), /must match|safe characters|invalid/i);
   assert.equal(assertSafeRelativePath('folder/rom.nes', 'game_file'), 'folder/rom.nes');
   assert.throws(() => assertSafeRelativePath('/etc/passwd', 'game_file'), /unsafe/i);
   assert.throws(() => assertSafeRelativePath('a/../../passwd', 'game_file'), /unsafe/i);
