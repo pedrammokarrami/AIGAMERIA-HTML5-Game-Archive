@@ -1,0 +1,58 @@
+@layer components {
+    .nxm-toolbar {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        flex-shrink: 0;
+        column-gap: calc(var(--spacing) * 2);
+    }
+
+    .nxm-toolbar-group {
+        display: flex;
+        align-items: center;
+        column-gap: calc(var(--spacing) * 2);
+
+        > * {
+            flex-shrink: 0;
+        }
+    }
+
+    /* The button, and the field it shows to its left, over what's beside it rather than
+       pushing it aside, on the head's background. */
+    .nxm-toolbar-search {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    /* Fades out what the box covers; clicks pass through the fade. */
+    .nxm-toolbar-search-field {
+        position: absolute;
+        top: 0;
+        right: calc(100% + var(--spacing) * 1);
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        padding-left: calc(var(--spacing) * 9);
+        pointer-events: none;
+        background-image: linear-gradient(
+            to right,
+            transparent,
+            var(--color-surface-low) calc(var(--spacing) * 5)
+        );
+    }
+
+    .nxm-toolbar-search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: calc(var(--spacing) * 60);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-surface-low);
+        pointer-events: auto;
+
+        /* The input's own focus border marks it; no ring on top. */
+        .nxm-input:focus-visible {
+            outline: none;
+        }
+    }
+}

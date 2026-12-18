@@ -1,0 +1,45 @@
+--- a/net/minecraft/world/item/DyeColor.java
++++ b/net/minecraft/world/item/DyeColor.java
+@@ -44,10 +_,14 @@
+     public static final Codec<DyeColor> LEGACY_ID_CODEC = Codec.BYTE.xmap(DyeColor::byId, color -> (byte)color.id);
+     private final int id;
+     private final String name;
++    private final net.minecraft.tags.TagKey<Item> dyesTag;
++    private final net.minecraft.tags.TagKey<Item> dyedTag;
+ 
+     DyeColor(final int id, final String name) {
+         this.id = id;
+         this.name = name;
++        this.dyesTag = net.minecraft.tags.ItemTags.create("c", "dyes/" + name);
++        this.dyedTag = net.minecraft.tags.ItemTags.create("c", "dyed/" + name);
+     }
+ 
+     public int getId() {
+@@ -76,6 +_,27 @@
+     @Override
+     public String getSerializedName() {
+         return this.name;
++    }
++
++    /**
++     * Gets the tag key representing the set of items which provide this dye colour.
++     * @return A {@link net.minecraft.tags.TagKey<Item>} representing the set of items which provide this dye colour.
++     */
++    public net.minecraft.tags.TagKey<Item> getTag() {
++        return dyesTag;
++    }
++
++    /**
++     * Gets the tag key representing the set of items which are dyed with this colour.
++     * @return A {@link net.minecraft.tags.TagKey<Item>} representing the set of items which are dyed with this colour.
++     */
++    public net.minecraft.tags.TagKey<Item> getDyedTag() {
++        return dyedTag;
++    }
++
++    @Nullable
++    public static DyeColor getColor(ItemStack stack) {
++        return net.minecraftforge.common.ForgeHooks.getDyeColorFromItemStack(stack);
+     }
+ 
+     public static DyeColor getMixedColor(final ServerLevel level, final DyeColor dyeColor1, final DyeColor dyeColor2) {

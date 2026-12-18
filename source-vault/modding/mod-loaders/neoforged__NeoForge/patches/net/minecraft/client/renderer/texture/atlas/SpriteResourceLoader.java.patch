@@ -1,0 +1,25 @@
+--- a/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
++++ b/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
+@@ -29,7 +_,7 @@
+     Logger LOGGER = LogUtils.getLogger();
+ 
+     static SpriteResourceLoader create(Set<MetadataSectionType<?>> additionalMetadataSections) {
+-        return (spriteLocation, resource) -> {
++        return (spriteLocation, resource, constructor) -> {
+             Optional<AnimationMetadataSection> animationInfo;
+             Optional<TextureMetadataSection> textureInfo;
+             List<MetadataSectionType.WithValue<?>> additionalMetadata;
+@@ -70,9 +_,11 @@
+                 frameSize = new FrameSize(image.getWidth(), image.getHeight());
+             }
+ 
+-            return new SpriteContents(spriteLocation, frameSize, image, animationInfo, additionalMetadata, textureInfo);
++            return constructor.create(spriteLocation, frameSize, image, animationInfo, additionalMetadata, textureInfo);
+         };
+     }
+ 
+-    @Nullable SpriteContents loadSprite(Identifier spriteLocation, Resource resource);
++    default @Nullable SpriteContents loadSprite(Identifier spriteLocation, Resource resource) {
++        return this.loadSprite(spriteLocation, resource, SpriteContents::new);
++    }
+ }

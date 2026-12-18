@@ -1,0 +1,27 @@
+--- a/net/minecraft/server/level/ServerChunkCache.java
++++ b/net/minecraft/server/level/ServerChunkCache.java
+@@ -161,6 +_,12 @@
+             }
+         }
+ 
++        ChunkHolder chunkholder = this.getVisibleChunkIfPresent(pos);
++        if (chunkholder != null && chunkholder.currentlyLoading != null) {
++            // Neo: If the requested chunk is loading, bypass the future chain to prevent a deadlock.
++            return chunkholder.currentlyLoading;
++        }
++
+         profiler.incrementCounter("getChunkCacheMiss");
+         CompletableFuture<ChunkResult<ChunkAccess>> serverFuture = this.getChunkFutureMainThread(x, z, targetStatus, loadOrGenerate);
+         this.mainThreadProcessor.managedBlock(serverFuture::isDone);
+@@ -192,6 +_,11 @@
+         ChunkHolder chunkHolder = this.getVisibleChunkIfPresent(pos);
+         if (chunkHolder == null) {
+             return null;
++        }
++
++        if (chunkHolder.currentlyLoading != null) {
++            // Neo: If the requested chunk is loading, bypass the future chain to prevent a deadlock.
++            return chunkHolder.currentlyLoading;
+         }
+ 
+         ChunkAccess chunk = chunkHolder.getChunkIfPresent(ChunkStatus.FULL);

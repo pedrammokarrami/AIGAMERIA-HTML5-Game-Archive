@@ -1,0 +1,179 @@
+--- src/TerrariaNetCore/Terraria/Netplay.cs
++++ src/tModLoader/Terraria/Netplay.cs
+@@ -7,8 +_,11 @@
+ using NATUPNPLib;
+ using ReLogic.OS;
+ using Terraria.Audio;
++using Terraria.ID;
+ using Terraria.Localization;
+ using Terraria.Map;
++using Terraria.ModLoader;
++using Terraria.ModLoader.UI;
+ using Terraria.Net;
+ using Terraria.Net.Sockets;
+ using Terraria.Social;
+@@ -92,6 +_,12 @@
+ 		Main.ActiveNetDiagnosticsUI.Reset();
+ 	}
+ 
++	/// <summary>
++	/// Sets all world sections as unloaded for all clients. This results in all clients being sent the world sections again.
++	/// <br/><br/> This is used at the end of Hardmode world generation to force all clients to receive the tiles from the server again.
++	/// <br/><br/> If you are doing massive world changes in-game outside of the Hardmode transformation, this is a simple way to ensure that all clients see those tile changes without sending countless <see cref="NetMessage.SendTileSquare(int, int, int, TileChangeType)"/> messages.
++	/// <br/><br/> <b>Call on Server only!</b>
++	/// </summary>
+ 	public static void ResetSections()
+ 	{
+ 		RemoteClient[] clients = Clients;
+@@ -180,7 +_,7 @@
+ 		if (num != -1) {
+ 			Clients[num].Reset();
+ 			Clients[num].Socket = client;
+-			Console.WriteLine(Language.GetTextValue("Net.ClientConnecting", client.GetRemoteAddress()));
++			Logging.ServerConsoleLine(Language.GetTextValue("Net.ClientConnecting", client.GetRemoteAddress()));
+ 			return;
+ 		}
+ 
+@@ -203,7 +_,7 @@
+ 		writer.Write((byte)2);
+ 		kickMessage.Serialize(writer);
+ 		if (Main.dedServ)
+-			Console.WriteLine(Language.GetTextValue("CLI.ClientWasBooted", client.GetRemoteAddress().ToString(), kickMessage));
++			Logging.ServerConsoleLine(Language.GetTextValue("CLI.ClientWasBooted", client.GetRemoteAddress().ToString(), kickMessage));
+ 
+ 		int num = (int)writer.BaseStream.Position;
+ 		writer.BaseStream.Position = position;
+@@ -299,8 +_,16 @@
+ 					if (!Clients[i].Kicked && !Clients[i].IsAnnouncementCompleted)
+ 						Console.WriteLine(Language.GetTextValue("Net.ClientLostConnection", Clients[i].Socket.GetRemoteAddress()));
+ 
++					// TML: Re-order to prevent RemoteClient.Reset from re-instantiating the player before
++					//      execution ends up in PlayerLoader.PlayerDisconnect, which would invoke the hook
++					//      with useless Player/ModPlayer data.
++					//      Set the RemoteClient.State to 0 so SyncOnePlayer will still treat them as disconnected.
++					/*
+ 					Clients[i].Reset();
++					*/
++					Clients[i].State = 0;
+ 					NetMessage.SyncDisconnectedPlayer(i);
++					Clients[i].Reset();
+ 				}
+ 			}
+ 			else if (Clients[i].IsConnected()) {
+@@ -308,9 +_,6 @@
+ 				if (Clients[i].State == 10)
+ 					num++;
+ 			}
+-			else if (Clients[i].IsActive) {
+-				Clients[i].PendingTermination = true;
+-			}
+ 		}
+ 
+ 		HasFullyConnectedClients = num != 0;
+@@ -396,6 +_,12 @@
+ 
+ 	private static void ClientLoopSetup(RemoteAddress address)
+ 	{
++		string friendlyName = address.GetFriendlyName();
++		if (string.IsNullOrEmpty(friendlyName))
++			Utils.ShowFancyErrorMessage("Unable to find Steam Hosted Multiplayer server.", 0);
++
++		Logging.Terraria.InfoFormat("Connecting to {0}", friendlyName);
++
+ 		Connection.ResetSpecialFlags();
+ 		ResetNetDiag();
+ 		Main.ServerSideCharacter = false;
+@@ -412,7 +_,7 @@
+ 		Disconnect = false;
+ 		NetMessage.buffer[256].Reset();
+ 		Connection = new RemoteServer {
+-			ReadBuffer = new byte[1024]
++			ReadBuffer = new byte[ushort.MaxValue] // TML: 1024 -> ushort.MaxValue
+ 		};
+ 
+ 		Main.menuMode = 14;
+@@ -438,6 +_,24 @@
+ 						Ping.Reset();
+ 					}
+ 
++					if (Connection.State == 1 && ModNet.NetReloadActive && Main.netMode == 0) {
++						Main.netMode = 1;
++						SendKeepAliveDuringModReloadMessage();
++						Main.netMode = 0;
++					}
++					if (Connection.State == 1 && Main.menuMode == 888 && Main.MenuUI.CurrentState == Interface.serverModsDifferMessage && Main.netMode == 1) {
++						// Same logic as above, but not currently reloading, so netMode is still 1, so don't change it.
++						SendKeepAliveDuringModReloadMessage();
++					}
++					static void SendKeepAliveDuringModReloadMessage()
++					{
++						// Every 30 seconds. Need StopWatch as timer because this code called more frequently than game loop.
++						if (ModNet.NetReloadKeepAliveTimer.ElapsedMilliseconds > 30000) {
++							ModNet.NetReloadKeepAliveTimer.Restart();
++							new ModPacket(MessageID.KeepAliveDuringModReload).Send();
++						}
++					}
++
+ 					if (Connection.State == 2 && num != Connection.State)
+ 						Main.statusText = Language.GetTextValue("Net.SendingPlayerData");
+ 
+@@ -457,6 +_,9 @@
+ 						Main.cloudAlpha = Main.maxRaining;
+ 						Main.ToggleGameplayUpdates(state: false);
+ 						WorldGen.clearWorld();
++
++						SystemLoader.OnWorldLoad();
++
+ 						if (Main.mapEnabled)
+ 							Main.Map.Load();
+ 					}
+@@ -506,6 +_,11 @@
+ 			}
+ 
+ 			if (!Main.gameMenu) {
++				// This is only called in case of kicks and other sudden disconnects.
++				// The more common (client) call to this is in Main.SaveAndQuitCallback.
++				string originalStatusText = Main.statusText;
++				SystemLoader.OnWorldUnload();
++
+ 				Main.menuMode = 14;
+ 				Main.gameMenu = true;
+ 				Main.SwitchNetMode(0);
+@@ -515,6 +_,7 @@
+ 				Main.ActivePlayerFileData.StopPlayTimer();
+ 				SoundEngine.StopTrackedSounds();
+ 				MapHelper.noStatusText = false;
++				Main.statusText = originalStatusText;
+ 			}
+ 
+ 			if (Main.menuMode == 15 && Main.statusText == Language.GetTextValue("Net.LostConnection"))
+@@ -571,7 +_,29 @@
+ 		thread.Start();
+ 	}
+ 
++	/*
+ 	public static bool SetRemoteIP(string remoteAddress) => SetRemoteIPOld(remoteAddress);
++	*/
++
++	public static bool SetRemoteIP(string remoteAddress)
++	{
++		if (remoteAddress.Contains(':')) {
++			int colonInd = remoteAddress.LastIndexOf(':');
++
++			if (int.TryParse(remoteAddress.AsSpan(colonInd + 1), out int port)) {
++				remoteAddress = remoteAddress.Substring(0, colonInd);
++
++				bool set = SetRemoteIPOld(remoteAddress);
++
++				if (set)
++					ListenPort = port;
++
++				return set;
++			}
++		}
++
++		return SetRemoteIPOld(remoteAddress);
++	}
+ 
+ 	public static bool SetRemoteIPOld(string remoteAddress)
+ 	{

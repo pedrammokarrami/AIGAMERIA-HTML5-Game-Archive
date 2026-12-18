@@ -1,0 +1,269 @@
+#version 460
+#if defined(GL_AMD_gpu_shader_half_float)
+#extension GL_AMD_gpu_shader_half_float : require
+#elif defined(GL_EXT_shader_explicit_arithmetic_types_float16)
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#else
+#error No extension available for FP16.
+#endif
+#extension GL_EXT_shader_16bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int8 : require
+#extension GL_EXT_shader_8bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int16 : require
+#extension GL_KHR_cooperative_matrix : require
+#extension GL_KHR_memory_scope_semantics : require
+#extension GL_EXT_spirv_intrinsics : require
+layout(local_size_x = 32, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, std430) restrict readonly buffer SSBO
+{
+    uint8_t _m0[];
+} _21;
+
+layout(set = 0, binding = 0, std430) writeonly buffer _23_25
+{
+    uint8_t _m0[];
+} _25;
+
+spirv_instruction(set = "GLSL.std.450", id = 81) float16_t spvNClamp(float16_t, float16_t, float16_t);
+spirv_instruction(set = "GLSL.std.450", id = 81) f16vec2 spvNClamp(f16vec2, f16vec2, f16vec2);
+spirv_instruction(set = "GLSL.std.450", id = 81) f16vec3 spvNClamp(f16vec3, f16vec3, f16vec3);
+spirv_instruction(set = "GLSL.std.450", id = 81) f16vec4 spvNClamp(f16vec4, f16vec4, f16vec4);
+
+coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> CoopMatSaturateFP8(coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _43)
+{
+    uint _50;
+    _50 = 0u;
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> coop_output;
+    for (;;)
+    {
+        uint _51 = _50 + 1u;
+        coop_output[_50] = spvNClamp(_43[_50], float16_t(-448.0), float16_t(448.0));
+        if (_51 < uint(coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator>(0).length()))
+        {
+            _50 = _51;
+        }
+        else
+        {
+            break;
+        }
+    }
+    return coop_output;
+}
+
+coopmat<uint8_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> CoopMatFP16toFP8(coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _71)
+{
+    uint _79;
+    _79 = 0u;
+    coopmat<uint8_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> coop_output;
+    for (;;)
+    {
+        uint _80 = _79 + 2u;
+        uint _81 = _79 + 1u;
+        f16vec2 _86 = f16vec2(_71[_79], _71[_81]);
+        u8vec2 _105 = u8vec2(((float16BitsToUint16(_86 * f16vec2(float16_t(0.00390625))) + u16vec2(63)) >> u16vec2(7)) | ((float16BitsToUint16(_86) >> u16vec2(8)) & u16vec2(128)));
+        coop_output[_79] = _105.x;
+        coop_output[_81] = _105.y;
+        if (_80 < uint(coopmat<uint8_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator>(0).length()))
+        {
+            _79 = _80;
+        }
+        else
+        {
+            break;
+        }
+    }
+    return coop_output;
+}
+
+void main()
+{
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseA> _30;
+    coopMatLoad(_30, _21._m0, 0u, 32u, gl_CooperativeMatrixLayoutRowMajor);
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseB> _33;
+    coopMatLoad(_33, _21._m0, 512u, 32u, gl_CooperativeMatrixLayoutColumnMajor);
+    coopmat<float, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _37;
+    coopMatLoad(_37, _21._m0, 1024u, 64u, gl_CooperativeMatrixLayoutColumnMajor);
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _62 = coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator>(coopMatMulAdd(_30, _33, _37, 0));
+    coopmat<float16_t, gl_ScopeSubgroup, 16u, 16u, gl_MatrixUseAccumulator> _113 = CoopMatSaturateFP8(_62);
+    coopMatStore(CoopMatFP16toFP8(_113), _25._m0, 0u, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+}
+
+
+#if 0
+// SPIR-V disassembly
+// WaveSize(32)
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 116
+; Schema: 0
+OpCapability Shader
+OpCapability Float16
+OpCapability Int16
+OpCapability Int8
+OpCapability StorageBuffer8BitAccess
+OpCapability DenormPreserve
+OpCapability VulkanMemoryModel
+OpCapability CooperativeMatrixKHR
+OpExtension "SPV_KHR_8bit_storage"
+OpExtension "SPV_KHR_cooperative_matrix"
+OpExtension "SPV_KHR_float_controls"
+%55 = OpExtInstImport "GLSL.std.450"
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %15 "main" %21 %25
+OpExecutionMode %15 LocalSize 32 1 1
+OpExecutionMode %15 DenormPreserve 16
+OpName %15 "main"
+OpName %19 "SSBO"
+OpName %23 "SSBO"
+OpName %44 "CoopMatSaturateFP8"
+OpName %46 "coop_output"
+OpName %72 "CoopMatFP16toFP8"
+OpName %75 "coop_output"
+OpDecorate %18 ArrayStride 1
+OpMemberDecorate %19 0 Offset 0
+OpDecorate %19 Block
+OpDecorate %21 DescriptorSet 0
+OpDecorate %21 Binding 0
+OpDecorate %21 NonWritable
+OpDecorate %21 Restrict
+OpDecorate %22 ArrayStride 1
+OpMemberDecorate %23 0 Offset 0
+OpDecorate %23 Block
+OpDecorate %25 DescriptorSet 0
+OpDecorate %25 Binding 0
+OpDecorate %25 NonReadable
+%1 = OpTypeFloat 16
+%2 = OpTypeInt 32 0
+%3 = OpConstant %2 0
+%4 = OpConstant %2 16
+%6 = OpConstant %2 3
+%5 = OpTypeCooperativeMatrixKHR %1 %6 %4 %4 %3
+%7 = OpConstant %2 1
+%8 = OpTypeCooperativeMatrixKHR %1 %6 %4 %4 %7
+%9 = OpTypeFloat 32
+%10 = OpConstant %2 2
+%11 = OpTypeCooperativeMatrixKHR %9 %6 %4 %4 %10
+%12 = OpTypeCooperativeMatrixKHR %1 %6 %4 %4 %10
+%13 = OpTypeVoid
+%14 = OpTypeFunction %13
+%17 = OpTypeInt 8 0
+%18 = OpTypeRuntimeArray %17
+%19 = OpTypeStruct %18
+%20 = OpTypePointer StorageBuffer %19
+%21 = OpVariable %20 StorageBuffer
+%22 = OpTypeRuntimeArray %17
+%23 = OpTypeStruct %22
+%24 = OpTypePointer StorageBuffer %23
+%25 = OpVariable %24 StorageBuffer
+%27 = OpTypePointer StorageBuffer %17
+%29 = OpConstant %2 32
+%32 = OpConstant %2 512
+%35 = OpConstant %2 1024
+%36 = OpConstant %2 64
+%40 = OpTypeBool
+%41 = OpTypePointer Function %12
+%42 = OpTypeFunction %12 %41
+%52 = OpTypePointer Function %1
+%57 = OpConstant %1 -0x1.cp+8
+%58 = OpConstant %1 0x1.cp+8
+%65 = OpTypeCooperativeMatrixKHR %17 %6 %4 %4 %10
+%66 = OpTypeInt 16 0
+%67 = OpTypeVector %1 2
+%68 = OpTypeVector %66 2
+%69 = OpTypeVector %17 2
+%70 = OpTypeFunction %65 %41
+%74 = OpTypePointer Function %65
+%89 = OpConstant %66 8
+%90 = OpConstantComposite %68 %89 %89
+%92 = OpConstant %66 128
+%93 = OpConstantComposite %68 %92 %92
+%95 = OpConstant %1 0x1p-8
+%96 = OpConstantComposite %67 %95 %95
+%99 = OpConstant %66 63
+%100 = OpConstantComposite %68 %99 %99
+%102 = OpConstant %66 7
+%103 = OpConstantComposite %68 %102 %102
+%106 = OpTypePointer Function %17
+%15 = OpFunction %13 None %14
+%16 = OpLabel
+%62 = OpVariable %41 Function
+%113 = OpVariable %41 Function
+OpBranch %115
+%115 = OpLabel
+%28 = OpAccessChain %27 %21 %3 %3
+%30 = OpCooperativeMatrixLoadKHR %5 %28 %3 %29 NonPrivatePointer
+%31 = OpAccessChain %27 %21 %3 %32
+%33 = OpCooperativeMatrixLoadKHR %8 %31 %7 %29 NonPrivatePointer
+%34 = OpAccessChain %27 %21 %3 %35
+%37 = OpCooperativeMatrixLoadKHR %11 %34 %7 %36 NonPrivatePointer
+%38 = OpCooperativeMatrixMulAddKHR %11 %30 %33 %37
+%39 = OpFConvert %12 %38
+OpStore %62 %39
+%63 = OpFunctionCall %12 %44 %62
+%64 = OpAccessChain %27 %25 %3 %3
+OpStore %113 %63
+%114 = OpFunctionCall %65 %72 %113
+OpCooperativeMatrixStoreKHR %64 %114 %7 %4 NonPrivatePointer
+OpReturn
+OpFunctionEnd
+%44 = OpFunction %12 None %42
+%43 = OpFunctionParameter %41
+%45 = OpLabel
+%46 = OpVariable %41 Function
+%47 = OpCooperativeMatrixLengthKHR %2 %12
+OpBranch %48
+%48 = OpLabel
+%50 = OpPhi %2 %3 %45 %51 %48
+%51 = OpIAdd %2 %50 %7
+%53 = OpInBoundsAccessChain %52 %43 %50
+%54 = OpLoad %1 %53
+%56 = OpExtInst %1 %55 NClamp %54 %57 %58
+%59 = OpInBoundsAccessChain %52 %46 %50
+OpStore %59 %56
+%60 = OpULessThan %40 %51 %47
+OpLoopMerge %49 %48 None
+OpBranchConditional %60 %48 %49
+%49 = OpLabel
+%61 = OpLoad %12 %46
+OpReturnValue %61
+OpFunctionEnd
+%72 = OpFunction %65 None %70
+%71 = OpFunctionParameter %41
+%73 = OpLabel
+%75 = OpVariable %74 Function
+%76 = OpCooperativeMatrixLengthKHR %2 %65
+OpBranch %77
+%77 = OpLabel
+%79 = OpPhi %2 %3 %73 %80 %77
+%80 = OpIAdd %2 %79 %10
+%81 = OpIAdd %2 %79 %7
+%82 = OpInBoundsAccessChain %52 %71 %79
+%83 = OpLoad %1 %82
+%84 = OpInBoundsAccessChain %52 %71 %81
+%85 = OpLoad %1 %84
+%86 = OpCompositeConstruct %67 %83 %85
+%87 = OpBitcast %68 %86
+%88 = OpShiftRightLogical %68 %87 %90
+%91 = OpBitwiseAnd %68 %88 %93
+%94 = OpFMul %67 %86 %96
+%97 = OpBitcast %68 %94
+%98 = OpIAdd %68 %97 %100
+%101 = OpShiftRightLogical %68 %98 %103
+%104 = OpBitwiseOr %68 %101 %91
+%105 = OpUConvert %69 %104
+%107 = OpInBoundsAccessChain %106 %75 %79
+%108 = OpCompositeExtract %17 %105 0
+OpStore %107 %108
+%109 = OpInBoundsAccessChain %106 %75 %81
+%110 = OpCompositeExtract %17 %105 1
+OpStore %109 %110
+%111 = OpULessThan %40 %80 %76
+OpLoopMerge %78 %77 None
+OpBranchConditional %111 %77 %78
+%78 = OpLabel
+%112 = OpLoad %65 %75
+OpReturnValue %112
+OpFunctionEnd
+#endif

@@ -31,12 +31,12 @@
   "upstream_size_kb": 82744,
   "upstream_language": "C++",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:22.578Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:47:55.419Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__desmume",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
-    "12 files and 0 generated directories were excluded by policy."
+    "7 files and 0 generated directories were excluded by policy."
   ],
   "build_status": "NOT_PROBED",
   "build_probe_configured": false,
@@ -62,22 +62,22 @@
     "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
   },
   "known_limitations": [
-    "12 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "7 non-source/asset files were excluded by the AIGAMERIA asset policy.",
     "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
   ],
   "catalog_notes": "Nintendo DS libretro core.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
-    "file_count": 676,
+    "file_count": 681,
     "directory_count": 131,
-    "total_bytes": 10561280,
-    "source_file_count": 616,
-    "source_bytes": 9681933,
+    "total_bytes": 10661047,
+    "source_file_count": 621,
+    "source_bytes": 9781700,
     "license_files": [
       "desmume/COPYING",
       "desmume/src/utils/AsmJit/COPYING.txt",
@@ -149,8 +149,8 @@
       ".mac": 1,
       ".win": 1,
       ".txt": 4,
-      ".cpp": 159,
-      ".h": 303,
+      ".cpp": 162,
+      ".h": 305,
       ".dat": 2,
       ".common": 1,
       ".libretro": 1,
@@ -188,9 +188,9 @@
     ]
   },
   "exclusions": {
-    "removed_files_count": 12,
+    "removed_files_count": 7,
     "removed_generated_dirs_count": 0,
-    "removed_bytes": 1686194,
+    "removed_bytes": 1586427,
     "removed_files_examples": [
       {
         "path": "desmume/src/libretro-common/samples/utils/md5.exe",
@@ -213,26 +213,6 @@
         "reason": "blocked_asset_extension:.exe"
       },
       {
-        "path": "desmume/src/firmware.cpp",
-        "bytes": 40242,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "desmume/src/bios.cpp",
-        "bytes": 39926,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "desmume/src/firmware.h",
-        "bytes": 10788,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "desmume/src/addons/slot1_retail_nand.cpp",
-        "bytes": 7950,
-        "reason": "bios_or_firmware_name"
-      },
-      {
         "path": "tools/nds_firmware_tool/nds_firmware_tool_VS2008.vcproj",
         "bytes": 4739,
         "reason": "bios_or_firmware_name"
@@ -240,11 +220,6 @@
       {
         "path": "tools/nds_firmware_tool/nds_firmware_tool_VS2008.sln",
         "bytes": 913,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "desmume/src/bios.h",
-        "bytes": 861,
         "reason": "bios_or_firmware_name"
       },
       {
@@ -327,12 +302,6 @@
             "line": 3278,
             "pattern": "screenshot",
             "excerpt": "// takes a screenshot and returns it in gdstr format"
-          },
-          {
-            "path": "desmume/src/path.cpp",
-            "line": 253,
-            "pattern": "screenshot",
-            "excerpt": "ReadKey(pathToScreenshots, SCREENSHOTKEY);"
           }
         ]
       },
@@ -386,12 +355,6 @@
             "line": 84,
             "pattern": "mouse",
             "excerpt": "static bool mouse_enable = false;"
-          },
-          {
-            "path": "desmume/src/frontend/libretro/libretro_core_options.h",
-            "line": 739,
-            "pattern": "mouse",
-            "excerpt": "\"desmume_pointer_mouse\","
           }
         ]
       },
@@ -410,12 +373,6 @@
             "line": 544,
             "pattern": "read_memory",
             "excerpt": "size_t EMUFILE::read_MemoryStream(EMUFILE_MEMORY &ms)"
-          },
-          {
-            "path": "desmume/src/emufile.h",
-            "line": 136,
-            "pattern": "read_memory",
-            "excerpt": "size_t read_MemoryStream(EMUFILE_MEMORY &ms);"
           }
         ]
       },
@@ -434,12 +391,6 @@
             "line": 75,
             "pattern": "savestate",
             "excerpt": "void gpu_savestate(EMUFILE &os);"
-          },
-          {
-            "path": "desmume/src/MMU.cpp",
-            "line": 2001,
-            "pattern": "savestate",
-            "excerpt": "void TGXSTAT::savestate(EMUFILE &f)"
           }
         ]
       },
@@ -458,12 +409,6 @@
             "line": 75,
             "pattern": "savestate",
             "excerpt": "void gpu_savestate(EMUFILE &os);"
-          },
-          {
-            "path": "desmume/src/MMU.cpp",
-            "line": 1220,
-            "pattern": "save_state",
-            "excerpt": "bool DSI_TSC::save_state(EMUFILE &os)"
           }
         ]
       },
@@ -482,12 +427,6 @@
             "line": 45,
             "pattern": "movie",
             "excerpt": "#include \"movie.h\""
-          },
-          {
-            "path": "desmume/src/NDSSystem.h",
-            "line": 449,
-            "pattern": "movie",
-            "excerpt": "// (movie playback is another example.)"
           }
         ]
       },
@@ -520,16 +459,10 @@
             "excerpt": "#include \"gdbstub.h\""
           },
           {
-            "path": "desmume/src/debug.cpp",
-            "line": 143,
-            "pattern": "breakpoint",
-            "excerpt": "//HACKY BREAKPOINTS!"
-          },
-          {
-            "path": "desmume/src/filter/xbrz.cpp",
-            "line": 449,
+            "path": "desmume/src/bios.cpp",
+            "line": 1113,
             "pattern": "debugger",
-            "excerpt": "__declspec(thread) bool breakIntoDebugger = false;"
+            "excerpt": "TEMPLATE static u32 isDebugger()"
           }
         ]
       },
@@ -548,12 +481,6 @@
             "line": 2011,
             "pattern": "netplay",
             "excerpt": "* implement frame-sensitive frontend features such as netplay or"
-          },
-          {
-            "path": "desmume/src/libretro-common/include/net/net_compat.h",
-            "line": 23,
-            "pattern": "netplay",
-            "excerpt": "#ifndef LIBRETRO_SDK_NETPLAY_COMPAT_H__"
           }
         ]
       },
@@ -590,12 +517,6 @@
             "line": 21,
             "pattern": "android",
             "excerpt": "COREFLAGS := -DANDROID $(INCDIR) $(JIT) -Wno-c++11-narrowing"
-          },
-          {
-            "path": "desmume/src/frontend/libretro/libretro_core_options.h",
-            "line": 155,
-            "pattern": "android",
-            "excerpt": "#if defined(IOS) || defined(ANDROID)"
           }
         ]
       },
@@ -614,12 +535,6 @@
             "line": 23,
             "pattern": "_WIN32",
             "excerpt": "#if defined(_WIN32)"
-          },
-          {
-            "path": "desmume/src/ROMReader.cpp",
-            "line": 31,
-            "pattern": "_WIN32",
-            "excerpt": "#if defined(_WIN32) && defined(_MSVC_VER)"
           }
         ]
       },
@@ -638,12 +553,6 @@
             "line": 3606,
             "pattern": "X11",
             "excerpt": "case eng_3D_FOG_TABLE+0x10: case eng_3D_FOG_TABLE+0x11: case eng_3D_FOG_TABLE+0x12: case eng_3D_FOG_TABLE+0x13:"
-          },
-          {
-            "path": "desmume/src/NDSSystem.cpp",
-            "line": 2308,
-            "pattern": "X11",
-            "excerpt": "T1WriteLong(MMU.ARM9_BIOS, 0x02D0, 0x112FFF3C); //BLXNE R12"
           }
         ]
       },
@@ -662,12 +571,6 @@
             "line": 37,
             "pattern": "__APPLE__",
             "excerpt": "#elif defined(__APPLE__)"
-          },
-          {
-            "path": "desmume/src/gdbstub/gdbstub.cpp",
-            "line": 46,
-            "pattern": "darwin",
-            "excerpt": "#elif defined HOST_BSD || defined HOST_DARWIN"
           }
         ]
       },
@@ -686,12 +589,6 @@
             "line": 25,
             "pattern": "ios",
             "excerpt": "#include <iosfwd>"
-          },
-          {
-            "path": "desmume/src/MMU.cpp",
-            "line": 189,
-            "pattern": "ios",
-            "excerpt": "/* FX*/\tDUP16(MMU.ARM9_BIOS)"
           }
         ]
       },
@@ -710,12 +607,6 @@
             "line": 79,
             "pattern": "LoadLibrary",
             "excerpt": "dylib_t lib  = LoadLibrary(path);"
-          },
-          {
-            "path": "desmume/src/libretro-common/include/libretro.h",
-            "line": 2289,
-            "pattern": "dlsym",
-            "excerpt": "* libretro entry points (static linking or dlsym)."
           }
         ]
       },
@@ -739,20 +630,14 @@
             "line": 3048,
             "pattern": "bot",
             "excerpt": "// For the Blend effect, both first and second target flags must be checked."
-          },
-          {
-            "path": "desmume/src/GPU.h",
-            "line": 53,
-            "pattern": "bot",
-            "excerpt": "// should work fine for both SSE4.1 and SSE2."
           }
         ]
       }
     },
     "verification_method": "source_keyword_scan",
     "runtime_verified": false,
-    "scanned_files": 616,
-    "scanned_bytes": 8864721,
+    "scanned_files": 621,
+    "scanned_bytes": 8964488,
     "scan_truncated": false,
     "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
   },
@@ -763,11 +648,14 @@
     "medium_count": 0,
     "high_findings": [],
     "medium_findings": [],
-    "scanned_files": 622,
-    "scanned_bytes": 8398181,
+    "scanned_files": 627,
+    "scanned_bytes": 8497948,
     "scan_truncated": false
   },
-  "local_content_hash": "fb1d753cfaff836ef20ae54e3769bd24228081c3b32005062a8aa709e4168bcf",
+  "local_content_hash": "2bf747cad9e10aa5228f8c2f969016d3e2572d745201a41d854509e908018430",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

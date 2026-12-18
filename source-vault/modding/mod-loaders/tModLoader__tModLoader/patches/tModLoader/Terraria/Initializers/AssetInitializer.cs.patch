@@ -1,0 +1,62 @@
+--- src/TerrariaNetCore/Terraria/Initializers/AssetInitializer.cs
++++ src/tModLoader/Terraria/Initializers/AssetInitializer.cs
+@@ -12,25 +_,49 @@
+ using Terraria.ID;
+ using Terraria.IO;
+ using Terraria.Testing;
++using Terraria.ModLoader.Assets;
++using Terraria.ModLoader.UI;
+ using Terraria.Utilities;
+ 
+ namespace Terraria.Initializers;
+ 
+ public static class AssetInitializer
+ {
++	// Added by TML.
++	internal static AssetReaderCollection assetReaderCollection;
++
+ 	public static void CreateAssetServices(GameServiceContainer services)
+ 	{
+-		AssetReaderCollection assetReaderCollection = new AssetReaderCollection();
++		assetReaderCollection = new AssetReaderCollection();
+ 		assetReaderCollection.RegisterReader(new PngReader(services.Get<IGraphicsDeviceService>().GraphicsDevice), ".png");
+ 		assetReaderCollection.RegisterReader(new XnbReader(services), ".xnb");
+ #if XNA && !SERVER
+ 		assetReaderCollection.RegisterReader(new FxReader(services.Get<IGraphicsDeviceService>().GraphicsDevice), ".fx");
+ #endif
++
++		// TML readers
++		assetReaderCollection.RegisterReader(new RawImgReader(Main.instance.Services.Get<IGraphicsDeviceService>().GraphicsDevice), ".rawimg");
++		assetReaderCollection.RegisterReader(new FxcReader(Main.instance.Services.Get<IGraphicsDeviceService>().GraphicsDevice), ".fxc");
++		assetReaderCollection.RegisterReader(new WavReader(), ".wav");
++		assetReaderCollection.RegisterReader(new MP3Reader(), ".mp3");
++		assetReaderCollection.RegisterReader(new OggReader(), ".ogg");
++
++		/*
+ 		AsyncAssetLoader asyncAssetLoader = new AsyncAssetLoader(assetReaderCollection, 20);
+ 		asyncAssetLoader.RequireTypeCreationOnTransfer(typeof(Texture2D));
+ 		asyncAssetLoader.RequireTypeCreationOnTransfer(typeof(DynamicSpriteFont));
+ 		asyncAssetLoader.RequireTypeCreationOnTransfer(typeof(SpriteFont));
++		*/
++		XnbReader.LoadOnMainThread<Texture2D>.Value = true;
++		XnbReader.LoadOnMainThread<DynamicSpriteFont>.Value = true;
++		XnbReader.LoadOnMainThread<SpriteFont>.Value = true;
++		XnbReader.LoadOnMainThread<Effect>.Value = true;
++		AssetRepository.SetMainThread();
++
++		/*
+ 		IAssetRepository assetRepository = new AssetRepository(new AssetLoader(assetReaderCollection), asyncAssetLoader);
++		*/
++		var assetRepository = new AssetRepository(assetReaderCollection);
+ 		assetRepository.AssetValueUpdatedHandler = (AssetValueUpdated)Delegate.Combine(assetRepository.AssetValueUpdatedHandler, new AssetValueUpdated(TagAsset));
+ 		services.AddService(typeof(AssetReaderCollection), assetReaderCollection);
+ 		services.AddService(typeof(IAssetRepository), assetRepository);
+@@ -646,6 +_,8 @@
+ 		Main.ResourceSetsManager.LoadContent(mode);
+ 		Main.MinimapFrameManagerInstance.LoadContent(mode);
+ 		Main.AchievementAdvisor.LoadContent();
++
++		UICommon.LoadTextures(); // Added by TML.
+ 	}
+ 
+ 	private static Asset<T> LoadAsset<T>(string assetName, AssetRequestMode mode) where T : class => Main.Assets.Request<T>(assetName, mode);

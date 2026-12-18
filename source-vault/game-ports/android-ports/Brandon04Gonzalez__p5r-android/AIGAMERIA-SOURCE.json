@@ -1,0 +1,569 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "brandon04gonzalez-p5r-android",
+  "title": "p5r-android",
+  "category": "game-ports",
+  "subcategory": "android-ports",
+  "kind": "android_game_port",
+  "platforms": [
+    "Android",
+    "Persona 5 Royal"
+  ],
+  "execution_targets": [
+    "Android",
+    "Touch controls"
+  ],
+  "maturity": "experimental",
+  "original_url": "https://github.com/Brandon04Gonzalez/p5r-android",
+  "repository_owner": "Brandon04Gonzalez",
+  "repository_name": "p5r-android",
+  "repository_full_name": "Brandon04Gonzalez/p5r-android",
+  "original_repository_input": "Brandon04Gonzalez/p5r-android",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "6a0a13b9af5df3b5dc45d9d5b61bad7f78e3df4e",
+  "upstream_commit_url": "https://github.com/Brandon04Gonzalez/p5r-android/commit/6a0a13b9af5df3b5dc45d9d5b61bad7f78e3df4e",
+  "upstream_version": "main@6a0a13b9af5d",
+  "upstream_description": "Persona 5 Royal for Android: a native port that runs your own dump (the APK holds no game code or data)",
+  "upstream_stars": 300,
+  "upstream_forks": 57,
+  "upstream_pushed_at": "2026-11-20T11:40:58Z",
+  "upstream_size_kb": 90541,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:51:18.143Z",
+  "local_directory": "source-vault/game-ports/android-ports/Brandon04Gonzalez__p5r-android",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "EXPERIMENTAL",
+  "license": {
+    "identifier": "MIT",
+    "spdx_identifier": "MIT",
+    "name": "MIT License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "third_party/libadrenotools/LICENSE",
+      "third_party/libadrenotools/lib/linkernsbypass/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Native Android port that runs a user-provided dump; the APK repository contains no game code or data.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 379,
+    "directory_count": 66,
+    "total_bytes": 4507541,
+    "source_file_count": 296,
+    "source_bytes": 3652576,
+    "license_files": [
+      "LICENSE",
+      "third_party/libadrenotools/LICENSE",
+      "third_party/libadrenotools/lib/linkernsbypass/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "third_party/libadrenotools/README.md",
+      "third_party/libadrenotools/lib/linkernsbypass/README.md",
+      "third_party/libadrenotools/tools/README.md",
+      "third_party/libadrenotools/tools/acc-shim/README.md",
+      "third_party/libadrenotools/tools/qtimapper-shim/README.md",
+      "tools/bc/README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "android/wonder/importer/CMakeLists.txt",
+      "games/p5r/tools/win_compat/CMakeLists.txt",
+      "third_party/libadrenotools/CMakeLists.txt",
+      "third_party/libadrenotools/lib/linkernsbypass/CMakeLists.txt",
+      "third_party/libadrenotools/src/hook/CMakeLists.txt",
+      "tools/maxwell/spirv_harness/SpirvHarness.csproj",
+      "tools/maxwell/spirv_harness/translator/Ryujinx.Graphics.Shader.csproj"
+    ],
+    "test_markers": [
+      "tests/__init__.py",
+      "tests/astc_check.py",
+      "tests/astc_test.cpp",
+      "tests/difftest.py",
+      "tests/gpu_pick_test.cpp",
+      "tests/media_image_test.cpp",
+      "tests/memguard_test.cpp",
+      "tests/shader_cache_test.cpp",
+      "tests/tiling_test.cpp"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/bug_report.md",
+      "GUIA_ARQUITECTURA_PORTS_ANDROID.md",
+      "README.md",
+      "THIRD_PARTY_NOTICES.md",
+      "docs/ANDROID.md",
+      "docs/BUILD.md",
+      "docs/FINDINGS.md",
+      "docs/FRAMEWORK.md",
+      "docs/MODS.md",
+      "docs/NVN.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/build-p5r-android.yml",
+      ".github/workflows/build-p5r-testshoo.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".md": 49,
+      ".yml": 3,
+      "(no extension)": 5,
+      ".txt": 6,
+      ".ps1": 12,
+      ".sh": 5,
+      ".xml": 4,
+      ".cpp": 123,
+      ".h": 57,
+      ".png": 11,
+      ".c": 6,
+      ".java": 8,
+      ".cmd": 3,
+      ".py": 62,
+      ".frag": 5,
+      ".vert": 2,
+      ".inc": 3,
+      ".in": 1,
+      ".s": 1,
+      ".bp": 1,
+      ".props": 1,
+      ".cs": 3,
+      ".csproj": 2,
+      ".swift": 1,
+      ".patch": 3,
+      ".glsl": 1,
+      ".comp": 1
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      "CMakeLists.txt",
+      "GUIA_ARQUITECTURA_PORTS_ANDROID.md",
+      "LICENSE",
+      "README.md",
+      "THIRD_PARTY_NOTICES.md",
+      "android",
+      "dev.ps1",
+      "docs",
+      "games",
+      "recomp",
+      "runtime",
+      "tests",
+      "third_party",
+      "tools"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 73,
+    "present_count": 16,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "games/p5r/tools/export_public.py",
+            "line": 3,
+            "pattern": "screenshot",
+            "excerpt": "#     upstream project's game screenshots, Wonder's launcher art and fonts, the other games' glue) or only local"
+          },
+          {
+            "path": "games/p5r/tools/tab.py",
+            "line": 1,
+            "pattern": "screenshot",
+            "excerpt": "# Drive the game on the Android device from the PC, for testing: screenshots (scaled down), controller buttons and"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/find_haze_flicker.py",
+            "line": 11,
+            "pattern": "ffmpeg",
+            "excerpt": "A video is read at its full frame rate (ffmpeg, scaled to 128x72), so a one-frame flicker is not missed; frames are"
+          },
+          {
+            "path": "tools/record_run.ps1",
+            "line": 1,
+            "pattern": "ffmpeg",
+            "excerpt": "# A windowed run recorded with ffmpeg, then cut into frames for the glitch census (docs/nvn/pc-quality/PLAN.md)."
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "games/p5r/tools/replay/Inject.java",
+            "line": 30,
+            "pattern": "injectInput",
+            "excerpt": "inject = c.getMethod(\"injectInputEvent\", InputEvent.class, int.class);"
+          },
+          {
+            "path": "runtime/src/hle_movie.cpp",
+            "line": 9,
+            "pattern": "sendInput",
+            "excerpt": "//   - a feeder fills GetInputBuffer(index) and calls SendInputBufferForDecode(index, offset, size, pts, flags); a"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "games/p5r/java/io/github/p5rrecomp/Launcher.java",
+            "line": 366,
+            "pattern": "gamepad",
+            "excerpt": "options.add(new Option(\"NX_GAMEPAD_LAYOUT\", \"Botones del mando físico\", \"Physical gamepad buttons\","
+          },
+          {
+            "path": "games/p5r/tools/tab.py",
+            "line": 68,
+            "pattern": "gamepad",
+            "excerpt": "src = \"keyboard\" if code in (\"KEYCODE_ENTER\", \"KEYCODE_ESCAPE\") else \"gamepad\""
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "games/p5r/tools/tab.py",
+            "line": 68,
+            "pattern": "keyboard",
+            "excerpt": "src = \"keyboard\" if code in (\"KEYCODE_ENTER\", \"KEYCODE_ESCAPE\") else \"gamepad\""
+          },
+          {
+            "path": "runtime/src/hle_hid.cpp",
+            "line": 1,
+            "pattern": "keyboard",
+            "excerpt": "// nn::hid at the API level: player 1's Npad state comes from the platform (XInput + keyboard on Windows, game"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 171,
+            "pattern": "replay",
+            "excerpt": "runtime/src/nvn/nvn_replay.cpp"
+          },
+          {
+            "path": "games/p5r/game.cpp",
+            "line": 763,
+            "pattern": "replay",
+            "excerpt": "//   90%+ of the frame in parallel with the 25 ms CPU replay, keeping gpu_present() at"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "runtime/src/platform.h",
+            "line": 44,
+            "pattern": "debugger",
+            "excerpt": "bool profile(const int64_t* tids, const uint64_t* const* guest_lr, size_t count, int seconds, const std::string& path);  // the host thread's name (debuggers, profilers, top)"
+          },
+          {
+            "path": "runtime/src/platform_android.cpp",
+            "line": 742,
+            "pattern": "debugger",
+            "excerpt": "struct sigaction g_previous[32];  // the handlers before ours (debuggerd's)"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "runtime/src/vk_gen.cpp",
+            "line": 491,
+            "pattern": "coop",
+            "excerpt": "PFN_vkCmdConvertCooperativeVectorMatrixNV p_vkCmdConvertCooperativeVectorMatrixNV = nullptr;"
+          },
+          {
+            "path": "runtime/src/vk_gen.h",
+            "line": 250,
+            "pattern": "coop",
+            "excerpt": "extern PFN_vkCmdConvertCooperativeVectorMatrixNV p_vkCmdConvertCooperativeVectorMatrixNV;"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 40,
+            "pattern": "android",
+            "excerpt": "if(NX_TESTS AND NOT ANDROID)"
+          },
+          {
+            "path": "android/build_apk.ps1",
+            "line": 62,
+            "pattern": "AndroidManifest",
+            "excerpt": "$manifest = \"$root\\games\\$Game\\AndroidManifest.xml\""
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 31,
+            "pattern": "WIN32",
+            "excerpt": "if(WIN32)"
+          },
+          {
+            "path": "android/wonder/importer/nxgame_cli.cpp",
+            "line": 58,
+            "pattern": "_WIN32",
+            "excerpt": "#ifdef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 102,
+            "pattern": "linux",
+            "excerpt": "# Linux x86-64: AVX2/FMA/BMI as the Windows build (/arch:AVX2); no FMA contraction, so a guest fmul + fadd"
+          },
+          {
+            "path": "android/build_apk.sh",
+            "line": 2,
+            "pattern": "linux",
+            "excerpt": "# Build a game's Android APK on macOS/Linux (the same steps as build_apk.ps1): cmake (NDK) -> lib<game>.so -> aapt2 ->"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 241,
+            "pattern": "macOS",
+            "excerpt": "# macOS: SDL3 (window, input, audio) and the Vulkan loader + MoltenVK from Homebrew"
+          },
+          {
+            "path": "android/build_apk.sh",
+            "line": 2,
+            "pattern": "macOS",
+            "excerpt": "# Build a game's Android APK on macOS/Linux (the same steps as build_apk.ps1): cmake (NDK) -> lib<game>.so -> aapt2 ->"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "android/wonder/importer/nximport.cpp",
+            "line": 1263,
+            "pattern": "ios",
+            "excerpt": "std::ofstream f(root + \"/.import/source.txt\", std::ios::trunc);"
+          },
+          {
+            "path": "games/p5r/java/io/github/p5rrecomp/Launcher.java",
+            "line": 337,
+            "pattern": "ios",
+            "excerpt": "new String[] {\"Bajos\", \"Medios\", \"Altos\"}, new String[] {\"Low\", \"Medium\", \"High\"}, 0));"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "games/p5r/import/harness_run.c",
+            "line": 28,
+            "pattern": "dlopen",
+            "excerpt": "void* lib = dlopen(argv[1], RTLD_NOW);"
+          },
+          {
+            "path": "games/p5r/import/p5r_import_jni.cpp",
+            "line": 132,
+            "pattern": "dlopen",
+            "excerpt": "void* lib = dlopen(\"libspirvharness.so\", RTLD_NOW);"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "games/p5r/tools/run_pc.ps1",
+            "line": 1,
+            "pattern": "headless",
+            "excerpt": "# One P5R run on the PC, for debugging the boot: games\\p5r\\tools\\run_pc.ps1 -Name boot1 -Seconds 60 [-Headless]"
+          },
+          {
+            "path": "runtime/src/nvn/nvn_frames.cpp",
+            "line": 469,
+            "pattern": "headless",
+            "excerpt": "// On by default on macOS only (course 1-1 headless: ~50 -> ~59 fps there; DEBUG.md #61): MoltenVK encodes Metal inside"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "games/p5r/game.cpp",
+            "line": 131,
+            "pattern": "bot",
+            "excerpt": "// p5r_fps file overrides both (looked at every 64 calls)."
+          },
+          {
+            "path": "games/p5r/java/io/github/p5rrecomp/Lang.java",
+            "line": 98,
+            "pattern": "bot",
+            "excerpt": "put(\"Button size\", \"Taille des boutons\", \"Tastengröße\", \"Dimensione dei pulsanti\", \"Tamanho dos botões\","
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 296,
+    "scanned_bytes": 3350708,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 303,
+    "scanned_bytes": 3285354,
+    "scan_truncated": false
+  },
+  "local_content_hash": "fdf60da08d6fa0d678231a163ba879316843004732a901ff3394feee784e5057",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -1,0 +1,77 @@
+@layer components {
+    /* Cut out of the title bar's drag region, which a panel pushed up to fit can overlap, where
+       Electron would otherwise take its clicks for moving the window. */
+    .nxm-popover-panel {
+        -webkit-app-region: no-drag;
+        outline: none;
+        box-shadow: var(--shadow-md);
+        z-index: var(--z-index-dropdown);
+        min-width: calc(var(--spacing) * 70);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--color-stroke-weak);
+        background-color: var(--color-surface-mid);
+    }
+
+    .nxm-popover-panel-controls {
+        max-width: calc(var(--spacing) * 72) !important;
+    }
+
+    /* A column whose rows keep their size, so a part that opts into shrinking, such as a
+       FilterScrollArea, gives way to fit the room the anchor leaves, rather than the whole panel
+       scrolling its reset away. */
+    .nxm-popover-panel-dropdown {
+        display: flex;
+        flex-direction: column;
+        row-gap: calc(var(--spacing) * 0.5);
+        overflow-y: auto;
+
+        > * {
+            flex-shrink: 0;
+        }
+        padding-block: calc(var(--spacing) * 1);
+        min-width: calc(var(--spacing) * 52);
+        max-width: calc(var(--spacing) * 72) !important;
+    }
+
+    .nxm-popover-panel-dropdown-md {
+        width: calc(var(--spacing) * 60);
+    }
+
+    .nxm-popover-panel-dropdown-lg {
+        width: calc(var(--spacing) * 72);
+    }
+
+    .nxm-popover-panel-group {
+        padding-block: calc(var(--spacing) * 2);
+
+        &:not(:last-child) {
+            border-bottom: solid 1px var(--color-stroke-weak);
+        }
+    }
+
+    .nxm-popover-panel-group-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: calc(var(--spacing) * 8);
+        column-gap: calc(var(--spacing) * 1);
+        padding-inline: calc(var(--spacing) * 4);
+
+        > * {
+            flex-shrink: 0;
+        }
+
+        .nxm-popover-panel-group-item-label {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
+            color: var(--color-neutral-subdued);
+            font-size: var(--text-body-sm);
+            line-height: var(--text-body-sm--line-height);
+            letter-spacing: var(--text-body-sm--letter-spacing);
+        }
+    }
+}

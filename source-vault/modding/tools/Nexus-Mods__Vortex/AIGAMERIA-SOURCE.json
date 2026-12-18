@@ -1,0 +1,756 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "nexusmods-vortex",
+  "title": "Vortex",
+  "category": "modding",
+  "subcategory": "tools",
+  "kind": "mod_manager",
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "execution_targets": [
+    "Electron",
+    "Mod manager"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/Nexus-Mods/Vortex",
+  "repository_owner": "Nexus-Mods",
+  "repository_name": "Vortex",
+  "repository_full_name": "Nexus-Mods/Vortex",
+  "original_repository_input": "Nexus-Mods/Vortex",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "5e89845ceb5b760f1dfa13e69a827647a2cc0884",
+  "upstream_commit_url": "https://github.com/Nexus-Mods/Vortex/commit/5e89845ceb5b760f1dfa13e69a827647a2cc0884",
+  "upstream_version": "master@5e89845ceb5b",
+  "upstream_description": "Vortex Development",
+  "upstream_stars": 1591,
+  "upstream_forks": 288,
+  "upstream_pushed_at": "2026-12-17T16:49:09Z",
+  "upstream_size_kb": 157180,
+  "upstream_language": "TypeScript",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:51:11.741Z",
+  "local_directory": "source-vault/modding/tools/Nexus-Mods__Vortex",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "17 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.md",
+      "extensions/games/game-spyroreignitedtrilogy/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "17 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Open-source mod manager from Nexus Mods.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 5022,
+    "directory_count": 1200,
+    "total_bytes": 102658726,
+    "source_file_count": 3905,
+    "source_bytes": 20021174,
+    "license_files": [
+      "LICENSE.md",
+      "extensions/games/game-spyroreignitedtrilogy/LICENSE"
+    ],
+    "readme_files": [
+      ".claude/skills/watch-log/README.md",
+      ".claude/skills/watch-log/drift-check/README.md",
+      "README.md",
+      "docs/README.md",
+      "docs/error-reporting/README.md",
+      "docs/install-instructions/README.md",
+      "extensions/extension-dashlet/README.md",
+      "extensions/games/game-baldursgate3/README.md",
+      "extensions/games/game-baldursgate3/src/__fixtures__/pakSource/readme.txt",
+      "extensions/games/game-stardewvalley/README.md"
+    ],
+    "build_files": [
+      ".github/actions/fingerprints/package.json",
+      ".github/actions/linear-release/package.json",
+      ".github/actions/upgrade-electron/package.json",
+      "extensions/changelog-dashlet/package.json",
+      "extensions/common-interpreters/package.json",
+      "extensions/documentation/package.json",
+      "extensions/extension-dashlet/package.json",
+      "extensions/feedback/package.json",
+      "extensions/fnis-integration/package.json",
+      "extensions/gamebryo-archive-invalidation/package.json",
+      "extensions/gamebryo-archive-support/package.json",
+      "extensions/gamebryo-savegame-management/package.json",
+      "extensions/gamebryo-test-settings/package.json",
+      "extensions/games/game-7daystodie/package.json",
+      "extensions/games/game-ahatintime/package.json",
+      "extensions/games/game-baldursgate3/package.json",
+      "extensions/games/game-battletech/package.json",
+      "extensions/games/game-bladeandsorcery/package.json",
+      "extensions/games/game-bloodstainedritualofthenight/package.json",
+      "extensions/games/game-breakingwheel/package.json",
+      "extensions/games/game-codevein/package.json",
+      "extensions/games/game-conanexiles/package.json",
+      "extensions/games/game-cyberpunk2077/package.json",
+      "extensions/games/game-daggerfallunity/package.json",
+      "extensions/games/game-darkestdungeon/package.json"
+    ],
+    "test_markers": [
+      ".github/actions/fingerprints/src/collect-input.test.ts",
+      ".github/actions/fingerprints/src/collect-pr.test.ts",
+      ".github/actions/fingerprints/src/collect-release.test.ts",
+      ".github/actions/fingerprints/src/previous-tag.test.ts",
+      ".github/actions/linear-release/src/notes.test.ts",
+      ".github/actions/linear-release/src/prepare.test.ts",
+      ".github/actions/linear-release/src/previous-tag.test.ts",
+      ".github/actions/linear-release/src/summary.test.ts",
+      ".github/actions/upgrade-electron/src/apply.test.ts",
+      ".github/actions/upgrade-electron/src/plan.test.ts"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      ".claude/commands/changelog.md",
+      ".claude/skills/_shared/clickstack.md",
+      ".claude/skills/_shared/collection-manifest.md",
+      ".claude/skills/_shared/github.md",
+      ".claude/skills/_shared/mixpanel.md",
+      ".claude/skills/_shared/nao.md",
+      ".claude/skills/_shared/triage.md",
+      ".claude/skills/changelog/skill.md",
+      ".claude/skills/e2e-test/SKILL.md",
+      ".claude/skills/live-test/SKILL.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/actions-check.yml",
+      ".github/workflows/annotate-mixpanel-release.yml",
+      ".github/workflows/cherry-pick.yml",
+      ".github/workflows/discord-release.yml",
+      ".github/workflows/e2e.yml",
+      ".github/workflows/fingerprint-fixed.yml",
+      ".github/workflows/fingerprint-released.yml",
+      ".github/workflows/fingerprint-resolve.yml",
+      ".github/workflows/format.yml",
+      ".github/workflows/game-extension-test.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".md": 135,
+      ".mjs": 85,
+      ".js": 94,
+      ".py": 11,
+      ".json": 633,
+      "(no extension)": 67,
+      ".example": 1,
+      ".yml": 32,
+      ".ts": 2331,
+      ".png": 91,
+      ".pem": 1,
+      ".sh": 4,
+      ".yaml": 7,
+      ".cjs": 3,
+      ".html": 4,
+      ".scss": 178,
+      ".ttf": 48,
+      ".txt": 10,
+      ".woff2": 1,
+      ".svg": 26,
+      ".db": 1,
+      ".webp": 2,
+      ".ico": 2,
+      ".nix": 4,
+      ".ps1": 2,
+      ".tsx": 996,
+      ".ba2": 2,
+      ".bsa": 3,
+      ".fos": 9,
+      ".ess": 9,
+      ".jpg": 88,
+      ".lsx": 1,
+      ".config": 2,
+      ".cfg": 2,
+      ".manifest": 1,
+      ".lock": 2,
+      ".desktop": 1,
+      ".xml": 2,
+      ".hash": 2,
+      ".acf": 1,
+      ".vdf": 9,
+      ".nsh": 1,
+      ".bmp": 1,
+      ".diff": 6,
+      ".sql": 3,
+      ".esp": 45,
+      ".esm": 7,
+      ".mts": 2,
+      ".css": 49,
+      ".cs": 1,
+      ".csproj": 1,
+      ".cmd": 1,
+      ".bat": 1,
+      ".sln": 1
+    },
+    "top_level_entries": [
+      ".claude",
+      ".editorconfig",
+      ".env.example",
+      ".envrc",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".husky",
+      ".mcp.json",
+      ".nxignore",
+      ".oxfmtrc.json",
+      ".pnpmfile.cjs",
+      ".serena",
+      ".storybook",
+      ".vscode",
+      ".vsconfig",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "CODESTYLE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE.md",
+      "README.md",
+      "RELEASES.md",
+      "SECURITY.md",
+      "SUPPORT.md",
+      "assets",
+      "default.nix",
+      "docs",
+      "download-codesigntool.ps1",
+      "etc",
+      "extensions",
+      "flake-compat.nix",
+      "flake.lock",
+      "flake.nix",
+      "flatpak",
+      "icons",
+      "locales",
+      "nx.json",
+      "oxlint.base.config.json",
+      "oxlint.strict.config.json",
+      "package.json",
+      "packages",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "project.inlang",
+      "rolldown.base.mjs",
+      "runtime-dependencies.json",
+      "scripts",
+      "shell.nix",
+      "src",
+      "test-codesigntool.ps1",
+      "tools",
+      "translation-strings.txt",
+      "ts-to-zod.config.mjs",
+      "tsconfig.base.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "tsconfig.strict.json",
+      "typings.custom",
+      "versions.json",
+      "vitest.base.config.ts",
+      "vitest.config.ts",
+      "vortex.bat",
+      "vortex.sln"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 17,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 3295808,
+    "removed_files_examples": [
+      {
+        "path": "extensions/games/game-baldursgate3/tools/LSLib.dll",
+        "bytes": 851456,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "extensions/games/game-baldursgate3/tools/Newtonsoft.Json.dll",
+        "bytes": 675240,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/main/src/bsdiff/hdiffpatch/hdiffz.wasm",
+        "bytes": 509447,
+        "reason": "blocked_asset_extension:.wasm"
+      },
+      {
+        "path": "extensions/games/game-baldursgate3/tools/AlphaFS.dll",
+        "bytes": 367616,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "extensions/games/game-baldursgate3/tools/OpenTK.dll",
+        "bytes": 241664,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "extensions/games/game-baldursgate3/tools/LSLibNative.dll",
+        "bytes": 201728,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "extensions/games/game-baldursgate3/tools/LZ4.dll",
+        "bytes": 145920,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "extensions/games/game-baldursgate3/tools/zlib.net.dll",
+        "bytes": 69632,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "extensions/games/game-baldursgate3/tools/CommandLineArgumentsParser.dll",
+        "bytes": 55296,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/main/src/__fixtures__/linux-main.dmp.gz",
+        "bytes": 41765,
+        "reason": "blocked_asset_extension:.gz"
+      },
+      {
+        "path": "src/main/src/__fixtures__/linux-renderer.dmp.gz",
+        "bytes": 30886,
+        "reason": "blocked_asset_extension:.gz"
+      },
+      {
+        "path": "extensions/games/game-baldursgate3/tools/divine.exe",
+        "bytes": 25600,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "src/main/src/__fixtures__/windows-main.dmp.gz",
+        "bytes": 20603,
+        "reason": "blocked_asset_extension:.gz"
+      },
+      {
+        "path": "src/main/nsis/plugins/amd64-unicode/AccessControl.dll",
+        "bytes": 16896,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/main/nsis/plugins/x86-unicode/AccessControl.dll",
+        "bytes": 15360,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/main/nsis/plugins/x86-ansi/AccessControl.dll",
+        "bytes": 13824,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "src/main/src/__fixtures__/windows-renderer.dmp.gz",
+        "bytes": 12875,
+        "reason": "blocked_asset_extension:.gz"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 73,
+    "present_count": 16,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "keyboard_mouse_api",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".claude/skills/live-test/scripts/mcp-call.mjs",
+            "line": 27,
+            "pattern": "screenshot",
+            "excerpt": "//   screenshot:<file>     take_screenshot into the file (or screenshot:<file>@@<name> for an element)"
+          },
+          {
+            "path": "extensions/feedback/src/actions/session.test.ts",
+            "line": 9,
+            "pattern": "screenshot",
+            "excerpt": "filename: \"screenshot.png\","
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "extensions/documentation/src/index.tsx",
+            "line": 19,
+            "pattern": "keyboard",
+            "excerpt": "[\"keyboard-shortcuts\"]: \"MODDINGWIKI-Users-General-Managing-Keyboard-Shortcuts\","
+          },
+          {
+            "path": "extensions/extension-dashlet/src/ExtensionsDashlet.tsx",
+            "line": 199,
+            "pattern": "mouse",
+            "excerpt": "private installExt = (evt: React.MouseEvent<any>) => {"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "extensions/gamebryo-savegame-management/src/reducers/session.test.ts",
+            "line": 4,
+            "pattern": "statesave",
+            "excerpt": "import type { IStateSavegame } from \"../types/IStateSavegame\";"
+          },
+          {
+            "path": "extensions/gamebryo-savegame-management/src/reducers/session.ts",
+            "line": 5,
+            "pattern": "statesave",
+            "excerpt": "import type { IStateSavegame } from \"../types/IStateSavegame\";"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "extensions/games/game-dragons-dogma/src/index.js",
+            "line": 330,
+            "pattern": "movie",
+            "excerpt": "\"movie\","
+          },
+          {
+            "path": "extensions/games/game-neverwinter-nights/src/index.js",
+            "line": 29,
+            "pattern": "movie",
+            "excerpt": "\".nbm\": \"movies\","
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "extensions/mod-content/src/filetypes.ts",
+            "line": 61,
+            "pattern": "scripting",
+            "excerpt": "const gamesUsingPythonScripting = new Set([\"thesims4\"]);"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/e2e/src/helpers/inspect.ts",
+            "line": 7,
+            "pattern": "breakpoint",
+            "excerpt": "type E2EBreakpointState = { label: string; resume: boolean };"
+          },
+          {
+            "path": "src/main/src/minidump.ts",
+            "line": 73,
+            "pattern": "breakpoint",
+            "excerpt": "0x80000003: \"BREAKPOINT\","
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "extensions/games/game-darksouls2/src/index.ts",
+            "line": 31,
+            "pattern": "coop",
+            "excerpt": "id: \"ds2seamlesscoop\","
+          },
+          {
+            "path": "extensions/games/game-darksouls2/src/installers.test.ts",
+            "line": 34,
+            "pattern": "coop",
+            "excerpt": "const SEAMLESS_COOP_ARCHIVE = ["
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "scripts/build-hdiffpatch-wasm.mjs",
+            "line": 130,
+            "pattern": "WebAssembly",
+            "excerpt": "`https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-${WASI_SDK_VERSION.split(\".\")[0]}/${sdkName}.tar.gz`,"
+          },
+          {
+            "path": "src/main/src/bsdiff/patch.ts",
+            "line": 17,
+            "pattern": "WebAssembly",
+            "excerpt": "wasmModule: WebAssembly.Module,"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/main/sign.cjs",
+            "line": 15,
+            "pattern": "android",
+            "excerpt": "// carries linux/darwin/android prebuilds of some native modules (leveldown,"
+          },
+          {
+            "path": "src/main/src/minidump.ts",
+            "line": 99,
+            "pattern": "android",
+            "excerpt": "const MD_OS_ANDROID = 0x8202; // why not? xD"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".claude/skills/live-test/scripts/mcp-call.mjs",
+            "line": 87,
+            "pattern": "WIN32",
+            "excerpt": "detached: process.platform !== \"win32\","
+          },
+          {
+            "path": ".github/actions/fingerprints/dist/index.js",
+            "line": 12,
+            "pattern": "WIN32",
+            "excerpt": "`;return process.platform===`win32`&&(t=`\\r"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "extensions/games/game-7daystodie/src/common.ts",
+            "line": 31,
+            "pattern": "X11",
+            "excerpt": "Renderer: \"dx11\","
+          },
+          {
+            "path": "extensions/games/game-baldursgate3/src/index.tsx",
+            "line": 283,
+            "pattern": "X11",
+            "excerpt": "executable: () => \"bin/bg3_dx11.exe\","
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "extensions/games/game-stardewvalley/src/game/StardewValleyGame.ts",
+            "line": 58,
+            "pattern": "macOS",
+            "excerpt": "// Linux/macOS, where `StardewValley` is a wrapper script."
+          },
+          {
+            "path": "extensions/games/game-stardewvalley/src/installers/smapi/fixtures/archiveListings.ts",
+            "line": 19,
+            "pattern": "macOS",
+            "excerpt": "\"install on macOS.command\","
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "extensions/games/game-baldursgate3/src/InfoPanel.tsx",
+            "line": 107,
+            "pattern": "ios",
+            "excerpt": "This can be found at %APPDATA%\\\\Local\\\\Larian Studios\\\\Baldur's Gate 3\\\\PlayerProfiles\\\\Public\\\\modsettings.lsx.backup`)}"
+          },
+          {
+            "path": "extensions/games/game-baldursgate3/src/util.ts",
+            "line": 37,
+            "pattern": "ios",
+            "excerpt": "return path.join(util.getVortexPath(\"localAppData\"), \"Larian Studios\", \"Baldur's Gate 3\");"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".pnpmfile.cjs",
+            "line": 4,
+            "pattern": "plugin",
+            "excerpt": "// (ts-loader, fork-ts-checker-webpack-plugin, tsdown,"
+          },
+          {
+            "path": "extensions/documentation/src/tutorialManager.ts",
+            "line": 12,
+            "pattern": "plugin",
+            "excerpt": "plugins: \"gamebryo-plugin-icons\","
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "flatpak/scripts/_flatpak_env.py",
+            "line": 15,
+            "pattern": "headless",
+            "excerpt": "# \"Unknown playwright browser chromium-headless-shell\"."
+          },
+          {
+            "path": "packages/e2e/src/authCapture.ts",
+            "line": 42,
+            "pattern": "headless",
+            "excerpt": "headless: false,"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/actions/fingerprints/dist/index.js",
+            "line": 18,
+            "pattern": "bot",
+            "excerpt": "`),n={};for(let e of t){let[t,r]=e.split(`: `);r==null||r.length===0||(n[t]?n[t]+=`,${r}`:n[t]=r)}return n}};function y(e,t,r){if(t&&typeof t==`object`||(t=t==null?``:`${t}`,u.exec(t)!==null))throw new n(`invalid ${e} he"
+          },
+          {
+            "path": ".github/actions/fingerprints/src/collect-release.ts",
+            "line": 12,
+            "pattern": "bot",
+            "excerpt": "* the commit directly. Both cases are normalized to the commit SHA."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 3905,
+    "scanned_bytes": 18585622,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 4446,
+    "scanned_bytes": 19546820,
+    "scan_truncated": false
+  },
+  "local_content_hash": "9b0625f67e2cf7b30ef092b717900c8e20296595faf52571081f9941bbe0e83a",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}
