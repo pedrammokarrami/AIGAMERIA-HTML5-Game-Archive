@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T08:54:33.945Z",
+  "runtime_verification": {
+    "schema_version": "1.0.0",
+    "started_at": "2026-12-18T08:54:33.899Z",
+    "test_command": "node --test runtime/test/adapter-lifecycle.test.mjs",
+    "adapter": "libretro-native-host",
+    "result": "FAIL",
+    "steps": [
+      {
+        "op": "initialize",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.927Z",
+        "summary": {
+          "library_name": "FCEUmm",
+          "library_version": "(SVN) 5a83ad4ee",
+          "valid_extensions": "fds|nes|unf|unif",
+          "input_supported": true,
+          "video_callback": true,
+          "audio_callback": true
+        }
+      },
+      {
+        "op": "getCapabilities",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.928Z",
+        "summary": {
+          "operations": {
+            "initialize": true,
+            "configure": true,
+            "loadGame": true,
+            "start": true,
+            "pause": true,
+            "resume": true,
+            "stop": true,
+            "reset": true,
+            "saveState": true,
+            "loadState": true,
+            "getStatus": true,
+            "getCapabilities": true,
+            "shutdown": true,
+            "inputEvents": true
+          },
+          "save_state_supported": true,
+          "reset_supported": true,
+          "memory_access_supported": true
+        }
+      },
+      {
+        "op": "configure",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.928Z",
+        "summary": {
+          "configured": true,
+          "input_profile": "fceumm-test-profile"
+        }
+      },
+      {
+        "op": "loadGame",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.931Z",
+        "summary": {
+          "rom_bytes": 24592,
+          "width": 256,
+          "height": 240,
+          "fps": 60.099827,
+          "sample_rate": 48000,
+          "serialize_size": 13758
+        }
+      },
+      {
+        "op": "start",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.932Z",
+        "summary": {
+          "first_frame": {
+            "ok": true,
+            "op": "run",
+            "frames_executed": 1,
+            "frames_this_run": 1,
+            "video_frames": 1,
+            "audio_frames": 798,
+            "duration_ms": 0,
+            "measured_fps": 0,
+            "state": "running"
+          }
+        }
+      },
+      {
+        "op": "step(5)",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.933Z",
+        "summary": {
+          "frames_executed": 6,
+          "video_frames": 6,
+          "audio_frames": 4791,
+          "duration_ms": 0,
+          "measured_fps": 0
+        }
+      },
+      {
+        "op": "input + step(1)",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.933Z",
+        "summary": {
+          "input_command": {
+            "ok": true,
+            "op": "input",
+            "port": 0,
+            "index": 0,
+            "id": 8,
+            "value": 1
+          },
+          "frames_executed": 7
+        }
+      },
+      {
+        "op": "pause",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.934Z",
+        "summary": {
+          "state": "paused",
+          "frames_executed": 7
+        }
+      },
+      {
+        "op": "resume + step(2)",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.935Z",
+        "summary": {
+          "frames_executed": 9,
+          "video_frames": 9
+        }
+      },
+      {
+        "op": "reset",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.935Z",
+        "summary": {
+          "ok": true,
+          "op": "reset",
+          "resets": 1,
+          "state": "running"
+        }
+      },
+      {
+        "op": "saveState",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.937Z",
+        "summary": {
+          "bytes": 13758,
+          "sha256": "4a0baf963ad7f0fb000b5aa2a12661d5e0c227b218fdfe319894e3fa54f05dfa",
+          "path": "slot-test.state"
+        }
+      },
+      {
+        "op": "loadState",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.937Z",
+        "summary": {
+          "ok": true,
+          "op": "loadState",
+          "bytes": 13758,
+          "serialize_size": 13758
+        }
+      },
+      {
+        "op": "stop",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.938Z",
+        "summary": {
+          "state": "stopped",
+          "frames_executed": 9
+        }
+      },
+      {
+        "op": "getCapabilities(after load)",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.938Z",
+        "summary": {
+          "save_state_supported": true,
+          "reset_supported": true,
+          "serialized_size": 13758,
+          "operations": {
+            "initialize": true,
+            "configure": true,
+            "loadGame": true,
+            "start": true,
+            "pause": true,
+            "resume": true,
+            "stop": true,
+            "reset": true,
+            "saveState": true,
+            "loadState": true,
+            "getStatus": true,
+            "getCapabilities": true,
+            "shutdown": true,
+            "inputEvents": true
+          }
+        }
+      },
+      {
+        "op": "shutdown",
+        "ok": true,
+        "timestamp": "2026-12-18T08:54:33.945Z",
+        "summary": {
+          "state": "SHUTDOWN",
+          "process_running": false
+        }
+      }
+    ],
+    "limitations": [],
+    "error": {
+      "name": "AssertionError",
+      "message": "adapter must execute real emulator frames",
+      "stack": "AssertionError [ERR_ASSERTION]: adapter must execute real emulator frames\n    at TestContext.<anonymous> (file:///home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/adapter-lifecycle.test.mjs:212:12)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)"
+    },
+    "finished_at": "2026-12-18T08:54:33.945Z",
+    "logs": {
+      "adapter_log": "runtime/evidence/logs/adapter-fceumm.log.jsonl",
+      "adapter_log_lines": 48
+    }
+  },
+  "test_result": "FAIL"
+}

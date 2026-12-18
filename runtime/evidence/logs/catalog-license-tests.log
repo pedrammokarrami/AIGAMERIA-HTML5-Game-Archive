@@ -1,0 +1,56 @@
+$ /opt/hostedtoolcache/node/22.24.0/x64/bin/node --test runtime/test/license-policy.test.mjs runtime/test/catalog.test.mjs
+cwd: .
+timeout_ms: 240000
+
+TAP version 13
+# Subtest: runtime catalog is generated from the actual 101 source-vault imports and license policy is enforced
+not ok 1 - runtime catalog is generated from the actual 101 source-vault imports and license policy is enforced
+  ---
+  duration_ms: 19.356446
+  type: 'test'
+  location: '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/catalog.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/catalog.test.mjs:64:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: SPDX classes and license restrictions are deterministic and conservative
+ok 2 - SPDX classes and license restrictions are deterministic and conservative
+  ---
+  duration_ms: 1.408761
+  type: 'test'
+  ...
+# Subtest: license text detection recognizes common permissive and copyleft texts
+ok 3 - license text detection recognizes common permissive and copyleft texts
+  ---
+  duration_ms: 2.614731
+  type: 'test'
+  ...
+# Subtest: UNVERIFIED investigation reads actual license files and never pretends legal advice
+ok 4 - UNVERIFIED investigation reads actual license files and never pretends legal advice
+  ---
+  duration_ms: 10.263882
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.903379
+
+[exit] code=1 signal=none timed_out=false

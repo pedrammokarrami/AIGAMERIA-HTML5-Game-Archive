@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T08:54:34.081Z",
+  "platform_strategies": {
+    "schema_version": "1.0.0",
+    "generated_for": "AIGAMERIA Universal Gaming Runtime",
+    "verification_policy": "No platform is marked runtime-verified without a real execution log. Source evidence and build evidence are tracked separately.",
+    "platforms": [
+      {
+        "platform_id": "windows",
+        "display_name": "Windows",
+        "detection": [
+          "process.platform=win32",
+          "browser user-agent Windows NT"
+        ],
+        "priority_order": [
+          "native emulator builds",
+          "PC compatibility layers (Wine, Proton, DXVK, VKD3D-Proton)",
+          "Box64/Box86/FEX where applicable",
+          "browser WebAssembly fallback only when a browser adapter exists"
+        ],
+        "execution_strategy": "Prefer native Windows emulator binaries; use compatibility layers only for Win32/D3D execution gaps. Browser execution is a separate adapter path and is not inferred from native source availability.",
+        "implemented_runtime_adapters": [],
+        "runtime_verified": false,
+        "status": "PLATFORM_STRATEGY_DEFINED_RUNTIME_UNVERIFIED",
+        "source_projects_available": [
+          "Wine",
+          "Proton",
+          "DXVK",
+          "VKD3D-Proton",
+          "Box64",
+          "Box86",
+          "FEX",
+          "multiple standalone emulators"
+        ],
+        "limitations": [
+          "The native libretro host adapter was only executed on Linux x64 in this vertical slice.",
+          "Windows application execution and PC game compatibility are not runtime-verified.",
+          "No unrestricted JIT or native execution is promised in browsers."
+        ]
+      },
+      {
+        "platform_id": "linux",
+        "display_name": "Linux",
+        "detection": [
+          "process.platform=linux",
+          "browser user-agent Linux"
+        ],
+        "priority_order": [
+          "native Linux emulator builds",
+          "libretro core host",
+          "PC compatibility layers (Wine/Proton/DXVK, Box64/Box86/FEX on matching CPU)",
+          "browser WebAssembly only with a browser adapter"
+        ],
+        "execution_strategy": "Run native source-built emulators and libretro cores directly. The vertical slice uses a native libretro core host with an isolated child process. ARM/x86 compatibility layers require a verified binary/runtime path before claiming success.",
+        "implemented_runtime_adapters": [
+          "libretro-native-host"
+        ],
+        "runtime_verified_platforms": [
+          "linux-x64"
+        ],
+        "runtime_verified": true,
+        "status": "RUNTIME_VERIFIED_FOR_FCEUMM_NES_CORE_ON_LINUX_X64",
+        "source_projects_available": [
+          "libretro cores",
+          "OpenLara",
+          "OpenXcom",
+          "VCMI",
+          "fheroes2",
+          "DevilutionX",
+          "OpenRW",
+          "Wine",
+          "Proton",
+          "DXVK",
+          "VKD3D-Proton",
+          "Box64",
+          "Box86",
+          "FEX"
+        ],
+        "limitations": [
+          "Only the FCEUmm libretro core was executed through the adapter in this run.",
+          "Other Linux source builds remain SOURCE_VERIFIED/BUILD_VERIFIED according to their own logs; they are not runtime-verified.",
+          "ARM Linux, Wayland/headless desktop variations and GPU acceleration paths are not verified."
+        ]
+      },
+      {
+        "platform_id": "macos",
+        "display_name": "macOS",
+        "detection": [
+          "process.platform=darwin",
+          "browser user-agent Mac OS X"
+        ],
+        "priority_order": [
+          "native macOS emulator builds",
+          "Apple Silicon native builds where source supports ARM64",
+          "browser WebAssembly only with a browser adapter"
+        ],
+        "execution_strategy": "Prefer native macOS binaries. Do not infer Apple Silicon capability from a Macintosh user agent; CPU architecture must be confirmed separately.",
+        "implemented_runtime_adapters": [],
+        "runtime_verified": false,
+        "status": "PLATFORM_STRATEGY_DEFINED_RUNTIME_UNVERIFIED",
+        "source_projects_available": [
+          "multiple source snapshots with macOS support evidence",
+          "SDL",
+          "OpenLara",
+          "OpenXcom",
+          "VCMI",
+          "fheroes2",
+          "DevilutionX",
+          "OpenRW",
+          "OpenTTD",
+          "OpenRCT2"
+        ],
+        "limitations": [
+          "No macOS runtime execution log exists in this vertical slice.",
+          "Apple Silicon vs Intel is not reliably detectable from browser user agents.",
+          "Native arm64/x86_64 compatibility and notarization are unverified."
+        ]
+      },
+      {
+        "platform_id": "android",
+        "display_name": "Android",
+        "detection": [
+          "browser user-agent Android",
+          "Android runtime if embedded natively"
+        ],
+        "priority_order": [
+          "Android-native emulator/port apps",
+          "source-built native libraries",
+          "browser WebAssembly only with a verified browser adapter"
+        ],
+        "execution_strategy": "Use Android-native code paths and ARM support where verified. Browser/WebView execution, touch input, background lifecycle and JIT behavior must be tested on a real device/OEM before claiming runtime support.",
+        "implemented_runtime_adapters": [],
+        "runtime_verified": false,
+        "status": "PLATFORM_STRATEGY_DEFINED_RUNTIME_UNVERIFIED",
+        "source_projects_available": [
+          "PojavLauncher",
+          "ra-port",
+          "p5r-android",
+          "gu-native",
+          "ZalithLauncher",
+          "FoldCraftLauncher",
+          "Android source evidence in libretro cores"
+        ],
+        "limitations": [
+          "Android native execution was not tested in this CI environment.",
+          "ARM performance, thermal limits, storage permissions and touch controls are unverified.",
+          "Browser/WebView JIT and SharedArrayBuffer behavior vary by browser and OEM."
+        ]
+      },
+      {
+        "platform_id": "ios",
+        "display_name": "iOS",
+        "detection": [
+          "browser user-agent iPhone/iPad/iPod"
+        ],
+        "priority_order": [
+          "browser WebAssembly where permitted",
+          "App Store native wrappers only with confirmed signing/entitlements",
+          "JIT-dependent emulation only after per-version verification"
+        ],
+        "execution_strategy": "Do not assume unrestricted JIT or native process execution on iOS. App Store rules, signing, sandboxing and browser JIT policy must be verified per target. iOS is a browser-detected environment only in this vertical slice, not an executed runtime.",
+        "implemented_runtime_adapters": [],
+        "runtime_verified": false,
+        "status": "PLATFORM_STRATEGY_DEFINED_RUNTIME_UNVERIFIED",
+        "source_projects_available": [
+          "browser-client source and projects with iOS capability evidence"
+        ],
+        "limitations": [
+          "No iOS runtime execution log exists.",
+          "JIT availability depends on browser/OS policy and is marked RESTRICTED_AND_UNVERIFIED.",
+          "App Store distribution and native entitlement constraints are not audited."
+        ]
+      },
+      {
+        "platform_id": "browser",
+        "display_name": "Browser / WebAssembly",
+        "detection": [
+          "navigator.userAgent",
+          "WebAssembly",
+          "WebGL",
+          "WebGPU",
+          "SharedArrayBuffer",
+          "crossOriginIsolated",
+          "touch/gamepad APIs"
+        ],
+        "priority_order": [
+          "browser WebAssembly emulator with verified browser adapter",
+          "browser-native source port",
+          "external runtime only when explicitly linked"
+        ],
+        "execution_strategy": "Prioritize real WebAssembly and browser-native execution. Browser availability must never be inferred from native libretro source or a native host binary. SharedArrayBuffer requires COOP/COEP cross-origin isolation. WebGPU/WebGL capabilities are detection inputs, not playability proof.",
+        "implemented_runtime_adapters": [],
+        "runtime_verified": false,
+        "status": "PLATFORM_STRATEGY_DEFINED_NO_VERIFIED_BROWSER_ADAPTER",
+        "source_projects_available": [
+          "EmulatorJS",
+          "webretro",
+          "webЯcade",
+          "Nostalgist",
+          "openrw.js",
+          "ps1-web-emulator",
+          "TabStationToo",
+          "ps2-web",
+          "ps2web",
+          "psp-web-recomp",
+          "rpcs3-wasm"
+        ],
+        "limitations": [
+          "The implemented runtime adapter is a native libretro host, not a browser runtime.",
+          "No browser-hosted emulator has a verified execution log in this vertical slice.",
+          "COOP/COEP + SharedArrayBuffer, audio unlock, input and mobile browser performance remain per-site tests."
+        ]
+      }
+    ]
+  },
+  "catalog_runtime_count": 101,
+  "runtime_verified_entries": [],
+  "limitations_note": "Platform detection is implemented; runtime execution is verified only where logs exist. Browser and iOS JIT capabilities are not assumed."
+}
