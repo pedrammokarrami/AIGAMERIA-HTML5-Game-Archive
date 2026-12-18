@@ -1,0 +1,43 @@
+$ /opt/hostedtoolcache/node/22.24.0/x64/bin/node --test runtime/test/api.test.mjs
+cwd: .
+timeout_ms: 360000
+
+TAP version 13
+# [runtime-api] 1fa085b8-a365-4f4d-882e-ddcad86c5dc1 INVALID_ENVIRONMENT_OS: environment.os is not a supported detection value.
+# [runtime-api] 882d520a-a53f-46d3-aaa0-ff7916c2e742 UNKNOWN_FIELD: Unknown field "unexpected" in launch request.
+# [runtime-api] f7ff5338-9b82-472e-b5ea-18e563fbc08a UNSAFE_PATH: game_file contains an unsafe or unsupported path segment.
+# [runtime-api] e0d16992-e0df-4b5f-8a17-c9b38f765cf9 UNSAFE_PATH: game_file contains an unsafe or unsupported path segment.
+# Subtest: runtime API enforces auth, resolves, installs, launches and controls a real FCEUmm session with audit logs
+not ok 1 - runtime API enforces auth, resolves, installs, launches and controls a real FCEUmm session with audit logs
+  ---
+  duration_ms: 180.145237
+  type: 'test'
+  location: '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/api.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(save.json.path.includes('/saves/test-user/homebrew-nes/libretro-libretro-fceumm/'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/api.test.mjs:275:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 251.462783
+
+[exit] code=1 signal=none timed_out=false

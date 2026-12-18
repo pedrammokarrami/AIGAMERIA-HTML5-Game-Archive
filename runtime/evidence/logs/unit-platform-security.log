@@ -1,0 +1,64 @@
+$ /opt/hostedtoolcache/node/22.24.0/x64/bin/node --test runtime/test/platform-detector.test.mjs runtime/test/security.test.mjs
+cwd: .
+timeout_ms: 180000
+
+TAP version 13
+# Subtest: browser platform detection identifies Windows Chrome without inventing native execution
+ok 1 - browser platform detection identifies Windows Chrome without inventing native execution
+  ---
+  duration_ms: 1.088242
+  type: 'test'
+  ...
+# Subtest: browser platform detection identifies Linux, macOS, Android and iOS with honest limitations
+ok 2 - browser platform detection identifies Linux, macOS, Android and iOS with honest limitations
+  ---
+  duration_ms: 1.21567
+  type: 'test'
+  ...
+# Subtest: unknown and iOS browser environments do not overclaim architecture or JIT
+ok 3 - unknown and iOS browser environments do not overclaim architecture or JIT
+  ---
+  duration_ms: 0.198664
+  type: 'test'
+  ...
+# Subtest: node environment detection reports the server platform, not the user device
+ok 4 - node environment detection reports the server platform, not the user device
+  ---
+  duration_ms: 0.26986
+  type: 'test'
+  ...
+# Subtest: environment normalization and system aliases are strict
+ok 5 - environment normalization and system aliases are strict
+  ---
+  duration_ms: 0.487852
+  type: 'test'
+  ...
+# Subtest: archive guard rejects traversal, absolute paths, symlinks and duplicate members
+ok 6 - archive guard rejects traversal, absolute paths, symlinks and duplicate members
+  ---
+  duration_ms: 1.971579
+  type: 'test'
+  ...
+# Subtest: safe path helpers reject traversal and prototype-polluting JSON keys
+ok 7 - safe path helpers reject traversal and prototype-polluting JSON keys
+  ---
+  duration_ms: 0.903277
+  type: 'test'
+  ...
+# Subtest: bearer auth enforces read/write scopes and rate limiting
+ok 8 - bearer auth enforces read/write scopes and rate limiting
+  ---
+  duration_ms: 0.754818
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.478487
+
+[exit] code=0 signal=none timed_out=false

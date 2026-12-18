@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T09:23:22.278Z",
+  "test_result": "FAIL",
+  "started_at": "2026-12-18T09:23:22.099Z",
+  "test_command": "node --test runtime/test/api.test.mjs",
+  "result": "FAIL",
+  "requests": [
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/health",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/catalog",
+      "status": 401,
+      "ok": false,
+      "error_code": "MISSING_AUTHORIZATION"
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/catalog",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/platforms",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/compatibility",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resolve",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resolve",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resolve",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resolve",
+      "status": 400,
+      "ok": false,
+      "error_code": "INVALID_ENVIRONMENT_OS"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/install",
+      "status": 403,
+      "ok": false,
+      "error_code": "INSUFFICIENT_SCOPE"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/install",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/launch",
+      "status": 400,
+      "ok": false,
+      "error_code": "UNKNOWN_FIELD"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/launch",
+      "status": 400,
+      "ok": false,
+      "error_code": "UNSAFE_PATH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/launch",
+      "status": 400,
+      "ok": false,
+      "error_code": "UNSAFE_PATH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/launch",
+      "status": 201,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/status?session_id=13cd2d0c-c9f3-480b-8c41-677092acf512",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/pause",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resume",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/reset",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/save-state",
+      "status": 201,
+      "ok": true,
+      "error_code": null
+    }
+  ],
+  "checks": [
+    {
+      "check": "health is reachable without auth and does not expose secrets",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.138Z"
+    },
+    {
+      "check": "catalog rejects unauthenticated access",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.142Z"
+    },
+    {
+      "check": "catalog returns the 101 generated source-vault runtimes",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.171Z"
+    },
+    {
+      "check": "platform strategies honestly report no verified browser adapter",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.174Z"
+    },
+    {
+      "check": "compatibility matrix is generated from catalog metadata",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.178Z"
+    },
+    {
+      "check": "resolver recommends FCEUmm with runtime verification evidence on Linux x64",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.186Z"
+    },
+    {
+      "check": "resolver refuses to invent browser execution",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.190Z"
+    },
+    {
+      "check": "resolver reports Switch source entries but no launchable adapter",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.203Z"
+    },
+    {
+      "check": "resolve validates environment input",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.206Z"
+    },
+    {
+      "check": "install requires write scope",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.209Z"
+    },
+    {
+      "check": "install copies a real compiled core artifact and enforces license policy",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.219Z"
+    },
+    {
+      "check": "launch rejects unknown fields",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.221Z"
+    },
+    {
+      "check": "launch rejects path traversal game files",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.223Z"
+    },
+    {
+      "check": "launch rejects shell metacharacters in game_file",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.228Z"
+    },
+    {
+      "check": "launch starts a real isolated FCEUmm session",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.247Z"
+    },
+    {
+      "check": "status reports live emulator state and frame count",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.249Z"
+    },
+    {
+      "check": "pause transitions a live session to paused",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.251Z"
+    },
+    {
+      "check": "resume transitions a paused session to running",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.252Z"
+    },
+    {
+      "check": "reset invokes the emulator reset operation",
+      "ok": true,
+      "timestamp": "2026-12-18T09:23:22.254Z"
+    }
+  ],
+  "endpoints_exercised": [
+    "/api/v1/runtime/health",
+    "/api/v1/runtime/catalog",
+    "/api/v1/runtime/platforms",
+    "/api/v1/runtime/compatibility",
+    "/api/v1/runtime/resolve",
+    "/api/v1/runtime/install",
+    "/api/v1/runtime/launch",
+    "/api/v1/runtime/status",
+    "/api/v1/runtime/pause",
+    "/api/v1/runtime/resume",
+    "/api/v1/runtime/reset",
+    "/api/v1/runtime/save-state"
+  ],
+  "error": {
+    "name": "AssertionError",
+    "message": "The expression evaluated to a falsy value:\n\n  assert.ok(save.json.path.includes('/saves/test-user/homebrew-nes/libretro-libretro-fceumm/'))\n",
+    "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(save.json.path.includes('/saves/test-user/homebrew-nes/libretro-libretro-fceumm/'))\n\n    at TestContext.<anonymous> (file:///home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/runtime/test/api.test.mjs:275:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  },
+  "finished_at": "2026-12-18T09:23:22.278Z"
+}
