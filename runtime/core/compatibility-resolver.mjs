@@ -104,7 +104,8 @@ export function resolveRuntime({ catalog, request }) {
   const { system, environment, requirements } = validateResolutionRequest(request);
   if (!catalog || !Array.isArray(catalog.runtimes)) throw new CompatibilityResolverError('INVALID_CATALOG', 'A generated runtime catalog is required.');
   const browser = Boolean(environment.browser);
-  const envKey = `${environment.os}-${environment.arch}`;
+  const archKey = environment.arch === 'x86_64' ? 'x64' : environment.arch === 'x86' ? 'x86' : environment.arch;
+  const envKey = `${environment.os}-${archKey}`;
   const candidates = [];
   let systemMatching = 0;
 

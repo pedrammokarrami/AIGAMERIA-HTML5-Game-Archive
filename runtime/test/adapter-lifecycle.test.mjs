@@ -225,7 +225,9 @@ test('FCEUmm libretro core executes a full lifecycle through the adapter in an i
     );
     assert.equal(functionallyVerified, true);
 
-    const platform = `${process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'macos' : process.platform}-${process.arch === 'x64' ? 'x86_64' : process.arch === 'arm64' ? 'arm64' : process.arch}`;
+    const osKey = process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'macos' : process.platform;
+    const archKey = process.arch === 'x64' ? 'x64' : process.arch === 'arm64' ? 'arm64' : process.arch === 'ia32' ? 'x86' : process.arch === 'arm' ? 'arm32' : process.arch;
+    const platform = `${osKey}-${archKey}`;
 
     Object.assign(evidence, {
       result: 'PASS',

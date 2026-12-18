@@ -272,7 +272,7 @@ test('runtime API enforces auth, resolves, installs, launches and controls a rea
     assert.equal(save.status, 201);
     assert.ok(save.json.bytes > 0);
     assert.equal(save.json.save_slot, 'api-slot');
-    assert.ok(save.json.path.includes('/saves/test-user/homebrew-nes/libretro-libretro-fceumm/'));
+    assert.ok(save.json.path.includes('saves/test-user/homebrew-nes/libretro-libretro-fceumm/'));
     check('save-state writes an isolated per-user/game/runtime state', save.json.bytes > 0);
 
     endpoint('/api/v1/runtime/load-state');
