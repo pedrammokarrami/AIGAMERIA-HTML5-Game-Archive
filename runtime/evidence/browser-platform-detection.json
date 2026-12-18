@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T09:38:31.561Z",
+  "test_result": "PASS",
+  "started_at": "2026-12-18T09:38:31.429Z",
+  "test_command": "npx playwright test runtime/test/browser-platform.spec.mjs --config=runtime/test/playwright.runtime.config.mjs",
+  "result": "PASS",
+  "limitations": [
+    "This test proves platform detection in headless Chromium on the CI Linux runner only.",
+    "It does not prove browser console emulation, iOS JIT behavior, WebGPU availability or mobile performance.",
+    "WebGL/WebGPU/SharedArrayBuffer capability fields are measured feature flags, not playability claims."
+  ],
+  "browser_version": "160.0.8195.19",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+  "detected": {
+    "schema_version": "1.0.0",
+    "detection_source": "browser-or-injected-synthetic-environment",
+    "os": {
+      "family": "linux",
+      "source": "user_agent"
+    },
+    "architecture": {
+      "family": "x86_64",
+      "source": "reported"
+    },
+    "browser": {
+      "name": "chrome",
+      "source": "user_agent"
+    },
+    "runtime_environment": {
+      "kind": "browser",
+      "browser": true,
+      "node": false,
+      "wasm": true,
+      "shared_array_buffer": false,
+      "cross_origin_isolated": false,
+      "webgl": true,
+      "webgl2": false,
+      "webgpu": true,
+      "gamepad": true,
+      "touch": false,
+      "web_audio": true,
+      "pwa": false,
+      "native_binary_execution": false
+    },
+    "execution_capabilities": {
+      "native_process": false,
+      "native_wasm": true,
+      "shared_memory": false,
+      "browser_console_emulation_verified": false,
+      "jit": {
+        "status": "BROWSER_ENGINE_DEPENDENT_UNVERIFIED",
+        "note": "Browser Wasm/JIT behavior is not equivalent to native process execution and is not assumed for console emulation."
+      }
+    },
+    "limitations": [
+      "SharedArrayBuffer requires a cross-origin-isolated context; COOP/COEP must be verified by the serving site."
+    ],
+    "evidence": {
+      "user_agent_present": true,
+      "platform_present": true,
+      "user_agent_data_present": true,
+      "feature_flags_supplied": 10
+    }
+  },
+  "assertions": {
+    "os_linux": true,
+    "browser_detected": true,
+    "wasm_detected": true,
+    "native_binary_execution_not_claimed": true,
+    "browser_console_emulation_not_claimed": true,
+    "architecture_detected": "x86_64",
+    "webgl_detected": true,
+    "webgpu_detected": true,
+    "shared_array_buffer_detected": false
+  },
+  "finished_at": "2026-12-18T09:38:31.561Z"
+}
