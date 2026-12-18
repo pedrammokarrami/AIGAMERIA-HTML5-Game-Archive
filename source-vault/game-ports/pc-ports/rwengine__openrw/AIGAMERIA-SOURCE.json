@@ -1,0 +1,697 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "rwengine-openrw",
+  "title": "OpenRW",
+  "category": "game-ports",
+  "subcategory": "pc-ports",
+  "kind": "engine_reimplementation",
+  "platforms": [
+    "PC",
+    "Linux",
+    "Windows",
+    "macOS"
+  ],
+  "execution_targets": [
+    "Native"
+  ],
+  "maturity": "experimental",
+  "original_url": "https://github.com/rwengine/openrw",
+  "repository_owner": "rwengine",
+  "repository_name": "openrw",
+  "repository_full_name": "rwengine/openrw",
+  "original_repository_input": "rwengine/openrw",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "5c5f266b71aa55aeec8cb4d823f19e7c4348f3bd",
+  "upstream_commit_url": "https://github.com/rwengine/openrw/commit/5c5f266b71aa55aeec8cb4d823f19e7c4348f3bd",
+  "upstream_version": "main@5c5f266b71aa",
+  "upstream_description": "OpenRW \"Open ReWrite\" is an un-official open source recreation of the classic Grand Theft Auto III game executable",
+  "upstream_stars": 2291,
+  "upstream_forks": 221,
+  "upstream_pushed_at": "2025-06-18T18:55:52Z",
+  "upstream_size_kb": 4891,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:46:13.215Z",
+  "local_directory": "source-vault/game-ports/pc-ports/rwengine__openrw",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "5 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "EXPERIMENTAL",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING",
+      "external/imgui/imgui/LICENSE.txt",
+      "external/imgui/imgui/examples/libs/glfw/COPYING.txt",
+      "external/microprofile/microprofile/demo/glew/LICENSE.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "5 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Open-source recreation of the GTA III engine. Requires original game data.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 854,
+    "directory_count": 106,
+    "total_bytes": 14250370,
+    "source_file_count": 628,
+    "source_bytes": 9571777,
+    "license_files": [
+      "COPYING",
+      "external/imgui/imgui/LICENSE.txt",
+      "external/imgui/imgui/examples/libs/glfw/COPYING.txt",
+      "external/microprofile/microprofile/demo/glew/LICENSE.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "external/imgui/imgui/docs/README.md",
+      "external/imgui/imgui/examples/README.txt",
+      "external/imgui/imgui/examples/example_allegro5/README.md",
+      "external/imgui/imgui/examples/example_apple_metal/README.md",
+      "external/imgui/imgui/examples/example_sdl_opengl2/README.md",
+      "external/imgui/imgui/examples/example_sdl_opengl3/README.md",
+      "external/imgui/imgui/examples/libs/usynergy/README.txt",
+      "external/imgui/imgui/misc/README.txt",
+      "external/imgui/imgui/misc/cpp/README.txt"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "external/CMakeLists.txt",
+      "external/imgui/CMakeLists.txt",
+      "external/imgui/imgui/examples/example_allegro5/example_allegro5.vcxproj",
+      "external/imgui/imgui/examples/example_freeglut_opengl2/example_freeglut_opengl2.vcxproj",
+      "external/imgui/imgui/examples/example_glfw_opengl2/Makefile",
+      "external/imgui/imgui/examples/example_glfw_opengl2/example_glfw_opengl2.vcxproj",
+      "external/imgui/imgui/examples/example_glfw_opengl3/Makefile",
+      "external/imgui/imgui/examples/example_glfw_opengl3/example_glfw_opengl3.vcxproj",
+      "external/imgui/imgui/examples/example_glfw_vulkan/CMakeLists.txt",
+      "external/imgui/imgui/examples/example_glfw_vulkan/example_glfw_vulkan.vcxproj",
+      "external/imgui/imgui/examples/example_sdl_opengl2/Makefile",
+      "external/imgui/imgui/examples/example_sdl_opengl2/example_sdl_opengl2.vcxproj",
+      "external/imgui/imgui/examples/example_sdl_opengl3/Makefile",
+      "external/imgui/imgui/examples/example_sdl_opengl3/example_sdl_opengl3.vcxproj",
+      "external/imgui/imgui/examples/example_sdl_vulkan/example_sdl_vulkan.vcxproj",
+      "external/imgui/imgui/examples/example_win32_directx10/example_win32_directx10.vcxproj",
+      "external/imgui/imgui/examples/example_win32_directx11/example_win32_directx11.vcxproj",
+      "external/imgui/imgui/examples/example_win32_directx12/example_win32_directx12.vcxproj",
+      "external/imgui/imgui/examples/example_win32_directx9/example_win32_directx9.vcxproj",
+      "external/imgui/imgui/examples/imgui_examples.sln",
+      "external/microprofile/CMakeLists.txt",
+      "external/microprofile/microprofile/demo/demo_windows.sln",
+      "external/microprofile/microprofile/demo/noframes/Makefile",
+      "external/microprofile/microprofile/demo/noui/Makefile"
+    ],
+    "test_markers": [
+      "tests/CMakeLists.txt",
+      "tests/main.cpp",
+      "tests/test_Animation.cpp",
+      "tests/test_Archive.cpp",
+      "tests/test_AudioLoading.cpp",
+      "tests/test_Buoyancy.cpp",
+      "tests/test_Character.cpp",
+      "tests/test_Chase.cpp",
+      "tests/test_Config.cpp",
+      "tests/test_Cutscene.cpp"
+    ],
+    "example_markers": [
+      "external/imgui/imgui/examples/.gitignore",
+      "external/imgui/imgui/examples/README.txt",
+      "external/imgui/imgui/examples/example_allegro5/README.md",
+      "external/imgui/imgui/examples/example_allegro5/example_allegro5.vcxproj",
+      "external/imgui/imgui/examples/example_allegro5/example_allegro5.vcxproj.filters",
+      "external/imgui/imgui/examples/example_allegro5/imconfig_allegro5.h",
+      "external/imgui/imgui/examples/example_allegro5/main.cpp",
+      "external/imgui/imgui/examples/example_apple_metal/README.md",
+      "external/imgui/imgui/examples/example_apple_metal/Shared/AppDelegate.h",
+      "external/imgui/imgui/examples/example_apple_metal/Shared/AppDelegate.m"
+    ],
+    "docs_markers": [
+      "CONTRIBUTING.md",
+      "README.md",
+      "external/imgui/imgui/.github/CONTRIBUTING.md",
+      "external/imgui/imgui/.github/issue_template.md",
+      "external/imgui/imgui/.github/pull_request_template.md",
+      "external/imgui/imgui/docs/CHANGELOG.txt",
+      "external/imgui/imgui/docs/README.md",
+      "external/imgui/imgui/docs/TODO.txt",
+      "external/imgui/imgui/examples/example_allegro5/README.md",
+      "external/imgui/imgui/examples/example_apple_metal/README.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/build-and-test.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "external/microprofile/microprofile",
+      "external/imgui/imgui"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 4,
+      "(no extension)": 22,
+      ".cmake": 12,
+      ".txt": 24,
+      ".md": 15,
+      ".svg": 1,
+      ".ctest": 7,
+      ".in": 4,
+      ".py": 4,
+      ".vcxproj": 19,
+      ".filters": 16,
+      ".h": 59,
+      ".cpp": 213,
+      ".m": 2,
+      ".mm": 5,
+      ".pbxproj": 2,
+      ".storyboard": 3,
+      ".png": 3,
+      ".plist": 2,
+      ".bat": 12,
+      ".sh": 2,
+      ".frag": 2,
+      ".vert": 3,
+      ".icf": 1,
+      ".mkb": 1,
+      ".sln": 3,
+      ".c": 9,
+      ".ttf": 6,
+      ".natvis": 1,
+      ".pdb": 2,
+      ".cfg": 1,
+      ".fx": 1,
+      ".hlsl": 4,
+      ".hpp": 277,
+      ".inl": 105,
+      ".sublime-project": 1,
+      ".html": 2,
+      ".lua": 1,
+      ".imp": 1,
+      ".inc": 1,
+      ".docker": 1
+    },
+    "top_level_entries": [
+      ".appveyor.yml",
+      ".clang-format",
+      ".codecov.yml",
+      ".dockerignore",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      "CMakeCPack.cmake",
+      "CMakeLists.txt",
+      "CONTRIBUTING.md",
+      "COPYING",
+      "CTestConfig.cmake",
+      "Doxyfile",
+      "README.md",
+      "assets",
+      "benchmarks",
+      "cmake",
+      "cmake_configure.cmake",
+      "cmake_options.cmake",
+      "conanfile.py",
+      "external",
+      "openrw_iwyu.imp",
+      "rwcore",
+      "rwengine",
+      "rwgame",
+      "rwtools",
+      "rwviewer",
+      "scripts",
+      "tests"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 5,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 43777828,
+    "removed_files_examples": [
+      {
+        "path": "external/microprofile/microprofile/demo/noui_d3d12_multithreading/SquidRoom.bin",
+        "bytes": 43020292,
+        "reason": "binary_blob_over_512kb"
+      },
+      {
+        "path": "external/imgui/imgui/examples/libs/glfw/lib-vc2010-64/glfw3.lib",
+        "bytes": 291120,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "external/imgui/imgui/examples/libs/glfw/lib-vc2010-32/glfw3.lib",
+        "bytes": 187376,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "external/microprofile/microprofile/bin/microprofile-win32-cswitch_x64.exe",
+        "bytes": 139776,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "external/microprofile/microprofile/bin/microprofile-win32-cswitch_x86.exe",
+        "bytes": 139264,
+        "reason": "blocked_asset_extension:.exe"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "external/microprofile/microprofile",
+      "external/imgui/imgui"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 4495,
+      "output_tail": "Submodule path 'external/imgui/imgui': checked out '801645d35092c8da0eeabe71d7c1997c47aa3648'\nSubmodule path 'external/microprofile/microprofile': checked out 'bca802bae1e252fde133dff54c47ba8d3a950c1d'\n\nSubmodule 'imgui' (https://github.com/ocornut/imgui.git) registered for path 'external/imgui/imgui'\nSubmodule 'external/microprofile/microprofile' (https://github.com/jonasmr/microprofile.git) registered for path 'external/microprofile/microprofile'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/rwengine-openrw-1797554767349/external/imgui/imgui'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/rwengine-openrw-1797554767349/external/microprofile/microprofile'...\nFrom https://github.com/ocornut/imgui\n * branch            801645d35092c8da0eeabe71d7c1997c47aa3648 -> FETCH_HEAD\nFrom https://github.com/jonasmr/microprofile\n * branch            bca802bae1e252fde133dff54c47ba8d3a950c1d -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 86,
+    "present_count": 19,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/libs/gl3w/GL/gl3w.c",
+            "line": 166,
+            "pattern": "glReadPixels",
+            "excerpt": "PFNGLREADPIXELSPROC gl3wReadPixels;"
+          },
+          {
+            "path": "external/imgui/imgui/examples/libs/gl3w/GL/gl3w.h",
+            "line": 53,
+            "pattern": "glReadPixels",
+            "excerpt": "extern PFNGLREADPIXELSPROC gl3wReadPixels;"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/imgui.cpp",
+            "line": 9,
+            "pattern": "screenshot",
+            "excerpt": "// Gallery (please post your screenshots/video there!): https://github.com/ocornut/imgui/issues/1269"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 48,
+            "pattern": "ffmpeg",
+            "excerpt": "find_package(FFmpeg REQUIRED)"
+          },
+          {
+            "path": "cmake/modules/FindFFmpeg.cmake",
+            "line": 1,
+            "pattern": "libavformat",
+            "excerpt": "# - Try to find ffmpeg libraries (libavcodec, libavformat and libavutil)"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/example_glfw_opengl2/main.cpp",
+            "line": 44,
+            "pattern": "gamepad",
+            "excerpt": "//io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;   // Enable Gamepad Controls"
+          },
+          {
+            "path": "external/imgui/imgui/examples/example_glfw_opengl3/main.cpp",
+            "line": 90,
+            "pattern": "gamepad",
+            "excerpt": "//io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;   // Enable Gamepad Controls"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/example_allegro5/main.cpp",
+            "line": 14,
+            "pattern": "keyboard",
+            "excerpt": "al_install_keyboard();"
+          },
+          {
+            "path": "external/imgui/imgui/examples/example_apple_metal/Shared/ViewController.mm",
+            "line": 39,
+            "pattern": "mouse",
+            "excerpt": "// Add a tracking area in order to receive mouse events whenever the mouse is within the bounds of our view"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "rwgame/State.hpp",
+            "line": 1,
+            "pattern": "game_state",
+            "excerpt": "#ifndef RWGAME_STATE_HPP"
+          },
+          {
+            "path": "rwgame/StateManager.hpp",
+            "line": 1,
+            "pattern": "game_state",
+            "excerpt": "#ifndef RWGAME_STATEMANAGER_HPP"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "rwviewer/ViewerWindow.cpp",
+            "line": 120,
+            "pattern": "savestate",
+            "excerpt": "settings.setValue(\"window/windowState\", saveState());"
+          },
+          {
+            "path": "tests/test_SaveGame.cpp",
+            "line": 31,
+            "pattern": "savestate",
+            "excerpt": "SaveGame::writeState(state, \"test_savestate.sav\");"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/example_apple_opengl2/main.mm",
+            "line": 41,
+            "pattern": "movie",
+            "excerpt": "-(void)updateAndDrawDemoView"
+          },
+          {
+            "path": "rwengine/src/data/Chase.hpp",
+            "line": 39,
+            "pattern": "replay",
+            "excerpt": "* It reads in ChaseKeyframes for a set of objects, and replays them"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake_configure.cmake",
+            "line": 133,
+            "pattern": "breakpoint",
+            "excerpt": "elseif(FAILED_CHECK_ACTION STREQUAL \"BREAKPOINT\")"
+          },
+          {
+            "path": "cmake_options.cmake",
+            "line": 13,
+            "pattern": "breakpoint",
+            "excerpt": "set_property(CACHE FAILED_CHECK_ACTION PROPERTY STRINGS \"IGNORE\" \"ABORT\" \"BREAKPOINT\")"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/example_win32_directx9/main.cpp",
+            "line": 188,
+            "pattern": "coop",
+            "excerpt": "if (result == D3DERR_DEVICELOST && g_pd3dDevice->TestCooperativeLevel() == D3DERR_DEVICENOTRESET)"
+          },
+          {
+            "path": "rwengine/src/audio/SoundSource.hpp",
+            "line": 28,
+            "pattern": "coop",
+            "excerpt": "/// cooperate with ffmpeg"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/imgui_impl_glfw.cpp",
+            "line": 19,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "//  2018-08-01: Inputs: Workaround for Emscripten which doesn't seem to handle focus related calls."
+          },
+          {
+            "path": "external/imgui/imgui/examples/imgui_impl_opengl3.cpp",
+            "line": 18,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "//  2018-07-30: OpenGL: Support for GLSL 300 ES and 410 core. Fixes for Emscripten compilation."
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/imgui_impl_opengl3.cpp",
+            "line": 17,
+            "pattern": "android",
+            "excerpt": "//  2018-08-09: OpenGL: Default to OpenGL ES 3 on iOS and Android. GLSL version default to \"#version 300 ES\"."
+          },
+          {
+            "path": "external/microprofile/microprofile/demo/glew/glew.c",
+            "line": 36,
+            "pattern": "android",
+            "excerpt": "#elif !defined(__ANDROID__) && !defined(__native_client__) && (!defined(__APPLE__) || defined(GLEW_APPLE_GLX))"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/modules/FindSDL2.cmake",
+            "line": 190,
+            "pattern": "WIN32",
+            "excerpt": "if(WIN32)"
+          },
+          {
+            "path": "cmake_configure.cmake",
+            "line": 68,
+            "pattern": "_WIN32",
+            "excerpt": "\"_WIN32_WINNT=${RW_WINVER}\""
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/modules/CodeCoverage.cmake",
+            "line": 1,
+            "pattern": "linux",
+            "excerpt": "# DOES NOT SUPPORT RUNNING IN PARALLEL: https://github.com/linux-test-project/lcov/issues/37"
+          },
+          {
+            "path": "cmake_configure.cmake",
+            "line": 112,
+            "pattern": "X11",
+            "excerpt": "target_compile_definitions(rw_interface INTERFACE _GLIBCXX_USE_CXX11_ABI=1)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/modules/CodeCoverage.cmake",
+            "line": 3,
+            "pattern": "macOS",
+            "excerpt": "# TODO: macos xcode coverage: works? What dependencies?"
+          },
+          {
+            "path": "cmake/modules/FindSDL2.cmake",
+            "line": 78,
+            "pattern": "darwin",
+            "excerpt": "/opt/local # DarwinPorts"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/modules/CodeCoverage.cmake",
+            "line": 3,
+            "pattern": "Xcode",
+            "excerpt": "# TODO: macos xcode coverage: works? What dependencies?"
+          },
+          {
+            "path": "cmake_configure.cmake",
+            "line": 216,
+            "pattern": "Xcode",
+            "excerpt": "if(CMAKE_CXX_COMPILER_ID STREQUAL \"AppleClang\" AND CMAKE_GENERATOR STREQUAL Xcode)"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/libs/gl3w/GL/gl3w.c",
+            "line": 16,
+            "pattern": "LoadLibrary",
+            "excerpt": "libgl = LoadLibraryA(\"opengl32.dll\");"
+          },
+          {
+            "path": "external/microprofile/microprofile/demo/glew/glew.c",
+            "line": 81,
+            "pattern": "dlopen",
+            "excerpt": "if ((h = dlopen(NULL, RTLD_LAZY | RTLD_LOCAL)) == NULL) return NULL;"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/libs/glfw/include/GLFW/glfw3.h",
+            "line": 619,
+            "pattern": "no_window",
+            "excerpt": "#define GLFW_NO_WINDOW_CONTEXT      0x0001000A"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui/examples/example_allegro5/main.cpp",
+            "line": 46,
+            "pattern": "bot",
+            "excerpt": "//io.Fonts->AddFontFromFileTTF(\"../../misc/fonts/Roboto-Medium.ttf\", 16.0f);"
+          },
+          {
+            "path": "external/imgui/imgui/examples/example_apple_metal/Shared/ViewController.mm",
+            "line": 91,
+            "pattern": "bot",
+            "excerpt": "// as if it were a depressed left mouse button, and we don't bother handling"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 628,
+    "scanned_bytes": 7037981,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 647,
+    "scanned_bytes": 6572181,
+    "scan_truncated": false
+  },
+  "local_content_hash": "3f0198d213694fee4f55c13c0ecf462b6a79674c4e3746adfd194b7f07cf6dc3",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

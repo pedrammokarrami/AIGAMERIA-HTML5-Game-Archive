@@ -1,0 +1,807 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "dolphin-emu-dolphin",
+  "title": "Dolphin",
+  "category": "emulators",
+  "subcategory": "nintendo",
+  "kind": "standalone_emulator",
+  "platforms": [
+    "GameCube",
+    "Wii"
+  ],
+  "execution_targets": [
+    "Native",
+    "Android"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/dolphin-emu/dolphin",
+  "repository_owner": "dolphin-emu",
+  "repository_name": "dolphin",
+  "repository_full_name": "dolphin-emu/dolphin",
+  "original_repository_input": "dolphin-emu/dolphin",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "a33da0457293a4eafff6f7f2aabd86c739f4b58c",
+  "upstream_commit_url": "https://github.com/dolphin-emu/dolphin/commit/a33da0457293a4eafff6f7f2aabd86c739f4b58c",
+  "upstream_version": "master@a33da0457293",
+  "upstream_description": "Dolphin is a GameCube / Wii emulator, allowing you to play games for these two platforms on PC with improvements.",
+  "upstream_stars": 15982,
+  "upstream_forks": 3467,
+  "upstream_pushed_at": "2026-12-14T20:16:10Z",
+  "upstream_size_kb": 565199,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:48:52.090Z",
+  "local_directory": "source-vault/emulators/nintendo/dolphin-emu__dolphin",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "4 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING",
+      "Externals/FatFs/LICENSE.txt",
+      "Externals/LZO/COPYING",
+      "Externals/MoltenVK/LICENSE",
+      "Externals/SFML/license.txt",
+      "Externals/discord-rpc/LICENSE",
+      "Externals/ed25519/license.txt",
+      "Externals/expr/LICENSE",
+      "Externals/implot/LICENSE",
+      "Externals/liblzma/COPYING",
+      "Externals/mbedtls/LICENSE",
+      "Externals/picojson/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "4 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "GameCube / Wii emulator. Build is heavy; source-only in default workflow. Upstream submodules are not fetched to keep the snapshot bounded.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 6657,
+    "directory_count": 490,
+    "total_bytes": 61155006,
+    "source_file_count": 3441,
+    "source_bytes": 34331623,
+    "license_files": [
+      "COPYING",
+      "Externals/FatFs/LICENSE.txt",
+      "Externals/LZO/COPYING",
+      "Externals/MoltenVK/LICENSE",
+      "Externals/SFML/license.txt",
+      "Externals/discord-rpc/LICENSE",
+      "Externals/ed25519/license.txt",
+      "Externals/expr/LICENSE",
+      "Externals/implot/LICENSE",
+      "Externals/liblzma/COPYING",
+      "Externals/mbedtls/LICENSE",
+      "Externals/picojson/LICENSE"
+    ],
+    "readme_files": [
+      "Data/Sys/Wii/shared2/wc24/mbox/Readme.txt",
+      "Externals/LZO/README.LZO",
+      "Externals/discord-rpc/README.md",
+      "Externals/mbedtls/3rdparty/everest/README.md",
+      "Readme.md",
+      "Source/DSPSpy/README.md",
+      "docs/DSP/GameCube_DSP_Users_Manual/README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "Externals/Bochs_disasm/CMakeLists.txt",
+      "Externals/FatFs/CMakeLists.txt",
+      "Externals/FreeSurround/CMakeLists.txt",
+      "Externals/LZO/CMakeLists.txt",
+      "Externals/LZO/Makefile",
+      "Externals/MoltenVK/CMakeLists.txt",
+      "Externals/SDL/CMakeLists.txt",
+      "Externals/SFML/CMakeLists.txt",
+      "Externals/bzip2/CMakeLists.txt",
+      "Externals/cpp-ipc/CMakeLists.txt",
+      "Externals/cpp-optparse/CMakeLists.txt",
+      "Externals/cubeb/CMakeLists.txt",
+      "Externals/curl/CMakeLists.txt",
+      "Externals/discord-rpc/CMakeLists.txt",
+      "Externals/discord-rpc/src/CMakeLists.txt",
+      "Externals/ed25519/CMakeLists.txt",
+      "Externals/enet/CMakeLists.txt",
+      "Externals/expr/CMakeLists.txt",
+      "Externals/fmt/CMakeLists.txt",
+      "Externals/glslang/CMakeLists.txt",
+      "Externals/hidapi/CMakeLists.txt",
+      "Externals/imgui/CMakeLists.txt",
+      "Externals/implot/CMakeLists.txt",
+      "Externals/libiconv/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "Source/DSPSpy/tests/40bit_ins_test.ds",
+      "Source/DSPSpy/tests/40bit_test.ds",
+      "Source/DSPSpy/tests/accelerator_loop_test.ds",
+      "Source/DSPSpy/tests/accelerator_pcm_test.ds",
+      "Source/DSPSpy/tests/accelerator_raw_test.ds",
+      "Source/DSPSpy/tests/accelerator_test.ds",
+      "Source/DSPSpy/tests/andc_ls_test.ds",
+      "Source/DSPSpy/tests/arith_test.ds",
+      "Source/DSPSpy/tests/cmpaxh_test.ds",
+      "Source/DSPSpy/tests/cond_test.ds"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "AGENTS.md",
+      "AndroidSetup.md",
+      "CODE_OF_CONDUCT.md",
+      "Contributing.md",
+      "Externals/discord-rpc/README.md",
+      "Externals/licenses.md",
+      "Externals/mbedtls/3rdparty/everest/README.md",
+      "Readme.md",
+      "Source/DSPSpy/README.md",
+      "docs/ActionReplay/CodeTypesGuide.txt"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "Externals/Qt",
+      "Externals/FFmpeg-bin",
+      "Externals/libusb/libusb",
+      "Externals/spirv_cross/SPIRV-Cross",
+      "Externals/SDL/SDL",
+      "Externals/zlib-ng/zlib-ng",
+      "Externals/libspng/libspng",
+      "Externals/VulkanMemoryAllocator",
+      "Externals/implot/implot",
+      "Externals/gtest",
+      "Externals/rcheevos/rcheevos",
+      "Externals/libadrenotools",
+      "Externals/curl/curl",
+      "Externals/fmt/fmt",
+      "Externals/lz4/lz4",
+      "Externals/xxhash/xxHash",
+      "Externals/enet/enet",
+      "Externals/hidapi/hidapi-src",
+      "Externals/tinygltf/tinygltf",
+      "Externals/minizip-ng/minizip-ng",
+      "Externals/Vulkan-Headers",
+      "Externals/watcher/watcher",
+      "Externals/SFML/SFML",
+      "Externals/zstd/zstd",
+      "Externals/miniupnpc/miniupnp",
+      "Externals/glslang/glslang",
+      "Externals/pugixml/pugixml",
+      "Externals/cpp-ipc/cpp-ipc",
+      "Externals/cpp-optparse/cpp-optparse",
+      "Externals/bzip2/bzip2",
+      "Externals/imgui/imgui",
+      "Externals/wil"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 34,
+      ".md": 16,
+      ".py": 15,
+      ".cmake": 33,
+      ".txt": 179,
+      ".json": 63,
+      ".rules": 1,
+      ".icns": 1,
+      ".ico": 1,
+      ".bin": 13,
+      ".ini": 1889,
+      ".glsl": 59,
+      ".rastershader": 2,
+      ".rastermaterial": 4,
+      ".png": 780,
+      ".ttf": 1,
+      ".wav": 5,
+      ".ctl": 2,
+      ".mbx": 2,
+      ".cbk": 1,
+      ".cfg": 1,
+      ".dsy": 1,
+      ".6": 2,
+      ".desktop": 1,
+      ".svg": 26,
+      ".in": 13,
+      ".h": 1682,
+      ".cc": 5,
+      ".inc": 11,
+      ".c": 204,
+      ".cpp": 1079,
+      ".lzo": 1,
+      ".sh": 10,
+      ".patch": 2,
+      ".m": 3,
+      ".gperf": 5,
+      ".def": 8,
+      ".yml": 1,
+      ".po": 29,
+      ".pot": 2,
+      ".kts": 4,
+      ".pro": 1,
+      ".xml": 144,
+      ".kt": 244,
+      ".toml": 1,
+      ".properties": 2,
+      ".bat": 1,
+      ".natvis": 3,
+      ".mm": 19,
+      ".manifest": 4,
+      ".rc": 3,
+      ".entitlements": 2,
+      ".qrc": 1,
+      ".qss": 1,
+      ".conf": 1,
+      ".win": 1,
+      ".filters": 1,
+      ".storyboard": 1,
+      ".inl": 1,
+      ".vcproj": 1,
+      ".tpl": 3,
+      ".ds": 27,
+      ".pl": 1,
+      ".tex": 1,
+      ".ld": 1,
+      ".s": 1
+    },
+    "top_level_entries": [
+      ".editorconfig",
+      ".git-blame-ignore-revs",
+      ".gitattributes",
+      ".gitignore",
+      ".gitmodules",
+      ".mailmap",
+      ".tx",
+      "AGENTS.md",
+      "AndroidSetup.md",
+      "BuildMacOSUniversalBinary.py",
+      "CMake",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "CODE_OF_CONDUCT.md",
+      "COPYING",
+      "Contributing.md",
+      "Data",
+      "Externals",
+      "Flatpak",
+      "LICENSES",
+      "Languages",
+      "Readme.md",
+      "Source",
+      "Tools",
+      "docs"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 4,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 2624515,
+    "removed_files_examples": [
+      {
+        "path": "Externals/gettext/msgfmt.exe",
+        "bytes": 1820361,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "docs/WiiMote/HID_SPEC_V10.rar",
+        "bytes": 747500,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "Source/Android/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 48462,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "Data/Sys/GC/dsp_rom.bin",
+        "bytes": 8192,
+        "reason": "bios_or_rom_binary"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "Externals/Qt",
+      "Externals/FFmpeg-bin",
+      "Externals/libusb/libusb",
+      "Externals/spirv_cross/SPIRV-Cross",
+      "Externals/SDL/SDL",
+      "Externals/zlib-ng/zlib-ng",
+      "Externals/libspng/libspng",
+      "Externals/VulkanMemoryAllocator",
+      "Externals/implot/implot",
+      "Externals/gtest",
+      "Externals/rcheevos/rcheevos",
+      "Externals/libadrenotools",
+      "Externals/curl/curl",
+      "Externals/fmt/fmt",
+      "Externals/lz4/lz4",
+      "Externals/xxhash/xxHash",
+      "Externals/enet/enet",
+      "Externals/hidapi/hidapi-src",
+      "Externals/tinygltf/tinygltf",
+      "Externals/minizip-ng/minizip-ng",
+      "Externals/Vulkan-Headers",
+      "Externals/watcher/watcher",
+      "Externals/SFML/SFML",
+      "Externals/zstd/zstd",
+      "Externals/miniupnpc/miniupnp",
+      "Externals/glslang/glslang",
+      "Externals/pugixml/pugixml",
+      "Externals/cpp-ipc/cpp-ipc",
+      "Externals/cpp-optparse/cpp-optparse",
+      "Externals/bzip2/bzip2",
+      "Externals/imgui/imgui",
+      "Externals/wil"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "fetch_submodules=false in catalog",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 100,
+    "present_count": 22,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Core/Common/GL/GLExtensions/GLExtensions.cpp",
+            "line": 1339,
+            "pattern": "glReadPixels",
+            "excerpt": "GL_ES_FUNC_ALWAYS_REQUIRED(glReadPixels),"
+          },
+          {
+            "path": "Source/Core/Common/GL/GLExtensions/gl_1_1.h",
+            "line": 1587,
+            "pattern": "glReadPixels",
+            "excerpt": "#define glReadPixels dolReadPixels"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Data/Sys/Shaders/Anaglyph/dubois-LCD-Amber-Blue.glsl",
+            "line": 2,
+            "pattern": "screenshot",
+            "excerpt": "// Constants taken from the screenshot:"
+          },
+          {
+            "path": "Data/Sys/Shaders/Anaglyph/dubois-LCD-Green-Magenta.glsl",
+            "line": 2,
+            "pattern": "screenshot",
+            "excerpt": "// Constants taken from the screenshot:"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/FindFFmpeg.cmake",
+            "line": 1,
+            "pattern": "ffmpeg",
+            "excerpt": "# FindFFmpeg"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 351,
+            "pattern": "ffmpeg",
+            "excerpt": "# are not part of OS X (ffmpeg, etc.), however, don't remove the default"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Core/InputCommon/ControllerInterface/SDL/SDL.cpp",
+            "line": 227,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(&kick_event);"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/utils/DirectoryInitialization.kt",
+            "line": 279,
+            "pattern": "gamepad",
+            "excerpt": "// (the activity can't be navigated correctly with a gamepad). We can use the old folder"
+          },
+          {
+            "path": "Source/Core/Common/CompatPatches.cpp",
+            "line": 130,
+            "pattern": "gamepad",
+            "excerpt": "// *EZFRD64 is included in software packages for cheapo third-party gamepads"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/cheats/ui/CheatsActivity.kt",
+            "line": 206,
+            "pattern": "keyboard",
+            "excerpt": "val keyboardInsets = windowInsets.getInsets(WindowInsetsCompat.Type.ime())"
+          },
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/input/model/controlleremu/EmulatedController.kt",
+            "line": 53,
+            "pattern": "keyboard",
+            "excerpt": "external fun getGcKeyboard(controllerIndex: Int): EmulatedController"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Core/Core/Core.cpp",
+            "line": 116,
+            "pattern": "memory_watch",
+            "excerpt": "static std::unique_ptr<MemoryWatcher> s_memory_watcher;"
+          },
+          {
+            "path": "Source/Core/Core/DSP/DSPAccelerator.cpp",
+            "line": 21,
+            "pattern": "readMemory",
+            "excerpt": "val = ReadMemory(m_current_address >> 1);"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/NativeLibrary.kt",
+            "line": 239,
+            "pattern": "savestate",
+            "excerpt": "external fun SaveState(slot: Int)"
+          },
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/activities/EmulationActivity.kt",
+            "line": 526,
+            "pattern": "savestate",
+            "excerpt": "MENU_ACTION_QUICK_SAVE -> NativeLibrary.SaveState(9)"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/NativeLibrary.kt",
+            "line": 239,
+            "pattern": "savestate",
+            "excerpt": "external fun SaveState(slot: Int)"
+          },
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/activities/EmulationActivity.kt",
+            "line": 526,
+            "pattern": "savestate",
+            "excerpt": "MENU_ACTION_QUICK_SAVE -> NativeLibrary.SaveState(9)"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Externals/OpenAL/include/al.h",
+            "line": 527,
+            "pattern": "replay",
+            "excerpt": "/** Play, replay, or resume (if paused) a list of Sources */"
+          },
+          {
+            "path": "Externals/mbedtls/include/mbedtls/check_config.h",
+            "line": 733,
+            "pattern": "replay",
+            "excerpt": "#if defined(MBEDTLS_SSL_DTLS_ANTI_REPLAY) &&                              \\"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Core/DolphinQt/Debugger/BranchWatchTableModel.cpp",
+            "line": 380,
+            "pattern": "scripting",
+            "excerpt": "// Importantly, this code path avoids subscripting the selection to get an inspection value."
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Externals/Bochs_disasm/dis_groups.cc",
+            "line": 27,
+            "pattern": "debugger",
+            "excerpt": "#if BX_DEBUGGER"
+          },
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/netplay/ui/NetplayScreen.kt",
+            "line": 236,
+            "pattern": "breakpoint",
+            "excerpt": ".isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/NativeLibrary.kt",
+            "line": 347,
+            "pattern": "netplay",
+            "excerpt": "* Begins emulation for a netplay session, using the BootSessionData provided by the host."
+          },
+          {
+            "path": "Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/netplay/NetplayManager.kt",
+            "line": 3,
+            "pattern": "netplay",
+            "excerpt": "package org.dolphinemu.dolphinemu.features.netplay"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Externals/discord-rpc/thirdparty/include/rapidjson/rapidjson.h",
+            "line": 258,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#if defined(__LP64__) || (defined(__x86_64__) && defined(__ILP32__)) || defined(_WIN64) || defined(__EMSCRIPTEN__)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/FindLibUSB.cmake",
+            "line": 11,
+            "pattern": "android",
+            "excerpt": "if(ANDROID)"
+          },
+          {
+            "path": "CMakeLists.txt",
+            "line": 77,
+            "pattern": "android",
+            "excerpt": "# libc++ is used on the likes of Android, Apple devices, FreeBSD, and a few (very) rare Linux distros like Chimera Linux."
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/DolphinDisableWarnings.cmake",
+            "line": 12,
+            "pattern": "MSVC",
+            "excerpt": "if (MSVC)"
+          },
+          {
+            "path": "CMake/DolphinSymlinkOrCopy.cmake",
+            "line": 10,
+            "pattern": "WIN32",
+            "excerpt": "if(WIN32)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/DolphinToolchain.cmake",
+            "line": 15,
+            "pattern": "linux",
+            "excerpt": "if(EXISTS \"${CMAKE_SYSROOT}/usr/include/linux\")"
+          },
+          {
+            "path": "CMake/ScmRevGen.cmake",
+            "line": 73,
+            "pattern": "linux",
+            "excerpt": "if(LINUX)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "BuildMacOSUniversalBinary.py",
+            "line": 4,
+            "pattern": "macOS",
+            "excerpt": "creating macOS universal binaries automatically for applications like Dolphin"
+          },
+          {
+            "path": "CMake/DolphinInjectVersionInfo.cmake",
+            "line": 2,
+            "pattern": "Info.plist",
+            "excerpt": "set(INFO_PLIST_PATH \"$<TARGET_BUNDLE_DIR:${target}>/Contents/Info.plist\")"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "BuildMacOSUniversalBinary.py",
+            "line": 13,
+            "pattern": "Xcode",
+            "excerpt": "1) Generate Xcode project files for the ARM build (if project files don't"
+          },
+          {
+            "path": "CMake/CheckAndAddFlag.cmake",
+            "line": 9,
+            "pattern": "Xcode",
+            "excerpt": "# targeting multi-configuration generators like Visual Studio or Xcode."
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMake/DolphinPostprocessBundle.cmake",
+            "line": 6,
+            "pattern": "plugin",
+            "excerpt": "# plugins, that are found under Contents/MacOS/ will be made standalone as well."
+          },
+          {
+            "path": "Externals/discord-rpc/build.py",
+            "line": 77,
+            "pattern": "plugin",
+            "excerpt": "UNITY_PROJECT_PATH = os.path.join(SCRIPT_PATH, 'examples', 'button-clicker', 'Assets', 'Plugins')"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 110,
+            "pattern": "headless",
+            "excerpt": "option(ENABLE_HEADLESS \"Enables running Dolphin as a headless variant\" OFF)"
+          },
+          {
+            "path": "Externals/LZO/lzodefs.h",
+            "line": 2078,
+            "pattern": "no_window",
+            "excerpt": "#if !(LZO_CFG_NO_WINDOWS_H)"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "BuildMacOSUniversalBinary.py",
+            "line": 181,
+            "pattern": "bot",
+            "excerpt": "2) Files that exist in both trees and are identical are copied over"
+          },
+          {
+            "path": "CMake/FindSFML.cmake",
+            "line": 29,
+            "pattern": "bot",
+            "excerpt": "# are available for both release and debug modes."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 3441,
+    "scanned_bytes": 31043044,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 5644,
+    "scanned_bytes": 32951542,
+    "scan_truncated": false
+  },
+  "local_content_hash": "c1bc6aca814b4ed482a7802ffdafff687d129f8856a5553ca8effb78aa12a9d3",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

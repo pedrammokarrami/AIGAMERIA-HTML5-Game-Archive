@@ -1,0 +1,813 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "farama-vizdoom",
+  "title": "ViZDoom",
+  "category": "ai-gaming",
+  "subcategory": "runtime-adapters",
+  "kind": "rl_game_environment",
+  "platforms": [
+    "Doom",
+    "Python",
+    "C++"
+  ],
+  "execution_targets": [
+    "RL environment",
+    "Frame/state/action APIs"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/Farama-Foundation/ViZDoom",
+  "repository_owner": "Farama-Foundation",
+  "repository_name": "ViZDoom",
+  "repository_full_name": "Farama-Foundation/ViZDoom",
+  "original_repository_input": "Farama-Foundation/ViZDoom",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "53ad7c64e5b5806402e1fcaaed69b30662827d15",
+  "upstream_commit_url": "https://github.com/Farama-Foundation/ViZDoom/commit/53ad7c64e5b5806402e1fcaaed69b30662827d15",
+  "upstream_version": "main@53ad7c64e5b5",
+  "upstream_description": "Reinforcement Learning environments based on the 1993 game Doom :godmode:",
+  "upstream_stars": 2114,
+  "upstream_forks": 461,
+  "upstream_pushed_at": "2026-12-17T04:23:16Z",
+  "upstream_size_kb": 147813,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:46:44.262Z",
+  "local_directory": "source-vault/ai-gaming/runtime-adapters/Farama-Foundation__ViZDoom",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "24 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": null,
+    "name": "UNKNOWN",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "src/lib_python/pybind11/LICENSE",
+      "src/vizdoom/bzip2/LICENSE",
+      "src/vizdoom/dumb/licence.txt",
+      "src/vizdoom/game-music-emu/license.txt",
+      "src/vizdoom/src/sfmt/LICENSE.txt",
+      "src/vizdoom/src/timidity/COPYING"
+    ],
+    "upstream_license_api": null,
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "24 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Doom-based reinforcement learning environment. Requires user-supplied Doom WAD where applicable.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 2497,
+    "directory_count": 174,
+    "total_bytes": 56885522,
+    "source_file_count": 1585,
+    "source_bytes": 17282367,
+    "license_files": [
+      "src/lib_python/pybind11/LICENSE",
+      "src/vizdoom/bzip2/LICENSE",
+      "src/vizdoom/dumb/licence.txt",
+      "src/vizdoom/game-music-emu/license.txt",
+      "src/vizdoom/src/sfmt/LICENSE.txt",
+      "src/vizdoom/src/timidity/COPYING"
+    ],
+    "readme_files": [
+      "README.md",
+      "docs/README.md",
+      "examples/cpp/README.md",
+      "examples/python/README.md",
+      "scenarios/README.md",
+      "skills/vizdoom-scenario-design/references/README.md",
+      "src/lib_python/pybind11/README.rst",
+      "src/lib_python/pybind11/include/pybind11/conduit/README.txt",
+      "src/vizdoom/bzip2/README",
+      "src/vizdoom/dumb/readme.txt"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "docs/Makefile",
+      "examples/cpp/CMakeLists.txt",
+      "pyproject.toml",
+      "setup.py",
+      "src/lib_python/CMakeLists.txt",
+      "src/lib_python/pybind11/CMakeLists.txt",
+      "src/lib_python/pybind11/docs/Makefile",
+      "src/lib_python/pybind11/pyproject.toml",
+      "src/lib_python/pybind11/tests/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/pure_cpp/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/pyproject.toml",
+      "src/lib_python/pybind11/tests/test_cmake_build/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/test_cmake_build/installed_embed/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/test_cmake_build/installed_function/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/test_cmake_build/installed_target/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/test_cmake_build/subdirectory_embed/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/test_cmake_build/subdirectory_function/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/test_cmake_build/subdirectory_target/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/test_cross_module_rtti/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/test_embed/CMakeLists.txt",
+      "src/vizdoom/CMakeLists.txt",
+      "src/vizdoom/bzip2/CMakeLists.txt",
+      "src/vizdoom/dumb/CMakeLists.txt",
+      "src/vizdoom/game-music-emu/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "src/lib_python/pybind11/tests/CMakeLists.txt",
+      "src/lib_python/pybind11/tests/conftest.py",
+      "src/lib_python/pybind11/tests/constructor_stats.h",
+      "src/lib_python/pybind11/tests/cross_module_gil_utils.cpp",
+      "src/lib_python/pybind11/tests/cross_module_interleaved_error_already_set.cpp",
+      "src/lib_python/pybind11/tests/custom_exceptions.py",
+      "src/lib_python/pybind11/tests/eigen_tensor_avoid_stl_array.cpp",
+      "src/lib_python/pybind11/tests/env.py",
+      "src/lib_python/pybind11/tests/exo_planet_c_api.cpp",
+      "src/lib_python/pybind11/tests/exo_planet_pybind11.cpp"
+    ],
+    "example_markers": [
+      "examples/cpp/.gitignore",
+      "examples/cpp/Basic.cpp",
+      "examples/cpp/CIG.cpp",
+      "examples/cpp/CIGBots.cpp",
+      "examples/cpp/CIGHost.cpp",
+      "examples/cpp/CMakeLists.txt",
+      "examples/cpp/DeltaButtons.cpp",
+      "examples/cpp/FPSTest.cpp",
+      "examples/cpp/README.md",
+      "examples/cpp/Seed.cpp"
+    ],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/issue.md",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "AGENTS.md",
+      "CODE_OF_CONDUCT.md",
+      "README.md",
+      "docs/.gitignore",
+      "docs/404.md",
+      "docs/Makefile",
+      "docs/README.md",
+      "docs/_extra/llms.txt"
+    ],
+    "ci_markers": [
+      ".github/workflows/build-and-test-wheels.yml",
+      ".github/workflows/build-and-test-windows-wheels.yml",
+      ".github/workflows/build-and-test.yml",
+      ".github/workflows/build-docs-dev.yml",
+      ".github/workflows/build-docs-manual-version.yml",
+      ".github/workflows/build-docs-version.yml",
+      ".github/workflows/linkcheck.yml",
+      ".github/workflows/pre-commit.yml",
+      ".github/workflows/test-gymnasium-wrapper.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "src/lib_python/pybind11"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 28,
+      ".md": 56,
+      "(no extension)": 34,
+      ".yaml": 3,
+      ".txt": 306,
+      ".in": 17,
+      ".cmake": 16,
+      ".py": 176,
+      ".gif": 25,
+      ".svg": 5,
+      ".png": 164,
+      ".bat": 8,
+      ".cpp": 593,
+      ".h": 456,
+      ".toml": 3,
+      ".cfg": 33,
+      ".sh": 8,
+      ".tsv": 1,
+      ".hpp": 80,
+      ".typed": 2,
+      ".json": 2,
+      ".rst": 32,
+      ".css": 1,
+      ".ini": 3,
+      ".inl": 1,
+      ".supp": 2,
+      ".pyi": 1,
+      ".c": 197,
+      ".pro": 1,
+      ".inc": 4,
+      ".mm": 2,
+      ".plist": 1,
+      ".icns": 1,
+      ".re": 11,
+      ".ico": 9,
+      ".bmp": 1,
+      ".res": 1,
+      ".manifest": 1,
+      ".rc": 3,
+      ".y": 2,
+      ".html": 1,
+      ".cc": 9,
+      ".ps": 2,
+      ".bib": 1,
+      ".l": 1,
+      ".1": 1,
+      ".lmp": 89,
+      ".z": 1,
+      ".imgz": 13,
+      ".eng": 1,
+      ".enu": 1,
+      ".fr": 1,
+      ".ita": 1,
+      ".ptb": 1,
+      ".dat": 2,
+      ".pso": 57,
+      ".flac": 13,
+      ".16": 1,
+      ".i": 1,
+      ".def": 1,
+      ".3": 1,
+      ".pdf": 1,
+      ".dockerfile": 7
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      ".pre-commit-config.yaml",
+      "AGENTS.md",
+      "CMakeLists.txt",
+      "CODE_OF_CONDUCT.md",
+      "MANIFEST.in",
+      "README.md",
+      "cmake_modules",
+      "docs",
+      "examples",
+      "gymnasium_wrapper",
+      "include",
+      "pyproject.toml",
+      "readme-logo-grey.png",
+      "scenarios",
+      "scripts",
+      "setup.py",
+      "skills",
+      "src",
+      "stubtest_allowlists.txt",
+      "tests"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 24,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 58534442,
+    "removed_files_examples": [
+      {
+        "path": "src/freedoom1.wad",
+        "bytes": 28795076,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "src/freedoom2.wad",
+        "bytes": 28787748,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/cig_with_unknown.wad",
+        "bytes": 471379,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/cig.wad",
+        "bytes": 214730,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/deathmatch.wad",
+        "bytes": 102111,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/health_gathering_supreme.wad",
+        "bytes": 29498,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/my_way_home.wad",
+        "bytes": 28469,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "src/vizdoom/src/timidity/instrum.obj",
+        "bytes": 20356,
+        "reason": "blocked_asset_extension:.obj"
+      },
+      {
+        "path": "scenarios/predict_position.wad",
+        "bytes": 13854,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/multi_deathmatch.wad",
+        "bytes": 11196,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/multi_duel.wad",
+        "bytes": 10384,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/deadly_corridor.wad",
+        "bytes": 10048,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/defend_the_center.wad",
+        "bytes": 6478,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/defend_the_line.wad",
+        "bytes": 4139,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/rocket_basic.wad",
+        "bytes": 3846,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/basic_notifications.wad",
+        "bytes": 3224,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "tests/env_configs/basic_notifications.wad",
+        "bytes": 3224,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/basic_audio.wad",
+        "bytes": 2951,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/health_gathering.wad",
+        "bytes": 2837,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/simpler_basic.wad",
+        "bytes": 2709,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/basic.wad",
+        "bytes": 2704,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "scenarios/take_cover.wad",
+        "bytes": 2704,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "tests/env_configs/basic.wad",
+        "bytes": 2704,
+        "reason": "blocked_asset_extension:.wad"
+      },
+      {
+        "path": "src/vizdoom/gdtoa/qnan.obj",
+        "bytes": 2073,
+        "reason": "blocked_asset_extension:.obj"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "src/lib_python/pybind11"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 1665,
+      "output_tail": "Submodule path 'src/lib_python/pybind11': checked out 'f5fbe867d2d26e4a0a9177a51f6e568868ad3dc8'\n\nSubmodule 'src/lib_python/pybind11' (https://github.com/pybind/pybind11) registered for path 'src/lib_python/pybind11'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/farama-vizdoom-1797554779839/src/lib_python/pybind11'...\nFrom https://github.com/pybind/pybind11\n * branch            f5fbe867d2d26e4a0a9177a51f6e568868ad3dc8 -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 86,
+    "present_count": 19,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/vizdoom/src/d_event.h",
+            "line": 75,
+            "pattern": "screenshot",
+            "excerpt": "ga_screenshot,"
+          },
+          {
+            "path": "src/vizdoom/src/doomtype.h",
+            "line": 146,
+            "pattern": "screenshot",
+            "excerpt": "// Screenshot buffer image data types"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/vizdoom/src/c_bind.cpp",
+            "line": 146,
+            "pattern": "gamepad",
+            "excerpt": "\"lstickright\",\"lstickleft\",\"lstickdown\",\"lstickup\",\t\t\t// Gamepad axis-based buttons"
+          },
+          {
+            "path": "src/vizdoom/src/m_joy.cpp",
+            "line": 221,
+            "pattern": "gamepad",
+            "excerpt": "// you only have one button pressed. For DirectInput gamepads, there is"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/cpp/DeltaButtons.cpp",
+            "line": 49,
+            "pattern": "mouse",
+            "excerpt": "// Delta buttons in spectator modes correspond to mouse movements."
+          },
+          {
+            "path": "examples/python/buildin_reward_functions.py",
+            "line": 45,
+            "pattern": "mouse",
+            "excerpt": "# Enables freelook (mouse look) in the engine"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/vizdoom/src/win32/i_crash.cpp",
+            "line": 380,
+            "pattern": "readMemory",
+            "excerpt": "// SafeReadMemory"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/python/learning_pytorch.py",
+            "line": 348,
+            "pattern": "game_state",
+            "excerpt": "game_state = game.get_state()"
+          },
+          {
+            "path": "examples/python/learning_tensorflow.py",
+            "line": 316,
+            "pattern": "game_state",
+            "excerpt": "game_state = game.get_state()"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/python/learning_pytorch.py",
+            "line": 262,
+            "pattern": "load_state",
+            "excerpt": "self.target_net.load_state_dict(self.q_net.state_dict())"
+          },
+          {
+            "path": "src/vizdoom/bzip2/decompress.c",
+            "line": 41,
+            "pattern": "save_state",
+            "excerpt": "{ retVal = rrr; goto save_state_and_return; };"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/python/learning_pytorch.py",
+            "line": 27,
+            "pattern": "replay",
+            "excerpt": "replay_memory_size = 10000"
+          },
+          {
+            "path": "examples/python/learning_tensorflow.py",
+            "line": 30,
+            "pattern": "replay",
+            "excerpt": "replay_memory_size = 10000"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/python/buildin_reward_functions.py",
+            "line": 5,
+            "pattern": "scripting",
+            "excerpt": "# Note that more complex rewards specific to a scenario can be programmed using ACS scripting language"
+          },
+          {
+            "path": "src/vizdoom/src/actor.h",
+            "line": 281,
+            "pattern": "scripting",
+            "excerpt": "/*\t\t\t\t\t= 0x00000002,\t   reserved for use by scripting branch */"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/vizdoom/dumb/src/it/read669.c",
+            "line": 29,
+            "pattern": "breakpoint",
+            "excerpt": "static int it_669_read_pattern(IT_PATTERN *pattern, DUMBFILE *f, int tempo, int breakpoint, unsigned char *buffer, int * used_channels)"
+          },
+          {
+            "path": "src/vizdoom/game-music-emu/gme/Hes_Cpu.cpp",
+            "line": 150,
+            "pattern": "debugger",
+            "excerpt": "if ( count == 1844 ) Debugger();"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/cpp/CIG.cpp",
+            "line": 25,
+            "pattern": "multiplayer",
+            "excerpt": "game->addGameArgs(\"-join 127.0.0.1\");   // Connect to a host for a multiplayer game."
+          },
+          {
+            "path": "examples/cpp/CIGBots.cpp",
+            "line": 24,
+            "pattern": "multiplayer",
+            "excerpt": "// Start multiplayer game only with Your AI (with options that will be used in the competition, details in CIGHost example)."
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/lib_python/pybind11/tests/exo_planet_c_api.cpp",
+            "line": 6,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#if defined(_MSC_VER) || defined(__EMSCRIPTEN__)"
+          },
+          {
+            "path": "src/lib_python/pybind11/tests/test_async.py",
+            "line": 10,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "if sys.platform.startswith(\"emscripten\"):"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/lib_python/pybind11/pybind11/setup_helpers.py",
+            "line": 463,
+            "pattern": "android",
+            "excerpt": "# capabilities but lack semaphores, such as AWS Lambda and Android Termux."
+          },
+          {
+            "path": "src/lib_python/pybind11/tests/env.py",
+            "line": 9,
+            "pattern": "android",
+            "excerpt": "ANDROID = sys.platform.startswith(\"android\")"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 67,
+            "pattern": "_WIN32",
+            "excerpt": "macro(get_WIN32_WINNT version)"
+          },
+          {
+            "path": "cmake_modules/CreateLaunchers.cmake",
+            "line": 71,
+            "pattern": "WIN32",
+            "excerpt": "if(WIN32)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/python/audio_buffer.py",
+            "line": 31,
+            "pattern": "linux",
+            "excerpt": "# It is installed by default on many Linux desktop distros."
+          },
+          {
+            "path": "pyproject.toml",
+            "line": 41,
+            "pattern": "linux",
+            "excerpt": "[tool.cibuildwheel.linux]"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 84,
+            "pattern": "macOS",
+            "excerpt": "message(STATUS \"macOS detected, setting up macOS specific options\")"
+          },
+          {
+            "path": "cmake_modules/FindOpenAL.cmake",
+            "line": 13,
+            "pattern": "macOS",
+            "excerpt": "their headers in ``AL/`` and macOS uses the convention ``<OpenAL/al.h>``."
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 125,
+            "pattern": "ios",
+            "excerpt": "find_package(Boost 1.89 COMPONENTS filesystem thread date_time chrono regex iostreams REQUIRED)"
+          },
+          {
+            "path": "examples/cpp/Basic.cpp",
+            "line": 2,
+            "pattern": "ios",
+            "excerpt": "#include <iostream>"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "scripts/repair_macos_wheel.py",
+            "line": 155,
+            "pattern": "dlopen",
+            "excerpt": "# These dlopen() dependencies need explicit bundling and architecture"
+          },
+          {
+            "path": "src/lib_python/pybind11/include/pybind11/detail/common.h",
+            "line": 338,
+            "pattern": "plugin",
+            "excerpt": "#define PYBIND11_PLUGIN_DECL(name)                                                                \\"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/vizdoom/lzma/C/Compiler.h",
+            "line": 10,
+            "pattern": "no_window",
+            "excerpt": "#define RPC_NO_WINDOWS_H"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "docs/conf.py",
+            "line": 66,
+            "pattern": "bot",
+            "excerpt": "autoclass_content = \"both\""
+          },
+          {
+            "path": "examples/cpp/CIGBots.cpp",
+            "line": 9,
+            "pattern": "bot",
+            "excerpt": "std::cout << \"\\n\\nCIG BOTS EXAMPLE\\n\\n\";"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1585,
+    "scanned_bytes": 17129905,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1928,
+    "scanned_bytes": 18077046,
+    "scan_truncated": false
+  },
+  "local_content_hash": "c2b07db9470ccfca78f16ebb78ff2a257b45a0ab4249da12c59056f4487efccb",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

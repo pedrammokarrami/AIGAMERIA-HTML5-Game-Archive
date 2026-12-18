@@ -1,0 +1,26 @@
+--- a/net/minecraft/server/packs/repository/PackDetector.java
++++ b/net/minecraft/server/packs/repository/PackDetector.java
+@@ -18,6 +_,10 @@
+     }
+ 
+     public @Nullable T detectPackResources(final Path content) throws IOException, ContentValidationException {
++        return detectPackResources(content, true);
++    }
++    @Nullable
++    public T detectPackResources(Path content, boolean requireMeta) throws IOException, ContentValidationException {
+         Path targetContext = content;
+ 
+         BasicFileAttributes attributes;
+@@ -35,9 +_,10 @@
+ 
+         if (attributes.isDirectory()) {
+             this.validator.validateKnownDirectory(targetContext);
+-            return !Files.isRegularFile(targetContext.resolve("pack.mcmeta")) ? null : this.createDirectoryPack(targetContext);
++            return !Files.isRegularFile(targetContext.resolve("pack.mcmeta")) && requireMeta ? null : this.createDirectoryPack(targetContext);
+         } else {
+-            return attributes.isRegularFile() && targetContext.getFileName().toString().endsWith(".zip") ? this.createZipPack(targetContext) : null;
++            var name = targetContext.getFileName().toString();
++            return attributes.isRegularFile() && (name.endsWith(".zip") || name.endsWith(".jar")) ? this.createZipPack(targetContext) : null;
+         }
+     }
+ 

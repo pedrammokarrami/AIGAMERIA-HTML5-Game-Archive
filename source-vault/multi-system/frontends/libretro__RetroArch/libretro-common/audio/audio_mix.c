@@ -1,0 +1,311 @@
+/* Copyright  (C) 2010-2020 The RetroArch team
+ *
+ * ---------------------------------------------------------------------------------------
+ * The following license statement only applies to this file (audio_mix.c).
+ * ---------------------------------------------------------------------------------------
+ *
+ * Permission is hereby granted, free of charge,
+ * to any person obtaining a copy of this software and associated documentation files (the "Software"),
+ * to deal in the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
+ * and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+#include <retro_environment.h>
+#include <string.h>
+
+#include <audio/audio_mix.h>
+
+#if defined(AUDIO_MIX_HAVE_SSE2)
+#include <emmintrin.h>
+#elif defined(AUDIO_MIX_HAVE_NEON)
+#include <arm_neon.h>
+#endif
+
+void audio_mix_volume_C(float *s, const float *in, float vol, size_t len)
+{
+   size_t i;
+   for (i = 0; i < len; i++)
+      s[i] += in[i] * vol;
+}
+
+/* The vector versions do the C loop's multiply and add per sample, so
+ * they give the same sums (but for denormals, which 32-bit ARM's NEON
+ * takes as zero). */
+#if defined(AUDIO_MIX_HAVE_SSE2)
+void audio_mix_volume_SSE2(float *s, const float *in, float vol, size_t len)
+{
+   size_t i       = 0;
+   __m128 volume  = _mm_set1_ps(vol);
+
+   for (; i + 8 <= len; i += 8)
+   {
+      __m128 a = _mm_add_ps(_mm_loadu_ps(s + i),
+            _mm_mul_ps(_mm_loadu_ps(in + i),     volume));
+      __m128 b = _mm_add_ps(_mm_loadu_ps(s + i + 4),
+            _mm_mul_ps(_mm_loadu_ps(in + i + 4), volume));
+      _mm_storeu_ps(s + i,     a);
+      _mm_storeu_ps(s + i + 4, b);
+   }
+   if (i + 4 <= len)
+   {
+      _mm_storeu_ps(s + i, _mm_add_ps(_mm_loadu_ps(s + i),
+            _mm_mul_ps(_mm_loadu_ps(in + i), volume)));
+      i += 4;
+   }
+   for (; i < len; i++)
+      s[i] += in[i] * vol;
+}
+#elif defined(AUDIO_MIX_HAVE_NEON)
+void audio_mix_volume_NEON(float *s, const float *in, float vol, size_t len)
+{
+   size_t i            = 0;
+   float32x4_t volume  = vdupq_n_f32(vol);
+
+   for (; i + 8 <= len; i += 8)
+   {
+      float32x4_t a = vaddq_f32(vld1q_f32(s + i),
+            vmulq_f32(vld1q_f32(in + i),     volume));
+      float32x4_t b = vaddq_f32(vld1q_f32(s + i + 4),
+            vmulq_f32(vld1q_f32(in + i + 4), volume));
+      vst1q_f32(s + i,     a);
+      vst1q_f32(s + i + 4, b);
+   }
+   if (i + 4 <= len)
+   {
+      vst1q_f32(s + i, vaddq_f32(vld1q_f32(s + i),
+            vmulq_f32(vld1q_f32(in + i), volume)));
+      i += 4;
+   }
+   for (; i < len; i++)
+      s[i] += in[i] * vol;
+}
+#endif
+
+#ifdef AUDIO_MIX_HAVE_AVX_TARGET
+#include <immintrin.h>
+
+/* MSVC exposes explicit AVX intrinsics in a baseline x86 build. Keep
+ * those instructions inside the functions selected by the CPU check. */
+#if defined(_MSC_VER) && !defined(__clang__)
+#define AUDIO_MIX_TARGET(isa) __declspec(noinline)
+#else
+#define AUDIO_MIX_TARGET(isa) __attribute__((target(isa)))
+#endif
+
+AUDIO_MIX_TARGET("avx")
+void audio_mix_volume_AVX(float *dst, const float *src, float vol, size_t samples)
+{
+   size_t i = 0;
+   __m256 gain = _mm256_set1_ps(vol);
+   for (; samples - i >= 8; i += 8)
+   {
+      __m256 scaled = _mm256_mul_ps(_mm256_loadu_ps(src + i), gain);
+      _mm256_storeu_ps(dst + i, _mm256_add_ps(_mm256_loadu_ps(dst + i), scaled));
+   }
+   for (; i < samples; i++)
+      dst[i] += src[i] * vol;
+}
+#endif
+
+#ifdef AUDIO_MIX_HAVE_SSE2
+static void audio_mix_add_s16_tail(int16_t *dst, const int16_t *base,
+      const int16_t *pcm, size_t samples)
+{
+   size_t i;
+   for (i = 0; i < samples; i++)
+   {
+      int32_t sum = (int32_t)base[i] + pcm[i];
+      dst[i] = sum > INT16_MAX ? INT16_MAX :
+            (sum < INT16_MIN ? INT16_MIN : (int16_t)sum);
+   }
+}
+
+void audio_mix_add_s16_SSE2(int16_t *dst, const int16_t *base,
+      const int16_t *pcm, size_t samples)
+{
+   size_t i = 0;
+   for (; samples - i >= 8; i += 8)
+   {
+      __m128i a = _mm_loadu_si128((const __m128i *)(base + i));
+      __m128i b = _mm_loadu_si128((const __m128i *)(pcm + i));
+      _mm_storeu_si128((__m128i *)(dst + i), _mm_adds_epi16(a, b));
+   }
+   if (i < samples)
+      audio_mix_add_s16_tail(dst + i, base + i, pcm + i, samples - i);
+}
+#ifdef AUDIO_MIX_HAVE_AVX_TARGET
+AUDIO_MIX_TARGET("avx2")
+void audio_mix_s16_to_float_AVX2(float *dst, const int16_t *src,
+      float scale, size_t samples)
+{
+   size_t i = 0;
+   __m256 gain = _mm256_set1_ps(scale);
+   for (; samples - i >= 8; i += 8)
+   {
+      __m128i packed = _mm_loadu_si128((const __m128i *)(src + i));
+      __m256 value   = _mm256_cvtepi32_ps(_mm256_cvtepi16_epi32(packed));
+      _mm256_storeu_ps(dst + i, _mm256_add_ps(_mm256_loadu_ps(dst + i),
+               _mm256_mul_ps(value, gain)));
+   }
+   for (; i < samples; i++)
+      dst[i] += src[i] * scale;
+}
+
+AUDIO_MIX_TARGET("avx2")
+size_t audio_mix_gain_s16_AVX2(int16_t *dst, const int16_t *base,
+      const int16_t *pcm, size_t samples, int32_t gain_q16)
+{
+   size_t i = 0;
+   __m256i whole    = _mm256_set1_epi32(gain_q16 >> 16);
+   __m256i fraction = _mm256_set1_epi32(gain_q16 & 0xffff);
+   __m256i half     = _mm256_set1_epi32(0x8000);
+   for (; samples - i >= 8; i += 8)
+   {
+      __m256i x = _mm256_cvtepi16_epi32(
+            _mm_loadu_si128((const __m128i *)(pcm + i)));
+      __m256i game = _mm256_cvtepi16_epi32(
+            _mm_loadu_si128((const __m128i *)(base + i)));
+      /* Negative products need a bias of 0x7fff for halfway cases. */
+      __m256i sign = _mm256_srai_epi32(_mm256_xor_si256(x, whole), 31);
+      __m256i frac = _mm256_add_epi32(_mm256_mullo_epi32(x, fraction),
+            _mm256_add_epi32(half, sign));
+      __m256i sum = _mm256_add_epi32(game, _mm256_mullo_epi32(x, whole));
+      sum = _mm256_add_epi32(sum, _mm256_srai_epi32(frac, 16));
+      _mm_storeu_si128((__m128i *)(dst + i), _mm_packs_epi32(
+               _mm256_castsi256_si128(sum), _mm256_extracti128_si256(sum, 1)));
+   }
+   return i;
+}
+
+#ifdef AUDIO_MIX_HAVE_AVX512_GAIN
+AUDIO_MIX_TARGET("avx512f,avx512bw,avx512vl")
+size_t audio_mix_gain_s16_AVX512(int16_t *dst, const int16_t *base,
+      const int16_t *pcm, size_t samples, int32_t gain_q16)
+{
+   size_t i = 0;
+   __m512i whole    = _mm512_set1_epi32(gain_q16 >> 16);
+   __m512i fraction = _mm512_set1_epi32(gain_q16 & 0xffff);
+   __m512i half     = _mm512_set1_epi32(0x8000);
+   for (; i < samples; i += 16)
+   {
+      size_t left = samples - i;
+      __mmask16 mask = left >= 16 ? (__mmask16)0xffff
+            : (__mmask16)((1u << left) - 1);
+      __m512i x = _mm512_cvtepi16_epi32(
+            _mm256_maskz_loadu_epi16(mask, pcm + i));
+      __m512i game = _mm512_cvtepi16_epi32(
+            _mm256_maskz_loadu_epi16(mask, base + i));
+      /* Negative products need a bias of 0x7fff for halfway cases. */
+      __m512i sign = _mm512_srai_epi32(_mm512_xor_si512(x, whole), 31);
+      __m512i frac = _mm512_add_epi32(_mm512_mullo_epi32(x, fraction),
+            _mm512_add_epi32(half, sign));
+      __m512i sum = _mm512_add_epi32(game, _mm512_mullo_epi32(x, whole));
+      sum = _mm512_add_epi32(sum, _mm512_srai_epi32(frac, 16));
+      _mm512_mask_cvtsepi32_storeu_epi16(dst + i, mask, sum);
+   }
+   return samples;
+}
+#endif
+
+AUDIO_MIX_TARGET("avx2")
+void audio_mix_add_s16_AVX2(int16_t *dst, const int16_t *base,
+      const int16_t *pcm, size_t samples)
+{
+   size_t i = 0;
+   for (; samples - i >= 16; i += 16)
+   {
+      __m256i a = _mm256_loadu_si256((const __m256i *)(base + i));
+      __m256i b = _mm256_loadu_si256((const __m256i *)(pcm + i));
+      _mm256_storeu_si256((__m256i *)(dst + i), _mm256_adds_epi16(a, b));
+   }
+   if (i < samples)
+      audio_mix_add_s16_tail(dst + i, base + i, pcm + i, samples - i);
+}
+#endif
+#endif
+
+/* MSVC /fp:fast can fold these comparisons into a clamp that replaces
+ * a NaN. Preserve unordered comparisons in the scalar path and tails. */
+#if defined(_MSC_VER) && !defined(__clang__) && defined(_M_FP_FAST)
+#pragma float_control(precise, on, push)
+#endif
+void audio_mix_clip_C(float *buffer, size_t samples)
+{
+   size_t i;
+   for (i = 0; i < samples; i++)
+   {
+#if defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0
+      /* Finite-math builds may fold floating comparisons into min/max
+       * instructions that replace NaNs. Compare binary32 magnitudes. */
+      uint32_t bits, magnitude;
+      memcpy(&bits, buffer + i, sizeof(bits));
+      magnitude = bits & 0x7fffffffu;
+      if (magnitude > 0x3f800000u && magnitude <= 0x7f800000u)
+      {
+         bits = (bits & 0x80000000u) | 0x3f800000u;
+         memcpy(buffer + i, &bits, sizeof(bits));
+      }
+#else
+      if (buffer[i] < -1.0f)
+         buffer[i] = -1.0f;
+      else if (buffer[i] > 1.0f)
+         buffer[i] = 1.0f;
+#endif
+   }
+}
+
+#if defined(_MSC_VER) && !defined(__clang__) && defined(_M_FP_FAST)
+#pragma float_control(pop)
+#endif
+
+/* Select the signed limit only for out-of-range samples. Copying the
+ * original bits in the other lanes preserves NaNs and subnormals even
+ * with denormals-are-zero enabled on the audio thread. */
+#ifdef AUDIO_MIX_HAVE_SSE2
+void audio_mix_clip_SSE2(float *buffer, size_t samples)
+{
+   size_t i = 0;
+   const __m128 sign = _mm_set1_ps(-0.0f);
+   const __m128 one  = _mm_set1_ps(1.0f);
+   for (; samples - i >= 4; i += 4)
+   {
+      __m128 value = _mm_loadu_ps(buffer + i);
+      __m128 magnitude = _mm_andnot_ps(sign, value);
+      __m128 limit = _mm_or_ps(one, _mm_and_ps(sign, value));
+      __m128 clip = _mm_cmpgt_ps(magnitude, one);
+      _mm_storeu_ps(buffer + i, _mm_or_ps(_mm_and_ps(clip, limit),
+               _mm_andnot_ps(clip, value)));
+   }
+   if (i < samples)
+      audio_mix_clip_C(buffer + i, samples - i);
+}
+#endif
+#ifdef AUDIO_MIX_HAVE_AVX_TARGET
+AUDIO_MIX_TARGET("avx")
+void audio_mix_clip_AVX(float *buffer, size_t samples)
+{
+   size_t i = 0;
+   const __m256 sign = _mm256_set1_ps(-0.0f);
+   const __m256 one  = _mm256_set1_ps(1.0f);
+   for (; samples - i >= 8; i += 8)
+   {
+      __m256 value = _mm256_loadu_ps(buffer + i);
+      __m256 magnitude = _mm256_andnot_ps(sign, value);
+      __m256 limit = _mm256_or_ps(one, _mm256_and_ps(sign, value));
+      __m256 clip = _mm256_cmp_ps(magnitude, one, _CMP_GT_OQ);
+      _mm256_storeu_ps(buffer + i, _mm256_blendv_ps(value, limit, clip));
+   }
+   if (i < samples)
+      audio_mix_clip_C(buffer + i, samples - i);
+}
+#endif

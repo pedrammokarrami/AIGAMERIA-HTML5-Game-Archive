@@ -1,0 +1,71 @@
+--- src/TerrariaNetCore/Terraria/GameContent/UI/States/UIWorldSelect.cs
++++ src/tModLoader/Terraria/GameContent/UI/States/UIWorldSelect.cs
+@@ -1,6 +_,8 @@
+ using System;
+ using System.Collections.Generic;
++using System.IO;
+ using System.Linq;
++using System.Threading.Tasks;
+ using Microsoft.Xna.Framework;
+ using Microsoft.Xna.Framework.Graphics;
+ using Terraria.Audio;
+@@ -12,10 +_,12 @@
+ using Terraria.Map;
+ using Terraria.UI;
+ using Terraria.UI.Gamepad;
++using Terraria.ModLoader;
++using Terraria.ModLoader.UI;
+ 
+ namespace Terraria.GameContent.UI.States;
+ 
+-public class UIWorldSelect : UIState
++public partial class UIWorldSelect : UIState
+ {
+ 	public static WorldFileData NewlyGeneratedWorld;
+ 	private UIList _worldList;
+@@ -77,6 +_,7 @@
+ 		uIElement.Append(uITextPanel3);
+ 		_newPanel = uITextPanel3;
+ 		Append(uIElement);
++		InitializeMigrationPanel();
+ 	}
+ 
+ 	public override void Recalculate()
+@@ -127,6 +_,7 @@
+ 	public override void OnActivate()
+ 	{
+ 		Main.LoadWorlds();
++		ActivateMigrationPanel();
+ 		UpdateWorldsList();
+ 		if (PlayerInput.UsingGamepadUI)
+ 			UILinkPointNavigator.ChangePoint(3000 + ((_worldList.Count == 0) ? 1 : 2));
+@@ -151,6 +_,12 @@
+ 		foreach (WorldFileData item in orderedEnumerable) {
+ 			_worldList.Add(new UIWorldListItem(item, num++, CanWorldBeJoinedByActivePlayer(item), HasWorldBeenPlayedByActivePlayer(item), IsNewlyGenerated(item)));
+ 		}
++
++		_worldList.Add(_migrationPanel);
++
++		if (!orderedEnumerable.Any()) {
++			AddAutomaticWorldMigrationButtons();
++		}
+ 	}
+ 
+ 	private static bool IsNewlyGenerated(WorldFileData file)
+@@ -161,11 +_,15 @@
+ 		return false;
+ 	}
+ 
+-	private static bool CanWorldBeJoinedByActivePlayer(WorldFileData file)
++	internal static bool CanWorldBeJoinedByActivePlayer(WorldFileData file)
+ 	{
+ 		bool num = Main.ActivePlayerFileData.Player.difficulty == 3;
+ 		bool flag = file.GameMode == 3;
++
++		/*
+ 		return num == flag;
++		*/
++		return (num == flag) && SystemLoader.CanWorldBePlayed(Main.ActivePlayerFileData, file, out var _);
+ 	}
+ 
+ 	private static bool HasWorldBeenPlayedByActivePlayer(WorldFileData file)

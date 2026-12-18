@@ -1,0 +1,761 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "openxcom-openxcom",
+  "title": "OpenXcom",
+  "category": "game-ports",
+  "subcategory": "pc-ports",
+  "kind": "game_source_port",
+  "platforms": [
+    "PC",
+    "Linux",
+    "Windows",
+    "macOS"
+  ],
+  "execution_targets": [
+    "Native"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/OpenXcom/OpenXcom",
+  "repository_owner": "OpenXcom",
+  "repository_name": "OpenXcom",
+  "repository_full_name": "OpenXcom/OpenXcom",
+  "original_repository_input": "OpenXcom/OpenXcom",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "4a4bae5fa2e5a09282928e84943fc84b093e34ff",
+  "upstream_commit_url": "https://github.com/OpenXcom/OpenXcom/commit/4a4bae5fa2e5a09282928e84943fc84b093e34ff",
+  "upstream_version": "master@4a4bae5fa2e5",
+  "upstream_description": "Open-source clone of the original X-Com 👽",
+  "upstream_stars": 2270,
+  "upstream_forks": 620,
+  "upstream_pushed_at": "2026-09-28T08:29:12Z",
+  "upstream_size_kb": 35313,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:42:59.897Z",
+  "local_directory": "source-vault/game-ports/pc-ports/OpenXcom__OpenXcom",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "54 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE.txt",
+      "bin/standard/xcom1/Resources/Weapons/license.txt",
+      "bin/standard/xcom2/Resources/Weapons/license.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "54 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Open-source reimplementation of X-COM: UFO Defense. Requires original game data.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1069,
+    "directory_count": 114,
+    "total_bytes": 8790406,
+    "source_file_count": 750,
+    "source_bytes": 5932554,
+    "license_files": [
+      "LICENSE.txt",
+      "bin/standard/xcom1/Resources/Weapons/license.txt",
+      "bin/standard/xcom2/Resources/Weapons/license.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "bin/TFTD/README.txt",
+      "bin/UFO/README.txt"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "docs/CMakeLists.txt",
+      "src/CMakeLists.txt",
+      "src/OpenXcom.2010.sln",
+      "src/OpenXcom.2010.vcxproj"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/issue_template.md",
+      ".github/pull_request_template.md",
+      "README-macOS.md",
+      "README.md",
+      "docs/CMakeLists.txt",
+      "docs/Doxyfile.in",
+      "docs/Makefile.am",
+      "docs/openxcom.6",
+      "install/debian/docs"
+    ],
+    "ci_markers": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/nightly.yml",
+      ".github/workflows/tx.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 17,
+      ".md": 4,
+      ".yml": 54,
+      ".txt": 10,
+      ".bat": 4,
+      ".dat": 1,
+      ".png": 40,
+      ".shader": 24,
+      ".nam": 34,
+      ".rul": 105,
+      ".rmp": 4,
+      ".cmake": 9,
+      ".in": 4,
+      ".h": 417,
+      ".natvis": 1,
+      ".am": 1,
+      ".6": 1,
+      ".ebuild": 1,
+      ".changes": 1,
+      ".spec": 1,
+      ".nsh": 3,
+      ".py": 1,
+      ".nsi": 1,
+      ".bmp": 2,
+      ".svg": 3,
+      ".desktop": 1,
+      ".icns": 1,
+      ".ico": 1,
+      ".manifest": 1,
+      ".cpp": 315,
+      ".simple": 1,
+      ".sln": 1,
+      ".vcxproj": 1,
+      ".filters": 1,
+      ".user": 1,
+      ".rc": 1,
+      ".m": 1
+    },
+    "top_level_entries": [
+      ".astylerc",
+      ".clang-format",
+      ".editorconfig",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".tx",
+      "CHANGELOG.txt",
+      "CMakeLists.txt",
+      "LICENSE.txt",
+      "README-macOS.md",
+      "README.md",
+      "Run-Win32-Debug.bat",
+      "Run-Win32-Release.bat",
+      "Run-Win64-Debug.bat",
+      "Run-Win64-Release.bat",
+      "bin",
+      "cmake",
+      "deps",
+      "docs",
+      "install",
+      "obj",
+      "res",
+      "scripts",
+      "src"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 54,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 8520048,
+    "removed_files_examples": [
+      {
+        "path": "deps/lib/x64/yaml-cppd.dll",
+        "bytes": 1226752,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/yaml-cppd.dll",
+        "bytes": 911872,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/libwebp-7.dll",
+        "bytes": 444416,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/libwebp-7.dll",
+        "bytes": 408064,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/libtiff-5.dll",
+        "bytes": 376832,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/libtiff-5.dll",
+        "bytes": 373248,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/SDL.dll",
+        "bytes": 319488,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/SDL.dll",
+        "bytes": 274944,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/yaml-cpp.dll",
+        "bytes": 254976,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/libjpeg-8.dll",
+        "bytes": 203776,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/libjpeg-8.dll",
+        "bytes": 200192,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/libmikmod-2.dll",
+        "bytes": 188928,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/libFLAC-8.dll",
+        "bytes": 184320,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/SDL_mixer.dll",
+        "bytes": 179200,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/libmikmod-2.dll",
+        "bytes": 179200,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/libFLAC-8.dll",
+        "bytes": 172032,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/libmpg123-0.dll",
+        "bytes": 172032,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/libvorbis-0.dll",
+        "bytes": 170496,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/yaml-cpp.dll",
+        "bytes": 169472,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/libmpg123-0.dll",
+        "bytes": 167936,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/SDL_mixer.dll",
+        "bytes": 156672,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/libpng15-15.dll",
+        "bytes": 155136,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/libpng15-15.dll",
+        "bytes": 150016,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/libvorbis-0.dll",
+        "bytes": 150016,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/yaml-cppd.lib",
+        "bytes": 111742,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "deps/lib/x64/yaml-cpp.lib",
+        "bytes": 111452,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "deps/lib/Win32/yaml-cppd.lib",
+        "bytes": 109360,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "deps/lib/Win32/yaml-cpp.lib",
+        "bytes": 109096,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "deps/lib/x64/zlib1.dll",
+        "bytes": 90112,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/zlib1.dll",
+        "bytes": 86528,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/SDL_image.dll",
+        "bytes": 83456,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/x64/SDL_gfx.dll",
+        "bytes": 80896,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/SDL_gfx.dll",
+        "bytes": 68608,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "install/win/plugins/x86-ansi/ShellExecAsUser.dll",
+        "bytes": 44032,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "install/win/plugins/x86-unicode/ShellExecAsUser.dll",
+        "bytes": 44032,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/SDL_image.dll",
+        "bytes": 42496,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/SDL.lib",
+        "bytes": 42356,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "deps/lib/x64/SDL.lib",
+        "bytes": 41350,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "deps/lib/x64/libvorbisfile-3.dll",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "deps/lib/Win32/SDL_gfx.lib",
+        "bytes": 28294,
+        "reason": "blocked_asset_extension:.lib"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 77,
+    "present_count": 17,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Engine/Screen.cpp",
+            "line": 528,
+            "pattern": "glReadPixels",
+            "excerpt": "glReadPixels(0, getHeight()-(y+1), getWidth() - getWidth()%4, 1, format, GL_UNSIGNED_BYTE, ((Uint8*)screenshot->pixels) + y*screenshot->pitch);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Engine/Options.cpp",
+            "line": 212,
+            "pattern": "screenshot",
+            "excerpt": "_info.push_back(OptionInfo(\"keyScreenshot\", &keyScreenshot, SDLK_F12, \"STR_SCREENSHOT\", \"STR_GENERAL\"));"
+          },
+          {
+            "path": "src/Engine/Options.inc.h",
+            "line": 20,
+            "pattern": "screenshot",
+            "excerpt": "OPT SDLKey keyOk, keyCancel, keyScreenshot, keyFps, keyQuickLoad, keyQuickSave;"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/include/SDL/SDL_events.h",
+            "line": 296,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "extern DECLSPEC int SDLCALL SDL_PushEvent(SDL_Event *event);"
+          },
+          {
+            "path": "src/apple/SDLMain.m",
+            "line": 61,
+            "pattern": "SDL_PushEvent",
+            "excerpt": "SDL_PushEvent(&event);"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/include/SDL/SDL_config_dreamcast.h",
+            "line": 91,
+            "pattern": "SDL_Joystick",
+            "excerpt": "#define SDL_JOYSTICK_DC\t1"
+          },
+          {
+            "path": "deps/include/SDL/SDL_config_macos.h",
+            "line": 90,
+            "pattern": "SDL_Joystick",
+            "excerpt": "#define SDL_JOYSTICK_DUMMY\t1"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/include/SDL/SDL_active.h",
+            "line": 42,
+            "pattern": "mouse",
+            "excerpt": "#define SDL_APPMOUSEFOCUS\t0x01\t\t/**< The app has mouse coverage */"
+          },
+          {
+            "path": "deps/include/SDL/SDL_config_macosx.h",
+            "line": 126,
+            "pattern": "mouse",
+            "excerpt": "#define SDL_VIDEO_DRIVER_X11_DGAMOUSE 1"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/CMakeLists.txt",
+            "line": 211,
+            "pattern": "savestate",
+            "excerpt": "Menu/ListSaveState.cpp"
+          },
+          {
+            "path": "src/Geoscape/GeoscapeState.cpp",
+            "line": 102,
+            "pattern": "savestate",
+            "excerpt": "#include \"../Menu/ListSaveState.h\""
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/CMakeLists.txt",
+            "line": 211,
+            "pattern": "savestate",
+            "excerpt": "Menu/ListSaveState.cpp"
+          },
+          {
+            "path": "src/Engine/Adlib/fmopl.cpp",
+            "line": 1217,
+            "pattern": "state_size",
+            "excerpt": "int state_size;"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Mod/Mod.cpp",
+            "line": 1014,
+            "pattern": "scripting",
+            "excerpt": "// into missionScripting behaviour. apologies to all the modders that will be getting errors and need to adjust their"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Savegame/SavedGame.cpp",
+            "line": 172,
+            "pattern": "breakpoint",
+            "excerpt": "size_t versionInfoBreakPoint = name.find(\" ver: \");"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Battlescape/ProjectileFlyBState.cpp",
+            "line": 705,
+            "pattern": "rollback",
+            "excerpt": "if (std::abs(dz)>1e-10) //rollback horizontal"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/Engine/Options.cpp",
+            "line": 157,
+            "pattern": "android",
+            "excerpt": "// this should probably be any small screen touch-device, i don't know the defines for all of them so i'll cover android and IOS as i imagine they're more common"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 36,
+            "pattern": "WIN32",
+            "excerpt": "if ( WIN32 )"
+          },
+          {
+            "path": "Run-Win32-Debug.bat",
+            "line": 1,
+            "pattern": "WIN32",
+            "excerpt": "@cd bin\\Win32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 196,
+            "pattern": "linux",
+            "excerpt": "include ( LinuxDEB )"
+          },
+          {
+            "path": "deps/include/SDL/SDL_config_macosx.h",
+            "line": 125,
+            "pattern": "X11",
+            "excerpt": "#define SDL_VIDEO_DRIVER_X11 1"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 41,
+            "pattern": "macOS",
+            "excerpt": "set ( MACOS_SDLMAIN_M_PATH \"${CMAKE_SOURCE_DIR}/src/apple/SDLMain.m\" CACHE STRING \"Path to SDLMain.m file\" )"
+          },
+          {
+            "path": "cmake/modules/FindSDL2.cmake",
+            "line": 90,
+            "pattern": "darwin",
+            "excerpt": "/opt/local # DarwinPorts"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/include/SDL/SDL_audio.h",
+            "line": 74,
+            "pattern": "ios",
+            "excerpt": "typedef struct SDL_AudioSpec {"
+          },
+          {
+            "path": "deps/include/yaml-cpp/node/convert.h",
+            "line": 185,
+            "pattern": "ios",
+            "excerpt": "stream.unsetf(std::ios::dec);                                        \\"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/modules/PostprocessBundle.cmake",
+            "line": 8,
+            "pattern": "plugin",
+            "excerpt": "# plugins, that are found under Contents/MacOS/ will be made standalone as well."
+          },
+          {
+            "path": "deps/include/SDL/SDL_config_macosx.h",
+            "line": 107,
+            "pattern": "dlopen",
+            "excerpt": "#define SDL_LOADSO_DLOPEN\t1"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/include/SDL/SDL_audio.h",
+            "line": 54,
+            "pattern": "bot",
+            "excerpt": "*     fill the audio buffer in time.  A stereo sample consists of both right"
+          },
+          {
+            "path": "deps/include/SDL/SDL_cdrom.h",
+            "line": 143,
+            "pattern": "bot",
+            "excerpt": "*  tracks and 'nframes' frames.  If both 'ntrack' and 'nframe' are 0, play"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 750,
+    "scanned_bytes": 5663978,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 811,
+    "scanned_bytes": 6031584,
+    "scan_truncated": false
+  },
+  "local_content_hash": "c8c59c97facb6dfc12ecd268e07cc691c8bb3c5c65cd157d085c937311ba9378",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

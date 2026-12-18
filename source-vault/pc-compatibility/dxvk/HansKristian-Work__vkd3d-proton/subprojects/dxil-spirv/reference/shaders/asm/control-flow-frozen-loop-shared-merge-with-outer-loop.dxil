@@ -1,0 +1,213 @@
+#version 460
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, std430) buffer SSBO
+{
+    uint _m0[];
+} _9;
+
+void main()
+{
+    bool _61;
+    if (_9._m0[0u] == 0u)
+    {
+        bool _65;
+        if (_9._m0[1u] == 0u)
+        {
+            _65 = true;
+        }
+        else
+        {
+            _65 = false;
+        }
+        _61 = _65;
+    }
+    else
+    {
+        _61 = true;
+    }
+    if (_61)
+    {
+        uint _20 = 0u;
+        uint _22;
+        bool _29;
+        for (;;)
+        {
+            _22 = _20 << 2u;
+            _29 = _9._m0[_20 + 2u] == 0u;
+            bool _64;
+            if (_29)
+            {
+                bool _66;
+                if (_9._m0[_20 + 3u] == 0u)
+                {
+                    _66 = false;
+                }
+                else
+                {
+                    _66 = true;
+                }
+                _64 = _66;
+            }
+            else
+            {
+                _64 = true;
+            }
+            if (_64)
+            {
+                if (_9._m0[_20 + 4u] == 0u)
+                {
+                    break;
+                }
+            }
+            _9._m0[_20 + 6u] = _20;
+            if (_9._m0[_20 + 5u] == 0u)
+            {
+                break;
+            }
+            else
+            {
+                _20++;
+                continue;
+            }
+        }
+    }
+}
+
+
+#if 0
+// SPIR-V disassembly
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 88
+; Schema: 0
+OpCapability Shader
+OpCapability VulkanMemoryModel
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %9
+OpExecutionMode %3 LocalSize 1 1 1
+OpName %3 "main"
+OpName %7 "SSBO"
+OpDecorate %6 ArrayStride 4
+OpMemberDecorate %7 0 Offset 0
+OpDecorate %7 Block
+OpDecorate %9 DescriptorSet 0
+OpDecorate %9 Binding 0
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeRuntimeArray %5
+%7 = OpTypeStruct %6
+%8 = OpTypePointer StorageBuffer %7
+%9 = OpVariable %8 StorageBuffer
+%10 = OpConstant %5 0
+%11 = OpTypePointer StorageBuffer %5
+%14 = OpTypeBool
+%16 = OpConstant %5 1
+%23 = OpConstant %5 2
+%25 = OpConstant %5 8
+%31 = OpConstant %5 12
+%33 = OpConstant %5 3
+%38 = OpConstant %5 16
+%40 = OpConstant %5 4
+%45 = OpConstant %5 24
+%47 = OpConstant %5 6
+%50 = OpConstant %5 20
+%52 = OpConstant %5 5
+%56 = OpTypePointer Function %5
+%58 = OpTypePointer Function %14
+%60 = OpConstantFalse %14
+%62 = OpConstantTrue %14
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %67
+%67 = OpLabel
+%12 = OpAccessChain %11 %9 %10 %10
+%13 = OpLoad %5 %12 NonPrivatePointer
+%15 = OpIEqual %14 %13 %10
+OpSelectionMerge %72 None
+OpBranchConditional %15 %69 %68
+%68 = OpLabel
+OpBranch %72
+%69 = OpLabel
+%17 = OpAccessChain %11 %9 %10 %16
+%18 = OpLoad %5 %17 NonPrivatePointer
+%19 = OpIEqual %14 %18 %10
+OpSelectionMerge %71 None
+OpBranchConditional %19 %70 %71
+%70 = OpLabel
+OpBranch %71
+%71 = OpLabel
+%65 = OpPhi %14 %62 %70 %60 %69
+OpBranch %72
+%72 = OpLabel
+%61 = OpPhi %14 %65 %71 %62 %68
+OpSelectionMerge %86 None
+OpBranchConditional %61 %73 %86
+%73 = OpLabel
+OpBranch %74
+%74 = OpLabel
+%20 = OpPhi %5 %10 %73 %21 %84
+%22 = OpShiftLeftLogical %5 %20 %23
+%24 = OpIAdd %5 %22 %25
+%26 = OpIAdd %5 %20 %23
+%27 = OpAccessChain %11 %9 %10 %26
+%28 = OpLoad %5 %27 NonPrivatePointer
+%29 = OpIEqual %14 %28 %10
+OpLoopMerge %85 %84 None
+OpBranch %75
+%75 = OpLabel
+OpSelectionMerge %80 None
+OpBranchConditional %29 %77 %76
+%76 = OpLabel
+OpBranch %80
+%77 = OpLabel
+%30 = OpIAdd %5 %22 %31
+%32 = OpIAdd %5 %20 %33
+%34 = OpAccessChain %11 %9 %10 %32
+%35 = OpLoad %5 %34 NonPrivatePointer
+%36 = OpIEqual %14 %35 %10
+OpSelectionMerge %79 None
+OpBranchConditional %36 %79 %78
+%78 = OpLabel
+OpBranch %79
+%79 = OpLabel
+%66 = OpPhi %14 %60 %77 %62 %78
+OpBranch %80
+%80 = OpLabel
+%64 = OpPhi %14 %66 %79 %62 %76
+OpSelectionMerge %83 None
+OpBranchConditional %64 %81 %83
+%81 = OpLabel
+%37 = OpIAdd %5 %22 %38
+%39 = OpIAdd %5 %20 %40
+%41 = OpAccessChain %11 %9 %10 %39
+%42 = OpLoad %5 %41 NonPrivatePointer
+%43 = OpIEqual %14 %42 %10
+OpSelectionMerge %82 None
+OpBranchConditional %43 %85 %82
+%82 = OpLabel
+OpBranch %83
+%83 = OpLabel
+OpBranch %84
+%84 = OpLabel
+%44 = OpIAdd %5 %22 %45
+%46 = OpIAdd %5 %20 %47
+%48 = OpAccessChain %11 %9 %10 %46
+OpStore %48 %20 NonPrivatePointer
+%49 = OpIAdd %5 %22 %50
+%51 = OpIAdd %5 %20 %52
+%53 = OpAccessChain %11 %9 %10 %51
+%54 = OpLoad %5 %53 NonPrivatePointer
+%55 = OpIEqual %14 %54 %10
+%21 = OpIAdd %5 %20 %16
+OpBranchConditional %55 %85 %74
+%85 = OpLabel
+OpBranch %86
+%86 = OpLabel
+OpBranch %87
+%87 = OpLabel
+OpReturn
+OpFunctionEnd
+#endif

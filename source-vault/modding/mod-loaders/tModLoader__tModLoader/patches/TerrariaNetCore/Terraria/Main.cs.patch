@@ -1,0 +1,168 @@
+--- src/Terraria/Terraria/Main.cs
++++ src/TerrariaNetCore/Terraria/Main.cs
+@@ -3709,6 +_,7 @@
+ 
+ 		PendingBorderlessState = screenBorderless;
+ 		screenBorderlessPendingResizes = (screenBorderless ? 6 : 0);
++#if !NETCORE
+ 		if (Platform.IsWindows && !dedServ) {
+ 			Form form = (Form)Control.FromHandle(instance.Window.Handle);
+ 			if (screenBorderless) {
+@@ -3724,6 +_,7 @@
+ 
+ 			form.BringToFront();
+ 		}
++#endif
+ 
+ 		int currentValue2 = graphics.PreferredBackBufferWidth;
+ 		int currentValue3 = graphics.PreferredBackBufferHeight;
+@@ -4115,8 +_,13 @@
+ 				if (num >= 2)
+ 					binaryReader.ReadBoolean();
+ 
++#if NETCORE
++				if (num >= 91)
++					binaryReader.ReadBoolean();
++#else
+ 				if (num >= 91 && binaryReader.ReadBoolean() && !dedServ && Platform.IsWindows)
+ 					((Form)Control.FromHandle(base.Window.Handle)).WindowState = FormWindowState.Maximized;
++#endif
+ 
+ 				if (num >= 4) {
+ 					int width = binaryReader.ReadInt32();
+@@ -5577,7 +_,11 @@
+ 		});
+ 	}
+ 
++#if NETCORE
++	public Main() : base(headlessMode: dedServ)
++#else
+ 	public Main()
++#endif
+ 	{
+ 		instance = this;
+ 		UnpausedUpdateSeed = (ulong)Guid.NewGuid().GetHashCode();
+@@ -5877,7 +_,11 @@
+ 		ChatInitializer.Load();
+ 		LucyAxeMessage.Initialize();
+ 		if (Platform.IsWindows && !dedServ) {
++#if NETCORE
++			IntPtr systemMenu = GetSystemMenu(Platform.SdlHandleToWindowsHandle(base.Window.Handle), bRevert: false);
++#else
+ 			IntPtr systemMenu = GetSystemMenu(base.Window.Handle, bRevert: false);
++#endif
+ 			int menuItemCount = GetMenuItemCount(systemMenu);
+ 			RemoveMenu(systemMenu, menuItemCount - 1, 1024);
+ 		}
+@@ -9824,6 +_,9 @@
+ 		});
+ 
+ 		base.Window.AllowUserResizing = true;
++#if NETCORE
++		CaptureManager.Instance = new CaptureManager(); // Move instance creation from class constructor to main thread to avoid deadlocks from content loading on JIT thread with FNA
++#endif
+ 		LoadSettings();
+ 		PreventUpdatingTargets = false;
+ 		SetDisplayMonitor();
+@@ -46483,6 +_,7 @@
+ 		return result;
+ 	}
+ 
++#if !NETCORE
+ 	private static void SetDisplayModeAsBorderless(ref int width, ref int height, Form form)
+ 	{
+ 		if (screenBorderless && !graphics.IsFullScreen && screenBorderlessPendingResizes > 0) {
+@@ -46511,6 +_,7 @@
+ 		form.Location = new System.Drawing.Point(0, 0);
+ 		form.FormBorderStyle = FormBorderStyle.None;
+ 	}
++#endif
+ 
+ 	public static void OpenCharacterSelectUI()
+ 	{
+@@ -58540,6 +_,9 @@
+ 	public static void SetDisplayMode(int width, int height, bool fullscreen)
+ 	{
+ 		bool flag = false;
++#if NETCORE
++		screenMaximized = false;
++#else
+ 		Form form = null;
+ 		if (Platform.IsWindows) {
+ 			form = (Form)Control.FromHandle(instance.Window.Handle);
+@@ -58554,6 +_,7 @@
+ 		else {
+ 			screenMaximized = false;
+ 		}
++#endif
+ 
+ 		bool flag2 = false;
+ 		int num3;
+@@ -58569,11 +_,13 @@
+ 				}
+ 			}
+ 
++#if !NETCORE
+ 			if (Platform.IsWindows) {
+ 				form.MinimumSize = new Size(0, 0);
+ 				if (!fullscreen && !flag3)
+ 					SetDisplayModeAsBorderless(ref width, ref height, form);
+ 			}
++#endif
+ 
+ 			if (width > maxScreenW) {
+ 				float num = (float)height / (float)width;
+@@ -58601,6 +_,7 @@
+ 		}
+ 		else {
+ 			PlayerInput.RawMouseScale = Vector2.One;
++#if !NETCORE
+ 			if (Platform.IsWindows) {
+ 				form.MinimumSize = new Size(minScreenW, minScreenH);
+ 				if (flag) {
+@@ -58608,6 +_,7 @@
+ 					height = displayHeight[0];
+ 				}
+ 			}
++#endif
+ 
+ 			width = Math.Min(width, maxScreenW);
+ 			height = Math.Min(height, maxScreenH);
+@@ -58616,6 +_,7 @@
+ 			flag2 = graphics.PreferredBackBufferWidth != graphics.GraphicsDevice.Viewport.Width || graphics.PreferredBackBufferHeight != graphics.GraphicsDevice.Viewport.Height;
+ 		}
+ 
++#if !NETCORE
+ 		if (Platform.IsWindows && !fullscreen && !flag2) {
+ 			if (form.ClientSize.Width < graphics.PreferredBackBufferWidth) {
+ 				width = form.ClientSize.Width;
+@@ -58627,9 +_,13 @@
+ 				flag2 = true;
+ 			}
+ 		}
++#endif
+ 
++		// Causes window maximization to not work.
++#if !NETCORE
+ 		width &= 0x7FFFFFFE;
+ 		height &= 0x7FFFFFFE;
++#endif
+ 		width = Math.Max(width, minScreenW);
+ 		height = Math.Max(height, minScreenH);
+ 		if (graphics.IsFullScreen != fullscreen) {
+@@ -58657,6 +_,7 @@
+ 			PendingResolutionWidth = screenWidth;
+ 			PendingResolutionHeight = screenHeight;
+ 			PlayerInput.CacheOriginalScreenDimensions();
++#if !NETCORE
+ 			if (Platform.IsWindows && !fullscreen) {
+ 				if (screenBorderless) {
+ 					ApplyBorderlessResolution(form);
+@@ -58669,6 +_,7 @@
+ 				form.SendToBack();
+ 				form.BringToFront();
+ 			}
++#endif
+ 
+ 			Lighting.Initialize();
+ 			if (!drawToScreen && !_isResizingAndRemakingTargets) {

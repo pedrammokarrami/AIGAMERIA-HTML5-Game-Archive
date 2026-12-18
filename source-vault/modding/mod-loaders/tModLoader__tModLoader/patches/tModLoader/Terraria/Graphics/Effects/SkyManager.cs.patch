@@ -1,0 +1,26 @@
+--- src/TerrariaNetCore/Terraria/Graphics/Effects/SkyManager.cs
++++ src/tModLoader/Terraria/Graphics/Effects/SkyManager.cs
+@@ -4,7 +_,7 @@
+ 
+ namespace Terraria.Graphics.Effects;
+ 
+-public class SkyManager : EffectManager<CustomSky>
++public partial class SkyManager : EffectManager<CustomSky>
+ {
+ 	public static SkyManager Instance = new SkyManager();
+ 	private float _lastDepth;
+@@ -21,11 +_,13 @@
+ 
+ 	public void Update(GameTime gameTime)
+ 	{
++		/*
+ 		int num = Main.dayRate;
+ 		if (num < 1)
+ 			num = 1;
++		*/
+ 
+-		for (int i = 0; i < num; i++) {
++		for (int i = 0; i < Main.worldEventUpdates; i++) {
+ 			LinkedListNode<CustomSky> linkedListNode = _activeSkies.First;
+ 			while (linkedListNode != null) {
+ 				CustomSky value = linkedListNode.Value;

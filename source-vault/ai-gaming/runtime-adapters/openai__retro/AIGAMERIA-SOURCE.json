@@ -1,0 +1,1128 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "openai-retro",
+  "title": "OpenAI Retro",
+  "category": "ai-gaming",
+  "subcategory": "runtime-adapters",
+  "kind": "rl_game_environment",
+  "platforms": [
+    "Sega Genesis",
+    "NES",
+    "SNES",
+    "Game Boy",
+    "Python"
+  ],
+  "execution_targets": [
+    "Emulator environment",
+    "Replay/state APIs"
+  ],
+  "maturity": "legacy",
+  "original_url": "https://github.com/openai/retro",
+  "repository_owner": "openai",
+  "repository_name": "retro",
+  "repository_full_name": "openai/retro",
+  "original_repository_input": "openai/retro",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "094531b16221d9199c2e9b7913259ba448c57e37",
+  "upstream_commit_url": "https://github.com/openai/retro/commit/094531b16221d9199c2e9b7913259ba448c57e37",
+  "upstream_version": "master@094531b16221",
+  "upstream_description": "Retro Games in Gym",
+  "upstream_stars": 3581,
+  "upstream_forks": 532,
+  "upstream_pushed_at": "2024-02-22T13:04:14Z",
+  "upstream_size_kb": 225303,
+  "upstream_language": "C",
+  "upstream_archived": true,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:47:41.047Z",
+  "local_directory": "source-vault/ai-gaming/runtime-adapters/openai__retro",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "206 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "ARCHIVED_BUT_USABLE",
+  "license": {
+    "identifier": "MIT",
+    "spdx_identifier": "MIT",
+    "name": "MIT License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "cores/atari2600/stella/license.txt",
+      "cores/gb/COPYING",
+      "cores/gba/LICENSE",
+      "cores/gba/cinema/gb/mooneye-gb/LICENSE",
+      "cores/gba/src/third-party/blip_buf/license.txt",
+      "cores/gba/src/third-party/inih/LICENSE.txt",
+      "cores/gba/src/third-party/libpng/LICENSE",
+      "cores/gba/src/third-party/libpng/contrib/gregbook/COPYING",
+      "cores/gba/src/third-party/libpng/contrib/gregbook/LICENSE",
+      "cores/genesis/LICENSE.txt",
+      "cores/genesis/core/cd_hw/libchdr/LICENSE.txt",
+      "cores/genesis/core/cd_hw/libchdr/deps/libFLAC/COPYING.Xiph",
+      "cores/genesis/core/ntsc/license.txt",
+      "cores/genesis/core/tremor/COPYING",
+      "cores/genesis/gcw0/opk-data/LICENSE.txt",
+      "cores/nes/Copying",
+      "cores/pce/COPYING",
+      "cores/pce/mednafen/tremor/COPYING",
+      "docker/linux/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "Upstream repository is archived; maintenance may have stopped.",
+    "206 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Retro game reinforcement learning environments with emulator integration and replay support. Archived upstream but technically useful. Upstream submodules are not fetched to keep the snapshot bounded.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 11397,
+    "directory_count": 1671,
+    "total_bytes": 217185292,
+    "source_file_count": 3191,
+    "source_bytes": 46062808,
+    "license_files": [
+      "LICENSE",
+      "cores/atari2600/stella/license.txt",
+      "cores/gb/COPYING",
+      "cores/gba/LICENSE",
+      "cores/gba/cinema/gb/mooneye-gb/LICENSE",
+      "cores/gba/src/third-party/blip_buf/license.txt",
+      "cores/gba/src/third-party/inih/LICENSE.txt",
+      "cores/gba/src/third-party/libpng/LICENSE",
+      "cores/gba/src/third-party/libpng/contrib/gregbook/COPYING",
+      "cores/gba/src/third-party/libpng/contrib/gregbook/LICENSE",
+      "cores/genesis/LICENSE.txt",
+      "cores/genesis/core/cd_hw/libchdr/LICENSE.txt",
+      "cores/genesis/core/cd_hw/libchdr/deps/libFLAC/COPYING.Xiph",
+      "cores/genesis/core/ntsc/license.txt",
+      "cores/genesis/core/tremor/COPYING",
+      "cores/genesis/gcw0/opk-data/LICENSE.txt",
+      "cores/nes/Copying",
+      "cores/pce/COPYING",
+      "cores/pce/mednafen/tremor/COPYING",
+      "docker/linux/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "cores/atari2600/README.md",
+      "cores/atari2600/stella/src/yacc/README.txt",
+      "cores/gb/README",
+      "cores/gba/README.md",
+      "cores/gba/src/third-party/inih/README.md",
+      "cores/gba/src/third-party/libpng/README",
+      "cores/gba/src/third-party/libpng/contrib/README.txt",
+      "cores/gba/src/third-party/libpng/contrib/arm-neon/README",
+      "cores/gba/src/third-party/libpng/contrib/conftest/README"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "cores/atari2600/Makefile",
+      "cores/atari2600/msvc/msvc-2015.sln",
+      "cores/atari2600/msvc/msvc-2015/stella-libretro.vcxproj",
+      "cores/gb/Makefile",
+      "cores/gba/CMakeLists.txt",
+      "cores/gba/Makefile",
+      "cores/gba/src/platform/3ds/CMakeLists.txt",
+      "cores/gba/src/platform/psp2/CMakeLists.txt",
+      "cores/gba/src/platform/python/CMakeLists.txt",
+      "cores/gba/src/platform/python/setup.cfg",
+      "cores/gba/src/platform/qt/CMakeLists.txt",
+      "cores/gba/src/platform/sdl/CMakeLists.txt",
+      "cores/gba/src/platform/wii/CMakeLists.txt",
+      "cores/gba/src/third-party/libpng/CMakeLists.txt",
+      "cores/gba/src/third-party/libpng/contrib/pngminim/decoder/makefile",
+      "cores/gba/src/third-party/libpng/contrib/pngminim/encoder/makefile",
+      "cores/gba/src/third-party/libpng/contrib/pngminim/preader/makefile",
+      "cores/gba/src/third-party/libpng/projects/visualc71/libpng.sln",
+      "cores/gba/src/third-party/libpng/projects/vstudio/libpng/libpng.vcxproj",
+      "cores/gba/src/third-party/libpng/projects/vstudio/pnglibconf/pnglibconf.vcxproj",
+      "cores/gba/src/third-party/libpng/projects/vstudio/pngstest/pngstest.vcxproj",
+      "cores/gba/src/third-party/libpng/projects/vstudio/pngtest/pngtest.vcxproj",
+      "cores/gba/src/third-party/libpng/projects/vstudio/pngunknown/pngunknown.vcxproj",
+      "cores/gba/src/third-party/libpng/projects/vstudio/pngvalid/pngvalid.vcxproj"
+    ],
+    "test_markers": [
+      "cores/gba/src/core/test/core.c",
+      "cores/gba/src/core/test/core.h",
+      "cores/gba/src/debugger/test/lexer.c",
+      "cores/gba/src/debugger/test/parser.c",
+      "cores/gba/src/gb/test/core.c",
+      "cores/gba/src/gb/test/mbc.c",
+      "cores/gba/src/gb/test/memory.c",
+      "cores/gba/src/gb/test/rtc.c",
+      "cores/gba/src/gba/test/cheats.c",
+      "cores/gba/src/gba/test/core.c"
+    ],
+    "example_markers": [
+      "cores/gba/src/platform/example/client-server/client.c",
+      "cores/gba/src/platform/example/client-server/server.c",
+      "cores/gba/src/third-party/libpng/contrib/examples/README.txt",
+      "cores/gba/src/third-party/libpng/contrib/examples/iccfrompng.c",
+      "cores/gba/src/third-party/libpng/contrib/examples/pngpixel.c",
+      "cores/gba/src/third-party/libpng/contrib/examples/pngtopng.c",
+      "cores/gba/src/third-party/zlib/examples/README.examples",
+      "cores/gba/src/third-party/zlib/examples/enough.c",
+      "cores/gba/src/third-party/zlib/examples/fitblk.c",
+      "cores/gba/src/third-party/zlib/examples/gun.c"
+    ],
+    "docs_markers": [
+      ".github/issue_template.md",
+      "CHANGES.md",
+      "CONTRIBUTING.md",
+      "LICENSES.md",
+      "README.md",
+      "cores/atari2600/README.md",
+      "cores/gba/CONTRIBUTING.md",
+      "cores/gba/PORTING.md",
+      "cores/gba/README.md",
+      "cores/gba/README_DE.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 229,
+      ".md": 83,
+      ".yml": 37,
+      ".txt": 263,
+      ".in": 64,
+      ".py": 155,
+      ".common": 7,
+      ".mk": 12,
+      ".h": 1183,
+      ".cxx": 88,
+      ".t": 8,
+      ".def": 12,
+      ".vcxproj": 38,
+      ".sln": 18,
+      ".hxx": 108,
+      ".ins": 1,
+      ".m4": 12,
+      ".pro": 1,
+      ".pm": 2,
+      ".c": 1065,
+      ".pl": 7,
+      ".asm": 5,
+      ".yacc": 1,
+      ".y": 1,
+      ".json": 3086,
+      ".libretro": 4,
+      ".cpp": 284,
+      ".sh": 42,
+      ".png": 415,
+      ".sym": 84,
+      ".sav": 7,
+      ".mvl": 14,
+      ".6": 2,
+      ".android_arm64-v8a": 1,
+      ".android_armeabi": 1,
+      ".android_armeabi-v7a": 1,
+      ".android_mips": 1,
+      ".android_mips64": 1,
+      ".android_x86": 1,
+      ".android_x86_64": 1,
+      ".linux-portable_x86": 1,
+      ".linux-portable_x86_64": 1,
+      ".linux_x86": 1,
+      ".linux_x86_64": 1,
+      ".mingw_x86": 1,
+      ".mingw_x86_64": 1,
+      ".rules": 1,
+      ".wii_ppc": 1,
+      ".windows_x86": 1,
+      ".windows_x86_64": 1,
+      ".qpic": 1,
+      ".svg": 4,
+      ".desktop": 2,
+      ".icns": 2,
+      ".ico": 6,
+      ".dat": 1,
+      ".fs": 14,
+      ".ini": 15,
+      ".vs": 2,
+      ".s": 7,
+      ".cgfx": 1,
+      ".xml": 4,
+      ".raw": 2,
+      ".pica": 2,
+      ".m": 1,
+      ".vitasdk": 1,
+      ".cfg": 6,
+      ".ui": 29,
+      ".qrc": 1,
+      ".ts": 3,
+      ".cmake": 14,
+      ".tpl": 2,
+      ".am": 17,
+      ".guess": 1,
+      ".sub": 1,
+      ".ac": 5,
+      ".dfa": 10,
+      ".mingw32": 1,
+      ".sgi": 2,
+      ".unx": 1,
+      ".w32": 1,
+      ".com": 5,
+      ".std": 2,
+      ".tc3": 2,
+      ".bat": 16,
+      ".dsp": 9,
+      ".dsw": 9,
+      ".rc": 13,
+      ".3": 3,
+      ".5": 1,
+      ".jpg": 1,
+      ".tgt": 4,
+      ".wpj": 1,
+      ".mak": 7,
+      ".vcproj": 31,
+      ".props": 3,
+      ".ppc": 2,
+      ".awk": 3,
+      ".mms": 2,
+      ".lst": 1,
+      ".32sunu": 1,
+      ".64sunu": 1,
+      ".acorn": 1,
+      ".aix": 1,
+      ".amiga": 1,
+      ".atari": 1,
+      ".bc32": 1,
+      ".beos": 1,
+      ".bor": 3,
+      ".cegcc": 1,
+      ".darwin": 1,
+      ".dec": 1,
+      ".dj2": 2,
+      ".freebsd": 1,
+      ".gcc": 6,
+      ".hp64": 1,
+      ".hpgcc": 1,
+      ".hpux": 1,
+      ".ibmc": 1,
+      ".intel": 1,
+      ".knr": 1,
+      ".linux": 1,
+      ".mips": 1,
+      ".msc": 4,
+      ".msys": 1,
+      ".ne12bsd": 1,
+      ".netbsd": 1,
+      ".openbsd": 1,
+      ".sco": 1,
+      ".sggcc": 1,
+      ".so9": 1,
+      ".solaris": 1,
+      ".solaris-x86": 1,
+      ".sunos": 1,
+      ".vcwin32": 1,
+      ".prebuilt": 1,
+      ".pup": 1,
+      ".sas": 1,
+      ".clp": 1,
+      ".inc": 5,
+      ".contrib": 1,
+      ".adb": 7,
+      ".ads": 3,
+      ".gpr": 1,
+      ".686": 1,
+      ".pk": 1,
+      ".pas": 4,
+      ".cs": 9,
+      ".csproj": 1,
+      ".build": 1,
+      ".chm": 1,
+      ".cc": 98,
+      ".1": 3,
+      ".filters": 18,
+      ".examples": 1,
+      ".html": 24,
+      ".emx": 2,
+      ".tc": 1,
+      ".riscos": 1,
+      ".os2": 1,
+      ".qpg": 1,
+      ".cmakein": 2,
+      ".included": 1,
+      ".pdf": 1,
+      ".install": 2,
+      ".manpages": 2,
+      ".gdb": 1,
+      ".gc": 1,
+      ".wii": 1,
+      ".xiph": 1,
+      ".ttf": 1,
+      ".pcm": 3,
+      ".user": 2,
+      ".sdl1": 1,
+      ".sdl2": 1,
+      ".coef": 6,
+      ".scm": 6,
+      ".lite": 8,
+      ".nasm": 3,
+      ".hpp": 6,
+      ".b": 5,
+      ".default": 1,
+      ".rst": 35,
+      ".state": 1804,
+      ".delta": 6,
+      ".sha": 1009,
+      ".lua": 78,
+      ".bk2": 1,
+      ".capnp": 17,
+      ".a26": 1,
+      ".gg": 1,
+      ".sms": 1,
+      ".pce": 1,
+      ".ekam": 1,
+      ".c++": 137,
+      ".proto": 3,
+      ".ekam-rule": 3,
+      ".ekam-manifest": 1,
+      ".nobuild": 1,
+      ".binary": 1,
+      ".js": 1,
+      ".css": 6,
+      ".el": 1,
+      ".bazel": 3,
+      ".pump": 10,
+      ".vsprops": 1,
+      ".cppclean": 1,
+      ".cbproj": 3,
+      ".groupproj": 1,
+      ".xcconfig": 6,
+      ".plist": 3,
+      ".pbxproj": 3,
+      ".iz": 1,
+      ".man": 96,
+      ".mdoc": 96,
+      ".test": 129,
+      ".zh": 1,
+      ".cmd": 1,
+      ".xcworkspacedata": 1,
+      ".pc": 1,
+      ".dep": 1,
+      ".supp": 1,
+      ".dasc": 7
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".github",
+      ".gitignore",
+      ".travis.yml",
+      "CHANGES.md",
+      "CMakeLists.txt",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "LICENSES.md",
+      "MANIFEST.in",
+      "README.md",
+      "VERSION",
+      "conftest.py",
+      "cores",
+      "docker",
+      "docs",
+      "retro",
+      "scripts",
+      "setup.cfg",
+      "setup.py",
+      "src",
+      "tests",
+      "third-party",
+      "travis.py"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 206,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 21021749,
+    "removed_files_examples": [
+      {
+        "path": "cores/genesis/builds/genplus_wii.dol",
+        "bytes": 3502944,
+        "reason": "blocked_asset_extension:.dol"
+      },
+      {
+        "path": "third-party/libzip/regress/manyfiles-zip.zip",
+        "bytes": 3434201,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "cores/genesis/builds/genplus_cube.dol",
+        "bytes": 3395072,
+        "reason": "blocked_asset_extension:.dol"
+      },
+      {
+        "path": "cores/genesis/builds/genesis_plus_gx_libretro.dll",
+        "bytes": 2420258,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1/rom_16Mb/test.gb",
+        "bytes": 2097152,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1/multicart_rom_8Mb/test.gb",
+        "bytes": 1048576,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1/rom_8Mb/test.gb",
+        "bytes": 1048576,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1/rom_4Mb/test.gb",
+        "bytes": 524288,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1/rom_2Mb/test.gb",
+        "bytes": 262144,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/src/platform/3ds/bios.wav",
+        "bytes": 235844,
+        "reason": "bios_or_firmware_name"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1/rom_1Mb/test.gb",
+        "bytes": 131072,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "third-party/libzip/regress/broken.zip",
+        "bytes": 75091,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1/ram_256Kb/test.gb",
+        "bytes": 65536,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1/ram_64Kb/test.gb",
+        "bytes": 65536,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1/rom_512Kb/test.gb",
+        "bytes": 65536,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/emulator-only/mbc1_rom_4banks/test.gb",
+        "bytes": 65536,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "tests/roms/Dr88-FamiconIntro.nes",
+        "bytes": 40976,
+        "reason": "blocked_asset_extension:.nes"
+      },
+      {
+        "path": "tests/roms/Anthrox-SineDotDemo.sfc",
+        "bytes": 33280,
+        "reason": "blocked_asset_extension:.sfc"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/add_sp_e_timing/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/bits/mem_oam/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/bits/reg_f/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/bits/unused_hwio-GS/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/boot_hwio-S/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/boot_hwio-dmg0/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/boot_hwio-dmgABCXmgb/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/boot_regs-dmg/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/boot_regs-dmg0/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/boot_regs-dmgABCX/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/boot_regs-mgb/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/boot_regs-sgb/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/boot_regs-sgb2/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/call_cc_timing/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/call_cc_timing2/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/call_timing/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/call_timing2/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/di_timing-GS/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/div_timing/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/ei_timing/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/gpu/hblank_ly_scx_timing-GS/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      },
+      {
+        "path": "cores/gba/cinema/gb/mooneye-gb/acceptance/gpu/intr_1_2_timing-GS/test.gb",
+        "bytes": 32768,
+        "reason": "blocked_asset_extension:.gb"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 100,
+    "present_count": 22,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/gba/include/mgba-util/png-io.h",
+            "line": 44,
+            "pattern": "readPixels",
+            "excerpt": "bool PNGReadPixels(png_structp png, png_infop info, void* pixels, unsigned width, unsigned height, unsigned stride);"
+          },
+          {
+            "path": "cores/gba/src/core/serialize.c",
+            "line": 282,
+            "pattern": "readPixels",
+            "excerpt": "success = success && PNGReadPixels(png, info, pixels, width, height, width);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/gba/CMakeLists.txt",
+            "line": 1005,
+            "pattern": "screenshot",
+            "excerpt": "message(STATUS \"\tScreenshot/advanced savestate support: ${USE_PNG}\")"
+          },
+          {
+            "path": "cores/gba/include/mgba/core/config.h",
+            "line": 52,
+            "pattern": "screenshot",
+            "excerpt": "char* screenshotPath;"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/gba/.travis-deps.sh",
+            "line": 13,
+            "pattern": "libavformat",
+            "excerpt": "libavutil-dev libavformat-dev libavresample-dev libswscale-dev"
+          },
+          {
+            "path": "cores/gba/CMakeLists.txt",
+            "line": 425,
+            "pattern": "libavformat",
+            "excerpt": "find_feature(USE_FFMPEG \"libavcodec;libavformat;libavresample;libavutil;libswscale\")"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/libretro.cxx",
+            "line": 123,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
+          },
+          {
+            "path": "cores/atari2600/libretro.h",
+            "line": 828,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/stella/src/emucore/Genesis.cxx",
+            "line": 48,
+            "pattern": "gamepad",
+            "excerpt": "// Analog pin 5 corresponds to button 'C' on the gamepad, and corresponds"
+          },
+          {
+            "path": "cores/gba/src/platform/qt/CMakeLists.txt",
+            "line": 86,
+            "pattern": "gamepad",
+            "excerpt": "GamepadAxisEvent.cpp"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/libretro.h",
+            "line": 90,
+            "pattern": "keyboard",
+            "excerpt": "* such as a joypad (with/without analog), mouse, keyboard, lightgun"
+          },
+          {
+            "path": "cores/atari2600/stella/src/common/MouseControl.cxx",
+            "line": 17,
+            "pattern": "mouse",
+            "excerpt": "// $Id: MouseControl.cxx 2838 2014-01-17 23:34:03Z stephena $"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/gba/src/debugger/gdb-stub.c",
+            "line": 279,
+            "pattern": "readMemory",
+            "excerpt": "static void _readMemory(struct GDBStub* stub, const char* message) {"
+          },
+          {
+            "path": "cores/gba/src/third-party/libpng/contrib/libtests/pngvalid.c",
+            "line": 688,
+            "pattern": "read_memory",
+            "excerpt": "store_pool         read_memory_pool;"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/libretro.cxx",
+            "line": 129,
+            "pattern": "retro_serialize",
+            "excerpt": "size_t retro_serialize_size(void)"
+          },
+          {
+            "path": "cores/atari2600/libretro.h",
+            "line": 987,
+            "pattern": "retro_serialize",
+            "excerpt": "* supported. retro_serialize() will initially fail; retro_unserialize()"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/libretro.cxx",
+            "line": 132,
+            "pattern": "savestate",
+            "excerpt": "if(!stateManager.saveState(state))"
+          },
+          {
+            "path": "cores/atari2600/libretro.h",
+            "line": 1245,
+            "pattern": "savestate",
+            "excerpt": "* (e.g. savestates), it should use the path for the first ROM to do so. */"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 226,
+            "pattern": "movie",
+            "excerpt": "src/movie.cpp"
+          },
+          {
+            "path": "cores/atari2600/stella/src/emucore/StateManager.cxx",
+            "line": 34,
+            "pattern": "movie",
+            "excerpt": "#define MOVIE_HEADER \"03030000movie\""
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/gba/CMakeLists.txt",
+            "line": 32,
+            "pattern": "scripting",
+            "excerpt": "set(ENABLE_SCRIPTING ON CACHE BOOL \"Whether or not to enable scripting support\")"
+          },
+          {
+            "path": "cores/gba/include/mgba/core/scripting.h",
+            "line": 6,
+            "pattern": "scripting",
+            "excerpt": "#ifndef M_SCRIPTING_H"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/stella/src/debugger/CartDebug.cxx",
+            "line": 27,
+            "pattern": "debugger",
+            "excerpt": "#include \"Debugger.hxx\""
+          },
+          {
+            "path": "cores/atari2600/stella/src/debugger/CpuDebug.cxx",
+            "line": 24,
+            "pattern": "debugger",
+            "excerpt": "#include \"Debugger.hxx\""
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/libretro.h",
+            "line": 983,
+            "pattern": "netplay",
+            "excerpt": "* implement frame-sensitive frontend features such as netplay or"
+          },
+          {
+            "path": "cores/gb/libgambatte/libretro/libretro.h",
+            "line": 619,
+            "pattern": "coop",
+            "excerpt": "* Mostly useful in cooperation with SET_SUPPORT_NO_GAME as assets can"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/Makefile",
+            "line": 273,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# emscripten"
+          },
+          {
+            "path": "cores/pce/Makefile",
+            "line": 210,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# Emscripten"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/gb/libgambatte/libretro/jni/Android.mk",
+            "line": 10,
+            "pattern": "android",
+            "excerpt": "LOCAL_CXXFLAGS += -DANDROID_ARM"
+          },
+          {
+            "path": "cores/gba/src/third-party/libpng/contrib/arm-neon/android-ndk.c",
+            "line": 1,
+            "pattern": "android",
+            "excerpt": "/* contrib/arm-neon/android-ndk.c"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 37,
+            "pattern": "WIN32",
+            "excerpt": "if(WIN32 OR BUILD_MANYLINUX)"
+          },
+          {
+            "path": "cores/atari2600/Makefile",
+            "line": 113,
+            "pattern": "WIN32",
+            "excerpt": "CC = $(CELL_SDK)/host-win32/ppu/bin/ppu-lv2-gcc.exe"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 29,
+            "pattern": "linux",
+            "excerpt": "option(BUILD_MANYLINUX \"Should use static libraries compatible with manylinux1\" OFF)"
+          },
+          {
+            "path": "cores/atari2600/Makefile",
+            "line": 161,
+            "pattern": "__linux__",
+            "excerpt": "DEFINES := -DSWITCH=1 -U__linux__ -U__linux -DRARCH_INTERNAL"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 18,
+            "pattern": "macOS",
+            "excerpt": "set(CMAKE_MACOSX_DEPLOYMENT_TARGET 10.7)"
+          },
+          {
+            "path": "cores/atari2600/Makefile",
+            "line": 68,
+            "pattern": "macOS",
+            "excerpt": "fpic += -mmacosx-version-min=10.1"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/Makefile",
+            "line": 77,
+            "pattern": "Xcode",
+            "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
+          },
+          {
+            "path": "cores/atari2600/libretro.h",
+            "line": 505,
+            "pattern": "ios",
+            "excerpt": "* content such as BIOSes, configuration data, etc."
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/Makefile",
+            "line": 253,
+            "pattern": "plugin",
+            "excerpt": "-flto=4 -fwhole-program -fuse-linker-plugin \\"
+          },
+          {
+            "path": "cores/atari2600/libretro.h",
+            "line": 1265,
+            "pattern": "dlsym",
+            "excerpt": "* libretro entry points (static linking or dlsym)."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/gba/src/third-party/lzma/Compiler.h",
+            "line": 10,
+            "pattern": "no_window",
+            "excerpt": "#define RPC_NO_WINDOWS_H"
+          },
+          {
+            "path": "cores/gba/src/third-party/zlib/contrib/amd64/amd64-match.S",
+            "line": 187,
+            "pattern": "headless",
+            "excerpt": "jl\tLookaheadLess"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/atari2600/libretro-common/include/compat/msvc.h",
+            "line": 56,
+            "pattern": "bot",
+            "excerpt": "#undef UNICODE /* Do not bother with UNICODE at this time. */"
+          },
+          {
+            "path": "cores/atari2600/libretro.h",
+            "line": 150,
+            "pattern": "bot",
+            "excerpt": "* and 0x7fff corresponds to the far right/bottom of the screen."
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 3191,
+    "scanned_bytes": 35411139,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 6566,
+    "scanned_bytes": 36667379,
+    "scan_truncated": false
+  },
+  "local_content_hash": "dee549c7753c45bf7e5c5b0e5b6602cebaf03e7ece06706440c8f75cd52f4b12",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}
