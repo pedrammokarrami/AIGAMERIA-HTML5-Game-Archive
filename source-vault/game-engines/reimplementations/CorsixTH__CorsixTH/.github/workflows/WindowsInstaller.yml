@@ -1,0 +1,58 @@
+---
+name: Windows installer
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      x86:
+        description: 'x86 run ID (url part)'
+        required: true
+        type: number
+      x64:
+        description: 'x64 run ID (url part)'
+        required: true
+        type: number
+      arm64:
+        description: 'arm64 run ID (url part)'
+        required: true
+        type: number
+
+jobs:
+  WindowsInstaller:
+    runs-on: ubuntu-26.04
+    name: Make and test Windows installer
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install NSIS
+        run: sudo apt-get install nsis
+      - name: Download x86 artifact
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{inputs.x86}}
+          path: WindowsInstaller/x86
+          github-token: ${{github.token}}
+      - name: Download x64 artifact
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{inputs.x64}}
+          github-token: ${{github.token}}
+          path: WindowsInstaller/x64
+      - name: Download arm64 artifact
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{inputs.arm64}}
+          path: WindowsInstaller/arm64
+          github-token: ${{github.token}}
+      - name: Create installer
+        run: |
+          cd WindowsInstaller
+          makensis -V4 -WX -- Win32Script.nsi
+          sha256sum CorsixTHInstaller.exe >> $GITHUB_STEP_SUMMARY
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          path: 'WindowsInstaller/CorsixTHInstaller.exe'
+          archive: false

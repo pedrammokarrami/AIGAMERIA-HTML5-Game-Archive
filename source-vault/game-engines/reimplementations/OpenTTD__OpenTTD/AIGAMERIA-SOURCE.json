@@ -1,0 +1,662 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "openttd-openttd",
+  "title": "OpenTTD",
+  "category": "game-engines",
+  "subcategory": "reimplementations",
+  "kind": "engine_reimplementation",
+  "platforms": [
+    "PC",
+    "Linux",
+    "Windows",
+    "macOS"
+  ],
+  "execution_targets": [
+    "Native",
+    "Script API"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/OpenTTD/OpenTTD",
+  "repository_owner": "OpenTTD",
+  "repository_name": "OpenTTD",
+  "repository_full_name": "OpenTTD/OpenTTD",
+  "original_repository_input": "OpenTTD/OpenTTD",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "9df61d44903c1fba8e4c693da2e4e9e6742ce4f0",
+  "upstream_commit_url": "https://github.com/OpenTTD/OpenTTD/commit/9df61d44903c1fba8e4c693da2e4e9e6742ce4f0",
+  "upstream_version": "master@9df61d44903c",
+  "upstream_description": "OpenTTD is an open source simulation game based upon Transport Tycoon Deluxe",
+  "upstream_stars": 8603,
+  "upstream_forks": 1392,
+  "upstream_pushed_at": "2026-12-17T11:11:47Z",
+  "upstream_size_kb": 747402,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:45:26.602Z",
+  "local_directory": "source-vault/game-engines/reimplementations/OpenTTD__OpenTTD",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING.md",
+      "cmake/3rdparty/llvm/LICENSE.txt",
+      "src/3rdparty/catch2/LICENSE.txt",
+      "src/3rdparty/fmt/LICENSE.rst",
+      "src/3rdparty/icu/LICENSE",
+      "src/3rdparty/monocypher/LICENCE.md",
+      "src/3rdparty/nlohmann/LICENSE.MIT",
+      "src/3rdparty/openttd_social_integration_api/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Open-source transport simulation engine with scripting and multiplayer.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1908,
+    "directory_count": 86,
+    "total_bytes": 55675968,
+    "source_file_count": 1526,
+    "source_bytes": 18832276,
+    "license_files": [
+      "COPYING.md",
+      "cmake/3rdparty/llvm/LICENSE.txt",
+      "src/3rdparty/catch2/LICENSE.txt",
+      "src/3rdparty/fmt/LICENSE.rst",
+      "src/3rdparty/icu/LICENSE",
+      "src/3rdparty/monocypher/LICENCE.md",
+      "src/3rdparty/nlohmann/LICENSE.MIT",
+      "src/3rdparty/openttd_social_integration_api/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "bin/scripts/readme.txt",
+      "os/emscripten/README.md",
+      "src/3rdparty/README.licensing",
+      "src/3rdparty/monocypher/README.md",
+      "src/3rdparty/squirrel/README.OpenTTD"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "bin/CMakeLists.txt",
+      "bin/ai/CMakeLists.txt",
+      "bin/game/CMakeLists.txt",
+      "media/CMakeLists.txt",
+      "media/baseset/CMakeLists.txt",
+      "media/baseset/openttd/CMakeLists.txt",
+      "media/baseset/orig_extra/CMakeLists.txt",
+      "regression/CMakeLists.txt",
+      "regression/gs/CMakeLists.txt",
+      "regression/gs_compat/CMakeLists.txt",
+      "regression/regression/CMakeLists.txt",
+      "regression/stationlist/CMakeLists.txt",
+      "src/3rdparty/CMakeLists.txt",
+      "src/3rdparty/catch2/CMakeLists.txt",
+      "src/3rdparty/fmt/CMakeLists.txt",
+      "src/3rdparty/icu/CMakeLists.txt",
+      "src/3rdparty/icu/tests/CMakeLists.txt",
+      "src/3rdparty/md5/CMakeLists.txt",
+      "src/3rdparty/monocypher/CMakeLists.txt",
+      "src/3rdparty/nlohmann/CMakeLists.txt",
+      "src/3rdparty/opengl/CMakeLists.txt",
+      "src/3rdparty/openttd_social_integration_api/CMakeLists.txt",
+      "src/3rdparty/squirrel/CMakeLists.txt",
+      "src/3rdparty/squirrel/include/CMakeLists.txt"
+    ],
+    "test_markers": [
+      "src/3rdparty/icu/tests/CMakeLists.txt",
+      "src/3rdparty/icu/tests/test_srtest.cpp",
+      "src/tests/CMakeLists.txt",
+      "src/tests/alternating_iterator.cpp",
+      "src/tests/bitmath_func.cpp",
+      "src/tests/enum_over_optimisation.cpp",
+      "src/tests/flatset_type.cpp",
+      "src/tests/history_func.cpp",
+      "src/tests/landscape_partial_pixel_z.cpp",
+      "src/tests/math_func.cpp"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "AGENTS.md",
+      "CODINGSTYLE.md",
+      "COMPILING.md",
+      "CONTRIBUTING.md",
+      "COPYING.md",
+      "CREDITS.md",
+      "README.md",
+      "REVIEWING.md",
+      "changelog.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/ci-build.yml",
+      ".github/workflows/ci-emscripten.yml",
+      ".github/workflows/ci-linux.yml",
+      ".github/workflows/ci-macos.yml",
+      ".github/workflows/ci-mingw.yml",
+      ".github/workflows/ci-nightly.yml",
+      ".github/workflows/ci-windows.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/commit-checker.yml",
+      ".github/workflows/docs-checker.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 34,
+      "(no extension)": 6,
+      ".yaml": 2,
+      ".md": 32,
+      ".py": 6,
+      ".txt": 137,
+      ".in": 10,
+      ".nut": 43,
+      ".example": 8,
+      ".cmake": 46,
+      ".html": 5,
+      ".svg": 2,
+      ".png": 62,
+      ".6": 1,
+      ".gpl": 1,
+      ".act": 1,
+      ".ttf": 4,
+      ".obm": 4,
+      ".obs": 3,
+      ".nfo": 35,
+      ".grf": 2,
+      ".hash": 2,
+      ".dat": 1,
+      ".obg": 3,
+      ".bmp": 3,
+      ".xpm": 2,
+      ".desktop": 1,
+      ".js": 1,
+      ".json": 4,
+      ".patch": 1,
+      ".sh": 2,
+      ".entitlements": 1,
+      ".icns": 1,
+      ".vdf": 1,
+      ".ico": 1,
+      ".manifest": 1,
+      ".bat": 5,
+      ".ps1": 5,
+      ".appxmanifest": 2,
+      ".xml": 1,
+      ".sav": 4,
+      ".cfg": 1,
+      ".licensing": 1,
+      ".hpp": 181,
+      ".rst": 1,
+      ".h": 641,
+      ".cc": 2,
+      ".cpp": 566,
+      ".mit": 1,
+      ".openttd": 1,
+      ".mm": 4,
+      ".awk": 1,
+      ".ini": 20,
+      ".postamble": 1,
+      ".preamble": 1
+    },
+    "top_level_entries": [
+      ".dorpsgek.yml",
+      ".editorconfig",
+      ".github",
+      ".gitignore",
+      "AGENTS.md",
+      "CMakeLists.txt",
+      "CODINGSTYLE.md",
+      "COMPILING.md",
+      "CONTRIBUTING.md",
+      "COPYING.md",
+      "CPackProperties.cmake.in",
+      "CREDITS.md",
+      "Doxyfile.in",
+      "README.md",
+      "REVIEWING.md",
+      "bin",
+      "changelog.md",
+      "cmake",
+      "docs",
+      "known-bugs.md",
+      "media",
+      "os",
+      "regression",
+      "src",
+      "vcpkg.json"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 0,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 0,
+    "removed_files_examples": [],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 86,
+    "present_count": 19,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/3rdparty/opengl/wglext.h",
+            "line": 772,
+            "pattern": "video_capture",
+            "excerpt": "#ifndef WGL_NV_video_capture"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/CMakeLists.txt",
+            "line": 44,
+            "pattern": "screenshot",
+            "excerpt": "screenshot_png.cpp"
+          },
+          {
+            "path": "src/console_cmds.cpp",
+            "line": 28,
+            "pattern": "screenshot",
+            "excerpt": "#include \"screenshot.h\""
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/3rdparty/opengl/wglext.h",
+            "line": 791,
+            "pattern": "video_output",
+            "excerpt": "#ifndef WGL_NV_video_output"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/game/game_instance.cpp",
+            "line": 41,
+            "pattern": "GameController",
+            "excerpt": "/* Register the GameController */"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "os/emscripten/pre.js",
+            "line": 88,
+            "pattern": "mouse",
+            "excerpt": "document.addEventListener(\"mousedown\", e => {"
+          },
+          {
+            "path": "src/airport_gui.cpp",
+            "line": 168,
+            "pattern": "mouse",
+            "excerpt": "void OnPlaceMouseUp([[maybe_unused]] ViewportPlaceMethod select_method, ViewportDragDropSelectionProcess select_proc, [[maybe_unused]] Point pt, TileIndex start_tile, TileIndex end_tile) override"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/video/video_driver.cpp",
+            "line": 39,
+            "pattern": "game_state",
+            "excerpt": "std::lock_guard<std::mutex> lock(this->game_state_mutex);"
+          },
+          {
+            "path": "src/video/video_driver.hpp",
+            "line": 373,
+            "pattern": "game_state",
+            "excerpt": "std::mutex game_state_mutex;"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/autoreplace_cmd.cpp",
+            "line": 803,
+            "pattern": "replay",
+            "excerpt": "* to prevent desyncs and to replay newgrf callbacks during DoCommandFlag::Execute */"
+          },
+          {
+            "path": "src/network/network.cpp",
+            "line": 1135,
+            "pattern": "replay",
+            "excerpt": "/* Log the sync state to check for in-syncedness of replays. */"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/misc_gui.cpp",
+            "line": 399,
+            "pattern": "scripting",
+            "excerpt": "\"  Alberto Demichelis - Squirrel scripting language \\u00a9 2003-2008\","
+          },
+          {
+            "path": "src/script/api/script_engine.cpp",
+            "line": 8,
+            "pattern": "ScriptEngine",
+            "excerpt": "/** @file script_engine.cpp Implementation of ScriptEngine. */"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 308,
+            "pattern": "debugger",
+            "excerpt": "set_target_properties(openttd PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY \"${CMAKE_BINARY_DIR}\")"
+          },
+          {
+            "path": "src/gfx_layout_icu.cpp",
+            "line": 284,
+            "pattern": "breakpoint",
+            "excerpt": "/* Find the breakpoints for the logical runs. So we get runs that say \"from START to END\". */"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 403,
+            "pattern": "multiplayer",
+            "excerpt": "target_link_libraries(WASM::WASM INTERFACE \"--preload-file ${CMAKE_SOURCE_DIR}/docs/multiplayer.md@/docs/multiplayer.md\")"
+          },
+          {
+            "path": "cmake/InstallAndPackage.cmake",
+            "line": 69,
+            "pattern": "multiplayer",
+            "excerpt": "${CMAKE_SOURCE_DIR}/docs/multiplayer.md"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 21,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "if (EMSCRIPTEN)"
+          },
+          {
+            "path": "cmake/InstallAndPackage.cmake",
+            "line": 26,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "if (NOT EMSCRIPTEN)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 292,
+            "pattern": "android",
+            "excerpt": "if(ANDROID)"
+          },
+          {
+            "path": "src/3rdparty/catch2/catch.hpp",
+            "line": 204,
+            "pattern": "android",
+            "excerpt": "// Android somehow still does not support std::to_string"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 66,
+            "pattern": "WIN32",
+            "excerpt": "if(WIN32)"
+          },
+          {
+            "path": "cmake/3rdparty/llvm/CheckAtomic.cmake",
+            "line": 52,
+            "pattern": "MSVC",
+            "excerpt": "if(MSVC)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 119,
+            "pattern": "pthread",
+            "excerpt": "# Prefer -pthread over -lpthread, which is often the better option of the two."
+          },
+          {
+            "path": "cmake/FindFontconfig.cmake",
+            "line": 48,
+            "pattern": "X11",
+            "excerpt": "/usr/X11/include"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 169,
+            "pattern": "Cocoa",
+            "excerpt": "find_library(COCOA_LIBRARY Cocoa)"
+          },
+          {
+            "path": "cmake/InstallAndPackage.cmake",
+            "line": 11,
+            "pattern": "macOS",
+            "excerpt": "set(BINARY_DESTINATION_DIR \"../MacOS\")"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "os/macosx/notarize.sh",
+            "line": 8,
+            "pattern": "Xcode",
+            "excerpt": "# This uses the Xcode notarytool to perform notarization. You must set up a keychain"
+          },
+          {
+            "path": "src/3rdparty/catch2/catch.hpp",
+            "line": 76,
+            "pattern": "TARGET_OS_IPHONE",
+            "excerpt": "#  elif (defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE == 1)"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/3rdparty/openttd_social_integration_api/openttd_social_integration_api.h",
+            "line": 27,
+            "pattern": "plugin",
+            "excerpt": "* social integration plugins, and licensed under the MIT license, to allow"
+          },
+          {
+            "path": "src/3rdparty/openttd_social_integration_api/openttd_social_integration_api_v1.h",
+            "line": 27,
+            "pattern": "plugin",
+            "excerpt": "* social integration plugins, and licensed under the MIT license, to allow"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/3rdparty/catch2/catch.hpp",
+            "line": 213,
+            "pattern": "no_window",
+            "excerpt": "#    define CATCH_INTERNAL_CONFIG_NO_WINDOWS_SEH"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cmake/Catch.cmake",
+            "line": 84,
+            "pattern": "bot",
+            "excerpt": "every discovered test case.  Both ``TEST_PREFIX`` and ``TEST_SUFFIX`` may"
+          },
+          {
+            "path": "cmake/CompileFlags.cmake",
+            "line": 103,
+            "pattern": "bot",
+            "excerpt": "# and of course they both warn when the other compiler is happy"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 1526,
+    "scanned_bytes": 16786138,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1664,
+    "scanned_bytes": 24657861,
+    "scan_truncated": false
+  },
+  "local_content_hash": "a5450c1a194cf983ecc5b59a480e64fea296dad61e132d603ad186ad4a9d6995",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

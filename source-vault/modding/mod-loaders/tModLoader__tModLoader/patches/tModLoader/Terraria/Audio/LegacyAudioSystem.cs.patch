@@ -1,0 +1,120 @@
+--- src/TerrariaNetCore/Terraria/Audio/LegacyAudioSystem.cs
++++ src/tModLoader/Terraria/Audio/LegacyAudioSystem.cs
+@@ -3,8 +_,11 @@
+ using System.Collections.Generic;
+ using System.Collections.ObjectModel;
+ using System.IO;
++using System.Linq;
+ using Microsoft.Xna.Framework.Audio;
+ using ReLogic.Content.Sources;
++using Terraria.ID;
++using Terraria.ModLoader.Engine;
+ 
+ namespace Terraria.Audio;
+ 
+@@ -18,7 +_,11 @@
+ 	public Dictionary<int, string> TrackNamesByIndex;
+ 	public Dictionary<int, IAudioTrack> DefaultTrackByIndex;
+ 	public List<IContentSource> FileSources;
++	/// <summary>
++	/// Indexed by music ID (<see cref="MusicID"/> or <see cref="ModLoader.MusicLoader.GetMusicSlot(ModLoader.Mod, string)"/>). Indicates how many times this track has looped since it started playing. Passed into <see cref="PlayCallbacks"/>. This is reset to 0 when the track is stopped.
++	/// </summary>
+ 	public int[] TrackLoopCounts;
++	/// <inheritdoc cref="SetPlayCallback"/>
+ 	public AudioTrackPlayCallback[] PlayCallbacks;
+ 
+ 	public void LoadFromSources()
+@@ -71,17 +_,19 @@
+ 
+ #if !SERVER
+ 			string extension = contentSource.GetExtension(assetPath);
++			string assetPathWithExtension = assetPath + extension;
++
+ 			try {
+ 				IAudioTrack audioTrack2 = null;
+ 				switch (extension) {
+ 					case ".ogg":
+-						audioTrack2 = new OGGAudioTrack(contentSource.OpenStream(assetPath));
++						audioTrack2 = new OGGAudioTrack(contentSource.OpenStream(assetPathWithExtension));
+ 						break;
+ 					case ".wav":
+-						audioTrack2 = new WAVAudioTrack(contentSource.OpenStream(assetPath));
++						audioTrack2 = new WAVAudioTrack(contentSource.OpenStream(assetPathWithExtension));
+ 						break;
+ 					case ".mp3":
+-						audioTrack2 = new MP3AudioTrack(contentSource.OpenStream(assetPath));
++						audioTrack2 = new MP3AudioTrack(contentSource.OpenStream(assetPathWithExtension));
+ 						break;
+ 				}
+ 
+@@ -116,13 +_,13 @@
+ 
+ 	public void Init(string renderer = "")
+ 	{
+-		Engine = new AudioEngine("Content\\TerrariaMusic.xgs", TimeSpan.FromMilliseconds(250.0), renderer);
+-#if FNA
+-		Console.WriteLine("SDL Audio Driver: " + SDL3.SDL.SDL_GetCurrentAudioDriver());
+-#endif
+-		SoundBank = new SoundBank(Engine, "Content\\Sound Bank.xsb");
++		var contentManager = (TMLContentManager)Main.instance.Content;
++
++		Engine = new AudioEngine(contentManager.GetPath("TerrariaMusic.xgs"));
++		FNALogging.PostAudioInit();
++		SoundBank = new SoundBank(Engine, contentManager.GetPath("Sound Bank.xsb"));
+ 		Engine.Update();
+-		WaveBank = new WaveBank(Engine, "Content\\Wave Bank.xwb", 0, 512); //TODO, investigate history of windows looping errors with streaming wavebank from disk in FNA in Windows.
++		WaveBank = new WaveBank(Engine, contentManager.GetPath("Wave Bank.xwb"), 0, 512); //TODO, investigate history of windows looping errors with streaming wavebank from disk in FNA in Windows.
+ 		Engine.Update();
+ 		AudioTracks = new IAudioTrack[Main.maxMusic];
+ 		TrackNamesByIndex = new Dictionary<int, string>();
+@@ -139,6 +_,10 @@
+ 		}
+ 	}
+ 
++	// Added by TML.
++	internal Cue GetCueInternal(string cueName)
++		=> SoundBank.GetCue(cueName);
++
+ 	public void LoadCue(int cueIndex, string cueName)
+ 	{
+ 		CueAudioTrack cueAudioTrack = new CueAudioTrack(SoundBank, cueName);
+@@ -260,7 +_,7 @@
+ 
+ 		if (!AudioTracks[i].IsPlaying && active) {
+ 			AudioTracks[i].Reuse();
+-			AudioTracks[i].SetVariable("Volume", totalVolume);
++			AudioTracks[i].SetVariable(MusicID.Sets.SkipsVolumeRemap[i] ? "VolumeDirect" : "Volume", totalVolume);
+ 			AudioTracks[i].Play();
+ 			if (PlayCallbacks[i] != null)
+ 				PlayCallbacks[i](i, TrackLoopCounts[i]);
+@@ -268,7 +_,7 @@
+ 			TrackLoopCounts[i]++;
+ 		}
+ 		else {
+-			AudioTracks[i].SetVariable("Volume", totalVolume);
++			AudioTracks[i].SetVariable(MusicID.Sets.SkipsVolumeRemap[i] ? "VolumeDirect" : "Volume", totalVolume);
+ 		}
+ 	}
+ 
+@@ -290,7 +_,7 @@
+ 				TrackLoopCounts[i] = 0;
+ 			}
+ 			else {
+-				AudioTracks[i].SetVariable("Volume", totalVolume);
++				AudioTracks[i].SetVariable(MusicID.Sets.SkipsVolumeRemap[i] ? "VolumeDirect"  : "Volume", totalVolume);
+ 			}
+ 		}
+ 		else {
+@@ -303,6 +_,12 @@
+ 		Engine.Update();
+ 	}
+ 
++	/// <summary>
++	/// Registers a callback for when the given music track starts playing or repeats. Can be used for advanced music control, such as implementing a intro music track that plays once before a main music track loops. OGG files support loop points, so this is useful for other audio formats that don't support loop points, such as MP3 or WAV, or for more dynamic music control.
++	/// <para/> See <see cref="Main.RainbowBoulderMusicPlayCallback"/> for an example of how to use this.
++	/// </summary>
++	/// <param name="trackIndex"></param>
++	/// <param name="callback"></param>
+ 	public void SetPlayCallback(int trackIndex, AudioTrackPlayCallback callback)
+ 	{
+ 		PlayCallbacks[trackIndex] = callback;

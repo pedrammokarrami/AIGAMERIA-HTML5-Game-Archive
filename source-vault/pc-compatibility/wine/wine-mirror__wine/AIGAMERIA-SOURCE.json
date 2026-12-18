@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "wine-mirror-wine",
+  "title": "Wine",
+  "category": "pc-compatibility",
+  "subcategory": "wine",
+  "kind": "pc_compatibility_layer",
+  "platforms": [
+    "Linux",
+    "macOS",
+    "Windows API compatibility"
+  ],
+  "execution_targets": [
+    "Native"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/wine-mirror/wine",
+  "repository_owner": "wine-mirror",
+  "repository_name": "wine",
+  "repository_full_name": "wine-mirror/wine",
+  "original_repository_input": "wine-mirror/wine",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "2ec53b8025b1e2575fa0a7e48c5e5626eedff337",
+  "upstream_commit_url": "https://github.com/wine-mirror/wine/commit/2ec53b8025b1e2575fa0a7e48c5e5626eedff337",
+  "upstream_version": "master@2ec53b8025b1",
+  "upstream_description": null,
+  "upstream_stars": 4332,
+  "upstream_forks": 1567,
+  "upstream_pushed_at": "2026-12-17T22:43:56Z",
+  "upstream_size_kb": 1288037,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:43:33.484Z",
+  "local_directory": "source-vault/pc-compatibility/wine/wine-mirror__wine",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "2 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "SOURCE_ONLY",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "libs/c++/LICENSE.TXT",
+      "libs/c++abi/LICENSE.TXT",
+      "libs/capstone/LICENSE.TXT",
+      "libs/compiler-rt/LICENSE.TXT",
+      "libs/faudio/LICENSE",
+      "libs/ffmpeg/LICENSE.md",
+      "libs/fluidsynth/COPYING.md",
+      "libs/icucommon/LICENSE",
+      "libs/icui18n/LICENSE",
+      "libs/jpeg/LICENSE",
+      "libs/jxr/LICENSE",
+      "libs/lcms2/COPYING",
+      "libs/ldap/LICENSE",
+      "libs/mpg123/LICENSE",
+      "libs/png/LICENSE",
+      "libs/symcrypt/LICENSE.txt",
+      "libs/unwind/LICENSE.TXT",
+      "libs/vkd3d/COPYING",
+      "libs/xml2/COPYING"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "2 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Wine source mirror for Windows API compatibility on POSIX systems. Large source tree; imported under the size policy if within budget.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 12490,
+    "directory_count": 1382,
+    "total_bytes": 370402506,
+    "source_file_count": 7382,
+    "source_bytes": 262323943,
+    "license_files": [
+      "LICENSE",
+      "libs/c++/LICENSE.TXT",
+      "libs/c++abi/LICENSE.TXT",
+      "libs/capstone/LICENSE.TXT",
+      "libs/compiler-rt/LICENSE.TXT",
+      "libs/faudio/LICENSE",
+      "libs/ffmpeg/LICENSE.md",
+      "libs/fluidsynth/COPYING.md",
+      "libs/icucommon/LICENSE",
+      "libs/icui18n/LICENSE",
+      "libs/jpeg/LICENSE",
+      "libs/jxr/LICENSE",
+      "libs/lcms2/COPYING",
+      "libs/ldap/LICENSE",
+      "libs/mpg123/LICENSE",
+      "libs/png/LICENSE",
+      "libs/symcrypt/LICENSE.txt",
+      "libs/unwind/LICENSE.TXT",
+      "libs/vkd3d/COPYING",
+      "libs/xml2/COPYING"
+    ],
+    "readme_files": [
+      "README.md",
+      "programs/winedbg/README",
+      "tools/winedump/README"
+    ],
+    "build_files": [],
+    "test_markers": [
+      "dlls/activeds/tests/Makefile.in",
+      "dlls/activeds/tests/activeds.c",
+      "dlls/adsldp/tests/Makefile.in",
+      "dlls/adsldp/tests/ldap.c",
+      "dlls/adsldp/tests/sysinfo.c",
+      "dlls/advapi32/tests/Makefile.in",
+      "dlls/advapi32/tests/cred.c",
+      "dlls/advapi32/tests/crypt.c",
+      "dlls/advapi32/tests/crypt_lmhash.c",
+      "dlls/advapi32/tests/crypt_md4.c"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "ANNOUNCE.md",
+      "NOTICES.md",
+      "README.md",
+      "documentation/README-de.md",
+      "documentation/README-es.md",
+      "documentation/README-fi.md",
+      "documentation/README-fr.md",
+      "documentation/README-hu.md",
+      "documentation/README-it.md",
+      "documentation/README-ja.md"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 198,
+      ".yml": 5,
+      ".md": 22,
+      ".m4": 1,
+      ".ac": 1,
+      ".in": 1293,
+      ".spec": 733,
+      ".c": 4354,
+      ".rc": 224,
+      ".h": 2349,
+      ".bmp": 654,
+      ".idl": 719,
+      ".rgs": 36,
+      ".svg": 595,
+      ".avi": 12,
+      ".ico": 96,
+      ".manifest": 59,
+      ".cur": 38,
+      ".l": 8,
+      ".y": 15,
+      ".vsh": 1,
+      ".mid": 2,
+      ".wav": 14,
+      ".sfd": 28,
+      ".ttf": 30,
+      ".xml": 19,
+      ".ttx": 2,
+      ".inf": 10,
+      ".bin": 15,
+      ".chm": 1,
+      ".js": 24,
+      ".mc": 5,
+      ".mp4": 16,
+      ".wmv": 5,
+      ".wma": 5,
+      ".icc": 1,
+      ".cs": 3,
+      ".config": 1,
+      ".htm": 2,
+      ".html": 12,
+      ".png": 1,
+      ".css": 4,
+      ".mp3": 5,
+      ".xsd": 1,
+      ".xsl": 1,
+      ".mpg": 3,
+      ".wsc": 1,
+      ".vbs": 6,
+      ".cpp": 473,
+      ".java": 1,
+      ".hlsl": 12,
+      ".m": 10,
+      ".json": 1,
+      ".ppd": 1,
+      ".py": 2,
+      ".xwb": 1,
+      ".ff": 1,
+      ".rh": 4,
+      ".ver": 1,
+      ".inl": 3,
+      ".x": 1,
+      ".txt": 12,
+      ".ipp": 10,
+      ".hpp": 10,
+      ".inc": 41,
+      ".s": 65,
+      ".asm": 23,
+      ".pl": 2,
+      ".symcryptasm": 13,
+      ".cppasm": 3,
+      ".desktop": 1,
+      ".plist": 1,
+      ".nls": 76,
+      ".po": 49,
+      ".pot": 1,
+      ".bat": 1,
+      ".exp": 3,
+      ".cmd": 2,
+      ".def": 1,
+      ".guess": 1,
+      ".sub": 1,
+      ".docker": 1,
+      ".pm": 27,
+      ".dat": 2,
+      ".api": 2,
+      ".doc": 1
+    },
+    "top_level_entries": [
+      ".editorconfig",
+      ".gitattributes",
+      ".gitlab-ci.yml",
+      ".mailmap",
+      "ANNOUNCE.md",
+      "AUTHORS",
+      "LICENSE",
+      "MAINTAINERS",
+      "NOTICES.md",
+      "README.md",
+      "VERSION",
+      "aclocal.m4",
+      "configure",
+      "configure.ac",
+      "dlls",
+      "documentation",
+      "fonts",
+      "include",
+      "libs",
+      "loader",
+      "nls",
+      "po",
+      "programs",
+      "server",
+      "tools"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 2,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 31106402,
+    "removed_files_examples": [
+      {
+        "path": "nls/icudtl.dat",
+        "bytes": 31079968,
+        "reason": "file_over_20mb"
+      },
+      {
+        "path": "COPYING.LIB",
+        "bytes": 26434,
+        "reason": "blocked_asset_extension:.lib"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 91,
+    "present_count": 20,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/avicap32/v4l.c",
+            "line": 100,
+            "pattern": "video_capture",
+            "excerpt": "is_capture_device = caps.device_caps & V4L2_CAP_VIDEO_CAPTURE;"
+          },
+          {
+            "path": "dlls/colorcnv/color_converter.c",
+            "line": 395,
+            "pattern": "av_frame",
+            "excerpt": "av_frame_move_ref(&output_frame, &impl->output_frame);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/dxva2/main.c",
+            "line": 1254,
+            "pattern": "video_output",
+            "excerpt": "HRESULT WINAPI OPMGetVideoOutputsFromHMONITOR( HMONITOR monitor, /* OPM_VIDEO_OUTPUT_SEMANTICS */ int vos,"
+          },
+          {
+            "path": "dlls/mf/main.c",
+            "line": 1276,
+            "pattern": "ffmpeg",
+            "excerpt": "return create_media_sink(&CLSID_MFFMPEG4SinkClassFactory, stream, video_type, audio_type, sink);"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/comctl32/tests/propsheet.c",
+            "line": 1672,
+            "pattern": "sendInput",
+            "excerpt": "SendInput(4, inputs, sizeof(INPUT));"
+          },
+          {
+            "path": "dlls/imm32/tests/imm32.c",
+            "line": 103,
+            "pattern": "sendInput",
+            "excerpt": "static UINT (WINAPI *pSendInput) (UINT, INPUT*, size_t);"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/dinput/joystick_hid.c",
+            "line": 1423,
+            "pattern": "gamepad",
+            "excerpt": "/* xinput HID gamepad have bogus logical value range, let's use the bit range instead */"
+          },
+          {
+            "path": "dlls/dinput/tests/device8.c",
+            "line": 682,
+            "pattern": "gamepad",
+            "excerpt": "raw_devices[0].usUsage = HID_USAGE_GENERIC_GAMEPAD;"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/cfgmgr32/tests/cfgmgr32.c",
+            "line": 2482,
+            "pattern": "keyboard",
+            "excerpt": "BOOL localized = LOWORD( GetKeyboardLayout( 0 ) ) != 0x0409;"
+          },
+          {
+            "path": "dlls/comctl32/comboex.c",
+            "line": 79,
+            "pattern": "mouse",
+            "excerpt": "#define  WCBE_MOUSECAPTURED\t0x00000008  /* Combo has captured mouse */"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/dbgeng/dbgeng.c",
+            "line": 106,
+            "pattern": "ReadProcessMemory",
+            "excerpt": "ReadProcessMemory(target->handle, module, &dos, sizeof(dos), NULL);"
+          },
+          {
+            "path": "dlls/dbghelp/dbghelp.c",
+            "line": 366,
+            "pattern": "ReadProcessMemory",
+            "excerpt": "if (!ReadProcessMemory(pcs->handle, peb_addr, &peb32, sizeof(peb32), NULL)) return FALSE;"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/d3dx9_36/effect.c",
+            "line": 3973,
+            "pattern": "savestate",
+            "excerpt": "if (flags & ~(D3DXFX_DONOTSAVESTATE | D3DXFX_DONOTSAVESAMPLERSTATE | D3DXFX_DONOTSAVESHADERSTATE))"
+          },
+          {
+            "path": "dlls/d3dx9_36/sprite.c",
+            "line": 314,
+            "pattern": "savestate",
+            "excerpt": "if(!(flags & D3DXSPRITE_DONOTSAVESTATE)) {"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/d3dx10_43/sprite.c",
+            "line": 299,
+            "pattern": "save_state",
+            "excerpt": "if (sprite->flags & D3DX10_SPRITE_SAVE_STATE)"
+          },
+          {
+            "path": "dlls/d3dx9_36/effect.c",
+            "line": 3973,
+            "pattern": "savestate",
+            "excerpt": "if (flags & ~(D3DXFX_DONOTSAVESTATE | D3DXFX_DONOTSAVESAMPLERSTATE | D3DXFX_DONOTSAVESHADERSTATE))"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/avifil32/avifile.c",
+            "line": 1814,
+            "pattern": "movie",
+            "excerpt": "ckLIST1.fccType = listtypeAVIMOVIE;"
+          },
+          {
+            "path": "dlls/avifil32/tests/api.c",
+            "line": 168,
+            "pattern": "movie",
+            "excerpt": "FOURCC_LIST, 0xd1b /* length */, listtypeAVIMOVIE,"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/jscript/global.c",
+            "line": 506,
+            "pattern": "ScriptEngine",
+            "excerpt": "static HRESULT JSGlobal_ScriptEngine(script_ctx_t *ctx, jsval_t vthis, WORD flags, unsigned argc, jsval_t *argv,"
+          },
+          {
+            "path": "dlls/jscript/jsglobal_dispid.h",
+            "line": 41,
+            "pattern": "ScriptEngine",
+            "excerpt": "#define DISPID_GLOBAL_SCRIPTENGINE  0x0015"
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/cfgmgr32/cfgmgr32.c",
+            "line": 674,
+            "pattern": "debugger",
+            "excerpt": "{ &DEVPKEY_Device_DebuggerSafe,                 DEVPROP_TYPE_UINT32 },"
+          },
+          {
+            "path": "dlls/d3d12/d3d12_main.c",
+            "line": 61,
+            "pattern": "DebugInterface",
+            "excerpt": "HRESULT WINAPI D3D12GetDebugInterface(REFIID iid, void **debug)"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/advpack/advpack.c",
+            "line": 522,
+            "pattern": "rollback",
+            "excerpt": "perUserW.bRollback = pPerUser->bRollback;"
+          },
+          {
+            "path": "dlls/advpack/install.c",
+            "line": 92,
+            "pattern": "rollback",
+            "excerpt": "per_user.bRollback = FALSE;"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/crypt32/unixlib.c",
+            "line": 954,
+            "pattern": "android",
+            "excerpt": "\"/etc/security/cacerts\",  /* Android */"
+          },
+          {
+            "path": "dlls/ntdll/unix/env.c",
+            "line": 213,
+            "pattern": "android",
+            "excerpt": "#elif defined(__ANDROID__)  /* Android always uses UTF-8 */"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/activeds/pathname.c",
+            "line": 328,
+            "pattern": "_WIN32",
+            "excerpt": "hr = HRESULT_FROM_WIN32(ERROR_INVALID_INDEX);"
+          },
+          {
+            "path": "dlls/activeds/tests/activeds.c",
+            "line": 165,
+            "pattern": "_WIN32",
+            "excerpt": "ok(hr == HRESULT_FROM_WIN32(ERROR_INVALID_INDEX), \"got %#lx\\n\", hr);"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/adsldp/adsldp.c",
+            "line": 51,
+            "pattern": "X11",
+            "excerpt": "DEFINE_GUID(CLSID_LDAP,0x228d9a81,0xc302,0x11cf,0x9a,0xa4,0x00,0xaa,0x00,0x4a,0x56,0x91);"
+          },
+          {
+            "path": "dlls/adsldp/tests/ldap.c",
+            "line": 36,
+            "pattern": "X11",
+            "excerpt": "DEFINE_GUID(CLSID_LDAP,0x228d9a81,0xc302,0x11cf,0x9a,0xa4,0x00,0xaa,0x00,0x4a,0x56,0x91);"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/crypt32/unixlib.c",
+            "line": 32,
+            "pattern": "__APPLE__",
+            "excerpt": "#ifdef __APPLE__"
+          },
+          {
+            "path": "dlls/dbghelp/macho_module.c",
+            "line": 1642,
+            "pattern": "macOS",
+            "excerpt": "/* Starting at macos 11.0, the system libraries are no longer present on the file system."
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/advapi32/cred.c",
+            "line": 1365,
+            "pattern": "ios",
+            "excerpt": "if (TargetInformation->NetbiosServerName)"
+          },
+          {
+            "path": "dlls/amstream/audiostream.c",
+            "line": 69,
+            "pattern": "ios",
+            "excerpt": "IAudioStreamSample IAudioStreamSample_iface;"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/advapi32/advapi.c",
+            "line": 498,
+            "pattern": "LoadLibrary",
+            "excerpt": "hmsi = LoadLibraryW( L\"msi\" );"
+          },
+          {
+            "path": "dlls/advapi32/crypt.c",
+            "line": 214,
+            "pattern": "LoadLibrary",
+            "excerpt": "if ( !(provider->hModule = LoadLibraryW(pImage)) )"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/d3d9/device.c",
+            "line": 1004,
+            "pattern": "no_window",
+            "excerpt": "desc.flags |= WINED3D_SWAPCHAIN_NO_WINDOW_CHANGES;"
+          },
+          {
+            "path": "dlls/ddraw/ddraw.c",
+            "line": 590,
+            "pattern": "no_window",
+            "excerpt": "swapchain_desc.flags |= WINED3D_SWAPCHAIN_NO_WINDOW_CHANGES;"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "dlls/advapi32/lsa.c",
+            "line": 666,
+            "pattern": "bot",
+            "excerpt": "/* now we have full length needed for both */"
+          },
+          {
+            "path": "dlls/advapi32/security.c",
+            "line": 2919,
+            "pattern": "bot",
+            "excerpt": "/* initialize a combined DACL containing both inherited and new ACEs */"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 2183,
+    "scanned_bytes": 83998476,
+    "scan_truncated": true,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 1236,
+    "scanned_bytes": 41956210,
+    "scan_truncated": true
+  },
+  "local_content_hash": "c10273ba95f52e300c04a4661f580f64bb3600464e7a921cceeb7c1fbafaab29",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

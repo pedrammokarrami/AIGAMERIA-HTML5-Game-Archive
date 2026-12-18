@@ -1,0 +1,270 @@
+#version 460
+#extension GL_KHR_shader_subgroup_ballot : require
+#extension GL_EXT_samplerless_texture_functions : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_KHR_shader_subgroup_vote : require
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, std140) uniform _23_25
+{
+    vec4 _m0[4096];
+} _25;
+
+layout(set = 0, binding = 1, std140) uniform _27_30
+{
+    vec4 _m0[4096];
+} _30[2];
+
+layout(set = 0, binding = 0) uniform usamplerBuffer _8;
+layout(set = 0, binding = 1) uniform usamplerBuffer _12[2];
+layout(set = 0, binding = 3) uniform samplerBuffer _16;
+layout(set = 0, binding = 0, r32ui) uniform uimageBuffer _19;
+
+void main()
+{
+    uint _55 = imageAtomicAdd(_19, int(0u), floatBitsToUint(_25._m0[1u]).x);
+    uint _64 = imageAtomicAdd(_19, int(1u), subgroupBroadcastFirst(floatBitsToUint(_25._m0[gl_GlobalInvocationID.x]).x));
+    uint _71 = imageAtomicAdd(_19, int(1u), subgroupBroadcastFirst(floatBitsToUint(_30[0u]._m0[1u]).x));
+    uint _78 = imageAtomicAdd(_19, int(1u), subgroupBroadcastFirst(floatBitsToUint(_30[0u]._m0[gl_GlobalInvocationID.x]).x));
+    uint _83 = imageAtomicAdd(_19, int(0u), subgroupBroadcastFirst(texelFetch(_8, int(1u)).x));
+    uint _88 = imageAtomicAdd(_19, int(1u), subgroupBroadcastFirst(texelFetch(_8, int(gl_GlobalInvocationID.x)).x));
+    uint _95 = imageAtomicAdd(_19, int(1u), subgroupBroadcastFirst(texelFetch(_12[0u], int(1u)).x));
+    uint _100 = imageAtomicAdd(_19, int(1u), subgroupBroadcastFirst(imageLoad(_19, int(2u)).x));
+    uint _106 = imageAtomicAdd(_19, int(1u), uint(subgroupBroadcastFirst(texelFetch(_16, int(0u)).x)));
+    uint _108 = imageAtomicAdd(_19, int(0u), gl_WorkGroupID.x);
+    uint _111 = imageAtomicAdd(_19, int(1u), subgroupBroadcastFirst(gl_GlobalInvocationID.x));
+    uint _117 = imageAtomicAdd(_19, int(0u), floatBitsToUint(_25._m0[1u]).x);
+    uint _124 = imageAtomicAdd(_19, int(0u), subgroupAdd(floatBitsToUint(_25._m0[gl_GlobalInvocationID.x]).x));
+    uint _131 = imageAtomicAdd(_19, int(0u), subgroupOr(floatBitsToUint(_25._m0[gl_GlobalInvocationID.x]).x));
+    uint _140 = imageAtomicAdd(_19, int(0u), uint(subgroupAllEqual(floatBitsToUint(_25._m0[gl_GlobalInvocationID.x]).x)));
+    uint _149 = imageAtomicAdd(_19, int(0u), subgroupBallot(floatBitsToUint(_25._m0[gl_GlobalInvocationID.x]).x != 0u).x);
+    uint _158 = imageAtomicAdd(_19, int(0u), uint(subgroupAny(floatBitsToUint(_25._m0[gl_GlobalInvocationID.x]).x != 0u)));
+    uint _167 = imageAtomicAdd(_19, int(0u), uint(subgroupAll(floatBitsToUint(_25._m0[gl_GlobalInvocationID.x]).x != 0u)));
+    uint _175 = imageAtomicAdd(_19, int(1u), subgroupBroadcastFirst(subgroupExclusiveAdd(floatBitsToUint(_25._m0[gl_GlobalInvocationID.x]).x)));
+}
+
+
+#if 0
+// SPIR-V disassembly
+// HeuristicWaveSize(32)
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 177
+; Schema: 0
+OpCapability Shader
+OpCapability UniformBufferArrayDynamicIndexing
+OpCapability SampledBuffer
+OpCapability ImageBuffer
+OpCapability GroupNonUniformVote
+OpCapability GroupNonUniformArithmetic
+OpCapability GroupNonUniformBallot
+OpCapability UniformTexelBufferArrayDynamicIndexing
+OpCapability VulkanMemoryModel
+OpExtension "SPV_EXT_descriptor_indexing"
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %8 %12 %16 %19 %25 %30 %39 %43
+OpExecutionMode %3 LocalSize 64 1 1
+OpName %3 "main"
+OpName %23 ""
+OpName %27 ""
+OpDecorate %8 DescriptorSet 0
+OpDecorate %8 Binding 0
+OpDecorate %12 DescriptorSet 0
+OpDecorate %12 Binding 1
+OpDecorate %16 DescriptorSet 0
+OpDecorate %16 Binding 3
+OpDecorate %19 DescriptorSet 0
+OpDecorate %19 Binding 0
+OpDecorate %22 ArrayStride 16
+OpMemberDecorate %23 0 Offset 0
+OpDecorate %23 Block
+OpDecorate %25 DescriptorSet 0
+OpDecorate %25 Binding 0
+OpDecorate %26 ArrayStride 16
+OpMemberDecorate %27 0 Offset 0
+OpDecorate %27 Block
+OpDecorate %30 DescriptorSet 0
+OpDecorate %30 Binding 1
+OpDecorate %39 BuiltIn GlobalInvocationId
+OpDecorate %43 BuiltIn WorkgroupId
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeImage %5 Buffer 0 0 0 1 Unknown
+%7 = OpTypePointer UniformConstant %6
+%8 = OpVariable %7 UniformConstant
+%9 = OpConstant %5 2
+%10 = OpTypeArray %6 %9
+%11 = OpTypePointer UniformConstant %10
+%12 = OpVariable %11 UniformConstant
+%13 = OpTypeFloat 32
+%14 = OpTypeImage %13 Buffer 0 0 0 1 Unknown
+%15 = OpTypePointer UniformConstant %14
+%16 = OpVariable %15 UniformConstant
+%17 = OpTypeImage %5 Buffer 0 0 0 2 R32ui
+%18 = OpTypePointer UniformConstant %17
+%19 = OpVariable %18 UniformConstant
+%20 = OpConstant %5 4096
+%21 = OpTypeVector %13 4
+%22 = OpTypeArray %21 %20
+%23 = OpTypeStruct %22
+%24 = OpTypePointer Uniform %23
+%25 = OpVariable %24 Uniform
+%26 = OpTypeArray %21 %20
+%27 = OpTypeStruct %26
+%28 = OpTypeArray %27 %9
+%29 = OpTypePointer Uniform %28
+%30 = OpVariable %29 Uniform
+%34 = OpTypePointer Uniform %27
+%36 = OpConstant %5 0
+%37 = OpTypeVector %5 3
+%38 = OpTypePointer Input %37
+%39 = OpVariable %38 Input
+%40 = OpTypePointer Input %5
+%43 = OpVariable %38 Input
+%46 = OpConstant %5 1
+%47 = OpTypePointer Uniform %21
+%50 = OpTypeVector %5 4
+%53 = OpTypePointer Image %5
+%56 = OpConstant %5 5
+%62 = OpConstant %5 3
+%136 = OpTypeBool
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %176
+%176 = OpLabel
+%31 = OpLoad %17 %19
+%32 = OpLoad %14 %16
+%33 = OpLoad %6 %8
+%35 = OpAccessChain %34 %30 %36
+%41 = OpAccessChain %40 %39 %36
+%42 = OpLoad %5 %41
+%44 = OpAccessChain %40 %43 %36
+%45 = OpLoad %5 %44
+%48 = OpAccessChain %47 %25 %36 %46
+%49 = OpLoad %21 %48
+%51 = OpBitcast %50 %49
+%52 = OpCompositeExtract %5 %51 0
+%54 = OpImageTexelPointer %53 %19 %36 %36
+%55 = OpAtomicIAdd %5 %54 %56 %36 %52
+%57 = OpAccessChain %47 %25 %36 %42
+%58 = OpLoad %21 %57
+%59 = OpBitcast %50 %58
+%60 = OpCompositeExtract %5 %59 0
+%61 = OpGroupNonUniformBroadcastFirst %5 %62 %60
+%63 = OpImageTexelPointer %53 %19 %46 %36
+%64 = OpAtomicIAdd %5 %63 %56 %36 %61
+%65 = OpAccessChain %47 %35 %36 %46
+%66 = OpLoad %21 %65
+%67 = OpBitcast %50 %66
+%68 = OpCompositeExtract %5 %67 0
+%69 = OpGroupNonUniformBroadcastFirst %5 %62 %68
+%70 = OpImageTexelPointer %53 %19 %46 %36
+%71 = OpAtomicIAdd %5 %70 %56 %36 %69
+%72 = OpAccessChain %47 %35 %36 %42
+%73 = OpLoad %21 %72
+%74 = OpBitcast %50 %73
+%75 = OpCompositeExtract %5 %74 0
+%76 = OpGroupNonUniformBroadcastFirst %5 %62 %75
+%77 = OpImageTexelPointer %53 %19 %46 %36
+%78 = OpAtomicIAdd %5 %77 %56 %36 %76
+%79 = OpImageFetch %50 %33 %46
+%80 = OpCompositeExtract %5 %79 0
+%81 = OpGroupNonUniformBroadcastFirst %5 %62 %80
+%82 = OpImageTexelPointer %53 %19 %36 %36
+%83 = OpAtomicIAdd %5 %82 %56 %36 %81
+%84 = OpImageFetch %50 %33 %42
+%85 = OpCompositeExtract %5 %84 0
+%86 = OpGroupNonUniformBroadcastFirst %5 %62 %85
+%87 = OpImageTexelPointer %53 %19 %46 %36
+%88 = OpAtomicIAdd %5 %87 %56 %36 %86
+%89 = OpAccessChain %7 %12 %36
+%90 = OpLoad %6 %89
+%91 = OpImageFetch %50 %90 %46
+%92 = OpCompositeExtract %5 %91 0
+%93 = OpGroupNonUniformBroadcastFirst %5 %62 %92
+%94 = OpImageTexelPointer %53 %19 %46 %36
+%95 = OpAtomicIAdd %5 %94 %56 %36 %93
+%96 = OpImageRead %50 %31 %9 NonPrivateTexel
+%97 = OpCompositeExtract %5 %96 0
+%98 = OpGroupNonUniformBroadcastFirst %5 %62 %97
+%99 = OpImageTexelPointer %53 %19 %46 %36
+%100 = OpAtomicIAdd %5 %99 %56 %36 %98
+%101 = OpImageFetch %21 %32 %36
+%102 = OpCompositeExtract %13 %101 0
+%103 = OpGroupNonUniformBroadcastFirst %13 %62 %102
+%104 = OpConvertFToU %5 %103
+%105 = OpImageTexelPointer %53 %19 %46 %36
+%106 = OpAtomicIAdd %5 %105 %56 %36 %104
+%107 = OpImageTexelPointer %53 %19 %36 %36
+%108 = OpAtomicIAdd %5 %107 %56 %36 %45
+%109 = OpGroupNonUniformBroadcastFirst %5 %62 %42
+%110 = OpImageTexelPointer %53 %19 %46 %36
+%111 = OpAtomicIAdd %5 %110 %56 %36 %109
+%112 = OpAccessChain %47 %25 %36 %46
+%113 = OpLoad %21 %112
+%114 = OpBitcast %50 %113
+%115 = OpCompositeExtract %5 %114 0
+%116 = OpImageTexelPointer %53 %19 %36 %36
+%117 = OpAtomicIAdd %5 %116 %56 %36 %115
+%118 = OpAccessChain %47 %25 %36 %42
+%119 = OpLoad %21 %118
+%120 = OpBitcast %50 %119
+%121 = OpCompositeExtract %5 %120 0
+%122 = OpGroupNonUniformIAdd %5 %62 Reduce %121
+%123 = OpImageTexelPointer %53 %19 %36 %36
+%124 = OpAtomicIAdd %5 %123 %56 %36 %122
+%125 = OpAccessChain %47 %25 %36 %42
+%126 = OpLoad %21 %125
+%127 = OpBitcast %50 %126
+%128 = OpCompositeExtract %5 %127 0
+%129 = OpGroupNonUniformBitwiseOr %5 %62 Reduce %128
+%130 = OpImageTexelPointer %53 %19 %36 %36
+%131 = OpAtomicIAdd %5 %130 %56 %36 %129
+%132 = OpAccessChain %47 %25 %36 %42
+%133 = OpLoad %21 %132
+%134 = OpBitcast %50 %133
+%135 = OpCompositeExtract %5 %134 0
+%137 = OpGroupNonUniformAllEqual %136 %62 %135
+%138 = OpSelect %5 %137 %46 %36
+%139 = OpImageTexelPointer %53 %19 %36 %36
+%140 = OpAtomicIAdd %5 %139 %56 %36 %138
+%141 = OpAccessChain %47 %25 %36 %42
+%142 = OpLoad %21 %141
+%143 = OpBitcast %50 %142
+%144 = OpCompositeExtract %5 %143 0
+%145 = OpINotEqual %136 %144 %36
+%146 = OpGroupNonUniformBallot %50 %62 %145
+%147 = OpCompositeExtract %5 %146 0
+%148 = OpImageTexelPointer %53 %19 %36 %36
+%149 = OpAtomicIAdd %5 %148 %56 %36 %147
+%150 = OpAccessChain %47 %25 %36 %42
+%151 = OpLoad %21 %150
+%152 = OpBitcast %50 %151
+%153 = OpCompositeExtract %5 %152 0
+%154 = OpINotEqual %136 %153 %36
+%155 = OpGroupNonUniformAny %136 %62 %154
+%156 = OpSelect %5 %155 %46 %36
+%157 = OpImageTexelPointer %53 %19 %36 %36
+%158 = OpAtomicIAdd %5 %157 %56 %36 %156
+%159 = OpAccessChain %47 %25 %36 %42
+%160 = OpLoad %21 %159
+%161 = OpBitcast %50 %160
+%162 = OpCompositeExtract %5 %161 0
+%163 = OpINotEqual %136 %162 %36
+%164 = OpGroupNonUniformAll %136 %62 %163
+%165 = OpSelect %5 %164 %46 %36
+%166 = OpImageTexelPointer %53 %19 %36 %36
+%167 = OpAtomicIAdd %5 %166 %56 %36 %165
+%168 = OpAccessChain %47 %25 %36 %42
+%169 = OpLoad %21 %168
+%170 = OpBitcast %50 %169
+%171 = OpCompositeExtract %5 %170 0
+%172 = OpGroupNonUniformIAdd %5 %62 ExclusiveScan %171
+%173 = OpGroupNonUniformBroadcastFirst %5 %62 %172
+%174 = OpImageTexelPointer %53 %19 %46 %36
+%175 = OpAtomicIAdd %5 %174 %56 %36 %173
+OpReturn
+OpFunctionEnd
+#endif

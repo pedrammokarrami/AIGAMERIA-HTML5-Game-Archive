@@ -1,0 +1,624 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "socketio-socket-io",
+  "title": "Socket.IO",
+  "category": "game-engines",
+  "subcategory": "browser-multiplayer",
+  "kind": "multiplayer_framework",
+  "platforms": [
+    "Node.js",
+    "Browser"
+  ],
+  "execution_targets": [
+    "Realtime multiplayer transport"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/socketio/socket.io",
+  "repository_owner": "socketio",
+  "repository_name": "socket.io",
+  "repository_full_name": "socketio/socket.io",
+  "original_repository_input": "socketio/socket.io",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "be68fad6bd041cf0d7d1a10062e8eb421bacf147",
+  "upstream_commit_url": "https://github.com/socketio/socket.io/commit/be68fad6bd041cf0d7d1a10062e8eb421bacf147",
+  "upstream_version": "main@be68fad6bd04",
+  "upstream_description": "Bidirectional and low-latency communication for every platform",
+  "upstream_stars": 63286,
+  "upstream_forks": 10184,
+  "upstream_pushed_at": "2026-12-15T15:25:58Z",
+  "upstream_size_kb": 34085,
+  "upstream_language": "TypeScript",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:49:00.506Z",
+  "local_directory": "source-vault/game-engines/browser-multiplayer/socketio__socket.io",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "21 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "MIT",
+    "spdx_identifier": "MIT",
+    "name": "MIT License",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "packages/engine.io-client/LICENSE",
+      "packages/engine.io-parser/LICENSE",
+      "packages/engine.io/LICENSE",
+      "packages/socket.io-adapter/LICENSE",
+      "packages/socket.io-client/LICENSE",
+      "packages/socket.io-cluster-adapter/LICENSE",
+      "packages/socket.io-cluster-engine/LICENSE",
+      "packages/socket.io-component-emitter/LICENSE",
+      "packages/socket.io-parser/LICENSE",
+      "packages/socket.io-postgres-emitter/LICENSE",
+      "packages/socket.io-redis-streams-emitter/LICENSE",
+      "packages/socket.io/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "21 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Realtime event-based browser/server communication layer.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 847,
+    "directory_count": 252,
+    "total_bytes": 16658588,
+    "source_file_count": 544,
+    "source_bytes": 2021700,
+    "license_files": [
+      "LICENSE",
+      "packages/engine.io-client/LICENSE",
+      "packages/engine.io-parser/LICENSE",
+      "packages/engine.io/LICENSE",
+      "packages/socket.io-adapter/LICENSE",
+      "packages/socket.io-client/LICENSE",
+      "packages/socket.io-cluster-adapter/LICENSE",
+      "packages/socket.io-cluster-engine/LICENSE",
+      "packages/socket.io-component-emitter/LICENSE",
+      "packages/socket.io-parser/LICENSE",
+      "packages/socket.io-postgres-emitter/LICENSE",
+      "packages/socket.io-redis-streams-emitter/LICENSE",
+      "packages/socket.io/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "docs/README.md",
+      "examples/ReactNativeExample/README.md",
+      "examples/angular-todomvc/README.md",
+      "examples/basic-crud-application/README.md",
+      "examples/basic-crud-application/angular-client/README.md",
+      "examples/basic-crud-application/server-postgres-cluster/README.md",
+      "examples/basic-crud-application/vue-client/README.md",
+      "examples/basic-websocket-client/README.md",
+      "examples/chat/README.md"
+    ],
+    "build_files": [
+      "docs/engine.io-protocol/v3-test-suite/package.json",
+      "docs/engine.io-protocol/v4-test-suite/package.json",
+      "docs/socket.io-protocol/v5-test-suite/package.json",
+      "examples/ReactNativeExample/android/app/build.gradle",
+      "examples/ReactNativeExample/android/build.gradle",
+      "examples/ReactNativeExample/ios/Podfile",
+      "examples/ReactNativeExample/package.json",
+      "examples/ReactNativeExample/server/package.json",
+      "examples/angular-todomvc/package.json",
+      "examples/basic-crud-application/angular-client/package.json",
+      "examples/basic-crud-application/server-postgres-cluster/package.json",
+      "examples/basic-crud-application/server/package.json",
+      "examples/basic-crud-application/vue-client/package.json",
+      "examples/basic-websocket-client/package.json",
+      "examples/chat/package.json",
+      "examples/client-side-load-balancing-example/package.json",
+      "examples/cluster-engine-node-cluster/package.json",
+      "examples/cluster-engine-redis/package.json",
+      "examples/cluster-haproxy/server/package.json",
+      "examples/cluster-httpd/server/package.json",
+      "examples/cluster-nginx/client/package.json",
+      "examples/cluster-nginx/server/package.json",
+      "examples/cluster-traefik/server/package.json",
+      "examples/connection-state-recovery-example/cjs/package.json",
+      "examples/connection-state-recovery-example/esm/package.json"
+    ],
+    "test_markers": [
+      "examples/ReactNativeExample/__tests__/App.test.tsx",
+      "examples/angular-todomvc/src/app/app.component.spec.ts",
+      "examples/angular-todomvc/tsconfig.spec.json",
+      "examples/basic-crud-application/angular-client/src/app/app.component.spec.ts",
+      "examples/basic-crud-application/angular-client/tsconfig.spec.json",
+      "examples/basic-crud-application/server/test/todo-management/todo.tests.ts",
+      "examples/basic-websocket-client/test/index.js",
+      "examples/create-react-app-example/src/App.test.js",
+      "examples/nestjs-example/src/app.controller.spec.ts",
+      "examples/nestjs-example/test/app.e2e-spec.ts"
+    ],
+    "example_markers": [
+      "examples/.gitignore",
+      "examples/ReactNativeExample/.bundle/config",
+      "examples/ReactNativeExample/.eslintrc.js",
+      "examples/ReactNativeExample/.gitignore",
+      "examples/ReactNativeExample/.prettierrc.js",
+      "examples/ReactNativeExample/.watchmanconfig",
+      "examples/ReactNativeExample/App.tsx",
+      "examples/ReactNativeExample/Gemfile",
+      "examples/ReactNativeExample/README.md",
+      "examples/ReactNativeExample/__tests__/App.test.tsx"
+    ],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/bug_report.md",
+      ".github/ISSUE_TEMPLATE/feature_request.md",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "SECURITY.md",
+      "docs/README.md",
+      "docs/engine.io-protocol/v3-test-suite/.gitignore",
+      "docs/engine.io-protocol/v3-test-suite/index.html"
+    ],
+    "ci_markers": [
+      ".github/workflows/build-examples.yml",
+      ".github/workflows/ci-engine.io-client.yml",
+      ".github/workflows/ci-engine.io-parser.yml",
+      ".github/workflows/ci-engine.io.yml",
+      ".github/workflows/ci-socket.io-adapter.yml",
+      ".github/workflows/ci-socket.io-client.yml",
+      ".github/workflows/ci-socket.io-cluster-adapter.yml",
+      ".github/workflows/ci-socket.io-cluster-engine.yml",
+      ".github/workflows/ci-socket.io-component-emitter.yml",
+      ".github/workflows/ci-socket.io-parser.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".md": 79,
+      ".yml": 22,
+      "(no extension)": 58,
+      ".html": 38,
+      ".js": 185,
+      ".json": 148,
+      ".tsx": 2,
+      ".gradle": 3,
+      ".keystore": 1,
+      ".pro": 1,
+      ".xml": 5,
+      ".kt": 2,
+      ".png": 20,
+      ".properties": 2,
+      ".bat": 1,
+      ".env": 1,
+      ".h": 1,
+      ".mm": 1,
+      ".plist": 2,
+      ".storyboard": 1,
+      ".m": 2,
+      ".pbxproj": 1,
+      ".xcscheme": 1,
+      ".lock": 3,
+      ".gif": 5,
+      ".ts": 180,
+      ".css": 18,
+      ".ico": 8,
+      ".vue": 9,
+      ".yaml": 5,
+      ".cfg": 1,
+      ".conf": 2,
+      ".txt": 2,
+      ".svg": 5,
+      ".sh": 9,
+      ".hbs": 1,
+      ".mjs": 8,
+      ".ttf": 1,
+      ".crt": 3,
+      ".key": 3,
+      ".csr": 2,
+      ".pfx": 1,
+      ".jpg": 2,
+      ".excalidraw": 2
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "SECURITY.md",
+      "docs",
+      "examples",
+      "package-lock.json",
+      "package.json",
+      "packages"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 21,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 2600452,
+    "removed_files_examples": [
+      {
+        "path": "packages/socket.io/client-dist/socket.io.js.map",
+        "bytes": 307898,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/socket.io-client/dist/socket.io.js.map",
+        "bytes": 307898,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/socket.io/client-dist/socket.io.msgpack.min.js.map",
+        "bytes": 205108,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/socket.io-client/dist/socket.io.msgpack.min.js.map",
+        "bytes": 205108,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/socket.io/client-dist/socket.io.min.js.map",
+        "bytes": 194361,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/socket.io-client/dist/socket.io.min.js.map",
+        "bytes": 194361,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/socket.io/client-dist/socket.io.esm.min.js.map",
+        "bytes": 191545,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/socket.io-client/dist/socket.io.esm.min.js.map",
+        "bytes": 191545,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/engine.io-client/dist/engine.io.js.map",
+        "bytes": 190404,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/engine.io-client/dist/engine.io.esm.min.js.map",
+        "bytes": 109042,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "packages/engine.io-client/dist/engine.io.min.js.map",
+        "bytes": 107925,
+        "reason": "blocked_asset_extension:.map"
+      },
+      {
+        "path": "examples/ReactNativeExample/android/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 63721,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "packages/socket.io/client-dist/socket.io.msgpack.min.js",
+        "bytes": 50630,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "packages/socket.io-client/dist/socket.io.msgpack.min.js",
+        "bytes": 50630,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "packages/socket.io/client-dist/socket.io.min.js",
+        "bytes": 47295,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "packages/socket.io-client/dist/socket.io.min.js",
+        "bytes": 47295,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "packages/socket.io/client-dist/socket.io.esm.min.js",
+        "bytes": 40759,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "packages/socket.io-client/dist/socket.io.esm.min.js",
+        "bytes": 40759,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "packages/engine.io-client/dist/engine.io.min.js",
+        "bytes": 27863,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "packages/engine.io-client/dist/engine.io.esm.min.js",
+        "bytes": 23788,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "examples/basic-websocket-client/bundle/socket.io.min.js",
+        "bytes": 2517,
+        "reason": "blocked_asset_extension:.min.js"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 32,
+    "present_count": 7,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "keyboard_mouse_api",
+      "debugging_api",
+      "android_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/angular-todomvc/src/polyfills.ts",
+            "line": 46,
+            "pattern": "mouse",
+            "excerpt": "* (window as any).__zone_symbol__UNPATCHED_EVENTS = ['scroll', 'mousemove']; // disable patch specified eventNames"
+          },
+          {
+            "path": "examples/chat/public/main.js",
+            "line": 187,
+            "pattern": "keyboard",
+            "excerpt": "// Keyboard events"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/engine.io-client/dist/engine.io.js",
+            "line": 993,
+            "pattern": "debugger",
+            "excerpt": "* Create a debugger with the given `namespace`."
+          },
+          {
+            "path": "packages/socket.io/client-dist/socket.io.js",
+            "line": 2490,
+            "pattern": "debugger",
+            "excerpt": "* Create a debugger with the given `namespace`."
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/ReactNativeExample/android/app/build.gradle",
+            "line": 1,
+            "pattern": "android",
+            "excerpt": "apply plugin: \"com.android.application\""
+          },
+          {
+            "path": "examples/ReactNativeExample/android/app/src/main/java/com/reactnativeexample/MainApplication.kt",
+            "line": 3,
+            "pattern": "android",
+            "excerpt": "import android.app.Application"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": false,
+        "evidence": []
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": false,
+        "evidence": []
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "packages/engine.io-client/postcompile.sh",
+            "line": 8,
+            "pattern": "darwin",
+            "excerpt": "if [ \"${OSTYPE:0:6}\" = darwin ]; then"
+          },
+          {
+            "path": "packages/socket.io-client/postcompile.sh",
+            "line": 7,
+            "pattern": "darwin",
+            "excerpt": "if [[ \"$OSTYPE\" == \"darwin\"* ]]; then"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/ReactNativeExample/ios/Podfile",
+            "line": 8,
+            "pattern": "ios",
+            "excerpt": "platform :ios, min_ios_version_supported"
+          },
+          {
+            "path": "examples/ReactNativeExample/ios/ReactNativeExample/AppDelegate.h",
+            "line": 2,
+            "pattern": "UIKit",
+            "excerpt": "#import <UIKit/UIKit.h>"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "examples/ReactNativeExample/android/app/build.gradle",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "apply plugin: \"com.android.application\""
+          },
+          {
+            "path": "examples/ReactNativeExample/android/build.gradle",
+            "line": 16,
+            "pattern": "plugin",
+            "excerpt": "classpath(\"com.facebook.react:react-native-gradle-plugin\")"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "docs/engine.io-protocol/v3-test-suite/test-suite.js",
+            "line": 4,
+            "pattern": "bot",
+            "excerpt": "// make the tests runnable in both the browser and Node.js"
+          },
+          {
+            "path": "docs/engine.io-protocol/v4-test-suite/test-suite.js",
+            "line": 4,
+            "pattern": "bot",
+            "excerpt": "// make the tests runnable in both the browser and Node.js"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 544,
+    "scanned_bytes": 2021700,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 656,
+    "scanned_bytes": 2565863,
+    "scan_truncated": false
+  },
+  "local_content_hash": "72e255cb06c99ef1dc85d5925e88b9526f1891c023858c8b6a552865933cfa42",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

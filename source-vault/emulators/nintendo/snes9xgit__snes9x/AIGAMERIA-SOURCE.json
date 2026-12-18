@@ -1,0 +1,812 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "snes9xgit-snes9x",
+  "title": "Snes9x",
+  "category": "emulators",
+  "subcategory": "nintendo",
+  "kind": "standalone_emulator",
+  "platforms": [
+    "SNES",
+    "Super Famicom"
+  ],
+  "execution_targets": [
+    "Native"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/snes9xgit/snes9x",
+  "repository_owner": "snes9xgit",
+  "repository_name": "snes9x",
+  "repository_full_name": "snes9xgit/snes9x",
+  "original_repository_input": "snes9xgit/snes9x",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "e466fef5b122825090097eb78370638d554fd492",
+  "upstream_commit_url": "https://github.com/snes9xgit/snes9x/commit/e466fef5b122825090097eb78370638d554fd492",
+  "upstream_version": "master@e466fef5b122",
+  "upstream_description": "Snes9x - Portable Super Nintendo Entertainment System (TM) emulator",
+  "upstream_stars": 3422,
+  "upstream_forks": 618,
+  "upstream_pushed_at": "2026-12-13T20:52:20Z",
+  "upstream_size_kb": 20143,
+  "upstream_language": "C++",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:45:35.774Z",
+  "local_directory": "source-vault/emulators/nintendo/snes9xgit__snes9x",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "4 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "external/VulkanMemoryAllocator-Hpp/LICENSE",
+      "external/fmt/LICENSE.rst",
+      "external/imgui/LICENSE.txt",
+      "jma/license.txt"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "4 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Portable Super Nintendo Entertainment System emulator. Upstream submodules are not fetched to keep the snapshot bounded.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 854,
+    "directory_count": 101,
+    "total_bytes": 24901349,
+    "source_file_count": 604,
+    "source_bytes": 16056911,
+    "license_files": [
+      "LICENSE",
+      "external/VulkanMemoryAllocator-Hpp/LICENSE",
+      "external/fmt/LICENSE.rst",
+      "external/imgui/LICENSE.txt",
+      "jma/license.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "gtk/po/README.md"
+    ],
+    "build_files": [
+      "gtk/CMakeLists.txt",
+      "gtk/data/meson.build",
+      "libretro/Makefile",
+      "libretro/libretro-win32.vcxproj",
+      "libretro/msvc/msvc-2010.sln",
+      "libretro/msvc/msvc-2010/msvc-2010.vcxproj",
+      "libretro/msvc/msvc-2017.sln",
+      "libretro/msvc/msvc-2017/msvc-2017.vcxproj",
+      "qt/CMakeLists.txt",
+      "win32/glslang/SPIRV/SPIRV.vcxproj",
+      "win32/glslang/SPIRV/SPVRemapper.vcxproj",
+      "win32/glslang/glslang/OSDependent/Windows/OSDependent.vcxproj",
+      "win32/glslang/glslang/glslang.vcxproj",
+      "win32/glslang/hlsl/HLSL.vcxproj",
+      "win32/libpng/libpng.sln",
+      "win32/libpng/libpng.vcxproj",
+      "win32/snes9xw.sln",
+      "win32/snes9xw.vcxproj",
+      "win32/zlib/zlib.sln",
+      "win32/zlib/zlib.vcxproj"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md",
+      "docs/changes.txt",
+      "docs/control-inputs.txt",
+      "docs/controls.txt",
+      "docs/porting.html",
+      "docs/portsofsnes9x.txt",
+      "docs/snapshots.txt",
+      "external/fmt/LICENSE.rst",
+      "gtk/po/README.md",
+      "macosx/docs/FAQ.rtf"
+    ],
+    "ci_markers": [],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "win32/libpng/src",
+      "win32/zlib/src",
+      "external/SPIRV-Cross",
+      "external/glslang",
+      "external/vulkan-headers",
+      "external/cubeb"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 2,
+      "(no extension)": 13,
+      ".h": 244,
+      ".md": 2,
+      ".cpp": 203,
+      ".hpp": 63,
+      ".c": 20,
+      ".bml": 1,
+      ".txt": 16,
+      ".html": 18,
+      ".rst": 1,
+      ".cc": 1,
+      ".build": 1,
+      ".png": 29,
+      ".desktop": 1,
+      ".svg": 60,
+      ".in": 2,
+      ".po": 11,
+      ".pot": 1,
+      ".sh": 5,
+      ".ui": 11,
+      ".common": 1,
+      ".mk": 2,
+      ".vcxproj": 11,
+      ".filters": 11,
+      ".def": 3,
+      ".t": 1,
+      ".bat": 1,
+      ".sln": 5,
+      ".icns": 8,
+      ".plist": 5,
+      ".m": 20,
+      ".json": 7,
+      ".xib": 13,
+      ".entitlements": 2,
+      ".rtf": 1,
+      ".strings": 2,
+      ".helpindex": 1,
+      ".css": 2,
+      ".aiff": 1,
+      ".mm": 20,
+      ".metal": 1,
+      ".pbxproj": 1,
+      ".xcworkspacedata": 1,
+      ".xcscheme": 1,
+      ".manifest": 1,
+      ".ico": 5,
+      ".qrc": 1,
+      ".rc": 2,
+      ".m4": 1,
+      ".guess": 1,
+      ".sub": 1,
+      ".ac": 1,
+      ".default": 1,
+      ".bmp": 12,
+      ".cur": 1,
+      ".props": 1
+    },
+    "top_level_entries": [
+      ".cirrus.yml",
+      ".gitignore",
+      ".gitmodules",
+      "65c816.h",
+      "LICENSE",
+      "README.md",
+      "appveyor.yml",
+      "apu",
+      "bml.cpp",
+      "bml.h",
+      "bsx.cpp",
+      "bsx.h",
+      "c4.cpp",
+      "c4.h",
+      "c4emu.cpp",
+      "cheats.cpp",
+      "cheats.h",
+      "cheats2.cpp",
+      "clip.cpp",
+      "common",
+      "conffile.cpp",
+      "conffile.h",
+      "controls.cpp",
+      "controls.h",
+      "cpu.cpp",
+      "cpuaddr.h",
+      "cpuexec.cpp",
+      "cpuexec.h",
+      "cpumacro.h",
+      "cpuops.cpp",
+      "cpuops.h",
+      "crosshairs.cpp",
+      "crosshairs.h",
+      "data",
+      "debug.cpp",
+      "debug.h",
+      "display.h",
+      "dma.cpp",
+      "dma.h",
+      "docs",
+      "dsp.cpp",
+      "dsp.h",
+      "dsp1.cpp",
+      "dsp2.cpp",
+      "dsp3.cpp",
+      "dsp4.cpp",
+      "external",
+      "filter",
+      "font.h",
+      "fscompat.cpp",
+      "fscompat.h",
+      "fxdbg.cpp",
+      "fxemu.cpp",
+      "fxemu.h",
+      "fxinst.cpp",
+      "fxinst.h",
+      "getset.h",
+      "gfx.cpp",
+      "gfx.h",
+      "globals.cpp",
+      "gtk",
+      "jma",
+      "language.h",
+      "libretro",
+      "loadzip.cpp",
+      "macosx",
+      "memmap.cpp",
+      "memmap.h",
+      "messages.h",
+      "missing.h",
+      "movie.cpp",
+      "movie.h",
+      "msu1.cpp",
+      "msu1.h",
+      "netplay.cpp",
+      "netplay.h",
+      "obc1.cpp",
+      "obc1.h",
+      "pixform.h",
+      "port.h",
+      "ppu.cpp",
+      "ppu.h",
+      "qt",
+      "sa1.cpp",
+      "sa1.h",
+      "sa1cpu.cpp",
+      "sar.h",
+      "screenshot.cpp",
+      "screenshot.h",
+      "sdd1.cpp",
+      "sdd1.h",
+      "sdd1emu.cpp",
+      "sdd1emu.h",
+      "server.cpp",
+      "seta.cpp",
+      "seta.h",
+      "seta010.cpp",
+      "seta011.cpp",
+      "seta018.cpp",
+      "sha256.cpp",
+      "sha256.h",
+      "snapshot.cpp",
+      "snapshot.h",
+      "snes9x.cpp",
+      "snes9x.h",
+      "spc7110.cpp",
+      "spc7110.h",
+      "spc7110dec.cpp",
+      "spc7110dec.h",
+      "spc7110emu.cpp",
+      "spc7110emu.h",
+      "srtc.cpp",
+      "srtc.h",
+      "srtcemu.cpp",
+      "srtcemu.h",
+      "statemanager.cpp",
+      "statemanager.h",
+      "stream.cpp",
+      "stream.h",
+      "tile.cpp",
+      "tile.h",
+      "tileimpl-h2x1.cpp",
+      "tileimpl-n1x1.cpp",
+      "tileimpl-n2x1.cpp",
+      "tileimpl.h",
+      "unix",
+      "unzip",
+      "var8x10font.h",
+      "win32"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 4,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 547996,
+    "removed_files_examples": [
+      {
+        "path": "macosx/libHIDUtilities_u.a",
+        "bytes": 295144,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "macosx/libz_u.a",
+        "bytes": 244000,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "win32/ddraw/ddraw_x86.lib",
+        "bytes": 4540,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "win32/ddraw/ddraw_x64.lib",
+        "bytes": 4312,
+        "reason": "blocked_asset_extension:.lib"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [
+      "win32/libpng/src",
+      "win32/zlib/src",
+      "external/SPIRV-Cross",
+      "external/glslang",
+      "external/vulkan-headers",
+      "external/cubeb"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "fetch_submodules=false in catalog",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 95,
+    "present_count": 21,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/glad/include/glad/gl.h",
+            "line": 22,
+            "pattern": "video_capture",
+            "excerpt": "*    --merge --api='gl:compatibility=4.6' --extensions='GL_3DFX_multisample,GL_3DFX_tbuffer,GL_3DFX_texture_compression_FXT1,GL_AMD_blend_minmax_factor,GL_AMD_conservative_depth,GL_AMD_debug_output,GL_AMD_depth_clamp_sep"
+          },
+          {
+            "path": "external/glad/include/glad/glx.h",
+            "line": 22,
+            "pattern": "video_capture",
+            "excerpt": "*    --merge --api='glx=1.4' --extensions='GLX_3DFX_multisample,GLX_AMD_gpu_association,GLX_ARB_context_flush_control,GLX_ARB_create_context,GLX_ARB_create_context_no_error,GLX_ARB_create_context_profile,GLX_ARB_create_c"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "controls.cpp",
+            "line": 251,
+            "pattern": "screenshot",
+            "excerpt": "S(Screenshot), \\"
+          },
+          {
+            "path": "external/imgui/imgui.cpp",
+            "line": 13,
+            "pattern": "screenshot",
+            "excerpt": "// - Gallery .................... https://github.com/ocornut/imgui/issues?q=label%3Agallery (please post your screenshots/video there!)"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/glad/include/glad/wgl.h",
+            "line": 22,
+            "pattern": "video_output",
+            "excerpt": "*    --merge --api='wgl=1.0' --extensions='WGL_3DFX_multisample,WGL_3DL_stereo_control,WGL_AMD_gpu_association,WGL_ARB_buffer_region,WGL_ARB_context_flush_control,WGL_ARB_create_context,WGL_ARB_create_context_no_error,WG"
+          },
+          {
+            "path": "external/glad/src/wgl.c",
+            "line": 82,
+            "pattern": "video_output",
+            "excerpt": "int GLAD_WGL_NV_video_output = 0;"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "libretro/libretro.cpp",
+            "line": 855,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
+          },
+          {
+            "path": "libretro/libretro.h",
+            "line": 871,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "* retro_set_controller_port_device()."
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui.cpp",
+            "line": 92,
+            "pattern": "gamepad",
+            "excerpt": "// [SECTION] KEYBOARD/GAMEPAD NAVIGATION"
+          },
+          {
+            "path": "external/imgui/imgui.h",
+            "line": 410,
+            "pattern": "gamepad",
+            "excerpt": "IMGUI_API ImGuiIO&      GetIO();                                    // access the ImGuiIO structure (mouse/keyboard/gamepad inputs, time, various configuration options/flags)"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "controls.cpp",
+            "line": 39,
+            "pattern": "mouse",
+            "excerpt": "#define MOUSE0\t\t\t\t\t8"
+          },
+          {
+            "path": "controls.h",
+            "line": 12,
+            "pattern": "mouse",
+            "excerpt": "#define S9xButtonMouse\t\t\t2"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "gtk/src/gtk_cheat.cpp",
+            "line": 93,
+            "pattern": "cheat_search",
+            "excerpt": "get_object<Gtk::Button>(\"cheat_search_button\")->signal_clicked().connect(sigc::mem_fun(*this, &Snes9xCheats::search_database));"
+          },
+          {
+            "path": "win32/rsrc/resource.h",
+            "line": 29,
+            "pattern": "cheat_search",
+            "excerpt": "#define IDD_CHEAT_SEARCH                129"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/apu.cpp",
+            "line": 331,
+            "pattern": "savestate",
+            "excerpt": "void S9xAPUSaveState(uint8 *block)"
+          },
+          {
+            "path": "apu/apu.h",
+            "line": 29,
+            "pattern": "savestate",
+            "excerpt": "void S9xAPUSaveState (uint8 *);"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/apu.cpp",
+            "line": 335,
+            "pattern": "save_state",
+            "excerpt": "SNES::smp.save_state(&ptr);"
+          },
+          {
+            "path": "apu/apu.h",
+            "line": 14,
+            "pattern": "save_state",
+            "excerpt": "#define SPC_SAVE_STATE_BLOCK_SIZE (1024 * 65)"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cheats2.cpp",
+            "line": 362,
+            "pattern": "replay",
+            "excerpt": "bool S9xProActionReplayToRaw(const std::string &code, uint32 &address, uint8 &byte)"
+          },
+          {
+            "path": "controls.cpp",
+            "line": 21,
+            "pattern": "movie",
+            "excerpt": "#include \"movie.h\""
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/imgui/imgui_demo.cpp",
+            "line": 555,
+            "pattern": "scripting",
+            "excerpt": "\"- Possible usage: facilitate recovery from errors triggered from a scripting language or after specific exceptions handlers.\\n\""
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/bapu/dsp/blargg_config.h",
+            "line": 8,
+            "pattern": "debugger",
+            "excerpt": "#if !defined(DEBUGGER) && !defined(_DEBUG)"
+          },
+          {
+            "path": "apu/bapu/smp/core.cpp",
+            "line": 61,
+            "pattern": "debugger",
+            "excerpt": "#ifdef DEBUGGER"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "controls.cpp",
+            "line": 23,
+            "pattern": "netplay",
+            "excerpt": "#ifdef NETPLAY_SUPPORT"
+          },
+          {
+            "path": "docs/porting.html",
+            "line": 335,
+            "pattern": "multiplayer",
+            "excerpt": "Settings.MultiPlayer5Master = true;<br>"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/fmt/include/fmt/os.h",
+            "line": 33,
+            "pattern": "__wasm__",
+            "excerpt": "!defined(__wasm__)"
+          },
+          {
+            "path": "external/glad/include/EGL/eglplatform.h",
+            "line": 67,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#elif defined(__EMSCRIPTEN__)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/VulkanMemoryAllocator-Hpp/include/vk_mem_alloc.h",
+            "line": 149,
+            "pattern": "android",
+            "excerpt": "#if defined(__ANDROID__) && defined(VK_NO_PROTOTYPES) && VMA_STATIC_VULKAN_FUNCTIONS"
+          },
+          {
+            "path": "external/fmt/include/fmt/std.h",
+            "line": 56,
+            "pattern": "android",
+            "excerpt": "// Android NDK with gabi++ library on some architectures does not implement"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/bapu/dsp/blargg_common.h",
+            "line": 89,
+            "pattern": "MSVC",
+            "excerpt": "// MSVC6 (_MSC_VER < 1300) fails for use of __LINE__ when /Zl is specified"
+          },
+          {
+            "path": "common/audio/s9x_sound_driver_portaudio.cpp",
+            "line": 146,
+            "pattern": "_WIN32",
+            "excerpt": "#ifdef _WIN32"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/bapu/smp/core/oppseudo_pc.cpp",
+            "line": 342,
+            "pattern": "X11",
+            "excerpt": "case 0x11: {"
+          },
+          {
+            "path": "apu/bapu/smp/debugger/disassembler.cpp",
+            "line": 46,
+            "pattern": "X11",
+            "excerpt": "case 0x11: sprintf(t, \"tcall 1\");                                    break;"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/VulkanMemoryAllocator-Hpp/include/vk_mem_alloc.h",
+            "line": 3030,
+            "pattern": "__APPLE__",
+            "excerpt": "#elif defined(__APPLE__) || defined(__ANDROID__) || (defined(__linux__) && defined(__GLIBCXX__) && !defined(_GLIBCXX_HAVE_ALIGNED_ALLOC))"
+          },
+          {
+            "path": "external/fmt/include/fmt/base.h",
+            "line": 1666,
+            "pattern": "macOS",
+            "excerpt": "FMT_VISIBILITY(\"hidden\")  // Suppress an ld warning on macOS (#3769)."
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "bml.cpp",
+            "line": 2,
+            "pattern": "ios",
+            "excerpt": "#include <iostream>"
+          },
+          {
+            "path": "bsx.cpp",
+            "line": 19,
+            "pattern": "ios",
+            "excerpt": "#define BIOS_SIZE\t0x100000"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "external/glad/src/egl.c",
+            "line": 1085,
+            "pattern": "LoadLibrary",
+            "excerpt": "handle = (void*) LoadLibraryA(lib_names[i]);"
+          },
+          {
+            "path": "external/glad/src/glx.c",
+            "line": 703,
+            "pattern": "LoadLibrary",
+            "excerpt": "handle = (void*) LoadLibraryA(lib_names[i]);"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "apu/bapu/dsp/SPC_DSP.cpp",
+            "line": 1046,
+            "pattern": "bot",
+            "excerpt": "// (save sample for next clock so we can output both together)"
+          },
+          {
+            "path": "apu/resampler.h",
+            "line": 170,
+            "pattern": "bot",
+            "excerpt": "assert((num_samples & 1) == 0); // resampler always processes both stereo samples"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 604,
+    "scanned_bytes": 9743095,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 632,
+    "scanned_bytes": 9320856,
+    "scan_truncated": false
+  },
+  "local_content_hash": "848f235f99f4b7232aa1c4a9177d58d503add27787ba2c5510d140bd5cbf2385",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

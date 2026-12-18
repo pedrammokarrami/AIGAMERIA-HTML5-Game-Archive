@@ -1,0 +1,87 @@
+--- a/net/minecraft/client/multiplayer/ClientPacketListener.java
++++ b/net/minecraft/client/multiplayer/ClientPacketListener.java
+@@ -477,6 +_,7 @@
+         this.debugSubscriber.clear();
+         this.minecraft.levelExtractor.debugRenderer.refreshRendererList();
+         this.minecraft.player.resetPos();
++        net.minecraftforge.client.event.ForgeEventFactoryClient.firePlayerLogin(this.minecraft.gameMode, this.minecraft.player, this.minecraft.getConnection().connection);
+         this.minecraft.player.setId(packet.playerId());
+         this.level.addEntity(this.minecraft.player);
+         this.minecraft.player.input = new KeyboardInput(this.minecraft.options);
+@@ -1282,6 +_,8 @@
+             newPlayer.getAttributes().assignBaseValues(oldPlayer.getAttributes());
+         }
+ 
++        newPlayer.updateSyncFields(oldPlayer); // Forge: fix MC-10657
++        net.minecraftforge.client.event.ForgeEventFactoryClient.firePlayerRespawn(this.minecraft.gameMode, oldPlayer, newPlayer, newPlayer.connection.connection);
+         this.level.addEntity(newPlayer);
+         newPlayer.input = new KeyboardInput(this.minecraft.options);
+         this.minecraft.gameMode.adjustPlayer(newPlayer);
+@@ -1440,7 +_,7 @@
+             ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(blockEntity.problemPath(), LOGGER);
+ 
+             try {
+-                blockEntity.loadWithComponents(TagValueInput.create(reporter, this.registryAccess, packet.getTag()));
++                blockEntity.onDataPacket(connection, TagValueInput.create(reporter, this.registryAccess, packet.getTag()), this.registryAccess);
+             } catch (Throwable t$) {
+                 try {
+                     reporter.close();
+@@ -1646,6 +_,14 @@
+     }
+ 
+     @Override
++    public void handleCommands(final net.minecraft.network.protocol.game.ClientboundCommandsPacket packet) {
++        super.handleCommands(packet);
++        // FORGE: merge client commands into the suggestions box
++        var merged = net.minecraftforge.client.ClientCommandHandler.mergeServerCommands(this.commandSuggestions.dispatcher, () -> this.enabledFeatures);
++        this.commandSuggestions = new net.minecraft.commands.SuggestionBox(merged);
++    }
++
++    @Override
+     public void handleStopSoundEvent(final ClientboundStopSoundPacket packet) {
+         PacketUtils.ensureRunningOnSameThread(packet, this, this.minecraft.packetProcessor());
+         this.minecraft.getSoundManager().stop(packet.getName(), packet.getSource());
+@@ -1743,6 +_,7 @@
+         if (this.minecraft.gui.screen() instanceof RecipeUpdateListener updateListener) {
+             updateListener.recipesUpdated();
+         }
++        net.minecraftforge.client.event.ForgeEventFactoryClient.onRecipesUpdated(recipeBook);
+     }
+ 
+     @Override
+@@ -1785,6 +_,8 @@
+ 
+         List<ItemStack> searchItems = List.copyOf(CreativeModeTabs.searchTab().getDisplayItems());
+         this.searchTrees.updateCreativeTags(searchItems);
++
++        net.minecraftforge.event.ForgeEventFactory.onTagsUpdated(this.registryAccess, true, this.connection.isMemoryConnection());
+     }
+ 
+     @Override
+@@ -2610,7 +_,9 @@
+         }
+     }
+ 
+-    public void sendChat(final String content) {
++    public void sendChat(String content) {
++        content = net.minecraftforge.client.ForgeHooksClient.onClientSendMessage(content);
++        if (content.isEmpty()) return;
+         Instant timeStamp = Instant.now();
+         long salt = SigningCryptoUtils.SaltSupplier.getLong();
+         LastSeenMessagesTracker.Update lastSeenUpdate = this.lastSeenMessages.generateAndApplyUpdate();
+@@ -2619,6 +_,7 @@
+     }
+ 
+     public void sendCommand(final String command) {
++        if (net.minecraftforge.client.ClientCommandHandler.runCommand(command)) return;
+         SignableCommand<?> signableCommand = this.commandSuggestions.parse(command, this.suggestionsProvider).signables();
+         if (signableCommand.arguments().isEmpty()) {
+             this.send(new ServerboundChatCommandPacket(command));
+@@ -2635,6 +_,7 @@
+     }
+ 
+     public void sendUnattendedCommand(final String command, final @Nullable Screen screenAfterCommand) {
++        if (net.minecraftforge.client.ClientCommandHandler.runCommand(command)) return;
+         switch (this.commandSuggestions.verifyCommand(command, this.suggestionsProvider, this.restrictedSuggestionsProvider)) {
+             case NO_ISSUES:
+                 this.send(new ServerboundChatCommandPacket(command));

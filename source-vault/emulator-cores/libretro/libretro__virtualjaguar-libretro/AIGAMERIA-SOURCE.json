@@ -26,17 +26,17 @@
   "upstream_version": "master@128e158ea460",
   "upstream_description": "Atari Jaguar and Jaguar CD emulator for libretro/RetroArch — the actively maintained continuation of Virtual Jaguar. Embedded BIOS, save states, netplay link cable, RetroAchievements.",
   "upstream_stars": 64,
-  "upstream_forks": 62,
-  "upstream_pushed_at": "2026-12-17T14:49:35Z",
-  "upstream_size_kb": 42590,
+  "upstream_forks": 63,
+  "upstream_pushed_at": "2026-12-18T00:37:32Z",
+  "upstream_size_kb": 43106,
   "upstream_language": "C",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:20.481Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:47:28.702Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__virtualjaguar-libretro",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
-    "23 files and 0 generated directories were excluded by policy."
+    "7 files and 0 generated directories were excluded by policy."
   ],
   "build_status": "NOT_PROBED",
   "build_probe_configured": false,
@@ -66,7 +66,7 @@
     "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
   },
   "known_limitations": [
-    "23 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "7 non-source/asset files were excluded by the AIGAMERIA asset policy.",
     "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
     "3 medium-confidence download-pipe-shell patterns were found by the heuristic scanner; review before executing upstream scripts.",
     "Upstream or catalog notes mention user-supplied game/system files; none are included."
@@ -74,16 +74,16 @@
   "catalog_notes": "Atari Jaguar and Jaguar CD libretro core. Upstream may embed or require BIOS; BIOS files are never imported.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
-    "file_count": 2048,
+    "file_count": 2064,
     "directory_count": 176,
-    "total_bytes": 59625509,
-    "source_file_count": 1414,
-    "source_bytes": 26520059,
+    "total_bytes": 59929789,
+    "source_file_count": 1428,
+    "source_bytes": 26807725,
     "license_files": [
       "LICENSE",
       "app/third_party/musashi/LICENSE",
@@ -158,14 +158,14 @@
     "declared_submodules": [],
     "lfs_pointer_files": [],
     "extension_histogram": {
-      ".md": 183,
+      ".md": 185,
       "(no extension)": 29,
       ".toml": 1,
       ".yml": 55,
       ".sh": 97,
       ".json": 23,
       ".cjs": 7,
-      ".py": 82,
+      ".py": 83,
       ".rb": 1,
       ".common": 1,
       ".swift": 2,
@@ -182,9 +182,9 @@
       ".in": 11,
       ".plist": 2,
       ".xcprivacy": 1,
-      ".cpp": 304,
+      ".cpp": 308,
       ".ps1": 10,
-      ".h": 346,
+      ".h": 347,
       ".iss": 1,
       ".manifest": 2,
       ".slang": 4,
@@ -195,9 +195,9 @@
       ".cht": 32,
       ".cof": 3,
       ".abs": 1,
-      ".s": 168,
+      ".s": 169,
       ".supp": 1,
-      ".c": 323,
+      ".c": 330,
       ".asm": 3,
       ".t": 3,
       ".info": 1,
@@ -274,15 +274,10 @@
     ]
   },
   "exclusions": {
-    "removed_files_count": 23,
+    "removed_files_count": 7,
     "removed_generated_dirs_count": 0,
-    "removed_bytes": 552224,
+    "removed_bytes": 247944,
     "removed_files_examples": [
-      {
-        "path": "test/test_hle_bios.c",
-        "bytes": 125963,
-        "reason": "bios_or_firmware_name"
-      },
       {
         "path": "test/roms/synth_jagcd_vpregap.chd",
         "bytes": 117504,
@@ -304,83 +299,8 @@
         "reason": "blocked_asset_extension:.chd"
       },
       {
-        "path": "test/test_cd_bios_boot.c",
-        "bytes": 22442,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "test/test_bios_config.c",
-        "bytes": 20178,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "test/test_cart_bios_loader.c",
-        "bytes": 17157,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "app/tests/bios_test.cpp",
-        "bytes": 16784,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "test/tools/test_bios_diff.c",
-        "bytes": 13885,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "test/test_cart_needs_bios.c",
-        "bytes": 12747,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "src/cd/jagcd_bios.c",
-        "bytes": 12654,
-        "reason": "bios_or_firmware_name"
-      },
-      {
         "path": "site/assets/app_library_bios.png",
         "bytes": 11433,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "test/tools/bios_disasm.py",
-        "bytes": 11055,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "app/src/bios_ui.cpp",
-        "bytes": 10285,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "app/src/bios.cpp",
-        "bytes": 10009,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "docs/fmv-bios-verify-notes.md",
-        "bytes": 8688,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "docs/bios.md",
-        "bytes": 7926,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "app/tests/bios_e2e.cpp",
-        "bytes": 7528,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "app/src/bios.h",
-        "bytes": 5449,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "test/acid/tests/blitter/lfu_nand.s",
-        "bytes": 1530,
         "reason": "bios_or_firmware_name"
       },
       {
@@ -452,12 +372,6 @@
             "line": 91,
             "pattern": "glReadPixels",
             "excerpt": "load(texParameteri, \"glTexParameteri\") && load(readPixels, \"glReadPixels\") &&"
-          },
-          {
-            "path": "app/src/record/shader_capture.h",
-            "line": 11,
-            "pattern": "glReadPixels",
-            "excerpt": "// row 0, which is what glReadPixels returns first from a framebuffer holding the blit.  So the rows come out top-first"
           }
         ]
       },
@@ -476,12 +390,6 @@
             "line": 251,
             "pattern": "screenshot",
             "excerpt": "// (--ra-mock also works with a window, for screenshots of the UI.)"
-          },
-          {
-            "path": "app/src/app.cpp",
-            "line": 466,
-            "pattern": "screenshot",
-            "excerpt": "if (!lowDpi_) wflags |= SDL_WINDOW_HIGH_PIXEL_DENSITY;   // --low-dpi: a 1x framebuffer, for screenshots of a standard display"
           }
         ]
       },
@@ -500,12 +408,6 @@
             "line": 4,
             "pattern": "ffmpeg",
             "excerpt": "#   record_mkv_ffmpeg  a stream written by MkvStream demuxes in a real ffmpeg to the exact pixels and PCM (skips, 77, without ffmpeg)"
-          },
-          {
-            "path": "app/cmake/record_flag_messages.cmake",
-            "line": 14,
-            "pattern": "ffmpeg",
-            "excerpt": "# --record FILE against the preset's container (ffmpeg backend; the null backend writes nothing and takes any name)."
           }
         ]
       },
@@ -524,12 +426,6 @@
             "line": 10,
             "pattern": "SDL_PushEvent",
             "excerpt": "bool SDL_PushEvent(SDL_Event*) { return true; }"
-          },
-          {
-            "path": "app/src/app.cpp",
-            "line": 93,
-            "pattern": "SDL_PushEvent",
-            "excerpt": "SDL_PushEvent(&ev);"
           }
         ]
       },
@@ -548,12 +444,6 @@
             "line": 323,
             "pattern": "gamepad",
             "excerpt": "#   controls_overlay_keyboard   the setting on (ui.controls.autoshow=1), no gamepad on Player 1"
-          },
-          {
-            "path": "app/cmake/VJTvTests.cmake",
-            "line": 20,
-            "pattern": "gamepad",
-            "excerpt": "target_link_libraries(vj_tv_settings_model_test PRIVATE ${VJ_SDL3_TARGET})   # tv_host.h's SDL_gamepad.h enums"
           }
         ]
       },
@@ -572,12 +462,6 @@
             "line": 29,
             "pattern": "keyboard",
             "excerpt": "#                   host-input -> core-input translation, the Pro Controller keyboard layout,"
-          },
-          {
-            "path": "app/cmake/VJTvTests.cmake",
-            "line": 117,
-            "pattern": "keyboard",
-            "excerpt": "# the text actually drawn, a menu that leaves the pointer and the keyboard to the app (no window while closed, no"
           }
         ]
       },
@@ -596,12 +480,6 @@
             "line": 85,
             "pattern": "read_memory",
             "excerpt": "// read_memory calls answered from the memory map instead of RAM because they ran off the emulation thread."
-          },
-          {
-            "path": "src/core/jaguar.c",
-            "line": 559,
-            "pattern": "read_memory",
-            "excerpt": "unsigned int m68k_read_memory_8(unsigned int address)"
           }
         ]
       },
@@ -620,12 +498,6 @@
             "line": 61,
             "pattern": "savestate",
             "excerpt": "# the only floating point is a SAVESTATED I2S resampler and event"
-          },
-          {
-            "path": "app/src/achievements.cpp",
-            "line": 1118,
-            "pattern": "savestate",
-            "excerpt": "if (!app_->saveState(0)) fail(\"saving a state must still work in hardcore\");"
           }
         ]
       },
@@ -644,12 +516,6 @@
             "line": 61,
             "pattern": "savestate",
             "excerpt": "# the only floating point is a SAVESTATED I2S resampler and event"
-          },
-          {
-            "path": "app/src/achievements.cpp",
-            "line": 1118,
-            "pattern": "savestate",
-            "excerpt": "if (!app_->saveState(0)) fail(\"saving a state must still work in hardcore\");"
           }
         ]
       },
@@ -668,12 +534,6 @@
             "line": 6,
             "pattern": "replay",
             "excerpt": "#                            code replayed through the core's real parser), library"
-          },
-          {
-            "path": "app/cmake/VJDebugTests.cmake",
-            "line": 139,
-            "pattern": "replay",
-            "excerpt": "#                        the way a result becomes a cheat -- the code replayed through the core's own"
           }
         ]
       },
@@ -692,12 +552,6 @@
             "line": 1145,
             "pattern": "scripting",
             "excerpt": "* menu) instead of scripting the whole way in with --press. */"
-          },
-          {
-            "path": "test/harness/harness.h",
-            "line": 48,
-            "pattern": "scripting",
-            "excerpt": "*                      to start deep inside a title without scripting"
           }
         ]
       },
@@ -716,12 +570,6 @@
             "line": 65,
             "pattern": "gdbstub",
             "excerpt": "\"src/debug/gdbstub.c\","
-          },
-          {
-            "path": "app/CMakeLists.txt",
-            "line": 747,
-            "pattern": "debugger",
-            "excerpt": "# CPU debugger (debug tools WP4): vendored Musashi disassembler + cpu_view / cpu_ui + their tests."
           }
         ]
       },
@@ -740,12 +588,6 @@
             "line": 429,
             "pattern": "netplay",
             "excerpt": "src/netplay.cpp"
-          },
-          {
-            "path": "app/cmake/VJEmuThreadTests.cmake",
-            "line": 32,
-            "pattern": "netplay",
-            "excerpt": "#                         the controls overlay and cheat tests with --emu-thread on, each on its own data dir; netplay_pair_shared_threaded"
           }
         ]
       },
@@ -764,12 +606,6 @@
             "line": 47,
             "pattern": "EMSCRIPTEN",
             "excerpt": "# Vita, Switch, 3DS, PSP and emscripten stay at -O2 deliberately: different"
-          },
-          {
-            "path": "libretro-common/include/retro_miscellaneous.h",
-            "line": 132,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "#if defined(_XBOX1) || defined(_3DS) || defined(PSP) || defined(PS2) || defined(GEKKO)|| defined(WIIU) || defined(__PSL1GHT__) || defined(__PS3__) || defined(HAVE_EMSCRIPTEN)"
           }
         ]
       },
@@ -788,12 +624,6 @@
             "line": 15,
             "pattern": "android",
             "excerpt": "%w[artifact os cc cxx make_extra emscripten android android_abi android_simd make_platform].each do |key|"
-          },
-          {
-            "path": "Makefile",
-            "line": 1077,
-            "pattern": "android",
-            "excerpt": "# Android is unaffected either way: ndk-build uses jni/Android.mk,"
           }
         ]
       },
@@ -812,12 +642,6 @@
             "line": 45,
             "pattern": "MSVC",
             "excerpt": "* C89/GNU89 is STRICT. The libretro buildbot compiles with MSVC on Windows, so \\"
-          },
-          {
-            "path": ".github/scripts/release-cores.cjs",
-            "line": 1,
-            "pattern": "MSVC",
-            "excerpt": "// Compile-only C/C++ rows share production artifacts; native/Clang/MSVC/sanitizer/test-ABI builds stay independent."
           }
         ]
       },
@@ -836,12 +660,6 @@
             "line": 28,
             "pattern": "linux",
             "excerpt": "for (const name of ['Linux x86_64 (GCC)', 'Linux x86_64 (Clang)', 'Linux aarch64', 'Linux i686',"
-          },
-          {
-            "path": ".github/scripts/tests/temp-linux-routing.test.cjs",
-            "line": 10,
-            "pattern": "linux",
-            "excerpt": "const mapping = JSON.stringify({ refs: [ref], 'ubuntu-latest': 'vj-linux-x64' });"
           }
         ]
       },
@@ -860,12 +678,6 @@
             "line": 148,
             "pattern": "macOS",
             "excerpt": "'MIN_MACOS', 'SMOKE_HASH', 'SMOKE_ROM', 'ARCH', 'PRESET_SET', 'REFRESH_GOLDENS', 'CONTENT_ROM', 'SHOT_FRAME',"
-          },
-          {
-            "path": ".github/scripts/release-packages.cjs",
-            "line": 4,
-            "pattern": "macOS",
-            "excerpt": "'app-package-macos-universal', 'app-package-windows-x64', 'app-package-windows-arm64',"
           }
         ]
       },
@@ -884,12 +696,6 @@
             "line": 392,
             "pattern": "Xcode",
             "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
-          },
-          {
-            "path": "Package.swift",
-            "line": 30,
-            "pattern": "ios",
-            "excerpt": "\"src/bios/budboot/budboot.c\","
           }
         ]
       },
@@ -908,12 +714,6 @@
             "line": 108,
             "pattern": "dlopen",
             "excerpt": "# Use Apple's HID/GameController frameworks; no Homebrew runtime dlopen."
-          },
-          {
-            "path": "app/cmake/VJShaders.cmake",
-            "line": 5,
-            "pattern": "LoadLibrary",
-            "excerpt": "# found (dlopen / LoadLibrary) when the app runs.  If the headers cannot be"
           }
         ]
       },
@@ -932,12 +732,6 @@
             "line": 62,
             "pattern": "headless",
             "excerpt": "option(VJ_APP_BUILD_TESTS \"Build the headless smoke tests (CTest)\" ON)"
-          },
-          {
-            "path": "app/cmake/VJAchTests.cmake",
-            "line": 1,
-            "pattern": "headless",
-            "excerpt": "# RetroAchievements headless tests (#836).  No network, no account, no private"
           }
         ]
       },
@@ -956,20 +750,14 @@
             "line": 37,
             "pattern": "bot",
             "excerpt": "test('all ten production jobs and BOTH raw and distributable artifact groups are required', () => {"
-          },
-          {
-            "path": ".github/scripts/tests/release-packages.test.cjs",
-            "line": 119,
-            "pattern": "bot",
-            "excerpt": "test('workflow keeps native tests, has both exclusive package paths and points comments at the canonical run', () => {"
           }
         ]
       }
     },
     "verification_method": "source_keyword_scan",
     "runtime_verified": false,
-    "scanned_files": 1414,
-    "scanned_bytes": 18654568,
+    "scanned_files": 1428,
+    "scanned_bytes": 18942234,
     "scan_truncated": false,
     "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
   },
@@ -1002,11 +790,14 @@
         "excerpt": "<pre><code>curl -fsSL {{RAW_URL}}/tools/install.sh | sh</code></pre>"
       }
     ],
-    "scanned_files": 1573,
-    "scanned_bytes": 18913935,
+    "scanned_files": 1587,
+    "scanned_bytes": 19198518,
     "scan_truncated": false
   },
-  "local_content_hash": "b8094f6720d4ad6e0b1d2ee9aebc804b87df468d22b76cb534ff8aa13e33d521",
+  "local_content_hash": "0a6e3abf2e91257c69b9a9962dbd1ff2c38369e7980d7e6d0ceac27696816a0f",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

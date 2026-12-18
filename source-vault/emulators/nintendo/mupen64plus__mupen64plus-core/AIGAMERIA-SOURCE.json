@@ -25,13 +25,13 @@
   "upstream_version": "master@eb403312affb",
   "upstream_description": "Core module of the Mupen64Plus project",
   "upstream_stars": 1584,
-  "upstream_forks": 293,
+  "upstream_forks": 292,
   "upstream_pushed_at": "2026-12-07T10:05:21Z",
   "upstream_size_kb": 14936,
   "upstream_language": "C",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:36:20.995Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:47:52.628Z",
   "local_directory": "source-vault/emulators/nintendo/mupen64plus__mupen64plus-core",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -58,8 +58,8 @@
   "catalog_notes": "Core library for the Mupen64Plus Nintendo 64 emulator.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -212,12 +212,6 @@
             "line": 2,
             "pattern": "video_capture",
             "excerpt": "*   Mupen64plus - video_capture_backend.c                                 *"
-          },
-          {
-            "path": "src/backends/api/video_capture_backend.h",
-            "line": 2,
-            "pattern": "video_capture",
-            "excerpt": "*   Mupen64plus - video_capture_backend.h                                 *"
           }
         ]
       },
@@ -236,12 +230,6 @@
             "line": 47,
             "pattern": "screenshot",
             "excerpt": "#include \"main/screenshot.h\""
-          },
-          {
-            "path": "src/api/m64p_config.h",
-            "line": 227,
-            "pattern": "screenshot",
-            "excerpt": "* files such as screenshots, saved game states, or hi-res textures."
           }
         ]
       },
@@ -288,12 +276,6 @@
             "line": 265,
             "pattern": "SDL_KEYDOWN",
             "excerpt": "typedef void (*ptr_SDL_KeyDown)(int keymod, int keysym);"
-          },
-          {
-            "path": "src/api/m64p_types.h",
-            "line": 158,
-            "pattern": "SDL_KEYDOWN",
-            "excerpt": "M64CMD_SEND_SDL_KEYDOWN,"
           }
         ]
       },
@@ -312,12 +294,6 @@
             "line": 88,
             "pattern": "read_memory",
             "excerpt": "// bytes to disassemble ('read_memory_func' member of 'disassemble_info')."
-          },
-          {
-            "path": "src/debugger/dbg_memory.h",
-            "line": 41,
-            "pattern": "read_memory",
-            "excerpt": "uint64_t read_memory_64(struct device* dev, uint32_t addr);"
           }
         ]
       },
@@ -336,12 +312,6 @@
             "line": 43,
             "pattern": "savestate",
             "excerpt": "#include \"main/savestates.h\""
-          },
-          {
-            "path": "src/api/m64p_types.h",
-            "line": 132,
-            "pattern": "savestate",
-            "excerpt": "M64CORE_SAVESTATE_SLOT,"
           }
         ]
       },
@@ -360,12 +330,6 @@
             "line": 43,
             "pattern": "savestate",
             "excerpt": "#include \"main/savestates.h\""
-          },
-          {
-            "path": "src/api/m64p_types.h",
-            "line": 132,
-            "pattern": "savestate",
-            "excerpt": "M64CORE_SAVESTATE_SLOT,"
           }
         ]
       },
@@ -394,12 +358,6 @@
             "line": 53,
             "pattern": "debugger",
             "excerpt": "*Capabilities |= M64CAPS_DEBUGGER;"
-          },
-          {
-            "path": "src/api/debugger.c",
-            "line": 2,
-            "pattern": "debugger",
-            "excerpt": "*   Mupen64plus-core - api/debugger.c                                     *"
           }
         ]
       },
@@ -416,12 +374,6 @@
           {
             "path": "src/api/config.c",
             "line": 38,
-            "pattern": "netplay",
-            "excerpt": "#include \"main/netplay.h\""
-          },
-          {
-            "path": "src/api/frontend.c",
-            "line": 48,
             "pattern": "netplay",
             "excerpt": "#include \"main/netplay.h\""
           }
@@ -459,12 +411,6 @@
             "line": 10,
             "pattern": "WIN32",
             "excerpt": "if /i \"%%P\" == \"x86\" set ARCH_ARG=x86& set ARCH=Win32"
-          },
-          {
-            "path": ".github/workflows/scripts/ci_nightly_artifacts.sh",
-            "line": 12,
-            "pattern": "MSVC",
-            "excerpt": "*msvc* | *msys2* )"
           }
         ]
       },
@@ -483,12 +429,6 @@
             "line": 7,
             "pattern": "linux",
             "excerpt": "export BUILD_DEPS_I386=\"crossbuild-essential-i386 g++${C_GCC_SUFFIX}-i686-linux-gnu gcc${C_GCC_SUFFIX}-i686-linux-gnu\""
-          },
-          {
-            "path": "projects/unix/Makefile",
-            "line": 272,
-            "pattern": "pthread",
-            "excerpt": "LDLIBS += -lpthread"
           }
         ]
       },
@@ -505,12 +445,6 @@
           {
             "path": "src/device/r4300/new_dynarec/arm64/assem_arm64.c",
             "line": 264,
-            "pattern": "__APPLE__",
-            "excerpt": "#if defined(__APPLE__)"
-          },
-          {
-            "path": "src/device/r4300/new_dynarec/arm64/assem_arm64.h",
-            "line": 8,
             "pattern": "__APPLE__",
             "excerpt": "#if defined(__APPLE__)"
           }
@@ -531,12 +465,6 @@
             "line": 624,
             "pattern": "ios",
             "excerpt": "0x0000u, /* SDL_SCANCODE_AUDIOSTOP -> SDLK_UNKNOWN */"
-          },
-          {
-            "path": "subprojects/oglft/OGLFT.cpp",
-            "line": 25,
-            "pattern": "ios",
-            "excerpt": "#include <iostream>"
           }
         ]
       },
@@ -555,12 +483,6 @@
             "line": 399,
             "pattern": "plugin",
             "excerpt": "# OSD uses non-ES code and breaks attribs of video plugins"
-          },
-          {
-            "path": "src/api/common.c",
-            "line": 34,
-            "pattern": "plugin",
-            "excerpt": "EXPORT m64p_error CALL PluginGetVersion(m64p_plugin_type *PluginType, int *PluginVersion, int *APIVersion, const char **PluginNamePtr, int *Capabilities)"
           }
         ]
       },
@@ -584,12 +506,6 @@
             "line": 550,
             "pattern": "bot",
             "excerpt": "/* both commands do the exact same thing */"
-          },
-          {
-            "path": "src/device/r4300/new_dynarec/arm/assem_arm.c",
-            "line": 485,
-            "pattern": "bot",
-            "excerpt": "// Evict both parts of a 64-bit register"
           }
         ]
       }
@@ -613,6 +529,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "e95510e0a7da39894ac22bbaaa92df77bd33fc7c842de75dc85bd2cff52d9377",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

@@ -1,0 +1,2348 @@
+--- src/TerrariaNetCore/Terraria/Projectile.cs
++++ src/tModLoader/Terraria/Projectile.cs
+@@ -22,16 +_,18 @@
+ using Terraria.Graphics.Shaders;
+ using Terraria.ID;
+ using Terraria.Localization;
++using Terraria.ModLoader;
+ using Terraria.ObjectData;
+ using Terraria.Physics;
+ using Terraria.Testing;
+ using Terraria.Testing.Cloning;
+ using Terraria.Utilities;
+ using Terraria.WorldBuilding;
++using LegacySoundStyle = Terraria.Audio.SoundStyle;
+ 
+ namespace Terraria;
+ 
+-public class Projectile : Entity
++public partial class Projectile : Entity
+ {
+ 	public struct GemStaffFeatures
+ 	{
+@@ -233,99 +_,427 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// If true, the Projectile actually exists within the game world. Within <see cref="Main.projectile"/>, if active is false, the projectile is junk data. Always check active if iterating over <see cref="Main.projectile"/>. Another option for iterating is to use <see cref="Main.ActiveProjectiles"/> instead for simpler code.
++	/// </summary>
+ 	public bool active;
++	/// <summary>
++	/// Maps <see cref="Projectile.type"/> and NPC index (index within <see cref="Main.npc"/>) to the game update tick when immunity will be lost. Used only for projectiles using <see cref="usesIDStaticNPCImmunity"/>.
++	/// </summary>
+ 	public static uint[,] perIDStaticNPCImmunity = new uint[ProjectileID.Count, InitData.MaxNPCs];
+ 	private static int[] slotGenerations = new int[1001];
+ 	private static int[,] keyToIndex = new int[256, 1001];
+ 	public const int SentryLifeTime = 36000;
+ 	public const int ArrowLifeTime = 1200;
+ 	public float ownerHitCheckDistance = 1000f;
++	/// <summary>
++	/// Indicates that this is an arrow projectile. Used to apply the Phantasm and Magic Quiver effects.
++	/// </summary>
+ 	public bool arrow;
+ 	public int numHits;
+ 	public bool bobber;
++
++	/// <summary>
++	/// Indicates that this projectile will be synced to a joining player (by default, any projectiles active before the player joins (besides projectiles with type in <see cref="Main.projPet"/>) are not synced over). Example: glowsticks
++	/// <br/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool netImportant;
++
++	/// <summary>
++	/// Set to true if you don't want this projectile to have a chance to recover the ammo item that shot this, provided that the projectile is programmed to drop the item. For example, if you shoot the <see cref="ProjectileID.PaperAirplaneA"/> projectile, it will always drop the <see cref="ItemID.PaperAirplaneA"/> item. If your weapon shoots multiple recoverable projectiles for 1 ammo, you might want to consider setting this field to prevent infinite ammo exploits. Make sure to set this for any situation where a potentially recoverable ammo is spawned by something other than the player, such as traps and Town NPC.
++	/// <para/> To implement recoverable ammo item drops, in <see cref="ModProjectile.OnKill(int)"/> check this, <see cref="owner"/>, and optionally a random chance to decide if the item should drop: <c>if (Projectile.owner == Main.myPlayer &amp;&amp; !Projectile.noDropItem)</c> See <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExamplePaperAirplaneProjectile.cs#L142">ExamplePaperAirplaneProjectile</see> for an example of this logic.
++	/// <para/> Set directly on the projectile instance returned from <see cref="Projectile.NewProjectile(IEntitySource, float, float, float, float, int, int, float, int, float, float, float, NewProjectileModifier)"/>, not in <see cref="ModProjectile.SetDefaults"/>. This ensures that the weapon or source spawning the projectile decides if the ammo item will spawn, which is more compatible.
++	/// <para/> Set automatically when shot from a weapon that counts as <see cref="DamageClass.Throwing"/> and <see cref="Player.AnyThrownCostReduction"/> is <see langword="true"/>.
++	/// <para/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool noDropItem;
+ 	public static int maxAI = 3;
+ 	public bool counterweight;
++
++	/// <summary>
++	/// Scales how large the projectile will be drawn. Will also affect the hitbox (<see cref="Entity.width"/>, <see cref="Entity.height"/>) if assigned in SetDefaults. If changed elsewhere it will not affect the hitbox, so that will have to be adjusted manually via code in that situation if needed. <para/>
++	/// Due to legacy code, scale does not affect the draw origin correctly, resulting in the projectile not rotating around the hitbox center correctly nor being drawn correctly centered on the hitbox. For small changes (0.8f to 1.2f) the effect is unnoticeable, but it is advised to avoid large values unless the projectile is manually drawn with the correct approach via <see cref="ModProjectile.PreDraw(Player, ref Color)"/>.<para/>
++	/// <br/> Defaults to 1f.
++	/// </summary>
+ 	public float scale = 1f;
++
++	/// <summary>
++	/// Rotation of the projectile. Radians not Degrees. Use <see cref="MathHelper"/> if you want to convert degrees to radians. 0 is facing right, <see cref="MathHelper.PiOver2"/> is facing down, and so on. Note that hitboxes do not rotate.
++	/// <br/> The <see href="https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#rotation">Basic Projectile Guide</see> teaches more about projectile rotation.
++	/// <br/> Defaults to 0f.
++	/// </summary>
+ 	public float rotation;
++
++	/// <summary>
++	/// The Projectile ID of this projectile. The Projectile ID is a unique number assigned to each Projectile loaded into the game. This will be equal to either an <see cref="ProjectileID"/> entry or <see cref="ModContent.ProjectileType{T}"/>, for example <see cref="ProjectileID.WoodenArrowFriendly"/> or ModContent.ProjectileType&lt;MyModProjectile&gt;(). To check if a Projectile instance is a specific Projectile, check <c>Projectile.type == ProjectileID.VanillaProjectileHere</c> or <c>Projectile.type == ModContent.ProjectileType&lt;ModdedProjectileHere&gt;()</c> in an <see langword="if"/> statement.
++	/// </summary>
+ 	public int type;
++
++	/// <summary>
++	/// How transparent to draw this projectile. Ranges from 0 to 255. 0 is fully opaque and 255 is completely transparent. (<see cref="Opacity"/> also controls alpha and might be easier to work with in some situations.)
++	/// <para/> Can be adjusted to dynamically fade in or out a projectile. One example usage is for projectiles that look odd when initially spawned on the weapon because of texture overlap. <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleBullet.cs">ExampleBullet.SetDefaults</see> sets this to 255, and the projectile aiStyle of <see cref="ProjAIStyleID.Arrow"/> automatically decreases alpha each tick, causing the projectile to fade in quickly after being spawned.
++	/// <para/> The <see href="https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#fade-inout">Basic Projectile Guide</see> teaches more about projectile fade in and out.
++	/// <para/> Defaults to 0.
++	/// </summary>
+ 	public int alpha;
++	/// <summary>
++	/// The Projectile type this projectile should act as for the purpose of <see cref="perIDStaticNPCImmunity"/>. This allows multiple projectile types to share the same cooldown.
++	/// <para/> Defaults to <see cref="type"/>, but can set to another projectile type directly or via <see cref="UseGroupStaticImmunity(int)"/>.
++	/// </summary>
+ 	public int immunityIdentity;
++	/// <summary>
++	/// Indicates that this projectile is a sentry.
++	/// <br/><br/> Defaults to <see langword="false"/>.
++	/// <br/><br/> All sentries should set <see cref="Projectile.timeLeft"/> to <see cref="Projectile.SentryLifeTime"/>.
++	/// <br/><br/> When a sentry is spawned, <see cref="Player.UpdateMaxTurrets"/> should be called immediately after.
++	/// </summary>
+ 	public bool sentry;
+ 	public short glowMask;
++
++	/// <summary>
++	/// The index of the player who owns this projectile. In Multiplayer, Clients "own" projectiles that they shoot, while the Server "owns" projectiles spawned by NPCs and the World.
++	/// <br/> NPC <b>never</b> own projectiles, do not use owner to index into <see cref="Main.npc"/>.
++	/// <br/> It is very important to check <c>if (Projectile.owner == Main.myPlayer)</c> for things like dropping items or spawning projectiles in <see cref="ModProjectile.AI"/> and some other methods because AI runs simultaneously on all Clients and the Server. This check gates some of the code that should only run on the owners computer. <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExamplePaperAirplaneProjectile.cs#L142">ExamplePaperAirplaneProjectile</see> checks owner for spawning the recovered ammo item. If you don't do this, you will run into desync bugs in your mod.
++	/// <br/> Defaults to the owner parameter of Projectile.NewProjectile, which should always be set to <see cref="Main.myPlayer"/> to correspond to the client that owns the projectile..
++	/// </summary>
+ 	public int owner = 255;
++
++	/// <summary>
++	/// An array with 3 slots used for any sort of data storage, which is occasionally synced to the server. Each vanilla <see cref="ProjAIStyleID"/> uses these slots for different purposes. Set <see cref="netUpdate"/> to true during AI methods to manually sync. The advantage of using these 3 floats is that they are synced automatically. Using fields in your <see cref="ModProjectile"/> class will work just the same, but they might need to be synced via <see cref="ModProjectile.SendExtraAI(System.IO.BinaryWriter)"/> and <see cref="ModProjectile.ReceiveExtraAI(System.IO.BinaryReader)"/> if necessary.
++	/// <br/> Clever use of <see href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref#reference-return-values">Reference return values</see> as seen in <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Pets/ExampleLightPet/ExampleLightPetProjectile.cs#L22">ExampleLightPetProjectile.cs</see> can be used to reuse the ai array entries with readable names.
++	/// <br/> Defaults to the values passed into <see cref="Projectile.NewProjectile(IEntitySource, float, float, float, float, int, int, float, int, float, float, float, NewProjectileModifier)"/>, usually [0, 0, 0].
++	/// </summary>
+ 	public float[] ai = new float[maxAI];
++
++	/// <summary>
++	/// Acts like <see cref="ai"/>, but does not sync to the server. Many vanilla <see cref="ProjAIStyleID"/> use these slots for various purposes.
++	/// <br/> Defaults to [0, 0, 0]
++	/// </summary>
+ 	public float[] localAI = new float[maxAI];
++	/// <summary>
++	/// An offset from the actual position of the projectile that will be added to the draw position. Used to offset some held projectiles to match the player's <see cref="Player.gfxOffY"/>, thereby keeping the projectile visually in sync with the player.
++	/// </summary>
+ 	public float gfxOffY;
++	/// <summary>
++	/// Has nothing to do with the speed that this projectile travels, that is dictated by AI code adjusting <see cref="Entity.velocity"/>. This affects how quickly <see cref="gfxOffY"/> is adjusted.
++	/// </summary>
+ 	public float stepSpeed = 1f;
++
++	/// <summary>
++	/// Selects which vanilla code to use for the AI method. Vanilla projectile AI styles are enumerated in the <see cref="ProjAIStyleID"/> class. Modders can use vanilla aiStyle and optionally <see cref="ModProjectile.AIType"/> to mimic AI code already in the game. This is usually only useful as a prototyping tool since it is difficult to customize existing aiStyle code. See <see cref="ModProjectile.AIType"/> and <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleCloneProjectile.cs">ExampleCloneProjectile</see> to see how to use vanilla ai. If you are using custom AI code, there is no need to set this field.
++	/// <br/> The <see href="https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#what-is-ai">Basic Projectile Guide</see> teaches how to use an existing aiStyle.
++	/// <br/> Customizing an existing aiStyle usually requires following the <see href="https://github.com/tModLoader/tModLoader/wiki/Advanced-Vanilla-Code-Adaption#example-projectile-or-npc-ai-code">Vanilla Code Adaption Guide</see>.
++	/// <br/> Defaults to 0.
++	/// </summary>
+ 	public int aiStyle;
++
++	/// <summary>
++	/// Time in ticks before this projectile will naturally despawn.
++	/// <br/> Each update timeLeft is decreased by 1. Once timeLeft hits 0, the Projectile will naturally despawn. The default value, 3600, is measured in ticks, which are usually 60 per seconds, so the default despawn time is about 60 seconds. Adjust this if you want the projectile to fizzle early rather than travel infinitely. Note that <see cref="extraUpdates"/> will cause it to decrease faster than normal time because Update is being called more often.
++	/// <br/> Defaults to 3600.
++	/// </summary>
+ 	public int timeLeft;
++	/// <summary>
++	/// Represents a delay measured in ticks before this projectile should play a sound again. Automatically decreased by 1 each tick until it reaches 0. It is up to the AI of the projectile to set this to a value and play sounds once it reaches 0.
++	/// <br/><br/> Defaults to 0.
++	/// </summary>
+ 	public int soundDelay;
++
++	/// <summary>
++	/// This will always be set in Projectile.NewProjectile based on the weapons damage and player stat modifiers. Modders should not set this in <see cref="ModProjectile.SetDefaults"/> as it will be overwritten.
++	/// </summary>
+ 	public int damage;
++	/// <summary>
++	/// The damage of this projectile, without any player bonuses.
++	/// <br/><br/> Used by <see cref="ContinuouslyUpdateDamageStats"/> to recalculate <see cref="damage"/>.
++	/// <br/><br/> Automatically set to the damage passed into <see cref="NewProjectile(IEntitySource, Vector2, Vector2, int, int, float, int, float, float, float, NewProjectileModifier)"/>. If the IEntitySource of NewProjectile corresponds to a player using an item, this will be set to <see cref="Item.damage"/> instead.
++	/// </summary>
+ 	public int originalDamage;
+ 	public int spriteDirection = 1;
++
++	/// <summary>
++	/// If True, this projectile will hurt players and friendly NPCs (<see cref="NPC.friendly"/>)
++	/// <br/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool hostile;
+ 	public bool reflected;
++
++	/// <summary>
++	/// This will always be set in Projectile.NewProjectile based on the weapons knockback and player stat modifiers. Modders should not set this in <see cref="ModProjectile.SetDefaults"/> as it will be overwritten.
++	/// </summary>
+ 	public float knockBack;
++
++	/// <summary>
++	/// If True, this projectile will hurt enemies (!<see cref="NPC.friendly"/>)
++	/// <br/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool friendly;
++
++	/// <summary>
++	/// The remaining number of npc can this projectile hit before dying. (Or tile bounces). Assign this field in SetDefaults and use it in ModProjectile logic if needed. A value of -1 means the projectile will penetrate infinitely. See <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExamplePiercingProjectile.cs">ExamplePiercingProjectile</see> for more information on how penetrate influences NPC immunity frames.
++	/// <para/> Defaults to 1. Used to automatically assigned a value to <see cref="maxPenetrate"/> at the end of SetDefaults.
++	/// </summary>
+ 	public int penetrate = 1;
++	/// <summary>
++	/// The immunity timers for this projectile instance used with <see cref="usesLocalNPCImmunity"/>. Indexed by NPC index.
++	/// </summary>
+ 	public int[] localNPCImmunity = new int[Main.maxNPCs];
++	/// <summary>
++	/// <para/> If true, this projectile manages it's own immunity timers for each npc.
++	/// <para/> Use this rather than <see cref="usesIDStaticNPCImmunity"/> if you want multiple projectiles of the same type to have a chance to attack rapidly, but don't want a single projectile to hit rapidly.
++	/// <para/> <see cref="localNPCHitCooldown"/> controls the cooldown timing and must be assigned a suitable value to work properly.
++	/// <para/> The <see href="https://terraria.wiki.gg/wiki/Invincibility_frame#Local_invincibility">Terraria wiki</see> refers to this as "Local invincibility". and has more information.
++	/// <para/> Defaults to false.
++	/// </summary>
+ 	public bool usesLocalNPCImmunity;
++	/// <summary>
++	/// If true, all projectiles of this type share an immunity cooldown for each npc.
++	/// <para/> Use this rather than <see cref="usesLocalNPCImmunity"/> if you want other projectile types a chance to attack the npc, but don't want projectile of the same projectile type to hit an npc rapidly.
++	/// <para/> <see cref="idStaticNPCHitCooldown"/> controls the cooldown timing and must be assigned a suitable value to work properly.
++	/// <para/> The <see href="https://terraria.wiki.gg/wiki/Invincibility_frame#Static_invincibility">Terraria wiki</see> refers to this as "Static invincibility". and has more information.
++	/// <para/> Defaults to false.
++	/// </summary>
+ 	public bool usesIDStaticNPCImmunity;
++	/// <summary>
++	/// If true, this projectile will apply immunity to an npc despite having a <see cref="penetrate"/> value of 1. Used only for firework rockets in Terraria content.
++	/// </summary>
+ 	public bool appliesImmunityTimeOnSingleHits;
++
++	/// <summary>
++	/// How many npc can this projectile hit before dying. (Or tile bounces)
++	/// <br/> Automatically set at the end of SetDefaults to the value of <see cref="penetrate"/>.
++	/// </summary>
+ 	public int maxPenetrate = 1;
++
++	/// <summary>
++	/// Provides a consistent reference to this projectile across servers, clients, and slot reuse, because <c>whoAmI</c> indexes may be different.<br/>
++	/// Store this value in Projectile/NPC ai, or use it in multiplayer packets.<br/>
++	/// Use <c>key.TryGetActive(out var projectile)</c> to lookup a referenced projectile
++	/// </summary>
+ 	public ProjectileKey key;
++
++	/// <summary>
++	/// Set to a value above 0f to make this projectile emit a white light (higher number: more intensive light. 1f being stronger than a torch))
++	/// <br/> The <see href="https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#lighting">Basic Projectile Guide</see> teaches more about lighting, including non-white lighting, dust light, and glow behavior.
++	/// <br/> Defaults to 0.
++	/// </summary>
+ 	public float light;
++
++	/// <summary>
++	/// Set to true in <see cref="ModProjectile.AI"/> or other suitable places to trigger the Projectile syncing code (<see cref="MessageID.SyncProjectile"/>). This will sync position, velocity, damage, knockback, and other data about this Projectile to the server and other clients. This also includes modded data from <see cref="ModProjectile.SendExtraAI(System.IO.BinaryWriter)"/> and <see cref="GlobalProjectile.SendExtraAI(Projectile, ModLoader.IO.BitWriter, System.IO.BinaryWriter)"/>.
++	/// <para/> Use this to sync changes that happen only on the owners game, such as responding to player mouse and keyboard input or non-Deterministic logic such as random choices. Consulting similar Terraria aiStyle code and following that usage is usually a good idea.
++	/// <para/> netUpdate only has effect for the Projectile owner. Projectiles owned by clients will sync data from the owner to the server and the server will relay that data to the other clients. Projectiles owned by the server will send their data to all clients.
++	/// <para/> The <see href="https://github.com/tModLoader/tModLoader/wiki/Basic-Netcode">Basic Netcode wiki page</see> goes into more details and links to examples.
++	/// </summary>
+ 	public bool netUpdate;
++
++	/// <summary>
++	/// Used internally to check for projectiles that spam <see cref="netUpdate"/>. Don't use it yourself manually
++	/// </summary>
+ 	public bool netUpdate2;
+ 	public int netSpam;
+ 	internal bool[] netSyncSkippedForPlayer = new bool[255];
++
++	/// <summary>
++	/// Holds the value of <see cref="Entity.position"/> from previous updates from newest to oldest. Use for drawing trails. Must be used with <see cref="ProjectileID.Sets.TrailCacheLength"/> and <see cref="ProjectileID.Sets.TrailingMode"/> to be used properly.
++	/// <para/> Note that <c>oldPos[0]</c> will be equal to <see cref="Entity.position"/> during drawing methods, so index 0 should be skipped unless skipping vanilla drawing. Also note that they should be drawn in reverse order to layer properly. Also note that the values are from previous updates, not previous draws, which might be relevant if <see cref="extraUpdates"/> is used.
++	/// </summary>
+ 	public Vector2[] oldPos = new Vector2[10];
++
++	/// <summary>
++	/// Holds the value of <see cref="Projectile.rotation"/> from previous updates from newest to oldest. Use for drawing trails. Must be used with <see cref="ProjectileID.Sets.TrailCacheLength"/> and <see cref="ProjectileID.Sets.TrailingMode"/> to be used properly.
++	/// </summary>
+ 	public float[] oldRot = new float[10];
++
++	/// <summary>
++	/// Holds the value of <see cref="Projectile.spriteDirection"/> from previous updates from newest to oldest. Use for drawing trails. Must be used with <see cref="ProjectileID.Sets.TrailCacheLength"/> and <see cref="ProjectileID.Sets.TrailingMode"/> to be used properly.
++	/// </summary>
+ 	public int[] oldSpriteDirection = new int[10];
++
++	/// <summary>
++	/// Indicates that this projectile is a minion
++	/// <br/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool minion;
++
++	/// <summary>
++	/// Set to 1f on a minion to count it towards the minion limit of the summoning player (Optic Staff summons two minions at once with 0.5f each)
++	/// <br/> Make sure to set <see cref="ItemID.Sets.StaffMinionSlotsRequired"/> for the minion summoning item to the sum of the minionSlots values of the minions that will be spawned.
++	/// <br/> Defaults to 0f.
++	/// </summary>
+ 	public float minionSlots;
++	/// <summary>
++	/// A number indicating the order of minions. Minion AI code typically uses this value to determine a suitable idle position that results in minions lining up neatly in relation to the player without bunching up.
++	/// </summary>
+ 	public int minionPos;
+ 	public int restrikeDelay;
++
++	/// <summary>
++	/// If true, the projectile will collide with tiles, usually bouncing or killing the tile depending on <see cref="ModProjectile.OnTileCollide(Vector2)"/>. <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Projectiles/ExampleBullet.cs#L37">ExampleBullet</see> shows how to implement bounce.
++	/// <br/> Defaults to <see langword="true"/>.
++	/// </summary>
+ 	public bool tileCollide;
++
++	/// <summary>
++	/// Additional update steps per tick. Useful for really fast projectiles such as <see href="https://github.com/tModLoader/tModLoader/wiki/Advanced-Vanilla-Code-Adaption#example-item-and-projectile-shadowbeam-staff-clone">Shadowbeam Staff</see>. If your projectile is mistakenly occasionally traveling through tiles, you may need to increase this to prevent that.
++	/// <para/> Also useful as a velocity multiplier for ammo projectile. The <see href="https://terraria.wiki.gg/wiki/Velocity">Shoot Speed wiki page</see> explains how that works.
++	/// <para/> Defaults to 0.
++	/// </summary>
+ 	public int extraUpdates;
++	/// <summary>
++	/// If true, the projectile will have penetrate set to -1 and damage set to 0 when damaging an NPC and having penetrate reach 0. What this effectively does is keep the projectile from dying once it satisfies the penetrate limit while also making the projectile harmless, allowing it to despawn later in some other manner rather than immediately.
++	/// <br/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool stopsDealingDamageAfterPenetrateHits;
+ 	public int numUpdates;
++
++	/// <summary>
++	/// The projectile will not be affected by water.
++	/// <br/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool ignoreWater;
++	/// <summary>
++	/// If true, this projectile is a pet projectile drawing on the player select screen.
++	/// </summary>
+ 	public bool isAPreviewDummy;
++	/// <summary>
++	/// If true, this projectile is a held projectile drawing on a <see cref="TileID.DisplayDoll"/>.
++	/// </summary>
+ 	public bool isAPreviewDisplayDoll;
+ 	public MinionSpawnInfo MinionSpawnInfo;
+ 	public object customHitbox;
++	/// <summary>
++	/// Indicates the draw order of the projectile relative to tiles, npc, and players. By default projectiles are drawn in after (in front of) Tiles and NPC but before Players. Setting this will change that behavior.
++	/// <br/><br/> Defaults to 0 (<see cref="ProjectileDrawLayerID.Default"/>).
++	/// </summary>
+ 	public int drawLayer;
++	/// <summary>
++	/// The projectile will draw using lighting information at the owning players's position rather than the projectile position.
++	/// <br/><br/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool usesOwnerLight;
++
++	/// <summary>
++	/// Projectile will not be drawn. One use-case for this is projectiles that are represented with only dust.
++	/// <br/><br/> Note: If <see cref="drawLayer"/> is set, this will be ignored.
++	/// <br/><br/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool hide;
++
++	/// <summary>
++	/// If <see langword="true"/>, then this projectile will only deal damage if its owner has line of sight to the hit.
++	/// <br/> Useful for melee projectiles, such as spears and shortswords.
++	/// <br/> Defaults to <see langword="false"/>.
++	/// </summary>
+ 	public bool ownerHitCheck;
++	/// <summary>
++	/// If <see langword="true"/>, then this projectile will use the owner player's melee hit cooldown (<see cref="Player.meleeNPCHitCooldown"/>) to determine if the NPC can be hit. This makes the projectile apply the standard number of immunity frames as normal melee attacks (<see cref="Player.itemAnimation"/>). This is used by swung projectile weapons like <see cref="ProjectileID.Excalibur"/> and <see cref="ProjectileID.NightsEdge"/>.
++	/// </summary>
+ 	public bool usesOwnerMeleeHitCD;
+ 	public int[] playerImmune = new int[255];
+ 	public string miscText = "";
+-	public bool melee;
+-	public bool ranged;
+-	public bool magic;
++
++	internal bool melee {
++		get => CountsAsClass(DamageClass.Melee);
++		set {
++			if (value)
++				DamageType = DamageClass.Melee;
++			else if (DamageType == DamageClass.Melee)
++				DamageType = DamageClass.Default;
++		}
++	}
++
++	internal bool ranged {
++		get => CountsAsClass(DamageClass.Ranged);
++		set {
++			if (value)
++				DamageType = DamageClass.Ranged;
++			else if (DamageType == DamageClass.Ranged)
++				DamageType = DamageClass.Default;
++		}
++	}
++
++	internal bool magic {
++		get => CountsAsClass(DamageClass.Magic);
++		set {
++			if (value)
++				DamageType = DamageClass.Magic;
++			else if (DamageType == DamageClass.Magic)
++				DamageType = DamageClass.Default;
++		}
++	}
++
+ 	public bool coldDamage;
++	/// <summary>
++	/// If true, this projectile will not benefit from weapon enchantments such as flasks, frost armor, or magma stone effects. This means the projectile won't inflict associated buffs or spawn associated visuals.
++	/// <para/> Defaults to false.
++	/// </summary>
+ 	public bool noEnchantments;
++	/// <summary>
++	/// If true, this projectile will not have <see cref="EmitEnchantmentVisualsAt(Vector2, int, int)"/> called automatically. This can be set to true for projectiles that wish to manually call <see cref="EmitEnchantmentVisualsAt(Vector2, int, int)"/> in AI methods for finer control over the spawn location of enchantment visuals.
++	/// <para/> Use <see cref="noEnchantments"/> instead to indicate that the projectile is not suitable for weapon enchantment effects at all and shouldn't inflict associated buffs either.
++	/// <para/> Defaults to false.
++	/// </summary>
+ 	public bool noEnchantmentVisuals;
++
++	/// <summary>
++	/// If true, this projectile was spawned by a trap tile.
++	/// </summary>
+ 	public bool trap;
++
++	/// <summary>
++	/// If true, this projectile was spawned by a friendly Town NPC.
++	/// </summary>
+ 	public bool npcProj;
+ 	public bool originatedFromActivableTile;
++
++	/// <summary>
++	/// Used as a timer to decide when to change <see cref="frame"/>.
++	/// <br/> Defaults to 0.
++	/// </summary>
+ 	public int frameCounter;
++
++	/// <summary>
++	/// The frame number in the spritesheet that this projectile will be drawn with. Assign in <see cref="ModProjectile.AI"/> based on the state of the projectile and <see cref="frameCounter"/>.
++	/// <br/> <see cref="Main.projFrames"/> must be set in ModProjectile.SetStaticDefaults as well.
++	/// <br/> Example: projectile has 4 frames, then frame can have values between 0 and 3
++	/// <br/> The <see href="https://github.com/tModLoader/tModLoader/wiki/Basic-Projectile#animationmultiple-frames">Basic Projectile Guide</see> teaches how to animate projectiles.
++	/// <br/> Defaults to 0.
++	/// </summary>
+ 	public int frame;
+ 	public bool manualDirectionChange;
+ 	public bool correctSlopeCollision;
+ 	public bool decidesManualFallThrough;
+ 	public bool shouldFallThrough;
++	/// <summary>
++	/// When used in conjunction with <see cref="usesLocalNPCImmunity"/>, determines how many ticks must pass before this projectile can deal damage again to the same npc. A value of -1 indicates that it can only hit a specific npc once. The default value of -2 has no effect, so this must be assigned if usesLocalNPCImmunity is true.
++	/// </summary>
+ 	public int localNPCHitCooldown = -2;
++	/// <summary>
++	/// When used in conjunction with <see cref="usesIDStaticNPCImmunity"/>, determines how many ticks must pass before any projectile of the same type can deal damage again to the same npc. This must be assigned a suitable value if usesIDStaticNPCImmunity is true.
++	/// </summary>
+ 	public int idStaticNPCHitCooldown = -1;
+ 	public int bannerIdToRespondTo;
++	/// <summary>
++	/// The tag effect this projectile will apply to NPCs.
++	/// <para/> Automatically set to the item type that spawned this projectile if <see cref="ItemID.Sets.UniqueTagEffects"/> is populated. Inherited from parent projectile spawning other projectiles.
++	/// </summary>
+ 	public int tagEffectType;
++	/// <summary>
++	/// Additional tag damage to be added to the normal tag damage of this projectile.
++	/// <para/> Automatically set to <see cref="Item.bonusTagDamage"/> of the item that spawned this projectile. Inherited from parent projectile spawning other projectiles.
++	/// </summary>
+ 	public int bonusTagDamage;
+-	public int armorPenetration;
++	private int armorPenetration; // Changed to private, TML provides a public ArmorPenetration wrapper
++	/* Removed in favor of tML CritChance
+ 	public int bonusCritChance;
++	*/
++
++
++	/// <summary>
++	/// Adjust the player hurt damage difficulty multiplier for <see cref="hostile"/> projectiles in <see cref="Damage_EVP"/><br/>
++	/// Used by vanilla with <see cref="GameDifficultyData.LightningPlayerDamageScaling"/>
++	/// </summary>
+ 	public GameDifficultyData.LinearCurve hostileDamageScaling = GameDifficultyData.HostileProjectileDamageMultiplier;
+ 	private static Conditions.IsSolid _cachedConditions_solid = new Conditions.IsSolid();
+ 	private static Conditions.NotNull _cachedConditions_notNull = new Conditions.NotNull();
+@@ -351,7 +_,14 @@
+ 	private static List<int> _ai156_blacklistedTargets = new List<int>();
+ 	private static float[] _CompanionCubeScreamCooldown = new float[255];
+ 
++	/*
+ 	public string Name => Lang.GetProjectileName(type).Value;
++	*/
++	private string nameOverride = null;
++	public string Name {
++		get => nameOverride ?? Lang.GetProjectileName(type).Value;
++		set => nameOverride = value;
++	}
+ 
+ 	public bool WipableTurret {
+ 		get {
+@@ -362,6 +_,9 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Derived from <see cref="alpha"/>, except it ranges from 0f to 1f and is inverted. 0 is transparent and 1 is fully opaque. Using this instead of alpha might make more sense when doing graphics calculations.
++	/// </summary>
+ 	public float Opacity {
+ 		get {
+ 			return 1f - (float)alpha / 255f;
+@@ -372,7 +_,9 @@
+ 	}
+ 
+ 	public int IndexForVisuals => key.Index;
+-
++	/// <summary>
++	/// Derived from <see cref="extraUpdates"/>, except 1 is added to arrive at the total number of updates to be run. Using this instead of extraUpdates might make code more readable.
++	/// </summary>
+ 	public int MaxUpdates {
+ 		get {
+ 			return extraUpdates + 1;
+@@ -382,6 +_,10 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// The NPC targeted by the owner player of this projectile, either by right clicking with a summon item (<see cref="ProjectileID.Sets.MinionTargetingFeature"/>) or by hitting the NPC with a whip.
++	/// <br/><br/> Will be null if there is no current target. See also <see cref="Player.MinionAttackTargetNPC"/>.
++	/// </summary>
+ 	public NPC OwnerMinionAttackTargetNPC {
+ 		get {
+ 			if (Main.player[owner].MinionAttackTargetNPC < 0)
+@@ -391,6 +_,9 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Indicates if a projectile is owned by a player. Specifically, this checks that it is not an <see cref="npcProj"/> and not a <see cref="trap"/>. Note that this doesn't check if the projectile is <see cref="hostile"/>.
++	/// </summary>
+ 	public bool OwnedBySomeone {
+ 		get {
+ 			if (!npcProj)
+@@ -411,6 +_,9 @@
+ 
+ 	public Point NetSectionCoordinates => new Point(Netplay.GetSectionX((int)position.X >> 4), Netplay.GetSectionY((int)position.Y >> 4));
+ 
++	/// <summary>
++	/// Determines if the NPC at the given index is NOT immune (despite the name) to the projectile type (Passed in using <see cref="immunityIdentity"/>). This is only used for projectiles using <see cref="usesIDStaticNPCImmunity"/>, where all projectiles of the same type share an immunity cooldown for each individual NPC.
++	/// </summary>
+ 	public static bool IsNPCIndexImmuneToProjectileType(int projectileType, int npcIndex) => perIDStaticNPCImmunity[projectileType, npcIndex] <= Main.GameUpdateCount;
+ 
+ 	public static void ResetNPCSlotData(int npcIndex)
+@@ -493,8 +_,46 @@
+ 		type = typeToChangeInto;
+ 	}
+ 
++	// Added by TML.
++	public void CloneDefaults(int TypeToClone)
++	{
++		int originalType = type;
++		var originalModProjectile = ModProjectile;
++		var originalGlobals = _globals;
++
++		SetDefaults(TypeToClone);
++
++		type = originalType;
++		ModProjectile = originalModProjectile;
++		_globals = originalGlobals;
++
++		int num = ProjectileID.Sets.TrailCacheLength[type];
++		if (num != oldPos.Length) {
++			Array.Resize(ref oldPos, num);
++			Array.Resize(ref oldRot, num);
++			Array.Resize(ref oldSpriteDirection, num);
++		}
++
++		for (int i = 0; i < oldPos.Length; i++) {
++			oldPos[i].X = 0f;
++			oldPos[i].Y = 0f;
++			oldRot[i] = 0f;
++			oldSpriteDirection[i] = 0;
++		}
++	}
++
+ 	public void SetDefaults(int Type)
+ 	{
++		// TML fields:
++		ModProjectile = null;
++		_globals = null;
++		DamageType = DamageClass.Default;
++		ArmorPenetration = 0;
++		CritChance = 0;
++		WhipSettings = default;
++		ContinuouslyUpdateDamageStats = false;
++		nameOverride = null;
++
+ 		ownerHitCheckDistance = 1000f;
+ 		counterweight = false;
+ 		sentry = false;
+@@ -546,9 +_,11 @@
+ 		minionSlots = 0f;
+ 		soundDelay = 0;
+ 		spriteDirection = 1;
++		/*
+ 		melee = false;
+ 		ranged = false;
+ 		magic = false;
++		*/
+ 		ownerHitCheck = false;
+ 		drawLayer = 0;
+ 		usesOwnerLight = false;
+@@ -598,7 +_,9 @@
+ 		tagEffectType = 0;
+ 		bonusTagDamage = 0;
+ 		armorPenetration = 0;
++		/*
+ 		bonusCritChance = 0;
++		*/
+ 		hostileDamageScaling = GameDifficultyData.HostileProjectileDamageMultiplier;
+ 		frame = 0;
+ 		frameCounter = 0;
+@@ -2379,6 +_,7 @@
+ 			trap = true;
+ 		}
+ 		else if (type == 189) {
++			// There's some custom code in Damage that adds an extra 5 armor pen on-hit if the owner has strongBees at time of hit
+ 			width = 8;
+ 			height = 8;
+ 			aiStyle = 36;
+@@ -9560,26 +_,39 @@
+ 			// Dummy block for a nice patch.
+ 		}
+ 		else {
++			/*
+ 			active = false;
++			*/
+ 		}
+ 	}
+ 
+ 	// Method split.
+ 	private void SetDefaults_End(int Type)
+ 	{
++		// TML: This tells all vanilla summon class projectiles THAT AREN'T WHIPS to actually use the corresponding DamageClass
++		if (type < ProjectileID.Count && (minion || sentry || ProjectileID.Sets.MinionShot[type] || ProjectileID.Sets.SentryShot[type]))
++			DamageType = DamageClass.Summon;
++
++		ProjectileLoader.SetDefaults(this);
++
+ 		width = (int)((float)width * scale);
+ 		height = (int)((float)height * scale);
+ 		maxPenetrate = penetrate;
+ 	}
+ 
++	/// <summary>
++	/// Sets a projectile to set <see cref="usesIDStaticNPCImmunity"/> to true, <see cref="idStaticNPCHitCooldown"/> to 10, and <see cref="immunityIdentity"/> to the given type.
++	/// <para/> This causes all projectiles of this type and of the provided type to share an immunity cooldown for each npc. This allows for projectile variation while preserving intended damage immunity timings. Some examples include <see cref="ProjectileID.Bee"/> and <see cref="ProjectileID.GiantBee"/>, <see cref="ItemID.SporeSac"/> projectiles, and <see cref="ItemID.ToxicFlask"/> projectiles.
++	/// </summary>
++	/// <param name="Type"></param>
+-	private void UseGroupStaticImmunity(int Type)
++	public void UseGroupStaticImmunity(int Type)
+ 	{
+ 		usesIDStaticNPCImmunity = true;
+ 		idStaticNPCHitCooldown = 10;
+ 		immunityIdentity = Type;
+ 	}
+ 
+-	private void ApplyGemStaffStats()
++	public void ApplyGemStaffStats()
+ 	{
+ 		friendly = true;
+ 		usesLocalNPCImmunity = true;
+@@ -9614,6 +_,9 @@
+ 		extraUpdates = 1;
+ 		usesLocalNPCImmunity = true;
+ 		localNPCHitCooldown = -1;
++
++		DamageType = DamageClass.SummonMeleeSpeed;
++		VanillaWhipSettings(this, out WhipSettings.Segments, out WhipSettings.RangeMultiplier);
+ 	}
+ 
+ 	public void DefaultToSpear()
+@@ -9698,6 +_,10 @@
+ 		return result;
+ 	}
+ 
++	/// <summary>
++	/// <inheritdoc cref="Projectile.NewProjectile(IEntitySource, float, float, float, float, int, int, float, int, float, float, float, NewProjectileModifier)"/>
++	/// <br/><br/>This particular overload uses a Vector2 instead of X and Y to determine the actual spawn position and a Vector2 to dictate the initial velocity.
++	/// </summary>
+ 	public static int NewProjectile(IEntitySource spawnSource, Vector2 position, Vector2 velocity, int Type, int Damage, float KnockBack, int Owner = -1, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, NewProjectileModifier modifer = null) => NewProjectile(spawnSource, position.X, position.Y, velocity.X, velocity.Y, Type, Damage, KnockBack, Owner, ai0, ai1, ai2, modifer);
+ 
+ 	public static int FindOldestProjectile()
+@@ -9747,6 +_,26 @@
+ 		return projectile;
+ 	}
+ 
++	/// <summary>
++	/// Spawns a projectile into the game world with the given type. The spawn position is given in world coordinates by the X and Y parameters. SpeedX and SpeedY dictate the initial velocity. Damage and KnockBack are self-explanatory. Owner is the player who spawned the projectile, almost always Main.myPlayer. ai0, ai1, and ai2 will initialize the Projectile.ai[] array with the supplied values. This can be used to pass in information to the Projectile. The Projectile AI code will have to be written to utilize those values. <paramref name="modifer"/> can be used to adjust the spawned projectile before it is synced over the network. The return value is the index of the spawned Projectile within the <see cref="Main.projectile"/> array.
++	/// <br/> Make sure that this method is called only by the client in charge of the source causing this projectile to spawn. Failure to do this will result in the projectile spawning once for each player in the world. For example, if Player code uses this method, make sure to first check <code>if(Main.myPlayer == Player.whoAmI)</code> to ensure that only the local player spawns the projectile.
++	/// <br/> Projectiles spawning other projectiles should check <code>if(Main.myPlayer == Projectile.owner)</code>
++	/// <br/> If the source is an NPC or non-player owned projectile, checking <code>if (Main.netMode != NetmodeID.MultiplayerClient)</code> will ensure that clients don't attempt to spawn the projectile.
++	/// </summary>
++	/// <param name="spawnSource"></param>
++	/// <param name="X"></param>
++	/// <param name="Y"></param>
++	/// <param name="SpeedX"></param>
++	/// <param name="SpeedY"></param>
++	/// <param name="Type">Either a <see cref="ProjectileID"/> entry or <see cref="ModContent.ProjectileType{T}"/>, for example <see cref="ProjectileID.FireArrow"/> or ModContent.ProjectileType&lt;MyModProjectile&gt;()</param>
++	/// <param name="Damage"></param>
++	/// <param name="KnockBack"></param>
++	/// <param name="Owner"></param>
++	/// <param name="ai0"></param>
++	/// <param name="ai1"></param>
++	/// <param name="ai2"></param>
++	/// <param name="modifer">An optional delegate invoked with the spawned <see cref="Projectile"/> right before it is returned, allowing final adjustments before it is synced over the network, similar to <see cref="ModProjectile.OnSpawn(IEntitySource)"/>. Vanilla uses can be seen in the <see cref="NewProjectileModifiers"/> class.</param>
++	/// <returns>The index of the spawned projectile within <see cref="Main.projectile"/>.</returns>
+ 	public static int NewProjectile(IEntitySource spawnSource, float X, float Y, float SpeedX, float SpeedY, int Type, int Damage, float KnockBack, int Owner = -1, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, NewProjectileModifier modifer = null)
+ 	{
+ 		if (Owner == -1)
+@@ -9774,7 +_,9 @@
+ 
+ 		projectile.honeyWet = Collision.honey;
+ 		projectile.shimmerWet = Collision.shimmer;
++		/*
+ 		projectile.ApplyStatsFromSource(spawnSource);
++		*/
+ 		projectile.FindBannerToAssociateTo(spawnSource);
+ 		projectile.TrackMinionSpawnSource(spawnSource);
+ 		if (projectile.aiStyle == 1) {
+@@ -9930,13 +_,22 @@
+ 
+ 			if (Type == 777 || Type == 781 || Type == 794 || Type == 797 || Type == 800 || Type == 785 || Type == 788 || Type == 791 || Type == 903 || Type == 904 || Type == 905 || Type == 906 || Type == 910 || Type == 911)
+ 				projectile.timeLeft = 180;
++
++			// Copied from 1.3, moved from Shoot context to OnSpawn with matching logic
++			if (Main.netMode != NetmodeID.Server) {
++				Player throwingPlayer = Main.player[Owner];
++				if (throwingPlayer.AnyThrownCostReduction && throwingPlayer.HeldItem.CountsAsClass(DamageClass.Throwing) && spawnSource is EntitySource_ItemUse_WithAmmo)
++					projectile.noDropItem = true;
++			}
+ 		}
+ 
+ 		if (Type == 249)
+ 			projectile.frame = Main.rand.Next(5);
+ 
+ 		projectile.FinalizeProjectile();
++		projectile.ApplyStatsFromSource(spawnSource); // Moved from before FindBannerToAssociateTo, so the snapshot includes stats set by FinalizeProjectile
+ 		modifer?.Invoke(projectile);
++		ProjectileLoader.OnSpawn(projectile, spawnSource);
+ 		NetMessage.SendData(27, -1, -1, null, projectile.whoAmI);
+ 		if (Owner == Main.myPlayer)
+ 			Main.player[Owner].TryUpdateChannel(projectile);
+@@ -9954,26 +_,84 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Transfers stat modifiers from the spawn source to the projectile. <br/>
++	/// Adds <see cref="CritChance"/> and <see cref="ArmorPenetration"/> bonuses from players (<see cref="EntitySource_Parent"/>), weapons (<see cref="EntitySource_ItemUse"/>)<br/>
++	/// If the source is a <see cref="EntitySource_Parent"/> projectile, <c>CritChance</c> and <c>ArmorPenetration</c> from the parent will be added, in order to transfer the original item/player bonus values.<br/><br/>
++	/// <br/>
++	/// To support minions, sentries and <see cref="ContinuouslyUpdateDamageStats"/>, <see cref="OriginalCritChance"/> and <see cref="OriginalArmorPenetration"/> are also copied from item sources and parent projectiles.
++	/// </summary>
++	/// <param name="spawnSource"></param>
+-	private void ApplyStatsFromSource(IEntitySource spawnSource)
++	public void ApplyStatsFromSource(IEntitySource spawnSource)
+ 	{
++		originalDamage = damage;
++		OriginalCritChance = CritChance;
++		OriginalArmorPenetration = ArmorPenetration;
++
++		/*
+ 		if (spawnSource is EntitySource_ItemUse entitySource_ItemUse) {
+ 			Item item = entitySource_ItemUse.Item;
++		*/
++		if (spawnSource is IEntitySource_WithStatsFromItem { Player: Player player, Item: Item item }) {
+ 			if (ItemID.Sets.UniqueTagEffects[item.type] != null)
+ 				tagEffectType = item.type;
+ 
+ 			bonusTagDamage += item.bonusTagDamage;
++			// Included in GetWeaponArmorPenetration below.
++			/*
+ 			armorPenetration += item.armorPenetration;
++			*/
+-			if (item.type == 2269 && entitySource_ItemUse.Entity is Player) {
++			if (item.type == 2269/* && entitySource_ItemUse.Entity is Player*/) {
++				/*
+ 				Player player = (Player)entitySource_ItemUse.Entity;
+ 				bonusCritChance += player.revolverCritChanceBonus;
++				*/
++				CritChance += player.revolverCritChanceBonus;
+ 			}
++
++			// TML added:
++			// Apply the weapon and player bonuses to the base stats
++			CritChance += player.GetWeaponCrit(item);
++			ArmorPenetration += player.GetWeaponArmorPenetration(item);
++
++			// Apply original stats, so that ContinuouslyUpdateDamageStats can correctly scale the base values
++			// originalDamage is set to item.damage as a convenience.
++			if (item.damage >= 0)
++				originalDamage = item.damage;
++
++			OriginalCritChance += item.crit;
++			OriginalArmorPenetration += item.ArmorPenetration;
++		}
++		else if (spawnSource is EntitySource_Parent { Entity: Player pplayer }) {
++			// TML added:
++			// Apply player bonuses to the base stats
++			CritChance += (int)(pplayer.GetTotalCritChance(DamageType) + 5E-06f);
++			ArmorPenetration += (int)(pplayer.GetTotalArmorPenetration(DamageType) + 5E-06f);
+ 		}
+ 
+ 		if (spawnSource is EntitySource_Parent entitySource_Parent && entitySource_Parent.Entity is Projectile projectile) {
+ 			tagEffectType = projectile.tagEffectType;
+ 			bonusTagDamage += projectile.bonusTagDamage;
++			/*
+ 			armorPenetration += projectile.armorPenetration;
+ 			bonusCritChance += projectile.bonusCritChance;
++			*/
++
++			// TML added:
++			// This doesn't offer enough control, there's no way to determine if the parent originalDamage property should overwrite the child or not.
++			// In the case of parent.originalDamage = item.damage, it could be helpful, but the caller of NewProjectile could also just pass originalDamage as the dmg param and get the same effective result.
++			// In general, it is the responsibility of the creator of a minion or ContinuouslyUpdateDamageStats projectile to configure the child correctly.
++			// originalDamage = parentProjectile.originalDamage;
++
++			// To ensure snapshotted bonuses are passed on from parent to child, we just stack any parent CritChance/ArmorPenetration with the child default values
++			// This is a pattern that mods can safely follow for their own stats, matches vanilla non-snapshotting behavior, and is easy to use.
++			CritChance += projectile.CritChance;
++			ArmorPenetration += projectile.ArmorPenetration;
++
++			// In case this projectile is a minion or continuously updates damage (long running projectiles spawned by minions or sentries perhaps, maybe a laser for eg)
++			// We want to pass on the OriginalCrit and OriginalArmorPenetration values from the parent, so that item.crit and item.ArmorPenetration can affect the child.
++			OriginalCritChance += projectile.OriginalCritChance;
++			OriginalArmorPenetration += projectile.OriginalArmorPenetration;
+ 		}
+ 	}
+ 
+@@ -10949,6 +_,16 @@
+ 
+ 	private bool Damage_CanDealDamage()
+ 	{
++		bool vanillaCanDamage = Damage_CanDealDamage_Inner();
++
++		if (Main.projPet[type] && ProjectileLoader.MinionContactDamage(this))
++			vanillaCanDamage = true;
++			
++		return ProjectileLoader.CanDamage(this) ?? vanillaCanDamage;
++	}
++
++	private bool Damage_CanDealDamage_Inner()
++	{
+ 		if (type == 18 || type == 72 || type == 86 || type == 87 || aiStyle == 31 || aiStyle == 32 || type == 226 || type == 378 || type == 613 || type == 650 || type == 882 || type == 888 || type == 895 || type == 896 || (type == 434 && localAI[0] != 0f) || type == 439 || type == 444 || (type == 451 && ((int)(ai[0] - 1f) / penetrate == 0 || ai[1] < 5f) && ai[0] != 0f) || type == 500 || type == 653 || type == 1018 || type == 1056 || type == 1090 || type == 460 || type == 633 || type == 600 || type == 601 || type == 602 || type == 535 || (type == 631 && localAI[1] == 0f) || (type == 537 && localAI[0] <= 30f) || type == 651 || (type == 188 && localAI[0] < 5f) || (aiStyle == 137 && ai[0] != 0f) || aiStyle == 138 || (type == 261 && velocity.Length() < 1.5f) || (type == 818 && ai[0] < 1f) || type == 831 || type == 970 || (type == 833 && ai[0] == 4f) || (type == 834 && ai[0] == 4f) || (type == 835 && ai[0] == 4f) || (type == 281 && ai[0] == -3f) || ((type == 598 || type == 636 || type == 614 || type == 971 || type == 975 || type == 1024) && ai[0] == 1f) || (type == 923 && localAI[0] <= 60f) || (type == 919 && localAI[0] <= 60f) || (aiStyle == 15 && ai[0] == 0f && localAI[1] <= 12f) || type == 861 || (type >= 511 && type <= 513 && ai[1] >= 1f) || (type == 1128 && ai[1] >= 1f) || type == 1007 || (type == 1022 && ai[2] > 0f) || (type == 1092 && ai[0] <= 1f))
+ 			return false;
+ 
+@@ -11072,6 +_,16 @@
+ 
+ 	private void Damage_PVE_Inner(int victimIndex, NPC targetNPC, Rectangle projRectangle, float projectileSpecificDamageMultiplier, int[] immuneArray, ref bool keepIterating)
+ 	{
++
++		bool forceHit = false;
++		if (CombinedHooks.CanHitNPCWithProj(this, targetNPC) is bool b) {
++			if (!b)
++				return;
++
++			forceHit = true;
++		}
++
++
+ 		bool ownedBySomeone = OwnedBySomeone;
+ 		bool flag = !targetNPC.friendly;
+ 		flag |= type == 318;
+@@ -11084,10 +_,15 @@
+ 		if (type == 1091 && targetNPC.type == 548)
+ 			flag2 = false;
+ 
++		if (forceHit) { } else
+ 		if ((!friendly || (!flag && !NPCID.Sets.ZappingJellyfish[targetNPC.type])) && !(hostile && flag2))
+ 			return;
+ 
+ 		bool flag3 = maxPenetrate == 1 && !usesLocalNPCImmunity && !usesIDStaticNPCImmunity;
++
++		if (forceHit)
++			flag3 = true;
++
+ 		if (!(owner < 0 || targetNPC.immune[owner] == 0 || flag3))
+ 			return;
+ 
+@@ -11101,6 +_,9 @@
+ 		else if (targetNPC.immortal && npcProj)
+ 			flag4 = true;
+ 
++		if (forceHit)
++			flag4 = false;
++
+ 		if (flag4 || (!targetNPC.noTileCollide && ownerHitCheck && !CanHitWithMeleeWeapon(targetNPC)))
+ 			return;
+ 
+@@ -11264,14 +_,25 @@
+ 		if (type == 604)
+ 			Main.player[owner].Counterweight(targetNPC.Center, damage, knockBack);
+ 
++		var modifiers = targetNPC.GetIncomingStrikeModifiers(DamageType, direction);
++		modifiers.ArmorPenetration += ArmorPenetration;
++		CombinedHooks.ModifyHitNPCWithProj(this, targetNPC, ref modifiers);
++
++		/*
+ 		float num5 = knockBack;
++		*/
++		float num5 = 1f;
+ 		bool crit = false;
+ 		float armorPenetrationPercent = 0f;
++
++		// TML:
++		// This is unused, replaced with this.ArmorPenetration.
++		// Make sure to keep ArmorPenetration values in sync with the switch table below.
+-		int num6 = Main.player[owner].GetArmorPenetration(melee) + armorPenetration;
++		//int num6 = Main.player[owner].GetArmorPenetration(melee) + armorPenetration;
+ 		switch (type) {
+ 			case 189:
+ 				if (ownedBySomeone && Main.player[owner].strongBees)
+-					num6 += 5;
++					modifiers.ArmorPenetration += 5; //num6 += 5
+ 				break;
+ 			case 877:
+ 			case 878:
+@@ -11282,10 +_,15 @@
+ 				if (ai[0] < 2f)
+ 					num5 = 0f;
+ 				break;
++			// Patch note: If this area updates - see the note above the switch block. 				
+ 		}
+ 
++		/*
+ 		int num7 = (int)((float)damage * projectileSpecificDamageMultiplier);
+-		if (type > 0 && type < ProjectileID.Count && ProjectileID.Sets.StardustDragon[type]) {
++		*/
++		modifiers.SourceDamage *= projectileSpecificDamageMultiplier;
++		float num7 = 1000; // to reduce patches, set to 1000, and then turn it into a multiplier later
++		if (type > 0 && ProjectileID.Sets.StardustDragon[type]) {
+ 			float value = (scale - 1f) * 100f;
+ 			value = Utils.Clamp(value, 0f, 50f);
+ 			num7 = (int)((float)num7 * (1f + value * 0.23f));
+@@ -11316,9 +_,10 @@
+ 		}
+ 
+ 		if (ownedBySomeone && type == 189 && Main.player[owner].strongBees)
+-			num7 += 5;
++			modifiers.SourceDamage.Base += 5; //num7 += 5;
+ 
+ 		if (ownedBySomeone) {
++			/*
+ 			int num13 = 0;
+ 			if (bonusCritChance > 0)
+ 				num13 += bonusCritChance;
+@@ -11326,11 +_,21 @@
+ 			if (melee && Main.rand.Next(1, 101) <= Main.player[owner].meleeCrit + num13)
+ 				crit = true;
+ 
++			// Patch context
+ 			if (ranged && Main.rand.Next(1, 101) <= Main.player[owner].rangedCrit + num13)
+ 				crit = true;
+ 
+ 			if (magic && Main.rand.Next(1, 101) <= Main.player[owner].magicCrit + num13)
+ 				crit = true;
++			*/
++
++			// The above code only accounts for the "three" vanilla classes that are capable of crits, and doesn't account for throwing.
++			// It also doesn't account for any modded damage types, and so a change was needed in order to allow it to work with new classes.
++			// On top of this, the change from using the player's class crit to using the projectile's crit chance is important.
++			// It's a part of the fix for the infamous "crit swap" exploit, as well as of a larger overall fix to crit chance.
++			// - Thomas
++			if (DamageType.UseStandardCritCalcs && Main.rand.Next(100) < CritChance)
++				crit = true;
+ 
+ 			Main.player[owner].TryConsumingTimerCrit(targetNPC.Hitbox, ref crit);
+ 			int num14 = type;
+@@ -11345,7 +_,12 @@
+ 			}
+ 		}
+ 
++		/*
+ 		int num15 = num7;
++		*/
++		modifiers.SourceDamage *= num7 / 1000;
++
++		/*
+ 		TagDamageChanges changes = TagDamageChanges.None;
+ 		Main.player[owner].TagEffectStack.ModifyHit(this, targetNPC, ref changes);
+ 		if (changes.AddProjectileTagDamage) {
+@@ -11359,6 +_,13 @@
+ 			if (changes.Crit.HasValue)
+ 				crit = changes.Crit.Value;
+ 		}
++		*/
++		// Most changes applied directly to modifiers in WhipTagEffect.ModifyTaggedHit
++		var changes = new { AddProjectileTagDamage = Main.player[owner].TagEffectStack.IsTaggedHit(this, targetNPC) };
++		if (changes.AddProjectileTagDamage)
++			modifiers.FlatBonusDamage += bonusTagDamage * ProjectileID.Sets.SummonTagDamageMultiplier[type];
++
++		Main.player[owner].TagEffectStack.ModifyHit(this, targetNPC, ref modifiers);
+ 
+ 		if (ownedBySomeone && (sentry || (type >= 0 && ProjectileID.Sets.SentryShot[type])) && Main.player[owner].accGolemSentryBackpack && Main.rand.Next(10) == 0)
+ 			crit = true;
+@@ -11366,7 +_,11 @@
+ 		if (type == 1130)
+ 			crit = false;
+ 
++		/*
+ 		int dmg = ((!ownedBySomeone) ? Main.DamageVar(num15) : Main.DamageVar(num15, Main.player[owner].luck));
++		*/
++		float luck = flag ? Main.player[owner].luck : 0f;
++		float dmg = 1000; // to reduce patches, set to 1000, and then turn it into a multiplier later
+ 		if (type == 1002)
+ 			dmg /= 2;
+ 
+@@ -11506,13 +_,16 @@
+ 				num21 = 1f / targetNPC.knockBackResist;
+ 
+ 			knockBack = 4f * num21;
++			/*
+ 			num5 = knockBack;
++			*/
++			num5 = 1f;
+ 			if (targetNPC.Center.X < base.Center.X)
+ 				direction = 1;
+ 			else
+ 				direction = -1;
+ 		}
+-		else if (aiStyle == 16) {
++		else if (aiStyle == 16 || ProjectileID.Sets.Explosive[type]) {
+ 			if (timeLeft > 3)
+ 				timeLeft = 3;
+ 
+@@ -11694,7 +_,10 @@
+ 		}
+ 
+ 		if (Main.netMode != 2 && ownedBySomeone && Main.player[owner].GetBannerBuffEffect(targetNPC, out var effect))
++			/*
+ 			dmg = (int)((float)dmg * effect.DamageDealt.Sample(Main.Difficulty));
++			*/
++			Main.player[owner].ApplyBannerOffenseBuff(effect, ref modifiers);
+ 
+ 		if (Main.expertMode) {
+ 			if ((type == 30 || type == 397 || type == 517 || type == 28 || type == 37 || type == 516 || type == 29 || type == 470 || type == 637 || type == 1086 || type == 1087 || type == 108 || type == 281 || type == 588 || type == 519 || type == 773 || type == 183 || type == 181 || type == 566 || type == 1002) && targetNPC.type >= 13 && targetNPC.type <= 15)
+@@ -11704,7 +_,7 @@
+ 				dmg = (int)((double)dmg * 0.75);
+ 		}
+ 
+-		if (Main.netMode != 2 && targetNPC.type == 439 && type >= 0 && type <= ProjectileID.Count && ProjectileID.Sets.CultistIsResistantTo[type])
++		if (Main.netMode != 2 && targetNPC.type == 439 && type >= 0 && ProjectileID.Sets.CultistIsResistantTo[type])
+ 			dmg = (int)((float)dmg * 0.75f);
+ 
+ 		if (type == 497 && penetrate != 1) {
+@@ -11737,14 +_,17 @@
+ 		}
+ 
+ 		if ((melee || ranged) && ownedBySomeone && Main.player[owner].accPyroclast)
+-			TryMakingSnappingStoneStrike(GetProjectileSource_FromThis(), this, owner, targetNPC, ref dmg, 1);
++			TryMakingSnappingStoneStrike(GetProjectileSource_FromThis(), this, owner, targetNPC, ref modifiers, 1);
+ 
+ 		if (ranged && ownedBySomeone && Main.player[owner].accSnappingStone)
+-			TryMakingSnappingStoneStrike(GetProjectileSource_FromThis(), this, owner, targetNPC, ref dmg, 0);
++			TryMakingSnappingStoneStrike(GetProjectileSource_FromThis(), this, owner, targetNPC, ref modifiers, 0);
+ 
+ 		if (changes.AddProjectileTagDamage && ownedBySomeone && Main.player[owner].accArmletOfRuin)
+-			TryMakingSnappingStoneStrike(GetProjectileSource_FromThis(), this, owner, targetNPC, ref dmg, 2);
++			TryMakingSnappingStoneStrike(GetProjectileSource_FromThis(), this, owner, targetNPC, ref modifiers, 2);
+ 
++		// Essentially, the following block is moved to execute later on.
++		goto VanillaOnHitEffectsWhipsEnd;
++		VanillaOnHitEffectsWhipsStart: // Whip Multihit penalty and Crystal dart retargeting are OnHit effects
+ 		switch (type) {
+ 			case 294:
+ 				damage = (int)((double)damage * 0.9);
+@@ -11906,18 +_,26 @@
+ 				netUpdate = true;
+ 			}
+ 		}
++		goto VanillaOnHitEffectsResume;
++		VanillaOnHitEffectsWhipsEnd:
+ 
+ 		if (type == 261 && velocity.Length() < 3.5f) {
+-			dmg /= 2;
++			modifiers.SourceDamage /= 2; //dmg /= 2;
+ 			num5 /= 2f;
+ 		}
+ 
+ 		if (ownedBySomeone && melee && Main.player[owner].parryDamageBuff && !ProjectileID.Sets.DontApplyParryDamageBuff[type]) {
+-			dmg *= 5;
++			modifiers.ScalingBonusDamage += 4f; //dmg *= 5;
+ 			Main.player[owner].parryDamageBuff = false;
+ 			Main.player[owner].ClearBuff(198);
+ 		}
+ 
++		// Essentially, the following block is moved to execute later on.
++		goto VanillaOnHitEffectsEnd;
++
++		VanillaOnHitEffectsStart:
++		goto VanillaOnHitEffectsWhipsStart;
++		VanillaOnHitEffectsResume:
+ 		SpawnHitVisuals(targetNPC);
+ 		StatusNPC(victimIndex);
+ 		if (ownedBySomeone && tagEffectType > 0)
+@@ -11929,12 +_,15 @@
+ 		if (ProjectileID.Sets.ImmediatelyUpdatesNPCBuffFlags[type])
+ 			targetNPC.UpdateNPC_BuffSetFlags(lowerBuffTime: false);
+ 
++		// Extra patch context.
+ 		if (type == 317) {
+ 			ai[1] = -1f;
+ 			netUpdate = true;
+ 		}
++		goto PostModifyHit;
+ 
+-		int num40 = direction;
++		VanillaOnHitEffectsEnd:
++		int? num40 = null; //direction;
+ 		switch (type) {
+ 			case 697:
+ 			case 699:
+@@ -11961,12 +_,33 @@
+ 		if (type == 22)
+ 			num40 = ((Main.player[owner].Center.X < targetNPC.Center.X) ? 1 : (-1));
+ 
++		modifiers.ScalingArmorPenetration += armorPenetrationPercent;
++		modifiers.Knockback *= num5; // Apply vanilla knockback adjustments as a multiplier.
++		modifiers.TargetDamageMultiplier *= dmg / 1000;
++		if (num40 != null)
++			modifiers.HitDirectionOverride = num40;
++
++		// TML: Moved up from below
++		if (ownedBySomeone && (melee || ProjectileID.Sets.IsAWhip[type]) && Main.player[owner].meleeEnchant == 6)
++			modifiers.TargetDamageMultiplier *= Player.GetNanoFlaskDamageBoost();
++
++		var strike = modifiers.ToHitInfo(damage, crit, knockBack, damageVariation: true, luck: ownedBySomeone ? Main.player[owner].luck : 0);
++		num40 = strike.HitDirection;
++
++		goto VanillaOnHitEffectsStart;
++
++		PostModifyHit:
++
++		/*
+ 		if (ownedBySomeone && !hostile)
+ 			dmg += targetNPC.checkArmorPenetration(num6, armorPenetrationPercent);
++		*/
+ 
+ 		if (ownedBySomeone && (melee || ProjectileID.Sets.IsAWhip[type])) {
++			/*
+ 			if (Main.player[owner].meleeEnchant == 6)
+ 				dmg = (int)((float)dmg * Player.GetNanoFlaskDamageBoost());
++			*/
+ 
+ 			if (Main.player[owner].meleeEnchant == 7)
+ 				NewProjectile(GetProjectileSource_FromThis(), targetNPC.Center.X, targetNPC.Center.Y, targetNPC.velocity.X, targetNPC.velocity.Y, 289, 0, 0f, owner);
+@@ -11976,14 +_,20 @@
+ 		NPCDamageTracker.SetSourceForNextHit(targetNPC, PlayerNPCHitSource.FromProjectile(type));
+ 		Invariant.Assert(Main.netMode == 0 || owner == Main.myPlayer, "Cannot simulate someone else's projectile dealing damage. ({0})", this);
+ 		Invariant.Assert(Main.netMode != 1 || ownedBySomeone, "Must be ownedBySomeone to do damage on client. ({0})", this);
++		/*
+ 		int num41 = targetNPC.StrikeNPC(dmg, num5, num40, crit, fromNet: false, ownedBySomeone ? owner : 255);
++		*/
++		int num41 = targetNPC.StrikeNPC(strike, noPlayerInteraction: !ownedBySomeone);
+ 		if (ownedBySomeone && attempt.DidNPCDie())
+ 			Main.player[owner].OnKillNPC(ref attempt, this);
+ 
+-		if (ownedBySomeone && Main.player[owner].accDreamCatcher)
++		if (ownedBySomeone && Main.player[owner].accDreamCatcher && !targetNPC.HideStrikeDamage)
+ 			Main.player[owner].addDPS(num41);
+ 
++		/*
+ 		Main.player[owner].TagEffectStack.OnHit(this, targetNPC, num7);
++		*/
++		Main.player[owner].TagEffectStack.OnHit(this, targetNPC, strike);
+ 		flag10 |= num41 > 0 && targetNPC.lifeMax > 5 && friendly && !hostile && aiStyle != 59;
+ 		if (arrow && ownedBySomeone && aiStyle == 1) {
+ 			AI_001_Features aI_001_Features = new AI_001_Features(ai[2]);
+@@ -12386,6 +_,8 @@
+ 		if (type == 710)
+ 			BetsySharpnel(victimIndex);
+ 
++		CombinedHooks.OnHitNPCWithProj(this, targetNPC, strike, num41); // see addDPS above for patch context of num28
++
+ 		if (penetrate > 0 && type != 317 && type != 866) {
+ 			if (type == 357)
+ 				damage = (int)((double)damage * 0.8);
+@@ -12436,8 +_,10 @@
+ 			localAI[0] += 1f;
+ 		}
+ 		else if (type == 611) {
+-			if (localAI[1] <= 0f)
++			if (localAI[1] <= 0f) {
+-				NewProjectile(GetProjectileSource_FromThis(), targetNPC.Center.X, targetNPC.Center.Y, 0f, 0f, 612, damage, 10f, owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
++				Projectile p = Main.projectile[NewProjectile(GetProjectileSource_FromThis(), targetNPC.Center.X, targetNPC.Center.Y, 0f, 0f, 612, damage, 10f, owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f)];
++				p.CritChance = 0; // Fix #4161
++			}
+ 
+ 			localAI[1] = 4f;
+ 		}
+@@ -12511,7 +_,10 @@
+ 			Main.player[owner].SetMeleeHitCooldown(victimIndex, Main.player[owner].itemAnimation);
+ 	}
+ 
++	/*
+ 	public static void TryMakingSnappingStoneStrike(IEntitySource entitySource, Entity targeter, int owner, NPC victim, ref int dmg, int snappingType)
++	*/
++	public static void TryMakingSnappingStoneStrike(IEntitySource entitySource, Entity targeter, int owner, NPC victim, ref NPC.HitModifiers modifiers, int snappingType)
+ 	{
+ 		bool flag = snappingType == 0;
+ 		bool flag2 = snappingType == 1;
+@@ -12525,17 +_,26 @@
+ 		int num3 = 40;
+ 		int num4 = 10;
+ 		if (flag) {
++			/*
+ 			num = (int)((float)num * Main.player[owner].rangedDamage);
++			*/
++			num = (int)Main.player[owner].GetTotalDamage(DamageClass.Ranged).ApplyTo(num);
+ 		}
+ 		else if (flag2) {
+ 			num = 45;
++			/*
+ 			num = (int)((float)num * Main.player[owner].meleeDamage);
++			*/
++			num = (int)Main.player[owner].GetTotalDamage(DamageClass.Melee).ApplyTo(num);
+ 			num3 = 70;
+ 			maxRange = 300f;
+ 		}
+ 		else if (flag3) {
+ 			num = 150;
++			/*
+ 			num = (int)((float)num * Main.player[owner].minionDamage);
++			*/
++			num = (int)Main.player[owner].GetTotalDamage(DamageClass.Summon).ApplyTo(num);
+ 			num3 = 150;
+ 			maxRange = 400f;
+ 		}
+@@ -12596,18 +_,30 @@
+ 		int num13 = num2 - num7;
+ 		int num14 = num3 + num4 * num13;
+ 		if (flag) {
++			/*
+ 			num14 = (int)((float)num14 * Main.player[owner].rangedDamage);
++			*/
++			num14 = (int)Main.player[owner].GetTotalDamage(DamageClass.Ranged).ApplyTo(num14);
+ 		}
+ 		else if (flag2) {
++			/*
+ 			float num15 = Math.Max(Main.player[owner].meleeDamage, Main.player[owner].rangedDamage);
+ 			num14 = (int)((float)num14 * num15);
++			*/
++			num14 = (int)Math.Max(Main.player[owner].GetTotalDamage(DamageClass.Melee).ApplyTo(num14), Main.player[owner].GetTotalDamage(DamageClass.Ranged).ApplyTo(num14));
+ 			victim.AddBuff(323, 180);
+ 		}
+ 		else if (flag3) {
++			/*
+ 			num14 = (int)((float)num14 * Main.player[owner].minionDamage);
++			*/
++			num14 = (int)Main.player[owner].GetTotalDamage(DamageClass.Summon).ApplyTo(num14);
+ 		}
+ 
++		/*
+ 		dmg += num14;
++		*/
++		modifiers.FlatBonusDamage += num14;
+ 		if (flag)
+ 			SoundEngine.PlaySound(SoundID.Item30, Main.player[owner].MountedCenter, 0.3f, 0.08f);
+ 		else if (flag2)
+@@ -12788,6 +_,9 @@
+ 			if (!flag || !Colliding(projRectangle, player.getRect()))
+ 				continue;
+ 
++			if (!CombinedHooks.CanHitPvpWithProj(this, player))
++				continue;
++
+ 			if (aiStyle == 3 && !ProjectileID.Sets.IsAPhaseblade[type]) {
+ 				if (ai[0] == 0f) {
+ 					velocity.X = 0f - velocity.X;
+@@ -12797,7 +_,7 @@
+ 
+ 				ai[0] = 1f;
+ 			}
+-			else if (aiStyle == 16) {
++			else if (aiStyle == 16 || ProjectileID.Sets.Explosive[type]) {
+ 				if (timeLeft > 3)
+ 					timeLeft = 3;
+ 
+@@ -12825,13 +_,22 @@
+ 				timeLeft = 1;
+ 
+ 			bool flag2 = false;
++			/*
+-			if (melee && Main.rand.Next(1, 101) <= Main.player[owner].meleeCrit)
++			if (melee && Main.rand.Next(1, 101) <= Main.player[owner].GetTotalCritChance(DamageClass.Melee))
+ 				flag2 = true;
++			*/
+ 
+ 			int num = Main.DamageVar((int)((float)damage * projectileSpecificDamageMultiplier), Main.player[owner].luck);
+ 			bool dodgeable = IsDamageDodgeable();
++			/*
+ 			if (type == 856)
+ 				ModifyStellarTuneDamage(ref num);
++			*/
++			if (type == 856) {
++				float numAsFloat = (int)num;
++				ModifyStellarTuneDamage(ref numAsFloat);
++				num = (int)numAsFloat;
++			}
+ 
+ 			if ((type == 476 || type == 950) && !npcProj) {
+ 				float x = Main.player[owner].Center.X;
+@@ -12945,10 +_,14 @@
+ 			case 919:
+ 			case 923:
+ 			case 924:
++				// Patch note: 'num' is what should be set to 'ModProjectile.CooldownSlot' on a line below.
+ 				num = ImmunityCooldownID.BossNoCheese;
+ 				break;
+ 		}
++		if (ModProjectile != null)
++			num = ModProjectile.CooldownSlot;
+ 
++		// Extra patch context.
+ 		int myPlayer = Main.myPlayer;
+ 		bool flag = Main.player[myPlayer].active && !Main.player[myPlayer].dead && (!Main.player[myPlayer].immune || num != ImmunityCooldownID.General);
+ 		if (flag && type == 281)
+@@ -12966,6 +_,9 @@
+ 		if (!flag || !Colliding(projRectangle, Main.player[myPlayer].getRect()))
+ 			return;
+ 
++		if (!CombinedHooks.CanBeHitByProjectile(Main.player[myPlayer], this))
++			return;
++
+ 		int num2 = direction;
+ 		num2 = ((!(Main.player[myPlayer].position.X + (float)(Main.player[myPlayer].width / 2) < position.X + (float)(width / 2))) ? 1 : (-1));
+ 		bool flag2 = Main.player[myPlayer].CanParryAgainst(Main.player[myPlayer].Hitbox, base.Hitbox, velocity);
+@@ -12977,15 +_,19 @@
+ 		if (!flag2) {
+ 			SpawnHitVisuals(Main.player[myPlayer]);
+ 			int num3 = Main.DamageVar(damage, 0f - Main.player[owner].luck);
++			// Moved to CombinedHooks.ModifyHitByProjectile
++			/*
+ 			if (Main.player[myPlayer].GetBannerBuffEffect(bannerIdToRespondTo, out var effect))
+ 				num3 = (int)((float)num3 * effect.DamageReceived.Sample(Main.Difficulty));
+ 
+ 			if (Main.player[myPlayer].resistCold && coldDamage)
+ 				num3 = (int)((float)num3 * 0.7f);
++			*/
+ 
+ 			if (!reflected)
+ 				num3 = (int)((float)num3 * hostileDamageScaling.Sample(Main.Difficulty));
+ 
++			// projectiles just do double damage to players :|
+ 			int num4 = 2;
+ 			num3 *= num4;
+ 			if (Main.player[myPlayer].deadMansSweater && trap) {
+@@ -13009,7 +_,8 @@
+ 			if (ProjectileID.Sets.IsAGravestone[type])
+ 				playerIndex = (int)ai[0];
+ 
++			// Added ArmorPenetration argument
+-			if (Main.player[myPlayer].Hurt(PlayerDeathReason.ByProjectile(playerIndex, whoAmI), num5, num2, pvp: false, quiet: false, Crit: false, num, dodgeable) > 0.0 && !Main.player[myPlayer].dead)
++			if (Main.player[myPlayer].Hurt(PlayerDeathReason.ByProjectile(playerIndex, whoAmI), num5, num2, pvp: false, quiet: false, Crit: false, num, dodgeable, armorPenetration: ArmorPenetration) > 0.0 && !Main.player[myPlayer].dead)
+ 				StatusPlayer(Main.player[myPlayer]);
+ 
+ 			if (trap) {
+@@ -13148,10 +_,17 @@
+ 		if (type == 967)
+ 			result.Inflate(10, 10);
+ 
++		ProjectileLoader.ModifyDamageHitbox(this, ref result); // Damage_GetHitbox
+ 		return result;
+ 	}
+ 
++	/// <summary>
++	/// Damages <see cref="Main.LocalPlayer"/> with this projectile if it is <see cref="Colliding(Rectangle, Rectangle)"/> with them. Used by explosives, torch god, and the lightning strike weapon.<br/>
++	/// Deals <see cref="damage"/> unless <see cref="ProjectileID.Sets.FixedSelfDamageForPlayers"/> has an override. Does NOT apply <see cref="hostileDamageScaling"/> or the 2* multiplier from <see cref="Damage_EVP"/><br/>
++	/// The damage counts as PvP damage attributed to <see cref="owner"/> unless this projectile is <see cref="hostile"/>.<br/>
++	/// Clients that want to take damage from another player's projectiles must call this independently (which is how bombs hurt other players in FTW).<br/>
++	/// </summary>
+-	private void SelfHurtPlayers()
++	public void SelfHurtPlayers()
+ 	{
+ 		Player localPlayer = Main.LocalPlayer;
+ 		if (!localPlayer.active || localPlayer.dead || localPlayer.immune || (ownerHitCheck && !CanHitWithMeleeWeapon(localPlayer)) || !Colliding(base.Hitbox, localPlayer.Hitbox))
+@@ -13176,7 +_,8 @@
+ 
+ 		bool dodgeable = IsDamageDodgeable();
+ 		PlayerDeathReason damageSource = PlayerDeathReason.ByProjectile(playerIndex, whoAmI);
++		// Added ArmorPenetration argument
+-		if (localPlayer.Hurt(damageSource, num2, direction, flag, quiet: false, Crit: false, -1, dodgeable) > 0.0 && !localPlayer.dead)
++		if (localPlayer.Hurt(damageSource, num2, direction, flag, quiet: false, Crit: false, -1, dodgeable, armorPenetration: ArmorPenetration) > 0.0 && !localPlayer.dead)
+ 			StatusPlayer(localPlayer);
+ 
+ 		if (trap) {
+@@ -13232,7 +_,7 @@
+ 		return num;
+ 	}
+ 
+-	private static void EmitBlackLightningParticles(Vector2 position)
++	public static void EmitBlackLightningParticles(Vector2 position)
+ 	{
+ 		ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.BlackLightningHit, new ParticleOrchestraSettings {
+ 			PositionInWorld = position
+@@ -13293,10 +_,10 @@
+ 		NewProjectile(GetProjectileSource_FromThis(), vector2, vector, 700, damage, 0f, owner);
+ 	}
+ 
+-	private void ModifyStellarTuneDamage(ref int damage)
++	private void ModifyStellarTuneDamage(ref float damage)
+ 	{
+ 		if (type == 856 && owner >= 0 && owner < 255 && !Collision.CanHit(this, Main.player[owner]))
+-			damage = (int)((double)damage * 0.75);
++			damage = damage * 0.75f;
+ 	}
+ 
+ 	private void CutTiles()
+@@ -13400,13 +_,19 @@
+ 					WorldGen.KillTile(i, j);
+ 					if (Main.netMode != 0)
+ 						NetMessage.SendData(17, -1, -1, null, 0, i, j);
++					// Extra patch context.
+ 				}
+ 			}
+ 		}
++
++		ProjectileLoader.CutTiles(this); // CutTilesAt
+ 	}
+ 
+ 	private bool CanCutTiles()
+ 	{
++		if (ProjectileLoader.CanCutTiles(this) is bool modResult)
++			return modResult;
++
+ 		if (type == 1041 && ai[0] < 0f)
+ 			return false;
+ 
+@@ -13430,6 +_,7 @@
+ 
+ 				vector2.Y /= num;
+ 				float num2 = 55f;
++				ProjectileLoader.FlailSpinCollisionRange(this, ref num2);
+ 				CollisionVisualizer.VisualizeElipticalLine(mountedCenter, vector, num2, 1f, num, needsCanHitCheck: false);
+ 				return vector2.Length() <= num2;
+ 			}
+@@ -13860,6 +_,9 @@
+ 			}
+ 		}
+ 
++		if (ProjectileLoader.Colliding(this, myRect, targetRect) is bool modColliding)
++			return modColliding;
++
+ 		CollisionVisualizer.VisualizeRects(myRect, targetRect, needsCanHitCheck: false);
+ 		if (myRect.Intersects(targetRect))
+ 			return true;
+@@ -14569,9 +_,18 @@
+ 			if (!noEnchantmentVisuals)
+ 				UpdateEnchantmentVisuals();
+ 
++			/*
+ 			if (numUpdates == -1 && (minion || sentry)) {
++			*/
++			if ((minion || sentry || ContinuouslyUpdateDamageStats)) {
+ 				Player player2 = Main.player[owner];
++
++				/*
+ 				damage = (int)((float)originalDamage * player2.minionDamage + 5E-06f);
++				*/
++				damage = (int)player2.GetTotalDamage(DamageType).ApplyTo(originalDamage);
++				CritChance = (int)(OriginalCritChance + player2.GetTotalCritChance(DamageType) + 5E-06f);
++				ArmorPenetration = (int)(OriginalArmorPenetration + player2.GetTotalArmorPenetration(DamageType) + 5E-06f);
+ 			}
+ 
+ 			if (minion && numUpdates == -1 && type != 625 && type != 628) {
+@@ -14624,7 +_,9 @@
+ 			if (soundDelay > 0)
+ 				soundDelay--;
+ 
++			/* #VanillaNetUpdateBug - ignoring netUpdate = true statements outside Projectile.Update
+ 			netUpdate = false;
++			*/
+ 			if (active)
+ 				AI();
+ 
+@@ -15025,6 +_,9 @@
+ 				else {
+ 					netUpdate2 = true;
+ 				}
++
++				// #VanillaNetUpdateBug 
++				netUpdate = false;
+ 			}
+ 
+ 			if (netSpam > 0)
+@@ -15034,7 +_,9 @@
+ 		if (active && Main.netMode == 2)
+ 			RecheckSectionsForSkippedUpdates();
+ 
++		/* #VanillaNetUpdateBug - moved earlier, after a SyncProjectile is sent, or netUpdate2 is set
+ 		netUpdate = false;
++		*/
+ 	}
+ 
+ 	private void RecheckSectionsForSkippedUpdates()
+@@ -15095,9 +_,16 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Spawns weapon enchantment visuals the specified location. <paramref name="boxPosition"/> is the top left corner of the intended spawn area and <paramref name="boxWidth"/> and <paramref name="boxHeight"/> dictate the spawn area.
++	/// <para/> This method is automatically called for all projectiles that are not <see cref="npcProj"/> and not <see cref="noEnchantmentVisuals"/>. Modders can use <see cref="noEnchantmentVisuals"/> to prevent the automatic calling of this method and manually call this method in <see cref="ModProjectile.AI"/> to customize the intended enchantment visuals position. Set <see cref="noEnchantments"/> to true on projectiles that shouldn't have enchantment visuals or effects at all.
++	/// </summary>
+ 	public void EmitEnchantmentVisualsAt(Vector2 boxPosition, int boxWidth, int boxHeight)
+ 	{
++		CombinedHooks.EmitEnchantmentVisualsAt(this, boxPosition, boxWidth, boxHeight);
++
+ 		Player player = Main.player[owner];
++
+ 		if (player.frostBurn && (melee || ranged) && friendly && !hostile && !noEnchantments && Main.rand.Next(2 * (1 + extraUpdates)) == 0) {
+ 			int num = Dust.NewDust(boxPosition, boxWidth, boxHeight, 135, velocity.X * 0.2f + (float)(direction * 3), velocity.Y * 0.2f, 100, default(Color), 2f);
+ 			Main.dust[num].noGravity = true;
+@@ -15323,9 +_,23 @@
+ 
+ 			Vector2 lastVelocity = velocity;
+ 			GetCollisionParams(out var resizeAnchor, out var colWidth, out var colHeight);
++			bool bypass = !ProjectileLoader.TileCollideStyle(this, ref colWidth, ref colHeight, ref flag6, ref resizeAnchor);
+ 			Vector2 vector = base.Center - new Vector2(colWidth, colHeight) * resizeAnchor;
++
++			if (bypass) { } else
+ 			if (((type != 440 && type != 449 && type != 606) || ai[1] != 1f) && (type != 466 || localAI[1] != 1f) && (type != 580 || !(localAI[1] > 0f)) && (type != 640 || !(localAI[1] > 0f))) {
++				//TML: base.Center isn't correct due to snapping, we have to calculate it without that.
++				//Vector2 center = base.position + new Vector2(base.width, base.height) * 0.5f;
++				//Vector2 vector2 = center - new Vector2(colWidth, colHeight) * hitboxCenterFrac;
++
+ 				if (aiStyle == 10) {
++					velocity = Collision.TileCollision(position, base.velocity, colWidth, colHeight, flag6, flag6);
++
++					if (type >= ProjectileID.CopperCoinsFalling && type <= ProjectileID.PlatinumCoinsFalling)
++						velocity = Collision.AnyCollisionWithSpecificTiles(position, base.velocity, colWidth, colHeight, TileID.Sets.Falling, evenActuated: true);
++
++					//TML: This section was rewritten above so it is affected by ProjectileLoader.TileCollideStyle
++					/*
+ 					if (type >= 736 && type <= 738) {
+ 						velocity = Collision.TileCollision(position, velocity, width, height, flag6, flag6);
+ 					}
+@@ -15339,6 +_,7 @@
+ 					else {
+ 						velocity = Collision.TileCollision(position, velocity, width, height, flag6, flag6);
+ 					}
++					*/
+ 				}
+ 				else if (wet) {
+ 					if (shimmerWet) {
+@@ -15637,6 +_,7 @@
+ 					}
+ 				}
+ 
++				if (!ProjectileLoader.OnTileCollide(this, lastVelocity)) { } else
+ 				if (type == 663 || type == 665 || type == 667 || type == 677 || type == 678 || type == 679 || type == 691 || type == 692 || type == 693 || type == 688 || type == 689 || type == 690) {
+ 					position += velocity;
+ 					velocity = Vector2.Zero;
+@@ -16987,7 +_,7 @@
+ 								}
+ 							}
+ 						}
+-						else if (aiStyle == 16) {
++						else if (aiStyle == 16|| ProjectileID.Sets.Explosive[type]) {
+ 							if (type == 1088) {
+ 								Point plantPoint = Point.Zero;
+ 								if (AI_016_CanAcornPlant(out plantPoint))
+@@ -17564,6 +_,9 @@
+ 		if (aiStyle == 4 || aiStyle == 38 || aiStyle == 84 || aiStyle == 148 || (aiStyle == 7 && ai[0] == 2f) || ((type == 440 || type == 449 || type == 606) && ai[1] == 1f) || (aiStyle == 93 && ai[0] < 0f) || type == 540 || type == 756 || type == 818 || type == 856 || type == 961 || type == 1041 || type == 1125 || type == 933 || type == 1100 || ProjectileID.Sets.IsAGolfBall[type])
+ 			return;
+ 
++		if (!ProjectileLoader.ShouldUpdatePosition(this))
++			return;
++
+ 		if (wet)
+ 			position += wetVelocity;
+ 		else
+@@ -17816,6 +_,9 @@
+ 
+ 		fisher.junk = Main.rand.Next(50) > fisher.fishingLevel && Main.rand.Next(50) > fisher.fishingLevel && fisher.waterTilesCount < fisher.waterNeededToFish;
+ 		FishingCheck_RollDropLevels(fisher.fishingLevel, out fisher.common, out fisher.uncommon, out fisher.rare, out fisher.veryrare, out fisher.legendary, out fisher.crate);
++
++		PlayerLoader.ModifyFishingAttempt(Main.player[owner], ref fisher);
++
+ 		FishingCheck_ProbeForQuestFish(ref fisher);
+ 		PrepareFishingContext(context, fisher);
+ 		return true;
+@@ -17826,11 +_,27 @@
+ 		FishingCheck_RollEnemySpawns(ref fisher);
+ 		FishingCheck_RollItemDrop(ref fisher);
+ 		bool flag = false;
++
++		var sonar = new AdvancedPopupRequest();
++		Vector2 sonarPosition = new Vector2(position.X, position.Y); // Bobber position as default
++		PlayerLoader.CatchFish(Main.player[owner], fisher, ref fisher.rolledItemDrop, ref fisher.rolledEnemySpawn, ref sonar, ref sonarPosition);
++
++		if (sonar.Text != null && Main.player[owner].sonarPotion) {
++			PopupText.AssignAsSonarText(PopupText.NewText(sonar, sonarPosition));
++		}
++
+ 		if (fisher.rolledItemDrop > 0) {
+-			if (Main.player[owner].sonarPotion) {
++			if (sonar.Text == null && Main.player[owner].sonarPotion) {
+ 				Item item = new Item();
+ 				item.SetDefaults(fisher.rolledItemDrop);
++				/* Fix #4042 by referencing corresponding sonar popupText directly
+ 				PopupText.AssignAsSonarText(PopupText.NewText(PopupTextContext.SonarAlert, item, base.Center, 1, noStack: true));
++				*/
++				int sonarPopupText = PopupText.NewText(PopupTextContext.SonarAlert, item, base.Center, 1, noStack: true);
++				if (sonarPopupText >= 0)
++					PopupText.popupText[sonarPopupText].NoStack = true;
++				PopupText.AssignAsSonarText(sonarPopupText);
++				ai[2] = sonarPopupText + 1;
+ 				SoundEngine.PlaySound(SoundID.SonarPotion, position);
+ 			}
+ 
+@@ -17843,7 +_,7 @@
+ 		}
+ 
+ 		if (fisher.rolledEnemySpawn > 0) {
+-			if (Main.player[owner].sonarPotion) {
++			if (sonar.Text == null && Main.player[owner].sonarPotion) {
+ 				PopupText.AssignAsSonarText(PopupText.NewText(PopupTextContext.SonarAlert, fisher.rolledEnemySpawn, base.Center, stay5TimesLonger: false));
+ 				SoundEngine.PlaySound(SoundID.SonarPotion, position);
+ 			}
+@@ -18924,6 +_,9 @@
+ 					return 0.77f;
+ 				case "Random":
+ 					return Main.rand.NextFloat();
++				case "bluemagic123":
++				case "blushiemagic":
++					return 0.55f + (float)Math.Cos(Main.time / 120.0 * 6.2831854820251465) * 0.1f;
+ 			}
+ 		}
+ 
+@@ -19070,6 +_,8 @@
+ 		}
+ 	}
+ 
++	// Original vanilla methods:
++	/*
+ 	public static IEntitySource GetNoneSource() => null;
+ 	public IEntitySource GetNPCSource_FromThis() => new EntitySource_Parent(this);
+ 	public IEntitySource GetProjectileSource_FromThis() => new EntitySource_Parent(this);
+@@ -19078,6 +_,22 @@
+ 	public IEntitySource GetProjectileSource_OnHit(Entity victim, int projectileSourceId) => new EntitySource_OnHit_ByProjectileSourceID(this, victim, projectileSourceId);
+ 	public IEntitySource GetItemSource_OnHit(Entity victim, int itemSourceId) => new EntitySource_OnHit_ByItemSourceID(this, victim, itemSourceId);
+ 	public static IEntitySource InheritSource(Projectile projectile) => projectile?.GetProjectileSource_FromThis();
++	*/
++
++	// Internal redirects:
++
++	internal IEntitySource GetNPCSource_FromThis() => GetSource_FromThis();
++	internal IEntitySource GetProjectileSource_FromThis() => GetSource_FromThis();
++	internal IEntitySource GetItemSource_FromThis() => GetSource_FromThis();
++	internal IEntitySource GetItemSource_DropAsItem() => GetSource_DropAsItem();
++	internal IEntitySource GetProjectileSource_OnHit(Entity victim, int projectileSourceId) => GetSource_OnHit(victim, context: ProjectileSourceID.ToContextString(projectileSourceId));
++	internal IEntitySource GetItemSource_OnHit(Entity victim, int itemSourceId) => GetSource_OnHit(victim, ItemSourceID.ToContextString(itemSourceId));
++
++	internal static IEntitySource GetNoneSource() => GetSource_None();
++
++	// Public API methods can be found in:
++	//   Entity.TML.Sources.cs;
++	//   Projectile.TML.Sources.cs (if exists);
+ 
+ 	private void AI_152_SuperStarSlash()
+ 	{
+@@ -19187,6 +_,9 @@
+ 		tileCollide = false;
+ 	}
+ 
++	/// <summary>
++	/// Changes the <see cref="Entity.width"/> and <see cref="Entity.height"/> of the projectile while preserving the <see cref="Entity.Center"/>. Useful for explosive projectiles that expand their hitbox while exploding.
++	/// </summary>
+ 	public void Resize(int newWidth, int newHeight)
+ 	{
+ 		position = base.Center;
+@@ -19228,7 +_,7 @@
+ 			velocity.X *= 1.1f;
+ 			velocity.X = Utils.Clamp(velocity.X, -14f, 14f);
+ 		}
+-		else if (aiStyle == 1 || aiStyle == 16 || aiStyle == 40 || type == 229) {
++		else if (aiStyle == 1 || (aiStyle == 16 || ProjectileID.Sets.Explosive[type]) || aiStyle == 40 || type == 229) {
+ 			int num = (int)(base.Center.X / 16f);
+ 			int num2 = (int)(position.Y / 16f);
+ 			if (WorldGen.InWorld(num, num2) && Main.tile[num, num2] != null && Main.tile[num, num2].liquid == byte.MaxValue && Main.tile[num, num2].shimmer() && WorldGen.InWorld(num, num2 - 1) && Main.tile[num, num2 - 1] != null && Main.tile[num, num2 - 1].liquid > 0 && Main.tile[num, num2 - 1].shimmer()) {
+@@ -19302,7 +_,7 @@
+ 				timeLeft -= 20;
+ 			}
+ 		}
+-		else if (aiStyle == 14 || aiStyle == 16) {
++		else if (aiStyle == 14 || (aiStyle == 16 || ProjectileID.Sets.Explosive[type])) {
+ 			if (timeLeft > 3000)
+ 				timeLeft -= 60;
+ 
+@@ -19341,7 +_,18 @@
+ 		}
+ 	}
+ 
+-	private bool AI_DisplayDoll_ItemDisplay(Player doll, Item weapon, TEDisplayDoll.DisplayDollPose pose, float rotationAddon = 0f)
++	/// <summary>
++	/// This method set the location and rotation of the mannequin's held item. Used by several different types of items.
++	/// <para> The <c>Projectile.Center</c> is set to the mannequin's <see cref="Player.HandPosition"/>. </para>
++	/// <para> The <c>Projectile.Rotation</c> is determined by the mannequin's <see cref="TEDisplayDoll.DisplayDollPose.ItemAimRadians"/> if the use style that the item uses has aim values defined, the item's <see cref="Item.shootSpeed"/>, and the item's <see cref="Item.scale"/>. Otherwise, it will be 0. </para>
++	/// <para> If the mannequin is facing left, + Pi/2 will be added to the rotation. </para>
++	/// </summary>
++	/// <param name="doll"> The mannequin. </param>
++	/// <param name="weapon"> The associated item instance. </param>
++	/// <param name="pose"> The mannequin's current pose. </param>
++	/// <param name="rotationAddon"> An optional additional rotation that will be added at the end. </param>
++	/// <returns></returns>
++	public bool AI_DisplayDoll_ItemDisplay(Player doll, Item weapon, TEDisplayDoll.DisplayDollPose pose, float rotationAddon = 0f) // TML: Made public
+ 	{
+ 		spriteDirection = direction;
+ 		Vector2 spinningpoint = Vector2.UnitX * weapon.shootSpeed * weapon.scale;
+@@ -19381,7 +_,16 @@
+ 		if ((uint)(pose2 - 4) <= 4u)
+ 			flag = true;
+ 
++		int originalType = this.type;
++		int aiType = this.type;
++		if (ModProjectile?.AIType > 0) {
++			aiType = ModProjectile.AIType;
++		}
+ 		int num = aiStyle;
++		if (!ProjectileLoader.DisplayDollSettings(this, doll, pose, weapon, ref num, ref aiType))
++			goto SkipVanillaLogic;
++		this.type = aiType;
++
+ 		switch (num) {
+ 			default:
+ 				botherDrawing = false;
+@@ -19887,10 +_,18 @@
+ 					botherDrawing = false;
+ 				break;
+ 		}
++
++		SkipVanillaLogic:
++		this.type = originalType; // AI_DisplayDoll restore original projectile type.
+ 	}
+ 
+ 	public void AI()
+ 	{
++		ProjectileLoader.ProjectileAI(this);
++	}
++
++	public void VanillaAI()
++	{
+ 		if (aiStyle == 1) {
+ 			AI_001();
+ 		}
+@@ -20775,7 +_,7 @@
+ 							treeHeightAddon = 15;
+ 
+ 						Tile tile = Main.tile[num58, num59];
+-						if (tile.type >= 0 && tile.type < TileID.Count && TileID.Sets.CommonSapling[tile.type]) {
++						if (tile.type >= 0 && TileID.Sets.CommonSapling[tile.type]) {
+ 							if (Main.remixWorld && num59 >= (int)Main.worldSurface - 1 && num59 < Main.maxTilesY - 20)
+ 								WorldGen.AttemptToGrowTreeFromSapling(num58, num59, underground: false, treeHeightAddon, ignoreWalls: true);
+ 
+@@ -27937,7 +_,7 @@
+ 					int num786 = (int)base.Center.Y / 16;
+ 					for (int num787 = num785 - num784; num787 <= num785 + num784; num787++) {
+ 						for (int num788 = num786 - num784; num788 <= num786 + num784; num788++) {
+-							if (Main.rand.Next(4) == 0 && new Vector2(num785 - num787, num786 - num788).Length() < (float)num784 && num787 > 0 && num787 < Main.maxTilesX - 1 && num788 > 0 && num788 < Main.maxTilesY - 1 && Main.tile[num787, num788] != null && Main.tile[num787, num788].active() && Main.IsTileSpelunkable(Main.tile[num787, num788])) {
++							if (Main.rand.Next(4) == 0 && new Vector2(num785 - num787, num786 - num788).Length() < (float)num784 && num787 > 0 && num787 < Main.maxTilesX - 1 && num788 > 0 && num788 < Main.maxTilesY - 1 && Main.tile[num787, num788] != null && Main.tile[num787, num788].active() && Main.IsTileSpelunkable(num787, num788)) {
+ 								int num789 = Dust.NewDust(new Vector2(num787 * 16, num788 * 16), 16, 16, 204, 0f, 0f, 150, default(Color), 0.3f);
+ 								Main.dust[num789].fadeIn = 0.75f;
+ 								Dust dust2 = Main.dust[num789];
+@@ -30613,7 +_,7 @@
+ 					for (int num948 = num946 - num945; num948 <= num946 + num945; num948++) {
+ 						for (int num949 = num947 - num945; num949 <= num947 + num945; num949++) {
+ 							int num950 = Main.rand.Next(8);
+-							if (num950 < 4 && new Vector2(num946 - num948, num947 - num949).Length() < (float)num945 && Main.tile[num948, num949] != null && Main.tile[num948, num949].active() && Main.IsTileSpelunkable(Main.tile[num948, num949])) {
++							if (num950 < 4 && new Vector2(num946 - num948, num947 - num949).Length() < (float)num945 && Main.tile[num948, num949] != null && Main.tile[num948, num949].active() && Main.IsTileSpelunkable(num948, num949)) {
+ 								float num951 = Distance(new Vector2(num948 * 16 + 8, num949 * 16 + 8));
+ 								if (num951 < num944 || num944 == -1f) {
+ 									num944 = num951;
+@@ -35358,8 +_,11 @@
+ 				NetMessage.SendData(32, -1, -1, null, chestIndex, num);
+ 		}
+ 
++		//TML: Added context below
++		const string Context = "GasTrap";
++
+ 		if (!flag)
+-			Item.NewItem(center: new Vector2(theChest.x * 16 + gasOffsetX, theChest.y * 16 + gasOffsetY), source: new EntitySource_OverfullChest(theChest.x, theChest.y, theChest), type: 5356);
++			Item.NewItem(center: new Vector2(theChest.x * 16 + gasOffsetX, theChest.y * 16 + gasOffsetY), source: new EntitySource_OverfullChest(theChest.x, theChest.y, theChest, Context), type: 5356);
+ 	}
+ 
+ 	private void AI_111_DryadsWard()
+@@ -36037,7 +_,7 @@
+ 				if (!IsTileSolidForImpact(tileSafely) || IsTileSolidForImpact(Framing.GetTileSafely(i, k - 1)))
+ 					continue;
+ 
+-				int num4 = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely) * 6;
++				int num4 = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely, i, k) * 6;
+ 				for (int l = 0; l < num4; l++) {
+ 					Dust obj = Main.dust[WorldGen.KillTile_MakeTileDust(i, k, tileSafely)];
+ 					obj.velocity.Y -= 3f + (float)num2 * 1f;
+@@ -36116,7 +_,7 @@
+ 	{
+ 		if (localAI[0] == 0f) {
+ 			if (type == 984) {
+-				SoundEffectInstance soundEffectInstance = SoundEngine.PlaySound(SoundID.Item60, position);
++				SoundEffectInstance soundEffectInstance = SoundEngine.PlaySound((SoundStyle?)SoundID.Item60, position);
+ 				if (soundEffectInstance != null)
+ 					soundEffectInstance.Volume *= 0.65f;
+ 			}
+@@ -36353,7 +_,7 @@
+ 	{
+ 		if (soundDelay == 0) {
+ 			soundDelay = -1;
+-			SoundEffectInstance soundEffectInstance = SoundEngine.PlaySound(SoundID.Item60, base.Center);
++			SoundEffectInstance soundEffectInstance = SoundEngine.PlaySound((SoundStyle?)SoundID.Item60, base.Center);
+ 			if (soundEffectInstance != null)
+ 				soundEffectInstance.Volume *= 0.15f * ai[0];
+ 		}
+@@ -36735,7 +_,7 @@
+ 		}
+ 
+ 		if (flag) {
+-			player.CheckMana(player.inventory[player.selectedItem].mana, pay: true);
++			player.CheckMana(player.inventory[player.selectedItem], pay: true);
+ 			localAI[0] = 1f;
+ 		}
+ 	}
+@@ -37775,8 +_,14 @@
+ 				break;
+ 		}
+ 
++		float spinVisualDistance = 30f;
++		ProjectileLoader.FlailStats(this, ref num, ref num2, ref num3, ref num4, ref num5, ref num6, ref num7, ref num14, ref spinVisualDistance);
++
++		/*
+ 		float meleeSpeed = player.meleeSpeed;
+ 		float num16 = 1f / meleeSpeed;
++		*/
++		float num16 = 1f / player.inverseMeleeSpeed;
+ 		num2 *= num16;
+ 		num8 *= num16;
+ 		num9 *= num16;
+@@ -37837,7 +_,7 @@
+ 				if (vector6.Y * player.gravDir > 0f)
+ 					vector6.Y *= 0.5f;
+ 
+-				base.Center = mountedCenter + vector6 * num15;
++				base.Center = mountedCenter + vector6 * spinVisualDistance; // TML: 30->spinVisualDistance
+ 				velocity = Vector2.Zero;
+ 				localNPCHitCooldown = num12;
+ 				break;
+@@ -38168,7 +_,10 @@
+ 			}
+ 		}
+ 		else if (ai[0] == 1f) {
++			/*
+ 			float meleeSpeed = Main.player[owner].meleeSpeed;
++			*/
++			float meleeSpeed = Main.player[owner].inverseMeleeSpeed;
+ 			float num5 = 14f / meleeSpeed;
+ 			float num6 = 0.9f / meleeSpeed;
+ 			float num7 = 300f / meleeSpeed;
+@@ -38420,7 +_,7 @@
+ 
+ 					if (flag3) {
+ 						bool flag4 = false;
+-						if (!flag || player.CheckMana(player.inventory[player.selectedItem].mana, pay: true)) {
++						if (!flag || player.CheckMana(player.inventory[player.selectedItem], pay: true)) {
+ 							int num3 = damage;
+ 							position = base.Center;
+ 							int num4 = 0;
+@@ -39352,6 +_,15 @@
+ 		return result;
+ 	}
+ 
++	/// <summary>
++	/// Finds the closest NPC to this projectile which can be targeted and which it has line of sight to.
++	/// </summary>
++	/// <param name="maxRange">
++	/// The maximum range at which this projectile should search out a target, measured in pixels.<br/>
++	/// Defaults to 800 (50 tiles). Each tile, for reference, measures out to be 16x16 pixels.
++	/// </param>
++	/// <param name="ignoreTargets">NPC indexes to ignore</param>
++	/// <returns>The index, in <see cref="Main.npc"/>, of the closest targetable NPC.</returns>
+ 	public int FindTargetWithLineOfSight(float maxRange = 800f, ICollection<int> ignoreTargets = null) => FindTargetWithLineOfSight(this, maxRange, ignoreTargets);
+ 
+ 	public static int FindTargetWithLineOfSight(Entity targeter, float maxRange = 800f, ICollection<int> ignoreTargets = null)
+@@ -39881,7 +_,10 @@
+ 				break;
+ 		}
+ 
++		/*
+ 		num4 *= 1f / master.meleeSpeed;
++		*/
++		num4 *= 1f / master.inverseMeleeSpeed;
+ 		float num7 = num3 + num4 * num2;
+ 		float num8 = num5 + num6 * num2;
+ 		float f = velocity.ToRotation();
+@@ -40078,7 +_,7 @@
+ 			ai[1] += 1f;
+ 		}
+ 
+-		if (Main.player[owner].itemAnimation == 0)
++		if (Main.player[owner].ItemAnimationEndingOrEnded)
+ 			Kill();
+ 
+ 		rotation = (float)Math.Atan2(velocity.Y, velocity.X) + 2.355f;
+@@ -40343,10 +_,16 @@
+ 			Kill();
+ 	}
+ 
++	/// <summary>
++	/// Used to adjust projectile properties immediately before the projectile becomes an explosion. This is called on projectiles using the <see cref="ProjAIStyleID.Explosive"/> aiStyle or projectiles that are contained in the <see cref="ProjectileID.Sets.Explosive"/> set. It won't be called if ai[0] is 1000, indicating the projectile is being despawned manually by the player. By default, tileCollide is set to false and alpha is set to 255.
++	/// <para/> Called from <see cref="Kill"/>, immediately before the explosion deals its damage, and therefore runs on every client and the server.
++	/// <para/> Calls the <see cref="ProjectileLoader.PrepareBombToBlow(Projectile)"/> method.
++	/// </summary>
+-	private void PrepareBombToBlow()
++	public void PrepareBombToBlow()
+ 	{
+ 		tileCollide = false;
++		if (type < ProjectileID.Count) // This seems unused and could cause issues for modded projectiles.
+-		ai[1] = 0f;
++			ai[1] = 0f;
+ 		alpha = 255;
+ 		if (type == 28 || type == 37 || type == 516 || type == 519) {
+ 			Resize(128, 128);
+@@ -40408,6 +_,7 @@
+ 			Resize(200, 200);
+ 			knockBack = 10f;
+ 		}
++		ProjectileLoader.PrepareBombToBlow(this);
+ 	}
+ 
+ 	private bool AI_016_CanAcornPlant(out Point plantPoint)
+@@ -41704,9 +_,20 @@
+ 		if (proj.isAPreviewDisplayDoll)
+ 			timeToFlyOut = 60f;
+ 
++		segments = proj.WhipSettings.Segments;
++		rangeMultiplier = proj.WhipSettings.RangeMultiplier;
++
+ 		if (proj.ai[2] >= 1000f)
+ 			timeToFlyOut = proj.ai[2] - 1000f;
+ 
++		// Moved from below
++		if (proj.type == 1035 && proj.ai[2] >= 10f)
++			timeToFlyOut = 30 * proj.MaxUpdates;
++	}
++
++	//TML: Method split, called from DefaultToWhip now.
++	private static void VanillaWhipSettings(Projectile proj, out int segments, out float rangeMultiplier)
++	{
+ 		segments = 20;
+ 		rangeMultiplier = 1f;
+ 		switch (proj.type) {
+@@ -41771,8 +_,10 @@
+ 			case 1035:
+ 				segments = 30;
+ 				rangeMultiplier *= 2.2f;
++				/*
+ 				if (proj.ai[2] >= 10f)
+ 					timeToFlyOut = 30 * proj.MaxUpdates;
++				*/
+ 				break;
+ 		}
+ 	}
+@@ -45408,6 +_,9 @@
+ 				if (num3 > (float)num9)
+ 					ai[0] = 1f;
+ 			}
++			else if (ProjectileLoader.GrappleOutOfRange(num3, this)) {
++				ai[0] = 1f;
++			}
+ 
+ 			Vector2 vector3 = base.Center - new Vector2(5f);
+ 			Vector2 vector4 = base.Center + new Vector2(5f);
+@@ -45442,7 +_,8 @@
+ 						continue;
+ 
+ 					Tile theTile = Main.tile[i, j];
++					// TML: Changed from tile to coords
+-					if (!AI_007_GrapplingHooks_CanTileBeLatchedOnTo(theTile) || Main.player[owner].IsBlacklistedForGrappling(new Point(i, j)))
++					if (!AI_007_GrapplingHooks_CanTileBeLatchedOnTo(i, j) || Main.player[owner].IsBlacklistedForGrappling(new Point(i, j)))
+ 						continue;
+ 
+ 					if (Main.player[owner].grapCount < 10) {
+@@ -45475,6 +_,8 @@
+ 					if (type >= 646 && type <= 649)
+ 						num17 = 4;
+ 
++					ProjectileLoader.NumGrappleHooks(this, Main.player[owner], ref num17);
++
+ 					for (int k = 0; k < 1000; k++) {
+ 						if (Main.projectile[k].active && Main.projectile[k].owner == owner && ((Main.projectile[k].aiStyle == 7 && Main.projectile[k].ai[0] == 2f) || k == whoAmI)) {
+ 							if (Main.projectile[k].timeLeft < num16) {
+@@ -45552,6 +_,8 @@
+ 			if (type == 332)
+ 				num18 = 17f;
+ 
++			ProjectileLoader.GrappleRetreatSpeed(this, Main.player[owner], ref num18);
++
+ 			if (num3 < 24f)
+ 				Kill();
+ 
+@@ -45567,7 +_,8 @@
+ 				Main.tile[point3.X, point3.Y] = new Tile();
+ 
+ 			bool flag = true;
++			// TML: Changed from tile to coords
+-			if (AI_007_GrapplingHooks_CanTileBeLatchedOnTo(Main.tile[point3.X, point3.Y]))
++			if (AI_007_GrapplingHooks_CanTileBeLatchedOnTo(point3.X, point3.Y))
+ 				flag = false;
+ 
+ 			if (flag) {
+@@ -45580,7 +_,7 @@
+ 		}
+ 	}
+ 
+-	private bool AI_007_GrapplingHooks_CanTileBeLatchedOnTo(Tile theTile)
++	private bool AI_007_GrapplingHooks_CanTileBeLatchedOnTo_Vanilla(Tile theTile)
+ 	{
+ 		if (!theTile.nactive())
+ 			return false;
+@@ -45591,6 +_,15 @@
+ 		return Main.tileSolid[theTile.type] | (theTile.type == 314) | (type == 865 && TileID.Sets.IsATreeTrunk[theTile.type]) | (type == 865 && theTile.type == 323);
+ 	}
+ 
++	// Call sites changed to pass (x, y) instead of tile
++	private bool AI_007_GrapplingHooks_CanTileBeLatchedOnTo(int x, int y)
++	{
++		if (ProjectileLoader.GrappleCanLatchOnTo(this, Main.player[owner], x, y) is bool modOverride)
++			return modOverride;
++
++		return AI_007_GrapplingHooks_CanTileBeLatchedOnTo_Vanilla(Main.tile[x, y]);
++	}
++
+ 	private void AI_147_Celeb2Rocket()
+ 	{
+ 		int num = 0;
+@@ -45773,7 +_,7 @@
+ 			return;
+ 		}
+ 
+-		ai[0] += Main.dayRate;
++		ai[0] += (float)Main.desiredWorldEventsUpdateRate;
+ 		if (localAI[0] == 0f && Main.netMode != 2) {
+ 			localAI[0] = 1f;
+ 			if ((double)Main.LocalPlayer.position.Y < Main.worldSurface * 16.0)
+@@ -46081,7 +_,7 @@
+ 					if (tileSafely2.active() && Main.tileSolid[tileSafely2.type] && !Main.tileSolidTop[tileSafely2.type])
+ 						continue;
+ 
+-					int num4 = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely);
++					int num4 = WorldGen.KillTile_GetTileDustAmount(true, tileSafely, j, k);
+ 					for (int l = 0; l < num4; l++) {
+ 						Dust obj = Main.dust[WorldGen.KillTile_MakeTileDust(j, k, tileSafely)];
+ 						obj.velocity.Y -= 3f + (float)num3 * 1.5f;
+@@ -46515,6 +_,9 @@
+ 			item.stack = stack2;
+ 		}
+ 
++		PlayerLoader.ModifyCaughtFish(thePlayer, item);
++		ItemLoader.CaughtFishStack(item);
++
+ 		thePlayer.QuickSpawnItem(new EntitySource_FishedOut(this), item);
+ 	}
+ 
+@@ -56505,7 +_,7 @@
+ 			}
+ 
+ 			if (flag && Main.myPlayer == owner) {
+-				if (player.channel && player.CheckMana(player.inventory[player.selectedItem].mana, pay: true) && !player.noItems && !player.CCed) {
++				if (player.channel && player.CheckMana(player.inventory[player.selectedItem], pay: true) && !player.noItems && !player.CCed) {
+ 					float num8 = player.inventory[player.selectedItem].shootSpeed * scale;
+ 					Vector2 vector3 = vector;
+ 					Vector2 value = Main.screenPosition + new Vector2(Main.mouseX, Main.mouseY) - vector3;
+@@ -56744,7 +_,7 @@
+ 
+ 			if (flag5 && Main.myPlayer == owner) {
+ 				bool flag6 = false;
+-				flag6 = !flag3 || player.CheckMana(player.inventory[player.selectedItem].mana, pay: true);
++				flag6 = !flag3 || player.CheckMana(player.inventory[player.selectedItem], pay: true);
+ 				if (player.channel && flag6 && !player.noItems && !player.CCed) {
+ 					if ((int)ai[0] == 180) {
+ 						Vector2 center = base.Center;
+@@ -56803,7 +_,11 @@
+ 			if (ai[0] > 120f)
+ 				num37 = 5f;
+ 
++			/*
+ 			damage = (int)((float)player.inventory[player.selectedItem].damage * player.magicDamage);
++			*/
++			damage = (int)player.GetTotalDamage(DamageClass.Magic).ApplyTo(player.inventory[player.selectedItem].damage);
++
+ 			ai[0] += 1f;
+ 			ai[1] += 1f;
+ 			bool flag8 = false;
+@@ -56855,7 +_,7 @@
+ 
+ 			if (flag9 && Main.myPlayer == owner) {
+ 				bool flag10 = false;
+-				flag10 = !flag8 || player.CheckMana(player.inventory[player.selectedItem].mana, pay: true);
++				flag10 = !flag8 || player.CheckMana(player.inventory[player.selectedItem], pay: true);
+ 				if (player.channel && flag10 && !player.noItems && !player.CCed) {
+ 					if (ai[0] == 1f) {
+ 						Vector2 center2 = base.Center;
+@@ -57820,7 +_,11 @@
+ 				localAI[0] += (float)Main.rand.Next(10, 31) * 0.1f;
+ 
+ 			float num = localAI[0] / 60f;
++
++			/*
+ 			num /= (1f + Main.player[owner].meleeSpeed) / 2f;
++			*/
++			num /= (1f + Main.player[owner].inverseMeleeSpeed) / 2f;
+ 			float num2 = ProjectileID.Sets.YoyosLifeTimeMultiplier[type];
+ 			if (Main.player[Main.myPlayer].yoyoString && num2 > 0f)
+ 				num2 *= 1.5f;
+@@ -57940,12 +_,23 @@
+ 		if (Main.player[owner].yoyoString)
+ 			num11 = num11 * 1.25f + 30f;
+ 
++		/*
+ 		num11 /= (1f + Main.player[owner].meleeSpeed * 3f) / 4f;
+ 		num9 /= (1f + Main.player[owner].meleeSpeed * 3f) / 4f;
++		*/
++		num11 /= (1f + Main.player[owner].inverseMeleeSpeed * 3f) / 4f;
++		num9 /= (1f + Main.player[owner].inverseMeleeSpeed * 3f) / 4f;
+ 		num8 = 14f - num9 / 2f;
+ 		if (num8 < 1f)
+ 			num8 = 1f;
+ 
++		// Yoyos with effective top speed (boosted by melee speed) num9 > 26 will set num8 to be less than 1.
++		// This breaks the AI's acceleration vector math and stops the velocity from being correctly capped every frame.
++		// Providing a minimum value of 1.01 to num8 fixes this, allowing for very fast modded yoyos.
++		// See issue #751 for more details.
++		if (num8 < 1.01f)
++			num8 = 1.01f;
++
+ 		num10 = 5f + num9 / 2f;
+ 		if (flag)
+ 			num10 += 20f;
+@@ -58640,7 +_,7 @@
+ 				if (tileSafely2.active() && Main.tileSolid[tileSafely2.type] && !Main.tileSolidTop[tileSafely2.type])
+ 					continue;
+ 
+-				int num5 = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely);
++				int num5 = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely, i, j);
+ 				for (int k = 0; k < num5; k++) {
+ 					Dust obj = Main.dust[WorldGen.KillTile_MakeTileDust(i, j, tileSafely)];
+ 					obj.velocity.Y -= 3f + (float)num4 * 1.5f;
+@@ -59348,7 +_,10 @@
+ 				_ = localAI[1];
+ 				_ = 1f;
+ 				int num11 = NewProjectile(GetProjectileSource_FromThis(), vector3 + new Vector2(num6 * -15, -60f), new Vector2(num6, 0f), 698, num5, 0f, owner);
++				/*
+ 				Main.projectile[num11].bonusCritChance = 25;
++				*/
++				Main.projectile[num11].CritChance = 25;
+ 				SoundEngine.PlayTrackedSound(SoundID.DD2_MonkStaffGroundImpact, base.Center);
+ 			}
+ 		}
+@@ -59470,7 +_,7 @@
+ 			Kill();
+ 	}
+ 
+-	private void CreateImpactExplosion(int dustAmountMultiplier, Vector2 explosionOrigin, ref Point scanAreaStart, ref Point scanAreaEnd, int explosionRange, out bool causedShockwaves)
++	public void CreateImpactExplosion(int dustAmountMultiplier, Vector2 explosionOrigin, ref Point scanAreaStart, ref Point scanAreaEnd, int explosionRange, out bool causedShockwaves) // TML: Made public
+ 	{
+ 		causedShockwaves = false;
+ 		int num = 4;
+@@ -59487,7 +_,7 @@
+ 				if (tileSafely2.active() && Main.tileSolid[tileSafely2.type] && !Main.tileSolidTop[tileSafely2.type])
+ 					continue;
+ 
+-				int num2 = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely) * dustAmountMultiplier;
++				int num2 = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely, i, j) * dustAmountMultiplier;
+ 				for (int k = 0; k < num2; k++) {
+ 					Dust obj = Main.dust[WorldGen.KillTile_MakeTileDust(i, j, tileSafely)];
+ 					obj.velocity.Y -= 3f + (float)num * 1.5f;
+@@ -59528,7 +_,7 @@
+ 				if (tileSafely2.active() && Main.tileSolid[tileSafely2.type] && !Main.tileSolidTop[tileSafely2.type])
+ 					continue;
+ 
+-				int num4 = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely) * dustAmountMultiplier;
++				int num4 = WorldGen.KillTile_GetTileDustAmount(fail: true, tileSafely, i, j) * dustAmountMultiplier;
+ 				for (int k = 0; k < num4; k++) {
+ 					Dust obj = Main.dust[WorldGen.KillTile_MakeTileDust(i, j, tileSafely)];
+ 					obj.velocity.Y -= 3f + (float)num2 * 1.5f;
+@@ -59592,7 +_,7 @@
+ 		}
+ 	}
+ 
+-	private void CreateImpactExplosion2_FlailTileCollision(Vector2 explosionOrigin, bool causedShockwaves, Vector2 velocityBeforeCollision)
++	public void CreateImpactExplosion2_FlailTileCollision(Vector2 explosionOrigin, bool causedShockwaves, Vector2 velocityBeforeCollision)
+ 	{
+ 		Vector2 spinningpoint = new Vector2(7f, 0f);
+ 		Vector2 vector = new Vector2(1f, 0.7f);
+@@ -60339,14 +_,19 @@
+ 		int num = timeLeft;
+ 		timeLeft = 0;
+ 		bool flag = true;
+-		if (type >= 0 && type < ProjectileID.Count && ProjectileID.Sets.DontCancelChannelOnKill[type])
++		if (type >= 0 && ProjectileID.Sets.DontCancelChannelOnKill[type])
+ 			flag = false;
+ 
+ 		if (owner == Main.myPlayer && flag)
+ 			Main.player[owner].TryCancelChannel(this);
+ 
++		if (!ProjectileLoader.PreKill(this, num)) {
++			active = false;
++			return;
++		}
++
+ 		bool flag2 = true;
+-		if (aiStyle == 16) {
++		if (aiStyle == 16 || ProjectileID.Sets.Explosive[type]) {
+ 			bool flag3 = ai[0] != 1000f;
+ 			if (flag3 && type != 1088) {
+ 				PrepareBombToBlow();
+@@ -61660,7 +_,14 @@
+ 
+ 		if (Main.myPlayer == owner && bobber) {
+ 			PopupText.ClearSonarText();
+-			if (ai[1] > 0f && ai[1] < (float)ItemID.Count)
++			// Fix #4042 by referencing corresponding sonar popupText directly
++			if (ai[2] >= 1) {
++				int customSonarText = (int)(ai[2] - 1);
++				if (PopupText.popupText[customSonarText].sonar) {
++					PopupText.popupText[customSonarText].active = false;
++				}
++			}
++			if (ai[1] > 0f)
+ 				AI_061_FishingBobber_GiveItemToPlayer(Main.player[owner], (int)ai[1]);
+ 
+ 			ai[1] = 0f;
+@@ -61799,8 +_,10 @@
+ 				}
+ 			}
+ 
+-			if (Main.myPlayer == owner)
++			if (Main.myPlayer == owner) {
+-				NewProjectile(GetProjectileSource_FromThis(), base.Center.X, base.Center.Y, 0f, 0f, 953, damage, 10f, owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
++				Projectile p = Main.projectile[Projectile.NewProjectile(GetProjectileSource_FromThis(), base.Center.X, base.Center.Y, 0f, 0f, 953, damage, 10f, owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f)];
++				p.CritChance = 0; // Fix #4161
++			}
+ 		}
+ 		else if (type == 614) {
+ 			for (int num178 = 0; num178 < 10; num178++) {
+@@ -66779,6 +_,9 @@
+ 		if (flag2)
+ 			Kill_ExplodeTiles();
+ 
++		// Patch note: End of Projectile.Kill().
++		ProjectileLoader.OnKill(this, num);
++
+ 		active = false;
+ 	}
+ 
+@@ -66887,6 +_,16 @@
+ 				int num16 = (int)(position.Y + (float)(height / 2)) / 16;
+ 				int num17 = 0;
+ 				int num18 = 2;
++
++				if (ProjectileID.Sets.FallingBlockTileItem[type] is ProjectileID.Sets.FallingBlockTileItemInfo data) {
++					num17 = data.TileType;
++					num18 = data.ItemType;
++				}
++
++				if (type == 31 && ai[0] == 2f) // Antlion
++					num18 = 0;
++
++				/*
+ 				if (type == 109) {
+ 					num17 = 147;
+ 					num18 = 0;
+@@ -66983,6 +_,7 @@
+ 					num17 = 495;
+ 					num18 = 4090;
+ 				}
++				*/
+ 
+ 				if (type == 1081 && !WorldGen.SolidTile3(num15, num16 + 1)) {
+ 					if (WorldGen.SolidTile3(num15 - 1, num16 + 1) && !Main.tile[num15 - 1, num16].active())
+@@ -67919,6 +_,10 @@
+ 
+ 	private void DropGeodeGems()
+ 	{
++		// TML: Reroute to more flexible TML method
++		DropGeodeLoot(this);
++		return;
++
+ 		List<int> list = new List<int> {
+ 			181,
+ 			182,
+@@ -67978,6 +_,9 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Determines if walls should be exploded by checking if there is an empty wall within the specified radius and bounds. Use in conjunction with <see cref="ExplodeTiles"/>.
++	/// </summary>
+ 	public bool ShouldWallExplode(Vector2 compareSpot, int radius, int minI, int maxI, int minJ, int maxJ)
+ 	{
+ 		bool result = false;
+@@ -68003,12 +_,16 @@
+ 
+ 	public bool CanExplodeTile(int x, int y, bool explodeHardmodeOres = false)
+ 	{
++		// Extra patch context.
+ 		if (Main.tileDungeon[Main.tile[x, y].type] || TileID.Sets.BasicChest[Main.tile[x, y].type])
+ 			return false;
+ 
+ 		if (Main.tile[x, y].wall == 350)
+ 			return false;
+ 
++		if (!TileLoader.CanExplode(x, y))
++			return false;
++
+ 		switch (Main.tile[x, y].type) {
+ 			case 26:
+ 			case 88:
+@@ -68027,6 +_,7 @@
+ 			case 504:
+ 			case 685:
+ 			case 686:
++			case var t when TileID.Sets.BasicDresser[t]:
+ 				return false;
+ 			case 107:
+ 			case 108:
+@@ -68061,6 +_,9 @@
+ 		return true;
+ 	}
+ 
++	/// <summary>
++	/// Explodes tiles within a radius of the given position and within the bounds passed in. The <paramref name="wallSplode"/> parameter should be the result of <see cref="ShouldWallExplode(Vector2, int, int, int, int, int)"/> and dictates if walls will also be destroyed. This method honors the tile and wall explosion conditions.
++	/// </summary>
+ 	public void ExplodeTiles(Vector2 compareSpot, int radius, int minI, int maxI, int minJ, int maxJ, bool wallSplode, bool explodeHardmodeOres = false)
+ 	{
+ 		AchievementsHelper.CurrentlyMining = true;
+@@ -68089,6 +_,10 @@
+ 					for (int l = j - 1; l <= j + 1; l++) {
+ 						Tile tile2 = Main.tile[k, l];
+ 						if (tile2 != null && tile2.wall != 0 && tile2.wall != 350) {
++							if (!WallLoader.CanExplode(k, l, tile2.wall)) {
++								continue;
++							}
++
+ 							WorldGen.KillWall(k, l);
+ 							if (tile2.wall == 0 && Main.netMode != 0)
+ 								NetMessage.SendData(17, -1, -1, null, 2, k, l);
+@@ -68162,6 +_,8 @@
+ 
+ 	public bool IsInteractable()
+ 	{
++		return ProjectileID.Sets.IsInteractable[type];
++		/*
+ 		switch (type) {
+ 			case 525:
+ 			case 734:
+@@ -68177,10 +_,14 @@
+ 			default:
+ 				return false;
+ 		}
++		*/
+ 	}
+ 
+ 	public Color GetAlpha(Color newColor)
+ 	{
++		if (ProjectileLoader.GetAlpha(this, newColor) is Color modColor)
++			return modColor;
++
+ 		if (type == 1130 || type == 1135) {
+ 			int num = 20;
+ 			float amount = localAI[0] / ((float)num * 0.95f);

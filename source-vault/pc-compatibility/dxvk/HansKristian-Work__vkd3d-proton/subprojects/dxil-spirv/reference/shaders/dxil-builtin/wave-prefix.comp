@@ -1,0 +1,144 @@
+#version 460
+#extension GL_KHR_shader_subgroup_ballot : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, r32ui) uniform writeonly uimageBuffer _8;
+layout(set = 0, binding = 1, r32ui) uniform writeonly uimageBuffer _9;
+layout(set = 0, binding = 2, r32ui) uniform writeonly uimageBuffer _10;
+
+uint ByteAddressMask(uint index, uint stride)
+{
+    return index & (4294967295u / stride);
+}
+
+void main()
+{
+    imageStore(_8, int(ByteAddressMask(gl_GlobalInvocationID.x * 2u, 4u)), uvec4(subgroupBallotExclusiveBitCount(subgroupBallot(gl_GlobalInvocationID.x < 100u))));
+    imageStore(_8, int(ByteAddressMask(gl_GlobalInvocationID.x * 2u, 4u)), uvec4(subgroupExclusiveAdd(gl_GlobalInvocationID.x)));
+    imageStore(_8, int(ByteAddressMask((gl_GlobalInvocationID.x * 2u) + 1u, 4u)), uvec4(subgroupExclusiveMul(gl_GlobalInvocationID.x)));
+    imageStore(_9, int(ByteAddressMask(gl_GlobalInvocationID.x * 2u, 4u)), uvec4(subgroupExclusiveAdd(gl_GlobalInvocationID.x)));
+    imageStore(_9, int(ByteAddressMask((gl_GlobalInvocationID.x * 2u) + 1u, 4u)), uvec4(subgroupExclusiveMul(gl_GlobalInvocationID.x)));
+    float _63 = float(gl_GlobalInvocationID.x);
+    imageStore(_10, int(ByteAddressMask(gl_GlobalInvocationID.x * 2u, 4u)), uvec4(uint(subgroupExclusiveAdd(_63))));
+    imageStore(_10, int(ByteAddressMask((gl_GlobalInvocationID.x * 2u) + 1u, 4u)), uvec4(uint(subgroupExclusiveMul(_63))));
+}
+
+
+#if 0
+// SPIR-V disassembly
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 76
+; Schema: 0
+OpCapability Shader
+OpCapability ImageBuffer
+OpCapability GroupNonUniformArithmetic
+OpCapability GroupNonUniformBallot
+OpCapability VulkanMemoryModel
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %8 %9 %10 %16
+OpExecutionMode %3 LocalSize 64 1 1
+OpName %3 "main"
+OpName %34 "ByteAddressMask"
+OpName %32 "index"
+OpName %33 "stride"
+OpDecorate %8 DescriptorSet 0
+OpDecorate %8 Binding 0
+OpDecorate %8 NonReadable
+OpDecorate %9 DescriptorSet 0
+OpDecorate %9 Binding 1
+OpDecorate %9 NonReadable
+OpDecorate %10 DescriptorSet 0
+OpDecorate %10 Binding 2
+OpDecorate %10 NonReadable
+OpDecorate %16 BuiltIn GlobalInvocationId
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeImage %5 Buffer 0 0 0 2 R32ui
+%7 = OpTypePointer UniformConstant %6
+%8 = OpVariable %7 UniformConstant
+%9 = OpVariable %7 UniformConstant
+%10 = OpVariable %7 UniformConstant
+%14 = OpTypeVector %5 3
+%15 = OpTypePointer Input %14
+%16 = OpVariable %15 Input
+%17 = OpTypePointer Input %5
+%19 = OpConstant %5 0
+%21 = OpTypeBool
+%23 = OpConstant %5 100
+%24 = OpTypeVector %5 4
+%26 = OpConstant %5 3
+%30 = OpConstant %5 2
+%31 = OpTypeFunction %5 %5 %5
+%37 = OpConstant %5 4294967295
+%40 = OpConstant %5 4
+%50 = OpConstant %5 1
+%62 = OpTypeFloat 32
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %75
+%75 = OpLabel
+%11 = OpLoad %6 %10
+%12 = OpLoad %6 %9
+%13 = OpLoad %6 %8
+%18 = OpAccessChain %17 %16 %19
+%20 = OpLoad %5 %18
+%22 = OpULessThan %21 %20 %23
+%25 = OpGroupNonUniformBallot %24 %26 %22
+%27 = OpGroupNonUniformBallotBitCount %5 %26 ExclusiveScan %25
+%28 = OpShiftLeftLogical %5 %20 %26
+%29 = OpIMul %5 %20 %30
+%39 = OpFunctionCall %5 %34 %29 %40
+%41 = OpCompositeConstruct %24 %27 %27 %27 %27
+OpImageWrite %13 %39 %41 NonPrivateTexel
+%42 = OpGroupNonUniformIAdd %5 %26 ExclusiveScan %20
+%43 = OpIMul %5 %20 %30
+%44 = OpFunctionCall %5 %34 %43 %40
+%45 = OpCompositeConstruct %24 %42 %42 %42 %42
+OpImageWrite %13 %44 %45 NonPrivateTexel
+%46 = OpGroupNonUniformIMul %5 %26 ExclusiveScan %20
+%47 = OpBitwiseOr %5 %28 %40
+%48 = OpIMul %5 %20 %30
+%49 = OpIAdd %5 %48 %50
+%51 = OpFunctionCall %5 %34 %49 %40
+%52 = OpCompositeConstruct %24 %46 %46 %46 %46
+OpImageWrite %13 %51 %52 NonPrivateTexel
+%53 = OpGroupNonUniformIAdd %5 %26 ExclusiveScan %20
+%54 = OpIMul %5 %20 %30
+%55 = OpFunctionCall %5 %34 %54 %40
+%56 = OpCompositeConstruct %24 %53 %53 %53 %53
+OpImageWrite %12 %55 %56 NonPrivateTexel
+%57 = OpGroupNonUniformIMul %5 %26 ExclusiveScan %20
+%58 = OpIMul %5 %20 %30
+%59 = OpIAdd %5 %58 %50
+%60 = OpFunctionCall %5 %34 %59 %40
+%61 = OpCompositeConstruct %24 %57 %57 %57 %57
+OpImageWrite %12 %60 %61 NonPrivateTexel
+%63 = OpConvertUToF %62 %20
+%64 = OpGroupNonUniformFAdd %62 %26 ExclusiveScan %63
+%65 = OpConvertFToU %5 %64
+%66 = OpIMul %5 %20 %30
+%67 = OpFunctionCall %5 %34 %66 %40
+%68 = OpCompositeConstruct %24 %65 %65 %65 %65
+OpImageWrite %11 %67 %68 NonPrivateTexel
+%69 = OpGroupNonUniformFMul %62 %26 ExclusiveScan %63
+%70 = OpConvertFToU %5 %69
+%71 = OpIMul %5 %20 %30
+%72 = OpIAdd %5 %71 %50
+%73 = OpFunctionCall %5 %34 %72 %40
+%74 = OpCompositeConstruct %24 %70 %70 %70 %70
+OpImageWrite %11 %73 %74 NonPrivateTexel
+OpReturn
+OpFunctionEnd
+%34 = OpFunction %5 None %31
+%32 = OpFunctionParameter %5
+%33 = OpFunctionParameter %5
+%35 = OpLabel
+%36 = OpUDiv %5 %37 %33
+%38 = OpBitwiseAnd %5 %32 %36
+OpReturnValue %38
+OpFunctionEnd
+#endif

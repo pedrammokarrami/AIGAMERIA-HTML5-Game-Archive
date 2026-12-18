@@ -1,0 +1,19 @@
+--- a/net/minecraft/world/entity/monster/zombie/Zombie.java
++++ b/net/minecraft/world/entity/monster/zombie/Zombie.java
+@@ -262,6 +_,8 @@
+ 
+     @VisibleForTesting
+     public boolean convertVillagerToZombieVillager(final ServerLevel level, final Villager villager) {
++        if (!net.minecraftforge.event.ForgeEventFactory.canLivingConvert(villager, EntityTypes.ZOMBIE_VILLAGER, _ -> {}))
++            return false;
+         ZombieVillager zombieVillager = villager.convertTo(
+             EntityTypes.ZOMBIE_VILLAGER,
+             ConversionParams.single(villager, true, true),
+@@ -274,6 +_,7 @@
+                 zombie.setGossips(villager.getGossips().copy());
+                 zombie.setTradeOffers(villager.getOffers().copy());
+                 zombie.setVillagerXp(villager.getVillagerXp());
++                net.minecraftforge.event.ForgeEventFactory.onLivingConvert(villager, zombie);
+                 if (!this.isSilent()) {
+                     level.levelEvent(null, 1026, this.blockPosition(), 0);
+                 }

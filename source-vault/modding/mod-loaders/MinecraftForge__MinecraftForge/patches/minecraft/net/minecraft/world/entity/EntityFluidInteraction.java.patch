@@ -1,0 +1,208 @@
+--- a/net/minecraft/world/entity/EntityFluidInteraction.java
++++ b/net/minecraft/world/entity/EntityFluidInteraction.java
+@@ -23,10 +_,23 @@
+ import org.jspecify.annotations.Nullable;
+ 
+ public class EntityFluidInteraction {
++    private static final it.unimi.dsi.fastutil.objects.Reference2ObjectMap<net.minecraftforge.fluids.FluidType, java.util.function.Supplier<? extends CurrentAccumulator>> MODDED_TYPES = new it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap<>();
++    public static void register(final net.minecraftforge.fluids.FluidType fluid) {
++        register(fluid, CurrentAccumulator::new);
++    }
++    public static void register(final net.minecraftforge.fluids.FluidType fluid, final java.util.function.Supplier<? extends CurrentAccumulator> factory) {
++        MODDED_TYPES.put(fluid, factory);
++    }
++
+     private final List<EntityFluidInteraction.Tracker> fluidTrackers = new ArrayList<>();
++    private final it.unimi.dsi.fastutil.objects.Reference2ObjectMap<net.minecraftforge.fluids.FluidType, EntityFluidInteraction.Tracker> fluidTrackersByType = new it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap<>();
++    private net.minecraftforge.fluids.FluidType eyeFluid = net.minecraftforge.common.ForgeMod.EMPTY_TYPE.get();
+ 
+     public boolean update(final Entity entity, final boolean ignoreCurrent) {
+         this.fluidTrackers.removeIf(EntityFluidInteraction.Tracker::reset);
++        this.fluidTrackersByType.values().removeIf(EntityFluidInteraction.Tracker::reset);
++        this.eyeFluid = net.minecraftforge.common.ForgeMod.EMPTY_TYPE.get();
++
+         AABB box = entity.getFluidInteractionBox();
+         if (box == null) {
+             return false;
+@@ -47,7 +_,7 @@
+         double eyeY = entity.getEyeY();
+         int eyeBlockZ = entity.getBlockZ();
+         Holder<Fluid> lastFluidType = null;
+-        EntityFluidInteraction.Tracker tracker = null;
++        EntityFluidInteraction.Tracker[] trackers = null;
+         EntityFluidInteraction.CurrentAccumulator current = null;
+         BlockGetter level = entity.level();
+         BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
+@@ -64,17 +_,19 @@
+                             Holder<Fluid> fluidType = fluidState.typeHolder();
+                             if (fluidType != lastFluidType) {
+                                 lastFluidType = fluidType;
+-                                tracker = this.getOrCreateTrackerFor(fluidType);
+-                                if (!ignoreCurrent) {
+-                                    current = tracker.getOrCreateCurrentAccumulator();
+-                                }
++                                trackers = this.getOrCreateTrackersFor(fluidState);
+                             }
++
++                            for (int group = 0; group < trackers.length; group++) {
++                                var tracker = trackers[group];
++                            	current = tracker.getOrCreateCurrentAccumulator(entity);
+ 
+                             tracker.pos = mutablePos.immutable();
+                             if (x == eyeBlockX && z == eyeBlockZ && eyeY >= fluidBottom) {
+                                 double fluidTopForCamera = fluidBottom + fluidState.getHeightForCamera(level, mutablePos);
+                                 if (eyeY <= fluidTopForCamera) {
+                                     tracker.eyesInside = true;
++                                    this.eyeFluid = lastFluidType.get().getFluidType();
+                                 }
+                             }
+ 
+@@ -88,6 +_,7 @@
+ 
+                                 current.accumulate(flow);
+                             }
++                            }
+                         }
+                     }
+                 }
+@@ -127,6 +_,13 @@
+         return hasFluid;
+     }
+ 
++    private Tracker[] getOrCreateTrackersFor(final FluidState state) {
++        return new Tracker[] {
++            getOrCreateTrackerFor(state.typeHolder()),
++            this.fluidTrackersByType.computeIfAbsent(state.getFluidType(), (net.minecraftforge.fluids.FluidType k) -> new EntityFluidInteraction.Tracker(k))
++        };
++    }
++
+     private EntityFluidInteraction.Tracker getOrCreateTrackerFor(final Holder<Fluid> fluidType) {
+         for (EntityFluidInteraction.Tracker tracker : this.fluidTrackers) {
+             if (tracker.fluidType.equals(fluidType)) {
+@@ -186,6 +_,15 @@
+         return height;
+     }
+ 
++    public double getFluidHeight(final Fluid fluid) {
++        return getFluidHeight(fluid.getFluidType());
++    }
++
++    public double getFluidHeight(final net.minecraftforge.fluids.FluidType fluid) {
++        var tracker = this.fluidTrackersByType.get(fluid);
++        return tracker == null ? 0 : tracker.height;
++    }
++
+     public boolean isInFluid(final TagKey<Fluid> fluid) {
+         for (EntityFluidInteraction.Tracker tracker : this.fluidTrackers) {
+             if (tracker.fluidType.is(fluid) && tracker.height > 0.0) {
+@@ -273,10 +_,14 @@
+     }
+ 
+     public float getFallDistanceMultiplier() {
++    	return getFallDistanceMultiplier(null);
++    }
++
++    public float getFallDistanceMultiplier(@Nullable Entity entity) {
+         float fallDistanceMultiplier = 1.0F;
+ 
+-        for (EntityFluidInteraction.Tracker fluidTracker : this.fluidTrackers) {
+-            float fluidFallDistanceMultiplier = fluidTracker.fluidType.value().getFallDistanceMultiplier();
++        for (EntityFluidInteraction.Tracker fluidTracker : this.fluidTrackersByType.values()) {
++            float fluidFallDistanceMultiplier = fluidTracker.forgeType == null ? fluidTracker.fluidType.value().getFallDistanceMultiplier() : fluidTracker.forgeType.getFallDistanceModifier(entity);
+             if (fluidTracker.touchedWhileMoving && fluidFallDistanceMultiplier == 0.0F) {
+                 return 0.0F;
+             }
+@@ -294,7 +_,45 @@
+         fluidTracker.touchedWhileMoving = true;
+     }
+ 
+-    private static class CurrentAccumulator {
++    public boolean isEyeInFluid(final Fluid fluid) {
++        return isEyeInFluid(fluid.getFluidType());
++    }
++
++    public boolean isEyeInFluid(final net.minecraftforge.fluids.FluidType fluid) {
++        var tracker = this.fluidTrackersByType.get(fluid);
++        return tracker != null && tracker.eyesInside;
++    }
++
++    public net.minecraftforge.fluids.FluidType getEyeFluid() {
++        return this.eyeFluid;
++    }
++
++    public net.minecraftforge.fluids.FluidType getMaxHeightFluid() {
++        var ret = net.minecraftforge.common.ForgeMod.EMPTY_TYPE.get();
++        double height = 0;
++        for (var entry : this.fluidTrackersByType.entrySet()) {
++            if (entry.getValue().height > height) {
++                height = entry.getValue().height;
++                ret = entry.getKey();
++            }
++        }
++        return ret;
++    }
++
++    public final boolean isInFluid(java.util.function.BiPredicate<net.minecraftforge.fluids.FluidType, Double> predicate, boolean forAllTypes) {
++        boolean match = false;
++        for (var entry : this.fluidTrackersByType.entrySet()) {
++            if (entry.getValue().height > 0 && predicate.test(entry.getKey(), entry.getValue().height)) {
++                match = true;
++                if (!forAllTypes)
++                    return true;
++            } else if (forAllTypes)
++                return false;
++        }
++        return match;
++    }
++
++    public static class CurrentAccumulator {
+         private double height;
+         private Vec3 accumulatedCurrent = Vec3.ZERO;
+         private int currentCount;
+@@ -327,16 +_,24 @@
+     }
+ 
+     private static class Tracker {
+-        private final Holder<Fluid> fluidType;
++        private final @Nullable Holder<Fluid> fluidType;
++        private final net.minecraftforge.fluids.@Nullable FluidType forgeType;
+         private boolean wasInFluid;
+         private @Nullable BlockPos pos;
+         private double height;
+         private boolean eyesInside;
+         private boolean touchedWhileMoving;
+         private EntityFluidInteraction.@Nullable CurrentAccumulator currentAccumulator;
++        private boolean checkedCurrent = false;
+ 
+         public Tracker(final Holder<Fluid> fluidType) {
+             this.fluidType = fluidType;
++            this.forgeType = null;
++        }
++
++        public Tracker(final net.minecraftforge.fluids.FluidType fluidType) {
++        	this.fluidType = null;
++        	this.forgeType = fluidType;
+         }
+ 
+         public boolean reset() {
+@@ -357,7 +_,20 @@
+         }
+ 
+         public EntityFluidInteraction.CurrentAccumulator getOrCreateCurrentAccumulator() {
++        	return getOrCreateCurrentAccumulator(null);
++        }
++
++        public EntityFluidInteraction.@Nullable CurrentAccumulator getOrCreateCurrentAccumulator(@Nullable Entity entity) {
+             if (this.currentAccumulator == null) {
++            	if (checkedCurrent) return null;
++            	checkedCurrent = true;
++            	if (entity != null) {
++            		if (this.forgeType != null) {
++            			if (!entity.isPushedByFluid(this.forgeType))
++            				return null;
++            		} else if (!entity.isPushedByFluid())
++            			return null;
++            	}
+                 this.currentAccumulator = new EntityFluidInteraction.CurrentAccumulator();
+             }
+ 

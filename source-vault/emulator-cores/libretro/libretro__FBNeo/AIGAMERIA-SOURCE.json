@@ -34,8 +34,8 @@
   "upstream_size_kb": 468987,
   "upstream_language": "C++",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:35:01.909Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:53:41.486Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__FBNeo",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -78,8 +78,8 @@
   "catalog_notes": "FBNeo arcade/Neo Geo libretro core. Arcade ROMs are not included.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -364,12 +364,6 @@
             "line": 826,
             "pattern": "av_frame",
             "excerpt": "int rwav_frame_extent(const rwav_t *wav, size_t frame, size_t frames,"
-          },
-          {
-            "path": "src/burner/libretro/libretro-common/glsym/glsym_gl.c",
-            "line": 288,
-            "pattern": "readPixels",
-            "excerpt": "SYM(ReadPixels),"
           }
         ]
       },
@@ -388,12 +382,6 @@
             "line": 20,
             "pattern": "screenshot",
             "excerpt": "<P>This dialog can be used to enable/disable parts of the games layers and then take a screenshot. This can be useful for sprite capture or similar tasks.</P>"
-          },
-          {
-            "path": "fbahelpfilesrc/keys.htm",
-            "line": 101,
-            "pattern": "screenshot",
-            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Save screenshot.</FONT></TD></TR>"
           }
         ]
       },
@@ -412,12 +400,6 @@
             "line": 100,
             "pattern": "ffmpeg",
             "excerpt": "* FFmpeg's libavcodec/hevc (which carries the initValue entries of"
-          },
-          {
-            "path": "src/burner/libretro/libretro-common/formats/mpeg1/rmpeg1_ps.c",
-            "line": 304,
-            "pattern": "ffmpeg",
-            "excerpt": "* ffmpeg's VCD muxer does this on every audio pack -- and that fill is"
           }
         ]
       },
@@ -454,12 +436,6 @@
             "line": 57,
             "pattern": "gamepad",
             "excerpt": "AKGamepadManager *gm = AKGamepadManager.sharedInstance;"
-          },
-          {
-            "path": "projectfiles/xcode/Emulator/Views/FBJoyCaptureView.m",
-            "line": 38,
-            "pattern": "gamepad",
-            "excerpt": "NSDictionary *dict = @{ @\"Up\": @(FBGamepadUp),"
           }
         ]
       },
@@ -478,12 +454,6 @@
             "line": 25,
             "pattern": "keyboard",
             "excerpt": "<TR><TD WIDTH=\"200\" VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\"><B>Always process keyboard input</B></FONT></TD>"
-          },
-          {
-            "path": "fbahelpfilesrc/sysreq.htm",
-            "line": 50,
-            "pattern": "keyboard",
-            "excerpt": "<P>The keyboard and system mouse will always work. There is preliminary support for additional mice, and devices such as the X Arcade joystick\twhich act as a keyboard are supported. All standard or DirectInput8 compatibl"
           }
         ]
       },
@@ -502,12 +472,6 @@
             "line": 88,
             "pattern": "readMemory",
             "excerpt": "unsigned int ReadMemoryRange(HWAddressType address, unsigned char *buffer, unsigned int length);"
-          },
-          {
-            "path": "src/burn/devices/ds2404.cpp",
-            "line": 14,
-            "pattern": "read_memory",
-            "excerpt": "DS2404_STATE_READ_MEMORY,\t\t\t/* Read Memory command active */"
           }
         ]
       },
@@ -526,12 +490,6 @@
             "line": 80,
             "pattern": "savestate",
             "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Load savestate.</FONT></TD></TR>"
-          },
-          {
-            "path": "fbahelpfilesrc/menu_game.htm",
-            "line": 77,
-            "pattern": "savestate",
-            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Prompt for a savestate file (.FS) to load from disc.</FONT></TD></TR>"
           }
         ]
       },
@@ -550,12 +508,6 @@
             "line": 80,
             "pattern": "savestate",
             "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Load savestate.</FONT></TD></TR>"
-          },
-          {
-            "path": "fbahelpfilesrc/menu_game.htm",
-            "line": 77,
-            "pattern": "savestate",
-            "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Prompt for a savestate file (.FS) to load from disc.</FONT></TD></TR>"
           }
         ]
       },
@@ -574,12 +526,6 @@
             "line": 1566,
             "pattern": "replay",
             "excerpt": "// exported from replay.cpp"
-          },
-          {
-            "path": "src/burn/cheat.cpp",
-            "line": 8,
-            "pattern": "replay",
-            "excerpt": "// any system that uses Game Genie/Pro Action Replay codes can be defined as HW_NES..."
           }
         ]
       },
@@ -598,12 +544,6 @@
             "line": 58,
             "pattern": "LuaScript",
             "excerpt": "char* FBA_GetLuaScriptName();"
-          },
-          {
-            "path": "src/burner/win32/luaconsole.cpp",
-            "line": 95,
-            "pattern": "LuaScript",
-            "excerpt": "INT_PTR CALLBACK DlgLuaScriptDialog(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)"
           }
         ]
       },
@@ -622,12 +562,6 @@
             "line": 30,
             "pattern": "debugger",
             "excerpt": "- debugger break on pre-setted commands;"
-          },
-          {
-            "path": "src/burn/drv/gba/gba.cpp",
-            "line": 58,
-            "pattern": "breakpoint",
-            "excerpt": "void gba_cpu_trigger_breakpoint(void* data);"
           }
         ]
       },
@@ -646,12 +580,6 @@
             "line": 26,
             "pattern": "netplay",
             "excerpt": "<TD VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\">Opens the <A HREF=\"dialog_game_select.htm\">Game Select Dialog</A> to choose a game to load for netplay.</FONT></TD></TR>"
-          },
-          {
-            "path": "src/burn/burnint.h",
-            "line": 55,
-            "pattern": "netplay",
-            "excerpt": "INT32 Players;\t\t// Max number of players a game supports (so we can remove single player games from netplay)"
           }
         ]
       },
@@ -670,12 +598,6 @@
             "line": 431,
             "pattern": "EMSCRIPTEN",
             "excerpt": "# Emscripten"
-          },
-          {
-            "path": "src/burner/libretro/libretro-common/encodings/encoding_crc32.c",
-            "line": 69,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "* every Clang build, which is every Apple, Android NDK, Emscripten and"
           }
         ]
       },
@@ -694,12 +616,6 @@
             "line": 23,
             "pattern": "android",
             "excerpt": "#  elif (defined(__unix__) || defined(__linux__) || defined(__APPLE__) || defined(__ANDROID__)) && !defined(__EMSCRIPTEN__)"
-          },
-          {
-            "path": "src/burn/drv/pre90s/d_himesiki.cpp",
-            "line": 1,
-            "pattern": "android",
-            "excerpt": "// FB Alpha Himeshikibu & Android driver module"
           }
         ]
       },
@@ -718,12 +634,6 @@
             "line": 35,
             "pattern": "MSVC",
             "excerpt": "//pre-MSVC 2010 needs an implementation of stdint.h"
-          },
-          {
-            "path": "projectfiles/visualstudio-2003-libretro-xbox1/zconf.h",
-            "line": 74,
-            "pattern": "_WIN32",
-            "excerpt": "#if defined(_WIN32) || defined(_WIN32_WCE) || defined(__WIN32__)"
           }
         ]
       },
@@ -742,12 +652,6 @@
             "line": 263,
             "pattern": "X11",
             "excerpt": "0x0, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9,\t0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11"
-          },
-          {
-            "path": "src/burn/devices/atarivad.cpp",
-            "line": 142,
-            "pattern": "X11",
-            "excerpt": "case 0x11:"
           }
         ]
       },
@@ -763,12 +667,6 @@
           },
           {
             "path": "projectfiles/xcode/Emulator/AppDelegate.h",
-            "line": 15,
-            "pattern": "Cocoa",
-            "excerpt": "#import <Cocoa/Cocoa.h>"
-          },
-          {
-            "path": "projectfiles/xcode/Emulator/Controllers/FBAboutController.h",
             "line": 15,
             "pattern": "Cocoa",
             "excerpt": "#import <Cocoa/Cocoa.h>"
@@ -790,12 +688,6 @@
             "line": 226,
             "pattern": "ios",
             "excerpt": "// Try BIOS/board ROMs first"
-          },
-          {
-            "path": "src/burn/burn.h",
-            "line": 178,
-            "pattern": "ios",
-            "excerpt": "#define BRF_BIOS\t\t\t(1 << 25)"
           }
         ]
       },
@@ -814,12 +706,6 @@
             "line": 22,
             "pattern": "plugin",
             "excerpt": "<TR><TD WIDTH=\"200\" VALIGN=\"TOP\"><FONT FACE=\"verdana\" SIZE=\"1\"><B>Select plugin</B></FONT></TD>"
-          },
-          {
-            "path": "src/burner/headless/headless_input.cpp",
-            "line": 10,
-            "pattern": "plugin",
-            "excerpt": "// a private switch code the headless input plugin reads from its state table."
           }
         ]
       },
@@ -836,12 +722,6 @@
           {
             "path": "src/burn/cheat.cpp",
             "line": 849,
-            "pattern": "headless",
-            "excerpt": "#ifdef BUILD_HEADLESS"
-          },
-          {
-            "path": "src/burn/cheat.h",
-            "line": 85,
             "pattern": "headless",
             "excerpt": "#ifdef BUILD_HEADLESS"
           }
@@ -862,12 +742,6 @@
             "line": 24,
             "pattern": "bot",
             "excerpt": "Both versions are provided so that important distinguishing information"
-          },
-          {
-            "path": "src/burn/burn_artwork.cpp",
-            "line": 6,
-            "pattern": "bot",
-            "excerpt": "//    (x/y/width/height, left/top/right/bottom, xc/yc)"
           }
         ]
       }
@@ -891,6 +765,9 @@
     "scan_truncated": true
   },
   "local_content_hash": "9a10f4138d52a233b8286f115b1563741cbf24298d8246a83f628720c90ef0d6",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

@@ -31,16 +31,14 @@
   "upstream_size_kb": 600,
   "upstream_language": "C",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:12.120Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:44:31.913Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__prosystem-libretro",
-  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
-  "source_completeness_notes": [
-    "2 files and 0 generated directories were excluded by policy."
-  ],
-  "build_status": "FAILED",
+  "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
+  "source_completeness_notes": [],
+  "build_status": "PASSED",
   "build_probe_configured": true,
-  "health_status": "HEALTHY_VERIFIED",
+  "health_status": "BUILD_VERIFIED",
   "license": {
     "identifier": "GPL-2.0",
     "spdx_identifier": "GPL-2.0",
@@ -60,22 +58,20 @@
     },
     "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
   },
-  "known_limitations": [
-    "2 non-source/asset files were excluded by the AIGAMERIA asset policy."
-  ],
+  "known_limitations": [],
   "catalog_notes": "Atari 7800 libretro core port of ProSystem. Build probe runs the libretro Makefile.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
-    "file_count": 88,
+    "file_count": 90,
     "directory_count": 22,
-    "total_bytes": 925376,
-    "source_file_count": 80,
-    "source_bytes": 895935,
+    "total_bytes": 929559,
+    "source_file_count": 82,
+    "source_bytes": 900118,
     "license_files": [
       "License.txt",
       "bupboop/License.txt"
@@ -101,8 +97,8 @@
       ".txt": 2,
       ".common": 1,
       ".md": 1,
-      ".c": 31,
-      ".h": 46,
+      ".c": 32,
+      ".h": 47,
       ".mk": 2,
       ".t": 1
     },
@@ -122,21 +118,10 @@
     ]
   },
   "exclusions": {
-    "removed_files_count": 2,
+    "removed_files_count": 0,
     "removed_generated_dirs_count": 0,
-    "removed_bytes": 4183,
-    "removed_files_examples": [
-      {
-        "path": "core/Bios.c",
-        "bytes": 2558,
-        "reason": "bios_or_firmware_name"
-      },
-      {
-        "path": "core/Bios.h",
-        "bytes": 1625,
-        "reason": "bios_or_firmware_name"
-      }
-    ],
+    "removed_bytes": 0,
+    "removed_files_examples": [],
     "removed_generated_dirs_examples": []
   },
   "submodules": {
@@ -246,12 +231,6 @@
             "line": 172,
             "pattern": "mouse",
             "excerpt": "INPUT MOUSE PROTOTYPES"
-          },
-          {
-            "path": "libretro-common/include/libretro.h",
-            "line": 90,
-            "pattern": "keyboard",
-            "excerpt": "* such as a joypad (with/without analog), mouse, keyboard, lightgun"
           }
         ]
       },
@@ -350,12 +329,6 @@
             "line": 709,
             "pattern": "android",
             "excerpt": "*       e.g. on Android it is \"/\""
-          },
-          {
-            "path": "libretro-common/include/file/file_path.h",
-            "line": 224,
-            "pattern": "android",
-            "excerpt": "*       e.g. on Android it is \"/\""
           }
         ]
       },
@@ -374,12 +347,6 @@
             "line": 42,
             "pattern": "_WIN32",
             "excerpt": "#if defined(_WIN32) && !defined(__LIBRETRO__)"
-          },
-          {
-            "path": "core/BupChip.c",
-            "line": 77,
-            "pattern": "_WIN32",
-            "excerpt": "#ifndef _WIN32"
           }
         ]
       },
@@ -396,12 +363,6 @@
           {
             "path": "core/Palette.c",
             "line": 35,
-            "pattern": "X11",
-            "excerpt": "0x18,0x11,0x00,0x2C,0x25,0x00,0x41,0x3A,0x00,0x55,0x4E,0x00,"
-          },
-          {
-            "path": "core/Region.c",
-            "line": 53,
             "pattern": "X11",
             "excerpt": "0x18,0x11,0x00,0x2C,0x25,0x00,0x41,0x3A,0x00,0x55,0x4E,0x00,"
           }
@@ -422,12 +383,6 @@
             "line": 37,
             "pattern": "__APPLE__",
             "excerpt": "#ifdef __APPLE__"
-          },
-          {
-            "path": "libretro-common/vfs/vfs_implementation.c",
-            "line": 86,
-            "pattern": "__APPLE__",
-            "excerpt": "#ifdef __APPLE__"
           }
         ]
       },
@@ -442,16 +397,10 @@
             "excerpt": "IOSSDK := $(shell xcodebuild -version -sdk iphoneos Path)"
           },
           {
-            "path": "core/Memory.c",
-            "line": 29,
+            "path": "core/Bios.c",
+            "line": 23,
             "pattern": "ios",
-            "excerpt": "#include \"Bios.h\""
-          },
-          {
-            "path": "core/ProSystem.c",
-            "line": 29,
-            "pattern": "ios",
-            "excerpt": "#include \"Bios.h\""
+            "excerpt": "* Bios.c"
           }
         ]
       },
@@ -493,20 +442,14 @@
             "line": 55,
             "pattern": "bot",
             "excerpt": "*\t\tchannel, in order. Both of these values are 32-Bits, yielding"
-          },
-          {
-            "path": "bupboop/coretone/coretone.c",
-            "line": 100,
-            "pattern": "bot",
-            "excerpt": "* For music, sound effects, or both. This is performed first in the"
           }
         ]
       }
     },
     "verification_method": "source_keyword_scan",
     "runtime_verified": false,
-    "scanned_files": 80,
-    "scanned_bytes": 844568,
+    "scanned_files": 82,
+    "scanned_bytes": 848751,
     "scan_truncated": false,
     "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
   },
@@ -517,30 +460,33 @@
     "medium_count": 0,
     "high_findings": [],
     "medium_findings": [],
-    "scanned_files": 84,
-    "scanned_bytes": 831249,
+    "scanned_files": 86,
+    "scanned_bytes": 835432,
     "scan_truncated": false
   },
-  "local_content_hash": "c2282e3111e72f48d7cbeae3c9f7b7aadee18c5ffdd6e9ab67dce0768d4fcd66",
+  "local_content_hash": "6c8ce979d3ebda37603f279c5c00ed661b9510b4e0359b55aea7cc1baa15690f",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [
     "AIGAMERIA-SOURCE.json"
   ],
   "build_result": {
-    "status": "FAILED",
+    "status": "PASSED",
     "probe_kind": "shell",
     "commit_sha": "8a88014287c7a01cd568067e5a557d0a2b2a051f",
-    "finished_at": "2026-12-17T22:11:23.076Z",
-    "duration_ms": 220,
+    "finished_at": "2026-12-18T00:58:31.837Z",
+    "duration_ms": 1026,
     "log_path": "source-vault/source-manifests/build-logs/libretro-prosystem-libretro.log",
-    "failure_or_note": "Stage \"build-libretro-core\" failed with exit code 2.",
+    "failure_or_note": "All configured stages completed successfully.",
     "stages": [
       {
         "name": "build-libretro-core",
-        "exit_code": 2,
+        "exit_code": 0,
         "timed_out": false,
-        "duration_ms": 183
+        "duration_ms": 990
       }
     ]
   }

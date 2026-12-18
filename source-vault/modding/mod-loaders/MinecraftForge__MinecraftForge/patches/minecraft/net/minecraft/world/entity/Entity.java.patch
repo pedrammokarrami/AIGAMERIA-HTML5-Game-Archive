@@ -1,0 +1,350 @@
+--- a/net/minecraft/world/entity/Entity.java
++++ b/net/minecraft/world/entity/Entity.java
+@@ -158,7 +_,9 @@
+ import org.slf4j.Logger;
+ 
+ public abstract class Entity
++    extends net.minecraftforge.common.capabilities.CapabilityProvider.Entities
+     implements Nameable,
++    net.minecraftforge.common.extensions.IForgeEntity,
+     EntityAccess,
+     ScoreHolder,
+     SyncedDataHolder,
+@@ -205,6 +_,7 @@
+     private static final int MAX_BLOCK_ITERATIONS_ALONG_TRAVEL_PER_TICK = 16;
+     private static final double MAX_MOVEMENT_RESETTING_TRACE_DISTANCE = 8.0;
+     private static double viewScale = 1.0;
++    @Deprecated // Forge: Use the getter to allow overriding in mods
+     private final EntityType<?> type;
+     private boolean requiresPrecisePosition;
+     private int id = 0;
+@@ -323,6 +_,8 @@
+         this.interpolationHandler = this.createInterpolationHandler();
+         this.setPos(0.0, 0.0, 0.0);
+         this.eyeHeight = this.dimensions.eyeHeight();
++        net.minecraftforge.event.ForgeEventFactory.onEntityConstructing(this);
++        this.gatherCapabilities();
+     }
+ 
+     public boolean isColliding(final BlockPos pos, final BlockState state) {
+@@ -430,6 +_,7 @@
+ 
+     public void remove(final Entity.RemovalReason reason) {
+         this.setRemoved(reason);
++        this.invalidateCaps();
+     }
+ 
+     public void onClientRemoval() {
+@@ -1086,9 +_,7 @@
+             }
+ 
+             BlockState belowState = this.level().getBlockState(getOnPos);
+-            return (!(offset <= 0.5) || !belowState.is(BlockTags.FENCES))
+-                    && !belowState.is(BlockTags.WALLS)
+-                    && !(belowState.getBlock() instanceof FenceGateBlock)
++            return (!((double)offset <= 0.5) || !belowState.collisionExtendsVertically(this.level(), getOnPos, this))
+                 ? getOnPos.atY(Mth.floor(this.position.y - offset))
+                 : getOnPos;
+         } else {
+@@ -1475,21 +_,19 @@
+         return !aboveState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) && !aboveState.is(BlockTags.COMBINATION_STEP_SOUND_BLOCKS) ? affectingPos : abovePos;
+     }
+ 
+-    protected void playCombinationStepSounds(final BlockState primaryStepSound, final BlockState secondaryStepSound) {
+-        BlockSoundSet primaryStepSoundSet = primaryStepSound.getSounds(this.level());
+-        primaryStepSoundSet.stepSound()
+-            .ifPresent(stepSound -> this.playSound((Holder<SoundEvent>)stepSound, primaryStepSoundSet.volume() * 0.15F, primaryStepSoundSet.pitch()));
+-        this.playMuffledStepSound(secondaryStepSound);
++    protected void playCombinationStepSounds(final BlockState primaryStepSound, final BlockState secondaryStepSound, final BlockPos primaryPos, final BlockPos secondaryPos) {
++        BlockSoundSet primaryStepSoundSet = primaryStepSound.getSounds(this.level(), primaryPos, this);
++        primaryStepSoundSet.stepSound().ifPresent(stepSound -> this.playSound((Holder<SoundEvent>)stepSound, primaryStepSoundSet.volume() * 0.15F, primaryStepSoundSet.pitch()));
++        this.playMuffledStepSound(secondaryStepSound, secondaryPos);
+     }
+ 
+-    protected void playMuffledStepSound(final BlockState blockState) {
+-        BlockSoundSet secondaryStepSoundSet = blockState.getSounds(this.level());
+-        secondaryStepSoundSet.stepSound()
+-            .ifPresent(stepSound -> this.playSound((Holder<SoundEvent>)stepSound, secondaryStepSoundSet.volume() * 0.05F, secondaryStepSoundSet.pitch() * 0.8F));
++    protected void playMuffledStepSound(final BlockState blockState, final BlockPos pos) {
++        BlockSoundSet secondaryStepSoundSet = blockState.getSounds(this.level(), pos, this);
++        secondaryStepSoundSet.stepSound().ifPresent(stepSound -> this.playSound((Holder<SoundEvent>)stepSound, secondaryStepSoundSet.volume() * 0.05F, secondaryStepSoundSet.pitch() * 0.8F));
+     }
+ 
+     protected void playStepSound(final BlockPos pos, final BlockState blockState) {
+-        BlockSoundSet blockSoundSet = blockState.getSounds(this.level());
++        BlockSoundSet blockSoundSet = blockState.getSounds(this.level(), pos, this);
+         blockSoundSet.stepSound().ifPresent(stepSound -> this.playSound((Holder<SoundEvent>)stepSound, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch()));
+     }
+ 
+@@ -1594,7 +_,7 @@
+             this.fallDistance -= movementY;
+         }
+ 
+-        this.fallDistance = this.fallDistance * this.fluidInteraction.getFallDistanceMultiplier();
++        this.fallDistance = this.fallDistance * this.fluidInteraction.getFallDistanceMultiplier(this);
+         this.checkFallDamage(onGround, state, pos);
+     }
+ 
+@@ -1655,7 +_,7 @@
+     }
+ 
+     public boolean isInSwimmableLiquid() {
+-        return this.fluidInteraction.isInFluid(FluidTags.SWIMMABLE);
++        return this.fluidInteraction.isInFluid(FluidTags.SWIMMABLE) || isInFluidType((fluidType, _) -> canSwimInFluidType(fluidType));
+     }
+ 
+     public boolean isInFloatableFluid() {
+@@ -1711,7 +_,7 @@
+             this.fluidInteraction.forEnteredFluids(this::onEnterFluid);
+         }
+ 
+-        if (this.isPushedByFluid()) {
++        {
+             this.fluidInteraction.applyCurrentsTo(this);
+         }
+ 
+@@ -1768,12 +_,13 @@
+     }
+ 
+     public boolean canSpawnSprintParticle() {
+-        return this.isSprinting() && !this.isInLiquid() && !this.isSpectator() && !this.isCrouching() && this.isAlive();
++        return this.isSprinting() && !this.isInLiquid() && !this.isSpectator() && !this.isCrouching() && this.isAlive() && !this.isInFluidType();
+     }
+ 
+     protected void spawnSprintParticle() {
+         BlockPos pos = this.getOnPosLegacy();
+         BlockState blockState = this.level().getBlockState(pos);
++        if (!blockState.addRunningEffects(level, pos, this))
+         if (blockState.getRenderShape() != RenderShape.INVISIBLE) {
+             Vec3 movement = this.getDeltaMovement();
+             BlockPos entityPosition = this.blockPosition();
+@@ -1788,7 +_,7 @@
+             }
+ 
+             this.level()
+-                .addParticle(new BlockParticleOption(ParticleTypes.BLOCK, blockState), x, this.getY() + 0.1, z, movement.x * -4.0, 1.5, movement.z * -4.0);
++                .addParticle(new BlockParticleOption(ParticleTypes.BLOCK, blockState).setPos(pos), x, this.getY() + 0.1, z, movement.x * -4.0, 1.5, movement.z * -4.0);
+         }
+     }
+ 
+@@ -2173,6 +_,10 @@
+                 output.putBoolean("HasVisualFire", this.hasVisualFire);
+             }
+ 
++            output.putBoolean("CanUpdate", canUpdate);
++            output.storeNullable("ForgeCaps", net.minecraft.nbt.CompoundTag.CODEC, serializeCaps(this.registryAccess()));
++            output.storeNullable("ForgeData", net.minecraft.nbt.CompoundTag.CODEC, persistentData);
++
+             if (!this.tags.isEmpty()) {
+                 output.store("Tags", TAG_LIST_CODEC, List.copyOf(this.tags));
+             }
+@@ -2245,6 +_,9 @@
+                 this.setGlowingTag(input.getBooleanOr("Glowing", false));
+                 this.setTicksFrozen(input.getIntOr("TicksFrozen", 0));
+                 this.hasVisualFire = input.getBooleanOr("HasVisualFire", false);
++                this.canUpdate(input.getBooleanOr("CanUpdate", true));
++                this.persistentData = input.read("ForgeData", net.minecraft.nbt.CompoundTag.CODEC).orElse(null);
++                input.read("ForgeCaps", net.minecraft.nbt.CompoundTag.CODEC).ifPresent(caps -> this.deserializeCaps(this.registryAccess(), caps));
+                 this.customData = input.read("data", CustomData.CODEC).orElse(CustomData.EMPTY);
+                 this.tags.clear();
+                 input.read("Tags", TAG_LIST_CODEC).ifPresent(this.tags::addAll);
+@@ -2303,6 +_,8 @@
+         if (!itemStack.isEmpty() && !itemStack.isBroken()) {
+             ItemEntity entity = new ItemEntity(level, this.getX() + offset.x, this.getY() + offset.y, this.getZ() + offset.z, itemStack);
+             entity.setDefaultPickUpDelay();
++            if (captureDrops() != null) captureDrops().add(entity);
++            else
+             level.addFreshEntity(entity);
+             return entity;
+         } else {
+@@ -2363,11 +_,11 @@
+         }
+ 
+         ItemStack heldItem = player.getItemInHand(hand);
+-        if (heldItem.is(Items.SHEARS) && this.shearOffAllLeashConnections(player)) {
++        if (heldItem.canPerformAction(net.minecraftforge.common.ToolActions.SHEARS_HARVEST) && this.shearOffAllLeashConnections(player)) {
+             heldItem.hurtAndBreak(1, player, hand);
+             return InteractionResult.SUCCESS;
+         } else if (this instanceof Mob target
+-            && heldItem.is(Items.SHEARS)
++            && heldItem.canPerformAction(net.minecraftforge.common.ToolActions.SHEARS_HARVEST)
+             && target.canShearEquipment(player)
+             && !player.isSecondaryUseActive()
+             && target.attemptToShearEquipment(player, hand, heldItem)) {
+@@ -2451,6 +_,7 @@
+ 
+     public void rideTick() {
+         this.setDeltaMovement(Vec3.ZERO);
++        if (canUpdate())
+         this.tick();
+         if (this.isPassenger()) {
+             this.getVehicle().positionRider(this);
+@@ -2516,6 +_,7 @@
+             }
+         }
+ 
++        if (!net.minecraftforge.event.ForgeEventFactory.canMountEntity(this, entityToRide, true)) return false;
+         if (force || this.canRide(entityToRide) && entityToRide.canAddPassenger(this)) {
+             if (this.isPassenger()) {
+                 this.stopRiding();
+@@ -2560,6 +_,7 @@
+     public void removeVehicle() {
+         if (this.vehicle != null) {
+             Entity oldVehicle = this.vehicle;
++            if (!net.minecraftforge.event.ForgeEventFactory.canMountEntity(this, oldVehicle, false)) return;
+             this.vehicle = null;
+             oldVehicle.removePassenger(this);
+             Entity.RemovalReason removalReason = this.getRemovalReason();
+@@ -2610,6 +_,8 @@
+         return this.passengers.isEmpty();
+     }
+ 
++    /** @deprecated Forge: Use {@link #canBeRiddenUnderFluidType(net.minecraftforge.fluids.FluidType, Entity) rider sensitive version} */
++    @Deprecated
+     protected boolean couldAcceptPassenger() {
+         return true;
+     }
+@@ -2946,7 +_,7 @@
+             this.igniteForSeconds(8.0F);
+         }
+ 
+-        this.hurtServer(level, this.damageSources().lightningBolt(), 5.0F);
++        this.hurtServer(level, this.damageSources().lightningBolt(), lightningBolt.getDamage());
+     }
+ 
+     public void onAboveBubbleColumn(final boolean dragDown, final BlockPos pos) {
+@@ -3075,7 +_,7 @@
+     }
+ 
+     protected Component getTypeName() {
+-        return this.type.getDescription();
++        return this.getType().getDescription(); // Forge: Use getter to allow overriding by mods;
+     }
+ 
+     public float getYHeadRot() {
+@@ -3402,6 +_,7 @@
+         return this.stringUUID;
+     }
+ 
++    @Deprecated // Forge: Use FluidTag sensitive version
+     public boolean isPushedByFluid() {
+         return true;
+     }
+@@ -3840,6 +_,10 @@
+         return this.fluidInteraction.getFluidHeight(type);
+     }
+ 
++    public EntityFluidInteraction getFluidInteraction() {
++        return this.fluidInteraction;
++    }
++
+     public double getFluidJumpThreshold() {
+         return this.getEyeHeight() < 0.4 ? 0.0 : 0.4;
+     }
+@@ -3852,7 +_,9 @@
+         return this.dimensions.height();
+     }
+ 
++    private boolean hasExtraSpawnData = this instanceof net.minecraftforge.entity.IEntityAdditionalSpawnData;
+     public Packet<ClientGamePacketListener> getAddEntityPacket(final ServerEntity serverEntity) {
++        if (hasExtraSpawnData) return net.minecraftforge.common.ForgeHooks.getEntitySpawnPacket(this);
+         return new ClientboundAddEntityPacket(this, serverEntity);
+     }
+ 
+@@ -3995,6 +_,11 @@
+                 }
+             }
+         }
++
++        // Forge - ensure target chunk is loaded.
++        if (this.isAddedToLevel() && !this.level.isClientSide() && !this.isRemoved()) {
++            this.level.getChunk((int)Math.floor(x) >> 4, (int)Math.floor(z) >> 4);
++        }
+     }
+ 
+     public void checkDespawn() {
+@@ -4287,6 +_,84 @@
+     @FunctionalInterface
+     public interface MoveFunction {
+         void accept(Entity target, double x, double y, double z);
++    }
++
++
++    private boolean canUpdate = true;
++    @Override
++    public void canUpdate(boolean value) {
++       this.canUpdate = value;
++    }
++
++    @Override
++    public boolean canUpdate() {
++       return this.canUpdate;
++    }
++
++    private java.util.Collection<ItemEntity> captureDrops = null;
++    @Override
++    public java.util.Collection<ItemEntity> captureDrops() {
++       return captureDrops;
++    }
++
++    @Override
++    public java.util.Collection<ItemEntity> captureDrops(java.util.Collection<ItemEntity> value) {
++       java.util.Collection<ItemEntity> ret = captureDrops;
++       this.captureDrops = value;
++       return ret;
++    }
++
++    private net.minecraft.nbt.CompoundTag persistentData;
++    @Override
++    public net.minecraft.nbt.CompoundTag getPersistentData() {
++       if (persistentData == null)
++          persistentData = new net.minecraft.nbt.CompoundTag();
++       return persistentData;
++    }
++
++    @Override
++    public boolean canTrample(ServerLevel level, BlockState state, BlockPos pos, double fallDistance) {
++       return level.getRandom().nextFloat() < fallDistance - 0.5F
++           && this instanceof LivingEntity
++           && (this instanceof Player player ? !level.getServer().isUnderSpawnProtection(level, pos, player) : net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(level, this))
++           && this.getBbWidth() * this.getBbWidth() * this.getBbHeight() > 0.512F;
++    }
++
++    /**
++     * Internal use for keeping track of entities that are tracked by a world, to
++     * allow guarantees that entity position changes will force a chunk load, avoiding
++     * potential issues with entity desyncing and bad chunk data.
++     */
++    private boolean isAddedToWorld;
++
++    @Override
++    public final boolean isAddedToLevel() { return this.isAddedToWorld; }
++
++    @Override
++    public void onAddedToLevel() { this.isAddedToWorld = true; }
++
++    @Override
++    public void onRemovedFromLevel() { this.isAddedToWorld = false; }
++
++    @Override
++    public void revive() {
++        this.unsetRemoved();
++        this.reviveCaps();
++    }
++
++    @Override
++    public boolean isInFluidType() {
++        return this.fluidInteraction.isInFluid();
++    }
++
++    @Override
++    public final net.minecraftforge.fluids.FluidType getEyeInFluidType() {
++        return this.fluidInteraction.getEyeFluid();
++    }
++
++    @Override
++    public final boolean isInFluidType(java.util.function.BiPredicate<net.minecraftforge.fluids.FluidType, Double> predicate, boolean forAllTypes) {
++        return this.fluidInteraction.isInFluid(predicate, forAllTypes);
+     }
+ 
+     protected record Movement(Vec3 from, Vec3 to, Optional<Vec3> axisDependentOriginalMovement) {

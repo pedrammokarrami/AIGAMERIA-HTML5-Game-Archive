@@ -1,0 +1,467 @@
+#version 460
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+
+bool _110;
+uint _133;
+
+layout(set = 0, binding = 0, r32ui) uniform uimageBuffer _8;
+
+uint ByteAddressMask(uint index, uint stride)
+{
+    return index & (4294967295u / stride);
+}
+
+void main()
+{
+    uint _89;
+    if (gl_GlobalInvocationID.x < 100u)
+    {
+        uint _130;
+        if (gl_GlobalInvocationID.x == 0u)
+        {
+            _130 = 0u;
+        }
+        else
+        {
+            uint _64;
+            _64 = 0u;
+            uint _67;
+            bool _105;
+            uint _122;
+            uint _124;
+            uint _66 = 0u;
+            bool _68;
+            for (;;)
+            {
+                _68 = gl_GlobalInvocationID.y == 0u;
+                if (_68)
+                {
+                    _67 = _66;
+                }
+                else
+                {
+                    uint _69;
+                    _69 = _66;
+                    bool _109;
+                    uint _126;
+                    bool _131;
+                    uint _71 = 0u;
+                    bool _78;
+                    for (;;)
+                    {
+                        uint _73 = _71 ^ _64;
+                        _78 = imageLoad(_8, int(ByteAddressMask(_73, 4u))).x == 100u;
+                        if (_78)
+                        {
+                            _131 = true;
+                            _109 = true;
+                            _126 = _133;
+                            break;
+                        }
+                        else
+                        {
+                            uint _70 = imageLoad(_8, int(((_64 << 2u) * _71) >> 2u)).x + _69;
+                            uint _72 = _71 + 1u;
+                            if (_72 < gl_GlobalInvocationID.y)
+                            {
+                                _69 = _70;
+                                _71 = _72;
+                                continue;
+                            }
+                            else
+                            {
+                                _131 = _110;
+                                _109 = false;
+                                _126 = _70;
+                                break;
+                            }
+                        }
+                    }
+                    if (_109)
+                    {
+                        _105 = _131;
+                        _122 = _133;
+                        _124 = _69;
+                        break;
+                    }
+                    _67 = _126;
+                }
+                uint _65 = _64 + 1u;
+                if (_65 < gl_GlobalInvocationID.x)
+                {
+                    _64 = _65;
+                    _66 = _67;
+                    continue;
+                }
+                else
+                {
+                    _105 = false;
+                    _122 = _67;
+                    _124 = _133;
+                    break;
+                }
+            }
+            uint _129;
+            if (_105)
+            {
+                _129 = imageLoad(_8, int(32u)).x + _124;
+            }
+            else
+            {
+                _129 = _122;
+            }
+            _130 = _129;
+        }
+        _89 = _130;
+    }
+    else
+    {
+        uint _128;
+        if (gl_GlobalInvocationID.z == 0u)
+        {
+            _128 = 0u;
+        }
+        else
+        {
+            uint _27;
+            _27 = 0u;
+            uint _30;
+            bool _112;
+            uint _116;
+            uint _118;
+            uint _29 = 0u;
+            bool _31;
+            for (;;)
+            {
+                _31 = gl_GlobalInvocationID.y == 0u;
+                if (_31)
+                {
+                    _30 = _29;
+                }
+                else
+                {
+                    uint _34;
+                    _34 = _29;
+                    bool _114;
+                    uint _120;
+                    bool _132;
+                    uint _32 = 0u;
+                    bool _51;
+                    for (;;)
+                    {
+                        uint _36 = _32 ^ _27;
+                        _51 = imageLoad(_8, int(ByteAddressMask(_36, 4u))).x == 100u;
+                        if (_51)
+                        {
+                            _132 = true;
+                            _114 = true;
+                            _120 = _133;
+                            break;
+                        }
+                        else
+                        {
+                            uint _35 = imageLoad(_8, int(((_27 << 2u) * _32) >> 2u)).x + _34;
+                            uint _33 = _32 + 1u;
+                            if (_33 < gl_GlobalInvocationID.y)
+                            {
+                                _32 = _33;
+                                _34 = _35;
+                                continue;
+                            }
+                            else
+                            {
+                                _132 = _110;
+                                _114 = false;
+                                _120 = _35;
+                                break;
+                            }
+                        }
+                    }
+                    if (_114)
+                    {
+                        _112 = _132;
+                        _116 = _133;
+                        _118 = _34;
+                        break;
+                    }
+                    _30 = _120;
+                }
+                uint _28 = _27 + 1u;
+                if (_28 < gl_GlobalInvocationID.z)
+                {
+                    _27 = _28;
+                    _29 = _30;
+                    continue;
+                }
+                else
+                {
+                    _112 = false;
+                    _116 = _30;
+                    _118 = _133;
+                    break;
+                }
+            }
+            uint _127;
+            if (_112)
+            {
+                _127 = imageLoad(_8, int(32u)).x + _118;
+            }
+            else
+            {
+                _127 = _116;
+            }
+            _128 = _127;
+        }
+        _89 = _128;
+    }
+    imageStore(_8, int(0u), uvec4(_89));
+}
+
+
+#if 0
+// SPIR-V disassembly
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 181
+; Schema: 0
+OpCapability Shader
+OpCapability ImageBuffer
+OpCapability VulkanMemoryModel
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %8 %12
+OpExecutionMode %3 LocalSize 1 1 1
+OpName %3 "main"
+OpName %41 "ByteAddressMask"
+OpName %39 "index"
+OpName %40 "stride"
+OpDecorate %8 DescriptorSet 0
+OpDecorate %8 Binding 0
+OpDecorate %12 BuiltIn GlobalInvocationId
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeImage %5 Buffer 0 0 0 2 R32ui
+%7 = OpTypePointer UniformConstant %6
+%8 = OpVariable %7 UniformConstant
+%10 = OpTypeVector %5 3
+%11 = OpTypePointer Input %10
+%12 = OpVariable %11 Input
+%13 = OpTypePointer Input %5
+%15 = OpConstant %5 0
+%18 = OpConstant %5 1
+%21 = OpConstant %5 2
+%23 = OpTypeBool
+%25 = OpConstant %5 100
+%38 = OpTypeFunction %5 %5 %5
+%44 = OpConstant %5 4294967295
+%47 = OpConstant %5 4
+%48 = OpTypeVector %5 4
+%58 = OpConstant %5 32
+%91 = OpTypePointer Function %5
+%103 = OpTypePointer Function %23
+%107 = OpConstantTrue %23
+%108 = OpConstantFalse %23
+%110 = OpUndef %23
+%133 = OpUndef %5
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %134
+%134 = OpLabel
+%9 = OpLoad %6 %8
+%14 = OpAccessChain %13 %12 %15
+%16 = OpLoad %5 %14
+%17 = OpAccessChain %13 %12 %18
+%19 = OpLoad %5 %17
+%20 = OpAccessChain %13 %12 %21
+%22 = OpLoad %5 %20
+%24 = OpULessThan %23 %16 %25
+OpSelectionMerge %177 None
+OpBranchConditional %24 %156 %135
+%135 = OpLabel
+%26 = OpIEqual %23 %22 %15
+OpSelectionMerge %155 None
+OpBranchConditional %26 %154 %136
+%136 = OpLabel
+OpBranch %137
+%137 = OpLabel
+%27 = OpPhi %5 %15 %136 %28 %149
+%29 = OpPhi %5 %15 %136 %30 %149
+%31 = OpIEqual %23 %19 %15
+OpLoopMerge %150 %149 None
+OpBranch %138
+%138 = OpLabel
+OpSelectionMerge %148 None
+OpBranchConditional %31 %147 %139
+%139 = OpLabel
+OpBranch %140
+%140 = OpLabel
+%32 = OpPhi %5 %15 %139 %33 %142
+%34 = OpPhi %5 %29 %139 %35 %142
+%36 = OpBitwiseXor %5 %32 %27
+%37 = OpShiftLeftLogical %5 %36 %21
+%46 = OpFunctionCall %5 %41 %36 %47
+%49 = OpImageRead %48 %9 %46 NonPrivateTexel
+%50 = OpCompositeExtract %5 %49 0
+%51 = OpIEqual %23 %50 %25
+OpLoopMerge %144 %142 None
+OpBranch %141
+%141 = OpLabel
+OpSelectionMerge %179 None
+OpBranchConditional %51 %143 %142
+%179 = OpLabel
+OpUnreachable
+%142 = OpLabel
+%52 = OpShiftLeftLogical %5 %27 %21
+%53 = OpIMul %5 %52 %32
+%54 = OpShiftRightLogical %5 %53 %21
+%55 = OpImageRead %48 %9 %54 NonPrivateTexel
+%56 = OpCompositeExtract %5 %55 0
+%35 = OpIAdd %5 %56 %34
+%33 = OpIAdd %5 %32 %18
+%57 = OpULessThan %23 %33 %19
+OpBranchConditional %57 %140 %144
+%143 = OpLabel
+OpBranch %144
+%144 = OpLabel
+%132 = OpPhi %23 %107 %143 %110 %142
+%114 = OpPhi %23 %107 %143 %108 %142
+%120 = OpPhi %5 %133 %143 %35 %142
+OpSelectionMerge %145 None
+OpBranchConditional %114 %150 %145
+%145 = OpLabel
+OpBranch %146
+%146 = OpLabel
+OpBranch %148
+%147 = OpLabel
+OpBranch %148
+%148 = OpLabel
+%30 = OpPhi %5 %29 %147 %120 %146
+OpBranch %149
+%149 = OpLabel
+%28 = OpIAdd %5 %27 %18
+%62 = OpULessThan %23 %28 %22
+OpBranchConditional %62 %137 %150
+%150 = OpLabel
+%112 = OpPhi %23 %132 %144 %108 %149
+%116 = OpPhi %5 %133 %144 %30 %149
+%118 = OpPhi %5 %34 %144 %133 %149
+OpSelectionMerge %153 None
+OpBranchConditional %112 %151 %152
+%151 = OpLabel
+%59 = OpImageRead %48 %9 %58 NonPrivateTexel
+%60 = OpCompositeExtract %5 %59 0
+%61 = OpIAdd %5 %60 %118
+OpBranch %153
+%152 = OpLabel
+OpBranch %153
+%153 = OpLabel
+%127 = OpPhi %5 %116 %152 %61 %151
+OpBranch %155
+%154 = OpLabel
+OpBranch %155
+%155 = OpLabel
+%128 = OpPhi %5 %15 %154 %127 %153
+OpBranch %177
+%156 = OpLabel
+%63 = OpIEqual %23 %16 %15
+OpSelectionMerge %176 None
+OpBranchConditional %63 %175 %157
+%157 = OpLabel
+OpBranch %158
+%158 = OpLabel
+%64 = OpPhi %5 %15 %157 %65 %170
+%66 = OpPhi %5 %15 %157 %67 %170
+%68 = OpIEqual %23 %19 %15
+OpLoopMerge %171 %170 None
+OpBranch %159
+%159 = OpLabel
+OpSelectionMerge %169 None
+OpBranchConditional %68 %168 %160
+%160 = OpLabel
+OpBranch %161
+%161 = OpLabel
+%69 = OpPhi %5 %66 %160 %70 %163
+%71 = OpPhi %5 %15 %160 %72 %163
+%73 = OpBitwiseXor %5 %71 %64
+%74 = OpShiftLeftLogical %5 %73 %21
+%75 = OpFunctionCall %5 %41 %73 %47
+%76 = OpImageRead %48 %9 %75 NonPrivateTexel
+%77 = OpCompositeExtract %5 %76 0
+%78 = OpIEqual %23 %77 %25
+OpLoopMerge %165 %163 None
+OpBranch %162
+%162 = OpLabel
+OpSelectionMerge %180 None
+OpBranchConditional %78 %164 %163
+%180 = OpLabel
+OpUnreachable
+%163 = OpLabel
+%79 = OpShiftLeftLogical %5 %64 %21
+%80 = OpIMul %5 %79 %71
+%81 = OpShiftRightLogical %5 %80 %21
+%82 = OpImageRead %48 %9 %81 NonPrivateTexel
+%83 = OpCompositeExtract %5 %82 0
+%70 = OpIAdd %5 %83 %69
+%72 = OpIAdd %5 %71 %18
+%84 = OpULessThan %23 %72 %19
+OpBranchConditional %84 %161 %165
+%164 = OpLabel
+OpBranch %165
+%165 = OpLabel
+%131 = OpPhi %23 %107 %164 %110 %163
+%109 = OpPhi %23 %107 %164 %108 %163
+%126 = OpPhi %5 %133 %164 %70 %163
+OpSelectionMerge %166 None
+OpBranchConditional %109 %171 %166
+%166 = OpLabel
+OpBranch %167
+%167 = OpLabel
+OpBranch %169
+%168 = OpLabel
+OpBranch %169
+%169 = OpLabel
+%67 = OpPhi %5 %66 %168 %126 %167
+OpBranch %170
+%170 = OpLabel
+%65 = OpIAdd %5 %64 %18
+%88 = OpULessThan %23 %65 %16
+OpBranchConditional %88 %158 %171
+%171 = OpLabel
+%105 = OpPhi %23 %131 %165 %108 %170
+%122 = OpPhi %5 %133 %165 %67 %170
+%124 = OpPhi %5 %69 %165 %133 %170
+OpSelectionMerge %174 None
+OpBranchConditional %105 %172 %173
+%172 = OpLabel
+%85 = OpImageRead %48 %9 %58 NonPrivateTexel
+%86 = OpCompositeExtract %5 %85 0
+%87 = OpIAdd %5 %86 %124
+OpBranch %174
+%173 = OpLabel
+OpBranch %174
+%174 = OpLabel
+%129 = OpPhi %5 %122 %173 %87 %172
+OpBranch %176
+%175 = OpLabel
+OpBranch %176
+%176 = OpLabel
+%130 = OpPhi %5 %15 %175 %129 %174
+OpBranch %177
+%177 = OpLabel
+%89 = OpPhi %5 %130 %176 %128 %155
+OpBranch %178
+%178 = OpLabel
+%90 = OpCompositeConstruct %48 %89 %89 %89 %89
+OpImageWrite %9 %15 %90 NonPrivateTexel
+OpReturn
+OpFunctionEnd
+%41 = OpFunction %5 None %38
+%39 = OpFunctionParameter %5
+%40 = OpFunctionParameter %5
+%42 = OpLabel
+%43 = OpUDiv %5 %44 %40
+%45 = OpBitwiseAnd %5 %39 %43
+OpReturnValue %45
+OpFunctionEnd
+#endif
