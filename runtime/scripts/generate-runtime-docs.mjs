@@ -266,7 +266,7 @@ async function main() {
   matrix.push('## Unsupported or unverified claims');
   matrix.push('');
   matrix.push('- **Browser/WebAssembly:** no browser adapter has execution evidence in this vertical slice; resolver marks browser candidates `NO_BROWSER_ADAPTER` or limited.');
-  matrix.push('- **Nintendo Switch:** no imported runtime entry for Switch in this vertical slice; resolver returns `NO_COMPATIBLE_RUNTIME_IN_SOURCE_VAULT`.');
+  matrix.push('- **Nintendo Switch:** source entries exist (for example DevilutionX), but no executable Switch runtime adapter is implemented here; resolver marks them `ADAPTER_NOT_IMPLEMENTED` and `launchable: false`.');
   matrix.push('- **PlayStation 5:** no open-source full emulator imported; not claimed.');
   matrix.push('- **Xbox One / Xbox Series:** no open-source emulator known/imported; not claimed.');
   matrix.push('- **iOS JIT:** marked `RESTRICTED_AND_UNVERIFIED`; App Store/signing constraints not tested.');
@@ -474,7 +474,7 @@ async function main() {
   apiDoc.push('{"system":"NES","environment":{"os":"linux","arch":"x86_64","browser":false},"requirements":{"require_runtime_verified":true}}');
   apiDoc.push('```');
   apiDoc.push('');
-  apiDoc.push('Expected evidence-backed result on this branch: `selected_runtime_id: libretro-libretro-fceumm`, `selected_status: RECOMMENDED_RUNTIME_VERIFIED`, `launchable: true`. A browser environment returns `NO_BROWSER_ADAPTER` and `launchable: false`; `Nintendo Switch` returns `NO_COMPATIBLE_RUNTIME_IN_SOURCE_VAULT`.');
+  apiDoc.push('Expected evidence-backed result on this branch: `selected_runtime_id: libretro-libretro-fceumm`, `selected_status: RECOMMENDED_RUNTIME_VERIFIED`, `launchable: true`. A browser environment returns `NO_BROWSER_ADAPTER` and `launchable: false`; Switch has source entries (for example DevilutionX) but returns `ADAPTER_NOT_IMPLEMENTED` and `launchable: false`.');
   apiDoc.push('');
   apiDoc.push('```json');
   apiDoc.push('POST /api/v1/runtime/launch');

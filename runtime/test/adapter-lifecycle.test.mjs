@@ -260,6 +260,11 @@ test('FCEUmm libretro core executes a full lifecycle through the adapter in an i
       save_load_round_trip: true,
       reset_performed: true,
       input_command_accepted: true,
+      input_supported: Boolean(initialized.input_supported),
+      video_callback: Boolean(initialized.video_callback),
+      audio_callback: Boolean(initialized.audio_callback),
+      runtime_verified: true,
+      functionally_verified: functionallyVerified,
       operations: capabilities.operations,
       verification_levels: {
         SOURCE_VERIFIED: Boolean(runtime.verification.source_verified),

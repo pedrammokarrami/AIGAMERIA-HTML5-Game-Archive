@@ -54,11 +54,12 @@ test('resolver does not invent browser execution and reports unavailable Switch 
       requirements: { require_runtime_verified: true },
     },
   });
-  assert.equal(switchResult.selected_runtime_id, null);
-  assert.equal(switchResult.selected_status, 'NO_COMPATIBLE_RUNTIME_IN_SOURCE_VAULT');
+  assert.ok(switchResult.selected_runtime_id);
+  assert.equal(switchResult.selected_status, 'ADAPTER_NOT_IMPLEMENTED');
   assert.equal(switchResult.launchable, false);
-  assert.equal(switchResult.system_matching_runtime_count, 0);
-  assert.equal(switchResult.environment_support, 'LIMITED:NO_SOURCE_RUNTIME_FOR_SYSTEM');
+  assert.ok(switchResult.system_matching_runtime_count >= 1);
+  assert.ok(switchResult.candidates.some((candidate) => candidate.runtime_id === 'diasurgical-devilutionx'));
+  assert.equal(switchResult.environment_support, 'SUPPORTED_BY_CATALOG_CANDIDATES');
 });
 
 test('resolver handles untested platforms, licenses, firmware blockers and invalid input honestly', async () => {

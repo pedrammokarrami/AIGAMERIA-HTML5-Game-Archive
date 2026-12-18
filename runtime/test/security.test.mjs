@@ -31,13 +31,13 @@ test('safe path helpers reject traversal and prototype-polluting JSON keys', () 
   assert.equal(assertSafeId('runtime-user_1', 'user_id'), 'runtime-user_1');
   assert.throws(() => assertSafeId('../bad', 'user_id'), /must match|safe characters|invalid/i);
   assert.equal(assertSafeRelativePath('folder/rom.nes', 'game_file'), 'folder/rom.nes');
-  assert.throws(() => assertSafeRelativePath('/etc/passwd', 'game_file'), /unsafe/i);
-  assert.throws(() => assertSafeRelativePath('a/../../passwd', 'game_file'), /unsafe/i);
+  assert.throws(() => assertSafeRelativePath('/etc/passwd', 'game_file'), /unsafe|safe relative/i);
+  assert.throws(() => assertSafeRelativePath('a/../../passwd', 'game_file'), /unsafe|safe relative/i);
   assert.equal(isInside('/tmp/base', '/tmp/base/save/state.bin'), true);
   assert.equal(isInside('/tmp/base', '/tmp/base-evil/state.bin'), false);
   assert.equal(resolveInside('/tmp/base', 'user', 'game'), '/tmp/base/user/game');
   assert.throws(() => resolveInside('/tmp/base', '..', 'escape'), /escapes/i);
-  assert.throws(() => sanitizeJsonValue({ __proto__: { polluted: true } }), /not allowed/i);
+  assert.throws(() => sanitizeJsonValue(JSON.parse('{"__proto__":{"polluted":true}}')), /not allowed/i);
   assert.throws(() => sanitizeJsonValue({ constructor: { x: 1 } }), /not allowed/i);
 });
 

@@ -166,9 +166,11 @@ test('runtime API enforces auth, resolves, installs, launches and controls a rea
       },
     });
     assert.equal(resolveSwitch.status, 200);
-    assert.equal(resolveSwitch.json.selected_runtime_id, null);
-    assert.equal(resolveSwitch.json.selected_status, 'NO_COMPATIBLE_RUNTIME_IN_SOURCE_VAULT');
-    check('resolver reports Switch as unavailable in the source vault', resolveSwitch.json.selected_runtime_id === null);
+    assert.ok(resolveSwitch.json.selected_runtime_id);
+    assert.equal(resolveSwitch.json.selected_status, 'ADAPTER_NOT_IMPLEMENTED');
+    assert.equal(resolveSwitch.json.launchable, false);
+    assert.ok(resolveSwitch.json.candidates.some((candidate) => candidate.runtime_id === 'diasurgical-devilutionx'));
+    check('resolver reports Switch source entries but no launchable adapter', resolveSwitch.json.launchable === false);
 
     const invalidResolve = await request('POST', '/api/v1/runtime/resolve', {
       token: READ_TOKEN,
