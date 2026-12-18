@@ -1,6 +1,6 @@
 # AI Gaming Tools and Runtime Adapters
 
-Generated 2026-12-18T00:55:23.275Z. Import date 2026-12-18.
+Generated 2026-12-18T01:00:21.086Z. Import date 2026-12-18.
 
 AI Gaming compatibility metadata is derived only from literal API/keyword evidence in imported source files. No capability score is invented from repository descriptions, and no score is runtime-verified. The full per-project evidence is in `AIGAMERIA-SOURCE.json` inside each local source directory.
 
@@ -24,19 +24,12 @@ Local directory: [source-vault/ai-gaming/reinforcement-learning](source-vault/ai
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score | Notes / BYO |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Gymnasium** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium/) | [Farama-Foundation/Gymnasium](https://github.com/Farama-Foundation/Gymnasium) | Python | MIT | HEALTHY_VERIFIED | NOT_TESTED | 45/100 | Maintained reinforcement learning environment API. Build probe installs the package and imports it. |
-| **MiniGrid** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__MiniGrid/) | [Farama-Foundation/Minigrid](https://github.com/Farama-Foundation/Minigrid) | Python | UNVERIFIED | HEALTHY_VERIFIED | NOT_TESTED | 14/100 | Lightweight gridworld RL environments. Build probe installs and imports. |
+| **Gymnasium** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium/) | [Farama-Foundation/Gymnasium](https://github.com/Farama-Foundation/Gymnasium) | Python | MIT | BUILD_VERIFIED | PASSED | 45/100 | Maintained reinforcement learning environment API. Build probe installs the package and imports it. |
+| **MiniGrid** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__MiniGrid/) | [Farama-Foundation/Minigrid](https://github.com/Farama-Foundation/Minigrid) | Python | UNVERIFIED | BUILD_VERIFIED | PASSED | 14/100 | Lightweight gridworld RL environments. Build probe installs and imports. |
 | **OpenAI Gym** | [source](source-vault/ai-gaming/reinforcement-learning/openai__gym/) | [openai/gym](https://github.com/openai/gym) | Python | UNVERIFIED | ARCHIVED_BUT_USABLE | NOT_PROBED | 32/100 | Archived legacy RL environment API. Gymnasium is the maintained successor. |
-| **PettingZoo** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__PettingZoo/) | [Farama-Foundation/PettingZoo](https://github.com/Farama-Foundation/PettingZoo) | Python | MIT | HEALTHY_VERIFIED | NOT_TESTED | 41/100 | Multi-agent reinforcement learning environment API. Build probe installs and imports. |
+| **PettingZoo** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__PettingZoo/) | [Farama-Foundation/PettingZoo](https://github.com/Farama-Foundation/PettingZoo) | Python | MIT | BUILD_VERIFIED | PASSED | 41/100 | Multi-agent reinforcement learning environment API. Build probe installs and imports. |
 | **Stable-Baselines3** | [source](source-vault/ai-gaming/reinforcement-learning/DLR-RM__stable-baselines3/) | [DLR-RM/stable-baselines3](https://github.com/DLR-RM/stable-baselines3) | Python | MIT | HEALTHY_VERIFIED | NOT_PROBED | 27/100 | PyTorch RL algorithm library compatible with Gymnasium. |
 | **Unity ML-Agents** | [source](source-vault/ai-gaming/reinforcement-learning/Unity-Technologies__ml-agents/) | [Unity-Technologies/ml-agents](https://github.com/Unity-Technologies/ml-agents) | Unity, Python | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 64/100 | Toolkit for training agents in Unity environments. Large upstream repo; allow_api_size_over_guard permits the snapshot and submodules are not fetched to keep it bounded. |
-
-### computer-vision
-Local directory: [source-vault/ai-gaming/computer-vision](source-vault/ai-gaming/computer-vision/)
-
-| Project | Local source | Upstream | Platforms | License | Health | Build | AI score | Notes / BYO |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **YOLOv5** | [source](source-vault/ai-gaming/computer-vision/ultralytics__yolov5/) | [ultralytics/yolov5](https://github.com/ultralytics/yolov5) | Python | AGPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 27/100 | Object detection toolkit for visual game understanding. |
 
 ### runtime-adapters
 Local directory: [source-vault/ai-gaming/runtime-adapters](source-vault/ai-gaming/runtime-adapters/)
@@ -58,6 +51,7 @@ Local directory: [source-vault/ai-gaming/runtime-adapters](source-vault/ai-gamin
 | --- | --- | --- | --- |
 | **libretro-database** | [libretro/libretro-database](https://github.com/libretro/libretro-database) | DEFERRED_SINGLE_REPO_LIMIT | Snapshot is 554657866 bytes, above maxSingleRepoBytes=500000000. |
 | **OpenCV** | [opencv/opencv](https://github.com/opencv/opencv) | DEFERRED_TOTAL_BUDGET | Adding 160081728 bytes would exceed maxTotalSourceBytes=4000000000 (already 3997338195). |
+| **YOLOv5** | [ultralytics/yolov5](https://github.com/ultralytics/yolov5) | IMPORTED | Imported upstream snapshot. |
 | **mss (screen capture)** | [BoboTiG/python-mss](https://github.com/BoboTiG/python-mss) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999243915 of 4000000000 bytes). |
 | **PyAutoGUI** | [asweigart/pyautogui](https://github.com/asweigart/pyautogui) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999243915 of 4000000000 bytes). |
 | **pynput** | [moses-palmer/pynput](https://github.com/moses-palmer/pynput) | DEFERRED_TOTAL_BUDGET | Less than 1 MB remains in the source budget (already 3999246754 of 4000000000 bytes). |
@@ -76,7 +70,7 @@ Local directory: [source-vault/ai-gaming/runtime-adapters](source-vault/ai-gamin
 | **Virtual Jaguar libretro core** | [source](source-vault/emulator-cores/libretro/libretro__virtualjaguar-libretro/) | [libretro/virtualjaguar-libretro](https://github.com/libretro/virtualjaguar-libretro) | Atari Jaguar, Atari Jaguar CD | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **FinalBurn Neo libretro core** | [source](source-vault/emulator-cores/libretro/libretro__FBNeo/) | [libretro/FBNeo](https://github.com/libretro/FBNeo) | Arcade, Neo Geo, CPS1, CPS2, CPS3 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **RetroArch** | [source](source-vault/multi-system/frontends/libretro__RetroArch/) | [libretro/RetroArch](https://github.com/libretro/RetroArch) | Cross-platform | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
-| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | HEALTHY_VERIFIED | NOT_TESTED | 100/100 |
+| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | BUILD_VERIFIED | PASSED | 100/100 |
 | **BizHawk** | [source](source-vault/multi-system/frontends/TASEmulators__BizHawk/) | [TASEmulators/BizHawk](https://github.com/TASEmulators/BizHawk) | SNES, NES, Game Boy, Nintendo 64, PlayStation 1, Sega Genesis, Atari 2600, Arcade | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **Mupen64Plus-Next libretro core** | [source](source-vault/emulator-cores/libretro/libretro__mupen64plus-libretro-nx/) | [libretro/mupen64plus-libretro-nx](https://github.com/libretro/mupen64plus-libretro-nx) | Nintendo 64 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **Dolphin** | [source](source-vault/emulators/nintendo/dolphin-emu__dolphin/) | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | GameCube, Wii | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
@@ -92,7 +86,6 @@ Local directory: [source-vault/ai-gaming/runtime-adapters](source-vault/ai-gamin
 | **Beetle Saturn libretro core** | [source](source-vault/emulator-cores/libretro/libretro__beetle-saturn-libretro/) | [libretro/beetle-saturn-libretro](https://github.com/libretro/beetle-saturn-libretro) | Sega Saturn | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **libretro-common API libraries** | [source](source-vault/emulator-cores/libretro/libretro__libretro-common/) | [libretro/libretro-common](https://github.com/libretro/libretro-common) | Cross-platform | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **Mesen 2** | [source](source-vault/emulators/nintendo/SourMesen__Mesen2/) | [SourMesen/Mesen2](https://github.com/SourMesen/Mesen2) | NES, SNES, Game Boy, Game Boy Advance, PC Engine | GPL-3.0 | ARCHIVED_BUT_USABLE | NOT_PROBED | 91/100 |
-| **ares** | [source](source-vault/emulators/nintendo/ares-emulator__ares/) | [ares-emulator/ares](https://github.com/ares-emulator/ares) | NES, SNES, Nintendo 64, Game Boy, Game Boy Advance, Sega Genesis, PlayStation 1 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **Wine** | [source](source-vault/pc-compatibility/wine/wine-mirror__wine/) | [wine-mirror/wine](https://github.com/wine-mirror/wine) | Linux, macOS, Windows API compatibility | UNVERIFIED | SOURCE_ONLY | NOT_PROBED | 91/100 |
 | **tModLoader** | [source](source-vault/modding/mod-loaders/tModLoader__tModLoader/) | [tModLoader/tModLoader](https://github.com/tModLoader/tModLoader) | Terraria, Windows, Linux, macOS | MIT | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
 | **melonDS libretro core** | [source](source-vault/emulator-cores/libretro/libretro__melonDS/) | [libretro/melonDS](https://github.com/libretro/melonDS) | Nintendo DS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
@@ -103,6 +96,7 @@ Local directory: [source-vault/ai-gaming/runtime-adapters](source-vault/ai-gamin
 | **OpenRW** | [source](source-vault/game-ports/pc-ports/rwengine__openrw/) | [rwengine/openrw](https://github.com/rwengine/openrw) | PC, Linux, Windows, macOS | GPL-3.0 | EXPERIMENTAL | NOT_PROBED | 86/100 |
 | **OpenTTD** | [source](source-vault/game-engines/reimplementations/OpenTTD__OpenTTD/) | [OpenTTD/OpenTTD](https://github.com/OpenTTD/OpenTTD) | PC, Linux, Windows, macOS | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **TES3MP** | [source](source-vault/modding/game-modifications/TES3MP__TES3MP/) | [TES3MP/TES3MP](https://github.com/TES3MP/TES3MP) | PC, OpenMW | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
+| **Genesis Plus GX libretro core** | [source](source-vault/emulator-cores/libretro/libretro__Genesis-Plus-GX/) | [libretro/Genesis-Plus-GX](https://github.com/libretro/Genesis-Plus-GX) | Sega Master System, Sega Genesis / Mega Drive, Sega CD, Sega Game Gear, Sega 32X | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 82/100 |
 
 
 ## Detailed capability evidence
@@ -432,17 +426,5 @@ Local directory: [source-vault/ai-gaming/runtime-adapters](source-vault/ai-gamin
 | ViZDoom | Headless mode | src/vizdoom/lzma/C/Compiler.h | 10 | no_window | #define RPC_NO_WINDOWS_H |
 | ViZDoom | Automation support | docs/conf.py | 66 | bot | autoclass_content = "both" |
 | ViZDoom | Automation support | examples/cpp/CIGBots.cpp | 9 | bot | std::cout << "\n\nCIG BOTS EXAMPLE\n\n"; |
-| YOLOv5 | Screenshot APIs | classify/predict.py | 9 | screenshot | screen                          # screenshot |
-| YOLOv5 | Screenshot APIs | detect.py | 9 | screenshot | screen                          # screenshot |
-| YOLOv5 | Save-state support | hubconf.py | 96 | load_state | model.load_state_dict(csd, strict=False)  # load |
-| YOLOv5 | Save-state support | segment/train.py | 180 | load_state | model.load_state_dict(csd, strict=False)  # load |
-| YOLOv5 | Linux support | classify/predict.py | 166 | linux | if platform.system() == "Linux" and p not in windows: |
-| YOLOv5 | Linux support | detect.py | 286 | linux | if platform.system() == "Linux" and p not in windows: |
-| YOLOv5 | macOS support | benchmarks.py | 104 | macOS | assert i != 5 or platform.system() == "Darwin", "inference only supported on macOS>=10.13"  # CoreML |
-| YOLOv5 | macOS support | classify/predict.py | 23 | macOS | yolov5s-cls.mlpackage          # CoreML (macOS-only) |
-| YOLOv5 | iOS support | export.py | 94 | ios | class iOSModel(torch.nn.Module): |
-| YOLOv5 | iOS support | utils/augmentations.py | 101 | ios | ratio = r, r  # width, height ratios |
-| YOLOv5 | Automation support | export.py | 238 | bot | string) and the TorchScript model (as a torch.jit.ScriptModule). If the export fails, both elements of the |
-| YOLOv5 | Automation support | hubconf.py | 107 | bot | LOGGER.setLevel(prev_level)  # restore on both paths, LOGGER is shared with ultralytics |
 
 

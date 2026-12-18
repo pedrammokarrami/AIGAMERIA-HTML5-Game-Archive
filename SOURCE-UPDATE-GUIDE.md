@@ -64,11 +64,11 @@ node scripts/source-vault/add-repository.mjs --repo owner/name --bucket emulator
 
 | Metric | Value |
 | --- | --- |
-| Imported source repositories | 105 |
-| Build-verified | 2 |
+| Imported source repositories | 101 |
+| Build-verified | 8 |
 | Partially buildable | 0 |
-| Not buildable | 3 |
-| Extracted source storage | 3.72 GB |
+| Not buildable | 0 |
+| Extracted source storage | 3.69 GB |
 | Manifest | [SOURCE-IMPORT-MANIFEST.json](SOURCE-IMPORT-MANIFEST.json) |
 
 

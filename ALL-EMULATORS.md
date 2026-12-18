@@ -1,6 +1,6 @@
 # All Imported Console Emulators
 
-Generated 2026-12-18T00:55:23.275Z. Import date 2026-12-18.
+Generated 2026-12-18T01:00:21.086Z. Import date 2026-12-18.
 
 Includes standalone emulators and browser/WebAssembly emulator experiments imported under `source-vault/emulators/`. Multi-system frontends, libretro cores and controller libraries are listed in [ALL-EMULATOR-CORES.md](ALL-EMULATOR-CORES.md). Browser/WASM entries are research snapshots, not verified playable browser claims.
 
@@ -22,7 +22,6 @@ Local directory: [source-vault/emulators/nintendo](source-vault/emulators/ninten
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score | Notes / BYO |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **ares** | [source](source-vault/emulators/nintendo/ares-emulator__ares/) | [ares-emulator/ares](https://github.com/ares-emulator/ares) | NES, SNES, Nintendo 64, Game Boy, Game Boy Advance, Sega Genesis, PlayStation 1 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 | Multi-system emulator focused on accuracy and clean design. |
 | **bsnes** | [source](source-vault/emulators/nintendo/bsnes-emu__bsnes/) | [bsnes-emu/bsnes](https://github.com/bsnes-emu/bsnes) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 | Accuracy-focused SNES emulator. |
 | **Cemu** | [source](source-vault/emulators/nintendo/cemu-project__Cemu/) | [cemu-project/Cemu](https://github.com/cemu-project/Cemu) | Wii U | MPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 | Wii U emulator and debugger. Upstream submodules are not fetched to keep the snapshot bounded. |
 | **Dolphin** | [source](source-vault/emulators/nintendo/dolphin-emu__dolphin/) | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | GameCube, Wii | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 | GameCube / Wii emulator. Build is heavy; source-only in default workflow. Upstream submodules are not fetched to keep the snapshot bounded. |
@@ -60,6 +59,7 @@ Local directory: [source-vault/emulators/dos](source-vault/emulators/dos/)
 | Project | Upstream | Availability | Reason |
 | --- | --- | --- | --- |
 | **MAME (full upstream, deferred)** | [mamedev/mame](https://github.com/mamedev/mame) | DEFERRED_SINGLE_REPO_LIMIT | Snapshot is 861099397 bytes, above maxSingleRepoBytes=500000000. |
+| **ares** | [ares-emulator/ares](https://github.com/ares-emulator/ares) | UPDATED | Updated to the current upstream commit. |
 | **decaf-emu** | [decaf-emu/decaf-emu](https://github.com/decaf-emu/decaf-emu) | DEFERRED_TOTAL_BUDGET | Adding 170847010 bytes would exceed maxTotalSourceBytes=4000000000 (already 3839225760). |
 | **mGBA** | [mgba-emu/mgba](https://github.com/mgba-emu/mgba) | DEFERRED_TOTAL_BUDGET | Adding 46681645 bytes would exceed maxTotalSourceBytes=4000000000 (already 3981402041). |
 | **SameBoy** | [LIJI32/SameBoy](https://github.com/LIJI32/SameBoy) | DEFERRED_TOTAL_BUDGET | Adding 11478220 bytes would exceed maxTotalSourceBytes=4000000000 (already 3989688152). |

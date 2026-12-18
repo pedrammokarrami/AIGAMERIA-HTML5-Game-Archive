@@ -34,9 +34,9 @@
   "local_directory": "source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__PettingZoo",
   "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
   "source_completeness_notes": [],
-  "build_status": "NOT_TESTED",
+  "build_status": "PASSED",
   "build_probe_configured": true,
-  "health_status": "HEALTHY_VERIFIED",
+  "health_status": "BUILD_VERIFIED",
   "license": {
     "identifier": "MIT",
     "spdx_identifier": "MIT",
@@ -441,5 +441,28 @@
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [
     "AIGAMERIA-SOURCE.json"
-  ]
+  ],
+  "build_result": {
+    "status": "PASSED",
+    "probe_kind": "python",
+    "commit_sha": "2df703f66cf202eecba768d3fb6aa07ff9b523db",
+    "finished_at": "2026-12-18T01:00:13.671Z",
+    "duration_ms": 7092,
+    "log_path": "source-vault/source-manifests/build-logs/farama-pettingzoo.log",
+    "failure_or_note": "All configured stages completed successfully.",
+    "stages": [
+      {
+        "name": "install",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 4526
+      },
+      {
+        "name": "import",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 162
+      }
+    ]
+  }
 }
