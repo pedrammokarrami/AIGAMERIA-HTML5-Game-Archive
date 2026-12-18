@@ -1,0 +1,711 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "lavagang-melonloader",
+  "title": "MelonLoader",
+  "category": "modding",
+  "subcategory": "mod-loaders",
+  "kind": "mod_loader",
+  "platforms": [
+    "Unity",
+    "Windows"
+  ],
+  "execution_targets": [
+    "Runtime mod loader"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/LavaGang/MelonLoader",
+  "repository_owner": "LavaGang",
+  "repository_name": "MelonLoader",
+  "repository_full_name": "LavaGang/MelonLoader",
+  "original_repository_input": "LavaGang/MelonLoader",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "5aff4d9d7c16ae153aad2f1035114dbc2713bf99",
+  "upstream_commit_url": "https://github.com/LavaGang/MelonLoader/commit/5aff4d9d7c16ae153aad2f1035114dbc2713bf99",
+  "upstream_version": "master@5aff4d9d7c16",
+  "upstream_description": "The World's First Universal Mod Loader for Unity Games compatible with both Il2Cpp and Mono",
+  "upstream_stars": 4415,
+  "upstream_forks": 685,
+  "upstream_pushed_at": "2026-12-17T03:38:25Z",
+  "upstream_size_kb": 558403,
+  "upstream_language": "C#",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:43:12.538Z",
+  "local_directory": "source-vault/modding/mod-loaders/LavaGang__MelonLoader",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "49 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "Apache-2.0",
+    "spdx_identifier": "Apache-2.0",
+    "name": "Apache License 2.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "Dependencies/Dotnet6/LICENSE.TXT",
+      "Dependencies/MelonStartScreen/mgGif/LICENSE.txt",
+      "LICENSE.md",
+      "MelonLoader/BackwardsCompatibility/ICSharpCode/SharpZipLib/LICENSE.txt",
+      "MelonLoader/BackwardsCompatibility/TinyJSON/LICENSE.md",
+      "MelonLoader/Semver/License.txt",
+      "NOTICE.txt"
+    ],
+    "upstream_license_api": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "49 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Mod loader for Unity games.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 484,
+    "directory_count": 111,
+    "total_bytes": 4653912,
+    "source_file_count": 416,
+    "source_bytes": 2278699,
+    "license_files": [
+      "Dependencies/Dotnet6/LICENSE.TXT",
+      "Dependencies/MelonStartScreen/mgGif/LICENSE.txt",
+      "LICENSE.md",
+      "MelonLoader/BackwardsCompatibility/ICSharpCode/SharpZipLib/LICENSE.txt",
+      "MelonLoader/BackwardsCompatibility/TinyJSON/LICENSE.md",
+      "MelonLoader/Semver/License.txt",
+      "NOTICE.txt"
+    ],
+    "readme_files": [
+      "MelonLoader/BackwardsCompatibility/ICSharpCode/SharpZipLib/README.md",
+      "MelonLoader/BackwardsCompatibility/TinyJSON/README.md",
+      "MelonLoader/Semver/README.md",
+      "README.md",
+      "tests/MacHost/README.md"
+    ],
+    "build_files": [
+      "Dependencies/CompatibilityLayers/Demeo/Demeo.csproj",
+      "Dependencies/CompatibilityLayers/IPA/IPA.csproj",
+      "Dependencies/CompatibilityLayers/Muse_Dash_Mono/Muse_Dash_Mono.csproj",
+      "Dependencies/CompatibilityLayers/Stress_Level_Zero_Il2Cpp/Stress_Level_Zero_Il2Cpp.csproj",
+      "Dependencies/Il2CppAssemblyGenerator/Il2CppAssemblyGenerator.csproj",
+      "Dependencies/MelonStartScreen/MelonStartScreen.csproj",
+      "Dependencies/SupportModules/Il2Cpp/Il2Cpp.csproj",
+      "Dependencies/SupportModules/Mono/Mono.csproj",
+      "MelonLoader.Bootstrap/MelonLoader.Bootstrap.csproj",
+      "MelonLoader.NativeHost/MelonLoader.NativeHost.csproj",
+      "MelonLoader.sln",
+      "MelonLoader/MelonLoader.csproj",
+      "PortablePdbToMdb/PortablePdbToMdb.csproj",
+      "UnityUtilities/UnityEngine.Il2CppAssetBundleManager/UnityEngine.Il2CppAssetBundleManager.csproj",
+      "UnityUtilities/UnityEngine.Il2CppImageConversionManager/UnityEngine.Il2CppImageConversionManager.csproj",
+      "tests/MacHost/MacHost.csproj"
+    ],
+    "test_markers": [
+      "tests/MacHost/Exports.cs",
+      "tests/MacHost/MacHost.csproj",
+      "tests/MacHost/README.md",
+      "tests/MacHost/host.c",
+      "tests/MacHost/run.sh"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "CHANGELOG.md",
+      "LICENSE.md",
+      "MelonLoader/BackwardsCompatibility/ICSharpCode/SharpZipLib/README.md",
+      "MelonLoader/BackwardsCompatibility/TinyJSON/LICENSE.md",
+      "MelonLoader/BackwardsCompatibility/TinyJSON/README.md",
+      "MelonLoader/Semver/README.md",
+      "MelonLoader.Bootstrap/Deps/Dobby.LICENSE.md",
+      "MelonLoader.Bootstrap/Deps/plthook.LICENSE.md",
+      "README.md",
+      "RELEASE-NOTES.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/build.yml",
+      ".github/workflows/compile_all.yml",
+      ".github/workflows/compile_linux.yml",
+      ".github/workflows/compile_macos.yml",
+      ".github/workflows/compile_nuget.yml",
+      ".github/workflows/compile_thunderstore.yml",
+      ".github/workflows/compile_windows.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/stale.yml",
+      ".github/workflows/upload_all.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 3,
+      ".yml": 16,
+      ".yaml": 2,
+      ".md": 11,
+      ".csproj": 15,
+      ".cs": 411,
+      ".txt": 6,
+      ".dat": 6,
+      ".props": 1,
+      ".tpk": 1,
+      ".def": 3,
+      ".sh": 3,
+      ".cpp": 1,
+      ".xml": 1,
+      ".sln": 1,
+      ".config": 1,
+      ".png": 1,
+      ".c": 1
+    },
+    "top_level_entries": [
+      ".editorconfig",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "BaseLibs",
+      "CHANGELOG.md",
+      "Dependencies",
+      "Directory.Build.props",
+      "LICENSE.md",
+      "MelonLoader",
+      "MelonLoader.Bootstrap",
+      "MelonLoader.NativeHost",
+      "MelonLoader.sln",
+      "NOTICE.txt",
+      "NuGet.config",
+      "PortablePdbToMdb",
+      "README.md",
+      "RELEASE-NOTES.md",
+      "UnityUtilities",
+      "compile.sh",
+      "icon.png",
+      "tests"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 49,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 130964078,
+    "removed_files_examples": [
+      {
+        "path": "Dependencies/Dotnet6/dotnet6.windows.x86_64.zip",
+        "bytes": 33947224,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "Dependencies/Dotnet6/dotnet6.linux.x86_64.zip",
+        "bytes": 31841097,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "Dependencies/Dotnet6/dotnet6.macos.x86_64.zip",
+        "bytes": 31305575,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "Dependencies/SupportModules/Il2Cpp/Libs/Il2Cppmscorlib.dll",
+        "bytes": 5908480,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/mscorlib.dll",
+        "bytes": 4631552,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Xml.dll",
+        "bytes": 3160064,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.dll",
+        "bytes": 2639360,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Dependencies/SupportModules/Il2Cpp/Libs/UnityEngine.CoreModule.dll",
+        "bytes": 2624000,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Data.dll",
+        "bytes": 2125312,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Dependencies/SupportModules/Il2Cpp/Libs/Il2CppSystem.dll",
+        "bytes": 1962496,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/NetStandardPatches/System.dll",
+        "bytes": 1679360,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "Dependencies/SupportModules/Mono/Libs/UnityEngine.dll",
+        "bytes": 1393152,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/NetStandardPatches/System.Xml.dll",
+        "bytes": 1270272,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Core.dll",
+        "bytes": 1113088,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Runtime.Serialization.dll",
+        "bytes": 934400,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Drawing.dll",
+        "bytes": 489984,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "MelonLoader.Bootstrap/Deps/win-x64/dobby.lib",
+        "bytes": 483616,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "MelonLoader.Bootstrap/Deps/win-x86/dobby.lib",
+        "bytes": 391338,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Security.dll",
+        "bytes": 320000,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/NetStandardPatches/System.Core.dll",
+        "bytes": 265728,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Collections.Immutable.dll",
+        "bytes": 259376,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.ComponentModel.Composition.dll",
+        "bytes": 257024,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "MelonLoader.Bootstrap/Deps/linux-x64/libdobby.a",
+        "bytes": 221090,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.ServiceModel.Internals.dll",
+        "bytes": 215040,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "MelonLoader.Bootstrap/Deps/linux-x86/libdobby.a",
+        "bytes": 169198,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "MelonLoader.Bootstrap/Deps/osx-arm64/libdobby.a",
+        "bytes": 166168,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "MelonLoader.Bootstrap/Deps/osx-x64/libdobby.a",
+        "bytes": 147064,
+        "reason": "blocked_asset_extension:.a"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Xml.Linq.dll",
+        "bytes": 136704,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Configuration.dll",
+        "bytes": 124928,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/NetStandardPatches/System.Configuration.dll",
+        "bytes": 124928,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Net.Http.dll",
+        "bytes": 122880,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Numerics.dll",
+        "bytes": 119296,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.IO.Compression.dll",
+        "bytes": 114688,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.EnterpriseServices.dll",
+        "bytes": 44544,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Transactions.dll",
+        "bytes": 35328,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Data.DataSetExtensions.dll",
+        "bytes": 29696,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "MelonLoader.Bootstrap/Deps/win-x64/plthook.lib",
+        "bytes": 28116,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "MelonLoader.Bootstrap/Deps/win-x86/plthook.lib",
+        "bytes": 26956,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Runtime.CompilerServices.Unsafe.6.0.dll",
+        "bytes": 19256,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "BaseLibs/MonoBleedingEdgePatches/System.Security.Cryptography.Cng.dll",
+        "bytes": 18824,
+        "reason": "blocked_asset_extension:.dll"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 50,
+    "present_count": 11,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "keyboard_mouse_api",
+      "replay_support",
+      "debugging_api",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dependencies/MelonStartScreen/UnityPlayer/GfxDevice.cs",
+            "line": 62,
+            "pattern": "captureFrame",
+            "excerpt": "// `FrameTimingManager_CUSTOM_CaptureFrameTimings()` calls `GetRealGfxDevice()` after 4 bytes."
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dependencies/MelonStartScreen/Windows/WindowMessage.cs",
+            "line": 38,
+            "pattern": "keyboard",
+            "excerpt": "/// The WM_SETFOCUS message is sent to a window after it has gained the keyboard focus."
+          },
+          {
+            "path": "MelonLoader/InternalUtils/UnityMagicMethods.cs",
+            "line": 66,
+            "pattern": "mouse",
+            "excerpt": "[\"OnMouseDown\"] = new Type[0],"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": false,
+        "evidence": []
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": false,
+        "evidence": []
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "MelonLoader/LoaderConfig.cs",
+            "line": 128,
+            "pattern": "replay",
+            "excerpt": "if (ArgParser.IsDefined(\"melonloader.captureplayerlogs\"))"
+          },
+          {
+            "path": "MelonLoader.Bootstrap/Core.cs",
+            "line": 27,
+            "pattern": "replay",
+            "excerpt": "if (!LoaderConfig.Current.Loader.CapturePlayerLogs)"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "MelonLoader/Core.cs",
+            "line": 87,
+            "pattern": "debugger",
+            "excerpt": "if (LoaderConfig.Current.Loader.LaunchDebugger && MelonEnvironment.IsDotnetRuntime)"
+          },
+          {
+            "path": "MelonLoader/LoaderConfig.cs",
+            "line": 140,
+            "pattern": "debugger",
+            "excerpt": "if (ArgParser.IsDefined(\"melonloader.launchdebugger\"))"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dependencies/MelonStartScreen/NativeUtils/NativeSignatureResolver.cs",
+            "line": 25,
+            "pattern": "android",
+            "excerpt": "#elif ANDROID"
+          },
+          {
+            "path": "MelonLoader/Attributes/MelonPlatformAttribute.cs",
+            "line": 17,
+            "pattern": "android",
+            "excerpt": "ANDROID,"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dependencies/MelonStartScreen/Windows/WindowMessage.cs",
+            "line": 222,
+            "pattern": "WIN32",
+            "excerpt": "/// WM_COMMNOTIFY is Obsolete for Win32-Based Applications"
+          },
+          {
+            "path": "MelonLoader/CoreClrUtils/NativeStackWalk.cs",
+            "line": 424,
+            "pattern": "WIN32",
+            "excerpt": "return Marshal.GetLastWin32Error();"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dependencies/Il2CppAssemblyGenerator/Packages/Cpp2IL.cs",
+            "line": 15,
+            "pattern": "linux",
+            "excerpt": "MelonUtils.IsWindows ? \"Windows\" : MelonUtils.IsUnix ? \"Linux\" : \"OSX\";"
+          },
+          {
+            "path": "Dependencies/Il2CppAssemblyGenerator/Packages/Models/ExecutablePackage.cs",
+            "line": 41,
+            "pattern": "linux",
+            "excerpt": "#if LINUX"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dependencies/SupportModules/Il2Cpp/Main.cs",
+            "line": 47,
+            "pattern": "macOS",
+            "excerpt": "MacOsIl2CppInteropLibraryResolver);"
+          },
+          {
+            "path": "MelonLoader/BackwardsCompatibility/ICSharpCode/SharpZipLib/Zip/ZipEntry.cs",
+            "line": 439,
+            "pattern": "darwin",
+            "excerpt": "/// <item>19 - OS/X (Darwin)</item>"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "MelonLoader/BackwardsCompatibility/ICSharpCode/SharpZipLib/Lzw/LzwInputStream.cs",
+            "line": 107,
+            "pattern": "Xcode",
+            "excerpt": "int lMaxCode = maxCode;"
+          },
+          {
+            "path": "MelonLoader/BackwardsCompatibility/ICSharpCode/SharpZipLib/Zip/Compression/DeflaterHuffman.cs",
+            "line": 211,
+            "pattern": "Xcode",
+            "excerpt": "int maxCode = 0;"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dependencies/CompatibilityLayers/Demeo/Module.cs",
+            "line": 53,
+            "pattern": "plugin",
+            "excerpt": "foreach (var m in MelonPlugin.RegisteredMelons)"
+          },
+          {
+            "path": "Dependencies/CompatibilityLayers/IPA/IPA/IEnhancedPlugin.cs",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "namespace IllusionPlugin"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": false,
+        "evidence": []
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dependencies/MelonStartScreen/UnityEngine/CoreModule/Graphics.cs",
+            "line": 90,
+            "pattern": "bot",
+            "excerpt": "args.bottomBorderColor = new Color(0, 0, 0, 1);"
+          },
+          {
+            "path": "Dependencies/MelonStartScreen/UnityEngine/CoreModule/Internal_DrawTextureArguments.cs",
+            "line": 18,
+            "pattern": "bot",
+            "excerpt": "public int bottomBorder;"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 416,
+    "scanned_bytes": 2278699,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 441,
+    "scanned_bytes": 2360475,
+    "scan_truncated": false
+  },
+  "local_content_hash": "c1ff07a7c5b81755fdaf27903365137abf9c6d9d75a2b0aa83fc198212e77a02",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -1,0 +1,103 @@
+--- src/TerrariaNetCore/Terraria/Audio/SoundEngine.cs
++++ src/tModLoader/Terraria/Audio/SoundEngine.cs
+@@ -6,9 +_,9 @@
+ 
+ namespace Terraria.Audio;
+ 
+-public static class SoundEngine
++public static partial class SoundEngine
+ {
+-	public static LegacySoundPlayer LegacySoundPlayer;
++	internal static LegacySoundPlayer LegacySoundPlayer; //TML: Made internal.
+ 	public static SoundPlayer SoundPlayer;
+ 	public static bool AreSoundsPaused;
+ 
+@@ -25,6 +_,11 @@
+ 			IsAudioSupported = false;
+ 		}
+ 
++		/* TODO: Is this still necessary?
++		if (!IsAudioSupported)
++			Utils.ShowFancyErrorMessage(Localization.Language.GetTextValue("tModLoader.AudioNotSupported"), ModLoader.UI.Interface.loadModsID);
++		*/
++
+ 		return new DisabledAudioSystem();
+ 	}
+ 
+@@ -38,6 +_,15 @@
+ 
+ 	public static void Update()
+ 	{
++		// Thread safety test code, don't anyone dare to ship this.
++		/*
++		if (Main.rand.Next(3) == 0) {
++			System.Threading.ThreadPool.QueueUserWorkItem(_ => {
++				PlaySound(new SoundStyle($"Terraria/Sounds/Zombie_{Main.rand.Next(1, 100)}"));
++			});
++		}
++		*/
++
+ 		if (IsAudioSupported) {
+ 			if (Main.audioSystem != null)
+ 				Main.audioSystem.UpdateAudioEngine();
+@@ -45,7 +_,7 @@
+ 			SoundInstanceGarbageCollector.Update();
+ 			bool pauseSounds = FocusHelper.PauseSounds;
+ 			if (!AreSoundsPaused && pauseSounds)
+-				SoundPlayer.PauseAll();
++				SoundPlayer.PauseOrStopAll(); // Changed from PauseAll since vanilla effectively stops all because they are never actually resumed.
+ 			else if (AreSoundsPaused && !pauseSounds)
+ 				SoundPlayer.ResumeAll();
+ 
+@@ -65,6 +_,8 @@
+ 		}
+ 	}
+ 
++	//TML: See SoundEngine.TML.cs for new PlaySound overloads
++	/*
+ 	public static void PlaySound(int type, Vector2 position, int style = 1, float pitchOffset = 0f)
+ 	{
+ 		PlaySound(type, (int)position.X, (int)position.Y, style, 1f, pitchOffset);
+@@ -122,6 +_,7 @@
+ 
+ 		return SoundPlayer.Play(style);
+ 	}
++	*/
+ 
+ 	public static void StopTrackedSounds()
+ 	{
+@@ -129,6 +_,8 @@
+ 			SoundPlayer.StopAll();
+ 	}
+ 
++	//TML: Removed; Sound styles no longer use IDs anywhere.
++	/*
+ 	public static SoundEffect GetTrackableSoundByStyleId(int id)
+ 	{
+ 		if (Main.dedServ || !IsAudioSupported)
+@@ -136,6 +_,7 @@
+ 
+ 		return LegacySoundPlayer.GetTrackableSoundByStyleId(id);
+ 	}
++	*/
+ 
+ 	public static void StopAmbientSounds()
+ 	{
+@@ -143,7 +_,7 @@
+ 			LegacySoundPlayer.StopAmbientSounds();
+ 	}
+ 
+-	public static ActiveSound FindActiveSound(SoundStyle style)
++	public static ActiveSound FindActiveSound(in SoundStyle style)
+ 	{
+ 		if (Main.dedServ || !IsAudioSupported)
+ 			return null;
+@@ -327,7 +_,7 @@
+ 			SoundEffect.FromStream(stream);
+ 		}
+ 		catch (NoAudioHardwareException) {
+-			Console.WriteLine("No audio hardware found. Disabling all audio.");
++			ModLoader.Logging.tML.Warn("No audio hardware found. Disabling all audio.");
+ 			return false;
+ 		}
+ 		catch {

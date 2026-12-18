@@ -31,8 +31,8 @@
   "upstream_size_kb": 22657,
   "upstream_language": "C",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:44.233Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:51:34.112Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__pcsx_rearmed",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -71,8 +71,8 @@
   "catalog_notes": "ARM-optimized PCSX fork for libretro. User must supply legally obtained discs and BIOS.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -275,8 +275,8 @@
       "attempted": true,
       "exit_code": 0,
       "timed_out": false,
-      "duration_ms": 378,
-      "output_tail": "Submodule path 'frontend/libpicofe': checked out 'a2697389e76744cfa0c56c13a172845c45ede719'\n\nSubmodule 'frontend/libpicofe' (https://github.com/notaz/libpicofe.git) registered for path 'frontend/libpicofe'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/libretro-pcsx-rearmed-1797543281740/frontend/libpicofe'...\n"
+      "duration_ms": 554,
+      "output_tail": "Submodule path 'frontend/libpicofe': checked out 'a2697389e76744cfa0c56c13a172845c45ede719'\n\nSubmodule 'frontend/libpicofe' (https://github.com/notaz/libpicofe.git) registered for path 'frontend/libpicofe'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/libretro-pcsx-rearmed-1797555091148/frontend/libpicofe'...\n"
     },
     "tarball_fallback": false,
     "tarball_fallback_detail": null
@@ -324,12 +324,6 @@
             "line": 826,
             "pattern": "av_frame",
             "excerpt": "int rwav_frame_extent(const rwav_t *wav, size_t frame, size_t frames,"
-          },
-          {
-            "path": "deps/libretro-common/glsym/glsym_gl.c",
-            "line": 288,
-            "pattern": "readPixels",
-            "excerpt": "SYM(ReadPixels),"
           }
         ]
       },
@@ -348,12 +342,6 @@
             "line": 641,
             "pattern": "screenshot",
             "excerpt": "/* Size of the per-chunk deflate output buffer.  A screenshot-sized"
-          },
-          {
-            "path": "deps/libretro-common/gfx/scaler/scaler_int.c",
-            "line": 115,
-            "pattern": "screenshot",
-            "excerpt": "* also the dominant cost: filtering a 360x256 state screenshot to"
           }
         ]
       },
@@ -372,12 +360,6 @@
             "line": 100,
             "pattern": "ffmpeg",
             "excerpt": "* FFmpeg's libavcodec/hevc (which carries the initValue entries of"
-          },
-          {
-            "path": "deps/libretro-common/formats/jpeg/rjpeg.c",
-            "line": 4483,
-            "pattern": "ffmpeg",
-            "excerpt": "* the raw planes out and leaves it to the caller, so ffmpeg"
           }
         ]
       },
@@ -396,12 +378,6 @@
             "line": 60,
             "pattern": "retro_set_controller_port_device",
             "excerpt": "retro_set_controller_port_device(0, 0);"
-          },
-          {
-            "path": "frontend/libretro.c",
-            "line": 1201,
-            "pattern": "retro_set_controller_port_device",
-            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device)"
           }
         ]
       },
@@ -420,12 +396,6 @@
             "line": 213,
             "pattern": "gamepad",
             "excerpt": "* Cores that emulate gamepads should use \\c RETRO_DEVICE_JOYPAD or \\c RETRO_DEVICE_ANALOG,"
-          },
-          {
-            "path": "frontend/libpicofe/in_sdl.c",
-            "line": 29,
-            "pattern": "SDL_Joystick",
-            "excerpt": "SDL_Joystick *joy;"
           }
         ]
       },
@@ -444,12 +414,6 @@
             "line": 79,
             "pattern": "mouse",
             "excerpt": "#define NSEventTypeMouseMoved NSMouseMoved"
-          },
-          {
-            "path": "deps/libretro-common/include/defines/ps3_defines.h",
-            "line": 214,
-            "pattern": "keyboard",
-            "excerpt": "INPUT KEYBOARD PROTOTYPES"
           }
         ]
       },
@@ -480,12 +444,6 @@
             "line": 2730,
             "pattern": "retro_serialize",
             "excerpt": "* @see retro_serialize"
-          },
-          {
-            "path": "deps/libretro-common/streams/trans_stream_pipe.c",
-            "line": 84,
-            "pattern": "savestate",
-            "excerpt": "* err == NULL on both its savestate paths.  Writing through them"
           }
         ]
       },
@@ -504,12 +462,6 @@
             "line": 1473,
             "pattern": "state_size",
             "excerpt": "if (dist > RFILTERS_DELTA_STATE_SIZE)"
-          },
-          {
-            "path": "deps/libretro-common/formats/7z/r7z_filters.c",
-            "line": 80,
-            "pattern": "state_size",
-            "excerpt": "uint8_t  buf[RFILTERS_DELTA_STATE_SIZE];"
           }
         ]
       },
@@ -528,12 +480,6 @@
             "line": 679,
             "pattern": "replay",
             "excerpt": "* replayed into, so re-check before wrapping. */"
-          },
-          {
-            "path": "deps/libretro-common/formats/audio_transfer.c",
-            "line": 367,
-            "pattern": "replay",
-            "excerpt": "*     rate the caller asks for through set_output_rate, a replayer"
           }
         ]
       },
@@ -557,12 +503,6 @@
             "line": 112,
             "pattern": "debugger",
             "excerpt": "* Labels the calling thread for debuggers, crash dumps and system"
-          },
-          {
-            "path": "frontend/libretro_core_options.h",
-            "line": 1676,
-            "pattern": "breakpoint",
-            "excerpt": "\"Exception and Breakpoint Emulation\","
           }
         ]
       },
@@ -581,12 +521,6 @@
             "line": 32,
             "pattern": "netplay",
             "excerpt": "*      bit-identical everywhere, which matters for netplay / rewind."
-          },
-          {
-            "path": "deps/libretro-common/formats/data_transfer.c",
-            "line": 437,
-            "pattern": "rollback",
-            "excerpt": "* rollback that is right in one case and wrong in the other is worse"
           }
         ]
       },
@@ -605,12 +539,6 @@
             "line": 158,
             "pattern": "EMSCRIPTEN",
             "excerpt": "#ifdef __EMSCRIPTEN__"
-          },
-          {
-            "path": "deps/libretro-common/gfx/gl_capabilities.c",
-            "line": 216,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "#if defined(HAVE_OPENGLES) && !defined(__EMSCRIPTEN__)"
           }
         ]
       },
@@ -629,12 +557,6 @@
             "line": 48,
             "pattern": "android",
             "excerpt": "#  ifndef __ANDROID__"
-          },
-          {
-            "path": "deps/libretro-common/cdrom/cdrom.c",
-            "line": 52,
-            "pattern": "android",
-            "excerpt": "#if defined(__linux__) && !defined(ANDROID)"
           }
         ]
       },
@@ -653,12 +575,6 @@
             "line": 128,
             "pattern": "MSVC",
             "excerpt": "if(MSVC)"
-          },
-          {
-            "path": "deps/libchdr/deps/lzma-26.02/CMakeLists.txt",
-            "line": 19,
-            "pattern": "WIN32",
-            "excerpt": "elseif(WIN32)"
           }
         ]
       },
@@ -677,12 +593,6 @@
             "line": 384,
             "pattern": "linux",
             "excerpt": "OBJS += frontend/libpicofe/linux/in_evdev.o"
-          },
-          {
-            "path": "deps/arm-mem/memcmp-v6l.S",
-            "line": 32,
-            "pattern": "__linux__",
-            "excerpt": "#if defined(__linux__) && defined(__ELF__)"
           }
         ]
       },
@@ -701,12 +611,6 @@
             "line": 3199,
             "pattern": "__APPLE__",
             "excerpt": "#elif defined(__APPLE__) || defined(__FreeBSD__) || (defined(__linux__) && defined(__x86_64__))"
-          },
-          {
-            "path": "deps/libchdr/deps/zstd-1.5.7/zstddeclib.c",
-            "line": 440,
-            "pattern": "__APPLE__",
-            "excerpt": "#elif defined(__APPLE__)"
           }
         ]
       },
@@ -725,12 +629,6 @@
             "line": 89,
             "pattern": "ios",
             "excerpt": "For more complex archive modification scenarios:"
-          },
-          {
-            "path": "deps/libchdr/deps/zstd-1.5.7/zstd.h",
-            "line": 82,
-            "pattern": "ios",
-            "excerpt": "real-time compression scenarios at zlib-level and better compression ratios."
           }
         ]
       },
@@ -749,12 +647,6 @@
             "line": 16,
             "pattern": "plugin",
             "excerpt": "# gcc-ar/gcc-ranlib (not plain binutils ar/ranlib) so the LTO plugin can index"
-          },
-          {
-            "path": "deps/libretro-common/audio/dsp_filter.c",
-            "line": 234,
-            "pattern": "plugin",
-            "excerpt": "/* Accept any supported ABI version. v1 plugins are float-only; v2 adds"
           }
         ]
       },
@@ -785,12 +677,6 @@
             "line": 45,
             "pattern": "bot",
             "excerpt": "/* Load 32 bytes from both buffers (8-byte aligned) post-incrementing the pointers"
-          },
-          {
-            "path": "deps/libchdr/deps/lzma-26.02/Asm/arm64/LzmaDecOpt.S",
-            "line": 10,
-            "pattern": "bot",
-            "excerpt": "; LzmaDec_DecodeReal_*() must be equal in both versions (C / ASM)."
           }
         ]
       }
@@ -814,6 +700,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "569a66ec380582b55f5ce6b89b6149abdd1de9e3771202b45e37f4405a7ddebb",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

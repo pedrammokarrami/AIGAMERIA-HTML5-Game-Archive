@@ -1,0 +1,724 @@
+#version 460
+#extension GL_EXT_long_vector : require
+#extension GL_KHR_shader_subgroup_ballot : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_KHR_shader_subgroup_vote : require
+layout(local_size_x = 18, local_size_y = 1, local_size_z = 1) in;
+
+vector<uint, 8> _130;
+uint _220;
+
+layout(set = 0, binding = 0, std430) restrict readonly buffer SSBO
+{
+    vector<uint, 8> _m0[];
+} _10;
+
+layout(set = 0, binding = 0, std430) writeonly buffer _12_14
+{
+    vector<uint, 8> _m0[];
+} _14;
+
+uvec4 WaveMatch(vector<uint, 8> _107)
+{
+    uvec4 _116;
+    for (;;)
+    {
+        bool _115 = all(equal(_107, subgroupBroadcastFirst(_107)));
+        _116 = subgroupBallot(_115);
+        if (_115)
+        {
+            break;
+        }
+        else
+        {
+            continue;
+        }
+    }
+    return _116;
+}
+
+vector<uint, 8> WaveMultiPrefixBitAnd(vector<uint, 8> _126, uvec4 _127)
+{
+    uvec4 _136 = subgroupBallot(true);
+    uvec4 _138 = _136 & _127;
+    bool _141;
+    vector<uint, 8> _143;
+    for (;;)
+    {
+        _141 = all(equal(_138, subgroupBroadcastFirst(_138)));
+        if (_141)
+        {
+            _143 = subgroupExclusiveAnd(_126);
+        }
+        else
+        {
+            _143 = _130;
+        }
+        if (_141)
+        {
+            break;
+        }
+        else
+        {
+            continue;
+        }
+    }
+    return _143;
+}
+
+vector<uint, 8> WaveMultiPrefixBitOr(vector<uint, 8> _146, uvec4 _147)
+{
+    uvec4 _155 = subgroupBallot(true);
+    uvec4 _156 = _155 & _147;
+    bool _159;
+    vector<uint, 8> _161;
+    for (;;)
+    {
+        _159 = all(equal(_156, subgroupBroadcastFirst(_156)));
+        if (_159)
+        {
+            _161 = subgroupExclusiveOr(_146);
+        }
+        else
+        {
+            _161 = _130;
+        }
+        if (_159)
+        {
+            break;
+        }
+        else
+        {
+            continue;
+        }
+    }
+    return _161;
+}
+
+vector<uint, 8> WaveMultiPrefixBitXor(vector<uint, 8> _164, uvec4 _165)
+{
+    uvec4 _173 = subgroupBallot(true);
+    uvec4 _174 = _173 & _165;
+    bool _177;
+    vector<uint, 8> _179;
+    for (;;)
+    {
+        _177 = all(equal(_174, subgroupBroadcastFirst(_174)));
+        if (_177)
+        {
+            _179 = subgroupExclusiveXor(_164);
+        }
+        else
+        {
+            _179 = _130;
+        }
+        if (_177)
+        {
+            break;
+        }
+        else
+        {
+            continue;
+        }
+    }
+    return _179;
+}
+
+vector<uint, 8> WaveMultiPrefixProduct(vector<uint, 8> _182, uvec4 _183)
+{
+    uvec4 _191 = subgroupBallot(true);
+    uvec4 _192 = _191 & _183;
+    bool _195;
+    vector<uint, 8> _197;
+    for (;;)
+    {
+        _195 = all(equal(_192, subgroupBroadcastFirst(_192)));
+        if (_195)
+        {
+            _197 = subgroupExclusiveMul(_182);
+        }
+        else
+        {
+            _197 = _130;
+        }
+        if (_195)
+        {
+            break;
+        }
+        else
+        {
+            continue;
+        }
+    }
+    return _197;
+}
+
+vector<uint, 8> WaveMultiPrefixSum(vector<uint, 8> _200, uvec4 _201)
+{
+    uvec4 _209 = subgroupBallot(true);
+    uvec4 _210 = _209 & _201;
+    bool _213;
+    vector<uint, 8> _215;
+    for (;;)
+    {
+        _213 = all(equal(_210, subgroupBroadcastFirst(_210)));
+        if (_213)
+        {
+            _215 = subgroupExclusiveAdd(_200);
+        }
+        else
+        {
+            _215 = _130;
+        }
+        if (_213)
+        {
+            break;
+        }
+        else
+        {
+            continue;
+        }
+    }
+    return _215;
+}
+
+void main()
+{
+    uint _22 = gl_GlobalInvocationID.x * 3u;
+    uint _24 = gl_GlobalInvocationID.x * 3u;
+    uint _31 = (gl_GlobalInvocationID.x * 3u) + 1u;
+    uint _37 = (gl_GlobalInvocationID.x * 3u) + 2u;
+    vector<uint, 8> _40 = subgroupAnd(_10._m0[_24]);
+    vector<uint, 8> _41 = subgroupOr(_10._m0[_24]);
+    vector<uint, 8> _42 = subgroupXor(_10._m0[_24]);
+    vector<uint, 8> _43 = subgroupMul(_10._m0[_24]);
+    vector<uint, 8> _44 = subgroupAdd(_10._m0[_24]);
+    vector<uint, 8> _45 = subgroupMin(_10._m0[_24]);
+    vector<uint, 8> _46 = subgroupMax(_10._m0[_24]);
+    vector<uint, 8> _47 = subgroupExclusiveAdd(_10._m0[_24]);
+    vector<uint, 8> _48 = subgroupExclusiveMul(_10._m0[_24]);
+    vector<uint, 8> _49 = subgroupBroadcast(_10._m0[_31], 9u);
+    vector<uint, 8> _51 = subgroupBroadcastFirst(_10._m0[_31]);
+    bool _56 = subgroupAllEqual(_10._m0[_24][0]);
+    bool _58 = subgroupAllEqual(_10._m0[_24][1]);
+    bool _60 = subgroupAllEqual(_10._m0[_24][2]);
+    bool _62 = subgroupAllEqual(_10._m0[_24][3]);
+    bool _64 = subgroupAllEqual(_10._m0[_24][4]);
+    bool _66 = subgroupAllEqual(_10._m0[_24][5]);
+    bool _68 = subgroupAllEqual(_10._m0[_24][6]);
+    bool _70 = subgroupAllEqual(_10._m0[_24][7]);
+    bool _73 = subgroupAllEqual(_10._m0[_31][0]);
+    bool _75 = subgroupAllEqual(_10._m0[_31][1]);
+    bool _77 = subgroupAllEqual(_10._m0[_31][2]);
+    bool _79 = subgroupAllEqual(_10._m0[_31][3]);
+    bool _81 = subgroupAllEqual(_10._m0[_31][4]);
+    bool _83 = subgroupAllEqual(_10._m0[_31][5]);
+    bool _85 = subgroupAllEqual(_10._m0[_31][6]);
+    bool _87 = subgroupAllEqual(_10._m0[_31][7]);
+    bool _90 = subgroupAllEqual(_10._m0[_37][0]);
+    bool _92 = subgroupAllEqual(_10._m0[_37][1]);
+    bool _94 = subgroupAllEqual(_10._m0[_37][2]);
+    bool _96 = subgroupAllEqual(_10._m0[_37][3]);
+    bool _98 = subgroupAllEqual(_10._m0[_37][4]);
+    bool _100 = subgroupAllEqual(_10._m0[_37][5]);
+    bool _102 = subgroupAllEqual(_10._m0[_37][6]);
+    bool _104 = subgroupAllEqual(_10._m0[_37][7]);
+    uvec4 _117 = WaveMatch(_10._m0[_24]);
+    uvec4 _118 = WaveMatch(_10._m0[_31]);
+    uvec4 _119 = WaveMatch(_10._m0[_37]);
+    vector<uint, 8> _144 = WaveMultiPrefixBitAnd(_10._m0[_24], uvec4(_10._m0[_31][0], _10._m0[_31][1], _10._m0[_31][2], _10._m0[_31][3]));
+    vector<uint, 8> _162 = WaveMultiPrefixBitOr(_10._m0[_24], uvec4(_10._m0[_31][0], _10._m0[_31][1], _10._m0[_31][2], _10._m0[_31][3]));
+    vector<uint, 8> _180 = WaveMultiPrefixBitXor(_10._m0[_24], uvec4(_10._m0[_31][0], _10._m0[_31][1], _10._m0[_31][2], _10._m0[_31][3]));
+    vector<uint, 8> _198 = WaveMultiPrefixProduct(_10._m0[_24], uvec4(_10._m0[_31][0], _10._m0[_31][1], _10._m0[_31][2], _10._m0[_31][3]));
+    vector<uint, 8> _216 = WaveMultiPrefixSum(_10._m0[_24], uvec4(_10._m0[_31][0], _10._m0[_31][1], _10._m0[_31][2], _10._m0[_31][3]));
+    vector<uint, 8> _239;
+    switch (gl_GlobalInvocationID.x)
+    {
+        case 0u:
+        {
+            _239 = _40;
+            break;
+        }
+        case 1u:
+        {
+            _239 = _41;
+            break;
+        }
+        case 2u:
+        {
+            _239 = _42;
+            break;
+        }
+        case 3u:
+        {
+            _239 = _43;
+            break;
+        }
+        case 4u:
+        {
+            _239 = _44;
+            break;
+        }
+        case 5u:
+        {
+            _239 = _45;
+            break;
+        }
+        case 6u:
+        {
+            _239 = _46;
+            break;
+        }
+        case 7u:
+        {
+            _239 = _47;
+            break;
+        }
+        case 8u:
+        {
+            _239 = _48;
+            break;
+        }
+        case 9u:
+        {
+            _239 = _49;
+            break;
+        }
+        case 10u:
+        {
+            _239 = _51;
+            break;
+        }
+        case 11u:
+        {
+            _239 = ((mix(vector<uint, 8>(0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u), vector<uint, 8>(1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u), vector<bool, 8>(_73, _75, _77, _79, _81, _83, _85, _87)) << (vector<uint, 8>(8u, 8u, 8u, 8u, 8u, 8u, 8u, 8u))) | mix(vector<uint, 8>(0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u), vector<uint, 8>(1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u), vector<bool, 8>(_56, _58, _60, _62, _64, _66, _68, _70))) | (mix(vector<uint, 8>(0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u), vector<uint, 8>(1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u), vector<bool, 8>(_90, _92, _94, _96, _98, _100, _102, _104)) << (vector<uint, 8>(16u, 16u, 16u, 16u, 16u, 16u, 16u, 16u)));
+            break;
+        }
+        case 12u:
+        {
+            vector<uint, 8> _219 = vector<uint, 8>(_220, _220, _220, 0u, 0u, 0u, 0u, 0u);
+            _219[0] = _117.x;
+            _219[1] = _118.x;
+            _219[2] = _119.x;
+            _239 = _219;
+            break;
+        }
+        case 13u:
+        {
+            _239 = _144;
+            break;
+        }
+        case 14u:
+        {
+            _239 = _162;
+            break;
+        }
+        case 15u:
+        {
+            _239 = _180;
+            break;
+        }
+        case 16u:
+        {
+            _239 = _198;
+            break;
+        }
+        case 17u:
+        {
+            _239 = _216;
+            break;
+        }
+        default:
+        {
+            _239 = vector<uint, 8>(0);
+            break;
+        }
+    }
+    _14._m0[gl_GlobalInvocationID.x] = _239;
+}
+
+
+#if 0
+// SPIR-V disassembly
+// WaveSize(32,128,32)
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 266
+; Schema: 0
+OpCapability Shader
+OpCapability GroupNonUniform
+OpCapability GroupNonUniformVote
+OpCapability GroupNonUniformArithmetic
+OpCapability GroupNonUniformBallot
+OpCapability VulkanMemoryModel
+OpCapability LongVectorEXT
+OpExtension "SPV_EXT_long_vector"
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %10 %14 %17
+OpExecutionMode %3 LocalSize 18 1 1
+OpName %3 "main"
+OpName %8 "SSBO"
+OpName %12 "SSBO"
+OpName %108 "WaveMatch"
+OpName %128 "WaveMultiPrefixBitAnd"
+OpName %148 "WaveMultiPrefixBitOr"
+OpName %166 "WaveMultiPrefixBitXor"
+OpName %184 "WaveMultiPrefixProduct"
+OpName %202 "WaveMultiPrefixSum"
+OpDecorate %7 ArrayStride 32
+OpMemberDecorate %8 0 Offset 0
+OpDecorate %8 Block
+OpDecorate %10 DescriptorSet 0
+OpDecorate %10 Binding 0
+OpDecorate %10 NonWritable
+OpDecorate %10 Restrict
+OpDecorate %11 ArrayStride 32
+OpMemberDecorate %12 0 Offset 0
+OpDecorate %12 Block
+OpDecorate %14 DescriptorSet 0
+OpDecorate %14 Binding 0
+OpDecorate %14 NonReadable
+OpDecorate %17 BuiltIn GlobalInvocationId
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeVector %5 8
+%7 = OpTypeRuntimeArray %6
+%8 = OpTypeStruct %7
+%9 = OpTypePointer StorageBuffer %8
+%10 = OpVariable %9 StorageBuffer
+%11 = OpTypeRuntimeArray %6
+%12 = OpTypeStruct %11
+%13 = OpTypePointer StorageBuffer %12
+%14 = OpVariable %13 StorageBuffer
+%15 = OpTypeVector %5 3
+%16 = OpTypePointer Input %15
+%17 = OpVariable %16 Input
+%18 = OpTypePointer Input %5
+%20 = OpConstant %5 0
+%23 = OpConstant %5 3
+%25 = OpTypePointer StorageBuffer %6
+%29 = OpConstant %5 1
+%35 = OpConstant %5 2
+%50 = OpConstant %5 9
+%52 = OpTypeBool
+%53 = OpTypeVector %52 8
+%105 = OpTypeVector %5 4
+%106 = OpTypeFunction %105 %6
+%124 = OpTypeVector %52 4
+%125 = OpTypeFunction %6 %6 %105
+%130 = OpUndef %6
+%137 = OpConstantTrue %52
+%220 = OpUndef %5
+%221 = OpConstantComposite %6 %220 %220 %220 %20 %20 %20 %20 %20
+%226 = OpConstantComposite %6 %20 %20 %20 %20 %20 %20 %20 %20
+%227 = OpConstantComposite %6 %29 %29 %29 %29 %29 %29 %29 %29
+%231 = OpConstant %5 8
+%232 = OpConstantComposite %6 %231 %231 %231 %231 %231 %231 %231 %231
+%236 = OpConstant %5 16
+%237 = OpConstantComposite %6 %236 %236 %236 %236 %236 %236 %236 %236
+%240 = OpConstantNull %6
+%242 = OpTypePointer Function %6
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %244
+%244 = OpLabel
+%19 = OpAccessChain %18 %17 %20
+%21 = OpLoad %5 %19
+%22 = OpIMul %5 %21 %23
+%24 = OpIMul %5 %21 %23
+%26 = OpAccessChain %25 %10 %20 %24
+%27 = OpLoad %6 %26
+%28 = OpIAdd %5 %22 %29
+%30 = OpIMul %5 %21 %23
+%31 = OpIAdd %5 %30 %29
+%32 = OpAccessChain %25 %10 %20 %31
+%33 = OpLoad %6 %32
+%34 = OpIAdd %5 %22 %35
+%36 = OpIMul %5 %21 %23
+%37 = OpIAdd %5 %36 %35
+%38 = OpAccessChain %25 %10 %20 %37
+%39 = OpLoad %6 %38
+%40 = OpGroupNonUniformBitwiseAnd %6 %23 Reduce %27
+%41 = OpGroupNonUniformBitwiseOr %6 %23 Reduce %27
+%42 = OpGroupNonUniformBitwiseXor %6 %23 Reduce %27
+%43 = OpGroupNonUniformIMul %6 %23 Reduce %27
+%44 = OpGroupNonUniformIAdd %6 %23 Reduce %27
+%45 = OpGroupNonUniformUMin %6 %23 Reduce %27
+%46 = OpGroupNonUniformUMax %6 %23 Reduce %27
+%47 = OpGroupNonUniformIAdd %6 %23 ExclusiveScan %27
+%48 = OpGroupNonUniformIMul %6 %23 ExclusiveScan %27
+%49 = OpGroupNonUniformBroadcast %6 %23 %33 %50
+%51 = OpGroupNonUniformBroadcastFirst %6 %23 %33
+%55 = OpCompositeExtract %5 %27 0
+%56 = OpGroupNonUniformAllEqual %52 %23 %55
+%57 = OpCompositeExtract %5 %27 1
+%58 = OpGroupNonUniformAllEqual %52 %23 %57
+%59 = OpCompositeExtract %5 %27 2
+%60 = OpGroupNonUniformAllEqual %52 %23 %59
+%61 = OpCompositeExtract %5 %27 3
+%62 = OpGroupNonUniformAllEqual %52 %23 %61
+%63 = OpCompositeExtract %5 %27 4
+%64 = OpGroupNonUniformAllEqual %52 %23 %63
+%65 = OpCompositeExtract %5 %27 5
+%66 = OpGroupNonUniformAllEqual %52 %23 %65
+%67 = OpCompositeExtract %5 %27 6
+%68 = OpGroupNonUniformAllEqual %52 %23 %67
+%69 = OpCompositeExtract %5 %27 7
+%70 = OpGroupNonUniformAllEqual %52 %23 %69
+%54 = OpCompositeConstruct %53 %56 %58 %60 %62 %64 %66 %68 %70
+%72 = OpCompositeExtract %5 %33 0
+%73 = OpGroupNonUniformAllEqual %52 %23 %72
+%74 = OpCompositeExtract %5 %33 1
+%75 = OpGroupNonUniformAllEqual %52 %23 %74
+%76 = OpCompositeExtract %5 %33 2
+%77 = OpGroupNonUniformAllEqual %52 %23 %76
+%78 = OpCompositeExtract %5 %33 3
+%79 = OpGroupNonUniformAllEqual %52 %23 %78
+%80 = OpCompositeExtract %5 %33 4
+%81 = OpGroupNonUniformAllEqual %52 %23 %80
+%82 = OpCompositeExtract %5 %33 5
+%83 = OpGroupNonUniformAllEqual %52 %23 %82
+%84 = OpCompositeExtract %5 %33 6
+%85 = OpGroupNonUniformAllEqual %52 %23 %84
+%86 = OpCompositeExtract %5 %33 7
+%87 = OpGroupNonUniformAllEqual %52 %23 %86
+%71 = OpCompositeConstruct %53 %73 %75 %77 %79 %81 %83 %85 %87
+%89 = OpCompositeExtract %5 %39 0
+%90 = OpGroupNonUniformAllEqual %52 %23 %89
+%91 = OpCompositeExtract %5 %39 1
+%92 = OpGroupNonUniformAllEqual %52 %23 %91
+%93 = OpCompositeExtract %5 %39 2
+%94 = OpGroupNonUniformAllEqual %52 %23 %93
+%95 = OpCompositeExtract %5 %39 3
+%96 = OpGroupNonUniformAllEqual %52 %23 %95
+%97 = OpCompositeExtract %5 %39 4
+%98 = OpGroupNonUniformAllEqual %52 %23 %97
+%99 = OpCompositeExtract %5 %39 5
+%100 = OpGroupNonUniformAllEqual %52 %23 %99
+%101 = OpCompositeExtract %5 %39 6
+%102 = OpGroupNonUniformAllEqual %52 %23 %101
+%103 = OpCompositeExtract %5 %39 7
+%104 = OpGroupNonUniformAllEqual %52 %23 %103
+%88 = OpCompositeConstruct %53 %90 %92 %94 %96 %98 %100 %102 %104
+%117 = OpFunctionCall %105 %108 %27
+%118 = OpFunctionCall %105 %108 %33
+%119 = OpFunctionCall %105 %108 %39
+%120 = OpCompositeExtract %5 %33 0
+%121 = OpCompositeExtract %5 %33 1
+%122 = OpCompositeExtract %5 %33 2
+%123 = OpCompositeExtract %5 %33 3
+%145 = OpCompositeConstruct %105 %120 %121 %122 %123
+%144 = OpFunctionCall %6 %128 %27 %145
+%163 = OpCompositeConstruct %105 %120 %121 %122 %123
+%162 = OpFunctionCall %6 %148 %27 %163
+%181 = OpCompositeConstruct %105 %120 %121 %122 %123
+%180 = OpFunctionCall %6 %166 %27 %181
+%199 = OpCompositeConstruct %105 %120 %121 %122 %123
+%198 = OpFunctionCall %6 %184 %27 %199
+%217 = OpCompositeConstruct %105 %120 %121 %122 %123
+%216 = OpFunctionCall %6 %202 %27 %217
+OpSelectionMerge %264 None
+OpSwitch %21 %263 0 %262 1 %261 2 %260 3 %259 4 %258 5 %257 6 %256 7 %255 8 %254 9 %253 10 %252 11 %251 12 %250 13 %249 14 %248 15 %247 16 %246 17 %245
+%245 = OpLabel
+OpBranch %264
+%246 = OpLabel
+OpBranch %264
+%247 = OpLabel
+OpBranch %264
+%248 = OpLabel
+OpBranch %264
+%249 = OpLabel
+OpBranch %264
+%250 = OpLabel
+%218 = OpCompositeExtract %5 %117 0
+%219 = OpCompositeInsert %6 %218 %221 0
+%222 = OpCompositeExtract %5 %118 0
+%223 = OpCompositeInsert %6 %222 %219 1
+%224 = OpCompositeExtract %5 %119 0
+%225 = OpCompositeInsert %6 %224 %223 2
+OpBranch %264
+%251 = OpLabel
+%228 = OpSelect %6 %54 %227 %226
+%229 = OpSelect %6 %71 %227 %226
+%230 = OpShiftLeftLogical %6 %229 %232
+%233 = OpBitwiseOr %6 %230 %228
+%234 = OpSelect %6 %88 %227 %226
+%235 = OpShiftLeftLogical %6 %234 %237
+%238 = OpBitwiseOr %6 %233 %235
+OpBranch %264
+%252 = OpLabel
+OpBranch %264
+%253 = OpLabel
+OpBranch %264
+%254 = OpLabel
+OpBranch %264
+%255 = OpLabel
+OpBranch %264
+%256 = OpLabel
+OpBranch %264
+%257 = OpLabel
+OpBranch %264
+%258 = OpLabel
+OpBranch %264
+%259 = OpLabel
+OpBranch %264
+%260 = OpLabel
+OpBranch %264
+%261 = OpLabel
+OpBranch %264
+%262 = OpLabel
+OpBranch %264
+%263 = OpLabel
+OpBranch %264
+%264 = OpLabel
+%239 = OpPhi %6 %240 %263 %40 %262 %41 %261 %42 %260 %43 %259 %44 %258 %45 %257 %46 %256 %47 %255 %48 %254 %49 %253 %51 %252 %238 %251 %225 %250 %144 %249 %162 %248 %180 %247 %198 %246 %216 %245
+OpBranch %265
+%265 = OpLabel
+%241 = OpAccessChain %25 %14 %20 %21
+OpStore %241 %239 NonPrivatePointer
+OpReturn
+OpFunctionEnd
+%108 = OpFunction %105 None %106
+%107 = OpFunctionParameter %6
+%109 = OpLabel
+OpBranch %110
+%110 = OpLabel
+OpLoopMerge %112 %111 None
+OpBranch %111
+%111 = OpLabel
+%113 = OpGroupNonUniformBroadcastFirst %6 %23 %107
+%114 = OpIEqual %53 %107 %113
+%115 = OpAll %52 %114
+%116 = OpGroupNonUniformBallot %105 %23 %115
+OpBranchConditional %115 %112 %110
+%112 = OpLabel
+OpReturnValue %116
+OpFunctionEnd
+%128 = OpFunction %6 None %125
+%126 = OpFunctionParameter %6
+%127 = OpFunctionParameter %105
+%129 = OpLabel
+%136 = OpGroupNonUniformBallot %105 %23 %137
+%138 = OpBitwiseAnd %105 %136 %127
+OpBranch %131
+%131 = OpLabel
+OpLoopMerge %135 %132 None
+OpBranch %132
+%132 = OpLabel
+%139 = OpGroupNonUniformBroadcastFirst %105 %23 %138
+%140 = OpIEqual %124 %138 %139
+%141 = OpAll %52 %140
+OpSelectionMerge %134 None
+OpBranchConditional %141 %133 %134
+%133 = OpLabel
+%142 = OpGroupNonUniformBitwiseAnd %6 %23 ExclusiveScan %126
+OpBranch %134
+%134 = OpLabel
+%143 = OpPhi %6 %142 %133 %130 %132
+OpBranchConditional %141 %135 %131
+%135 = OpLabel
+OpReturnValue %143
+OpFunctionEnd
+%148 = OpFunction %6 None %125
+%146 = OpFunctionParameter %6
+%147 = OpFunctionParameter %105
+%149 = OpLabel
+%155 = OpGroupNonUniformBallot %105 %23 %137
+%156 = OpBitwiseAnd %105 %155 %147
+OpBranch %150
+%150 = OpLabel
+OpLoopMerge %154 %151 None
+OpBranch %151
+%151 = OpLabel
+%157 = OpGroupNonUniformBroadcastFirst %105 %23 %156
+%158 = OpIEqual %124 %156 %157
+%159 = OpAll %52 %158
+OpSelectionMerge %153 None
+OpBranchConditional %159 %152 %153
+%152 = OpLabel
+%160 = OpGroupNonUniformBitwiseOr %6 %23 ExclusiveScan %146
+OpBranch %153
+%153 = OpLabel
+%161 = OpPhi %6 %160 %152 %130 %151
+OpBranchConditional %159 %154 %150
+%154 = OpLabel
+OpReturnValue %161
+OpFunctionEnd
+%166 = OpFunction %6 None %125
+%164 = OpFunctionParameter %6
+%165 = OpFunctionParameter %105
+%167 = OpLabel
+%173 = OpGroupNonUniformBallot %105 %23 %137
+%174 = OpBitwiseAnd %105 %173 %165
+OpBranch %168
+%168 = OpLabel
+OpLoopMerge %172 %169 None
+OpBranch %169
+%169 = OpLabel
+%175 = OpGroupNonUniformBroadcastFirst %105 %23 %174
+%176 = OpIEqual %124 %174 %175
+%177 = OpAll %52 %176
+OpSelectionMerge %171 None
+OpBranchConditional %177 %170 %171
+%170 = OpLabel
+%178 = OpGroupNonUniformBitwiseXor %6 %23 ExclusiveScan %164
+OpBranch %171
+%171 = OpLabel
+%179 = OpPhi %6 %178 %170 %130 %169
+OpBranchConditional %177 %172 %168
+%172 = OpLabel
+OpReturnValue %179
+OpFunctionEnd
+%184 = OpFunction %6 None %125
+%182 = OpFunctionParameter %6
+%183 = OpFunctionParameter %105
+%185 = OpLabel
+%191 = OpGroupNonUniformBallot %105 %23 %137
+%192 = OpBitwiseAnd %105 %191 %183
+OpBranch %186
+%186 = OpLabel
+OpLoopMerge %190 %187 None
+OpBranch %187
+%187 = OpLabel
+%193 = OpGroupNonUniformBroadcastFirst %105 %23 %192
+%194 = OpIEqual %124 %192 %193
+%195 = OpAll %52 %194
+OpSelectionMerge %189 None
+OpBranchConditional %195 %188 %189
+%188 = OpLabel
+%196 = OpGroupNonUniformIMul %6 %23 ExclusiveScan %182
+OpBranch %189
+%189 = OpLabel
+%197 = OpPhi %6 %196 %188 %130 %187
+OpBranchConditional %195 %190 %186
+%190 = OpLabel
+OpReturnValue %197
+OpFunctionEnd
+%202 = OpFunction %6 None %125
+%200 = OpFunctionParameter %6
+%201 = OpFunctionParameter %105
+%203 = OpLabel
+%209 = OpGroupNonUniformBallot %105 %23 %137
+%210 = OpBitwiseAnd %105 %209 %201
+OpBranch %204
+%204 = OpLabel
+OpLoopMerge %208 %205 None
+OpBranch %205
+%205 = OpLabel
+%211 = OpGroupNonUniformBroadcastFirst %105 %23 %210
+%212 = OpIEqual %124 %210 %211
+%213 = OpAll %52 %212
+OpSelectionMerge %207 None
+OpBranchConditional %213 %206 %207
+%206 = OpLabel
+%214 = OpGroupNonUniformIAdd %6 %23 ExclusiveScan %200
+OpBranch %207
+%207 = OpLabel
+%215 = OpPhi %6 %214 %206 %130 %205
+OpBranchConditional %213 %208 %204
+%208 = OpLabel
+OpReturnValue %215
+OpFunctionEnd
+#endif

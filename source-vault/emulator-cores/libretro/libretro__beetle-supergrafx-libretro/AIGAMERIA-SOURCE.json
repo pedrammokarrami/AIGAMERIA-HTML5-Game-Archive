@@ -31,8 +31,8 @@
   "upstream_size_kb": 26433,
   "upstream_language": "C",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:51.191Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:52:42.635Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__beetle-supergrafx-libretro",
   "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
   "source_completeness_notes": [],
@@ -64,8 +64,8 @@
   "catalog_notes": "SuperGrafx-focused libretro core.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -246,12 +246,6 @@
             "line": 1404,
             "pattern": "gamepad",
             "excerpt": "PCEINPUT_SetInput(i, \"gamepad\", (uint8*)&r_input.device[i].data);"
-          },
-          {
-            "path": "mednafen/pce_fast/input.cpp",
-            "line": 61,
-            "pattern": "gamepad",
-            "excerpt": "if (!strcmp(type, \"gamepad\"))"
           }
         ]
       },
@@ -270,12 +264,6 @@
             "line": 875,
             "pattern": "mouse",
             "excerpt": "// mouse options"
-          },
-          {
-            "path": "libretro_core_options.h",
-            "line": 62,
-            "pattern": "mouse",
-            "excerpt": "\"Configure light gun, mouse and NegCon input.\""
           }
         ]
       },
@@ -299,12 +287,6 @@
             "line": 3088,
             "pattern": "savestate",
             "excerpt": "* the replay checkpoints and the savestate writer run on the frame's"
-          },
-          {
-            "path": "libretro-common/include/libretro.h",
-            "line": 2730,
-            "pattern": "retro_serialize",
-            "excerpt": "* @see retro_serialize"
           }
         ]
       },
@@ -323,12 +305,6 @@
             "line": 3088,
             "pattern": "savestate",
             "excerpt": "* the replay checkpoints and the savestate writer run on the frame's"
-          },
-          {
-            "path": "libretro-common/include/libretro.h",
-            "line": 2426,
-            "pattern": "savestate",
-            "excerpt": "* Returns information about how the frontend will use savestates."
           }
         ]
       },
@@ -347,12 +323,6 @@
             "line": 28,
             "pattern": "replay",
             "excerpt": "* geometry, for the read cursor, and in one case replayed the bitstream"
-          },
-          {
-            "path": "libretro-common/include/encodings/rzstd.h",
-            "line": 42,
-            "pattern": "replay",
-            "excerpt": "* that compresses -- input replay payloads -- where the input is small,"
           }
         ]
       },
@@ -376,12 +346,6 @@
             "line": 33,
             "pattern": "debugger",
             "excerpt": "uint8 Read(uint32 A, bool peek = false);\t// Pass peek as true if you don't want side-effects from this read(IE in a debugger)."
-          },
-          {
-            "path": "mednafen/video/surface.cpp",
-            "line": 84,
-            "pattern": "debugger",
-            "excerpt": "// for places where we store auxillary information there(graphics viewer in the debugger), and it'll be faster"
           }
         ]
       },
@@ -400,12 +364,6 @@
             "line": 1072,
             "pattern": "coop",
             "excerpt": "* or a platform whose only preemption is cooperative - and no worse"
-          },
-          {
-            "path": "libretro-common/include/rthreads/rthreads.h",
-            "line": 456,
-            "pattern": "coop",
-            "excerpt": "* GEKKO, 3DS, PSP, Vita, WiiU, Switch, PS2); pair it with a cooperative \"done\" flag so shutdown does not"
           }
         ]
       },
@@ -424,12 +382,6 @@
             "line": 83,
             "pattern": "EMSCRIPTEN",
             "excerpt": "* every Clang build, which is every Apple, Android NDK, Emscripten and"
-          },
-          {
-            "path": "libretro-common/features/features_cpu.c",
-            "line": 168,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "#ifdef __EMSCRIPTEN__"
           }
         ]
       },
@@ -448,12 +400,6 @@
             "line": 59,
             "pattern": "android",
             "excerpt": "* branch Android, Linux ARM, iOS and tvOS would take the table path"
-          },
-          {
-            "path": "libretro-common/features/features_cpu.c",
-            "line": 62,
-            "pattern": "android",
-            "excerpt": "#elif defined(_POSIX_MONOTONIC_CLOCK) || defined(ANDROID) || defined(__QNX__) || defined(DJGPP)"
           }
         ]
       },
@@ -472,12 +418,6 @@
             "line": 35,
             "pattern": "MSVC",
             "excerpt": "' *          fix for MSVC 2010-2013\\n' \\"
-          },
-          {
-            "path": "libretro-common/cdrom/cdrom.c",
-            "line": 46,
-            "pattern": "_WIN32",
-            "excerpt": "#ifdef _WIN32"
           }
         ]
       },
@@ -496,12 +436,6 @@
             "line": 52,
             "pattern": "__linux__",
             "excerpt": "#if defined(__linux__) && !defined(ANDROID)"
-          },
-          {
-            "path": "libretro-common/compat/compat_strl.c",
-            "line": 36,
-            "pattern": "linux",
-            "excerpt": "* overlapping copy (__chk_fail_overlap), so the Linux test suites"
           }
         ]
       },
@@ -520,12 +454,6 @@
             "line": 63,
             "pattern": "__APPLE__",
             "excerpt": "#if defined(__APPLE__)"
-          },
-          {
-            "path": "libretro-common/compat/compat_strl.c",
-            "line": 30,
-            "pattern": "__APPLE__",
-            "excerpt": "#if !(defined(__MACH__) && defined(__APPLE__))"
           }
         ]
       },
@@ -544,12 +472,6 @@
             "line": 75,
             "pattern": "ios",
             "excerpt": "* macOS 12 / iOS 15 SDKs.  When the deployment target predates that, the new"
-          },
-          {
-            "path": "libretro-common/encodings/encoding_crc32.c",
-            "line": 72,
-            "pattern": "Xcode",
-            "excerpt": "* Apple numbers __clang_major__ its own way, so this also drops Xcode 15"
           }
         ]
       },
@@ -568,12 +490,6 @@
             "line": 70,
             "pattern": "plugin",
             "excerpt": "#include <IOKit/IOCFPlugIn.h>"
-          },
-          {
-            "path": "libretro-common/include/vfs/vfs.h",
-            "line": 177,
-            "pattern": "plugin",
-            "excerpt": "void *iokit_plugin;   /* IOCFPlugInInterface ** */"
           }
         ]
       },
@@ -604,12 +520,6 @@
             "line": 478,
             "pattern": "bot",
             "excerpt": "/* The shared dispatcher normalizes both opcodes to a start MSF"
-          },
-          {
-            "path": "libretro-common/encodings/encoding_crc32.c",
-            "line": 42,
-            "pattern": "bot",
-            "excerpt": "*   3. Slicing-by-8 over a const table (every other target, both endians)."
           }
         ]
       }
@@ -633,6 +543,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "344dce1b7335e53ba0750ef13109a80e66bc68b809fb31567a692438fe692d36",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

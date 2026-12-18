@@ -28,7 +28,7 @@ node scripts/source-vault/add-repository.mjs --repo owner/name --bucket emulator
 ## Import policy
 
 - Upstream repository size guard: 1500000 KB (GitHub API size).
-- Single snapshot limit: 219 MB; total source budget: 858 MB.
+- Single snapshot limit: 477 MB; total source budget: 3.73 GB.
 - Files larger than 19.07 MB are excluded by policy.
 - Commercial ROMs, ISOs, BIOS/firmware dumps, keys, prebuilt binaries, archives and generated dependency/cache directories are excluded; exclusions are recorded per project.
 - Git history is not copied; exact commit provenance is recorded instead. This keeps the vault usable and bounded.
@@ -64,11 +64,11 @@ node scripts/source-vault/add-repository.mjs --repo owner/name --bucket emulator
 
 | Metric | Value |
 | --- | --- |
-| Imported source repositories | 38 |
+| Imported source repositories | 105 |
 | Build-verified | 2 |
 | Partially buildable | 0 |
 | Not buildable | 3 |
-| Extracted source storage | 824 MB |
+| Extracted source storage | 3.72 GB |
 | Manifest | [SOURCE-IMPORT-MANIFEST.json](SOURCE-IMPORT-MANIFEST.json) |
 
 

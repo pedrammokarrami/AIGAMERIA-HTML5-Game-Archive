@@ -28,19 +28,19 @@
   "upstream_version": "master@fb919fb6fa88",
   "upstream_description": "FCEUmm libretro port.",
   "upstream_stars": 159,
-  "upstream_forks": 160,
+  "upstream_forks": 161,
   "upstream_pushed_at": "2026-11-22T09:27:45Z",
   "upstream_size_kb": 5176,
   "upstream_language": "C",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:09.426Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:42:54.333Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__libretro-fceumm",
   "source_completeness_status": "COMPLETE_SOURCE_SNAPSHOT",
   "source_completeness_notes": [],
-  "build_status": "PASSED",
+  "build_status": "NOT_TESTED",
   "build_probe_configured": true,
-  "health_status": "BUILD_VERIFIED",
+  "health_status": "HEALTHY_VERIFIED",
   "license": {
     "identifier": "GPL-2.0",
     "spdx_identifier": "GPL-2.0",
@@ -64,8 +64,8 @@
   "catalog_notes": "High-accuracy NES/Famicom libretro core. Build probe uses the libretro Makefile and the bundled libretro-common submodule.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -247,12 +247,6 @@
             "line": 213,
             "pattern": "gamepad",
             "excerpt": "* Cores that emulate gamepads should use \\c RETRO_DEVICE_JOYPAD or \\c RETRO_DEVICE_ANALOG,"
-          },
-          {
-            "path": "src/drivers/libretro/libretro.c",
-            "line": 114,
-            "pattern": "gamepad",
-            "excerpt": "#define RETRO_DEVICE_GAMEPAD      RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD, 1)"
           }
         ]
       },
@@ -271,12 +265,6 @@
             "line": 57,
             "pattern": "mouse",
             "excerpt": "#define SI_MOUSE     6"
-          },
-          {
-            "path": "src/drivers/libretro/libretro-common/include/libretro.h",
-            "line": 104,
-            "pattern": "keyboard",
-            "excerpt": "* such as a joypad (with or without analog), mouse, keyboard, light gun, or an abstract pointer."
           }
         ]
       },
@@ -300,12 +288,6 @@
             "line": 97,
             "pattern": "savestate",
             "excerpt": "cmd &= 7;\t/* reg[] has 8 entries; clamp savestate value */"
-          },
-          {
-            "path": "src/boards/coolgirl.c",
-            "line": 2258,
-            "pattern": "savestate",
-            "excerpt": "/* Variant for multi-byte single-variable state. Asks the savestate"
           }
         ]
       },
@@ -324,12 +306,6 @@
             "line": 97,
             "pattern": "savestate",
             "excerpt": "cmd &= 7;\t/* reg[] has 8 entries; clamp savestate value */"
-          },
-          {
-            "path": "src/boards/coolgirl.c",
-            "line": 2258,
-            "pattern": "savestate",
-            "excerpt": "/* Variant for multi-byte single-variable state. Asks the savestate"
           }
         ]
       },
@@ -348,12 +324,6 @@
             "line": 380,
             "pattern": "replay",
             "excerpt": "* runs and across builds. This matters for replay and netplay frame-"
-          },
-          {
-            "path": "src/vsuni.h",
-            "line": 8,
-            "pattern": "movie",
-            "excerpt": "void FCEU_VSUniToggleDIP(int);\t/* For movies and netplay */"
           }
         ]
       },
@@ -389,12 +359,6 @@
             "line": 2146,
             "pattern": "netplay",
             "excerpt": "* \\li Disabling fastforward during netplay sessions,"
-          },
-          {
-            "path": "src/drivers/libretro/libretro-common/streams/trans_stream_deflate.c",
-            "line": 26,
-            "pattern": "netplay",
-            "excerpt": "* rpng, netplay) work with no external zlib dependency. */"
           }
         ]
       },
@@ -425,12 +389,6 @@
             "line": 220,
             "pattern": "android",
             "excerpt": "*       e.g. on Android it is \"/\""
-          },
-          {
-            "path": "src/drivers/libretro/libretro-common/vfs/vfs_implementation.c",
-            "line": 215,
-            "pattern": "android",
-            "excerpt": "#if defined(ANDROID) && defined(HAVE_SAF)"
           }
         ]
       },
@@ -449,12 +407,6 @@
             "line": 4,
             "pattern": "_WIN32",
             "excerpt": "#if defined(_WIN32) && !defined(_XBOX) && !defined(__LIBRETRO__)"
-          },
-          {
-            "path": "src/drivers/libretro/libretro-common/compat/compat_posix_string.c",
-            "line": 27,
-            "pattern": "_WIN32",
-            "excerpt": "#ifdef _WIN32"
           }
         ]
       },
@@ -473,12 +425,6 @@
             "line": 55,
             "pattern": "X11",
             "excerpt": "RAM[0x110] =0;"
-          },
-          {
-            "path": "src/boards/208.c",
-            "line": 34,
-            "pattern": "X11",
-            "excerpt": "0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x51, 0x41, 0x11, 0x01, 0x51, 0x41, 0x11, 0x01,"
           }
         ]
       },
@@ -497,12 +443,6 @@
             "line": 38,
             "pattern": "__APPLE__",
             "excerpt": "#ifdef __APPLE__"
-          },
-          {
-            "path": "src/drivers/libretro/libretro-common/include/compat/strl.h",
-            "line": 46,
-            "pattern": "__APPLE__",
-            "excerpt": "#if defined(__MACH__) && defined(__APPLE__)"
           }
         ]
       },
@@ -521,12 +461,6 @@
             "line": 123,
             "pattern": "ios",
             "excerpt": "/* Sets the base directory (bios and palette files are saved"
-          },
-          {
-            "path": "src/drivers/libretro/libretro-common/encodings/encoding_deflate.c",
-            "line": 73,
-            "pattern": "Xcode",
-            "excerpt": "uint16_t maxcode[RINF_MAX_BITS + 2];    /* first code >= this is too big */"
           }
         ]
       },
@@ -543,12 +477,6 @@
           {
             "path": "tests/palette_round.c",
             "line": 27,
-            "pattern": "LoadLibrary",
-            "excerpt": "#define LIB_OPEN(p)    ((void *)LoadLibraryA(p))"
-          },
-          {
-            "path": "tests/play_alloc.c",
-            "line": 38,
             "pattern": "LoadLibrary",
             "excerpt": "#define LIB_OPEN(p)    ((void *)LoadLibraryA(p))"
           }
@@ -574,12 +502,6 @@
             "line": 24,
             "pattern": "bot",
             "excerpt": "* Both Voleyball and Zanac by Whirlind Manu shares the same PCB, but with"
-          },
-          {
-            "path": "src/boards/126_422_534.c",
-            "line": 23,
-            "pattern": "bot",
-            "excerpt": "Both ASICs natively only support 256 KiB of CHR ROM/RAM; cartridges with more than that re-purpose higher PRG address as CHR address lines. There are two connection variants of this re-purposing."
           }
         ]
       }
@@ -603,26 +525,12 @@
     "scan_truncated": false
   },
   "local_content_hash": "12301f80c1a980d8fd0d5653235ef986c517fe41f81a419007018b85cfc66cbe",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [
     "AIGAMERIA-SOURCE.json"
-  ],
-  "build_result": {
-    "status": "PASSED",
-    "probe_kind": "shell",
-    "commit_sha": "fb919fb6fa881aaa6279b765d480220579e5c606",
-    "finished_at": "2026-12-17T22:11:17.431Z",
-    "duration_ms": 16903,
-    "log_path": "source-vault/source-manifests/build-logs/libretro-libretro-fceumm.log",
-    "failure_or_note": "All configured stages completed successfully.",
-    "stages": [
-      {
-        "name": "build-libretro-core",
-        "exit_code": 0,
-        "timed_out": false,
-        "duration_ms": 14769
-      }
-    ]
-  }
+  ]
 }

@@ -1,0 +1,639 @@
+#version 460
+#extension GL_EXT_buffer_reference2 : require
+#extension GL_EXT_nonuniform_qualifier : require
+#extension GL_KHR_shader_subgroup_ballot : require
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 15, binding = 0, std430) restrict readonly buffer SSBO_Offsets
+{
+    uvec2 _m0[];
+} _13;
+
+layout(set = 1, binding = 0, std430) restrict readonly buffer SSBO
+{
+    uvec2 _m0[];
+} _18[];
+
+layout(set = 1, binding = 0, std430) restrict readonly buffer _21_24
+{
+    uvec4 _m0[];
+} _24[];
+
+layout(set = 4, binding = 0, std430) writeonly buffer _26_29
+{
+    uvec2 _m0[];
+} _29[];
+
+layout(set = 4, binding = 0, std430) writeonly buffer _31_34
+{
+    uvec4 _m0[];
+} _34[];
+
+layout(set = 4, binding = 0, std430) buffer _36_39
+{
+    uint _m0[];
+} _39[];
+
+layout(push_constant, std430) uniform RootConstants
+{
+    uint _m0;
+    uint _m1;
+    uint _m2;
+    uint _m3;
+    uint _m4;
+    uint _m5;
+    uint _m6;
+    uint _m7;
+    uint _m8;
+    uint _m9;
+    uint _m10;
+    uint _m11;
+    uint _m12;
+    uint _m13;
+    uint _m14;
+    uint _m15;
+} registers;
+
+layout(set = 4, binding = 0) uniform writeonly uimageBuffer _43[];
+
+uint ByteAddressMask(uint index, uint stride)
+{
+    return index & (4294967295u / stride);
+}
+
+void main()
+{
+    uint _55 = (subgroupBroadcastFirst(registers._m4) * 2u) + 1u;
+    uvec2 _69 = _13._m0[subgroupBroadcastFirst(registers._m4) * 2u] >> uvec2(2u);
+    uint _75 = registers._m4 + 1u;
+    uvec2 _80 = _13._m0[subgroupBroadcastFirst(_75) * 2u] >> uvec2(4u);
+    uvec2 _90 = _13._m0[subgroupBroadcastFirst(registers._m4) * 2u] >> uvec2(3u);
+    uint _96 = registers._m1 + 1u;
+    uvec2 _101 = _13._m0[subgroupBroadcastFirst(_96) * 2u] >> uvec2(4u);
+    uvec2 _110 = _13._m0[subgroupBroadcastFirst(registers._m1) * 2u] >> uvec2(3u);
+    vec2 _131 = uintBitsToFloat(_18[registers._m1]._m0[(gl_GlobalInvocationID.x < _110.y) ? (gl_GlobalInvocationID.x + _110.x) : 536870911u]);
+    _29[registers._m4]._m0[(gl_GlobalInvocationID.x < _90.y) ? (gl_GlobalInvocationID.x + _90.x) : 536870911u] = uvec2(floatBitsToUint(_131.x), floatBitsToUint(_131.y));
+    uint _152 = ByteAddressMask(gl_GlobalInvocationID.x, 16u);
+    uint _167 = ByteAddressMask(gl_GlobalInvocationID.x, 16u);
+    _34[_75]._m0[(_167 < _80.y) ? (_167 + _80.x) : 268435455u] = uvec4(_24[_96]._m0[(_152 < _101.y) ? (_152 + _101.x) : 268435455u]);
+    vec2 _182 = uintBitsToFloat(_18[registers._m1]._m0[(gl_GlobalInvocationID.x < _110.y) ? (gl_GlobalInvocationID.x + _110.x) : 536870911u]);
+    _29[registers._m4]._m0[(gl_GlobalInvocationID.x < _90.y) ? (gl_GlobalInvocationID.x + _90.x) : 536870911u] = uvec2(floatBitsToUint(_182.x), floatBitsToUint(_182.y));
+    uint _194 = ByteAddressMask(gl_GlobalInvocationID.x, 16u);
+    uint _206 = ByteAddressMask(gl_GlobalInvocationID.x, 16u);
+    _34[_75]._m0[(_206 < _80.y) ? (_206 + _80.x) : 268435455u] = uvec4(_24[_96]._m0[(_194 < _101.y) ? (_194 + _101.x) : 268435455u]);
+    uint _218 = registers._m1 + (gl_WorkGroupID.x + 2u);
+    uvec2 _223 = _13._m0[subgroupBroadcastFirst(_218) * 2u] >> uvec2(3u);
+    vec2 _231 = uintBitsToFloat(_18[_218]._m0[(gl_GlobalInvocationID.x < _223.y) ? (gl_GlobalInvocationID.x + _223.x) : 536870911u]);
+    uint _238 = registers._m4 + (gl_WorkGroupID.x + 0u);
+    uvec2 _243 = _13._m0[subgroupBroadcastFirst(_238) * 2u] >> uvec2(3u);
+    _29[_238]._m0[(gl_GlobalInvocationID.x < _243.y) ? (gl_GlobalInvocationID.x + _243.x) : 536870911u] = uvec2(floatBitsToUint(_231.x), floatBitsToUint(_231.y));
+    uint _257 = registers._m1 + (gl_GlobalInvocationID.x + 2u);
+    uvec2 _261 = _13._m0[_257 * 2u] >> uvec2(3u);
+    vec2 _269 = uintBitsToFloat(_18[nonuniformEXT(_257)]._m0[(gl_GlobalInvocationID.x < _261.y) ? (gl_GlobalInvocationID.x + _261.x) : 536870911u]);
+    uint _276 = registers._m4 + (gl_GlobalInvocationID.x + 0u);
+    uvec2 _280 = _13._m0[_276 * 2u] >> uvec2(3u);
+    _29[nonuniformEXT(_276)]._m0[(gl_GlobalInvocationID.x < _280.y) ? (gl_GlobalInvocationID.x + _280.x) : 536870911u] = uvec2(floatBitsToUint(_269.x), floatBitsToUint(_269.y));
+    uint _294 = registers._m1 + (gl_WorkGroupID.x + 3u);
+    uvec2 _299 = _13._m0[subgroupBroadcastFirst(_294) * 2u] >> uvec2(4u);
+    uint _300 = ByteAddressMask(gl_GlobalInvocationID.x, 16u);
+    uint _316 = registers._m4 + (gl_WorkGroupID.x + 1u);
+    uvec2 _321 = _13._m0[subgroupBroadcastFirst(_316) * 2u] >> uvec2(4u);
+    uint _322 = ByteAddressMask(gl_GlobalInvocationID.x, 16u);
+    _34[_316]._m0[(_322 < _321.y) ? (_322 + _321.x) : 268435455u] = uvec4(_24[_294]._m0[(_300 < _299.y) ? (_300 + _299.x) : 268435455u]);
+    uint _334 = registers._m1 + (gl_GlobalInvocationID.x + 3u);
+    uvec2 _338 = _13._m0[_334 * 2u] >> uvec2(4u);
+    uint _339 = ByteAddressMask(gl_GlobalInvocationID.x, 16u);
+    uint _355 = registers._m4 + (gl_GlobalInvocationID.x + 1u);
+    uvec2 _359 = _13._m0[_355 * 2u] >> uvec2(4u);
+    uint _360 = ByteAddressMask(gl_GlobalInvocationID.x, 16u);
+    _34[nonuniformEXT(_355)]._m0[(_360 < _359.y) ? (_360 + _359.x) : 268435455u] = uvec4(_24[nonuniformEXT(_334)]._m0[(_339 < _338.y) ? (_339 + _338.x) : 268435455u]);
+    uint _369 = (gl_GlobalInvocationID.x * 2u) + 1u;
+    uint _378 = atomicAdd(_39[registers._m4]._m0[(_369 < _69.y) ? (_369 + _69.x) : 1073741820u], 1u);
+    uint _382 = gl_GlobalInvocationID.x * 2u;
+    uint _389 = atomicAdd(_39[registers._m4]._m0[(_382 < _69.y) ? (_382 + _69.x) : 1073741820u], _90.y / 1u);
+    uint _390 = gl_GlobalInvocationID.x << 2u;
+    imageStore(_43[registers._m4], int((gl_GlobalInvocationID.x < _13._m0[_55].y) ? (gl_GlobalInvocationID.x + _13._m0[_55].x) : 4294967295u), uvec4(_390, _390 | 1u, _390 | 2u, _390 | 3u));
+}
+
+
+#if 0
+// SPIR-V disassembly
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 401
+; Schema: 0
+OpCapability Shader
+OpCapability StorageBufferArrayDynamicIndexing
+OpCapability ImageBuffer
+OpCapability ImageQuery
+OpCapability StorageImageWriteWithoutFormat
+OpCapability GroupNonUniformBallot
+OpCapability RuntimeDescriptorArray
+OpCapability StorageBufferArrayNonUniformIndexing
+OpCapability VulkanMemoryModel
+OpCapability PhysicalStorageBufferAddresses
+OpExtension "SPV_EXT_descriptor_indexing"
+OpExtension "SPV_KHR_physical_storage_buffer"
+OpMemoryModel PhysicalStorageBuffer64 Vulkan
+OpEntryPoint GLCompute %3 "main" %8 %13 %18 %24 %29 %34 %39 %43 %113 %117
+OpExecutionMode %3 LocalSize 64 1 1
+OpName %3 "main"
+OpName %6 "RootConstants"
+OpName %8 "registers"
+OpName %11 "SSBO_Offsets"
+OpName %15 "SSBO"
+OpName %21 "SSBO"
+OpName %26 "SSBO"
+OpName %31 "SSBO"
+OpName %36 "SSBO"
+OpName %147 "ByteAddressMask"
+OpName %145 "index"
+OpName %146 "stride"
+OpDecorate %6 Block
+OpMemberDecorate %6 0 Offset 0
+OpMemberDecorate %6 1 Offset 4
+OpMemberDecorate %6 2 Offset 8
+OpMemberDecorate %6 3 Offset 12
+OpMemberDecorate %6 4 Offset 16
+OpMemberDecorate %6 5 Offset 20
+OpMemberDecorate %6 6 Offset 24
+OpMemberDecorate %6 7 Offset 28
+OpMemberDecorate %6 8 Offset 32
+OpMemberDecorate %6 9 Offset 36
+OpMemberDecorate %6 10 Offset 40
+OpMemberDecorate %6 11 Offset 44
+OpMemberDecorate %6 12 Offset 48
+OpMemberDecorate %6 13 Offset 52
+OpMemberDecorate %6 14 Offset 56
+OpMemberDecorate %6 15 Offset 60
+OpDecorate %10 ArrayStride 8
+OpMemberDecorate %11 0 Offset 0
+OpDecorate %11 Block
+OpDecorate %13 DescriptorSet 15
+OpDecorate %13 Binding 0
+OpDecorate %13 NonWritable
+OpDecorate %13 Restrict
+OpDecorate %14 ArrayStride 8
+OpMemberDecorate %15 0 Offset 0
+OpDecorate %15 Block
+OpDecorate %18 DescriptorSet 1
+OpDecorate %18 Binding 0
+OpDecorate %18 NonWritable
+OpDecorate %18 Restrict
+OpDecorate %20 ArrayStride 16
+OpMemberDecorate %21 0 Offset 0
+OpDecorate %21 Block
+OpDecorate %24 DescriptorSet 1
+OpDecorate %24 Binding 0
+OpDecorate %24 NonWritable
+OpDecorate %24 Restrict
+OpDecorate %25 ArrayStride 8
+OpMemberDecorate %26 0 Offset 0
+OpDecorate %26 Block
+OpDecorate %29 DescriptorSet 4
+OpDecorate %29 Binding 0
+OpDecorate %29 NonReadable
+OpDecorate %30 ArrayStride 16
+OpMemberDecorate %31 0 Offset 0
+OpDecorate %31 Block
+OpDecorate %34 DescriptorSet 4
+OpDecorate %34 Binding 0
+OpDecorate %34 NonReadable
+OpDecorate %35 ArrayStride 4
+OpMemberDecorate %36 0 Offset 0
+OpDecorate %36 Block
+OpDecorate %39 DescriptorSet 4
+OpDecorate %39 Binding 0
+OpDecorate %43 DescriptorSet 4
+OpDecorate %43 Binding 0
+OpDecorate %43 NonReadable
+OpDecorate %113 BuiltIn GlobalInvocationId
+OpDecorate %117 BuiltIn WorkgroupId
+OpDecorate %257 NonUniform
+OpDecorate %254 NonUniform
+OpDecorate %267 NonUniform
+OpDecorate %276 NonUniform
+OpDecorate %273 NonUniform
+OpDecorate %289 NonUniform
+OpDecorate %334 NonUniform
+OpDecorate %331 NonUniform
+OpDecorate %345 NonUniform
+OpDecorate %355 NonUniform
+OpDecorate %352 NonUniform
+OpDecorate %367 NonUniform
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeStruct %5 %5 %5 %5 %5 %5 %5 %5 %5 %5 %5 %5 %5 %5 %5 %5
+%7 = OpTypePointer PushConstant %6
+%8 = OpVariable %7 PushConstant
+%9 = OpTypeVector %5 2
+%10 = OpTypeRuntimeArray %9
+%11 = OpTypeStruct %10
+%12 = OpTypePointer StorageBuffer %11
+%13 = OpVariable %12 StorageBuffer
+%14 = OpTypeRuntimeArray %9
+%15 = OpTypeStruct %14
+%16 = OpTypeRuntimeArray %15
+%17 = OpTypePointer StorageBuffer %16
+%18 = OpVariable %17 StorageBuffer
+%19 = OpTypeVector %5 4
+%20 = OpTypeRuntimeArray %19
+%21 = OpTypeStruct %20
+%22 = OpTypeRuntimeArray %21
+%23 = OpTypePointer StorageBuffer %22
+%24 = OpVariable %23 StorageBuffer
+%25 = OpTypeRuntimeArray %9
+%26 = OpTypeStruct %25
+%27 = OpTypeRuntimeArray %26
+%28 = OpTypePointer StorageBuffer %27
+%29 = OpVariable %28 StorageBuffer
+%30 = OpTypeRuntimeArray %19
+%31 = OpTypeStruct %30
+%32 = OpTypeRuntimeArray %31
+%33 = OpTypePointer StorageBuffer %32
+%34 = OpVariable %33 StorageBuffer
+%35 = OpTypeRuntimeArray %5
+%36 = OpTypeStruct %35
+%37 = OpTypeRuntimeArray %36
+%38 = OpTypePointer StorageBuffer %37
+%39 = OpVariable %38 StorageBuffer
+%40 = OpTypeImage %5 Buffer 0 0 0 2 Unknown
+%41 = OpTypeRuntimeArray %40
+%42 = OpTypePointer UniformConstant %41
+%43 = OpVariable %42 UniformConstant
+%44 = OpTypePointer UniformConstant %40
+%46 = OpTypePointer PushConstant %5
+%48 = OpConstant %5 4
+%52 = OpConstant %5 3
+%54 = OpConstant %5 2
+%56 = OpConstant %5 1
+%57 = OpTypePointer StorageBuffer %9
+%59 = OpConstant %5 0
+%61 = OpTypePointer StorageBuffer %36
+%70 = OpConstantComposite %9 %54 %54
+%71 = OpTypePointer StorageBuffer %31
+%81 = OpConstantComposite %9 %48 %48
+%82 = OpTypePointer StorageBuffer %26
+%91 = OpConstantComposite %9 %52 %52
+%92 = OpTypePointer StorageBuffer %21
+%102 = OpTypePointer StorageBuffer %15
+%111 = OpTypeVector %5 3
+%112 = OpTypePointer Input %111
+%113 = OpVariable %112 Input
+%114 = OpTypePointer Input %5
+%117 = OpVariable %112 Input
+%123 = OpTypeBool
+%126 = OpConstant %5 536870911
+%129 = OpTypeFloat 32
+%130 = OpTypeVector %129 2
+%144 = OpTypeFunction %5 %5 %5
+%150 = OpConstant %5 4294967295
+%153 = OpConstant %5 16
+%159 = OpConstant %5 268435455
+%160 = OpTypePointer StorageBuffer %19
+%375 = OpConstant %5 1073741820
+%376 = OpTypePointer StorageBuffer %5
+%379 = OpConstant %5 5
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %400
+%400 = OpLabel
+%47 = OpAccessChain %46 %8 %48
+%49 = OpLoad %5 %47
+%45 = OpAccessChain %44 %43 %49
+%50 = OpLoad %40 %45
+%51 = OpGroupNonUniformBroadcastFirst %5 %52 %49
+%53 = OpIMul %5 %51 %54
+%55 = OpIAdd %5 %53 %56
+%58 = OpAccessChain %57 %13 %59 %55
+%60 = OpLoad %9 %58
+%63 = OpAccessChain %46 %8 %48
+%64 = OpLoad %5 %63
+%62 = OpAccessChain %61 %39 %64
+%65 = OpGroupNonUniformBroadcastFirst %5 %52 %64
+%66 = OpIMul %5 %65 %54
+%67 = OpAccessChain %57 %13 %59 %66
+%68 = OpLoad %9 %67
+%69 = OpShiftRightLogical %9 %68 %70
+%73 = OpAccessChain %46 %8 %48
+%74 = OpLoad %5 %73
+%75 = OpIAdd %5 %74 %56
+%72 = OpAccessChain %71 %34 %75
+%76 = OpGroupNonUniformBroadcastFirst %5 %52 %75
+%77 = OpIMul %5 %76 %54
+%78 = OpAccessChain %57 %13 %59 %77
+%79 = OpLoad %9 %78
+%80 = OpShiftRightLogical %9 %79 %81
+%84 = OpAccessChain %46 %8 %48
+%85 = OpLoad %5 %84
+%83 = OpAccessChain %82 %29 %85
+%86 = OpGroupNonUniformBroadcastFirst %5 %52 %85
+%87 = OpIMul %5 %86 %54
+%88 = OpAccessChain %57 %13 %59 %87
+%89 = OpLoad %9 %88
+%90 = OpShiftRightLogical %9 %89 %91
+%94 = OpAccessChain %46 %8 %56
+%95 = OpLoad %5 %94
+%96 = OpIAdd %5 %95 %56
+%93 = OpAccessChain %92 %24 %96
+%97 = OpGroupNonUniformBroadcastFirst %5 %52 %96
+%98 = OpIMul %5 %97 %54
+%99 = OpAccessChain %57 %13 %59 %98
+%100 = OpLoad %9 %99
+%101 = OpShiftRightLogical %9 %100 %81
+%104 = OpAccessChain %46 %8 %56
+%105 = OpLoad %5 %104
+%103 = OpAccessChain %102 %18 %105
+%106 = OpGroupNonUniformBroadcastFirst %5 %52 %105
+%107 = OpIMul %5 %106 %54
+%108 = OpAccessChain %57 %13 %59 %107
+%109 = OpLoad %9 %108
+%110 = OpShiftRightLogical %9 %109 %91
+%115 = OpAccessChain %114 %113 %59
+%116 = OpLoad %5 %115
+%118 = OpAccessChain %114 %117 %59
+%119 = OpLoad %5 %118
+%120 = OpCompositeExtract %5 %110 0
+%121 = OpCompositeExtract %5 %110 1
+%122 = OpIAdd %5 %116 %120
+%124 = OpULessThan %123 %116 %121
+%125 = OpSelect %5 %124 %122 %126
+%127 = OpAccessChain %57 %103 %59 %125
+%128 = OpLoad %9 %127
+%131 = OpBitcast %130 %128
+%132 = OpCompositeExtract %129 %131 0
+%133 = OpCompositeExtract %129 %131 1
+%134 = OpCompositeExtract %5 %90 0
+%135 = OpCompositeExtract %5 %90 1
+%136 = OpIAdd %5 %116 %134
+%137 = OpULessThan %123 %116 %135
+%138 = OpSelect %5 %137 %136 %126
+%139 = OpBitcast %5 %132
+%140 = OpBitcast %5 %133
+%141 = OpCompositeConstruct %9 %139 %140
+%142 = OpAccessChain %57 %83 %59 %138
+OpStore %142 %141 NonPrivatePointer
+%143 = OpShiftLeftLogical %5 %116 %48
+%152 = OpFunctionCall %5 %147 %116 %153
+%154 = OpCompositeExtract %5 %101 0
+%155 = OpCompositeExtract %5 %101 1
+%156 = OpIAdd %5 %152 %154
+%157 = OpULessThan %123 %152 %155
+%158 = OpSelect %5 %157 %156 %159
+%161 = OpAccessChain %160 %93 %59 %158
+%162 = OpLoad %19 %161
+%163 = OpCompositeExtract %5 %162 0
+%164 = OpCompositeExtract %5 %162 1
+%165 = OpCompositeExtract %5 %162 2
+%166 = OpCompositeExtract %5 %162 3
+%167 = OpFunctionCall %5 %147 %116 %153
+%168 = OpCompositeExtract %5 %80 0
+%169 = OpCompositeExtract %5 %80 1
+%170 = OpIAdd %5 %167 %168
+%171 = OpULessThan %123 %167 %169
+%172 = OpSelect %5 %171 %170 %159
+%173 = OpCompositeConstruct %19 %163 %164 %165 %166
+%174 = OpAccessChain %160 %72 %59 %172
+OpStore %174 %173 NonPrivatePointer
+%175 = OpCompositeExtract %5 %110 0
+%176 = OpCompositeExtract %5 %110 1
+%177 = OpIAdd %5 %116 %175
+%178 = OpULessThan %123 %116 %176
+%179 = OpSelect %5 %178 %177 %126
+%180 = OpAccessChain %57 %103 %59 %179
+%181 = OpLoad %9 %180
+%182 = OpBitcast %130 %181
+%183 = OpCompositeExtract %129 %182 0
+%184 = OpCompositeExtract %129 %182 1
+%185 = OpCompositeExtract %5 %90 0
+%186 = OpCompositeExtract %5 %90 1
+%187 = OpIAdd %5 %116 %185
+%188 = OpULessThan %123 %116 %186
+%189 = OpSelect %5 %188 %187 %126
+%190 = OpBitcast %5 %183
+%191 = OpBitcast %5 %184
+%192 = OpCompositeConstruct %9 %190 %191
+%193 = OpAccessChain %57 %83 %59 %189
+OpStore %193 %192 NonPrivatePointer
+%194 = OpFunctionCall %5 %147 %116 %153
+%195 = OpCompositeExtract %5 %101 0
+%196 = OpCompositeExtract %5 %101 1
+%197 = OpIAdd %5 %194 %195
+%198 = OpULessThan %123 %194 %196
+%199 = OpSelect %5 %198 %197 %159
+%200 = OpAccessChain %160 %93 %59 %199
+%201 = OpLoad %19 %200
+%202 = OpCompositeExtract %5 %201 0
+%203 = OpCompositeExtract %5 %201 1
+%204 = OpCompositeExtract %5 %201 2
+%205 = OpCompositeExtract %5 %201 3
+%206 = OpFunctionCall %5 %147 %116 %153
+%207 = OpCompositeExtract %5 %80 0
+%208 = OpCompositeExtract %5 %80 1
+%209 = OpIAdd %5 %206 %207
+%210 = OpULessThan %123 %206 %208
+%211 = OpSelect %5 %210 %209 %159
+%212 = OpCompositeConstruct %19 %202 %203 %204 %205
+%213 = OpAccessChain %160 %72 %59 %211
+OpStore %213 %212 NonPrivatePointer
+%214 = OpIAdd %5 %119 %54
+%216 = OpAccessChain %46 %8 %56
+%217 = OpLoad %5 %216
+%218 = OpIAdd %5 %217 %214
+%215 = OpAccessChain %102 %18 %218
+%219 = OpGroupNonUniformBroadcastFirst %5 %52 %218
+%220 = OpIMul %5 %219 %54
+%221 = OpAccessChain %57 %13 %59 %220
+%222 = OpLoad %9 %221
+%223 = OpShiftRightLogical %9 %222 %91
+%224 = OpCompositeExtract %5 %223 0
+%225 = OpCompositeExtract %5 %223 1
+%226 = OpIAdd %5 %116 %224
+%227 = OpULessThan %123 %116 %225
+%228 = OpSelect %5 %227 %226 %126
+%229 = OpAccessChain %57 %215 %59 %228
+%230 = OpLoad %9 %229
+%231 = OpBitcast %130 %230
+%232 = OpCompositeExtract %129 %231 0
+%233 = OpCompositeExtract %129 %231 1
+%234 = OpIAdd %5 %119 %59
+%236 = OpAccessChain %46 %8 %48
+%237 = OpLoad %5 %236
+%238 = OpIAdd %5 %237 %234
+%235 = OpAccessChain %82 %29 %238
+%239 = OpGroupNonUniformBroadcastFirst %5 %52 %238
+%240 = OpIMul %5 %239 %54
+%241 = OpAccessChain %57 %13 %59 %240
+%242 = OpLoad %9 %241
+%243 = OpShiftRightLogical %9 %242 %91
+%244 = OpCompositeExtract %5 %243 0
+%245 = OpCompositeExtract %5 %243 1
+%246 = OpIAdd %5 %116 %244
+%247 = OpULessThan %123 %116 %245
+%248 = OpSelect %5 %247 %246 %126
+%249 = OpBitcast %5 %232
+%250 = OpBitcast %5 %233
+%251 = OpCompositeConstruct %9 %249 %250
+%252 = OpAccessChain %57 %235 %59 %248
+OpStore %252 %251 NonPrivatePointer
+%253 = OpIAdd %5 %116 %54
+%255 = OpAccessChain %46 %8 %56
+%256 = OpLoad %5 %255
+%257 = OpIAdd %5 %256 %253
+%254 = OpAccessChain %102 %18 %257
+%258 = OpIMul %5 %257 %54
+%259 = OpAccessChain %57 %13 %59 %258
+%260 = OpLoad %9 %259
+%261 = OpShiftRightLogical %9 %260 %91
+%262 = OpCompositeExtract %5 %261 0
+%263 = OpCompositeExtract %5 %261 1
+%264 = OpIAdd %5 %116 %262
+%265 = OpULessThan %123 %116 %263
+%266 = OpSelect %5 %265 %264 %126
+%267 = OpAccessChain %57 %254 %59 %266
+%268 = OpLoad %9 %267
+%269 = OpBitcast %130 %268
+%270 = OpCompositeExtract %129 %269 0
+%271 = OpCompositeExtract %129 %269 1
+%272 = OpIAdd %5 %116 %59
+%274 = OpAccessChain %46 %8 %48
+%275 = OpLoad %5 %274
+%276 = OpIAdd %5 %275 %272
+%273 = OpAccessChain %82 %29 %276
+%277 = OpIMul %5 %276 %54
+%278 = OpAccessChain %57 %13 %59 %277
+%279 = OpLoad %9 %278
+%280 = OpShiftRightLogical %9 %279 %91
+%281 = OpCompositeExtract %5 %280 0
+%282 = OpCompositeExtract %5 %280 1
+%283 = OpIAdd %5 %116 %281
+%284 = OpULessThan %123 %116 %282
+%285 = OpSelect %5 %284 %283 %126
+%286 = OpBitcast %5 %270
+%287 = OpBitcast %5 %271
+%288 = OpCompositeConstruct %9 %286 %287
+%289 = OpAccessChain %57 %273 %59 %285
+OpStore %289 %288 NonPrivatePointer
+%290 = OpIAdd %5 %119 %52
+%292 = OpAccessChain %46 %8 %56
+%293 = OpLoad %5 %292
+%294 = OpIAdd %5 %293 %290
+%291 = OpAccessChain %92 %24 %294
+%295 = OpGroupNonUniformBroadcastFirst %5 %52 %294
+%296 = OpIMul %5 %295 %54
+%297 = OpAccessChain %57 %13 %59 %296
+%298 = OpLoad %9 %297
+%299 = OpShiftRightLogical %9 %298 %81
+%300 = OpFunctionCall %5 %147 %116 %153
+%301 = OpCompositeExtract %5 %299 0
+%302 = OpCompositeExtract %5 %299 1
+%303 = OpIAdd %5 %300 %301
+%304 = OpULessThan %123 %300 %302
+%305 = OpSelect %5 %304 %303 %159
+%306 = OpAccessChain %160 %291 %59 %305
+%307 = OpLoad %19 %306
+%308 = OpCompositeExtract %5 %307 0
+%309 = OpCompositeExtract %5 %307 1
+%310 = OpCompositeExtract %5 %307 2
+%311 = OpCompositeExtract %5 %307 3
+%312 = OpIAdd %5 %119 %56
+%314 = OpAccessChain %46 %8 %48
+%315 = OpLoad %5 %314
+%316 = OpIAdd %5 %315 %312
+%313 = OpAccessChain %71 %34 %316
+%317 = OpGroupNonUniformBroadcastFirst %5 %52 %316
+%318 = OpIMul %5 %317 %54
+%319 = OpAccessChain %57 %13 %59 %318
+%320 = OpLoad %9 %319
+%321 = OpShiftRightLogical %9 %320 %81
+%322 = OpFunctionCall %5 %147 %116 %153
+%323 = OpCompositeExtract %5 %321 0
+%324 = OpCompositeExtract %5 %321 1
+%325 = OpIAdd %5 %322 %323
+%326 = OpULessThan %123 %322 %324
+%327 = OpSelect %5 %326 %325 %159
+%328 = OpCompositeConstruct %19 %308 %309 %310 %311
+%329 = OpAccessChain %160 %313 %59 %327
+OpStore %329 %328 NonPrivatePointer
+%330 = OpIAdd %5 %116 %52
+%332 = OpAccessChain %46 %8 %56
+%333 = OpLoad %5 %332
+%334 = OpIAdd %5 %333 %330
+%331 = OpAccessChain %92 %24 %334
+%335 = OpIMul %5 %334 %54
+%336 = OpAccessChain %57 %13 %59 %335
+%337 = OpLoad %9 %336
+%338 = OpShiftRightLogical %9 %337 %81
+%339 = OpFunctionCall %5 %147 %116 %153
+%340 = OpCompositeExtract %5 %338 0
+%341 = OpCompositeExtract %5 %338 1
+%342 = OpIAdd %5 %339 %340
+%343 = OpULessThan %123 %339 %341
+%344 = OpSelect %5 %343 %342 %159
+%345 = OpAccessChain %160 %331 %59 %344
+%346 = OpLoad %19 %345
+%347 = OpCompositeExtract %5 %346 0
+%348 = OpCompositeExtract %5 %346 1
+%349 = OpCompositeExtract %5 %346 2
+%350 = OpCompositeExtract %5 %346 3
+%351 = OpIAdd %5 %116 %56
+%353 = OpAccessChain %46 %8 %48
+%354 = OpLoad %5 %353
+%355 = OpIAdd %5 %354 %351
+%352 = OpAccessChain %71 %34 %355
+%356 = OpIMul %5 %355 %54
+%357 = OpAccessChain %57 %13 %59 %356
+%358 = OpLoad %9 %357
+%359 = OpShiftRightLogical %9 %358 %81
+%360 = OpFunctionCall %5 %147 %116 %153
+%361 = OpCompositeExtract %5 %359 0
+%362 = OpCompositeExtract %5 %359 1
+%363 = OpIAdd %5 %360 %361
+%364 = OpULessThan %123 %360 %362
+%365 = OpSelect %5 %364 %363 %159
+%366 = OpCompositeConstruct %19 %347 %348 %349 %350
+%367 = OpAccessChain %160 %352 %59 %365
+OpStore %367 %366 NonPrivatePointer
+%368 = OpIMul %5 %116 %54
+%369 = OpIAdd %5 %368 %56
+%370 = OpCompositeExtract %5 %69 0
+%371 = OpCompositeExtract %5 %69 1
+%372 = OpIAdd %5 %369 %370
+%373 = OpULessThan %123 %369 %371
+%374 = OpSelect %5 %373 %372 %375
+%377 = OpAccessChain %376 %62 %59 %374
+%378 = OpAtomicIAdd %5 %377 %379 %59 %56
+%380 = OpCompositeExtract %5 %90 1
+%381 = OpUDiv %5 %380 %56
+%382 = OpIMul %5 %116 %54
+%383 = OpCompositeExtract %5 %69 0
+%384 = OpCompositeExtract %5 %69 1
+%385 = OpIAdd %5 %382 %383
+%386 = OpULessThan %123 %382 %384
+%387 = OpSelect %5 %386 %385 %375
+%388 = OpAccessChain %376 %62 %59 %387
+%389 = OpAtomicIAdd %5 %388 %379 %59 %381
+%390 = OpShiftLeftLogical %5 %116 %54
+%391 = OpBitwiseOr %5 %390 %56
+%392 = OpBitwiseOr %5 %390 %54
+%393 = OpBitwiseOr %5 %390 %52
+%394 = OpCompositeExtract %5 %60 0
+%395 = OpCompositeExtract %5 %60 1
+%396 = OpIAdd %5 %116 %394
+%397 = OpULessThan %123 %116 %395
+%398 = OpSelect %5 %397 %396 %150
+%399 = OpCompositeConstruct %19 %390 %391 %392 %393
+OpImageWrite %50 %398 %399 NonPrivateTexel
+OpReturn
+OpFunctionEnd
+%147 = OpFunction %5 None %144
+%145 = OpFunctionParameter %5
+%146 = OpFunctionParameter %5
+%148 = OpLabel
+%149 = OpUDiv %5 %150 %146
+%151 = OpBitwiseAnd %5 %145 %149
+OpReturnValue %151
+OpFunctionEnd
+#endif

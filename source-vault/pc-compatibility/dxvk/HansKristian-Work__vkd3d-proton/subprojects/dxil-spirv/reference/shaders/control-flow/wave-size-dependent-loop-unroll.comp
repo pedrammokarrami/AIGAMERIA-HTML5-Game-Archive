@@ -1,0 +1,447 @@
+#version 460
+#if defined(GL_EXT_control_flow_attributes)
+#extension GL_EXT_control_flow_attributes : require
+#define SPIRV_CROSS_FLATTEN [[flatten]]
+#define SPIRV_CROSS_BRANCH [[dont_flatten]]
+#define SPIRV_CROSS_UNROLL [[unroll]]
+#define SPIRV_CROSS_LOOP [[dont_unroll]]
+#else
+#define SPIRV_CROSS_FLATTEN
+#define SPIRV_CROSS_BRANCH
+#define SPIRV_CROSS_UNROLL
+#define SPIRV_CROSS_LOOP
+#endif
+#extension GL_KHR_shader_subgroup_basic : require
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, r32ui) uniform writeonly uimageBuffer _8;
+
+shared float _13[256];
+
+uint UDiv(uint num, uint den)
+{
+    uint _36;
+    SPIRV_CROSS_FLATTEN
+    if (den == 0u)
+    {
+        _36 = 4294967295u;
+    }
+    else
+    {
+        _36 = num / den;
+    }
+    return _36;
+}
+
+void main()
+{
+    uint _37 = UDiv(256u, gl_SubgroupSize);
+    bool _38 = _37 == 0u;
+    bool _143;
+    if (_38)
+    {
+        _143 = true;
+    }
+    else
+    {
+        _13[0u] = 0.0;
+        _13[1u] = 1.0;
+        _13[2u] = 2.0;
+        _13[3u] = 3.0;
+        _13[4u] = 4.0;
+        _13[5u] = 5.0;
+        _13[6u] = 6.0;
+        _13[7u] = 7.0;
+        _13[8u] = 8.0;
+        _13[9u] = 9.0;
+        _13[10u] = 10.0;
+        _13[11u] = 11.0;
+        _13[12u] = 12.0;
+        _13[13u] = 13.0;
+        _13[14u] = 14.0;
+        _13[15u] = 15.0;
+        bool _185;
+        if (_37 > 4u)
+        {
+            _13[16u] = 16.0;
+            _13[17u] = 17.0;
+            _13[18u] = 18.0;
+            _13[19u] = 19.0;
+            bool _184;
+            if (_37 > 5u)
+            {
+                _13[20u] = 20.0;
+                _13[21u] = 21.0;
+                _13[22u] = 22.0;
+                _13[23u] = 23.0;
+                bool _183;
+                if (_37 > 6u)
+                {
+                    _13[24u] = 24.0;
+                    _13[25u] = 25.0;
+                    _13[26u] = 26.0;
+                    _13[27u] = 27.0;
+                    bool _182;
+                    if (_37 > 7u)
+                    {
+                        _13[28u] = 28.0;
+                        _13[29u] = 29.0;
+                        _13[30u] = 30.0;
+                        _13[31u] = 31.0;
+                        _182 = _38;
+                    }
+                    else
+                    {
+                        _182 = _38;
+                    }
+                    _183 = _182;
+                }
+                else
+                {
+                    _183 = _38;
+                }
+                _184 = _183;
+            }
+            else
+            {
+                _184 = _38;
+            }
+            _185 = _184;
+        }
+        else
+        {
+            _185 = _38;
+        }
+        _143 = _185;
+    }
+    barrier();
+    if (!_143)
+    {
+        uint _146 = 0u;
+        uint _147;
+        bool _177;
+        for (;;)
+        {
+            uint _164 = gl_GlobalInvocationID.x * 4u;
+            imageStore(_8, int(_164), uvec4(floatBitsToUint(_13[0u + (_146 * 4u)])));
+            imageStore(_8, int(_164 + 1u), uvec4(floatBitsToUint(_13[1u + (_146 * 4u)])));
+            imageStore(_8, int(_164 + 2u), uvec4(floatBitsToUint(_13[2u + (_146 * 4u)])));
+            imageStore(_8, int(_164 + 3u), uvec4(floatBitsToUint(_13[3u + (_146 * 4u)])));
+            _147 = _146 + 1u;
+            _177 = _147 < _37;
+            if (_177)
+            {
+                _146 = _147;
+                continue;
+            }
+            else
+            {
+                break;
+            }
+        }
+    }
+}
+
+
+#if 0
+// SPIR-V disassembly
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 208
+; Schema: 0
+OpCapability Shader
+OpCapability ImageBuffer
+OpCapability GroupNonUniform
+OpCapability VulkanMemoryModel
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %8 %13 %17 %22
+OpExecutionMode %3 LocalSize 64 1 1
+OpName %3 "main"
+OpName %27 "UDiv"
+OpName %25 "num"
+OpName %26 "den"
+OpDecorate %8 DescriptorSet 0
+OpDecorate %8 Binding 0
+OpDecorate %8 NonReadable
+OpDecorate %17 BuiltIn GlobalInvocationId
+OpDecorate %22 BuiltIn SubgroupSize
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeImage %5 Buffer 0 0 0 2 R32ui
+%7 = OpTypePointer UniformConstant %6
+%8 = OpVariable %7 UniformConstant
+%9 = OpConstant %5 256
+%10 = OpTypeFloat 32
+%11 = OpTypeArray %10 %9
+%12 = OpTypePointer Workgroup %11
+%13 = OpVariable %12 Workgroup
+%15 = OpTypeVector %5 3
+%16 = OpTypePointer Input %15
+%17 = OpVariable %16 Input
+%18 = OpTypePointer Input %5
+%20 = OpConstant %5 0
+%22 = OpVariable %18 Input
+%24 = OpTypeFunction %5 %5 %5
+%29 = OpConstant %5 4294967295
+%32 = OpTypeBool
+%34 = OpConstantNull %5
+%39 = OpTypePointer Workgroup %10
+%41 = OpConstant %10 0
+%42 = OpConstant %5 2
+%44 = OpConstant %5 1
+%45 = OpConstant %10 1
+%47 = OpConstant %10 2
+%49 = OpConstant %5 3
+%50 = OpConstant %10 3
+%53 = OpConstant %5 4
+%54 = OpConstant %10 4
+%56 = OpConstant %5 5
+%57 = OpConstant %10 5
+%59 = OpConstant %5 6
+%60 = OpConstant %10 6
+%62 = OpConstant %5 7
+%63 = OpConstant %10 7
+%66 = OpConstant %5 8
+%67 = OpConstant %10 8
+%69 = OpConstant %5 9
+%70 = OpConstant %10 9
+%72 = OpConstant %5 10
+%73 = OpConstant %10 10
+%75 = OpConstant %5 11
+%76 = OpConstant %10 11
+%79 = OpConstant %5 12
+%80 = OpConstant %10 12
+%82 = OpConstant %5 13
+%83 = OpConstant %10 13
+%85 = OpConstant %5 14
+%86 = OpConstant %10 14
+%88 = OpConstant %5 15
+%89 = OpConstant %10 15
+%92 = OpConstant %5 16
+%93 = OpConstant %10 16
+%95 = OpConstant %5 17
+%96 = OpConstant %10 17
+%98 = OpConstant %5 18
+%99 = OpConstant %10 18
+%101 = OpConstant %5 19
+%102 = OpConstant %10 19
+%105 = OpConstant %5 20
+%106 = OpConstant %10 20
+%108 = OpConstant %5 21
+%109 = OpConstant %10 21
+%111 = OpConstant %5 22
+%112 = OpConstant %10 22
+%114 = OpConstant %5 23
+%115 = OpConstant %10 23
+%118 = OpConstant %5 24
+%119 = OpConstant %10 24
+%121 = OpConstant %5 25
+%122 = OpConstant %10 25
+%124 = OpConstant %5 26
+%125 = OpConstant %10 26
+%127 = OpConstant %5 27
+%128 = OpConstant %10 27
+%131 = OpConstant %5 28
+%132 = OpConstant %10 28
+%134 = OpConstant %5 29
+%135 = OpConstant %10 29
+%137 = OpConstant %5 30
+%138 = OpConstant %10 30
+%140 = OpConstant %5 31
+%141 = OpConstant %10 31
+%144 = OpConstantTrue %32
+%145 = OpConstant %5 264
+%169 = OpTypeVector %5 4
+%178 = OpTypePointer Function %5
+%180 = OpTypePointer Function %32
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %186
+%186 = OpLabel
+%14 = OpLoad %6 %8
+%19 = OpAccessChain %18 %17 %20
+%21 = OpLoad %5 %19
+%23 = OpLoad %5 %22
+%37 = OpFunctionCall %5 %27 %9 %23
+%38 = OpIEqual %32 %37 %20
+OpSelectionMerge %201 None
+OpBranchConditional %38 %200 %187
+%187 = OpLabel
+%40 = OpAccessChain %39 %13 %20
+OpStore %40 %41 MakePointerAvailable|NonPrivatePointer %42
+%43 = OpAccessChain %39 %13 %44
+OpStore %43 %45 MakePointerAvailable|NonPrivatePointer %42
+%46 = OpAccessChain %39 %13 %42
+OpStore %46 %47 MakePointerAvailable|NonPrivatePointer %42
+%48 = OpAccessChain %39 %13 %49
+OpStore %48 %50 MakePointerAvailable|NonPrivatePointer %42
+%51 = OpUGreaterThan %32 %37 %44
+%52 = OpAccessChain %39 %13 %53
+OpStore %52 %54 MakePointerAvailable|NonPrivatePointer %42
+%55 = OpAccessChain %39 %13 %56
+OpStore %55 %57 MakePointerAvailable|NonPrivatePointer %42
+%58 = OpAccessChain %39 %13 %59
+OpStore %58 %60 MakePointerAvailable|NonPrivatePointer %42
+%61 = OpAccessChain %39 %13 %62
+OpStore %61 %63 MakePointerAvailable|NonPrivatePointer %42
+%64 = OpUGreaterThan %32 %37 %42
+%65 = OpAccessChain %39 %13 %66
+OpStore %65 %67 MakePointerAvailable|NonPrivatePointer %42
+%68 = OpAccessChain %39 %13 %69
+OpStore %68 %70 MakePointerAvailable|NonPrivatePointer %42
+%71 = OpAccessChain %39 %13 %72
+OpStore %71 %73 MakePointerAvailable|NonPrivatePointer %42
+%74 = OpAccessChain %39 %13 %75
+OpStore %74 %76 MakePointerAvailable|NonPrivatePointer %42
+%77 = OpUGreaterThan %32 %37 %49
+%78 = OpAccessChain %39 %13 %79
+OpStore %78 %80 MakePointerAvailable|NonPrivatePointer %42
+%81 = OpAccessChain %39 %13 %82
+OpStore %81 %83 MakePointerAvailable|NonPrivatePointer %42
+%84 = OpAccessChain %39 %13 %85
+OpStore %84 %86 MakePointerAvailable|NonPrivatePointer %42
+%87 = OpAccessChain %39 %13 %88
+OpStore %87 %89 MakePointerAvailable|NonPrivatePointer %42
+%90 = OpUGreaterThan %32 %37 %53
+OpSelectionMerge %199 None
+OpBranchConditional %90 %189 %188
+%188 = OpLabel
+OpBranch %199
+%189 = OpLabel
+%91 = OpAccessChain %39 %13 %92
+OpStore %91 %93 MakePointerAvailable|NonPrivatePointer %42
+%94 = OpAccessChain %39 %13 %95
+OpStore %94 %96 MakePointerAvailable|NonPrivatePointer %42
+%97 = OpAccessChain %39 %13 %98
+OpStore %97 %99 MakePointerAvailable|NonPrivatePointer %42
+%100 = OpAccessChain %39 %13 %101
+OpStore %100 %102 MakePointerAvailable|NonPrivatePointer %42
+%103 = OpUGreaterThan %32 %37 %56
+OpSelectionMerge %198 None
+OpBranchConditional %103 %191 %190
+%190 = OpLabel
+OpBranch %198
+%191 = OpLabel
+%104 = OpAccessChain %39 %13 %105
+OpStore %104 %106 MakePointerAvailable|NonPrivatePointer %42
+%107 = OpAccessChain %39 %13 %108
+OpStore %107 %109 MakePointerAvailable|NonPrivatePointer %42
+%110 = OpAccessChain %39 %13 %111
+OpStore %110 %112 MakePointerAvailable|NonPrivatePointer %42
+%113 = OpAccessChain %39 %13 %114
+OpStore %113 %115 MakePointerAvailable|NonPrivatePointer %42
+%116 = OpUGreaterThan %32 %37 %59
+OpSelectionMerge %197 None
+OpBranchConditional %116 %193 %192
+%192 = OpLabel
+OpBranch %197
+%193 = OpLabel
+%117 = OpAccessChain %39 %13 %118
+OpStore %117 %119 MakePointerAvailable|NonPrivatePointer %42
+%120 = OpAccessChain %39 %13 %121
+OpStore %120 %122 MakePointerAvailable|NonPrivatePointer %42
+%123 = OpAccessChain %39 %13 %124
+OpStore %123 %125 MakePointerAvailable|NonPrivatePointer %42
+%126 = OpAccessChain %39 %13 %127
+OpStore %126 %128 MakePointerAvailable|NonPrivatePointer %42
+%129 = OpUGreaterThan %32 %37 %62
+OpSelectionMerge %196 None
+OpBranchConditional %129 %195 %194
+%194 = OpLabel
+OpBranch %196
+%195 = OpLabel
+%130 = OpAccessChain %39 %13 %131
+OpStore %130 %132 MakePointerAvailable|NonPrivatePointer %42
+%133 = OpAccessChain %39 %13 %134
+OpStore %133 %135 MakePointerAvailable|NonPrivatePointer %42
+%136 = OpAccessChain %39 %13 %137
+OpStore %136 %138 MakePointerAvailable|NonPrivatePointer %42
+%139 = OpAccessChain %39 %13 %140
+OpStore %139 %141 MakePointerAvailable|NonPrivatePointer %42
+%142 = OpUGreaterThan %32 %37 %66
+OpBranch %196
+%196 = OpLabel
+%182 = OpPhi %32 %38 %195 %38 %194
+OpBranch %197
+%197 = OpLabel
+%183 = OpPhi %32 %182 %196 %38 %192
+OpBranch %198
+%198 = OpLabel
+%184 = OpPhi %32 %183 %197 %38 %190
+OpBranch %199
+%199 = OpLabel
+%185 = OpPhi %32 %184 %198 %38 %188
+OpBranch %201
+%200 = OpLabel
+OpBranch %201
+%201 = OpLabel
+%143 = OpPhi %32 %144 %200 %185 %199
+OpControlBarrier %42 %42 %145
+OpSelectionMerge %206 None
+OpBranchConditional %143 %206 %202
+%202 = OpLabel
+OpBranch %203
+%203 = OpLabel
+%146 = OpPhi %5 %20 %202 %147 %204
+%148 = OpIMul %5 %146 %53
+%149 = OpIAdd %5 %20 %148
+%150 = OpAccessChain %39 %13 %149
+%151 = OpLoad %10 %150 MakePointerVisible|NonPrivatePointer %42
+%152 = OpIMul %5 %146 %53
+%153 = OpIAdd %5 %44 %152
+%154 = OpAccessChain %39 %13 %153
+%155 = OpLoad %10 %154 MakePointerVisible|NonPrivatePointer %42
+%156 = OpIMul %5 %146 %53
+%157 = OpIAdd %5 %42 %156
+%158 = OpAccessChain %39 %13 %157
+%159 = OpLoad %10 %158 MakePointerVisible|NonPrivatePointer %42
+%160 = OpIMul %5 %146 %53
+%161 = OpIAdd %5 %49 %160
+%162 = OpAccessChain %39 %13 %161
+%163 = OpLoad %10 %162 MakePointerVisible|NonPrivatePointer %42
+%164 = OpIMul %5 %21 %53
+%165 = OpBitcast %5 %151
+%166 = OpBitcast %5 %155
+%167 = OpBitcast %5 %159
+%168 = OpBitcast %5 %163
+%170 = OpCompositeConstruct %169 %165 %165 %165 %165
+OpImageWrite %14 %164 %170 NonPrivateTexel
+%171 = OpCompositeConstruct %169 %166 %166 %166 %166
+%172 = OpIAdd %5 %164 %44
+OpImageWrite %14 %172 %171 NonPrivateTexel
+%173 = OpCompositeConstruct %169 %167 %167 %167 %167
+%174 = OpIAdd %5 %164 %42
+OpImageWrite %14 %174 %173 NonPrivateTexel
+%175 = OpCompositeConstruct %169 %168 %168 %168 %168
+%176 = OpIAdd %5 %164 %49
+OpImageWrite %14 %176 %175 NonPrivateTexel
+%147 = OpIAdd %5 %146 %44
+%177 = OpULessThan %32 %147 %37
+OpLoopMerge %205 %204 None
+OpBranch %204
+%204 = OpLabel
+OpBranchConditional %177 %203 %205
+%205 = OpLabel
+OpBranch %206
+%206 = OpLabel
+OpBranch %207
+%207 = OpLabel
+OpReturn
+OpFunctionEnd
+%27 = OpFunction %5 None %24
+%25 = OpFunctionParameter %5
+%26 = OpFunctionParameter %5
+%28 = OpLabel
+%33 = OpIEqual %32 %26 %34
+OpSelectionMerge %31 Flatten
+OpBranchConditional %33 %31 %30
+%30 = OpLabel
+%35 = OpUDiv %5 %25 %26
+OpBranch %31
+%31 = OpLabel
+%36 = OpPhi %5 %29 %28 %35 %30
+OpReturnValue %36
+OpFunctionEnd
+#endif

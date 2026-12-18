@@ -1,0 +1,32 @@
+{
+  "parent": "neoforge:dummy_parent",
+  "criteria": {
+    "get_cobbleStone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cobblestone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "You got cobblestone",
+    "icon": {
+      "id": "minecraft:cobblestone"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "block.minecraft.cobblestone"
+    }
+  },
+  "requirements": [
+    [
+      "get_cobbleStone"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

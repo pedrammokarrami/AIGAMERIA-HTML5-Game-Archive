@@ -1,0 +1,45 @@
+/*  LOOT
+
+    A modding utility for Starfield and some Elder Scrolls and Fallout games.
+
+    Copyright (C) 2013-2026 Oliver Hamlet
+
+    This file is part of LOOT.
+
+    LOOT is free software: you can redistribute
+    it and/or modify it under the terms of the GNU General Public License
+    as published by the Free Software Foundation, either version 3 of
+    the License, or (at your option) any later version.
+
+    LOOT is distributed in the hope that it will
+    be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with LOOT.  If not, see
+    <https://www.gnu.org/licenses/>.
+    */
+
+#ifndef LOOT_GUI_QT_GENERAL_INFO
+#define LOOT_GUI_QT_GENERAL_INFO
+
+#include <QtCore/QMetaType>
+
+#include "gui/qt/helpers.h"
+#include "gui/sourced_message.h"
+
+namespace loot {
+struct GeneralInformation {
+  bool gameSupportsLightPlugins{false};
+  bool gameSupportsMediumPlugins{false};
+  FileRevisionSummary masterlistRevision;
+  FileRevisionSummary preludeRevision;
+  std::vector<SourcedMessage> generalMessages;
+
+  std::string getMarkdownContent() const;
+};
+}
+
+Q_DECLARE_METATYPE(loot::GeneralInformation);
+#endif

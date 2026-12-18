@@ -1,0 +1,3768 @@
+--- src/TerrariaNetCore/Terraria/WorldGen.cs
++++ src/tModLoader/Terraria/WorldGen.cs
+@@ -28,6 +_,9 @@
+ using Terraria.IO;
+ using Terraria.Localization;
+ using Terraria.Map;
++using Terraria.ModLoader;
++using Terraria.ModLoader.IO;
++using Terraria.ModLoader.Exceptions;
+ using Terraria.ObjectData;
+ using Terraria.Testing;
+ using Terraria.UI;
+@@ -36,7 +_,7 @@
+ 
+ namespace Terraria;
+ 
+-public class WorldGen
++public partial class WorldGen
+ {
+ 	public class SecretSeed
+ 	{
+@@ -309,7 +_,7 @@
+ 		public static SecretSeed noLightning = Register("SecretSeedDescription.noLightning", SoundID.MenuAccept, "Kun6qdhFp8ia236+svHD27t2t3OMJ+0B");
+ 		public readonly string Localization;
+ 		private readonly string _code;
+-		private readonly LegacySoundStyle _sound;
++		private readonly SoundStyle _sound;
+ 		private string _plaintext;
+ 		public string TextThatWasUsedToUnlock;
+ 		private static int activeSecretSeedCount = 0;
+@@ -341,7 +_,7 @@
+ 			}
+ 		}
+ 
+-		private SecretSeed(string localization, LegacySoundStyle sound, string code)
++		private SecretSeed(string localization, SoundStyle sound, string code)
+ 		{
+ 			Localization = localization;
+ 			_sound = sound;
+@@ -361,7 +_,7 @@
+ 			return _code == text;
+ 		}
+ 
+-		public static SecretSeed Register(string localization, LegacySoundStyle sound, string code)
++		public static SecretSeed Register(string localization, SoundStyle sound, string code)
+ 		{
+ 			SecretSeed secretSeed = new SecretSeed(localization, sound, code);
+ 			AllSecretSeeds.Add(secretSeed);
+@@ -3318,6 +_,7 @@
+ 	public static readonly int oceanDistance = 250;
+ 	public static readonly int beachDistance = 380;
+ 	public static readonly int shimmerSafetyDistance = 150;
++	/// <summary> Indicates the selected world evil. If true, the world is a Crimson world, when false the world is a Corruption world. </summary>
+ 	public static bool crimson;
+ 	public static bool generatingRandomEvil;
+ 	public static int[] tileCounts = new int[TileID.Count];
+@@ -3354,9 +_,16 @@
+ 	private static bool mergeDown;
+ 	private static bool mergeLeft;
+ 	private static bool mergeRight;
++	/// <summary>
++	/// If true, tiles being destroyed won't drop their items. Used during meteor dropping to prevent item spawns. Note that tiles indirectly killed through nearby tile framing, for example, will still drop their item, so this won't prevent all drops.
++	/// </summary>
+ 	private static bool stopDrops;
++	/// <summary>
++	/// When true, "infections" such as crimson, corruption, and hallow are allowed to spread. This is always true unless the journey mode biome spread toggle has been used to disable infection spread.
++	/// </summary>
+ 	public static bool AllowedToSpreadInfections = true;
+ 	public static string statusText = "";
++	/// <summary> Is true while a multitile is being destroyed. </summary>
+ 	public static bool destroyObject;
+ 	public static int npcSpawnDelay;
+ 	public static int npcSpawnPeriod;
+@@ -3426,13 +_,21 @@
+ 	private static WorldGenerator _generator;
+ 	public static int SmallConsecutivesFound = 0;
+ 	public static int SmallConsecutivesEliminated = 0;
++	/// <summary> If true, the world is generating with the <see href="https://terraria.wiki.gg/wiki/Don%27t_dig_up">Don't dig up (aka Remix)</see> secret world seed. See also <see cref="Main.remixWorld"/>. </summary>
+ 	public static bool remixWorldGen = false;
++	/// <summary> If true, the world is generating with the <see href="https://terraria.wiki.gg/wiki/Get_fixed_boi">Get fixed boi (aka Zenith)</see> secret world seed. This seed combines multiple secret seeds. Note that the other secret world seed bools inherited by this seed will be set as well, so there is no need to specifically check both those bools and this bool. See also <see cref="Main.zenithWorld"/>. </summary>
+ 	public static bool everythingWorldGen = false;
++	/// <summary> If true, the world is generating with the <see href="https://terraria.wiki.gg/wiki/No_traps">No traps</see> secret world seed. See also <see cref="Main.noTrapsWorld"/>. </summary>
+ 	public static bool noTrapsWorldGen = false;
++	/// <summary> If true, the world is generating with the <see href="https://terraria.wiki.gg/wiki/Drunk_world">Drunk world</see> secret world seed. See also <see cref="Main.drunkWorld"/>. </summary>
+ 	public static bool drunkWorldGen = false;
++	/// <summary> If true, the world is generating with the <see href="https://terraria.wiki.gg/wiki/For_the_worthy">For the worthy</see> secret world seed. See also <see cref="Main.getGoodWorld"/>. </summary>
+ 	public static bool getGoodWorldGen = false;
++	/// <summary> If true, the world is generating with the <see href="https://terraria.wiki.gg/wiki/Celebrationmk10">Celebrationmk10</see> secret world seed. See also <see cref="Main.tenthAnniversaryWorld"/>. </summary>
+ 	public static bool tenthAnniversaryWorldGen = false;
++	/// <summary> If true, the world is generating with the <see href="https://terraria.wiki.gg/wiki/The_Constant">The Constant</see> secret world seed. See also <see cref="Main.dontStarveWorld"/>. </summary>
+ 	public static bool dontStarveWorldGen = false;
++	/// <summary> If true, the world is generating with the <see href="https://terraria.wiki.gg/wiki/Not_the_bees">Not the bees</see> secret world seed. See also <see cref="Main.notTheBeesWorld"/>. </summary>
+ 	public static bool notTheBees = false;
+ 	public static bool skyblockWorldGen = false;
+ 	public static bool drunkWorldGenText = false;
+@@ -3464,6 +_,9 @@
+ 
+ 	public static bool TransformingWorld => _transformingWorld > 0;
+ 
++	/// <summary>
++	/// The random number generator for world generation. It is the same as <see cref="Main.rand"/>. It is important to use this for all world generation randomness to make the world seed feature reliable.
++	/// </summary>
+ 	public static UnifiedRandom genRand => Main.rand;
+ 
+ 	public static double oceanLevel => (Main.worldSurface + Main.rockLayer) / 2.0 + 40.0;
+@@ -3507,6 +_,7 @@
+ 		list.Add(new Point16(105, 37));
+ 		list.Add(new Point16(105, 2));
+ 		GenVars.statueList = list.ToArray();
++		GenVars.StatuesWithTraps = new List<int>(new int[4] { 4, 7, 10, 18 }); // Duplicated here for modder convenience.
+ 	}
+ 
+ 	public static void PlaceStatueTrap(int x, int y)
+@@ -3840,7 +_,7 @@
+ 		}
+ 
+ 		int result = -1;
+-		for (int j = 0; j < NPCID.Count; j++) {
++		for (int j = 0; j < Main.townNPCCanSpawn.Length; j++) {
+ 			if (!Main.townNPCCanSpawn[j] || !CheckSpecialTownNPCSpawningConditions(j))
+ 				continue;
+ 
+@@ -3878,7 +_,7 @@
+ 		}
+ 
+ 		int num2 = -1;
+-		for (int j = 0; j < NPCID.Count; j++) {
++		for (int j = 0; j < NPCLoader.NPCCount; j++) {
+ 			if (!Main.townNPCCanSpawn[j] || !CheckSpecialTownNPCSpawningConditions(j))
+ 				continue;
+ 
+@@ -3905,6 +_,9 @@
+ 
+ 	public static bool CheckSpecialTownNPCSpawningConditions(int type)
+ 	{
++		if (!NPCLoader.CheckConditions(type))
++			return false;
++
+ 		if (type == 160) {
+ 			if (!NPC.unlockedTruffleSpawn && (double)roomY2 > Main.worldSurface && !Main.NoFunctionalSurface)
+ 				return false;
+@@ -4516,7 +_,10 @@
+ 		roomDoor = false;
+ 		roomTable = false;
+ 		roomTorch = false;
++		/*
+ 		int[] countsAsChairTypes = TileID.Sets.RoomNeeds.CountsAsChairTypes;
++		*/
++		ReadOnlySpan<int> countsAsChairTypes = TileID.Sets.RoomNeeds.CountsAsChairTypes;
+ 		foreach (int num in countsAsChairTypes) {
+ 			if (houseTile[num]) {
+ 				roomChair = true;
+@@ -4693,7 +_,7 @@
+ 		int num = 0;
+ 		int num2 = 50;
+ 		Housing_GetTestedRoomBounds(out var startX, out var endX, out var startY, out var endY);
+-		int[] tileTypeCounts = new int[TileID.Count];
++		int[] tileTypeCounts = new int[TileLoader.TileCount];
+ 		CountTileTypesInArea(tileTypeCounts, startX + 1, endX - 1, startY + 2, endY + 1);
+ 		int num3 = -GetTileTypeCountByCategory(tileTypeCounts, TileScanGroup.TotalGoodEvil);
+ 		if (num3 < 50)
+@@ -4840,7 +_,7 @@
+ 		roomY2 = y;
+ 		roomTiles.Reset(new Point(x, y), maxRoomSize);
+ 		numRoomTiles = 0;
+-		for (int i = 0; i < TileID.Count; i++) {
++		for (int i = 0; i < houseTile.Length; i++) {
+ 			houseTile[i] = false;
+ 		}
+ 
+@@ -4951,6 +_,12 @@
+ 				return false;
+ 			}
+ 
++			//TML: Handle modded closed doors. Mimics the above if statement.
++			if (TileLoader.CloseDoorID(Main.tile[x, y]) >= 0 && (Main.tile[x, y].frameX == 0 || Main.tile[x, y].frameX == 54 || Main.tile[x, y].frameX == 72 || Main.tile[x, y].frameX == 126)) {
++				feedback.BlockingOpenGate(x, y, iteration);
++				return false;
++			}
++
+ 			if (Main.tile[x, y].type == 389) {
+ 				feedback.BlockingOpenGate(x, y, iteration);
+ 				return false;
+@@ -5148,12 +_,15 @@
+ 						return false;
+ 
+ 					switch (Main.tile[m, n].type) {
++						case ushort _ when TileID.Sets.AvoidedByMeteorLanding[Main.tile[m, n].type]:
++						/*
+ 						case 26:
+ 						case 226:
+ 						case 470:
+ 						case 475:
+ 						case 488:
+ 						case 597:
++						*/
+ 							return false;
+ 					}
+ 				}
+@@ -5271,8 +_,13 @@
+ 	{
+ 		Main.bottomWorld = Main.maxTilesY * 16;
+ 		Main.rightWorld = Main.maxTilesX * 16;
++
++		/*
+ 		Main.maxSectionsX = Main.maxTilesX / 200;
+ 		Main.maxSectionsY = Main.maxTilesY / 150;
++		*/
++		Main.maxSectionsX = (Main.maxTilesX - 1) / Main.sectionWidth + 1;
++		Main.maxSectionsY = (Main.maxTilesY - 1) / Main.sectionHeight + 1;
+ 	}
+ 
+ 	public static int GetWorldSize()
+@@ -5306,11 +_,24 @@
+ 
+ 	public static void worldGenCallback(GenerationProgress customProgressObject, WorldGenerator.Controller customGenController, WorldGenerationFinishCallback afterGeneration)
+ 	{
++		try {
++			do_worldGenCallBack(customProgressObject, customGenController, afterGeneration);
++		}
++		catch (Exception e) {
++			Utils.ShowFancyErrorMessage(Language.GetTextValue("tModLoader.WorldGenError") + "\n" + e, 0);
++		}
++	}
++
++	public static void do_worldGenCallBack(GenerationProgress customProgressObject, WorldGenerator.Controller customGenController, WorldGenerationFinishCallback afterGeneration)
++	{
+ 		SoundEngine.PlaySound(10);
+ 		bool flag = GenerateWorld(customProgressObject, customGenController);
+ 		if (flag)
+ 			WorldFile.SaveNewWorld();
+ 
++
++		BackupIO.archiveLock = false;
++
+ 		if (Main.menuMode == 10 || Main.menuMode == 888)
+ 			Main.menuMode = 6;
+ 
+@@ -5338,12 +_,20 @@
+ 
+ 	public static void JustQuit()
+ 	{
++		/*
+ 		try {
+ 			SoundEngine.PlaySound(34, -1, -1, 0);
+ 			SoundEngine.PlaySound(35, -1, -1, 0);
+ 		}
+ 		catch {
+ 		}
++		*/
++
++		// Properly stop waterfall/lava(fall) sounds.
++		// The above wouldn't do anything in the new sound system.
++		Main.ambientWaterfallStrength = 0f;
++		Main.ambientLavafallStrength = 0f;
++		Main.ambientLavaStrength = 0f;
+ 
+ 		Main.invasionProgress = -1;
+ 		Main.invasionProgressDisplayLeft = 0;
+@@ -5355,6 +_,14 @@
+ 		Netplay.Disconnect = true;
+ 		Main.netMode = 0;
+ 		SoundEngine.StopTrackedSounds();
++
++		try {
++			// This has been moved here out of WorldGen.SaveAndQuit, so that the "menu close" sound plays AFTER all sounds have stopped
++			SoundEngine.PlaySound(11);
++		}
++		catch {
++		}
++
+ 		CaptureInterface.ResetFocus();
+ 		Main.ActivePlayerFileData.StopPlayTimer();
+ 		Main.fastForwardTimeToDawn = false;
+@@ -5384,6 +_,10 @@
+ 			SoundEngine.PlaySound(10);
+ 		}
+ 
++		// This is only called in case of a manual quit or disconnect.
++		// There is a less common (client) call to this in Netplay.InnerClientLoop.
++		SystemLoader.OnWorldUnload();
++
+ 		Main.fastForwardTimeToDawn = false;
+ 		Main.fastForwardTimeToDusk = false;
+ 		Main.UpdateTimeRate();
+@@ -5405,7 +_,14 @@
+ 
+ 	public static void SaveAndQuit(Action callback = null)
+ 	{
++		//TML: Moved to WorldGen.JustQuit(), see the comment there.
++		/*
+ 		SoundEngine.PlaySound(11);
++		*/
++
++		Social.Steam.SteamedWraps.StopPlaytimeTracking(); // Added by TML
++		SystemLoader.PreSaveAndQuit();
++
+ 		StopWaterfallAmbienceAudio();
+ 		Main.invasionProgress = -1;
+ 		Main.invasionProgressDisplayLeft = 0;
+@@ -5417,6 +_,7 @@
+ 		Netplay.Disconnect = true;
+ 		Main.netMode = 0;
+ 		InGameNotificationsTracker.Clear();
++		MenuNotificationsTracker.Clear();
+ 		SoundEngine.StopTrackedSounds();
+ 		CaptureInterface.ResetFocus();
+ 		WorldFile.SetTempToOngoing();
+@@ -5460,6 +_,8 @@
+ 
+ 	public static void playWorldCallBack(object threadContext)
+ 	{
++		Logging.Terraria.InfoFormat("Loading World: {0}, IsCloud={1}, Width: {2}, Height: {3}, Evil: {4}, GameMode: {5}", Main.ActiveWorldFileData.Name, Main.ActiveWorldFileData.IsCloudSave, Main.ActiveWorldFileData.WorldSizeX, Main.ActiveWorldFileData.WorldSizeY, Main.ActiveWorldFileData.HasCrimson.ToInt(), Main.ActiveWorldFileData.GameMode);
++
+ 		for (int i = 0; i < 255; i++) {
+ 			if (i != Main.myPlayer)
+ 				Main.player[i].active = false;
+@@ -5477,30 +_,62 @@
+ 					worldBackup = false;
+ 
+ 				if (!Main.dedServ) {
++					// If the loading error is mod related, show the exception, then back to the load backup/load failed menus.
++					if (WorldFile.LastThrownLoadException is CustomModDataException ex) {
++						WorldIO.customDataFail = ex;
++						Utils.ShowFancyErrorMessage($"{Language.GetTextValue("tModLoader.WorldIOException")}\n{ex.modName}\n\n{ex.Message}\n{ex.StackTrace}", worldBackup ? 200 : 201);
++						return;
++					}
+ 					if (worldBackup)
+ 						Main.menuMode = 200;
+ 					else
+ 						Main.menuMode = 201;
+-
+ 					return;
+ 				}
+ 
+ 				if (!worldBackup) {
++					/*
+ 					Console.WriteLine(Language.GetTextValue("Error.LoadFailedNoBackup"));
++					*/
++					string message = Language.GetTextValue("Error.LoadFailedNoBackup");
++
++					if (WorldIO.customDataFail != null) {
++						message = WorldIO.customDataFail.modName + " " + message;
++						message += "\n" + WorldIO.customDataFail.InnerException;
++					}
++
++					Console.WriteLine(message);
+ 					return;
+ 				}
+ 
+ 				FileUtilities.Copy(Main.worldPathName, Main.worldPathName + ".bad", isCloudSave);
+ 				FileUtilities.Copy(Main.worldPathName + ".bak", Main.worldPathName, isCloudSave);
+ 				FileUtilities.Delete(Main.worldPathName + ".bak", isCloudSave);
++
++				WorldIO.LoadDedServBackup(Main.worldPathName, isCloudSave);
++
+ 				WorldFile.LoadWorld();
+ 				if (loadFailed) {
+ 					WorldFile.LoadWorld();
++
++					// Patch context/merge.
+ 					if (loadFailed) {
+ 						FileUtilities.Copy(Main.worldPathName, Main.worldPathName + ".bak", isCloudSave);
+ 						FileUtilities.Copy(Main.worldPathName + ".bad", Main.worldPathName, isCloudSave);
+ 						FileUtilities.Delete(Main.worldPathName + ".bad", isCloudSave);
++
++						WorldIO.RevertDedServBackup(Main.worldPathName, isCloudSave);
++
++						/*
+ 						Console.WriteLine(Language.GetTextValue("Error.LoadFailed"));
++						*/
++						string message = Language.GetTextValue("Error.LoadFailed");
++
++						if (WorldIO.customDataFail != null) {
++							message = $"{WorldIO.customDataFail.modName} {message}\r\n{WorldIO.customDataFail.InnerException}";
++						}
++
++						Console.WriteLine(message);
+ 						return;
+ 					}
+ 				}
+@@ -5562,6 +_,8 @@
+ 
+ 	public static void serverLoadWorldCallBack()
+ 	{
++		Logging.Terraria.InfoFormat("Loading World: {0}, IsCloud={1}, Width: {2}, Height: {3}, Evil: {4}, GameMode: {5}", Main.ActiveWorldFileData.Name, Main.ActiveWorldFileData.IsCloudSave, Main.ActiveWorldFileData.WorldSizeX, Main.ActiveWorldFileData.WorldSizeY, Main.ActiveWorldFileData.HasCrimson.ToInt(), Main.ActiveWorldFileData.GameMode);
++
+ 		WorldFile.LoadWorld();
+ 		if (loadFailed) {
+ 			WorldFile.LoadWorld();
+@@ -5807,6 +_,9 @@
+ 		Main.treeStyle[3] = 0;
+ 		Liquid.numLiquid = 0;
+ 		LiquidBuffer.numLiquidBuffer = 0;
++
++		// TileMap.ClearEverything() is instead called below.
++		/*
+ 		if (Main.netMode == 1 || lastMaxTilesX > Main.maxTilesX || lastMaxTilesY > Main.maxTilesY) {
+ 			for (int j = 0; j < lastMaxTilesX; j++) {
+ 				float num = (float)j / (float)lastMaxTilesX;
+@@ -5816,12 +_,18 @@
+ 				}
+ 			}
+ 		}
++		*/
+ 
+ 		lastMaxTilesX = Main.maxTilesX;
+ 		lastMaxTilesY = Main.maxTilesY;
++
+ 		if (Main.netMode != 2)
++			/*
+ 			Main.sectionManager = new WorldSections(Main.maxTilesX / 200, Main.maxTilesY / 150);
++			*/
++			Main.sectionManager = new WorldSections((Main.maxTilesX - 1) / Main.sectionWidth + 1, (Main.maxTilesY - 1) / Main.sectionHeight + 1);
+ 
++		/*
+ 		if (Main.netMode != 1) {
+ 			for (int l = 0; l < Main.maxTilesX; l++) {
+ 				float num2 = (float)l / (float)Main.maxTilesX;
+@@ -5834,6 +_,8 @@
+ 				}
+ 			}
+ 		}
++		*/
++		Main.tile.ClearEverything();
+ 
+ 		for (int n = 0; n < Main.countsAsHostForGameplay.Length; n++) {
+ 			Main.countsAsHostForGameplay[n] = false;
+@@ -5876,6 +_,9 @@
+ 		ActiveSections.Reset();
+ 		LeashedEntity.Clear();
+ 		Manifest = new WorldManifest();
++
++		SystemLoader.ClearWorld();
++
+ 		worldCleared = true;
+ 	}
+ 
+@@ -8047,8 +_,17 @@
+ 		}
+ 	}
+ 
++	/// <inheritdoc cref="InWorld(int, int, int)"/>
+ 	public static bool InWorld(Point p, int fluff = 0) => InWorld(p.X, p.Y, fluff);
+ 
++	/// <summary>
++	/// Returns true if the provided tile coordinates are within the world bounds.
++	/// <para/>When dealing with random coordinates combined with addition or subtraction, there is a chance you might construct coordinates outside the bounds of the world. This will crash world generation, so it is important that you check that the coordinates are suitable before attempting to do things at those coordinates. Use this method to check if the given coordinates fall inside the world. The fluff parameter further checks that the coordinates are at least that many tiles away from the edge, which is useful for world generation actions that could affect large areas of tiles.
++	/// </summary>
++	/// <param name="x"></param>
++	/// <param name="y"></param>
++	/// <param name="fluff"></param>
++	/// <returns></returns>
+ 	public static bool InWorld(int x, int y, int fluff = 0)
+ 	{
+ 		if (x < fluff || x >= Main.maxTilesX - fluff || y < fluff || y >= Main.maxTilesY - fluff)
+@@ -8072,7 +_,11 @@
+ 	public static bool IsTileLoaded(int x, int y)
+ 	{
+ 		if (InWorld(x, y))
++			/*
+ 			return Main.tile[x, y] != null;
++			*/
++			// TML: Tiles are never null, so check that the section has been received from the server instead.
++			return Main.netMode != 1 || Main.sectionManager.TileLoaded(x, y);
+ 
+ 		return false;
+ 	}
+@@ -8419,17 +_,17 @@
+ 
+ 	private static void AddGenerationPass(string name, WorldGenLegacyMethod method)
+ 	{
+-		_generator.Append(new PassLegacy(name, method));
++		_vanillaGenPasses.Add(name, new PassLegacy(name, method));
+ 	}
+ 
+ 	private static void AddGenerationPass(GenPass pass)
+ 	{
+-		_generator.Append(pass);
++		_vanillaGenPasses.Add(pass.Name, pass);
+ 	}
+ 
+ 	private static void AddGenerationPass(string name, double weight, WorldGenLegacyMethod method)
+ 	{
+-		_generator.Append(new PassLegacy(name, method, weight));
++		_vanillaGenPasses.Add(name, new PassLegacy(name, method, weight));
+ 	}
+ 
+ 	public static bool checkUnderground(int x, int y)
+@@ -9228,6 +_,7 @@
+ 		WorldFileData.TryApplyingCopiedSeed(Main.ActiveWorldFileData.GetFullSeedText(), playSound: false, out var _, out var _, out var _);
+ 	}
+ 
++	// TML: split into GenerateWorld, AddGenPasses (called at loadtime now and stored in a list), AddGenPassesFromLoadTime (the replacement for AddGenPasses in GenerateWorld), and GenerateWorld_RunTasksAndFinish
+ 	public static bool GenerateWorld(GenerationProgress customProgressObject = null, WorldGenerator.Controller customController = null)
+ 	{
+ 		generatingWorld = true;
+@@ -9235,15 +_,27 @@
+ 		generatingWorldOnThisThread = true;
+ 		bool flag = false;
+ 		try {
+-			Console.WriteLine("Creating world - Seed: {0}, Width: {1}, Height: {2}, Evil: {3}, Difficulty: {4}", Main.ActiveWorldFileData.SeedText, Main.maxTilesX, Main.maxTilesY, WorldGenParam_Evil, Main.GameMode);
++			Utils.LogAndConsoleInfoMessageFormat("Creating world - Seed: {0} Width: {1}, Height: {2}, Evil: {3}, IsExpert: {4}", Main.ActiveWorldFileData.SeedText, Main.maxTilesX, Main.maxTilesY, WorldGenParam_Evil, Main.expertMode);
+ 			GenVars.configuration = WorldGenConfiguration.FromEmbeddedPath("Terraria.GameContent.WorldBuilding.Configuration.json");
++
++			Logging.Terraria.InfoFormat("Generating World: {0}", Main.ActiveWorldFileData.Name);
++
+ 			Hooks.ProcessWorldGenConfig(ref GenVars.configuration);
+ 			_generator = new WorldGenerator(Main.ActiveWorldFileData.Seed, GenVars.configuration, customProgressObject, customController);
+ 			clearWorld();
+ 			Reset();
++			/*
+ 			AddPasses();
++			*/
++			AddGenPassesFromLoadTime();
+ 			DisablePassesForSpecialSeeds(_generator._passes);
++
++			SystemLoader.ModifyWorldGenTasks(_generator._passes);
++
+ 			flag = _generator.GenerateWorld();
++
++			SystemLoader.PostWorldGen();
++
+ 			Finish();
+ 			return flag;
+ 		}
+@@ -9362,6 +_,9 @@
+ 		GenVars.snowOriginRight = 0;
+ 		GenVars.logX = -1;
+ 		GenVars.logY = -1;
++
++		SystemLoader.PreWorldGen();
++
+ 		if (everythingWorldGen)
+ 			Main.starGame = true;
+ 
+@@ -9609,6 +_,14 @@
+ 			Main.QueueMainThreadAction(Main.sectionManager.SetAllSectionsLoaded);
+ 	}
+ 
++	private static void AddGenPassesFromLoadTime()
++	{
++		foreach (var pass in _vanillaGenPasses) {
++			pass.Value.Reset();
++			_generator.Append(pass.Value);
++		}
++	}
++
+ 	public static bool IsDungeonPlatformOrShelf(Tile bottomTile)
+ 	{
+ 		if (bottomTile == null || !bottomTile.active() || bottomTile.type != 19)
+@@ -9628,15 +_,19 @@
+ 	public static void AddPasses()
+ 	{
+ 		AddGenerationPass(new TerrainPass());
++		/* // Note: skyblockWorldGen && !Skyblock.denyAllGeneration can never be true.
+ 		if (skyblockWorldGen) {
+ 			if (!Skyblock.denyAllGeneration)
+ 				AddGenerationPass(new JunglePass());
++		*/
+ 
+ 			AddGenerationPass(GenPassNameID.Skyblock, delegate (GenerationProgress progress, GameConfiguration passConfig) {
+ 				progress.Message = Lang.gen[12].Value;
+ 				GenerateSkyBlockWorld(progress);
+ 			});
++		/*
+ 		}
++		*/
+ 
+ 		AddGenerationPass(GenPassNameID.DunesAndPyramidLocations, delegate (GenerationProgress progress, GameConfiguration passConfig) {
+ 			DungeonCrawler.SetupDungeonGenVarVariables(GenVars.CurrentDungeonGenVars, genRand);
+@@ -10445,7 +_,9 @@
+ 			}
+ 		});
+ 
++		/*
+ 		if (!Skyblock.denyAllGeneration)
++		*/
+ 			AddGenerationPass(new JunglePass());
+ 
+ 		AddGenerationPass(GenPassNameID.MudCavesToJungleGrass, delegate (GenerationProgress progress, GameConfiguration passConfig) {
+@@ -12283,7 +_,9 @@
+ 			}
+ 		});
+ 
++		/*
+ 		if (!Skyblock.denyAllGeneration && SecretSeed.dualDungeons.Enabled)
++		*/
+ 			AddGenerationPass(new DitherSnakePass(GenPassNameID.DualDungeonsDitherSnake));
+ 
+ 		AddGenerationPass(GenPassNameID.Dungeon, delegate (GenerationProgress progress, GameConfiguration passConfig) {
+@@ -13364,10 +_,11 @@
+ 							int num700 = 0;
+ 							while (!flag51 && num700 < 100) {
+ 								num700++;
++								// Extra patch context.
+ 								int num701 = genRand.Next(num686 - num691, num686 + num691 + 1);
+ 								int num702 = genRand.Next(num687 - num692, num687 + num692 - 2);
+ 								PlaceTile(num701, num702, 4, mute: true, forced: false, -1, 3);
+-								if (Main.tile[num701, num702].active() && Main.tile[num701, num702].type == 4)
++								if (Main.tile[num701, num702].active() && TileID.Sets.Torches[Main.tile[num701, num702].type])
+ 									flag51 = true;
+ 							}
+ 
+@@ -17360,7 +_,7 @@
+ 					Main.tileSolid[56] = true;
+ 
+ 				Main.tileSolid[229] = true;
+-				progress.Message = Lang.gen[76].Value;
++				progress.Message = Lang.gen[76].Value + "..Dead Man's Chests"; // GenPassNameID.MicroBiomes
+ 				_ = (double)(Main.maxTilesX * Main.maxTilesY) / 5040000.0;
+ 				double num152 = 10.0;
+ 				float num153 = 0f;
+@@ -17370,6 +_,7 @@
+ 					if (getGoodWorldGen || noTrapsWorldGen)
+ 						num152 *= 3.0;
+ 
++					// Extra patch context.
+ 					DeadMansChestBiome deadMansChestBiome = GenVars.configuration.CreateBiome<DeadMansChestBiome>();
+ 					List<int> possibleChestsToTrapify = deadMansChestBiome.GetPossibleChestsToTrapify(GenVars.structures);
+ 					int random = passConfig.Get<WorldGenRange>("DeadManChests").GetRandom(genRand);
+@@ -17389,6 +_,7 @@
+ 					}
+ 				}
+ 
++				progress.Message = Lang.gen[76].Value + "..Thin Ice";
+ 				progress.Set(num154);
+ 				if (!notTheBees || remixWorldGen) {
+ 					num153 = 1f / (float)num152;
+@@ -17419,6 +_,7 @@
+ 					}
+ 				}
+ 
++				progress.Message = Lang.gen[76].Value + "..Sword Shrines";
+ 				progress.Set(0.1);
+ 				progress.Set(num154 * 2f);
+ 				if (!SecretSeed.Variations.noSurfaceNoSwordShrines) {
+@@ -17462,10 +_,12 @@
+ 					}
+ 				}
+ 
++				progress.Message = Lang.gen[76].Value + "..Campsites";
+ 				progress.Set(0.2);
+ 				progress.Set(num154 * 3f);
+ 				if (!notTheBees || remixWorldGen) {
+ 					num153 = 3f / (float)num152;
++					// Extra patch context.
+ 					CampsiteBiome campsiteBiome = GenVars.configuration.CreateBiome<CampsiteBiome>();
+ 					int random3 = passConfig.Get<WorldGenRange>("CampsiteCount").GetRandom(genRand);
+ 					num155 = 1000;
+@@ -17491,6 +_,7 @@
+ 					}
+ 				}
+ 
++				progress.Message = Lang.gen[76].Value + "..Explosive Traps";
+ 				progress.Set(num154 * 4f);
+ 				if (!SecretSeed.Variations.actuallyNoTrapsForRealIMeanIt) {
+ 					num153 = 4f / (float)num152;
+@@ -17527,6 +_,7 @@
+ 					}
+ 				}
+ 
++				progress.Message = Lang.gen[76].Value + "..Living Trees";
+ 				progress.Set(0.3);
+ 				progress.Set(num154 * 5f);
+ 				num153 = 5f / (float)num152;
+@@ -17548,10 +_,12 @@
+ 					num174++;
+ 				}
+ 
++				progress.Message = Lang.gen[76].Value + "..Long Minecart Tracks";
+ 				progress.Set(0.4);
+ 				progress.Set(num154 * 6f);
+ 				progress.Set(num154 * 7f);
+ 				num153 = 7f / (float)num152;
++				// Extra patch context.
+ 				TrackGenerator trackGenerator = new TrackGenerator();
+ 				int num176 = passConfig.Get<WorldGenRange>("LongTrackCount").GetRandom(genRand);
+ 				WorldGenRange worldGenRange = passConfig.Get<WorldGenRange>("LongTrackLength");
+@@ -17585,6 +_,7 @@
+ 					}
+ 				}
+ 
++				progress.Message = Lang.gen[76].Value + "..Standard Minecart Tracks";
+ 				progress.Set(num154 * 8f);
+ 				num153 = 8f / (float)num152;
+ 				num176 = passConfig.Get<WorldGenRange>("StandardTrackCount").GetRandom(genRand);
+@@ -17618,6 +_,7 @@
+ 					}
+ 				}
+ 
++				progress.Message = Lang.gen[76].Value + "..Lava Traps";
+ 				progress.Set(num154 * 9f);
+ 				if (!SecretSeed.Variations.actuallyNoTrapsForRealIMeanIt) {
+ 					num153 = 9f / (float)num152;
+@@ -18089,12 +_,17 @@
+ 							if (TileID.Sets.BasicChest[Main.tile[num50, num51].type]) {
+ 								int num90 = Main.tile[num50, num51].frameX / 18;
+ 								int num91 = 0;
++								// Extra patch context.
+ 								ushort type2 = 21;
+ 								int num92 = num50;
+ 								int num93 = num51 - Main.tile[num50, num51].frameY / 18;
+ 								if (Main.tile[num50, num51].type == 467)
+ 									type2 = 467;
+ 
++								// Added to allow automatic fixing of modded chests
++								if (TileID.Sets.BasicChest[Main.tile[num50, num51].type])
++									type2 = Main.tile[num50, num51].type;
++
+ 								while (num90 >= 2) {
+ 									num91++;
+ 									num90 -= 2;
+@@ -18667,7 +_,7 @@
+ 				int num20 = genRand.Next(minValue, maxValue);
+ 				int num21 = genRand.Next(minValue2, maxValue2);
+ 				Tile tile7 = Main.tile[num20, num21];
+-				if (tile7.active() && tile7.type >= 0 && tile7.type < TileID.Count) {
++				if (tile7.active() && tile7.type >= 0) {
+ 					bool flag2 = TileID.Sets.Dirt[tile7.type];
+ 					if (notTheBees)
+ 						flag2 = flag2 || TileID.Sets.Mud[tile7.type];
+@@ -18743,6 +_,15 @@
+ 
+ 	public static void DisablePassesForSpecialSeeds(List<GenPass> passes)
+ 	{
++		// TML: Moving conditional pass logic from AddPasses here since vanilla passes are collected at load time in TML.
++		if (!skyblockWorldGen)
++			VanillaGenPasses[GenPassNameID.Skyblock].Disable();
++		if (Skyblock.denyAllGeneration)
++			VanillaGenPasses[GenPassNameID.Jungle].Disable();
++		if (Skyblock.denyAllGeneration || !SecretSeed.dualDungeons.Enabled)
++			VanillaGenPasses[GenPassNameID.DualDungeonsDitherSnake].Disable();
++		// end TML
++
+ 		bool enabled = SecretSeed.dualDungeons.Enabled;
+ 		if (!enabled)
+ 			return;
+@@ -18764,8 +_,11 @@
+ 	public static void Finish()
+ 	{
+ 		Main.WorldFileMetadata = FileMetadata.FromCurrentSettings(FileType.World);
++		Main.ActiveWorldFileData.modVersionsDuringWorldGen = ModLoader.ModLoader.Mods.ToDictionary(x => x.Name, x => x.Version);
+ 		Main.NotifyOfEvent(GameNotificationType.WorldGen);
+ 		drunkWorldGenText = false;
++
++		BackupIO.archiveLock = true;
+ 	}
+ 
+ 	private static void GenerateSkyBlockWorld(GenerationProgress progress)
+@@ -19678,7 +_,10 @@
+ 			}
+ 
+ 			for (int j = num3; j < Main.maxTilesY; j++) {
++				/*
+ 				Main.tile[i, j] = new Tile();
++				*/
++				Main.tile[i, j].Clear(TileDataType.All);
+ 				Main.tile[i, j].active(active: true);
+ 				Main.tile[i, j].type = 57;
+ 			}
+@@ -20633,7 +_,7 @@
+ 
+ 	private static void PrefixItemFromOptions(Item item, int[] options)
+ 	{
+-		byte prefix = item.prefix;
++		int prefix = item.prefix;
+ 		if (!item.Prefix(-3))
+ 			return;
+ 
+@@ -22425,6 +_,17 @@
+ 	public static Point RandomRectanglePoint(Rectangle rectangle) => new Point(genRand.Next(rectangle.X, rectangle.X + rectangle.Width), genRand.Next(rectangle.Y, rectangle.Y + rectangle.Height));
+ 	public static Point RandomRectanglePoint(int x, int y, int width, int height) => new Point(genRand.Next(x, x + width), genRand.Next(y, y + height));
+ 	public static Point RandomWorldPoint(int padding) => RandomWorldPoint(padding, padding, padding, padding);
++	/// <summary>
++	/// Generates a random tile coordinate within the world bounds. The optional parameters define additional padding, avoiding the edges or defining a target area.
++	/// <para/> <c>Point point = WorldGen.RandomWorldPoint((int)Main.worldSurface, 40, 500, 60)</c> is equivalent to <code>int x = WorldGen.genRand.Next(60, Main.maxTilesX - 40);
++	/// int y = WorldGen.genRand.Next((int)Main.worldSurface, Main.maxTilesY - 500);
++	/// </code>
++	/// </summary>
++	/// <param name="top"></param>
++	/// <param name="right"></param>
++	/// <param name="bottom"></param>
++	/// <param name="left"></param>
++	/// <returns></returns>
+ 	public static Point RandomWorldPoint(int top = 0, int right = 0, int bottom = 0, int left = 0) => new Point(genRand.Next(left, Main.maxTilesX - right), genRand.Next(top, Main.maxTilesY - bottom));
+ 
+ 	public static bool GrowPalmTree(int i, int y, int treeHeightAddon = 0, bool ignoreWalls = false)
+@@ -22433,7 +_,7 @@
+ 		if (!InWorld(i, y))
+ 			return false;
+ 
+-		while (Main.tile[i, num].active() && Main.tile[i, num].type == 20) {
++		while (Main.tile[i, num].active() && TileID.Sets.TreeSapling[Main.tile[i, num].type]) {
+ 			num++;
+ 			if (Main.tile[i, num] == null)
+ 				return false;
+@@ -22454,7 +_,11 @@
+ 		if (!flag || tile2.liquid != 0)
+ 			return false;
+ 
++		bool vanillaCanGrow = true;
+ 		if (tile.type != 53 && tile.type != 234 && tile.type != 116 && tile.type != 112)
++			vanillaCanGrow = false;
++
++		if (!vanillaCanGrow && !TileLoader.CanGrowModPalmTree(tile.type))
+ 			return false;
+ 
+ 		int num2 = 20 + treeHeightAddon;
+@@ -22520,10 +_,11 @@
+ 	public static bool GrowEpicTree(int i, int y)
+ 	{
+ 		int j;
+-		for (j = y; Main.tile[i, j].active() && Main.tile[i, j].type == 20; j++) {
++		for (j = y; Main.tile[i, j].active() && TileID.Sets.TreeSapling[Main.tile[i, j].type]; j++) {
+ 		}
+ 
++		//TML: Two CanGrowModTree inserted as ORs after 'type == 23'.
+-		if (Main.tile[i, j].active() && !Main.tile[i, j].halfBrick() && Main.tile[i, j].slope() == 0 && Main.tile[i, j].type == 2 && Main.tile[i, j - 1].wall == 0 && Main.tile[i, j - 1].liquid == 0 && ((Main.tile[i - 1, j].active() && (Main.tile[i - 1, j].type == 2 || Main.tile[i - 1, j].type == 23 || Main.tile[i - 1, j].type == 60 || Main.tile[i - 1, j].type == 109)) || (Main.tile[i + 1, j].active() && (Main.tile[i + 1, j].type == 2 || Main.tile[i + 1, j].type == 23 || Main.tile[i + 1, j].type == 60 || Main.tile[i + 1, j].type == 109)))) {
++		if (Main.tile[i, j].active() && !Main.tile[i, j].halfBrick() && Main.tile[i, j].slope() == 0 && Main.tile[i, j].type == 2 && Main.tile[i, j - 1].wall == 0 && Main.tile[i, j - 1].liquid == 0 && ((Main.tile[i - 1, j].active() && (Main.tile[i - 1, j].type == 2 || Main.tile[i - 1, j].type == 23 || Main.tile[i - 1, j].type == 60 || Main.tile[i - 1, j].type == 109 || TileLoader.CanGrowModTree(Main.tile[i - 1, j].type))) || (Main.tile[i + 1, j].active() && (Main.tile[i + 1, j].type == 2 || Main.tile[i + 1, j].type == 23 || Main.tile[i + 1, j].type == 60 || Main.tile[i + 1, j].type == 109 || TileLoader.CanGrowModTree(Main.tile[i + 1, j].type))))) {
+ 			int num = 2;
+ 			if (EmptyTileCheck(i - num, i + num, j - 55, j - 1, 20)) {
+ 				bool flag = false;
+@@ -22749,10 +_,12 @@
+ 				int num5 = genRand.Next(3);
+ 				bool flag3 = false;
+ 				bool flag4 = false;
++
++				//TML: Again, two CanGrowModTree inserted as ORs after 'type == 23'.
+-				if (Main.tile[i - 1, j].active() && !Main.tile[i - 1, j].halfBrick() && Main.tile[i - 1, j].slope() == 0 && (Main.tile[i - 1, j].type == 2 || Main.tile[i - 1, j].type == 23 || Main.tile[i - 1, j].type == 60 || Main.tile[i - 1, j].type == 109))
++				if (Main.tile[i - 1, j].active() && !Main.tile[i - 1, j].halfBrick() && Main.tile[i - 1, j].slope() == 0 && (Main.tile[i - 1, j].type == 2 || Main.tile[i - 1, j].type == 23 || Main.tile[i - 1, j].type == 60 || Main.tile[i - 1, j].type == 109 || TileLoader.CanGrowModTree(Main.tile[i - 1, j].type)))
+ 					flag3 = true;
+ 
+-				if (Main.tile[i + 1, j].active() && !Main.tile[i + 1, j].halfBrick() && Main.tile[i + 1, j].slope() == 0 && (Main.tile[i + 1, j].type == 2 || Main.tile[i + 1, j].type == 23 || Main.tile[i + 1, j].type == 60 || Main.tile[i + 1, j].type == 109))
++				if (Main.tile[i + 1, j].active() && !Main.tile[i + 1, j].halfBrick() && Main.tile[i + 1, j].slope() == 0 && (Main.tile[i + 1, j].type == 2 || Main.tile[i + 1, j].type == 23 || Main.tile[i + 1, j].type == 60 || Main.tile[i + 1, j].type == 109 || TileLoader.CanGrowModTree(Main.tile[i + 1, j].type)))
+ 					flag4 = true;
+ 
+ 				if (!flag3) {
+@@ -24311,7 +_,7 @@
+ 	{
+ 		int treeHeight = 1;
+ 		int passStyle = -1;
+-		Tile topTile = null;
++		Tile topTile = default;
+ 		for (int num = -1; num > -100; num--) {
+ 			Tile tile = Main.tile[x, y + num];
+ 			if (!tile.active() || !TileID.Sets.GetsCheckedForLeaves[tile.type])
+@@ -24523,14 +_,19 @@
+ 						case 17:
+ 							passStyle = num2 + 8;
+ 							break;
++							// Extra extra patch context.
+ 					}
+ 				}
+ 
+ 				passStyle += num;
+ 				treeHeight += 5;
++				// Extra patch context.
+ 				break;
+ 			}
+ 		}
++
++		// TODO: Need treeHeight parameter to support spawning leaves from really tall tree tops.
++		PlantLoader.GetTreeLeaf(t.type, ref passStyle);
+ 	}
+ 
+ 	public static void TreeGrowFX(int x, int y, int height, int treeGore, bool hitTree = false)
+@@ -24628,7 +_,10 @@
+ 			case 662:
+ 				return true;
+ 			default:
++				/*
+ 				return false;
++				*/
++				return TileLoader.CanGrowModTree(type);
+ 		}
+ 	}
+ 
+@@ -24678,10 +_,15 @@
+ 		return false;
+ 	}
+ 
++	/// <summary>
++	/// Attempts to grow a tree at the specified tile coordinates. Returns true if the tree was successfully grown, false otherwise.
++	/// <para/> <paramref name="treeHeightAddon"/> adds additional height to the resulting tree, such as if grown by <see cref="ItemID.SuperFertilizer"/>. <paramref name="ignoreWalls"/> when true ignores wall restrictions that usually apply to natural tree growth. See also <see cref="WallID.Sets.AllowsPlantsToGrow"/>.
++	/// <para/> Note that this can be used to directly grow trees during world generation without placing a sapling first.
++	/// </summary>
+ 	public static bool GrowTree(int i, int y, int treeHeightAddon = 0, bool ignoreWalls = false)
+ 	{
+ 		int j;
+-		for (j = y; Main.tile[i, j].active() && Main.tile[i, j].type == 20; j++) {
++		for (j = y; Main.tile[i, j].active() && TileID.Sets.TreeSapling[Main.tile[i, j].type]; j++) {
+ 		}
+ 
+ 		if ((Main.tile[i - 1, j - 1].liquid != 0 || Main.tile[i, j - 1].liquid != 0 || Main.tile[i + 1, j - 1].liquid != 0) && !notTheBees)
+@@ -25102,7 +_,7 @@
+ 
+ 	public static bool DefaultTreeWallTest(int wallType)
+ 	{
+-		if (wallType >= 0 && wallType < WallID.Count && WallID.Sets.AllowsPlantsToGrow[wallType])
++		if (wallType >= 0 && WallID.Sets.AllowsPlantsToGrow[wallType])
+ 			return true;
+ 
+ 		return false;
+@@ -25856,10 +_,12 @@
+ 		int num6 = genRand.Next(3);
+ 		bool flag3 = false;
+ 		bool flag4 = false;
++
++		//TML: Again, two CanGrowModTree inserted as ORs after 'type == 23'.
+-		if (Main.tile[i - 1, y].nactive() && !Main.tile[i - 1, y].halfBrick() && Main.tile[i - 1, y].slope() == 0 && (Main.tile[i - 1, y].type == 2 || Main.tile[i - 1, y].type == 23 || Main.tile[i - 1, y].type == 60 || Main.tile[i - 1, y].type == 109 || Main.tile[i - 1, y].type == 147))
++		if (Main.tile[i - 1, y].nactive() && !Main.tile[i - 1, y].halfBrick() && Main.tile[i - 1, y].slope() == 0 && (Main.tile[i - 1, y].type == 2 || Main.tile[i - 1, y].type == 23 || Main.tile[i - 1, y].type == 60 || Main.tile[i - 1, y].type == 109 || Main.tile[i - 1, y].type == 147 || TileLoader.CanGrowModTree(Main.tile[i - 1, y].type)))
+ 			flag3 = true;
+ 
+-		if (Main.tile[i + 1, y].nactive() && !Main.tile[i + 1, y].halfBrick() && Main.tile[i + 1, y].slope() == 0 && (Main.tile[i + 1, y].type == 2 || Main.tile[i + 1, y].type == 23 || Main.tile[i + 1, y].type == 60 || Main.tile[i + 1, y].type == 109 || Main.tile[i + 1, y].type == 147))
++		if (Main.tile[i + 1, y].nactive() && !Main.tile[i + 1, y].halfBrick() && Main.tile[i + 1, y].slope() == 0 && (Main.tile[i + 1, y].type == 2 || Main.tile[i + 1, y].type == 23 || Main.tile[i + 1, y].type == 60 || Main.tile[i + 1, y].type == 109 || Main.tile[i + 1, y].type == 147 || TileLoader.CanGrowModTree(Main.tile[i + 1, y].type)))
+ 			flag4 = true;
+ 
+ 		if (!flag3) {
+@@ -26176,7 +_,9 @@
+ 					}
+ 				}
+ 
++				// Extra patch context.
+ 				if (flag && !TileID.Sets.CommonSapling[Main.tile[i, j].type]) {
++					/*
+ 					switch (Main.tile[i, j].type) {
+ 						case 3:
+ 						case 24:
+@@ -26203,6 +_,11 @@
+ 						case 655:
+ 							continue;
+ 					}
++					*/
++
++					// Be sure to keep this set updated with IDs from the above.
++					if (TileID.Sets.IgnoredByGrowingSaplings[Main.tile[i, j].type])
++						continue;
+ 
+ 					return false;
+ 				}
+@@ -26240,6 +_,9 @@
+ 
+ 	private static void initializeHardMode()
+ 	{
++		// Parts of this method will be converted to tasks/passes.
++		var hardmodeTasks = new List<GenPass>();
++
+ 		if (Main.rand == null)
+ 			Main.rand = new UnifiedRandom((int)DateTime.Now.Ticks);
+ 
+@@ -26275,8 +_,9 @@
+ 			num3 = (int)((double)Main.maxTilesX * (1.0 - num2));
+ 		}
+ 
+-		if (flag) {
+-			if (Main.remixWorld) {
++		void HardmodeGoodRemixTask(GenerationProgress progress, GameConfiguration configuration)
++		{
++			{
+ 				int num7 = Main.maxTilesX / 7;
+ 				int num8 = Main.maxTilesX / 14;
+ 				if (Main.dungeonX < Main.maxTilesX / 2) {
+@@ -26300,12 +_,51 @@
+ 					}
+ 				}
+ 			}
+-			else {
++		}
++
++		void HardmodeGoodTask(GenerationProgress progress, GameConfiguration configuration)
++		{
++			{
+ 				GERunner(num3, 0, 3 * num5, 5.0);
++			}
++		}
++
++		void HardmodeEvilTask(GenerationProgress progress, GameConfiguration configuration)
++		{
++			{
+ 				GERunner(num4, 0, 3 * -num5, 5.0, good: false);
+ 			}
+ 		}
+ 
++		var HardmodeGoodRemixPass = new PassLegacy("Hardmode Good Remix", HardmodeGoodRemixTask);
++		var HardmodeGoodPass = new PassLegacy("Hardmode Good", HardmodeGoodTask);
++		var HardmodeEvilPass = new PassLegacy("Hardmode Evil", HardmodeEvilTask);
++
++		hardmodeTasks.Add(HardmodeGoodRemixPass);
++		hardmodeTasks.Add(HardmodeGoodPass);
++		hardmodeTasks.Add(HardmodeEvilPass);
++
++		// Main.remixWorld and dualDungeonsSeed checks removed from Pass code, we want all passes present in the list no matter what and disable those that don't apply for consistency with other tModLoader approaches and modder expectations. #3606 discussion
++		if (Main.remixWorld || !flag) {
++			HardmodeGoodPass.Disable();
++			HardmodeEvilPass.Disable();
++		}
++		if (!Main.remixWorld || !flag) {
++			HardmodeGoodRemixPass.Disable();
++		}
++
++		hardmodeTasks.Add(new PassLegacy("Hardmode Walls", HardmodeWallsTask));
++
++		SystemLoader.ModifyHardmodeTasks(hardmodeTasks);
++
++		foreach (GenPass task in hardmodeTasks) {
++			task.Apply(null, null);
++		}
++	}
++
++	// Split from smCallback
++	private static void HardmodeWallsTask(GenerationProgress progress, GameConfiguration configuration)
++	{
+ 		double num9 = (double)Main.maxTilesX / 4200.0;
+ 		int num10 = (int)(25.0 * num9);
+ 		ShapeData shapeData = new ShapeData();
+@@ -26432,7 +_,9 @@
+ 
+ 		int frameX = Main.tile[i, j].frameX;
+ 		Tile tile = Main.tile[i, j];
+-		if (tile.type != 11)
++		var openDoorID = tile.TileType;
++		var closeDoorID = TileLoader.CloseDoorID(tile);
++		if (closeDoorID < 0)
+ 			return false;
+ 
+ 		int num4 = tile.frameY;
+@@ -26479,7 +_,7 @@
+ 			}
+ 		}
+ 
+-		if (!ValidateTileSquareIsActiveAndOfType(num7, num3, 2, 3, 11))
++		if (!ValidateTileSquareIsActiveAndOfType(num7, num3, 2, 3, openDoorID))
+ 			return false;
+ 
+ 		for (int l = num7; l < num7 + 2; l++) {
+@@ -26488,9 +_,9 @@
+ 					Main.tile[l, m] = new Tile();
+ 
+ 				Tile tile2 = Main.tile[l, m];
+-				if (tile2.active() && tile2.type == 11) {
++ 				if (tile2.active() && tile2.type == openDoorID) {
+ 					if (l == num2) {
+-						tile2.type = 10;
++						tile2.type = (ushort)closeDoorID;
+ 						tile2.frameX = (short)(genRand.Next(3) * 18 + num6);
+ 					}
+ 					else {
+@@ -26765,7 +_,7 @@
+ 						bool flag2 = false;
+ 						for (int k = num6 - 8; k < num6 + 8; k++) {
+ 							for (int l = num7 - 8; l < num7 + 8; l++) {
+-								if (Main.tile[k, l].active() && Main.tile[k, l].type == 4) {
++								if (Main.tile[k, l].active() && TileID.Sets.Torches[Main.tile[k, l].type]) {
+ 									flag2 = true;
+ 									break;
+ 								}
+@@ -29961,12 +_,27 @@
+ 		}
+ 	}
+ 
++	/// <inheritdoc cref="AddBuriedChest(int, int, out Point, int, bool, int, bool, ushort)"/>
+ 	public static bool AddBuriedChest(int i, int j, int mainItemInChest = 0, bool notNearOtherChests = false, int chestStyle = -1, bool trySlope = false, ushort chestTileType = 0)
+ 	{
+ 		Point chestLocation = Point.Zero;
+ 		return AddBuriedChest(i, j, out chestLocation, mainItemInChest, notNearOtherChests, chestStyle, trySlope, chestTileType);
+ 	}
+ 
++	/// <summary>
++	/// Attempts to place a chest and fill it with typical loot according to the style (<paramref name="chestStyle"/>) and depth. Without any parameters, a regular, gold, or locked shadow chest will be created, depending on the depth. You can pass in an item type (<paramref name="mainItemInChest"/>) and the first item in the chest will be that item. Unlike <see cref="PlaceChest(int, int, ushort, bool, int)"/>, the resulting chest will be placed with the bottom right corner at the given coordinates (<paramref name="i"/>, <paramref name="j"/>). In addition, if the given <paramref name="j"/> coordinate isn't suitable, AddBuriedChest will search down from the given coordinate to find the first solid tile it encounters and attempt to place there. This method returns true if a chest was successfully placed, but be aware that the chest might not be exactly at the coordinates you provide. This makes further adjusting the chest contents directly difficult.
++	/// <br/><br/> If you use the overload with the <c>chestLocation</c> parameter, that location is the final location of the placed chest.
++	/// <para/> A video guide can be found on the <see href="https://github.com/tModLoader/tModLoader/wiki/World-Generation#terrariaworldgen-public-static-void-tilerunnerint-i-int-j-double-strength-int-steps-int-type-bool-addtile--false-float-speedx--0f-float-speedy--0f-bool-noychange--false-bool-override--true">World Generation wiki page</see>. It shows an example of running the method with the default parameters <c>WorldGen.AddBuriedChest(x, y);</c>. Notice how the chest style changes according to depth and how the chest is placed on the floor directly below the provided coordinates if possible.
++	/// </summary>
++	/// <param name="i"></param>
++	/// <param name="j"></param>
++	/// <param name="chestLocation"></param>
++	/// <param name="mainItemInChest"></param>
++	/// <param name="notNearOtherChests"></param>
++	/// <param name="chestStyle"></param>
++	/// <param name="trySlope"></param>
++	/// <param name="chestTileType"></param>
++	/// <returns></returns>
+ 	public static bool AddBuriedChest(int i, int j, out Point chestLocation, int mainItemInChest = 0, bool notNearOtherChests = false, int chestStyle = -1, bool trySlope = false, ushort chestTileType = 0)
+ 	{
+ 		chestLocation = Point.Zero;
+@@ -31508,9 +_,12 @@
+ 			Main.tile[i, j] = new Tile();
+ 
+ 		Tile tile = Main.tile[i, j];
+-		if (tile.type != 10)
++		var closedDoorID = tile.TileType;
++		var openDoorID = TileLoader.OpenDoorID(tile); // All instances of type 11 are replaced with this below.
++		if (openDoorID < 0)
+ 			return false;
+ 
++		// Extra patch context.
+ 		if (IsLockedDoor(tile))
+ 			return false;
+ 
+@@ -31530,7 +_,7 @@
+ 
+ 		num = j - num3 / 18;
+ 		int num6 = i;
+-		if (!ValidateTileSquareIsActiveAndOfType(num6, num, 1, 3, 10))
++		if (!ValidateTileSquareIsActiveAndOfType(num6, num, 1, 3, closedDoorID))
+ 			return false;
+ 
+ 		TileColorCache cache = Main.tile[num6, num].BlockColorAndCoating();
+@@ -31576,8 +_,9 @@
+ 
+ 		int num8 = num4 % 36 * 54;
+ 		SoundEngine.PlaySound(8, i * 16, j * 16);
++
+ 		Main.tile[num6, num].active(active: true);
+-		Main.tile[num6, num].type = 11;
++		Main.tile[num6, num].type = (ushort)openDoorID;
+ 		Main.tile[num6, num].frameY = (short)num8;
+ 		Main.tile[num6, num].frameX = num2;
+ 		Main.tile[num6, num].UseBlockColors(cache);
+@@ -31585,7 +_,7 @@
+ 			Main.tile[num6 + 1, num] = new Tile();
+ 
+ 		Main.tile[num6 + 1, num].active(active: true);
+-		Main.tile[num6 + 1, num].type = 11;
++		Main.tile[num6 + 1, num].type = (ushort)openDoorID;
+ 		Main.tile[num6 + 1, num].frameY = (short)num8;
+ 		Main.tile[num6 + 1, num].frameX = (short)(num2 + 18);
+ 		Main.tile[num6 + 1, num].UseBlockColors(cache);
+@@ -31593,7 +_,7 @@
+ 			Main.tile[num6, num + 1] = new Tile();
+ 
+ 		Main.tile[num6, num + 1].active(active: true);
+-		Main.tile[num6, num + 1].type = 11;
++		Main.tile[num6, num + 1].type = (ushort)openDoorID;
+ 		Main.tile[num6, num + 1].frameY = (short)(num8 + 18);
+ 		Main.tile[num6, num + 1].frameX = num2;
+ 		Main.tile[num6, num + 1].UseBlockColors(cache2);
+@@ -31601,7 +_,7 @@
+ 			Main.tile[num6 + 1, num + 1] = new Tile();
+ 
+ 		Main.tile[num6 + 1, num + 1].active(active: true);
+-		Main.tile[num6 + 1, num + 1].type = 11;
++		Main.tile[num6 + 1, num + 1].type = (ushort)openDoorID;
+ 		Main.tile[num6 + 1, num + 1].frameY = (short)(num8 + 18);
+ 		Main.tile[num6 + 1, num + 1].frameX = (short)(num2 + 18);
+ 		Main.tile[num6 + 1, num + 1].UseBlockColors(cache2);
+@@ -31609,7 +_,7 @@
+ 			Main.tile[num6, num + 2] = new Tile();
+ 
+ 		Main.tile[num6, num + 2].active(active: true);
+-		Main.tile[num6, num + 2].type = 11;
++		Main.tile[num6, num + 2].type = (ushort)openDoorID;
+ 		Main.tile[num6, num + 2].frameY = (short)(num8 + 36);
+ 		Main.tile[num6, num + 2].frameX = num2;
+ 		Main.tile[num6, num + 2].UseBlockColors(cache3);
+@@ -31617,7 +_,7 @@
+ 			Main.tile[num6 + 1, num + 2] = new Tile();
+ 
+ 		Main.tile[num6 + 1, num + 2].active(active: true);
+-		Main.tile[num6 + 1, num + 2].type = 11;
++		Main.tile[num6 + 1, num + 2].type = (ushort)openDoorID;
+ 		Main.tile[num6 + 1, num + 2].frameY = (short)(num8 + 36);
+ 		Main.tile[num6 + 1, num + 2].frameX = (short)(num2 + 18);
+ 		Main.tile[num6 + 1, num + 2].UseBlockColors(cache3);
+@@ -31674,10 +_,12 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, j, type);
+ 		for (int k = 0; k < num; k++) {
+ 			if (Main.tile[x, num5 + k].type == type)
+ 				KillTile(x, num5 + k);
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 92)
+ 			Item.NewItem(GetItemSource_FromTileBreak(x, j), x * 16, j * 16, 32, 32, 341);
+@@ -31942,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = 0; m < num4; m++) {
+ 			if (Main.tile[num, num6 + m].type == type)
+ 				KillTile(num, num6 + m);
+@@ -31949,6 +_,7 @@
+ 			if (Main.tile[num + 1, num6 + m].type == type)
+ 				KillTile(num + 1, num6 + m);
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 104) {
+ 			int itemDrop_Clocks = GetItemDrop_Clocks(frameX / 36);
+@@ -33206,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, y, TileID.ChristmasTree);
+ 		for (int k = num; k < num + 4; k++) {
+ 			for (int l = num2; l < num2 + 8; l++) {
+ 				if (Main.tile[k, l].type == 171)
+ 					KillTile(k, l);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		Item.NewItem(GetItemSource_FromTileBreak(x, y), x * 16, y * 16, 32, 32, 1873);
+ 		destroyObject = false;
+@@ -36974,7 +_,9 @@
+ 		if (!SolidTileAllowBottomSlope(x, num + 2) && !TileID.Sets.Platforms[Main.tile[x, num + 2].type])
+ 			flag = true;
+ 
+-		if (Main.tile[x, num].type == 20) {
++		if (TileID.Sets.TreeSapling[Main.tile[x, num].type]) {
++			int originalType = Main.tile[x, num].type;
++			int newType = TileID.Saplings;
+ 			int num5 = Main.tile[x, num].frameX / 54;
+ 			ushort type2 = Main.tile[x, num + 2].type;
+ 			int num6 = -1;
+@@ -37016,12 +_,21 @@
+ 				case 633:
+ 					num6 = 10;
+ 					break;
++				case ushort _ when TileLoader.SaplingGrowthType(type2, ref newType, ref num6):
++					break;
+ 				default:
+ 					flag = true;
+ 					break;
+ 			}
+ 
++			/*
+ 			if (!flag && num5 != num6) {
++			*/
++			if (!flag && (originalType != newType || num5 != num6)) {
++				// Added by TML:
++				Main.tile[x, num].type = (ushort)newType;
++				Main.tile[x, num + 1].type = (ushort)newType;
++
+ 				int num7 = 54 * num6;
+ 				num7 += genRand.Next(3) * 18;
+ 				Main.tile[x, num].frameX = (short)num7;
+@@ -37033,11 +_,13 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, j, type);
+ 		if (Main.tile[x, num].type == type)
+ 			KillTile(x, num);
+ 
+ 		if (Main.tile[x, num + 1].type == type)
+ 			KillTile(x, num + 1);
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 216)
+ 			Item.NewItem(GetItemSource_FromTileBreak(x, num), x * 16, num * 16, 32, 32, 970 + num3);
+@@ -37234,6 +_,7 @@
+ 			}
+ 
+ 			destroyObject = true;
++			bool drop = TileLoader.Drop(x, y, type);
+ 			for (int m = num; m < num2; m++) {
+ 				for (int n = num3; n < num4; n++) {
+ 					if (Main.tile[m, n].type == type)
+@@ -37243,6 +_,7 @@
+ 
+ 			if (type != 395)
+ 				Sign.KillSign(num7, num8);
++			using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 			switch (type) {
+ 				case 85: {
+@@ -37812,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, y, type);
+ 		for (int k = num4; k < num4 + 3; k++) {
+ 			for (int l = num6; l < num6 + 3; l++) {
+ 				if (Main.tile[k, l] != null && Main.tile[k, l].type == type && Main.tile[k, l].active())
+ 					KillTile(k, l);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		switch (type) {
+ 			case 240:
+@@ -38080,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, y, type);
+ 		for (int k = num3; k < num3 + 2; k++) {
+ 			for (int l = num4; l < num4 + 3; l++) {
+ 				Tile tile3 = Main.tile[k, l];
+@@ -38087,6 +_,7 @@
+ 					KillTile(k, l);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 245) {
+ 			switch (num) {
+@@ -38221,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, y, type);
+ 		for (int k = num4; k < num4 + 3; k++) {
+ 			for (int l = num3; l < num3 + 2; l++) {
+ 				Tile tile3 = Main.tile[k, l];
+@@ -38228,6 +_,7 @@
+ 					KillTile(k, l);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 246) {
+ 			switch (num) {
+@@ -38337,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, y, type);
+ 		for (int k = num4; k < num4 + 4; k++) {
+ 			for (int l = num3; l < num3 + 3; l++) {
+ 				Tile tile3 = Main.tile[k, l];
+@@ -38344,6 +_,7 @@
+ 					KillTile(k, l);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 241)
+ 			Item.NewItem(GetItemSource_FromTileBreak(x, y), x * 16, y * 16, 32, 32, 1417);
+@@ -38416,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, y, type);
+ 		for (int k = num5; k < num5 + 6; k++) {
+ 			for (int l = num4; l < num4 + 4; l++) {
+ 				Tile tile3 = Main.tile[k, l];
+@@ -38423,6 +_,7 @@
+ 					KillTile(k, l);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 242) {
+ 			switch (num) {
+@@ -38596,6 +_,7 @@
+ 
+ 	public static void Check1x1(int x, int y, int type)
+ 	{
++		// could put here, but there are probably other situations KillTile is called?
+ 		if (Main.tile[x, y + 1] == null)
+ 			return;
+ 
+@@ -38871,7 +_,11 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Checks if vines are allowed to grow immediately below the location provided. This method only checks that the count of existing vine tiles (<see cref="TileID.Sets.IsVine"/>) in a nearby area does not exceed the maximum allowed amount. Returns true if more vines in the area would be allowed.
++	/// <para/> Specifically, this method checks that the number of vine tiles in a 9x17 area around the given coordinate does not exceed 60.
++	/// </summary>
+-	private static bool GrowMoreVines(int x, int y)
++	public static bool GrowMoreVines(int x, int y)
+ 	{
+ 		if (!InWorld(x, y, 30))
+ 			return false;
+@@ -38984,6 +_,20 @@
+ 		return true;
+ 	}
+ 
++	[ThreadStatic]
++	private static int conversionRecursionDepth;
++	internal readonly struct ConversionRecursion : IDisposable
++	{
++		public ConversionRecursion() => conversionRecursionDepth++;
++		void IDisposable.Dispose() => conversionRecursionDepth--;
++	}
++
++	// legacy overload for abi compat, remove in 1.4.5
++	/// <inheritdoc cref="Convert(int, int, int, int, bool, bool)"/>
++	[OriginalOverload]
++	[Obsolete("Use Convert(int, int, int, int, bool, bool) instead")]
++	public static void Convert(int i, int j, int conversionType, int size) => Convert(i, j, conversionType, size, tiles: true, walls: true);
++
+ 	private static bool TryPlacingChilletEgg(int i, int j)
+ 	{
+ 		int num = 5;
+@@ -39327,10 +_,12 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, j, type);
+ 		for (int k = 0; k < 3; k++) {
+ 			if (Main.tile[x, num + k].type == type)
+ 				KillTile(x, num + k);
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 91) {
+ 			int num4 = frameX / 18;
+@@ -39555,6 +_,7 @@
+ 		}
+ 
+ 		destroyObject = true;
++		using var _disableNewItem = new Item.DisableNewItemMethod(!TileLoader.Drop(i, j, Main.tile[i, j].type));
+ 		Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 48, 48, 2699);
+ 		TileEntityType<TEWeaponsRack>.Kill(num, num2);
+ 		for (int m = 0; m < 3; m++) {
+@@ -39662,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		using var _disableNewItem = new Item.DisableNewItemMethod(!TileLoader.Drop(i, j, Main.tile[i, j].type));
+ 		Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, 498);
+ 		for (int m = 0; m <= 1; m++) {
+ 			for (int n = 0; n <= 2; n++) {
+@@ -39715,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		using var _disableNewItem = new Item.DisableNewItemMethod(!TileLoader.Drop(i, j, Main.tile[i, j].type));
+ 		Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, 1989);
+ 		for (int m = 0; m <= 1; m++) {
+ 			for (int n = 0; n <= 2; n++) {
+@@ -39731,7 +_,7 @@
+ 	public static void Place1x2(int x, int y, ushort type, int style)
+ 	{
+ 		short frameX = 0;
+-		if (type == 20)
++		if (TileID.Sets.TreeSapling[type])
+ 			frameX = (short)(genRand.Next(3) * 18);
+ 
+ 		if (Main.tile[x, y - 1] == null)
+@@ -39832,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, j, type);
+ 		if (type == 698 && TileEntity.TryGetAt<TEDeadCellsDisplayJar>(x, num, out var result) && result.item.stack > 0) {
+ 			result.DropItem();
+ 			if (Main.netMode != 2)
+@@ -39843,6 +_,7 @@
+ 
+ 		if (Main.tile[x, num + 1].type == type)
+ 			KillTile(x, num + 1);
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		switch (type) {
+ 			case 42: {
+@@ -39874,6 +_,15 @@
+ 		destroyObject = false;
+ 	}
+ 
++	/// <summary>
++	/// Places <see cref="TileID.SmallPiles"/> tiles. This tile is special and doesn't follow the normal style rules and won't place with PlaceTile. i and j are the coordinates. pileStyle and pileSize are the count and row indexes of the specific tile in the texture file. Indexes count from left to right and start at 0. So for example the Sapphire Stash would have pileSize=1 (second row) and pileStyle=21 (22nd 2x1 tile).
++	/// </summary>
++	/// <param name="i"></param>
++	/// <param name="j"></param>
++	/// <param name="pileStyle"></param>
++	/// <param name="pileSize"></param>
++	/// <param name="type"></param>
++	/// <returns></returns>
+ 	public static bool PlaceSmallPile(int i, int j, int pileStyle, int pileSize, ushort type = 185)
+ 	{
+ 		short frameY = (short)(pileSize * 18);
+@@ -39952,7 +_,7 @@
+ 
+ 			int num = tile.frameX / 18;
+ 			Tile tile2 = Main.tile[i, y + 1];
+-			if (tile2 == null || !tile2.active() || tile2.type < 0 || tile2.type >= TileID.Count)
++			if (tile2 == null || !tile2.active() || tile2.type < 0)
+ 				return;
+ 
+ 			ushort type = tile2.type;
+@@ -40082,7 +_,7 @@
+ 				}
+ 
+ 				Tile tile4 = Main.tile[j, y + 1];
+-				if (tile4 == null || !tile4.active() || tile4.type < 0 || tile4.type >= TileID.Count)
++				if (tile4 == null || !tile4.active() || tile4.type < 0)
+ 					continue;
+ 
+ 				ushort type2 = tile4.type;
+@@ -40120,11 +_,13 @@
+ 			frameX = Main.tile[num + 1, y].frameX;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, y, type);
+ 		if (Main.tile[num, y].type == type)
+ 			KillTile(num, y);
+ 
+ 		if (Main.tile[num + 1, y].type == type)
+ 			KillTile(num + 1, y);
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 16) {
+ 			if (num3 == 1)
+@@ -40382,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + 4; m++) {
+ 			for (int n = num2; n < num2 + 3; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active())
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 79) {
+ 			int itemDrop_Beds = GetItemDrop_Beds(num3);
+@@ -40561,8 +_,18 @@
+ 		}
+ 	}
+ 
++	// Overload added by TML. Least amount of parameters.
++	public static void GetCactusType(int tileX, int tileY, int frameX, int frameY, out int type)
++		=> GetCactusType(tileX, tileY, frameX, frameY, out _, out _, out _, out type);
++
+ 	public static void GetCactusType(int tileX, int tileY, int frameX, int frameY, out bool evil, out bool good, out bool crimson)
++		=> GetCactusType(tileX, tileY, frameX, frameY, out evil, out good, out crimson, out _);
++
++	//TML: Method split and a new overload with the 'type' parameter added in.
++	public static void GetCactusType(int tileX, int tileY, int frameX, int frameY, out bool evil, out bool good, out bool crimson, out int type)
+ 	{
++		type = 0;
++
+ 		evil = false;
+ 		good = false;
+ 		crimson = false;
+@@ -40599,6 +_,8 @@
+ 			tile = Main.tile[num, num2];
+ 		}
+ 
++		type = tile.type; // Should this go in the check below?
++
+ 		if (tile != null && tile.active()) {
+ 			if (tile.type == 112)
+ 				evil = true;
+@@ -40837,6 +_,7 @@
+ 					NPC.SpawnOnPlayer(plr, 262);
+ 			}
+ 
++			using var _disableNewItem = new Item.DisableNewItemMethod(!TileLoader.Drop(i, j, type));
+ 			if (type == 236)
+ 				Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, 1291);
+ 
+@@ -40892,6 +_,7 @@
+ 
+ 		_ = Main.tile[i, j].frameX;
+ 		destroyObject = true;
++		TileLoader.Drop(i, j, type);
+ 		for (int num17 = num12; num17 < num12 + 3; num17++) {
+ 			for (int num18 = num11; num18 < num11 + 3; num18++) {
+ 				if (Main.tile[num17, num18] == null)
+@@ -41026,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, y, type);
+ 		for (int num11 = 0; num11 < width; num11++) {
+ 			for (int num12 = 0; num12 < height; num12++) {
+ 				if (Main.tile[num2 + num11, num3 + num12].type == type && Main.tile[num2 + num11, num3 + num12].active())
+ 					KillTile(num2 + num11, num3 + num12);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		int num13 = 0;
+ 		if (type == 376) {
+@@ -41216,7 +_,7 @@
+ 
+ 			ushort type2 = Main.tile[num2, num6 - 1].type;
+ 			ushort type3 = Main.tile[num2 + 1, num6 - 1].type;
+-			if (!TileID.Sets.BasicChest[type2] && !TileID.Sets.BasicChest[type3] && type2 != 88 && type3 != 88 && !TileID.Sets.BasicChestFake[type2] && !TileID.Sets.BasicChestFake[type3] && type2 != 470 && type3 != 470 && type2 != 475 && type3 != 475 && !SolidTileAllowBottomSlope(num2, num6 + 2) && !SolidTileAllowBottomSlope(num2 + 1, num6 + 2))
++			if (!TileID.Sets.BasicChest[type2] && !TileID.Sets.BasicChest[type3] && !TileID.Sets.BasicDresser[type2] && !TileID.Sets.BasicDresser[type3] && !TileID.Sets.BasicChestFake[type2] && !TileID.Sets.BasicChestFake[type3] && type2 != 470 && type3 != 470 && type2 != 475 && type3 != 475 && !SolidTileAllowBottomSlope(num2, num6 + 2) && !SolidTileAllowBottomSlope(num2 + 1, num6 + 2))
+ 				flag = true;
+ 		}
+ 		else if (type == 132) {
+@@ -41281,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type); // Check2x2
+ 		for (int num12 = num2; num12 < num2 + 2; num12++) {
+ 			for (int num13 = num6; num13 < num6 + 2; num13++) {
+ 				Tile tile5 = Main.tile[num12, num13];
+@@ -41288,6 +_,7 @@
+ 					KillTile(num12, num13);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		int num14 = 0;
+ 		switch (type) {
+@@ -41510,6 +_,22 @@
+ 		return true;
+ 	}
+ 
++	/// <summary>
++	/// Similar to <see cref="TileRunner(int, int, double, int, int, bool, double, double, bool, bool, int)"/>, but without many of the options. OreRunner places small splotches of the specified tile (<paramref name="tileType"/>) starting at the coordinates (<paramref name="i"/> and <paramref name="j"/> in tile coordinates). OreRunner only replaces active tiles (<see cref="Tile.HasTile"/>) that are either <see cref="TileID.Sets.CanBeClearedDuringOreRunner"/> or <see cref="Main.tileMoss"/>, making it suitable to be used even after FrameImportant tiles (<see cref="Main.tileFrameImportant"/>) exist in the world.
++	/// <para/> If you have a tile that should be susceptible to being replaced when additional ores are spawned in the world, set <see cref="TileID.Sets.CanBeClearedDuringOreRunner"/> to true for that ModTile. Vanilla code only uses this method when spawning hardmode ores. This method is suitable for use in-game and in multiplayer as it both frames and syncs tile changes.
++	/// <br/><br/> If <paramref name="onlyReplaceTileType"/> is set, only tiles of the specified type will be replaced.
++	/// <br/><br/> If <paramref name="wallType"/> is set, the specified wall will also be placed. <paramref name="onlyReplaceWallType"/> limits wall placement to only overriding the specified wall.
++	/// <br/><br/> <paramref name="stayInArea"/> limits tile and wall replacement to the designated area.
++	/// </summary>
++	/// <param name="i"></param>
++	/// <param name="j"></param>
++	/// <param name="strength"></param>
++	/// <param name="steps"></param>
++	/// <param name="tileType"></param>
++	/// <param name="wallType"></param>
++	/// <param name="stayInArea"></param>
++	/// <param name="onlyReplaceTileType"></param>
++	/// <param name="onlyReplaceWallType"></param>
+ 	public static void OreRunner(int i, int j, double strength, int steps, int tileType = -1, int wallType = -1, Rectangle? stayInArea = null, int onlyReplaceTileType = -1, int onlyReplaceWallType = -1)
+ 	{
+ 		double num = strength;
+@@ -41552,7 +_,13 @@
+ 						if (onlyReplaceTileType != -1 && tile.type != onlyReplaceTileType)
+ 							continue;
+ 
++						// TML:
++						// Implementation of TileID.Sets.CanBeClearedDuringOreRunner,
++						// Be sure to keep it up to date via this awfully horizontal patch.
++						/*
+ 						if (tile.type == 0 || tile.type == 1 || tile.type == 23 || tile.type == 25 || tile.type == 40 || tile.type == 53 || tile.type == 57 || tile.type == 59 || tile.type == 60 || tile.type == 70 || tile.type == 109 || tile.type == 112 || tile.type == 116 || tile.type == 117 || tile.type == 147 || tile.type == 161 || tile.type == 163 || tile.type == 164 || Main.tileMoss[tile.type] || tile.type == 199 || tile.type == 200 || tile.type == 203 || tile.type == 234 || tile.type == 396 || tile.type == 397 || tile.type == 401 || tile.type == 403 || tile.type == 400 || tile.type == 398 || tile.type == 399 || tile.type == 402 || (Main.notTheBeesWorld && tile.type == 230) || (tile.type == 225 && tile.wall != 108)) {
++						*/
++						if (TileID.Sets.CanBeClearedDuringOreRunner[tile.type] || Main.tileMoss[tile.type] || (Main.notTheBeesWorld && tile.type == 230) || (tile.type == 225 && tile.wall != 108)) {
+ 							Main.tile[k, l].type = (ushort)tileType;
+ 							paintTile(k, l, 0, !generatingWorld && Main.netMode == 2, paintEffects: false);
+ 							if (!generatingWorld) {
+@@ -41776,6 +_,7 @@
+ 
+ 		_ = Main.tile[i, j].frameX;
+ 		destroyObject = true;
++		using var _disableNewItem = new Item.DisableNewItemMethod(!TileLoader.Drop(i, j, type));
+ 		if (type == 235)
+ 			Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, 1263);
+ 
+@@ -41826,6 +_,7 @@
+ 		if (flag2)
+ 			num8--;
+ 
++		bool drop = TileLoader.Drop(i, j, type); // Check3x2
+ 		for (int k = num5; k < num5 + 3; k++) {
+ 			for (int l = num; l < num8; l++) {
+ 				if (Main.tile[k, l] == null)
+@@ -41851,7 +_,10 @@
+ 						if (Main.tile[k, num8] != null && Main.tile[k, num8].active())
+ 							num9 = Main.tile[k, num8].type;
+ 
++						/*
+ 						bool flag3 = num9 == 2 || num9 == 477 || num9 == 109 || num9 == 492 || num9 == 147 || num9 == 53 || num9 == 60 || num9 == 70;
++						*/
++						bool flag3 = TileObjectData.GetTileData(488, 0).AnchorValidTiles.Contains(num9);
+ 						if (Main.infectedSeed && (num9 == 23 || num9 == 199))
+ 							flag3 = true;
+ 
+@@ -42000,6 +_,7 @@
+ 					KillTile(num10, num11);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop); // Check3x2
+ 
+ 		if (type == 14) {
+ 			int itemDrop_Tables = GetItemDrop_Tables(num6, secondType: false);
+@@ -42599,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + 3; m++) {
+ 			for (int n = num2; n < num2 + 4; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active())
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		switch (type) {
+ 			case 101: {
+@@ -42674,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + 5; m++) {
+ 			for (int n = num2; n < num2 + 4; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active())
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 464)
+ 			Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, 3814);
+@@ -42726,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + 6; m++) {
+ 			for (int n = num2; n < num2 + 3; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active())
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 275)
+ 			Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, 2162);
+@@ -43192,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + 4; m++) {
+ 			for (int n = num3; n < num3 + 3; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active())
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		int type2 = 928;
+ 		switch (num2) {
+@@ -43317,7 +_,7 @@
+ 				if (Main.tile[k, l] == null)
+ 					Main.tile[k, l] = new Tile();
+ 
+-				if (Main.tile[k, l].active() && (Main.tile[k, l].type == 139 || Main.tile[k, l].type == 35)) {
++				if (Main.tile[k, l].active() && (Main.tile[k, l].type == 139 || Main.tile[k, l].type == 35 || TileLoader.IsModMusicBox(Main.tile[k, l]))) {
+ 					if (Main.tile[k, l].frameX < 36)
+ 						Main.tile[k, l].frameX += 36;
+ 					else
+@@ -43519,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + 2; m++) {
+ 			for (int n = num2; n < num2 + 3; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active())
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 35) {
+ 			Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, 1813);
+@@ -43662,8 +_,10 @@
+ 
+ 	public static bool PlaceObject(int x, int y, int type, bool mute = false, int style = 0, int alternate = 0, int random = -1, int direction = -1)
+ 	{
++		/*
+ 		if (type >= TileID.Count)
+ 			return false;
++		*/
+ 
+ 		if (!TileObject.CanPlace(x, y, type, style, direction, out var objectData))
+ 			return false;
+@@ -43845,11 +_,13 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, y, type);
+ 		for (int i = x; i < x + num; i++) {
+ 			for (int j = y; j < y + num2; j++) {
+ 				KillTile(i, j);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		int type2 = 3239;
+ 		if (point.Y == 0)
+@@ -43900,6 +_,7 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(x, y, type);
+ 		for (int k = x; k < x + width; k++) {
+ 			for (int l = y; l < y + height; l++) {
+ 				Tile tile = Main.tile[k, l];
+@@ -43907,6 +_,7 @@
+ 					KillTile(k, l);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		int type2 = 3240;
+ 		if (point.Y == 0)
+@@ -44273,7 +_,7 @@
+ 			}
+ 		}
+ 
+-		if (type == 88) {
++		if (TileID.Sets.BasicDresser[type]) {
+ 			if (Chest.CreateChest(x - 1, y - 1) == -1)
+ 				flag2 = false;
+ 			else if (Main.netMode == 1)
+@@ -44455,6 +_,7 @@
+ 
+ 		int frameX = Main.tile[i, j].frameX;
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num3; m < num3 + 2; m++) {
+ 			for (int n = num; n < num + 2; n++) {
+ 				if (Main.tile[m, n] == null)
+@@ -44464,6 +_,7 @@
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		switch (type) {
+ 			case 254:
+@@ -44540,7 +_,10 @@
+ 					flag = false;
+ 			}
+ 
++			/*
+ 			if (!SolidTile(i, superY + 1) || (Main.tile[i, superY + 1].type != 2 && Main.tile[i, superY + 1].type != 109))
++			*/
++			if (!SolidTile(i, superY + 1) || !TileObjectData.GetTileData(type, 0).AnchorValidTiles.Contains(Main.tile[i, superY + 1].type) || TileID.Sets.Conversion.GolfGrass[Main.tile[i, superY + 1].type])
+ 				flag = false;
+ 		}
+ 
+@@ -44597,7 +_,10 @@
+ 					flag = true;
+ 			}
+ 
++			/*
+ 			if (!SolidTile(k, num + 2) || (Main.tile[k, num + 2].type != 2 && Main.tile[k, num + 2].type != 477 && Main.tile[k, num + 2].type != 492 && Main.tile[k, num + 2].type != 109))
++			*/
++			if (!SolidTile(k, num + 2) || !TileObjectData.GetTileData(type, 0).AnchorValidTiles.Contains(Main.tile[k, num + 2].type))
+ 				flag = true;
+ 		}
+ 
+@@ -44880,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + num3; m++) {
+ 			for (int n = num2; n < num2 + 3; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active())
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 454) {
+ 			switch (Main.rand.Next(9)) {
+@@ -45111,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int num8 = num; num8 < num + 3; num8++) {
+ 			for (int num9 = num2; num9 < num2 + 3; num9++) {
+ 				if (Main.tile[num8, num9].type == type && Main.tile[num8, num9].active())
+ 					KillTile(num8, num9);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		switch (type) {
+ 			case 106:
+@@ -45277,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int n = num; n < num + 2; n++) {
+ 			for (int num7 = num2; num7 < num2 + 5; num7++) {
+ 				if (Main.tile[n, num7].type == type && Main.tile[n, num7].active())
+ 					KillTile(n, num7);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		switch (type) {
+ 			case 547:
+@@ -45348,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int n = num; n < num + 3; n++) {
+ 			for (int num7 = num2; num7 < num2 + 5; num7++) {
+ 				if (Main.tile[n, num7].type == type && Main.tile[n, num7].active())
+ 					KillTile(n, num7);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 613)
+ 			Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, 4904 + num3);
+@@ -45413,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int n = num; n < num + 3; n++) {
+ 			for (int num7 = num2; num7 < num2 + 6; num7++) {
+ 				if (Main.tile[n, num7].type == type && Main.tile[n, num7].active())
+ 					KillTile(n, num7);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (type == 548) {
+ 			if (num3 >= 7)
+@@ -45633,7 +_,10 @@
+ 			if (Main.tile[k, num2 + 4] == null)
+ 				Main.tile[k, num2 + 4] = new Tile();
+ 
++			/*
+ 			if (!Main.tile[k, num2 + 4].nactive() || (Main.tile[k, num2 + 4].type != 2 && Main.tile[k, num2 + 4].type != 477 && Main.tile[k, num2 + 4].type != 492 && Main.tile[k, num2 + 4].type != 109 && Main.tile[k, num2 + 4].type != 60 && Main.tile[k, num2 + 4].type != 633))
++			*/
++			if (!Main.tile[k, num2 + 4].nactive() || !TileObjectData.GetTileData(type, 0).AnchorValidTiles.Contains(Main.tile[k, num2 + 4].type))
+ 				flag = true;
+ 
+ 			if (!SolidTile(k, num2 + 4))
+@@ -45644,12 +_,14 @@
+ 			return;
+ 
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + 2; m++) {
+ 			for (int n = num2; n < num2 + 4; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active())
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, 63);
+ 		destroyObject = false;
+@@ -45796,11 +_,13 @@
+ 
+ 		if (flag) {
+ 			destroyObject = true;
++			bool drop = TileLoader.Drop(x, j, num);
+ 			if (tileSafely.type == num)
+ 				KillTile(x, num2);
+ 
+ 			if (tileSafely2.type == num)
+ 				KillTile(x, num2 + 1);
++			using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 			Item.NewItem(GetItemSource_FromTileBreak(x, num2), x * 16, num2 * 16, 16, 32, 4609);
+ 			destroyObject = false;
+@@ -45930,7 +_,7 @@
+ 			}
+ 		}
+ 
+-		if (!Main.tile[num2, num].nactive() || Main.tile[num2, num].halfBrick() || Main.tile[num2, num].slope() != 0 || (Main.tile[num2, num].type != 53 && Main.tile[num2, num].type != 112 && Main.tile[num2, num].type != 116 && Main.tile[num2, num].type != 234)) {
++		if (!Main.tile[num2, num].nactive() || Main.tile[num2, num].halfBrick() || Main.tile[num2, num].slope() != 0 || (Main.tile[num2, num].type != 53 && Main.tile[num2, num].type != 112 && Main.tile[num2, num].type != 116 && Main.tile[num2, num].type != 234 && !TileLoader.CanGrowModCactus(Main.tile[num2, num].type))) {
+ 			KillTile(i, j);
+ 			return true;
+ 		}
+@@ -45941,7 +_,7 @@
+ 				return true;
+ 			}
+ 		}
+-		else if (i == num2 && (!Main.tile[i, j + 1].active() || (Main.tile[i, j + 1].type != 80 && Main.tile[i, j + 1].type != 53 && Main.tile[i, j + 1].type != 112 && Main.tile[i, j + 1].type != 116 && Main.tile[i, j + 1].type != 234))) {
++		else if (i == num2 && (!Main.tile[i, j + 1].active() || (Main.tile[i, j + 1].type != 80 && Main.tile[i, j + 1].type != 53 && Main.tile[i, j + 1].type != 112 && Main.tile[i, j + 1].type != 116 && Main.tile[i, j + 1].type != 234 && !TileLoader.CanGrowModCactus(Main.tile[i, j + 1].type)))) {
+ 			KillTile(i, j);
+ 			return true;
+ 		}
+@@ -46000,12 +_,14 @@
+ 		if (!destroyObject)
+ 			return;
+ 
++		bool drop = TileLoader.Drop(i, j, type); // CheckOrb
+ 		for (int m = num; m < num + 2; m++) {
+ 			for (int n = num2; n < num2 + 2; n++) {
+ 				if (Main.tile[m, n] != null && Main.tile[m, n].type == type)
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		if (Main.netMode != 1 && !generatingWorld) {
+ 			switch (type) {
+@@ -46139,6 +_,9 @@
+ 		if (num2 == 112)
+ 			num2 = 53;
+ 
++		if (TileLoader.CanGrowModPalmTree(num2))
++			num2 = 53;
++
+ 		if (num2 != 53 && num2 != type)
+ 			KillTile(i, j);
+ 
+@@ -46347,6 +_,9 @@
+ 		if (num4 == 492)
+ 			num4 = 2;
+ 
++		if (TileLoader.CanGrowModTree(num4))
++			num4 = 2;
++
+ 		if (num4 != 2 && num4 != type && ((Main.tile[i, j].frameX == 0 && Main.tile[i, j].frameY <= 130) || (Main.tile[i, j].frameX == 22 && Main.tile[i, j].frameY <= 130) || (Main.tile[i, j].frameX == 44 && Main.tile[i, j].frameY <= 130)))
+ 			KillTile(i, j);
+ 
+@@ -46472,7 +_,7 @@
+ 
+ 	public static bool TryConvertingOrKillingTreesAboveIfTheyWouldBecomeInvalid(int i, int j, int newFloorType)
+ 	{
+-		if (newFloorType < 0 || newFloorType >= TileID.Count)
++		if (newFloorType < 0)
+ 			return false;
+ 
+ 		if (!InWorld(i, j, 2))
+@@ -46691,6 +_,25 @@
+ 			Main.tile[x + 1, y].type = (ushort)newType;
+ 	}
+ 
++	/// <summary>
++	/// Converts biome variant tiles and walls to a target biome.<br/>
++	/// Converts a 9x9 square by default, but can be adjusted with the <paramref name="size"/> parameter.
++	/// </summary>
++	/// <remarks>
++	/// For an easily-viewable usage example, refer to the code for projectile AI style 31 (used for the Clentaminator's solutions).
++	/// </remarks>
++	/// <param name="i">The X coordinate of the target tile.</param>
++	/// <param name="j">The Y coordinate of the target tile.</param>
++	/// <param name="conversionType">The biome that you wish to convert to. See <see cref="BiomeConversionID"/>
++	/// Setting this to 0 (Purity) returns affected tiles to their default states (e.g. Ebonstone, Crimstone, and Pearlstone will be converted back into normal Stone Blocks).<br/>
++	/// </param>
++	/// <param name="size">
++	/// When using this method to convert tiles, a square centered on the target tile is converted into those of the target biome.<br/>
++	/// This optional parameter, which defaults to 4, determines the "radius" of that square in tiles, counting outward from the central tile.<br/>
++	/// Set to 0 if you only want to convert a single tile. In other cases, use this parameter wisely.
++	/// </param>
++	/// <param name="tiles">If the conversion should affect tiles</param>
++	/// <param name="walls">If the conversion should affect walls</param>
+ 	public static void Convert(int i, int j, int conversionType, int size, bool tiles = true, bool walls = true)
+ 	{
+ 		if (!tiles && !walls)
+@@ -46715,6 +_,10 @@
+ 		if (!theTile.active() && wall <= 0)
+ 			return;
+ 
++		using var recursionCounter = new ConversionRecursion();
++		walls = walls && wall > 0 && WallLoader.Convert(i2, j2, conversionType);
++		tiles = tiles && theTile.HasTile && TileLoader.Convert(i2, j2, conversionType);
++
+ 		switch (conversionType) {
+ 			case 4:
+ 				if (walls) {
+@@ -47506,6 +_,13 @@
+ 				break;
+ 			}
+ 		}
++
++		if (conversionRecursionDepth == 1) {
++			if (type != theTile.TileType) 
++				TileLoader.OnTileConverted(i2, j2, type, theTile.type, conversionType);
++			if (wall != theTile.WallType) 
++				WallLoader.OnWallConverted(i2, j2, wall, theTile.wall, conversionType);
++		}
+ 	}
+ 
+ 	public static void Convert_ActuallyConvertTorch(int conversionType, int x, int y, ref Tile theTile, int newStyle)
+@@ -47769,7 +_,7 @@
+ 		if ((!Main.remixWorld || !((double)j > Main.worldSurface)) && num3 / 255 > cactusWaterLimit)
+ 			return;
+ 
+-		if (TileID.Sets.Conversion.Sand[tile.type]) {
++		if (TileID.Sets.Conversion.Sand[tile.type] || TileLoader.CanGrowModCactus(tile.type)) {
+ 			if (tile2.active() || Main.tile[i - 1, j - 1].active() || Main.tile[i + 1, j - 1].active())
+ 				return;
+ 
+@@ -47790,7 +_,7 @@
+ 								return;
+ 						}
+ 
+-						if (TileID.Sets.Conversion.Sand[Main.tile[m, n].type]) {
++						if (TileID.Sets.Conversion.Sand[Main.tile[m, n].type] || TileLoader.CanGrowModCactus(Main.tile[m, n].type)) {
+ 							num5++;
+ 							if (num5 > 10)
+ 								break;
+@@ -47974,12 +_,14 @@
+ 		else
+ 			SoundEngine.PlaySound(13, i * 16, j * 16);
+ 
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + 2; m++) {
+ 			for (int n = num2; n < num2 + 2; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active())
+ 					KillTile(m, n);
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop);
+ 
+ 		switch (num4) {
+ 			case 0:
+@@ -48734,6 +_,19 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Attempts to place a chest at the given tile coordinates. The coordinate provided (<paramref name="x"/>, <paramref name="y"/>) will be the bottom left corner of the resulting chest, if the method succeeds. <paramref name="type"/> is the tile type to place, and <paramref name="style"/> is the tile style to place.
++	/// <para/> For vanilla chests, you can count from zero starting from the left in the <c>Tiles_21.png</c> image after <see href="https://github.com/tModLoader/tModLoader/wiki/Intermediate-Prerequisites#vanilla-texture-file-reference">extracting the vanilla textures</see> to find the style you want to place. Another option is to follow the <see href="https://github.com/tModLoader/tModLoader/wiki/Vanilla-Content-IDs#tile-ids">Tile IDs wiki guide</see> to find the style.
++	/// <para/> <paramref name="notNearOtherChests"/> can be set to true to prevent the chest from placing if another chest exists within 25 tiles left or right and 8 tiles up or down. This method returns the chest index (the index within <see cref="Main.chest"/>) of the chest that was successfully placed or -1 if placing the chest failed. Chest placement can fail for many reasons, such as if existing tiles block the space, or if there isn't 2 suitable solid tiles directly below the intended location.
++	/// <para/> See the <see href="https://github.com/tModLoader/tModLoader/wiki/World-Generation#try-until-success">"Try Until Success" section of the World Generation wiki guide</see> for an approach to using this method. See the <see href="https://github.com/tModLoader/tModLoader/wiki/World-Generation#try-until-success">"Placing Items in Chests" section of the World Generation wiki guide</see> for info on placing items in the chest.
++	/// <para/> The <see cref="AddBuriedChest(int, int, int, bool, int, bool, ushort)"/> method places a chest and fills it with the default items for that chest.
++	/// </summary>
++	/// <param name="x"></param>
++	/// <param name="y"></param>
++	/// <param name="type"></param>
++	/// <param name="notNearOtherChests"></param>
++	/// <param name="style"></param>
++	/// <returns></returns>
+ 	public static int PlaceChest(int x, int y, ushort type = 21, bool notNearOtherChests = false, int style = 0)
+ 	{
+ 		int num = -1;
+@@ -48760,9 +_,16 @@
+ 		if (num != -1 && Main.netMode == 1 && type == 467)
+ 			NetMessage.SendData(34, -1, -1, null, 4, x, y, style);
+ 
++		// Mod chest sync?
++		if (num != 1 && Main.netMode == 1 && type >= TileID.Count && TileID.Sets.BasicChest[type])
++			NetMessage.SendData(34, -1, -1, null, 100, x, y, style, 0, type, 0);
++
+ 		return num;
+ 	}
+ 
++	/// <summary>
++	/// Used for network syncing. Modders should use <see cref="PlaceChest(int, int, ushort, bool, int)"/> if attempting to place a chest.
++	/// </summary>
+ 	public static void PlaceChestDirect(int x, int y, ushort type, int style, int id)
+ 	{
+ 		Chest.CreateChest(x, y - 1, id);
+@@ -48873,6 +_,7 @@
+ 
+ 		int itemDrop_Chests = GetItemDrop_Chests(i, j, type);
+ 		destroyObject = true;
++		bool drop = TileLoader.Drop(i, j, type);
+ 		for (int m = num; m < num + 2; m++) {
+ 			for (int n = num2; n < num2 + 3; n++) {
+ 				if (Main.tile[m, n].type == type && Main.tile[m, n].active()) {
+@@ -48881,6 +_,7 @@
+ 				}
+ 			}
+ 		}
++		using var _disableNewItem = new Item.DisableNewItemMethod(!drop); // CheckChest
+ 
+ 		if (itemDrop_Chests > 0)
+ 			Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 32, 32, itemDrop_Chests);
+@@ -50023,14 +_,30 @@
+ 		return false;
+ 	}
+ 
++	/// <summary>
++	/// PlaceTile is the main way to place individual tiles while obeying anchor considerations. Most of the other PlaceX methods in the WorldGen class are called by this method. i and j are the tile coordinates. These coordinates relate to the origin of the tile, not necessarily the top left corner of the tile. Read <see href="https://github.com/tModLoader/tModLoader/wiki/Basic-Tile">the Basic Tile wiki guide</see> to familiarize yourself with the concepts of Anchors and Origins. <paramref name="mute"/> indicates if a sound should be made, this only applies to in-game usage as sounds are all muted during world gen. <paramref name="forced"/> attempts to place the tile even if other tiles are already at the coordinates, but it is unreliable. <paramref name="plr"/> does nothing except affect bathtubs. <paramref name="style"/> refers to the style of the tile type provided. Styles are explained in the Basic Tile guide.
++	/// <para/> PlaceTile returns a bool indicating placement success. Unfortunately, it doesn't work, don't use it. Checking the coordinates after calling PlaceTile is a good way to check if the placement was a success: <c>if(Main.tile[x, y].TileType == TileID.Campfire)</c>
++	/// <para/> PlaceTile doesn't expose everything. For example, attempting to place a tile with a specific style will be ignored by many of the underlying methods. Another issue is that it is impossible to place a tile that has left and right placement orientations facing right. In these situations, you might need to manually place each tile in the multitile or use <see cref="PlaceObject(int, int, int, bool, int, int, int, int)"/> instead. WorldGen.PlaceObject requires more input. For example, placing Coral with PlaceObject means you have to manually specify the style, as the random style (<see cref="TileObjectData.RandomStyleRange"/>) choosing is a feature of PlaceTile.
++	/// <para/> If called in-game, the changed tiles would need to be synced if placement is successful. See <see cref="NetMessage.SendTileSquare(int, int, int, int, int, TileChangeType)"/> for more information and examples.
++	/// </summary>
++	/// <param name="i"></param>
++	/// <param name="j"></param>
++	/// <param name="Type"></param>
++	/// <param name="mute"></param>
++	/// <param name="forced"></param>
++	/// <param name="plr"></param>
++	/// <param name="style"></param>
++	/// <returns></returns>
+ 	public static bool PlaceTile(int i, int j, int Type, bool mute = false, bool forced = false, int plr = -1, int style = 0)
+ 	{
+ 		int num = Type;
+ 		if (isGeneratingOrLoadingWorld && Main.tile[i, j].active() && Main.tile[i, j].type == 488)
+ 			return false;
+ 
++		/*
+ 		if (num >= TileID.Count)
+ 			return false;
++		*/
+ 
+ 		bool result = false;
+ 		if (i >= 0 && j >= 0 && i < Main.maxTilesX && j < Main.maxTilesY) {
+@@ -50048,7 +_,25 @@
+ 					num = 662;
+ 			}
+ 
++			int? unusedForcedRandom = null;
++			bool? unusedOverrideCanPlace = null;
++			TileLoader.OverridePlacementTile(i, j, null, ref num, ref style, ref unusedForcedRandom, ref unusedOverrideCanPlace); // OverridePlacementTile called here to handle non-item/player tile placement overrides.
++
++			/*
+ 			if (forced || Collision.EmptyTile(i, j) || !Main.tileSolid[num] || (num == 23 && tile.type == 0 && tile.active()) || (num == 199 && tile.type == 0 && tile.active()) || (num == 2 && tile.type == 0 && tile.active()) || (num == 109 && tile.type == 0 && tile.active()) || (num == 60 && tile.type == 59 && tile.active()) || (num == 661 && tile.type == 59 && tile.active()) || (num == 662 && tile.type == 59 && tile.active()) || (num == 70 && tile.type == 59 && tile.active()) || (num == 633 && tile.type == 57 && tile.active()) || (Main.tileMoss[num] && (tile.type == 1 || tile.type == 38) && tile.active())) {
++			*/
++			if (forced || Collision.EmptyTile(i, j) || !Main.tileSolid[num] ||
++				TileID.Sets.Grass[num] && num != TileID.GolfGrass && num != TileID.GolfGrassHallowed && tile.TileType == TileID.Dirt && tile.HasTile || TileID.Sets.GrassSpecial[num] && tile.TileType == TileID.Mud && tile.HasTile || TileID.Sets.NeedsGrassFraming[num] && tile.TileType == TileID.Sets.NeedsGrassFramingDirt[num] && tile.HasTile || // tML changes in this if statement
++				(Main.tileMoss[num] && (tile.type == 1 || tile.type == 38) && tile.active())
++			) {
++				if (TileID.Sets.Grass[num] && num != TileID.GolfGrass && num != TileID.GolfGrassHallowed && (tile.TileType != TileID.Dirt || !tile.HasTile))
++					return false;
++				if (TileID.Sets.GrassSpecial[num] && (tile.TileType != TileID.Mud || !tile.HasTile))
++					return false;
++				if (TileID.Sets.NeedsGrassFraming[num] && (tile.TileType != TileID.Sets.NeedsGrassFramingDirt[num] || !tile.HasTile))
++					return false;
++
++				/* These checks replaced with more extensible checks above.
+ 				if (num == 23 && (tile.type != 0 || !tile.active()))
+ 					return false;
+ 
+@@ -50075,6 +_,7 @@
+ 
+ 				if (num == 633 && (tile.type != 57 || !tile.active()))
+ 					return false;
++				*/
+ 
+ 				if (Main.tileMoss[num]) {
+ 					if ((tile.type != 1 && tile.type != 38) || !tile.active())
+@@ -50133,6 +_,9 @@
+ 						if (tileData != null && tileData.WaterPlacement != 0)
+ 							return false;
+ 					}
++					else if (TileID.Sets.TreeSapling[num]) {
++						return false;
++					}
+ 					else if (num == 3 || num == 20 || num == 24 || num == 27 || num == 32 || num == 51 || num == 69 || num == 72 || num == 201 || num == 352 || num == 529 || num == 624 || num == 700 || num == 637 || num == 656 || num == 701 || num == 697) {
+ 						return false;
+ 					}
+@@ -50198,7 +_,7 @@
+ 
+ 							tile.frameX = (short)(num2 * 18);
+ 						}
+-						else if (tile.wall >= 0 && tile.wall < WallID.Count && WallID.Sets.AllowsPlantsToGrow[tile.wall] && Main.tile[i, j + 1].wall >= 0 && Main.tile[i, j + 1].wall < WallID.Count && WallID.Sets.AllowsPlantsToGrow[Main.tile[i, j + 1].wall]) {
++						else if (tile.wall >= 0 && WallID.Sets.AllowsPlantsToGrow[tile.wall] && Main.tile[i, j + 1].wall >= 0 && Main.tile[i, j + 1].wall < WallLoader.WallCount && WallID.Sets.AllowsPlantsToGrow[Main.tile[i, j + 1].wall]) {
+ 							if (genRand.Next(50) == 0 || ((num == 24 || num == 201) && genRand.Next(40) == 0)) {
+ 								tile.active(active: true);
+ 								tile.type = (ushort)num;
+@@ -50396,7 +_,7 @@
+ 						SquareTileFrame(i, j);
+ 					}
+ 				}
+-				else if (num == 4) {
++				else if (TileID.Sets.Torches[num]) {
+ 					if (Main.tile[i - 1, j] == null)
+ 						Main.tile[i - 1, j] = new Tile();
+ 
+@@ -50549,7 +_,7 @@
+ 						case 26:
+ 						case 86:
+ 						case 87:
+-						case 88:
++						case int _ when TileID.Sets.BasicDresser[num]:
+ 						case 89:
+ 						case 114:
+ 						case 186:
+@@ -50571,13 +_,15 @@
+ 							PlaceJunglePlant(i, j, (ushort)num, 0, 0, inheritPaint: true);
+ 							SquareTileFrame(i, j);
+ 							break;
+-						case 20: {
++						case int _ when TileID.Sets.TreeSapling[num]: {
+ 							if (Main.tile[i, j + 1] == null)
+ 								Main.tile[i, j + 1] = new Tile();
+ 
+ 							int type = Main.tile[i, j + 1].type;
++							int dummyType = TileID.Saplings;
++							int dummyStyle = 0;
+-							if (Main.tile[i, j + 1].active() && (type == 2 || type == 109 || type == 147 || type == 60 || type == 23 || type == 199 || type == 661 || type == 662 || type == 53 || type == 234 || type == 116 || type == 112 || type == 633)) {
++							if (Main.tile[i, j + 1].active() && (type == 2 || type == 109 || type == 147 || type == 60 || type == 23 || type == 199 || type == 661 || type == 662 || type == 53 || type == 234 || type == 116 || type == 112 || type == 633 || TileLoader.SaplingGrowthType(type, ref dummyType, ref dummyStyle))) {
+-								Place1x2(i, j, (ushort)num, style);
++								Place1x2(i, j, (ushort)dummyType, dummyStyle);
+ 								SquareTileFrame(i, j);
+ 							}
+ 
+@@ -50780,6 +_,10 @@
+ 										case 314:
+ 											Minecart.PlaceTrack(tile, style);
+ 											break;
++										case int _ when num >= TileID.Count && TileObjectData.GetTileData(num, style) != null:
++											// TODO: Can we pass in direction = Main.player[plr].direction; to support it for modded PlaceTile without breaking anything?
++											PlaceObject(i, j, (ushort)num, mute, style);
++											break;
+ 										default:
+ 											tile.active(active: true);
+ 											tile.type = (ushort)num;
+@@ -50803,7 +_,8 @@
+ 
+ 					SquareTileFrame(i, j);
+ 					result = true;
+-					if (!mute) {
++					//TML: To fix a number of errors post-sound-rework, tile placements are now automagically muted during initial worldgen.
++					if (!mute && !generatingWorld) {
+ 						switch (num) {
+ 							case 127:
+ 								SoundEngine.PlaySound(SoundID.Item30, i * 16, j * 16);
+@@ -50837,7 +_,7 @@
+ 
+ 	private static bool ValidAnchorForMultiDirectionalTile(int x, int y, Tile tileCache, int direction)
+ 	{
+-		if (tileCache != null && tileCache.type >= 0 && !TileID.Sets.Boulders[tileCache.type] && tileCache.type != 10) {
++		if (tileCache != null && tileCache.type >= 0 && !TileID.Sets.Boulders[tileCache.type] && !TileLoader.IsClosedDoor(tileCache.type)) {
+ 			if ((direction != 0 || !SolidTileAllowTopSlope(x, y)) && (direction != 1 || !SolidTileAllowBottomSlope(x, y)) && (direction != 2 || !SolidTileAllowLeftSlope(x, y))) {
+ 				if (direction == 3)
+ 					return SolidTileAllowRightSlope(x, y);
+@@ -50851,6 +_,17 @@
+ 		return false;
+ 	}
+ 
++	/// <summary>
++	/// Checks whether a multi-directional tile (such as <see cref="TileID.ExposedGems"/> or <see cref="TileID.Crystals"/>) at the specified coordinates can be anchored and returns the new direction the tile should face.
++	/// <paramref name="newFrameDirection"/> values are as follows:
++	/// <br/><br/> <paramref name="newFrameDirection"/> values indicate the direction the tile is now pointing, which is the opposite of the direction they are anchored to:
++	/// <br/> <b>0:</b> Up
++	/// <br/> <b>1:</b> Down
++	/// <br/> <b>2:</b> Right
++	/// <br/> <b>3:</b> Left
++	/// <br/><br/> If true is returned, adjust the tile's frame values to match the new direction.
++	/// <br/><br/> Returns false if no valid anchor exists, in which case the tile should be destroyed with <c>WorldGen.KillTile(i, j);</c>
++	/// </summary>
+ 	public static bool CheckAndAdjustMultiDirectionalTile(int i, int j, int type, out int newFrameDirection)
+ 	{
+ 		newFrameDirection = 0;
+@@ -50915,10 +_,15 @@
+ 			return;
+ 
+ 		fail = KillWall_CheckFailure(fail, tile);
++
++		WallLoader.KillWall(i, j, tile.wall, ref fail);
++
+-		KillWall_PlaySounds(i, j, tile);
++		KillWall_PlaySounds(i, j, tile, fail);
+ 		int num = 10;
+ 		if (fail)
+ 			num = 3;
++
++		WallLoader.NumDust(i, j, tile.wall, fail, ref num);
+ 
+ 		for (int k = 0; k < num; k++) {
+ 			KillWall_MakeWallDust(i, j, tile);
+@@ -50933,7 +_,7 @@
+ 		tile.wall = 0;
+ 		tile.ClearWallPaintAndCoating();
+ 		SquareWallFrame(i, j);
+-		if (tile.type >= 0 && tile.type < TileID.Count && TileID.Sets.FramesOnKillWall[tile.type])
++		if (tile.type >= 0 && TileID.Sets.FramesOnKillWall[tile.type])
+ 			TileFrame(i, j);
+ 	}
+ 
+@@ -50948,8 +_,12 @@
+ 		return fail;
+ 	}
+ 
+-	private static void KillWall_PlaySounds(int i, int j, Tile tileCache)
++	//TML: Added 'fail' parameter.
++	private static void KillWall_PlaySounds(int i, int j, Tile tileCache, bool fail = false)
+ 	{
++		if (!WallLoader.KillSound(i, j, tileCache.wall, fail))
++			return;
++
+ 		if (tileCache.wall == 241 || (tileCache.wall >= 88 && tileCache.wall <= 93) || tileCache.wall == 21 || tileCache.wall == 186 || tileCache.wall == 136 || tileCache.wall == 137 || tileCache.wall == 168 || tileCache.wall == 169 || tileCache.wall == 172 || tileCache.wall == 226 || tileCache.wall == 227 || tileCache.wall == 242 || tileCache.wall == 243 || tileCache.wall == 347 || tileCache.wall == 365)
+ 			SoundEngine.PlaySound(13, i * 16, j * 16);
+ 		else if ((tileCache.wall >= 63 && tileCache.wall <= 70) || tileCache.wall == 264 || tileCache.wall == 268 || tileCache.wall == 265)
+@@ -50963,7 +_,7 @@
+ 	private static void KillWall_DropItems(int i, int j, Tile tileCache)
+ 	{
+ 		int num = KillWall_GetItemDrops(tileCache);
+-		if (num > 0)
++		if (WallLoader.Drop(i, j, Main.tile[i, j].wall, ref num) && num > 0)
+ 			Item.NewItem(GetItemSource_FromWallBreak(i, j), i * 16, j * 16, 16, 16, num);
+ 	}
+ 
+@@ -52364,6 +_,12 @@
+ 		if (tileCache.wall == 245)
+ 			num = 195;
+ 
++		if (WallLoader.GetWall(tileCache.wall) is ModWall modWall)
++			num = modWall.DustType;
++
++		if (!WallLoader.CreateDust(i, j, tileCache.wall, ref num))
++			return;
++
+ 		if (tileCache.wall == 348) {
+ 			Main.dust[Dust.NewDust(new Vector2(i * 16, j * 16), 16, 16, num)].velocity *= 0.4f;
+ 		}
+@@ -52445,11 +_,14 @@
+ 			return false;
+ 
+ 		Tile tile = Main.tile[i, j];
+-		Tile tile2 = null;
++		Tile tile2 = default;
+ 		if (tile == null)
+ 			return false;
+ 
+ 		if (!tile.active())
++			return false;
++
++		if (!TileLoader.CanKillTile(i, j, tile.type, ref blockDamaged))
+ 			return false;
+ 
+ 		if (tile.wall == 350)
+@@ -52475,6 +_,8 @@
+ 				case 88:
+ 				case 467:
+ 				case 488:
++				case int _ when TileID.Sets.BasicDresser[type]:
++				case int _ when TileID.Sets.BasicChest[type]:
+ 					if (tile.type != type)
+ 						return false;
+ 					break;
+@@ -52512,12 +_,18 @@
+ 
+ 				break;
+ 			}
++			/*
+ 			case 21:
+ 			case 467:
++			*/
++			case var t when TileID.Sets.BasicChest[t]:
+ 				if (!Chest.CanDestroyChest(i - tile.frameX / 18 % 2, j - tile.frameY / 18))
+ 					return false;
+ 				break;
++			/*
+ 			case 88:
++			*/
++			case var t when TileID.Sets.BasicDresser[t]:
+ 				if (!Chest.CanDestroyChest(i - tile.frameX / 18 % 3, j - tile.frameY / 18))
+ 					return false;
+ 				break;
+@@ -52679,7 +_,7 @@
+ 				return true;
+ 		}
+ 
+-		if (tile.type == 88) {
++		if (TileID.Sets.BasicDresser[tile.type]) {
+ 			int num2 = tile.frameX / 18;
+ 			int y3 = y - tile.frameY / 18;
+ 			num2 %= 3;
+@@ -52699,7 +_,7 @@
+ 
+ 	public static bool ReplaceWall(int x, int y, ushort targetWall)
+ 	{
+-		if (targetWall >= WallID.Count)
++		if (targetWall >= WallLoader.WallCount)
+ 			return false;
+ 
+ 		Tile tile = Main.tile[x, y];
+@@ -52732,7 +_,7 @@
+ 			return false;
+ 
+ 		MoveReplaceTileAnchor(ref x, ref y, targetType, tileSafely);
+-		int num = KillTile_GetTileDustAmount(fail: false, tileSafely);
++		int num = KillTile_GetTileDustAmount(fail: false, tileSafely, x, y);
+ 		for (int i = 0; i < num; i++) {
+ 			KillTile_MakeTileDust(x, y, tileSafely);
+ 		}
+@@ -52746,6 +_,7 @@
+ 
+ 	private static void ReplaceTile_DoActualReplacement(int targetType, int targetStyle, int topLeftX, int topLeftY, Tile t)
+ 	{
++		int replacedTileType = t.TileType;
+ 		if (TileID.Sets.BasicChest[targetType]) {
+ 			if (IsChestRigged(topLeftX, topLeftY) && Main.netMode != 1) {
+ 				Wiring.HitSwitch(topLeftX, topLeftY);
+@@ -52764,6 +_,7 @@
+ 		else {
+ 			ReplaceTile_DoActualReplacement_Single(targetType, targetStyle, topLeftX, topLeftY, t);
+ 		}
++		TileLoader.ReplaceTile(topLeftX, topLeftY, replacedTileType, targetType, targetStyle);
+ 	}
+ 
+ 	private static void ReplaceTile_DoActualReplacement_Single(int targetType, int targetStyle, int topLeftX, int topLeftY, Tile t)
+@@ -52797,6 +_,7 @@
+ 		if (TileID.Sets.TruncatesWalls[targetType] != TileID.Sets.TruncatesWalls[type])
+ 			SquareWallFrame(topLeftX, topLeftY);
+ 
++		TileFrame(topLeftX, topLeftY); // Fix #2835: block to platform swap under chest using old frameX and breaking chest because it sees the platform as a stair.
+ 		SquareTileFrame(topLeftX, topLeftY);
+ 	}
+ 
+@@ -52851,7 +_,7 @@
+ 	public static bool WouldTileReplacementWork(int attemptingToReplaceWith, int x, int y)
+ 	{
+ 		Tile tile = Main.tile[x, y];
+-		if (attemptingToReplaceWith >= TileID.Count)
++		if (attemptingToReplaceWith >= TileLoader.TileCount)
+ 			return false;
+ 
+ 		if (TileID.Sets.Conversion.Grass[attemptingToReplaceWith] || attemptingToReplaceWith == 633)
+@@ -52875,7 +_,7 @@
+ 		bool flag3 = !ReplaceTile_IsValidCampfire(attemptingToReplaceWith) || !ReplaceTile_IsValidCampfire(tile.type);
+ 		bool num = !ReplaceTile_IsValidPlatform(attemptingToReplaceWith) || !ReplaceTile_IsValidPlatform(tile.type);
+ 		bool flag4 = (!ReplaceTile_IsValidSolid(attemptingToReplaceWith) && !ReplaceTile_IsValidPlatform(attemptingToReplaceWith)) || (!ReplaceTile_IsValidSolid(tile.type) && !ReplaceTile_IsValidPlatform(tile.type));
+-		bool flag5 = !ReplaceTile_IsValidChest(attemptingToReplaceWith) || !ReplaceTile_IsValidChest(tile.type) || Chest.IsLocked(tile);
++		bool flag5 = !ReplaceTile_IsValidChest(attemptingToReplaceWith) || !ReplaceTile_IsValidChest(tile.type) || Chest.IsLocked(x, y, tile);
+ 		bool flag6 = !ReplaceTile_IsValidDresser(attemptingToReplaceWith) || !ReplaceTile_IsValidDresser(tile.type);
+ 		return !(num && flag2 && flag3 && flag && flag4 && flag5 && flag6);
+ 	}
+@@ -53098,14 +_,27 @@
+ 					else if (i % 3 == 1) {
+ 						treeFrame += 3;
+ 					}
++					// Extra patch context.
+ 					else if (i % 3 == 2) {
+ 						treeFrame += 6;
+ 					}
+ 
+ 					return true;
+ 				}
++				default:
++					var tree = PlantLoader.Get<ModTree>(TileID.Trees, tile.type);
++					if (tree != null) {
++						tree.SetTreeFoliageSettings(i, j, tile, xoffset, ref treeFrame, floorY, ref topTextureFrameWidth, ref topTextureFrameHeight);
++						tree.SetTreeFoliageSettings(tile, ref xoffset, ref treeFrame, ref floorY, ref topTextureFrameWidth, ref topTextureFrameHeight);
++						treeStyle = tile.type + ModTree.VanillaTopTextureCount;
++						return true;
++					}
++
++					break;
+ 			}
+ 		}
++
++		// Extra patch context.
+ 
+ 		return false;
+ 	}
+@@ -53156,6 +_,10 @@
+ 
+ 	public static TreeTypes GetTreeType(int tileType)
+ 	{
++		TreeTypes modType = PlantLoader.GetModTreeType(tileType);
++		if (modType != TreeTypes.None)
++			return modType;
++
+ 		switch (tileType) {
+ 			case 2:
+ 			case 477:
+@@ -53241,6 +_,10 @@
+ 			type = 75;
+ 		}
+ 
++		bool createLeaves = true;
++
++		if (TileLoader.GlobalShakeTree(bottomX, bottomY, treeTypeAndTreeBottom)) { } else
++		if (!PlantLoader.ShakeTree(bottomX, bottomY, Main.tile[bottomX, num].type, ref createLeaves)) { } else
+ 		if (Main.tenthAnniversaryWorld && Main.notTheBeesWorld && !Main.drunkWorld && genRand.Next(50) == 0) {
+ 			int stack = Main.rand.Next(12, 21);
+ 			Item.NewItem(GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, 1130, stack);
+@@ -53478,11 +_,20 @@
+ 			Item.NewItem(type: (genRand.Next(2) != 0) ? 5278 : 5277, source: GetItemSource_FromTreeShake(bottomX, bottomY), X: bottomX * 16, Y: bottomY * 16, Width: 16, Height: 16);
+ 		}
+ 
++		NPCLoader.blockLoot.Clear(); // Clear PreShakeTree values
++
++		if (!createLeaves)
++			return;
++
+ 		int treeHeight = 0;
+ 		int treeFrame = 0;
+ 		int passStyle = 0;
+ 		GetTreeLeaf(bottomX, Main.tile[bottomX, bottomY], Main.tile[bottomX, num], ref treeHeight, out treeFrame, out passStyle);
++
++		/*
+ 		if (passStyle != -1) {
++		*/
++		if (passStyle > 0) {
+ 			if (Main.netMode == 2)
+ 				NetMessage.SendData(112, -1, -1, null, 1, bottomX, bottomY, 1f, passStyle, 1);
+ 
+@@ -53504,6 +_,7 @@
+ 		}
+ 	}
+ 
++	/// <summary> If given a tree tile coordinate, will output the coordinates of the tree tile at the bottom of the tree. </summary>
+ 	public static void GetTreeBottom(int i, int j, out int x, out int y)
+ 	{
+ 		x = i;
+@@ -53565,6 +_,17 @@
+ 		fossilBreak = false;
+ 	}
+ 
++	/// <summary>
++	/// Attempts to destroy the tile at the provided tile coordinates.<para/>
++	/// Callers can use <paramref name="fail"/>, <paramref name="effectOnly"/>, and <paramref name="noItem"/> to dictate if the intention is to not actually kill the tile, only spawn kill tile effects, and not drop items respectively. For example, worms typically use <c>fail: true, effectOnly: true</c> to spawn dust indicating the worm burrowing through the ground. <para/>
++	/// <see cref="ModTile.KillTile(int, int, ref bool, ref bool, ref bool)"/> and <see cref="GlobalTile.KillTile(int, int, int, ref bool, ref bool, ref bool)"/> will be called to modify those values.<para/>
++	/// Note that this method will destroy a single tile and then call the tile framing code. The <paramref name="noItem"/> parameter is only relevant for 1x1 tiles, not multi-tiles. The tile framing code is what triggers multi-tiles to destroy all of their remaining tiles and drop their placement item. <see cref="GlobalTile.Drop(int, int, int)"/> must be used by the caller if the intention is to prevent item drops from a multi-tile.<para/>
++	/// </summary>
++	/// <param name="i"></param>
++	/// <param name="j"></param>
++	/// <param name="fail">Prevents the tile from being destroyed, but still plays a hit sound</param>
++	/// <param name="effectOnly">Prevents the tile from being destroyed but still spawns hit dust and prevents the hit sound.</param>
++	/// <param name="noItem">Prevents the item from dropping. Only relevant for 1x1 tiles.</param>
+ 	public static void KillTile(int i, int j, bool fail = false, bool effectOnly = false, bool noItem = false)
+ 	{
+ 		if (i < 0 || j < 0 || i >= Main.maxTilesX || j >= Main.maxTilesY)
+@@ -53583,11 +_,15 @@
+ 			Main.tile[i, j - 1] = new Tile();
+ 
+ 		int num = CheckTileBreakability(i, j);
++		// Extra patch context.
+ 		if (num == 1)
+ 			fail = true;
+ 
+ 		if (num == 2)
+ 			return;
++
++		// Placed before gen check on purpose.
++		TileLoader.KillTile(i, j, tile.type, ref fail, ref effectOnly, ref noItem);
+ 
+ 		if (isGeneratingOrLoadingWorld)
+ 			noItem = true;
+@@ -53725,7 +_,7 @@
+ 		if ((tile.type == 470 && (CheckTileBreakability2_ShouldTileSurvive(i, j) || fail)) || (tile.type == 475 && (CheckTileBreakability2_ShouldTileSurvive(i, j) || fail)))
+ 			return;
+ 
+-		int num12 = KillTile_GetTileDustAmount(fail, tile);
++		int num12 = KillTile_GetTileDustAmount(fail, tile, i, j);
+ 		for (int k = 0; k < num12; k++) {
+ 			KillTile_MakeTileDust(i, j, tile);
+ 		}
+@@ -53738,15 +_,26 @@
+ 			if (Main.netMode != 1 && TileID.Sets.IsShakeable[tile.type])
+ 				ShakeTree(i, j);
+ 
++			/*
+ 			if (tile.type == 2 || tile.type == 23 || tile.type == 109 || tile.type == 199 || tile.type == 477 || tile.type == 492)
++			*/
++			if (TileID.Sets.Grass[tile.type])
+ 				tile.type = 0;
+ 
++			/*
+ 			if (tile.type == 633)
+ 				tile.type = 57;
++			*/
++			if (TileID.Sets.NeedsGrassFraming[tile.type])
++				tile.type = (ushort)TileID.Sets.NeedsGrassFramingDirt[tile.type];
+ 
++			/*
+ 			if (tile.type == 60 || tile.type == 661 || tile.type == 662 || tile.type == 70)
++			*/
++			if (TileID.Sets.GrassSpecial[tile.type])
+ 				tile.type = 59;
+ 
++
+ 			if (Main.tileMoss[tile.type])
+ 				tile.type = 1;
+ 
+@@ -53936,11 +_,24 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Gets the player closest to the provided tile coordinates. Usually used to determine which player mined a tile.
++	/// <br/><br/> Technically this could be incorrect if multiple players are close, but since tile operations do not track which player triggered them, this is a reasonable approach.
++	/// </summary>
+-	private static Player GetPlayerForTile(int x, int y) => Main.player[Player.FindClosest(new Vector2(x, y) * 16f, 16, 16)];
++	public static Player GetPlayerForTile(int x, int y) => Main.player[Player.FindClosest(new Vector2(x, y) * 16f, 16, 16)];
+ 
+-	public static void KillTile_DropItems(int x, int y, Tile tileCache, bool includeLargeObjectDrops = false)
++	// made internal, added includeAllModdedLargeObjectDrops param
++ 	internal static void KillTile_DropItems(int x, int y, Tile tileCache, bool includeLargeObjectDrops = false, bool includeAllModdedLargeObjectDrops = false) 	
+ 	{
++		if (!TileLoader.Drop(x, y, Main.tile[x, y].type, includeLargeObjectDrops))
++			return;
++
+ 		KillTile_GetItemDrops(x, y, tileCache, out var dropItem, out var dropItemStack, out var secondaryItem, out var secondaryItemStack, out var noPrefix, includeLargeObjectDrops);
++
++		var itemDrops = TileLoader.GetItemDrops(x, y, tileCache, includeLargeObjectDrops, includeAllModdedLargeObjectDrops);
++		TileLoader.DropItemDrops(x, y, itemDrops);
++
++		// TODO: support centering spawn location for multi-tiles? Vanilla code is inconsistent in doing this.
+ 		if (!Main.getGoodWorld || tileCache.active()) {
+ 			if (dropItem > 0)
+ 				Item.NewItem(GetItemSource_FromTileBreak(x, y), x * 16, y * 16, 16, 16, dropItem, dropItemStack, noBroadcast: false, noPrefix ? (-4) : (-1));
+@@ -53950,7 +_,8 @@
+ 		}
+ 	}
+ 
++	// tML: Made internal because despite appearing pure, this method does have side effects. ItemDrops can't be safely queried unless more work is done.
+-	public static void KillTile_GetItemDrops(int x, int y, Tile tileCache, out int dropItem, out int dropItemStack, out int secondaryItem, out int secondaryItemStack, out bool noPrefix, bool includeLargeObjectDrops = false)
++	internal static void KillTile_GetItemDrops(int x, int y, Tile tileCache, out int dropItem, out int dropItemStack, out int secondaryItem, out int secondaryItemStack, out bool noPrefix, bool includeLargeObjectDrops = false)
+ 	{
+ 		dropItem = 0;
+ 		dropItemStack = 1;
+@@ -55159,13 +_,17 @@
+ 						case 234:
+ 							dropItem = 911;
+ 							break;
++						// Extra extra patch context.
+ 						case 116:
+ 							dropItem = 621;
+ 							break;
++						// Extra patch context.
+ 						case 112:
+ 							dropItem = 619;
+ 							break;
+ 					}
++
++					TileLoader.DropPalmTreeWood(Main.tile[x, j].type, ref dropItem);
+ 				}
+ 
+ 				if (SpecialSeedFeatures.ShouldDropExtraWood)
+@@ -55971,13 +_,16 @@
+ 		return false;
+ 	}
+ 
+-	private static bool KillTile_ShouldDropSeeds(int x, int y)
++	public static bool KillTile_ShouldDropSeeds(int x, int y)
+ 	{
+ 		if (Main.rand.Next(2) == 0) {
++			/*
+ 			if (!GetPlayerForTile(x, y).HasItem(281))
+ 				return GetPlayerForTile(x, y).HasItem(986);
+ 
+ 			return true;
++			*/
++			return GetPlayerForTile(x, y).HasItem(ItemID.Sets.DropSeedsIfInInventory);
+ 		}
+ 
+ 		return false;
+@@ -55988,7 +_,7 @@
+ 		if (tileCache.frameX >= 22 && tileCache.frameY >= 198) {
+ 			if (Main.netMode != 1) {
+ 				if (genRand.Next(2) == 0) {
+-					if (TreeTypeDropsAcorns(GetTreeType(i, j))) {
++					if (TreeTypeDropsAcorns(GetTreeType(i, j)) || TileLoader.CanDropAcorn(tileCache.type)) {
+ 						dropItem = 9;
+ 						secondaryItem = 27;
+ 					}
+@@ -56037,6 +_,8 @@
+ 				dropItem = 2503;
+ 				break;
+ 		}
++		
++		TileLoader.DropTreeWood(Main.tile[bottomX, bottomY].type, ref dropItem); // TODO: Likely wrong.
+ 
+ 		int num = Player.FindClosest(new Vector2(bottomX * 16, bottomY * 16), 16, 16);
+ 		int axe = Main.player[num].inventory[Main.player[num].selectedItem].axe;
+@@ -56066,6 +_,7 @@
+ 				num3 = 1000;
+ 
+ 			num = 200;
++			// Patch note: this is 'grassHopperChance'
+ 			num2 = 50;
+ 			if (Main.player[num6].flowerBoots && tileCache.frameX >= 108) {
+ 				num *= 10000;
+@@ -56110,9 +_,11 @@
+ 				num = 6;
+ 
+ 			if (tileCache.frameX <= 322)
++				// Patch note: this is 'wormChance'
+ 				num = 6;
+ 		}
+ 		else if (tileCache.type == 233) {
++			// Patch note: this is 'jungleGrubChance'
+ 			num4 = 10;
+ 		}
+ 
+@@ -56120,6 +_,8 @@
+ 		if (Main.player[num6].ZoneGraveyard)
+ 			num7 = 606;
+ 
++		TileLoader.DropCritterChance(i, j, tileCache.type, ref num, ref num2, ref num4, ref num3, ref num5);
++
+ 		if (num > 0 && NPC.CountNPCS(num7) < 5 && genRand.Next(num) == 0) {
+ 			int type = num7;
+ 			if (num7 == 357 && Player.GetClosestRollLuck(i, j, NPC.goldCritterChance) == 0f)
+@@ -56185,6 +_,10 @@
+ 			return;
+ 
+ 		int type = tileCache.type;
++
++		if (!TileLoader.KillSound(i, j, type, fail))
++			return;
++
+ 		if (type == 127 || type == 623) {
+ 			SoundEngine.PlaySound(SoundID.Item27, i * 16, j * 16);
+ 		}
+@@ -56319,7 +_,16 @@
+ 		return value;
+ 	}
+ 
++	public static int KillTile_GetTileDustAmount(bool fail, Tile tileCache, int x, int y)
++	{
++		int result = KillTile_GetTileDustAmount_Vanilla(fail, tileCache);
++
++		TileLoader.NumDust(x, y, tileCache.type, fail, ref result);
++
++		return result;
++	}
++
+-	public static int KillTile_GetTileDustAmount(bool fail, Tile tileCache)
++	private static int KillTile_GetTileDustAmount_Vanilla(bool fail, Tile tileCache)
+ 	{
+ 		switch (tileCache.type) {
+ 			default:
+@@ -57709,8 +_,11 @@
+ 					if (Main.tile[num15, k].active() && Main.tile[num15, k].type == 662)
+ 						num = 121;
+ 
++					// Extra patch context.
+ 					if (Main.tile[num15, k].active() && Main.tile[num15, k].type == 147)
+ 						num = 122;
++
++					TileLoader.TreeDust(Main.tile[num15, k], ref num);
+ 				}
+ 			}
+ 		}
+@@ -57729,8 +_,11 @@
+ 					if (Main.tile[i, l].active() && Main.tile[i, l].type == 116)
+ 						num = 79;
+ 
++					// Extra patch context.
+ 					if (Main.tile[i, l].active() && Main.tile[i, l].type == 112)
+ 						num = 77;
++
++					TileLoader.PalmTreeDust(Main.tile[i, l], ref num);
+ 				}
+ 			}
+ 		}
+@@ -58419,7 +_,10 @@
+ 				break;
+ 		}
+ 
+-		if (num >= 0) {
++		if (TileLoader.GetTile(tileCache.type) is ModTile modTile)
++			num = modTile.DustType;
++
++		if (TileLoader.CreateDust(i, j, tileCache.type, ref num) && num >= 0) {
+ 			if (tileCache.type == 627 || tileCache.type == 628 || (tileCache.type == 184 && tileCache.frameX / 22 == 10)) {
+ 				int num19 = Dust.NewDust(new Vector2(i * 16, j * 16), 16, 16, num, 0f, 0f, 0, new Color(Main.DiscoR, Main.DiscoG, Main.DiscoB));
+ 				Main.dust[num19].noGravity = true;
+@@ -58508,7 +_,10 @@
+ 	public static bool IsOpenDoorAnchorFrame(int x, int y)
+ 	{
+ 		Tile tile = Main.tile[x, y];
++		/*
+ 		if (!tile.active() || tile.type != 11)
++		*/
++		if (!tile.active() || (tile.type != 11 && TileID.Sets.CloseDoorID[tile.type] == -1))
+ 			return false;
+ 
+ 		int num = tile.frameX % 72;
+@@ -58525,6 +_,10 @@
+ 		if (t.type == 10 && t.frameY >= 594 && t.frameY <= 646)
+ 			return t.frameX < 54;
+ 
++		// something might be meant to go here but it's not this - Chicken Bones (I don't know what a "locked door" even is)
++		//if (TileLoader.OpenDoorID(t) < 0)
++		//	return true;
++
+ 		return false;
+ 	}
+ 
+@@ -58748,6 +_,9 @@
+ 	public static IEntitySource GetItemSource_FromWallBreak(int x, int y) => new EntitySource_TileBreak(x, y);
+ 	public static IEntitySource GetItemSource_FromTreeShake(int x, int y) => new EntitySource_ShakeTree(x, y);
+ 
++	/// <summary>
++	/// Returns true if any player is "located on screen" of the tile coordinates provided. Technically it checks a little farther than the normal max gameplay dimensions. Used for things like spawning tree leaves when trees grow near players or preventing the cultists from spawning when players are nearby. 
++	/// </summary>
+ 	public static bool PlayerLOS(int x, int y)
+ 	{
+ 		Rectangle rectangle = new Rectangle(x * 16, y * 16, 16, 16);
+@@ -58762,6 +_,11 @@
+ 		return false;
+ 	}
+ 
++	/// <summary>
++	/// Called when an evil biome or hallow tile attempts to spread onto a tile but Chlorophyte (ore or bricks) is found nearby. If the tile targeted by the spreading biome happened to already be converted, this code will purify it back to its regular variant.<br/>
++	/// This code differs from regular purity conversion such as clentaminator's green solution, as it turns corrupt, crimson and hallowed grass into jungle grass instead of regular grass.<br/>
++	/// For more info, see <see href="https://terraria.wiki.gg/wiki/Biome_spread#Notes">Biome Spread wiki page</see>.
++	/// </summary>
+ 	public static void ChlorophyteDefense(int x, int y)
+ 	{
+ 		if (Main.remixWorld)
+@@ -58812,7 +_,10 @@
+ 		return true;
+ 	}
+ 
++	/// <summary>
++	/// Returns true if there are 3 or more Chlorophyte or ChlorophyteBrick tiles within a 11x11 area around the provided coordinate. Sometimes returns true if there are less than 3 but more than 0 of them. Used to implement Chlorophyte tiles  restricting the spread of the evil biomes nearby (<see href="https://terraria.wiki.gg/wiki/Biome_spread#Notes">Biome Spread wiki page</see>).
++	/// </summary>
+-	private static bool nearbyChlorophyte(int i, int j)
++	public static bool nearbyChlorophyte(int i, int j)
+ 	{
+ 		double num = 0.0;
+ 		int num2 = 5;
+@@ -58885,7 +_,7 @@
+ 			return;
+ 
+ 		int type = Main.tile[i, j].type;
+-		if (type > 0 && type < TileID.Count && TileID.Sets.CanGrowCrystalShards[type] && ((double)j > Main.rockLayer || Main.remixWorld) && genRand.Next(5) == 0) {
++		if (type > 0 && TileID.Sets.CanGrowCrystalShards[type] && ((double)j > Main.rockLayer || Main.remixWorld) && genRand.Next(5) == 0) {
+ 			int num = genRand.Next(4);
+ 			int num2 = 0;
+ 			int num3 = 0;
+@@ -59034,6 +_,8 @@
+ 		}
+ 
+ 		if (type >= 0 && TileID.Sets.SpreadsCrimson[type]) {
++			SpreadInfectionToNearbyTile(i, j, BiomeConversionID.Crimson);
++			/*
+ 			bool flag3 = true;
+ 			while (flag3) {
+ 				flag3 = false;
+@@ -59099,11 +_,14 @@
+ 					}
+ 				}
+ 			}
++			*/
+ 		}
+ 
+ 		if (type < 0 || !TileID.Sets.SpreadsHallow[type])
+ 			return;
+ 
++		SpreadInfectionToNearbyTile(i, j, BiomeConversionID.Hallow);
++		/*
+ 		bool flag4 = true;
+ 		while (flag4) {
+ 			flag4 = false;
+@@ -59155,8 +_,13 @@
+ 				Convert(num15, num16, 2, tiles: true, walls: false);
+ 			}
+ 		}
++		*/
+ 	}
+ 
++	/// <summary>
++	/// Returns true if the tile exists, isn't actuated, is <see cref="Main.tileSolid"/>, isn't <see cref="Main.tileSolidTop"/>, isn't <see cref="Tile.IsHalfBlock"/>, and isn't sloped (<see cref="Tile.Slope"/> is <see cref="SlopeType.Solid"/>).
++	/// <para/> Essentially, this is checking for a solid tile that physically occupies the entire tile space and can be collided with. 
++	/// </summary>
+ 	public static bool SolidTile(Tile testTile)
+ 	{
+ 		try {
+@@ -59285,6 +_,10 @@
+ 
+ 	public static bool SolidTile(Point p) => SolidTile(p.X, p.Y);
+ 
++	/// <summary>
++	/// Checks if the tile at the given tile coordinates: <see cref="Tile.HasTile"/>, is <see cref="Main.tileSolid"/>, isn't <see cref="Main.tileSolidTop"/>, isn't sloped/halfblock/hammered (<see cref="Tile.Slope"/> and <see cref="Tile.IsHalfBlock"/>), and isn't actuated (<see cref="Tile.IsActuated"/>).
++	/// <br/><br/> If <paramref name="noDoors"/> is true, also checks that the tile isn't a closed door tile.
++	/// </summary>
+ 	public static bool SolidTile(int i, int j, bool noDoors = false)
+ 	{
+ 		try {
+@@ -59292,7 +_,7 @@
+ 				return true;
+ 
+ 			if (Main.tile[i, j].active() && Main.tileSolid[Main.tile[i, j].type] && !Main.tileSolidTop[Main.tile[i, j].type] && !Main.tile[i, j].halfBrick() && Main.tile[i, j].slope() == 0 && !Main.tile[i, j].inActive()) {
+-				if (noDoors && Main.tile[i, j].type == 10)
++				if (noDoors && TileLoader.IsClosedDoor(Main.tile[i, j]))
+ 					return false;
+ 
+ 				return true;
+@@ -59304,6 +_,10 @@
+ 		return false;
+ 	}
+ 
++	/// <summary>
++	/// Returns true if the tile exists, isn't actuated, is <see cref="Main.tileSolid"/>, isn't <see cref="Tile.IsHalfBlock"/>, and isn't sloped (<see cref="Tile.Slope"/> is <see cref="Terraria.ID.SlopeType.Solid"/>).
++	/// <para/> Essentially, this is checking for a tile that can be stood on, since not <see cref="Main.tileSolidTop"/> isn't checked. Use <see cref="SolidTile3(Tile)"/> instead to omit tiles like <see cref="TileID.Tables"/> and <see cref="TileID.Platforms"/>.
++	/// </summary>
+ 	public static bool SolidTile2(Tile testTile)
+ 	{
+ 		try {
+@@ -59332,6 +_,10 @@
+ 		return true;
+ 	}
+ 
++	/// <summary>
++	/// Returns true if there is a solid tile at the provided tile coordinates suitable for a tile to be anchored above.
++	/// <br/><br/> Specifically, this checks that the tile is active, unactuated, is <see cref="Main.tileSolid"/> or <see cref="Main.tileSolidTop"/>, isn't a half block, and it has a solid top side (top isn't sloped).
++	/// </summary>
+ 	public static bool SolidTileAllowBottomSlope(int i, int j)
+ 	{
+ 		try {
+@@ -59561,8 +_,10 @@
+ 		return false;
+ 	}
+ 
++	/// <inheritdoc cref="SolidTile3(Tile)"/>
+ 	public static bool SolidTile3(Point p) => SolidTile3(p.X, p.Y);
+ 
++	/// <inheritdoc cref="SolidTile3(Tile)"/>
+ 	public static bool SolidTile3(int i, int j)
+ 	{
+ 		if (!InWorld(i, j, 1))
+@@ -59571,6 +_,10 @@
+ 		return SolidTile3(Main.tile[i, j]);
+ 	}
+ 
++	/// <summary>
++	/// Returns true if the tile exists, isn't actuated, is <see cref="Main.tileSolid"/>, and isn't <see cref="Main.tileSolidTop"/>.
++	/// <para/> Essentially, this is checking for a solid tile that physically occupies the tile space and can be collided with, but might be hammered in some way.
++	/// </summary>
+ 	public static bool SolidTile3(Tile t)
+ 	{
+ 		if (t == null)
+@@ -60455,10 +_,21 @@
+ 
+ 	public static void UpdateWorld()
+ 	{
++		// Extra patch context.
+ 		if (isGeneratingOrLoadingWorld)
+ 			return;
+ 
+ 		hardModeWorldUpdates = Main.hardMode || (Main.remixWorld && Main.getGoodWorld && !Main.tenthAnniversaryWorld);
++		SystemLoader.PreUpdateWorld();
++
++		UpdateWorld_Inner();
++
++		SystemLoader.PostUpdateWorld();
++	}
++
++	//TML: A split, obviously.
++	private static void UpdateWorld_Inner()
++	{
+ 		AllowedToSpreadInfections = true;
+ 		CreativePowers.StopBiomeSpreadPower power = CreativePowerManager.Instance.GetPower<CreativePowers.StopBiomeSpreadPower>();
+ 		if (power != null && power.GetIsUnlocked())
+@@ -60489,7 +_,7 @@
+ 		}
+ 
+ 		SpawnStormLightning();
+-		int worldUpdateRate = GetWorldUpdateRate();
++		double worldUpdateRate = GetWorldUpdateRate();
+ 		if (worldUpdateRate == 0)
+ 			return;
+ 
+@@ -60500,7 +_,7 @@
+ 		if (homelessSpawnTimeout > 0)
+ 			homelessSpawnTimeout--;
+ 
+-		npcSpawnPeriod = 20 * worldUpdateRate;
++		npcSpawnPeriod = (int)(20 * worldUpdateRate); // TML: Cast to int
+ 		UpdatePrioritizedTownNPC();
+ 		CheckForHousesNearAPlayer();
+ 		if (Main.isThereAWorldSurface) {
+@@ -60578,6 +_,9 @@
+ 
+ 		for (int i = 0; i < Main.maxNPCs; i++) {
+ 			if (Main.npc[i].active && Main.npc[i].homeless && Main.npc[i].townNPC && Main.npc[i].lookForHomeTimeout == 0 && Main.npc[i].type != 368 && Main.npc[i].type != 160) {
++				if (Main.npc[i].ModNPC?.TownNPCStayingHomeless is true)
++					continue;
++
+ 				prioritizedTownNPCType = Main.npc[i].type;
+ 				break;
+ 			}
+@@ -60647,7 +_,10 @@
+ 					float value = Main.windSpeedCurrent * 16f;
+ 					value = Utils.Clamp(value, -16f, 16f);
+ 					float speedY = 8f;
++					/*
+ 					EntitySource_ByProjectileSourceId spawnSource = new EntitySource_ByProjectileSourceId(19);
++					*/
++					var spawnSource = new EntitySource_Misc(nameof(ProjectileSourceID.BoulderRain));
+ 					if (Main.rand.Next(50) == 0)
+ 						Projectile.NewProjectile(spawnSource, position.X, position.Y, value, speedY, 1013, 70, 10f, Main.myPlayer, 0f, num7, 0f, NewProjectileModifiers.RainHazard);
+ 					else
+@@ -60670,7 +_,10 @@
+ 				int num10 = -1;
+ 				if (!Collision.SolidCollision(position2, 32, 32)) {
+ 					Vector2 spinninpoint = new Vector2(Utils.Clamp(Main.windSpeedCurrent * 16f, -16f, 16f), 8f);
++					/*
+ 					EntitySource_ByProjectileSourceId spawnSource2 = new EntitySource_ByProjectileSourceId(20);
++					*/
++					var spawnSource2 = new EntitySource_Misc(nameof(ProjectileSourceID.MeteorRain));
+ 					spinninpoint = spinninpoint.RotatedByRandom(0.13089969754219055);
+ 					Projectile.NewProjectile(spawnSource2, position2.X, position2.Y, spinninpoint.X, spinninpoint.Y, 1049, 70, 10f, Main.myPlayer, 0f, num10, 0f, NewProjectileModifiers.RainHazard);
+ 				}
+@@ -60704,7 +_,10 @@
+ 					num17 = (float)num11 / num17;
+ 					num15 *= num17;
+ 					num16 *= num17;
++					/*
+ 					EntitySource_ByProjectileSourceId spawnSource3 = new EntitySource_ByProjectileSourceId(21);
++					*/
++					var spawnSource3 = new EntitySource_Misc(nameof(ProjectileSourceID.MeteorShower));
+ 					int damage = 50;
+ 					if (Main.masterMode)
+ 						damage = 35;
+@@ -60749,7 +_,10 @@
+ 						num22 = num21 * 100 * 100;
+ 					}
+ 
++					//TML: Added context below
++					const string Context = "CoinRain";
++
+-					int num23 = Item.NewItem(GetItemSource_FromCoinRain(num18, num19), num18, num19, 16, 16, type, num21);
++					int num23 = Item.NewItem(new EntitySource_CoinRain(num18, num19, Context), num18, num19, 16, 16, type, num21);
+ 					Main.coinRain -= num22;
+ 					if (num23 > 390)
+ 						Main.coinRain = 0;
+@@ -60763,7 +_,10 @@
+ 		if (Main.dayTime && !Main.remixWorld)
+ 			return;
+ 
++		/*
+ 		for (int i = 0; i < Main.dayRate; i++) {
++		*/
++		for (int i = 0; i < Main.worldEventUpdates; i++) {
+ 			double num24 = (double)Main.maxTilesX / 4200.0;
+ 			num24 *= (double)Star.starfallBoost;
+ 			if ((double)Main.rand.Next(8000) < 10.0 * num24) {
+@@ -60790,7 +_,13 @@
+ 					num33 = (float)num25 / num33;
+ 					num31 *= num33;
+ 					num32 *= num33;
++
++					/*
+ 					Projectile.NewProjectile(new EntitySource_ByProjectileSourceId(11), position5.X, position5.Y, num31, num32, 720, 0, 0f, Main.myPlayer, 0f, num28);
++					*/
++					var source = new EntitySource_Misc(nameof(ProjectileSourceID.FallingStar));
++
++					Projectile.NewProjectile(source, position5.X, position5.Y, num31, num32, 720, 0, 0f, Main.myPlayer, 0f, num28);
+ 				}
+ 			}
+ 		}
+@@ -60929,13 +_,17 @@
+ 		if (!LightningGenerator.StormLightning.CanHitTarget((uint)num, vector))
+ 			return false;
+ 
++		/*
+ 		Projectile.NewProjectile(new EntitySource_ByProjectileSourceId(22), vector, Vector2.Zero, 1091, 500, 0f, Main.myPlayer, -1f, 0f, num);
++		*/
++		Projectile.NewProjectile(new EntitySource_Misc(nameof(ProjectileSourceID.StormLightning)), vector, Vector2.Zero, 1091, 500, 0f, Main.myPlayer, -1f, 0f, num);
+ 		return true;
+ 	}
+ 
++	//TML: Changed return value from 'int' to 'double'.
+-	public static int GetWorldUpdateRate()
++	public static double GetWorldUpdateRate()
+ 	{
+-		int result = Math.Min(Main.desiredWorldTilesUpdateRate, 24);
++		double result = Math.Min(Main.desiredWorldTilesUpdateRate, 24);
+ 		if (CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().Enabled)
+ 			result = 0;
+ 
+@@ -60944,6 +_,9 @@
+ 
+ 	private static void UpdateWorld_OvergroundTile(int i, int j, int wallDist)
+ 	{
++		TileLoader.RandomUpdate(i, j, Main.tile[i, j].type, underground: false);
++		WallLoader.RandomUpdate(i, j, Main.tile[i, j].wall, underground: false);
++
+ 		int num = i - 1;
+ 		int num2 = i + 2;
+ 		int num3 = j - 1;
+@@ -61532,6 +_,10 @@
+ 			DontStarveTryWateringTile(i, j);
+ 	}
+ 
++	/// <summary>
++	/// Attempts to grow a tree from a sapling at the specified coordinates. Returns true if the tree was successfully grown, false otherwise.
++	/// <para/> <paramref name="treeHeightAddon"/> adds additional height to the resulting tree, such as if grown by <see cref="ItemID.SuperFertilizer"/>. <paramref name="ignoreWalls"/> when true ignores wall restrictions that usually apply to natural tree growth. <paramref name="underground"/> indicates if the location should be considered underground or not.
++	/// </summary>
+ 	public static bool AttemptToGrowTreeFromSapling(int x, int y, bool underground, int treeHeightAddon = 0, bool ignoreWalls = false)
+ 	{
+ 		if (Main.netMode == 1)
+@@ -61621,7 +_,7 @@
+ 					TreeGrowFXCheck(x, y);
+ 				return flag;
+ 			default:
+-				return false;
++				return TileLoader.GrowModSapling(x, y, tile.type, underground, treeHeightAddon, ignoreWalls);
+ 		}
+ 	}
+ 
+@@ -61662,6 +_,7 @@
+ 		return DelegateMethods.CheckResultOut;
+ 	}
+ 
++	// TODO: TryToggleLight handles the feature where rain extinguishes light sources in The Constant worlds. It is currently unsupported for non-torch modded tiles. Modded lights with WaterDeath will be destroyed instead of extinguished.
+ 	public static bool TryToggleLight(int x, int y, bool? forcedState, bool skipWires)
+ 	{
+ 		Tile tile = Main.tile[x, y];
+@@ -61726,7 +_,7 @@
+ 			return false;
+ 
+ 		ushort type = tile.type;
+-		if (type < 0 || type >= TileID.Count)
++		if (type < 0)
+ 			return false;
+ 
+ 		if (type != 70 && type != 633 && !TileID.Sets.Conversion.Grass[type])
+@@ -61785,7 +_,7 @@
+ 			return false;
+ 
+ 		ushort type = tile.type;
+-		if (type < 0 || type >= TileID.Count)
++		if (type < 0)
+ 			return false;
+ 
+ 		if (type != 0 && type != 70 && type != 633 && type != 59 && type != 225 && !TileID.Sets.Conversion.Grass[type] && !TileID.Sets.Conversion.Stone[type] && !Main.tileMoss[type])
+@@ -61877,6 +_,9 @@
+ 
+ 	private static void UpdateWorld_UndergroundTile(int i, int j, int wallDist)
+ 	{
++		TileLoader.RandomUpdate(i, j, Main.tile[i, j].type, underground: true);
++		WallLoader.RandomUpdate(i, j, Main.tile[i, j].wall, underground: true);
++
+ 		int num = i - 1;
+ 		int num2 = i + 2;
+ 		int num3 = j - 1;
+@@ -63414,6 +_,9 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Attempts to spread <paramref name="grass"/> to a <paramref name="dirt"/> at the provided coordinates. Does various checks and will apply the provided paint (<paramref name="color"/>) to the new grass tiles.
++	/// </summary>
+ 	public static void SpreadGrass(int i, int j, int dirt = 0, int grass = 2, bool repeat = true, TileColorCache color = default(TileColorCache))
+ 	{
+ 		try {
+@@ -64290,7 +_,16 @@
+ 					if (!(Math.Abs((double)m - vector2D.X) + Math.Abs((double)n - vector2D.Y) < (double)num2 * 0.5 * (1.0 + (double)genRand.Next(-10, 11) * 0.015)))
+ 						continue;
+ 
++					ushort oldTileType = Main.tile[m, n].type;
++					ushort oldWallType = Main.tile[m, n].wall;
++
++					bool convertWall = WallLoader.Convert(m, n, good ? BiomeConversionID.Hallow : crimson ? BiomeConversionID.Crimson : BiomeConversionID.Corruption);
++					bool convertTile = TileLoader.Convert(m, n, good ? BiomeConversionID.Hallow : crimson ? BiomeConversionID.Crimson : BiomeConversionID.Corruption);
++
+ 					if (good) {
++						if (!convertWall)
++							goto SkipHallowWallConversion;
++
+ 						if (Main.tile[m, n].wall == 63 || Main.tile[m, n].wall == 65 || Main.tile[m, n].wall == 66 || Main.tile[m, n].wall == 68 || Main.tile[m, n].wall == 69 || Main.tile[m, n].wall == 81)
+ 							Main.tile[m, n].wall = 70;
+ 						else if (Main.tile[m, n].wall == 216)
+@@ -64300,6 +_,10 @@
+ 						else if (Main.tile[m, n].wall == 3 || Main.tile[m, n].wall == 83)
+ 							Main.tile[m, n].wall = 28;
+ 
++						SkipHallowWallConversion:
++						if (!convertTile)
++							goto SkipTileConversion;
++
+ 						if (flag && Main.tile[m, n].type == 225) {
+ 							Main.tile[m, n].type = 117;
+ 							SquareTileFrame(m, n);
+@@ -64340,8 +_,13 @@
+ 							Main.tile[m, n].type = 402;
+ 							SquareTileFrame(m, n);
+ 						}
++					SkipTileConversion:
++						;
+ 					}
+ 					else if (crimson) {
++						if (!convertWall)
++							goto SkipCrimsonWallConversion;
++
+ 						if (Main.tile[m, n].wall == 63 || Main.tile[m, n].wall == 65 || Main.tile[m, n].wall == 66 || Main.tile[m, n].wall == 68)
+ 							Main.tile[m, n].wall = 81;
+ 						else if (Main.tile[m, n].wall == 216)
+@@ -64349,6 +_,10 @@
+ 						else if (Main.tile[m, n].wall == 187)
+ 							Main.tile[m, n].wall = 221;
+ 
++						SkipCrimsonWallConversion:
++						if (!convertTile)
++							goto SkipTileConversion;
++
+ 						if (flag && Main.tile[m, n].type == 225) {
+ 							Main.tile[m, n].type = 203;
+ 							SquareTileFrame(m, n);
+@@ -64385,8 +_,13 @@
+ 							Main.tile[m, n].type = 399;
+ 							SquareTileFrame(m, n);
+ 						}
++					SkipTileConversion:
++						;
+ 					}
+ 					else {
++						if (!convertWall)
++							goto SkipCorruptionWallConversion;
++
+ 						if (Main.tile[m, n].wall == 63 || Main.tile[m, n].wall == 65 || Main.tile[m, n].wall == 66 || Main.tile[m, n].wall == 68)
+ 							Main.tile[m, n].wall = 69;
+ 						else if (Main.tile[m, n].wall == 216)
+@@ -64394,6 +_,10 @@
+ 						else if (Main.tile[m, n].wall == 187)
+ 							Main.tile[m, n].wall = 220;
+ 
++						SkipCorruptionWallConversion:
++						if (!convertTile)
++							goto SkipTileConversion;
++
+ 						if (flag && Main.tile[m, n].type == 225) {
+ 							Main.tile[m, n].type = 25;
+ 							SquareTileFrame(m, n);
+@@ -64430,6 +_,15 @@
+ 							Main.tile[m, n].type = 398;
+ 							SquareTileFrame(m, n);
+ 						}
++					SkipTileConversion:
++						;
++					}
++					int conversionID = good ? BiomeConversionID.Hallow : crimson ? BiomeConversionID.Crimson : BiomeConversionID.Corruption;
++					if (oldTileType != Main.tile[m, n].type) {
++						TileLoader.OnTileConverted(m, n, oldTileType, Main.tile[m, n].type, conversionID);
++					}
++					if (oldWallType != Main.tile[m, n].wall) {
++						WallLoader.OnWallConverted(m, n, oldWallType, Main.tile[m, n].wall, conversionID);
+ 					}
+ 				}
+ 			}
+@@ -64719,6 +_,10 @@
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Places small splotches of the specified tile starting at the designated coordinates. This should only be used early in world generation code. <see cref="OreRunner"/> is a safer version that can be used anytime without corrupting tiles.
++	/// <para/> More detailed information and a video guide can be found on the <see href="https://github.com/tModLoader/tModLoader/wiki/World-Generation#terrariaworldgen-public-static-void-tilerunnerint-i-int-j-double-strength-int-steps-int-type-bool-addtile--false-float-speedx--0f-float-speedy--0f-bool-noychange--false-bool-override--true">World Generation wiki page</see>
++	/// </summary>
+ 	public static void TileRunner(int i, int j, double strength, int steps, int type, bool addTile = false, double speedX = 0.0, double speedY = 0.0, bool noYChange = false, bool overRide = true, int ignoreTileType = -1)
+ 	{
+ 		if (!GenVars.mudWall) {
+@@ -67980,7 +_,7 @@
+ 			Main.tile[x, y + 1] = new Tile();
+ 
+ 		switch (Main.tile[x, y].type) {
+-			case 10:
++			case ushort _ when TileLoader.IsClosedDoor(Main.tile[x, y].type):
+ 			case 48:
+ 			case 137:
+ 			case 232:
+@@ -68002,6 +_,7 @@
+ 				}
+ 				if (Main.tile[x, y - 1].active() && ForbidsSloping(x, y - 1))
+ 					return false;
++				// TODO: I don't think this is correct, hammering tiles isn't killing them.
+ 				return CanKillTile(x, y);
+ 		}
+ 	}
+@@ -68009,6 +_,8 @@
+ 	public static bool ForbidsSloping(int x, int y)
+ 	{
+ 		switch (Main.tile[x, y].type) {
++			case var t when TileID.Sets.BasicChest[t] || TileID.Sets.BasicDresser[t] || TileID.Sets.PreventsTileHammeringIfOnTopOfIt[t]:
++			/*
+ 			case 21:
+ 			case 26:
+ 			case 77:
+@@ -68022,6 +_,7 @@
+ 			case 475:
+ 			case 488:
+ 			case 597:
++			*/ // ForbidsSloping
+ 				return true;
+ 			default:
+ 				return false;
+@@ -68495,6 +_,10 @@
+ 				return;
+ 
+ 			int type = tile.type;
++
++			if (!TileLoader.TileFrame(i, j, type, ref resetFrame, ref noBreak))
++				return;
++
+ 			if (Main.tileFrameImportant[type]) {
+ 				if (!noBreak || TileID.Sets.Torches[type] || TileID.Sets.FrameImportantEchoCulling[type])
+ 					TileFrameImportant(i, j, type, tile, resetFrame);
+@@ -68632,13 +_,19 @@
+ 
+ 						TileMergeAttempt(0, TileID.Sets.Dirt, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 						switch (num) {
++							/*
+ 							case 147:
++							*/
++							case int _ when TileID.Sets.Snow[num]:
+ 								TileMergeAttempt(num, Main.tileBrick, TileID.Sets.DontMergeWithSnow, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 								break;
++							/*
+ 							case 161:
+ 							case 163:
+ 							case 164:
+ 							case 200:
++							*/
++							case int _ when TileID.Sets.Ices[num]:
+ 								TileMergeAttempt(num, Main.tileBrick, TileID.Sets.Snow, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 								break;
+ 							case 162:
+@@ -68653,10 +_,13 @@
+ 							default:
+ 								if (Main.tileBrick[num]) {
+ 									switch (num) {
++										/*
+ 										case 60:
+ 										case 70:
+ 										case 661:
+ 										case 662:
++										*/
++										case int _ when TileID.Sets.GrassSpecial[num]:
+ 											TileMergeAttempt(num, Main.tileBrick, TileID.Sets.Mud, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 											break;
+ 										case 633:
+@@ -68673,22 +_,34 @@
+ 								break;
+ 						}
+ 
++						/*
+ 						int num2 = tile2?.frameY ?? (-1);
+ 						int num3 = tile?.frameY ?? (-1);
++						*/
++						int num2 = tile2.frameY;
++						int num3 = tile.frameY;
+ 						bool flag = false;
+ 						switch (num) {
+ 							default:
+ 								flag = false;
+ 								break;
++ 							/*
+ 							case 1:
+ 							case 25:
+ 							case 117:
+ 							case 147:
++							*/
++							case int _ when TileID.Sets.Stone[num]:
++							/*
+ 							case 161:
+ 							case 163:
+ 							case 164:
+ 							case 200:
++							*/
++							case int _ when TileID.Sets.IcesSnow[num]:
++							/*
+ 							case 203:
++							*/
+ 							case 225:
+ 								flag = true;
+ 								break;
+@@ -68705,22 +_,34 @@
+ 						if (up == 165 && flag && flag3)
+ 							up = num;
+ 
++						/*
+ 						int num4 = tile2?.frameY ?? (-1);
+ 						int num5 = tile?.frameY ?? (-1);
++						*/
++						int num4 = tile2.frameY;
++						int num5 = tile.frameY;
+ 						bool flag4 = false;
+ 						switch (num) {
+ 							default:
+ 								flag4 = false;
+ 								break;
++ 							/*
+ 							case 1:
+ 							case 25:
+ 							case 117:
+ 							case 147:
++							*/
++							case int _ when TileID.Sets.Stone[num]:
++							/*
+ 							case 161:
+ 							case 163:
+ 							case 164:
+ 							case 200:
++							*/
++							case int _ when TileID.Sets.IcesSnow[num]:
++							/*
+ 							case 203:
++							*/
+ 							case 225:
+ 								flag4 = true;
+ 								break;
+@@ -68848,7 +_,10 @@
+ 								if (mergeDown)
+ 									up = num;
+ 							}
++							/*
+ 							else if (up == 147) {
++							*/
++							else if (up >= 0 && TileID.Sets.Snow[up]) {
+ 								TileFrame(i, j - 1);
+ 								if (mergeDown)
+ 									up = num;
+@@ -68859,7 +_,10 @@
+ 								if (mergeUp)
+ 									down = num;
+ 							}
++							/*
+ 							else if (down == 147) {
++							*/
++							else if (down >= 0 && TileID.Sets.Snow[down]) {
+ 								TileFrame(i, j + 1);
+ 								if (mergeUp)
+ 									down = num;
+@@ -68870,7 +_,10 @@
+ 								if (mergeRight)
+ 									left = num;
+ 							}
++							/*
+ 							else if (left == 147) {
++							*/
++							else if (left >= 0 && TileID.Sets.Snow[left]) {
+ 								TileFrame(i - 1, j);
+ 								if (mergeRight)
+ 									left = num;
+@@ -68881,7 +_,10 @@
+ 								if (mergeLeft)
+ 									right = num;
+ 							}
++							/*
+ 							else if (right == 147) {
++							*/
++							else if (right >= 0 && TileID.Sets.Snow[right]) {
+ 								TileFrame(i + 1, j);
+ 								if (mergeLeft)
+ 									right = num;
+@@ -69006,9 +_,12 @@
+ 						}
+ 						else {
+ 							switch (num) {
++								/*
+ 								case 58:
+ 								case 75:
+ 								case 76:
++								*/
++								case int _ when TileID.Sets.HellSpecial[num]:
+ 									TileMergeAttempt(-2, TileID.Sets.Ash, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 									break;
+ 								case 57:
+@@ -69016,7 +_,10 @@
+ 									TileMergeAttempt(num, 633, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 									TileMergeAttemptFrametest(i, j, num, TileID.Sets.HellSpecial, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 									break;
++								/*
+ 								case 59:
++								*/
++								case int _ when TileID.Sets.Mud[num]:
+ 									if ((double)j > Main.rockLayer)
+ 										TileMergeAttempt(-2, 1, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 									TileMergeAttempt(num, TileID.Sets.GrassSpecial, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+@@ -69060,14 +_,20 @@
+ 									TileMergeAttempt(-2, 189, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 									TileMergeAttempt(num, 719, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 									break;
++								/*
+ 								case 147:
++								*/
++								case int _ when TileID.Sets.Snow[num]:
+ 									TileMergeAttemptFrametest(i, j, num, TileID.Sets.IcesSlush, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 									break;
++								/*
+ 								case 161:
+ 								case 163:
+ 								case 164:
+ 								case 200:
+ 								case 224:
++								*/
++								case int _ when TileID.Sets.IcesSlush[num]:
+ 									TileMergeAttempt(-2, 147, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 									break;
+ 								case 162:
+@@ -69187,17 +_,25 @@
+ 						else if (num == 738)
+ 							TileMergeAttempt(-2, TileID.Sets.Snow, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 
+-						if (num >= 0 && num < TileID.Count && TileID.Sets.Mud[num])
++						if (num >= 0 && TileID.Sets.Mud[num])
+ 							TileMergeAttempt(num, TileID.Sets.OreMergesWithMud, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 						else if (TileID.Sets.OreMergesWithMud[num])
+ 							TileMergeAttempt(num, TileID.Sets.Mud, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 
++						TileLoader.ModifyFrameMerge(num, i, j, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
++
+ 						bool flag7 = false;
++						/*
+ 						if (num == 2 || num == 23 || num == 661 || num == 662 || num == 60 || num == 477 || num == 492 || num == 70 || num == 109 || num == 199 || Main.tileMoss[num] || TileID.Sets.NeedsGrassFraming[num] || TileID.Sets.tileMossBrick[num]) {
++						*/
++						if (TileID.Sets.Grass[num] || TileID.Sets.GrassSpecial[num] || Main.tileMoss[num] || TileID.Sets.NeedsGrassFraming[num] || TileID.Sets.tileMossBrick[num]) {
+ 							flag7 = true;
+ 							TileMergeAttemptWeird(num, -1, Main.tileSolid, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 							int num11 = TileID.Sets.NeedsGrassFramingDirt[num];
++							/*
+ 							if (num == 60 || num == 70 || num == 661 || num == 662) {
++							*/
++							if (TileID.Sets.GrassSpecial[num]) {
+ 								num11 = 59;
+ 							}
+ 							else if (Main.tileMoss[num]) {
+@@ -70248,9 +_,9 @@
+ 								}
+ 							}
+ 
+-							if (num11 >= 0 && num11 < TileID.Count && TileID.Sets.Dirt[num11])
++							if (num11 >= 0 && TileID.Sets.Dirt[num11])
+ 								TileMergeAttempt(-2, TileID.Sets.Dirt, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+-							else if (num11 >= 0 && num11 < TileID.Count && TileID.Sets.Mud[num11])
++							else if (num11 >= 0 && TileID.Sets.Mud[num11])
+ 								TileMergeAttempt(-2, TileID.Sets.Mud, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 							else
+ 								TileMergeAttempt(-2, num11, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+@@ -70637,7 +_,10 @@
+ 								}
+ 							}
+ 							else {
++								/*
+ 								if (num != 2 && num != 23 && num != 60 && num != 70 && num != 109 && num != 199 && num != 477 && num != 492 && num != 633 && num != 661 && num != 662) {
++								*/
++								if (!TileID.Sets.Grass[num] && !TileID.Sets.GrassSpecial[num] && !TileID.Sets.NeedsGrassFraming[num]) {
+ 									if (up == -1 && down == -2 && left == num && right == num) {
+ 										switch (num6) {
+ 											case 0:
+@@ -71187,7 +_,10 @@
+ 								tileMergeCulling.Cull(ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 							}
+ 
++							/*
+ 							if (num == 2 || num == 23 || num == 60 || num == 70 || num == 109 || num == 199 || num == 477 || num == 492 || num == 633 || num == 661 || num == 662 || Main.tileMoss[num] || TileID.Sets.tileMossBrick[num]) {
++							*/
++							if (TileID.Sets.Grass[num] || TileID.Sets.GrassSpecial[num] || TileID.Sets.NeedsGrassFraming[num] || Main.tileMoss[num] || TileID.Sets.tileMossBrick[num]) {
+ 								TileMergeAttempt(num, -2, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 								tileMergeCulling.Cull(ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 							}
+@@ -71540,6 +_,12 @@
+ 
+ 						tileCache.frameX = (short)rectangle.X;
+ 						tileCache.frameY = (short)rectangle.Y;
++
++						TileLoader.PostTileFrame(num, i, j, up, down, left, right, upLeft, upRight, downLeft, downRight);
++
++						/* TODO: This fix now prevents a world from loading somehow
++						if (tile.frameX != frameX && tile.frameY != frameY && frameX >= 0 && frameY >= 0) { // #4640 - Account for tile frameX/Y changes within TileLoader.PostTileFrame
++						*/
+ 						if (rectangle.X != frameX && rectangle.Y != frameY && frameX >= 0 && frameY >= 0) {
+ 							tileReframeCount++;
+ 							if (tileReframeCount < 25) {
+@@ -71895,7 +_,7 @@
+ 
+ 				Tile tile30 = Main.tile[i, j + 1];
+ 				_ = Main.tile[i, j].frameY / 34;
+-				if (tile30 == null || !tile30.active() || (tile30.type >= 0 && tile30.type < TileID.Count && !TileID.Sets.Conversion.Sand[tile30.type]))
++				if (tile30 == null || !tile30.active() || (tile30.type >= 0 && !TileID.Sets.Conversion.Sand[tile30.type]))
+ 					KillTile(i, j);
+ 
+ 				break;
+@@ -72162,7 +_,10 @@
+ 							if (type != 354 && type != 406 && type != 412 && type != 355 && type != 452 && type != 455 && type != 491 && type != 499 && type != 642 && type != 733 && type != 753) {
+ 								switch (type) {
+ 									case 15:
++									/*
+ 									case 20:
++									*/
++									case int _ when TileID.Sets.TreeSapling[type]:
+ 									case 216:
+ 									case 338:
+ 									case 390:
+@@ -72245,7 +_,10 @@
+ 													CheckOnTable1x1(i, j, type);
+ 													return;
+ 												default:
++													/*
+ 													if (TileID.Sets.BasicChest[type]) {
++													*/
++													if (TileID.Sets.BasicChest[type] && type < TileID.Count) {
+ 														CheckChest(i, j, type);
+ 														return;
+ 													}
+@@ -72276,7 +_,7 @@
+ 															CheckXmasTree(i, j);
+ 															break;
+ 														default:
+-															if (!TileID.Sets.BasicChestFake[type] && type != 457) {
++															if (!TileID.Sets.BasicChestFake[type] && type != 457 || type >= TileID.Count) {
+ 																switch (type) {
+ 																	case 335:
+ 																	case 411:
+@@ -72530,6 +_,10 @@
+ 																							CheckAnchor(i, j);
+ 																							break;
+ 																					}
++
++																					//TODO: Test this. Not sure this is still correct.
++																					TileLoader.CheckModTile(i, j, type);
++																					TileLoader.PostTileFrame(type, i, j, 0, 0, 0, 0, 0, 0, 0, 0);
+ 																					return;
+ 																			}
+ 																		}
+@@ -72646,7 +_,7 @@
+ 			currentMerge = -1;
+ 	}
+ 
+-	private static bool SpawnFallingBlockProjectile(int i, int j, int type, Tile tileCache)
++	public static bool SpawnFallingBlockProjectile(int i, int j, int type, Tile tileCache)
+ 	{
+ 		if (Main.netMode == 1)
+ 			return false;
+@@ -72965,7 +_,8 @@
+ 
+ 		if (flag) {
+ 			destroyObject = true;
++			if (TileLoader.Drop(i, j, tileCache.type))
+-			DropDoorItem(i, j, num4);
++				DropDoorItem(i, j, num4);
+ 			for (int m = num5; m < num5 + 2; m++) {
+ 				for (int n = num3; n < num3 + 3; n++) {
+ 					Tile tile4 = Main.tile[m, n];
+@@ -73037,16 +_,18 @@
+ 
+ 		if (flag) {
+ 			destroyObject = true;
+-			if (tile2.type == 10)
++			bool drop = TileLoader.Drop(i, j, type);
++			if (TileLoader.IsClosedDoor(tile2.type))
+ 				KillTile(i, num);
+ 
+-			if (tile3.type == 10)
++			if (TileLoader.IsClosedDoor(tile3.type))
+ 				KillTile(i, num + 1);
+ 
+-			if (tile4.type == 10)
++			if (TileLoader.IsClosedDoor(tile4.type))
+ 				KillTile(i, num + 2);
+ 
++			if (drop)
+-			DropDoorItem(i, j, num2);
++				DropDoorItem(i, j, num2);
+ 		}
+ 
+ 		destroyObject = false;
+@@ -73056,6 +_,7 @@
+ 	private static void GetSandfallProjData(int type, out int projType, out int dmg)
+ 	{
+ 		dmg = 10;
++		/*
+ 		switch (type) {
+ 			case 112:
+ 				projType = 56;
+@@ -73097,6 +_,11 @@
+ 			default:
+ 				projType = 31;
+ 				break;
++		*/
++		projType = 31;
++		if (TileID.Sets.FallingBlockProjectile[type] is TileID.Sets.FallingBlockProjectileInfo data) {
++			projType = data.FallingProjectileType;
++			dmg = data.FallingProjectileDamage;
+ 		}
+ 	}
+ 
+@@ -73112,7 +_,7 @@
+ 
+ 		if (!tile.nactive())
+ 			result = true;
+-		else if (tile.type >= 0 && tile.type < TileID.Count && !Main.tileSolid[tile.type])
++		else if (tile.type >= 0 && !Main.tileSolid[tile.type])
+ 			result = true;
+ 
+ 		return result;
+@@ -73144,7 +_,7 @@
+ 			return false;
+ 
+ 		bool result = true;
+-		if (tileTopCache.active() && (TileID.Sets.BasicChest[tileTopCache.type] || TileID.Sets.BasicChestFake[tileTopCache.type] || tileTopCache.type == 323 || tileTopCache.type == 88 || tileTopCache.type == 80 || tileTopCache.type == 77 || tileTopCache.type == 26 || tileTopCache.type == 475 || tileTopCache.type == 470 || tileTopCache.type == 597))
++		if (tileTopCache.active() && (TileID.Sets.BasicChest[tileTopCache.type] || TileID.Sets.BasicChestFake[tileTopCache.type] || TileID.Sets.BasicDresser[tileTopCache.type] || TileID.Sets.PreventsSandfall[tileTopCache.type]))
+ 			result = false;
+ 
+ 		return result;

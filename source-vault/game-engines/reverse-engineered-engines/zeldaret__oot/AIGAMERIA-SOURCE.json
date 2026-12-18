@@ -1,0 +1,639 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "zeldaret-oot",
+  "title": "Ocarina of Time decompilation",
+  "category": "game-engines",
+  "subcategory": "reverse-engineered-engines",
+  "kind": "decompilation_project",
+  "platforms": [
+    "Nintendo 64"
+  ],
+  "execution_targets": [
+    "Source reference",
+    "Matching build"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/zeldaret/oot",
+  "repository_owner": "zeldaret",
+  "repository_name": "oot",
+  "repository_full_name": "zeldaret/oot",
+  "original_repository_input": "zeldaret/oot",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "9c488d1fc73b1706eeabaf6cda76798161ca1ede",
+  "upstream_commit_url": "https://github.com/zeldaret/oot/commit/9c488d1fc73b1706eeabaf6cda76798161ca1ede",
+  "upstream_version": "main@9c488d1fc73b",
+  "upstream_description": "Decompilation of The Legend of Zelda: Ocarina of Time",
+  "upstream_stars": 5833,
+  "upstream_forks": 739,
+  "upstream_pushed_at": "2026-12-09T18:47:02Z",
+  "upstream_size_kb": 163845,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:43:04.901Z",
+  "local_directory": "source-vault/game-engines/reverse-engineered-engines/zeldaret__oot",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "9 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": null,
+    "name": "UNKNOWN",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "tools/asm-differ/LICENSE",
+      "tools/assets/n64texconv/LICENSE",
+      "tools/assets/n64texconv/lib/spng/LICENSE",
+      "tools/assets/n64texconv/src/LICENSE",
+      "tools/com-plugin/LICENSE",
+      "tools/fado/LICENSE",
+      "tools/fado/lib/vc_vector/LICENSE.md",
+      "tools/ido5.3_compiler/LICENSE.md"
+    ],
+    "upstream_license_api": null,
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "9 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified.",
+    "Upstream or catalog notes mention user-supplied game/system files; none are included."
+  ],
+  "catalog_notes": "Reverse-engineering decompilation reference. Requires user-supplied ROM for matching builds.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 3311,
+    "directory_count": 638,
+    "total_bytes": 42872594,
+    "source_file_count": 2340,
+    "source_bytes": 22486067,
+    "license_files": [
+      "tools/asm-differ/LICENSE",
+      "tools/assets/n64texconv/LICENSE",
+      "tools/assets/n64texconv/lib/spng/LICENSE",
+      "tools/assets/n64texconv/src/LICENSE",
+      "tools/com-plugin/LICENSE",
+      "tools/fado/LICENSE",
+      "tools/fado/lib/vc_vector/LICENSE.md",
+      "tools/ido5.3_compiler/LICENSE.md"
+    ],
+    "readme_files": [
+      "README.md",
+      "tools/asm-differ/README.md",
+      "tools/assets/descriptor/README.md",
+      "tools/audio/README.md",
+      "tools/com-plugin/README.md",
+      "tools/fado/README.md",
+      "tools/fado/lib/vc_vector/README.md",
+      "tools/tests/README"
+    ],
+    "build_files": [
+      "Makefile",
+      "tools/Makefile",
+      "tools/asm-differ/pyproject.toml",
+      "tools/assets/Makefile",
+      "tools/assets/build_from_png/Makefile",
+      "tools/assets/build_jfif/Makefile",
+      "tools/assets/extract/oot64_data/Makefile",
+      "tools/assets/n64texconv/Makefile",
+      "tools/audio/Makefile",
+      "tools/audio/sampleconv/Makefile",
+      "tools/com-plugin/Makefile",
+      "tools/fado/Makefile",
+      "tools/fado/lib/vc_vector/Makefile"
+    ],
+    "test_markers": [
+      "spec/boot_libultra_gc.inc",
+      "spec/boot_libultra_ique.inc",
+      "spec/boot_libultra_n64.inc",
+      "spec/code_libultra_gc.inc",
+      "spec/code_libultra_ique.inc",
+      "spec/code_libultra_n64.inc",
+      "spec/objects.inc",
+      "spec/overlays.inc",
+      "spec/overlays_gc.inc",
+      "spec/overlays_n64_ique.inc"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md",
+      "docs/BUILDING_DOCKER.md",
+      "docs/BUILDING_MACOS.md",
+      "docs/Documenting.md",
+      "docs/assets/extraction.md",
+      "docs/assets/images.md",
+      "docs/audio/Samplebank_XML.md",
+      "docs/audio/Soundfont_XML.md",
+      "docs/audio/build_flowchart.png",
+      "docs/c_cpp_properties.json"
+    ],
+    "ci_markers": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/format.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      "(no extension)": 64,
+      ".yml": 24,
+      ".py": 100,
+      ".mk": 1,
+      ".sh": 7,
+      ".md": 24,
+      ".seq": 4,
+      ".c": 1256,
+      ".h": 903,
+      ".txt": 8,
+      ".xml": 763,
+      ".md5": 38,
+      ".csv": 16,
+      ".s": 55,
+      ".png": 3,
+      ".json": 2,
+      ".inc": 18,
+      ".ld": 3,
+      ".cpp": 1,
+      ".diff": 1,
+      ".yaml": 1,
+      ".css": 1,
+      ".ini": 1,
+      ".lock": 1,
+      ".toml": 2,
+      ".sha256": 8,
+      ".cc": 2,
+      ".1": 3
+    },
+    "top_level_entries": [
+      ".clang-format",
+      ".clang-tidy",
+      ".dockerignore",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "Dockerfile",
+      "Doxyfile",
+      "Makefile",
+      "README.md",
+      "assets",
+      "baseroms",
+      "data",
+      "diff.py",
+      "diff_settings.py",
+      "docker-compose.yml",
+      "docs",
+      "first_diff.py",
+      "fixle.sh",
+      "format.py",
+      "include",
+      "linker_scripts",
+      "requirements.txt",
+      "retail_progress.py",
+      "rsp",
+      "spec",
+      "src",
+      "sym_info.py",
+      "tools",
+      "undefined_syms.txt"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 9,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 427652,
+    "removed_files_examples": [
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/libm.so",
+        "bytes": 111272,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido7.1_compiler/usr/lib/libm.so",
+        "bytes": 97228,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/libgen.so",
+        "bytes": 69944,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido7.1_compiler/usr/lib/libexc.so",
+        "bytes": 31596,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/libexc.so",
+        "bytes": 29352,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/lib/libmalloc.so",
+        "bytes": 28216,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/lib/libmalloc_old.so",
+        "bytes": 28216,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido7.1_compiler/lib/libmalloc.so",
+        "bytes": 28216,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "tools/ido5.3_compiler/usr/lib/crt1.o",
+        "bytes": 3612,
+        "reason": "blocked_asset_extension:.o"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 73,
+    "present_count": 16,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/overlays/actors/ovl_Demo_Effect/z_demo_effect.c",
+            "line": 1368,
+            "pattern": "screenshot",
+            "excerpt": "* This effect can be seen in prerelease screenshots."
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": false,
+        "evidence": []
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/file_select_state.h",
+            "line": 29,
+            "pattern": "keyboard",
+            "excerpt": "/* 0x1C9EC */ Vtx* keyboardVtx;"
+          },
+          {
+            "path": "include/ultra64/controller.h",
+            "line": 77,
+            "pattern": "mouse",
+            "excerpt": "#define CONT_TYPE_MOUSE         0x0002"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/game.h",
+            "line": 47,
+            "pattern": "game_state",
+            "excerpt": "#define GAME_STATE_ALLOC(gameState, size, file, line) GameState_Alloc(gameState, size, file, line)"
+          },
+          {
+            "path": "src/code/sys_matrix.c",
+            "line": 34,
+            "pattern": "game_state",
+            "excerpt": "sCurrentMatrix = GAME_STATE_ALLOC(gameState, 20 * sizeof(MtxF), \"../sys_matrix.c\", 153);"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/audio/internal/load.c",
+            "line": 22,
+            "pattern": "load_state",
+            "excerpt": "/* 0 */ SLOW_LOAD_STATE_WAITING,"
+          },
+          {
+            "path": "tools/audio/sampleconv/src/codec/vadpcm.c",
+            "line": 925,
+            "pattern": "savestate",
+            "excerpt": "int32_t saveState[16];"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/tables/sfx/ocarinabank_table.h",
+            "line": 19,
+            "pattern": "movie",
+            "excerpt": "/* 0x5807 */ DEFINE_SFX(CHAN_5EF5, NA_SE_OC_HINT_MOVIE, 0x30, 0, 0, 0)"
+          },
+          {
+            "path": "src/code/z_play.c",
+            "line": 446,
+            "pattern": "movie",
+            "excerpt": "// When entering Gerudo Valley in the credits, trigger the GC emulator to play the ending movie."
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/audio/game/sequence.c",
+            "line": 15,
+            "pattern": "scripting",
+            "excerpt": "* which are a midi-based scripting language."
+          },
+          {
+            "path": "tools/ido5.3_compiler/usr/lib/err.english.cc",
+            "line": 881,
+            "pattern": "scripting",
+            "excerpt": "Subscripting a non-array."
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/text/message_data.h",
+            "line": 5,
+            "pattern": "debugger",
+            "excerpt": "* Message 0xFFFD must be last to not break the message debugger (see R_MESSAGE_DEBUGGER_TEXTID)."
+          },
+          {
+            "path": "include/regs.h",
+            "line": 120,
+            "pattern": "debugger",
+            "excerpt": "#define R_MESSAGE_DEBUGGER_SELECT                YREG(78)"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/tables/sfx/environmentbank_table.h",
+            "line": 124,
+            "pattern": "coop",
+            "excerpt": "/* 0x2868 */ DEFINE_SFX(CHAN_24BD, NA_SE_IT_SCOOP_UP_WATER, 0x30, 0, 0, 0)"
+          },
+          {
+            "path": "src/code/sched.c",
+            "line": 4,
+            "pattern": "coop",
+            "excerpt": "* This file implements a cooperative scheduler for managing tasks that run on the RSP and RDP"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/assets/n64texconv/lib/libimagequant/kmeans.c",
+            "line": 65,
+            "pattern": "android",
+            "excerpt": "// (it was supposed to be random, but Android NDK has problematic stdlib headers)"
+          },
+          {
+            "path": "tools/com-plugin/plugin-api.h",
+            "line": 53,
+            "pattern": "android",
+            "excerpt": "#if defined(__GLIBC__) || defined(__GNU_LIBRARY__) || defined(__ANDROID__)"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "tools/armips.cpp",
+            "line": 969,
+            "pattern": "MSVC",
+            "excerpt": "// Special 0-arg version - MSVC says zero-sized C array in struct is nonstandard"
+          },
+          {
+            "path": "tools/assets/n64texconv/lib/libimagequant/libimagequant.c",
+            "line": 18,
+            "pattern": "MSVC",
+            "excerpt": "#error \"This program requires C99, e.g. -std=c99 switch in GCC or it requires MSVC 18.0 or higher.\""
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Dockerfile",
+            "line": 9,
+            "pattern": "linux",
+            "excerpt": "binutils-mips-linux-gnu \\"
+          },
+          {
+            "path": "Makefile",
+            "line": 47,
+            "pattern": "linux",
+            "excerpt": "# Supply a MIPS toolchain prefix to use (e.g. 'mips-linux-gnu-' or 'mips64-elf-')"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 268,
+            "pattern": "macOS",
+            "excerpt": "DETECTED_OS=macos"
+          },
+          {
+            "path": "tools/Makefile",
+            "line": 7,
+            "pattern": "macOS",
+            "excerpt": "DETECTED_OS=macos"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 1229,
+            "pattern": "ios",
+            "excerpt": "@(cmp $(@:.o=.aseq) $(patsubst $(BUILD_DIR)/assets/audio/sequences/%,$(EXTRACTED_DIR)/baserom_audiotest/audioseq_files/%,$(@:.o=.aseq)) && echo \"$(<F) OK\" || (mkdir -p NONMATCHINGS/sequences && cp $(@:.o=.aseq) NONMATCHI"
+          },
+          {
+            "path": "include/audio.h",
+            "line": 655,
+            "pattern": "ios",
+            "excerpt": "typedef struct AudioSpec {"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "Makefile",
+            "line": 588,
+            "pattern": "plugin",
+            "excerpt": "COM_PLUGIN := tools/com-plugin/common-plugin.so"
+          },
+          {
+            "path": "tools/Makefile",
+            "line": 47,
+            "pattern": "plugin",
+            "excerpt": "$(MAKE) -C com-plugin"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/overlays/actors/ovl_En_Skb/z_en_skb.c",
+            "line": 273,
+            "pattern": "headless",
+            "excerpt": "this->headlessYawOffset = 0;"
+          },
+          {
+            "path": "src/overlays/actors/ovl_En_Skb/z_en_skb.h",
+            "line": 23,
+            "pattern": "headless",
+            "excerpt": "/* 0x288 */ s16 headlessYawOffset;"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "assets/objects/gameplay_keep/link_textures.c",
+            "line": 11,
+            "pattern": "bot",
+            "excerpt": "u64 gBottleGlassTex[TEX_LEN(u64, gBottleGlassTex_WIDTH, gBottleGlassTex_HEIGHT, 16)] = {"
+          },
+          {
+            "path": "assets/objects/gameplay_keep/link_textures.h",
+            "line": 13,
+            "pattern": "bot",
+            "excerpt": "#define gBottleGlassTex_WIDTH 16"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 2340,
+    "scanned_bytes": 20799728,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 3140,
+    "scanned_bytes": 23594965,
+    "scan_truncated": false
+  },
+  "local_content_hash": "cdcd9712b39334c5ef51cd81247f1d48c2aae9c4a3e0679d7e26d4379287cf0b",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

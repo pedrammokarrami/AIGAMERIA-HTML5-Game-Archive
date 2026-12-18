@@ -1,0 +1,23 @@
+###
+### Disabled tests ###
+###
+
+# These sometimes crash FEX with SIGSEGV
+timer-sigev-thread.32
+timer-sigev-thread.64
+
+# These trigger various quirks in FEX's signal handling
+synchronous-signal-block.32
+synchronous-signal-block.64
+
+###
+### Failing Tests ###
+###
+
+# Disabled since FEX's FaultSafeMemcpy is intentionally stub-implemented
+syscalls_efault.32
+syscalls_efault.64
+
+# FEX doesn't queue signals properly in some cases.
+sigtest_queue_test.64
+sigtest_queue_test.32
