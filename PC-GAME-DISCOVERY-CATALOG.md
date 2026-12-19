@@ -1,8 +1,8 @@
 # AIGAMERIA PC & Retro Gaming Discovery Catalog
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `3a536af2966ac79e5379556e3fcbc3645ff5a592`
-Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50420683984
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `e371b7ee51353bea2517e0f83decaaf85b065108`
+Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50461924636
 
 ## Counts
 
@@ -16,9 +16,9 @@ Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs
 | Source-vault PC/retro priority projects investigated | 56 |
 | Imported PC/retro browser games | 23 |
 | Imported games with an open or partial-open license classification | 23 |
-| Imported games verified PLAYABLE by real Playwright probes | 20 |
+| Imported games verified PLAYABLE by real Playwright probes | 21 |
 | Imported games verified PARTIALLY_PLAYABLE | 0 |
-| Imported games failed or unavailable in the latest run | 1 |
+| Imported games failed or unavailable in the latest run | 0 |
 | Imported games still pending verification | 2 |
 
 ## Discovery method and rules
@@ -127,7 +127,7 @@ These are research references for the priority franchises named in the mission. 
 | javascript-racer | Javascript Racer | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-tetris | Javascript Tetris | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-breakout | Javascript Breakout | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
-| javascript-pong | Javascript Pong | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: BROKEN |
+| javascript-pong | Javascript Pong | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-snakes | Javascript Snakes | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-gauntlet | Javascript Gauntlet | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-delta | Javascript Delta | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |

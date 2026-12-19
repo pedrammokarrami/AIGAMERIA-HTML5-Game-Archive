@@ -1,7 +1,7 @@
 # AIGAMERIA PC Game Port Compatibility Matrix
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `3a536af2966ac79e5379556e3fcbc3645ff5a592`
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `e371b7ee51353bea2517e0f83decaaf85b065108`
 
 ## Platform summary
 
@@ -9,7 +9,7 @@ Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `3a536af2966ac79e5379
 |---|---|---|---|---|
 | DOS Classics | ms-dos | 9 | 0 | 9 |
 | Windows Classics | windows-classic | 17 | 1 | 16 |
-| Browser-Native Retro | browser-html5 | 36 | 32 | 4 |
+| Browser-Native Retro | browser-html5 | 36 | 33 | 3 |
 
 ## Imported PC/retro browser games
 
@@ -20,7 +20,7 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 | Javascript Racer (javascript-racer) | https://jakesgordon.com/games/racer | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Tetris (javascript-tetris) | https://jakesgordon.com/games/tetris | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Breakout (javascript-breakout) | https://jakesgordon.com/games/breakout | browser-html5-javascript | PLAYABLE | non-blank; touch effect not observed | keyboard | none | validation/reports/playwright-results.json |
-| Javascript Pong (javascript-pong) | https://jakesgordon.com/games/pong | browser-html5-javascript | BROKEN | not tested | keyboard | none | validation/reports/playwright-results.json |
+| Javascript Pong (javascript-pong) | https://jakesgordon.com/games/pong | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Snakes (javascript-snakes) | https://jakesgordon.com/games/snakes | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Gauntlet (javascript-gauntlet) | https://jakesgordon.com/games/gauntlet | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Delta (javascript-delta) | https://jakesgordon.com/games/delta | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
@@ -86,7 +86,7 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 | javascript-racer | Javascript Racer | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | javascript-tetris | Javascript Tetris | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | javascript-breakout | Javascript Breakout | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
-| javascript-pong | Javascript Pong | browser-html5 | BROKEN | BROKEN | PARTIAL_OPEN_LICENSE | no |
+| javascript-pong | Javascript Pong | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | javascript-snakes | Javascript Snakes | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | javascript-gauntlet | Javascript Gauntlet | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | javascript-delta | Javascript Delta | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
@@ -118,6 +118,6 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 ## Remaining blockers
 
 - Imported games still pending verification: 2.
-- Imported games failed or unavailable in the latest run: 1.
+- Imported games failed or unavailable in the latest run: 0.
 - Archive PC-platform records requiring user files: 6.
 - Mobile compatibility is an observation at 390x844 with touch, not a guarantee for every device or browser.

@@ -1,7 +1,7 @@
 # AIGAMERIA PC Game License Audit
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `3a536af2966ac79e5379556e3fcbc3645ff5a592`
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `e371b7ee51353bea2517e0f83decaaf85b065108`
 
 This is an engineering license audit, not legal advice. Repository licenses were read from GitHub metadata and/or repository license files; in-page asset credits were not independently audited. No copyrighted commercial game assets are redistributed by this archive.
 
@@ -9,18 +9,18 @@ This is an engineering license audit, not legal advice. Repository licenses were
 
 | Game ID | Title | Repository | License (repository) | SPDX | Legal status | Asset requirements |
 |---|---|---|---|---|---|---|
-| javascript-racer | Javascript Racer | https://github.com/jakesgordon/javascript-racer | MIT (repository LICENSE; in-page asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
+| javascript-racer | Javascript Racer | https://github.com/jakesgordon/javascript-racer | MIT repository LICENSE covers code; music tracks are licensed from Lucky Lion Studios ONLY for use in this project; sprite graphics are placeholders borrowed from Genesis OutRun; third-party assets are not MIT and are not redistributed here | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | javascript-tetris | Javascript Tetris | https://github.com/jakesgordon/javascript-tetris | MIT (repository LICENSE; Tetris name and original game rights remain with their owners; no original assets copied) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | javascript-breakout | Javascript Breakout | https://github.com/jakesgordon/javascript-breakout | MIT (repository LICENSE; Breakout name and original game rights remain with their owners; no original assets copied) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | javascript-pong | Javascript Pong | https://github.com/jakesgordon/javascript-pong | MIT (repository LICENSE; Pong name and original game rights remain with their owners; no original assets copied) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | javascript-snakes | Javascript Snakes | https://github.com/jakesgordon/javascript-snakes | MIT (repository LICENSE; in-page asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
-| javascript-gauntlet | Javascript Gauntlet | https://github.com/jakesgordon/javascript-gauntlet | MIT (repository LICENSE; in-page asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
-| javascript-delta | Javascript Delta | https://github.com/jakesgordon/javascript-delta | MIT (repository LICENSE; in-page asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
+| javascript-gauntlet | Javascript Gauntlet | https://github.com/jakesgordon/javascript-gauntlet | MIT repository LICENSE covers code; music from Lucky Lion Studios and sound effects from Premium Beat are licensed royalty-free for this project only; assets are not MIT and are not redistributed here | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
+| javascript-delta | Javascript Delta | https://github.com/jakesgordon/javascript-delta | MIT repository LICENSE covers code; sound effects are CC-licensed from freesound.org with linked attributions; music is borrowed from Rob Hubbard / High Voltage SID Collection; graphics are ripped from original R-Type arcade games; third-party assets are not MIT and are not redistributed here | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | javascript-tiny-platformer | Javascript Tiny Platformer | https://github.com/jakesgordon/javascript-tiny-platformer | MIT (repository LICENSE; in-page asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | js13k-2026-panzercorn | Panzercorn | https://github.com/js13kGames/panzercorn | MIT (js13kGames source mirror; asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | js13k-2026-prismhoof | PRISMHOOF | https://github.com/js13kGames/prismhoof | CC0-1.0 (js13kGames source mirror; asset credits not independently audited) | CC0-1.0 | PARTIAL_OPEN_LICENSE | none; browser-native |
 | js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | https://github.com/js13kGames/suupaa-yunikoon; https://github.com/wololoa/js13k2026 | MIT (js13kGames source mirror; asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
-| js13k-2026-unifrost | Unifrost | https://github.com/js13kGames/unifrost; https://github.com/Nallebeorn/js13k2026 | MIT (js13kGames source mirror; asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
+| js13k-2026-unifrost | Unifrost | https://github.com/js13kGames/unifrost; https://github.com/Nallebeorn/js13k2026 | MIT (js13kGames source mirror, license.md; bundles ZzFX by Frank Force under MIT with its copyright notice preserved in zzfx.js; visuals generated in code; attribution documented in the audit) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | js13k-2026-out-of-office | Out Of Office | https://github.com/js13kGames/out-of-office | Apache-2.0 (js13kGames source mirror; asset credits not independently audited) | Apache-2.0 | PARTIAL_OPEN_LICENSE | none; browser-native |
 | js13k-2026-unicorn-tycoon | Unicorn Tycoon | https://github.com/js13kGames/unicorn-tycoon; https://github.com/Naeliah/Unicorn-Tycoon-js13k | MIT (js13kGames source mirror; asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | js13k-2026-unicorn-rescue | Unicorn Rescue | https://github.com/js13kGames/unicorn-rescue; https://github.com/LazyLuigi/unicorn-rescue-js13k | MIT (js13kGames source mirror; asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
@@ -33,13 +33,24 @@ This is an engineering license audit, not legal advice. Repository licenses were
 | js13k-2026-railbow | RAILBOW | https://github.com/js13kGames/railbow; https://github.com/m-nakasato/railbow | MIT (js13kGames source mirror; asset credits not independently audited) | MIT | PARTIAL_OPEN_LICENSE | none; browser-native |
 | js13k-2026-rainbowball-2 | Rainbowball 2 | https://github.com/js13kGames/rainbowball-2; https://github.com/rrafols/rainbowball_js13k | Apache-2.0 (js13kGames source mirror; asset credits not independently audited) | Apache-2.0 | PARTIAL_OPEN_LICENSE | none; browser-native |
 
-License verification notes:
+License verification notes (independent audit, 2026-12-18/19):
 
-- Jake Gordon games: the MIT LICENSE files in the linked repositories were read on 2026-12-18 for javascript-racer, javascript-tetris, javascript-breakout, javascript-pong, javascript-snakes, javascript-gauntlet, javascript-delta and javascript-tiny-platformer. In-page sprite/audio credits were not independently audited, so these are classified PARTIAL_OPEN_LICENSE.
-- js13kGames 2026 imported games: GitHub repository metadata reported MIT for panzercorn, suupaa-yunikoon, unifrost, unicorn-tycoon, unicorn-rescue, jetout, runicorn-zombie-apocalypse, rainbow-fight, unicorn-mining-co, dr1ll3r and railbow; Apache-2.0 for out-of-office and rainbowball-2; CC0-1.0 for prismhoof; Zlib for hornbound. In-page asset credits were not independently audited, so these are classified PARTIAL_OPEN_LICENSE.
+- All 23 imported repository code licenses were checked against actual LICENSE/license file contents (not only GitHub metadata). Eight Jake Gordon repositories carry MIT LICENSE files (copyright years recorded there); the js13kGames mirrors carry MIT (panzercorn, suupaa-yunikoon, unifrost via license.md, unicorn-tycoon, unicorn-rescue, jetout, runicorn-zombie-apocalypse, rainbow-fight, unicorn-mining-co, dr1ll3r, railbow), Apache-2.0 (out-of-office, rainbowball-2), CC0-1.0 (prismhoof) or Zlib (hornbound). All imported games remain conservatively classified PARTIAL_OPEN_LICENSE because repository-level code licensing does not automatically cover every asset.
+- Independent asset attribution findings from README files:
+
+| Game | Code license | Asset finding | Consequence |
+|---|---|---|---|
+| javascript-racer | MIT | Music licensed from Lucky Lion Studios ONLY for use in this project; sprite graphics are placeholder graphics borrowed from Genesis OutRun (pixel.garoux.net/game/44) | Code MIT; music/sprite assets are third-party/limited and not MIT; archive links only and copies no assets |
+| javascript-gauntlet | MIT | Music from Lucky Lion Studios and sound effects from Premium Beat licensed royalty-free for this project only; re-users must license their own music and sound effects | Code MIT; third-party audio not MIT; archive links only and copies no assets |
+| javascript-delta | MIT | Sound effects CC-licensed from freesound.org with linked credits; music borrowed from Rob Hubbard / High Voltage SID Collection; graphics ripped from original R-Type arcade games (retrogamezone.co.uk/rtype.htm) | Code MIT; third-party audio/graphics not MIT; attributions recorded here and in the game README; archive copies no assets |
+| js13k-2026-unifrost | MIT (license.md, Benjamin Larsson 2026) | Uses ZzFX by Frank Force (MIT); the README says the license and copyright notice are preserved in zzfx.js; visuals generated in code | Attribution notice preserved by the repository; archive links only and copies no code or assets |
+
+- Code-generated assets declared by README (no external image, audio or font files): panzercorn (raw WebXR shader, generated font atlas, synthesized audio), prismhoof (CC0; no image/audio/font assets and no game library shipped; six dev dependencies are build tooling), out-of-office (Apache-2.0; runtime-generated pixels/notes/words), unicorn-tycoon (Canvas paths and Web Audio; no audio files or libraries), unicorn-rescue (Canvas 2D/Web Audio; code-encoded sprites and font), jetout (Canvas paths; Web Audio music), rainbow-fight (RLE code sprites; Web Audio music), rainbowball-2 (Apache-2.0; runtime-generated pixels, font and audio), dr1ll3r (graphics and audio generated in code).
+- Code licenses verified but asset credits not documented explicitly in repository README files: javascript-tetris, javascript-pong, javascript-breakout, javascript-snakes, javascript-tiny-platformer, suupaa-yunikoon, hornbound, runicorn-zombie-apocalypse, unicorn-mining-co, railbow. These stay PARTIAL_OPEN_LICENSE; no assets are copied into this archive.
 - js13kGames 2026 entries not imported in this mission: repository license was not individually checked; legal classification is UNVERIFIED in the discovery catalog.
 - Classic PC commercial titles (Doom, Quake, Tomb Raider, Diablo, Warcraft, Command & Conquer, Half-Life, Fallout, Baldur's Gate, Civilization, StarCraft and the other priority references): original game code, names, music and art remain under their owners' rights. The archive links only; users must supply legally obtained original files for emulator routes.
 - Source-vault projects keep their own upstream LICENSE/NOTICE files in the source-vault snapshots; those files were not modified in this mission.
+- No ROM, BIOS, WAD, game code, sprites, audio or screenshots are redistributed by this archive; all imported games are linked only.
 
 ## Source-vault PC/retro priority licenses
 
