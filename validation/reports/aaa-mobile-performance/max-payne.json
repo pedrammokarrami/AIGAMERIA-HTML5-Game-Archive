@@ -1,7 +1,7 @@
 {
   "game_id": "max-payne",
   "title": "Max Payne",
-  "measured_at": "2026-12-19T22:51:29.730Z",
+  "measured_at": "2026-12-19T23:28:41.703Z",
   "tested_url": "https://maxpayne.cc/?level=part1_level1",
   "classification": "software_rendering_limited_phone_profile",
   "hardware_phone_verified": false,
@@ -15,11 +15,11 @@
     "desktop_1280x720_dpr1_reference"
   ],
   "observations": [
-    "Both measured contexts used the software renderer (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)); the phone baseline rAF rate was 3.5 fps and the desktop reference measured 1.9 fps in this run under concurrent CI test load. Desktop playability is verified separately by the real-playability run (60 fps recorded there in the same CI job); this phone result is a SwiftShader software-rendering measurement, not hardware-phone performance.",
-    "Phone baseline: rAF 3.5 fps; engine Present cadence 4 fps at 1264x584.",
-    "DPR 1 measured 6.7 fps (Present 6.2 fps at 1038x480) against the DPR 2 baseline 3.5 fps.",
-    "?profile=ultralite measured 7.5 fps (Present 7 fps at 1038x480) against the DPR 2 baseline 3.5 fps.",
-    "WebGL 2 compatibility mode (mp.forceWebGL2=1) measured 3 fps against the DPR 2 baseline 3.5 fps.",
+    "Both measured contexts used the software renderer (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)); the phone baseline rAF rate was 2.5 fps and the desktop reference measured 2.9 fps in this run under concurrent CI test load. Desktop playability is verified separately by the real-playability run (60 fps recorded there in the same CI job); this phone result is a SwiftShader software-rendering measurement, not hardware-phone performance.",
+    "Phone baseline: rAF 2.5 fps; engine Present cadence 3.6 fps at 1264x584.",
+    "DPR 1 measured 5.5 fps (Present 5.5 fps at 1038x480) against the DPR 2 baseline 2.5 fps.",
+    "?profile=ultralite measured 6.7 fps (Present 6.5 fps at 1038x480) against the DPR 2 baseline 2.5 fps.",
+    "WebGL 2 compatibility mode (mp.forceWebGL2=1) measured 2.3 fps against the DPR 2 baseline 2.5 fps.",
     "The 390x844 portrait phone profile did not show a non-blank gameplay frame (the game switches its phone layout to landscape); portrait rAF/Present numbers are still measured from the running page, and the 844x390 landscape variant and the 390x844/844x390 real-playability mobile run carry the visible gameplay-frame evidence."
   ],
   "variants": [
@@ -38,10 +38,10 @@
       "gameplay_frame_visible": false,
       "raf_fps": {
         "measured": true,
-        "frames": 13,
-        "measured_ms": 3280,
-        "median_frame_ms": 283.33,
-        "fps": 3.5
+        "frames": 9,
+        "measured_ms": 3487,
+        "median_frame_ms": 399.99,
+        "fps": 2.5
       },
       "engine_present": {
         "events_found": 7,
@@ -49,15 +49,15 @@
           "count": 1,
           "width": 1264,
           "height": 584,
-          "seconds": 1.4
+          "seconds": 1.6
         },
         "last": {
           "count": 600,
           "width": 1264,
           "height": 584,
-          "seconds": 152.5
+          "seconds": 166.1
         },
-        "cadence_fps": 4,
+        "cadence_fps": 3.6,
         "resolutions": [
           "1264x584"
         ]
@@ -66,7 +66,7 @@
         "samples": 6,
         "changed": 0,
         "interval_ms": 350,
-        "window_ms": 51685,
+        "window_ms": 61470,
         "changed_ratio": 0
       },
       "input_to_visible_change_ms": null,
@@ -80,10 +80,10 @@
         "sharedArrayBuffer": true,
         "localStorageKeys": 3,
         "storage_estimate": {
-          "quota": 10738123091,
-          "usage": 704851,
+          "quota": 10738122544,
+          "usage": 704304,
           "usageDetails": {
-            "fileSystem": 704851
+            "fileSystem": 704304
           }
         },
         "persistent_storage": false
@@ -107,8 +107,8 @@
       },
       "page_errors": [],
       "console_error_count": 0,
-      "duration_ms": 168658,
-      "boot_elapsed_ms": 65398,
+      "duration_ms": 183319,
+      "boot_elapsed_ms": 71003,
       "canvas_box": {
         "x": 0,
         "y": 0,
@@ -117,7 +117,7 @@
       },
       "pixel_stats": null,
       "note": "No non-blank gameplay frame appeared before the frame timeout.",
-      "engine_log_excerpt": "ct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1264x584 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1264x584 at 1.4 sCreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 53742 played 52096 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0audio running: mixed 270831 played 269568 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)files: pack boot read: 3517 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldaudio running: mixed 496402 played 494848 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentaudio running: mixed 716004 played 714496 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 100: 1264x584 at 20.1 sRN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 934231 played 932736 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1159887 played 1158528 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1380095 played 1378688 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1595228 played 1593856 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1818049 played 1816576 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1264x584 at 49.3 saudio running: mixed 2037290 played 2035712 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2253878 played 2252672 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0dsound stream 3: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 364 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 10801383)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 3: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 370 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 10801383)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)audio running: mixed 2483916 played 2480256 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 238dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 21 Unlocks)  thread c: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)d3d8 Present 300: 1264x584 at 77.1 sd3d8 Present 400: 1264x584 at 101.7 sdsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 409 Unlocks)  thread c: in d3d8.dll!IDirect3DDevice8::Present (ret 1042a491)  thread 10: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)dsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 410 Unlocks)  thread c: guest code after kernel32.dll!ReleaseMutex (ret 10025447)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)audio running: mixed 4482958 played 4481307 frames, silence 25064, resyncs 2 (skipped 27523), overwritten 5537, peak 32767/32767, clipped 313d3d8 Present 500: 1264x584 at 132.7 sdsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 1219 Unlocks)audio running: mixed 5817902 played 5816806 frames, silence 29096, resyncs 3 (skipped 32142), overwritten 5537, peak 32767/32767, clipped 313files: pack part1_level1 read: 2135 reads 43.7 MB from the pack, 403 reads 3.1 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB heldd3d8 Present 600: 1264x584 at 152.5 s"
+      "engine_log_excerpt": "f active (tools/recomp/patches.py)PATCH 004cd61e active (tools/recomp/patches.py)PATCH 004cd66d active (tools/recomp/patches.py)PATCH 1020437f active (tools/recomp/patches.py)PATCH 1002b048 active (tools/recomp/patches.py)heap: compact range 008e0000-1000000010 images mapped, guest memory 352 MBDllMain msvcrt.dll (10803428)DllMain mfc42.dll (106065ff)LoadLibraryA(C:\\WINDOWS\\system32\\MFC42LOC.DLL) -> not foundDllMain msvcirt.dll (10a01000)DllMain msvcp60.dll (10901000)DllMain rlmfc.dll (100283a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1264x565 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1264x584 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1264x584 at 1.6 sCreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 9386 played 7937 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0audio running: mixed 238069 played 236929 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)files: pack boot read: 3515 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldaudio running: mixed 451287 played 449409 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentaudio running: mixed 674621 played 673025 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8067/32767, clipped 0d3d8 Present 100: 1264x584 at 20.8 sRN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 895426 played 893569 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1109479 played 1107457 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1329967 played 1328385 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1550373 played 1548801 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1770963 played 1769345 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1996896 played 1995137 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1264x584 at 52.7 saudio running: mixed 2216076 played 2214785 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2432352 played 2430849 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0dsound stream 3: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 347 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 10801383)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)RN_JUMP: done at frame 238audio running: mixed 2899507 played 2899507 frames, silence 7118, resyncs 0 (skipped 0), overwritten 0, peak 10139/32767, clipped 0dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 118 Unlocks)  thread c: in kernel32.dll!WaitForSingleObject (ret 10302d90)  thread 10: in kernel32.dll!ReadFile (ret 1001548c)audio running: mixed 3111011 played 3109884 frames, silence 7789, resyncs 1 (skipped 10344), overwritten 0, peak 32767/32767, clipped 231d3d8 Present 300: 1264x584 at 83.6 sd3d8 Present 400: 1264x584 at 111.6 sd3d8 Present 500: 1264x584 at 145.3 sfiles: pack part1_level1 read: 2135 reads 43.7 MB from the pack, 428 reads 3.3 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB heldd3d8 Present 600: 1264x584 at 166.1 s"
     },
     {
       "id": "phone_844x390_dpr2_landscape",
@@ -134,26 +134,26 @@
       "gameplay_frame_visible": true,
       "raf_fps": {
         "measured": true,
-        "frames": 9,
-        "measured_ms": 3040,
-        "median_frame_ms": 383.31,
-        "fps": 2.6
+        "frames": 7,
+        "measured_ms": 3055,
+        "median_frame_ms": 466.64,
+        "fps": 2.1
       },
       "engine_present": {
-        "events_found": 7,
+        "events_found": 5,
         "first": {
-          "count": 1,
+          "count": 100,
           "width": 1264,
           "height": 584,
-          "seconds": 8.7
+          "seconds": 36.1
         },
         "last": {
-          "count": 600,
+          "count": 500,
           "width": 1264,
           "height": 584,
-          "seconds": 196.7
+          "seconds": 179.7
         },
-        "cadence_fps": 3.2,
+        "cadence_fps": 2.8,
         "resolutions": [
           "1264x584"
         ]
@@ -162,10 +162,10 @@
         "samples": 6,
         "changed": 6,
         "interval_ms": 350,
-        "window_ms": 74197,
+        "window_ms": 75108,
         "changed_ratio": 1
       },
-      "input_to_visible_change_ms": 10193,
+      "input_to_visible_change_ms": 2284,
       "input_visible_change": true,
       "storage": {
         "localStorage": true,
@@ -176,10 +176,10 @@
         "sharedArrayBuffer": true,
         "localStorageKeys": 3,
         "storage_estimate": {
-          "quota": 10738122844,
-          "usage": 704604,
+          "quota": 10738122297,
+          "usage": 704057,
           "usageDetails": {
-            "fileSystem": 704604
+            "fileSystem": 704057
           }
         },
         "persistent_storage": false
@@ -203,8 +203,8 @@
       },
       "page_errors": [],
       "console_error_count": 0,
-      "duration_ms": 204786,
-      "boot_elapsed_ms": 88580,
+      "duration_ms": 207217,
+      "boot_elapsed_ms": 95397,
       "canvas_box": {
         "x": 0,
         "y": 0,
@@ -215,11 +215,11 @@
         "width": 1688,
         "height": 780,
         "sampled_pixels": 20678,
-        "unique_colors": 5222,
+        "unique_colors": 5963,
         "dominant_fraction": 0.2352,
         "non_dominant_fraction": 0.7648
       },
-      "engine_log_excerpt": "40fb-9704-cf232bda9051'., try 4audio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: save/registry.tsv blob:https://maxpayne.cc/aed492e7-7667-40fb-9704-cf232bda9051 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/aed492e7-7667-40fb-9704-cf232bda9051'., try 5CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1264x565 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1264x584 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1264x584 at 8.7 saudio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0CreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 161885 played 160513 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 387894 played 386305 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 5808/32767, clipped 0files: pack boot read: 3517 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldaudio running: mixed 605886 played 604673 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 817887 played 816385 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentd3d8 Present 100: 1264x584 at 34.2 saudio running: mixed 1040778 played 1039489 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1265755 played 1264385 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 1485635 played 1484417 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1706222 played 1704961 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1921957 played 1920641 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2140714 played 2139393 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1264x584 at 69.5 sdsound stream 3: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 636 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 10801383)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)RN_JUMP: done at frame 238dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 34 Unlocks)  thread c: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)audio running: mixed 3282130 played 3278290 frames, silence 2597, resyncs 1 (skipped 5110), overwritten 0, peak 10084/32767, clipped 0dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 112 Unlocks)  thread c: in kernel32.dll!WaitForSingleObject (ret 10302d90)  thread 10: in kernel32.dll!ReadFile (ret 1001548c)d3d8 Present 300: 1264x584 at 101.1 sd3d8 Present 400: 1264x584 at 130.0 sd3d8 Present 500: 1264x584 at 163.0 sdsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 1343 Unlocks)  thread c: in d3d8.dll!IDirect3DDevice8::Present (ret 1042a491)  thread 10: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)audio running: mixed 6801999 played 6800976 frames, silence 15666, resyncs 2 (skipped 21249), overwritten 1291, peak 32767/32767, clipped 330pointer lockedpage key 11 down t 191825.3d3d8 Present 600: 1264x584 at 196.7 spage key 11 up t 202012.3"
+      "engine_log_excerpt": "syncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 100: 1264x584 at 36.1 saudio running: mixed 1241399 played 1239913 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 1470768 played 1468777 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1678282 played 1676521 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1914892 played 1913321 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2114777 played 2113129 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1264x584 at 76.1 sdsound stream 3: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 678 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 10801383)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 4: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 2 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 10801383)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 3: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 686 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 10801383)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)audio running: mixed 3452049 played 3450864 frames, silence 0, resyncs 1 (skipped 11655), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 238dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 28 Unlocks)  thread c: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)audio running: mixed 3699653 played 3698132 frames, silence 156, resyncs 1 (skipped 11655), overwritten 0, peak 10139/32767, clipped 0dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 114 Unlocks)  thread c: in kernel32.dll!WaitForSingleObject (ret 10302d90)  thread 10: in kernel32.dll!ReadFile (ret 1001548c)audio running: mixed 3904653 played 3903155 frames, silence 6490, resyncs 2 (skipped 17956), overwritten 0, peak 32767/32767, clipped 81d3d8 Present 300: 1264x584 at 112.3 sdsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 584 Unlocks)audio running: mixed 4555958 played 4554685 frames, silence 12678, resyncs 3 (skipped 24282), overwritten 0, peak 32767/32767, clipped 336d3d8 Present 400: 1264x584 at 143.7 sdsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 533 Unlocks)audio running: mixed 5898577 played 5897434 frames, silence 18980, resyncs 4 (skipped 30485), overwritten 0, peak 32767/32767, clipped 336d3d8 Present 500: 1264x584 at 179.7 saudio running: mixed 7419543 played 7419543 frames, silence 19175, resyncs 4 (skipped 30485), overwritten 0, peak 32767/32767, clipped 336dsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 1498 Unlocks)audio running: mixed 7663061 played 7661432 frames, silence 19334, resyncs 4 (skipped 30485), overwritten 0, peak 32767/32767, clipped 336pointer lockedpage key 11 down t 201627.5files: pack part1_level1 read: 2134 reads 43.7 MB from the pack, 602 reads 4.6 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB helddsound stream 4: held, the game did not refill (11028 frames, 22050 Hz, 1 ch, 119 Unlocks)dsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 2042 Unlocks)audio running: mixed 8306224 played 8306224 frames, silence 37838, resyncs 4 (skipped 30485), overwritten 0, peak 32767/32767, clipped 336dsound stream 4: held, the game did not refill (11028 frames, 22050 Hz, 1 ch, 120 Unlocks)dsound stream 3: held, the game did not refill (16528 frames, 27427 Hz, 1 ch, 750 Unlocks)page key 11 up t 203896.2"
     },
     {
       "id": "phone_390x844_dpr2_webgl2_compat",
@@ -236,10 +236,10 @@
       "gameplay_frame_visible": false,
       "raf_fps": {
         "measured": true,
-        "frames": 10,
-        "measured_ms": 3348,
-        "median_frame_ms": 333.32,
-        "fps": 3
+        "frames": 9,
+        "measured_ms": 3284,
+        "median_frame_ms": 433.31,
+        "fps": 2.3
       },
       "engine_present": {
         "events_found": 7,
@@ -247,15 +247,15 @@
           "count": 1,
           "width": 1264,
           "height": 584,
-          "seconds": 8.8
+          "seconds": 8.9
         },
         "last": {
           "count": 600,
           "width": 1264,
           "height": 584,
-          "seconds": 146
+          "seconds": 158.1
         },
-        "cadence_fps": 4.4,
+        "cadence_fps": 4,
         "resolutions": [
           "1264x584"
         ]
@@ -264,7 +264,7 @@
         "samples": 6,
         "changed": 0,
         "interval_ms": 350,
-        "window_ms": 52562,
+        "window_ms": 54605,
         "changed_ratio": 0
       },
       "input_to_visible_change_ms": null,
@@ -278,10 +278,10 @@
         "sharedArrayBuffer": true,
         "localStorageKeys": 3,
         "storage_estimate": {
-          "quota": 10738124891,
-          "usage": 706651,
+          "quota": 10738113504,
+          "usage": 695264,
           "usageDetails": {
-            "fileSystem": 706651
+            "fileSystem": 695264
           }
         },
         "persistent_storage": false
@@ -305,8 +305,8 @@
       },
       "page_errors": [],
       "console_error_count": 0,
-      "duration_ms": 160320,
-      "boot_elapsed_ms": 65516,
+      "duration_ms": 175580,
+      "boot_elapsed_ms": 73102,
       "canvas_box": {
         "x": 0,
         "y": 0,
@@ -315,7 +315,7 @@
       },
       "pixel_stats": null,
       "note": "No non-blank gameplay frame appeared before the frame timeout.",
-      "engine_log_excerpt": "XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/98f76a4e-40a1-4752-a49f-c561747131b6'., try 3files: save/registry.tsv blob:https://maxpayne.cc/98f76a4e-40a1-4752-a49f-c561747131b6 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/98f76a4e-40a1-4752-a49f-c561747131b6'., try 4audio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: save/registry.tsv blob:https://maxpayne.cc/98f76a4e-40a1-4752-a49f-c561747131b6 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/98f76a4e-40a1-4752-a49f-c561747131b6'., try 5CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1264x565 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1264x584 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1264x584 at 8.8 saudio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0CreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 141525 played 140516 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 366565 played 365412 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 5808/32767, clipped 0files: pack boot read: 3517 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldaudio running: mixed 588954 played 587620 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentd3d8 Present 100: 1264x584 at 28.2 saudio running: mixed 808007 played 806372 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 1025809 played 1024228 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1248611 played 1247460 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1463532 played 1462244 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1692615 played 1691108 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1264x584 at 51.7 saudio running: mixed 1904549 played 1903204 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0dsound stream 3: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 355 Unlocks)  thread c: guest code after kernel32.dll!HeapFree (ret 10801434)  thread 10: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)audio running: mixed 2125646 played 2124516 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 238dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 115 Unlocks)  thread c: in d3d8.dll!IDirect3DDevice8::Present (ret 1042a491)  thread 10: in kernel32.dll!ReadFile (ret 1001548c)audio running: mixed 2589597 played 2586434 frames, silence 1570, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 145d3d8 Present 300: 1264x584 at 75.9 sd3d8 Present 400: 1264x584 at 98.1 sd3d8 Present 500: 1264x584 at 122.3 sdsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 1053 Unlocks)  thread c: in d3d8.dll!IDirect3DDevice8::Present (ret 1042a491)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)files: pack part1_level1 read: 2135 reads 43.7 MB from the pack, 325 reads 2.5 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB heldd3d8 Present 600: 1264x584 at 146.0 s"
+      "engine_log_excerpt": "0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: save/registry.tsv blob:https://maxpayne.cc/116035bd-6935-43ce-993d-2b4b3f2b19be bytes=0-30663: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/116035bd-6935-43ce-993d-2b4b3f2b19be'., try 5CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1264x565 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1264x584 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1264x584 at 8.9 saudio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0CreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 121358 played 120064 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 340017 played 338816 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: pack boot read: 3517 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldaudio running: mixed 564759 played 563200 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentaudio running: mixed 784158 played 782464 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 100: 1264x584 at 29.9 sRN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 1000862 played 999424 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1224843 played 1222528 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1443131 played 1439104 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1660427 played 1658240 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1881068 played 1878784 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1264x584 at 59.0 saudio running: mixed 2108220 played 2105472 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 237audio running: mixed 2552448 played 2550912 frames, silence 0, resyncs 1 (skipped 4864), overwritten 0, peak 10084/32767, clipped 0dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 120 Unlocks)  thread c: in kernel32.dll!WaitForSingleObject (ret 10302d90)  thread 10: in kernel32.dll!ReadFile (ret 1001548c)d3d8 Present 300: 1264x584 at 83.6 sdsound stream 3: held, the game did not refill (11028 frames, 22050 Hz, 1 ch, 278 Unlocks)  thread c: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 401 Unlocks)  thread c: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)audio running: mixed 3224856 played 3223836 frames, silence 8617, resyncs 2 (skipped 13893), overwritten 0, peak 32767/32767, clipped 265d3d8 Present 400: 1264x584 at 107.7 sdsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 388 Unlocks)  thread c: in d3d8.dll!IDirect3DDevice8::Present (ret 1042a491)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)d3d8 Present 500: 1264x584 at 133.8 sfiles: pack part1_level1 read: 2135 reads 43.7 MB from the pack, 364 reads 2.8 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB heldd3d8 Present 600: 1264x584 at 158.1 s"
     },
     {
       "id": "phone_390x844_dpr2_ultralite_profile",
@@ -332,10 +332,10 @@
       "gameplay_frame_visible": false,
       "raf_fps": {
         "measured": true,
-        "frames": 23,
-        "measured_ms": 3063,
-        "median_frame_ms": 133.33,
-        "fps": 7.5
+        "frames": 21,
+        "measured_ms": 3040,
+        "median_frame_ms": 149.99,
+        "fps": 6.7
       },
       "engine_present": {
         "events_found": 8,
@@ -343,15 +343,15 @@
           "count": 1,
           "width": 1038,
           "height": 480,
-          "seconds": 8.5
+          "seconds": 8.8
         },
         "last": {
           "count": 700,
           "width": 1038,
           "height": 480,
-          "seconds": 108.6
+          "seconds": 115.7
         },
-        "cadence_fps": 7,
+        "cadence_fps": 6.5,
         "resolutions": [
           "1038x480"
         ]
@@ -360,7 +360,7 @@
         "samples": 6,
         "changed": 0,
         "interval_ms": 350,
-        "window_ms": 18008,
+        "window_ms": 18489,
         "changed_ratio": 0
       },
       "input_to_visible_change_ms": null,
@@ -374,10 +374,10 @@
         "sharedArrayBuffer": true,
         "localStorageKeys": 3,
         "storage_estimate": {
-          "quota": 10738115967,
-          "usage": 697727,
+          "quota": 10738118630,
+          "usage": 700390,
           "usageDetails": {
-            "fileSystem": 697727
+            "fileSystem": 700390
           }
         },
         "persistent_storage": false
@@ -401,8 +401,8 @@
       },
       "page_errors": [],
       "console_error_count": 0,
-      "duration_ms": 112242,
-      "boot_elapsed_ms": 56208,
+      "duration_ms": 123668,
+      "boot_elapsed_ms": 62393,
       "canvas_box": {
         "x": 0,
         "y": 0,
@@ -411,7 +411,7 @@
       },
       "pixel_stats": null,
       "note": "No non-blank gameplay frame appeared before the frame timeout.",
-      "engine_log_excerpt": "ange 008e0000-1000000010 images mapped, guest memory 288 MBDllMain msvcrt.dll (10803428)DllMain mfc42.dll (106065ff)LoadLibraryA(C:\\WINDOWS\\system32\\MFC42LOC.DLL) -> not foundDllMain msvcirt.dll (10a01000)DllMain msvcp60.dll (10901000)DllMain rlmfc.dll (100283a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04files: save/registry.tsv blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc'., try 1files: save/registry.tsv blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc'., try 2files: save/registry.tsv blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc'., try 3files: save/registry.tsv blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc'., try 4audio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: save/registry.tsv blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/fe6def24-55cf-4742-83c8-6dc58614a8dc'., try 5CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1038x461 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1038x480 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1038x480 at 8.5 saudio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0CreateThread 108037c5(011a3e40) -> thread 10 suspendedaudio running: mixed 174268 played 172928 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 395513 played 393984 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentd3d8 Present 100: 1038x480 at 23.5 saudio running: mixed 616267 played 615296 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8067/32767, clipped 0RN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 833904 played 832768 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1056815 played 1055488 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1275115 played 1273728 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1497894 played 1496448 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1038x480 at 44.9 saudio running: mixed 1735703 played 1734144 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 243audio running: mixed 1940321 played 1938816 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 10084/32767, clipped 0audio running: mixed 2162418 played 2161024 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 169d3d8 Present 300: 1038x480 at 61.1 sd3d8 Present 400: 1038x480 at 73.5 sd3d8 Present 500: 1038x480 at 87.6 sd3d8 Present 600: 1038x480 at 100.4 sd3d8 Present 700: 1038x480 at 108.6 s"
+      "engine_log_excerpt": "t range 008e0000-1000000010 images mapped, guest memory 288 MBDllMain msvcrt.dll (10803428)DllMain mfc42.dll (106065ff)LoadLibraryA(C:\\WINDOWS\\system32\\MFC42LOC.DLL) -> not foundDllMain msvcirt.dll (10a01000)DllMain msvcp60.dll (10901000)DllMain rlmfc.dll (100283a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04files: save/registry.tsv blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393'., try 1files: save/registry.tsv blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393'., try 2files: save/registry.tsv blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393'., try 3files: save/registry.tsv blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393'., try 4audio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: save/registry.tsv blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/f089bbfb-d357-4de9-ad61-433d757da393'., try 5CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1038x461 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1038x480 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1038x480 at 8.8 saudio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0CreateThread 108037c5(011a3e40) -> thread 10 suspendedaudio running: mixed 124150 played 122344 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 345072 played 342888 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 1129/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 76 (mode 1 level ''): sentd3d8 Present 100: 1038x480 at 23.5 saudio running: mixed 567137 played 565224 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 137 (mode 1 level ''): sentaudio running: mixed 784728 played 783080 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1005128 played 1003496 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1225723 played 1223528 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1446363 played 1444584 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0d3d8 Present 200: 1038x480 at 47.7 saudio running: mixed 1668926 played 1666792 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1902898 played 1900904 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: done at frame 241audio running: mixed 2116555 played 2114792 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 10084/32767, clipped 0d3d8 Present 300: 1038x480 at 64.6 sd3d8 Present 400: 1038x480 at 79.1 sd3d8 Present 500: 1038x480 at 94.7 sd3d8 Present 600: 1038x480 at 107.5 sd3d8 Present 700: 1038x480 at 115.7 s"
     },
     {
       "id": "phone_390x844_dpr1",
@@ -428,10 +428,10 @@
       "gameplay_frame_visible": false,
       "raf_fps": {
         "measured": true,
-        "frames": 23,
-        "measured_ms": 3198,
-        "median_frame_ms": 149.99,
-        "fps": 6.7
+        "frames": 15,
+        "measured_ms": 3082,
+        "median_frame_ms": 183.32,
+        "fps": 5.5
       },
       "engine_present": {
         "events_found": 7,
@@ -445,9 +445,9 @@
           "count": 600,
           "width": 1038,
           "height": 480,
-          "seconds": 97.9
+          "seconds": 110.9
         },
-        "cadence_fps": 6.2,
+        "cadence_fps": 5.5,
         "resolutions": [
           "1038x480"
         ]
@@ -456,7 +456,7 @@
         "samples": 6,
         "changed": 0,
         "interval_ms": 350,
-        "window_ms": 17431,
+        "window_ms": 22472,
         "changed_ratio": 0
       },
       "input_to_visible_change_ms": null,
@@ -470,10 +470,10 @@
         "sharedArrayBuffer": true,
         "localStorageKeys": 3,
         "storage_estimate": {
-          "quota": 10738120084,
-          "usage": 701844,
+          "quota": 10738116492,
+          "usage": 698252,
           "usageDetails": {
-            "fileSystem": 701844
+            "fileSystem": 698252
           }
         },
         "persistent_storage": false
@@ -497,8 +497,8 @@
       },
       "page_errors": [],
       "console_error_count": 0,
-      "duration_ms": 108148,
-      "boot_elapsed_ms": 50159,
+      "duration_ms": 126647,
+      "boot_elapsed_ms": 53939,
       "canvas_box": {
         "x": 0,
         "y": 0,
@@ -507,7 +507,7 @@
       },
       "pixel_stats": null,
       "note": "No non-blank gameplay frame appeared before the frame timeout.",
-      "engine_log_excerpt": "e 12.9 MB, ready in 14 ms, at 1612 msgpu.js: adapter webgpu-js webgl2 WebGPU.js on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) compataudio worklet up, context running at 44100 Hz, ring 16384 framesfiles: pack boot light: 443 extents, 17.2 MB in 5 segments, from the pagefiles: pack part1_level1 light: 743 extents, 38.3 MB in 10 segmentsPATCH 008a6307 active (tools/recomp/patches.py)PATCH 00635698 active (tools/recomp/patches.py)PATCH 006356b9 active (tools/recomp/patches.py)PATCH 006356bc active (tools/recomp/patches.py)PATCH 006356c9 active (tools/recomp/patches.py)PATCH 006356cb active (tools/recomp/patches.py)PATCH 006356cf active (tools/recomp/patches.py)PATCH 004cd61e active (tools/recomp/patches.py)PATCH 004cd66d active (tools/recomp/patches.py)PATCH 1020437f active (tools/recomp/patches.py)PATCH 1002b048 active (tools/recomp/patches.py)heap: compact range 008e0000-1000000010 images mapped, guest memory 352 MBDllMain msvcrt.dll (10803428)DllMain mfc42.dll (106065ff)LoadLibraryA(C:\\WINDOWS\\system32\\MFC42LOC.DLL) -> not foundDllMain msvcirt.dll (10a01000)DllMain msvcp60.dll (10901000)DllMain rlmfc.dll (100283a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1038x461 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1038x480 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1038x480 at 1.1 sCreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 61004 played 59763 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 280420 played 279027 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0files: pack boot read: 3517 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldRN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 76 (mode 1 level ''): sentd3d8 Present 100: 1038x480 at 12.1 sRN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 137 (mode 1 level ''): sentaudio running: mixed 500957 played 499443 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 719425 played 717811 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 939832 played 938227 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1160253 played 1158771 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1381822 played 1380595 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0d3d8 Present 200: 1038x480 at 36.5 saudio running: mixed 1603602 played 1602419 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1825740 played 1820275 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: done at frame 242audio running: mixed 2058275 played 2053107 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 46audio running: mixed 2275803 played 2270579 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 241d3d8 Present 300: 1038x480 at 56.6 saudio running: mixed 2498636 played 2493299 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 362d3d8 Present 400: 1038x480 at 72.5 sd3d8 Present 500: 1038x480 at 86.4 sfiles: pack part1_level1 read: 2152 reads 43.8 MB from the pack, 113 reads 0.9 MB not in it, 23 reads 0.2 MB let go, peak 20.0 MB heldd3d8 Present 600: 1038x480 at 97.9 s"
+      "engine_log_excerpt": "006356cf active (tools/recomp/patches.py)PATCH 004cd61e active (tools/recomp/patches.py)PATCH 004cd66d active (tools/recomp/patches.py)PATCH 1020437f active (tools/recomp/patches.py)PATCH 1002b048 active (tools/recomp/patches.py)heap: compact range 008e0000-1000000010 images mapped, guest memory 352 MBDllMain msvcrt.dll (10803428)DllMain mfc42.dll (106065ff)LoadLibraryA(C:\\WINDOWS\\system32\\MFC42LOC.DLL) -> not foundDllMain msvcirt.dll (10a01000)DllMain msvcp60.dll (10901000)DllMain rlmfc.dll (100283a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1038x461 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1038x480 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1038x480 at 1.1 sCreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 68895 played 67584 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 291492 played 290176 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0files: pack boot read: 3517 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldRN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentd3d8 Present 100: 1038x480 at 12.0 sRN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 511476 played 510336 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 730540 played 729088 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 952645 played 951296 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1171024 played 1170048 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1395360 played 1394048 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0d3d8 Present 200: 1038x480 at 39.3 saudio running: mixed 1612668 played 1611008 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1834589 played 1833344 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0dsound stream 3: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 163 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 10801383)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 3: held, the game did not refill (22050 frames, 44100 Hz, 2 ch, 167 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 10801383)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)RN_JUMP: done at frame 241audio running: mixed 2067201 played 2065280 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 10084/32767, clipped 0audio running: mixed 2288273 played 2286208 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 57audio running: mixed 2509147 played 2507136 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 182d3d8 Present 300: 1038x480 at 61.2 sd3d8 Present 400: 1038x480 at 77.3 sd3d8 Present 500: 1038x480 at 93.7 sfiles: pack part1_level1 read: 2151 reads 43.8 MB from the pack, 143 reads 1.1 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB helddsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 955 Unlocks)  thread c: guest code after d3d8.dll!IDirect3DDevice8::SetLight (ret 1040bb16)  thread 10: in dsound.dll!IDirectSoundBuffer::Unlock (ret 1030a2c6)d3d8 Present 600: 1038x480 at 110.9 s"
     },
     {
       "id": "desktop_1280x720_dpr1_reference",
@@ -524,26 +524,26 @@
       "gameplay_frame_visible": true,
       "raf_fps": {
         "measured": true,
-        "frames": 6,
-        "measured_ms": 3052,
-        "median_frame_ms": 533.31,
-        "fps": 1.9
+        "frames": 9,
+        "measured_ms": 3139,
+        "median_frame_ms": 349.99,
+        "fps": 2.9
       },
       "engine_present": {
-        "events_found": 6,
+        "events_found": 4,
         "first": {
-          "count": 1,
+          "count": 100,
           "width": 1280,
           "height": 720,
-          "seconds": 1
+          "seconds": 20
         },
         "last": {
-          "count": 500,
+          "count": 400,
           "width": 1280,
           "height": 720,
-          "seconds": 153.5
+          "seconds": 142.6
         },
-        "cadence_fps": 3.3,
+        "cadence_fps": 2.4,
         "resolutions": [
           "1280x720"
         ]
@@ -552,10 +552,10 @@
         "samples": 6,
         "changed": 6,
         "interval_ms": 350,
-        "window_ms": 61907,
+        "window_ms": 88334,
         "changed_ratio": 1
       },
-      "input_to_visible_change_ms": 6131,
+      "input_to_visible_change_ms": 19043,
       "input_visible_change": true,
       "storage": {
         "localStorage": true,
@@ -593,8 +593,8 @@
       },
       "page_errors": [],
       "console_error_count": 0,
-      "duration_ms": 164165,
-      "boot_elapsed_ms": 76250,
+      "duration_ms": 211872,
+      "boot_elapsed_ms": 73747,
       "canvas_box": {
         "x": 0,
         "y": 0,
@@ -605,11 +605,11 @@
         "width": 1280,
         "height": 720,
         "sampled_pixels": 25680,
-        "unique_colors": 8639,
+        "unique_colors": 8262,
         "dominant_fraction": 0.2423,
         "non_dominant_fraction": 0.7577
       },
-      "engine_log_excerpt": "ning at 44100 Hz, ring 16384 framesfiles: pack boot hd: 407 extents, 19.1 MB in 5 segments, from the pagefiles: pack part1_level1 hd: 797 extents, 76.6 MB in 20 segmentsPATCH 008a6307 active (tools/recomp/patches.py)PATCH 00635698 active (tools/recomp/patches.py)PATCH 006356b9 active (tools/recomp/patches.py)PATCH 006356bc active (tools/recomp/patches.py)PATCH 006356c9 active (tools/recomp/patches.py)PATCH 006356cb active (tools/recomp/patches.py)PATCH 006356cf active (tools/recomp/patches.py)PATCH 004cd61e active (tools/recomp/patches.py)PATCH 004cd66d active (tools/recomp/patches.py)PATCH 1020437f active (tools/recomp/patches.py)PATCH 1002b048 active (tools/recomp/patches.py)10 images mapped, guest memory 1280 MBDllMain msvcrt.dll (10803428)DllMain mfc42.dll (106065ff)LoadLibraryA(C:\\WINDOWS\\system32\\MFC42LOC.DLL) -> not foundDllMain msvcirt.dll (10a01000)DllMain msvcp60.dll (10901000)DllMain rlmfc.dll (100283a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1280x701 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1280x720 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1280x720 at 1.0 sCreateThread 108037c5(118dacf0) -> thread 10 suspendedaudio running: mixed 72625 played 70988 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 300698 played 299340 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 806/32767, clipped 0files: pack boot read: 3412 reads 29.8 MB from the pack, 305 reads 2.7 MB not in it, 0 reads 0.0 MB let go, peak 19.1 MB heldaudio running: mixed 515512 played 514124 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentd3d8 Present 100: 1280x720 at 18.6 saudio running: mixed 730029 played 728396 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 958041 played 955596 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1176498 played 1174348 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1395127 played 1392588 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1613505 played 1611340 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1835047 played 1832780 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2051184 played 2048844 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2289137 played 2286924 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1280x720 at 58.3 saudio running: mixed 2504288 played 2503500 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 235dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 32 Unlocks)  thread c: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)audio running: mixed 3187311 played 3185918 frames, silence 6463, resyncs 1 (skipped 7537), overwritten 0, peak 10139/32767, clipped 0d3d8 Present 300: 1280x720 at 95.5 sd3d8 Present 400: 1280x720 at 121.7 spointer lockedpage key 11 down t 155345.2d3d8 Present 500: 1280x720 at 153.5 spage key 11 up t 161467.2"
+      "engine_log_excerpt": "lence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 293363 played 292352 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: pack boot read: 3412 reads 29.8 MB from the pack, 305 reads 2.7 MB not in it, 0 reads 0.0 MB let go, peak 19.1 MB heldaudio running: mixed 510828 played 509696 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 76 (mode 1 level ''): sentaudio running: mixed 734130 played 732928 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 100: 1280x720 at 20.0 saudio running: mixed 956631 played 955520 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 137 (mode 1 level ''): sentaudio running: mixed 1176660 played 1175680 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1395972 played 1394816 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1615045 played 1613568 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1837424 played 1835776 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2050072 played 2048768 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2281792 played 2280320 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1280x720 at 58.9 saudio running: mixed 2500573 played 2499072 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2945278 played 2943688 frames, silence 0, resyncs 1 (skipped 6216), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 238dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 20 Unlocks)  thread c: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)audio running: mixed 3175525 played 3173312 frames, silence 1032, resyncs 1 (skipped 6216), overwritten 0, peak 32767/32767, clipped 23d3d8 Present 300: 1280x720 at 91.1 sdsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 597 Unlocks)  thread c: in d3d8.dll!IDirect3DDevice8::Present (ret 1042a491)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 598 Unlocks)  thread c: guest code after kernel32.dll!SetLastError (ret 1080387e)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 599 Unlocks)  thread c: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 4: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 600 Unlocks)  thread c: guest code after kernel32.dll!SetLastError (ret 1080387e)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)audio running: mixed 4089166 played 4087460 frames, silence 79719, resyncs 4 (skipped 85771), overwritten 35011, peak 32767/32767, clipped 255d3d8 Present 400: 1280x720 at 142.6 sdsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 1032 Unlocks)dsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 1033 Unlocks)dsound stream 5: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 1034 Unlocks)audio running: mixed 6268845 played 6267541 frames, silence 152754, resyncs 8 (skipped 159047), overwritten 54339, peak 32767/32767, clipped 255pointer lockedpage key 11 down t 188012.3page key 11 up t 207044.4"
     }
   ]
 }
