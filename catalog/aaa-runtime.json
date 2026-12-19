@@ -46,6 +46,115 @@
     "A user-file route is explicit; files supplied by the user would be processed locally in the browser and never uploaded by this archive.",
     "Fan projects are not official ports and are not affiliated with the original rights holders."
   ],
+  "legal_audit": {
+    "audited_at": "2026-12-19",
+    "summary": "Source-code licences were checked from the projects' own repositories, LICENSE files and notices. Game assets remain proprietary and are never stored or redistributed by this archive. Fan projects whose source-code licence could not be verified stay explicitly UNVERIFIED.",
+    "archive_redistribution": "No ROM, ISO, BIOS file, game data, cover or copyrighted screenshot is stored in this repository. Playwright screenshots stay in test artifacts only; evidence JSON files store pixel statistics, results and short log excerpts.",
+    "code_license_vs_game_assets": "A code licence covers only the fan port/recompilation source code. The original game data, music, textures, trademarks and cover art remain the property of their rights holders unless the project states otherwise.",
+    "runtimes": {
+      "max-payne": {
+        "source_code_license": "MIT License, Copyright (c) 2026 Caliko06 — verified at https://raw.githubusercontent.com/Caliko06/maxpayne-re/main/LICENSE",
+        "source_repository": "https://github.com/Caliko06/maxpayne-re",
+        "project_notice": "https://maxpayne.cc/notice.html",
+        "source_code_license_verified": true,
+        "game_assets": "Proprietary original retail Max Payne game data served from maxpayne.cc; not stored or redistributed here; the MIT licence covers the recompilation source code, not the game data.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Not affiliated with Remedy Entertainment, Rockstar Games or Take-Two Interactive.",
+        "legal_status": "PARTIAL_OPEN_LICENSE"
+      },
+      "max-payne-2": {
+        "source_code_license": "MIT License, Copyright (c) 2026 payne2-RE contributors — verified at https://raw.githubusercontent.com/Caliko06/max-payne-2-browser/main/LICENSE",
+        "source_repository": "https://github.com/Caliko06/max-payne-2-browser",
+        "project_notice": null,
+        "source_code_license_verified": true,
+        "game_assets": "Proprietary original Max Payne 2 game data streamed from maxpayne2.cc; not stored or redistributed here; the MIT licence covers the browser port source code, not the game data.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Not affiliated with Remedy Entertainment or Rockstar Games.",
+        "legal_status": "PARTIAL_OPEN_LICENSE"
+      },
+      "prince-of-persia": {
+        "source_code_license": "The Unlicense — verified from https://raw.githubusercontent.com/oklemenz/PrinceJS/master/LICENSE; the GitHub API for oklemenz/PrinceJS reports license.spdx_id \"Unlicense\" (repository pushed 2024-08-05, fork of ultrabolido/PrinceJS).",
+        "source_repository": "https://github.com/oklemenz/PrinceJS",
+        "project_notice": "https://princejs.com/",
+        "source_code_license_verified": true,
+        "game_assets": "Original MS-DOS Prince of Persia (1989) game assets and trademarks remain with their rights holders; the PrinceJS README states the project is a reimplementation, not the original 1989 game code and not an official port.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Fan reimplementation; not the original 1989 game code and not an official port.",
+        "legal_status": "PARTIAL_OPEN_LICENSE"
+      },
+      "unreal-tournament": {
+        "source_code_license": "No repository licence detected for the unrealcollection.games site; the project's third-party notices list the engine and component licences — verified at https://unrealcollection.games/third-party-notices.html (SDL2 zlib, OpenAL Soft LGPL-2.0-or-later, Emscripten MIT/NCSA, musl MIT, libc++ Apache-2.0 with LLVM exceptions).",
+        "source_repository": null,
+        "project_notice": "https://unrealcollection.games/third-party-notices.html",
+        "source_code_license_verified": false,
+        "game_assets": "Unreal Engine and Unreal Tournament game content, maps, mods and trademarks belong to Epic Games and their respective authors; served by the site, not stored or redistributed here.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Non-commercial fan project, not affiliated with Epic Games or OldUnreal.",
+        "legal_status": "UNVERIFIED"
+      },
+      "unreal-tournament-2004": {
+        "source_code_license": "No repository licence detected for the unrealcollection.games site; the project's third-party notices list the engine and component licences — verified at https://unrealcollection.games/third-party-notices.html (SDL2 zlib, OpenAL Soft LGPL-2.0-or-later, Emscripten MIT/NCSA, musl MIT, libc++ Apache-2.0 with LLVM exceptions).",
+        "source_repository": null,
+        "project_notice": "https://unrealcollection.games/third-party-notices.html",
+        "source_code_license_verified": false,
+        "game_assets": "Unreal Engine and Unreal Tournament 2004 game content, maps, mods and trademarks belong to Epic Games and their respective authors; served by the site, not stored or redistributed here.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Non-commercial fan project, not affiliated with Epic Games or Atari.",
+        "legal_status": "UNVERIFIED"
+      }
+    }
+  },
+  "persistence_testing": {
+    "policy": "Every runtime records a real persistence attempt in its evidence file under persistence/persistence_status; unsupported capabilities are reported honestly and never claimed as verified.",
+    "evidence_fields": ["attempted", "method", "supported", "verified", "saved_artifact_before", "saved_artifact_after", "saved_artifact_persisted", "save_command", "restore_command", "reload_or_reentry", "restore_non_blank", "restore_visible_change", "notes"],
+    "statuses": {
+      "verified": "A real save artefact was created/persisted and a real restore produced a visible non-blank game frame after reload/re-entry.",
+      "supported_not_verified": "The persistence path exists and was tested, but the visible restore did not pass in this run.",
+      "attempted_no_supported_path": "The test attempted persistence but the runtime/browser path was unavailable (for example OPFS unavailable).",
+      "not_tested": "No persistence test ran for this runtime."
+    },
+    "capabilities": {
+      "max-payne": "OPFS save/ via the game's own save system, F5 quicksave / F9 quickload; the project documents saves as surviving reload.",
+      "max-payne-2": "OPFS save/ via the game's own save system, F5 quicksave / F9 quickload; the project notes report that the Load menu item does not restore saves yet (2026-12-09) and this mission tests F9 and records the actual result.",
+      "prince-of-persia": "URL parameters only (level, health, time, strength, width); no verified in-level persistent save. The test reloads the URL and re-enters Level 1.",
+      "unreal-tournament": "The game/launcher storage and the launcher's Saved games panel; this mission dispatches the QuickSave console command and inspects the launcher save panel after reopening.",
+      "unreal-tournament-2004": "The game/launcher storage and the launcher's Saved games panel; this mission dispatches the QuickSave console command and inspects the launcher save panel after reopening."
+    }
+  },
+  "mobile_qa": {
+    "tested_at": "2026-12-19",
+    "profiles": [
+      "390x844 portrait, isMobile + hasTouch, DPR 2; landscape-only games switch to 844x390 after load",
+      "360x800 portrait, isMobile + hasTouch, DPR 2, rotated to 800x360 for orientation behaviour"
+    ],
+    "checks": [
+      "runtime shell index and player horizontal overflow (scrollWidth <= innerWidth + 1)",
+      "popup launch in a new top-level tab and blocked-popup fallback link",
+      "browser back navigation from player.html to index.html",
+      "localStorage launch-history persistence after reload",
+      "real touch input and visible canvas change on the game page",
+      "game canvas box sizing and orientation behaviour"
+    ],
+    "evidence_directory": "validation/reports/aaa-mobile-qa",
+    "report": "validation/reports/AAA-MOBILE-QA-REPORT.md",
+    "note": "Console errors on external game pages are recorded but only fatal page errors fail a runtime; scroll overflow is hard-checked on the runtime shell and game pages. Unreal Tournament launcher QA at 360x800 checks the launcher at both orientations while the real in-game touch run is the 390x844/844x390 evidence."
+  },
+  "mobile_performance": {
+    "classification_rule": "Desktop and phone results are classified separately. A low phone frame rate in CI with a high desktop rate in the same browser is classified as software-rendering/phone-profile limited, not as hardware-phone performance; CI FPS is never edited or faked.",
+    "max_payne_baseline_evidence": {
+      "desktop": "1280x720 desktop Playwright run measured 60 fps rAF in CI.",
+      "mobile": "390x844 isMobile+hasTouch, then 844x390 landscape; measured 6 fps rAF in CI and the engine log reports d3d8 Present 100: 1264x584 at 14.5 s, 200 at 31.3 s and 300 at 48.5 s (about 6 fps presentation cadence).",
+      "classification": "software_rendering_limited_phone_profile",
+      "hardware_phone_verified": false
+    },
+    "diagnostic_report": "validation/reports/aaa-mobile-performance/max-payne.json",
+    "report": "validation/reports/AAA-MOBILE-PERFORMANCE-REPORT.md"
+  },
   "runtimes": [
     {
       "id": "max-payne",

@@ -325,6 +325,403 @@ async function readStorage(page) {
   }
 }
 
+async function listOpfsFiles(page) {
+  try {
+    return await page.evaluate(async () => {
+      const out = { available: false, files: [], error: null };
+      if (!navigator.storage || typeof navigator.storage.getDirectory !== 'function') {
+        out.error = 'OPFS unavailable';
+        return out;
+      }
+      const timeout = (promise, ms, label) =>
+        Promise.race([
+          promise,
+          new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} timeout`)), ms))
+        ]);
+      try {
+        const root = await timeout(navigator.storage.getDirectory(), 8000, 'OPFS root');
+        const walk = async (dir, prefix) => {
+          if (typeof dir.entries !== 'function') throw new Error('OPFS directory iteration unavailable');
+          for await (const [name, handle] of dir.entries()) {
+            const rel = prefix ? `${prefix}/${name}` : name;
+            if (handle.kind === 'file') {
+              let size = null;
+              try {
+                size = (await handle.getFile()).size;
+              } catch (error) {
+                size = null;
+              }
+              out.files.push({ path: rel.slice(0, 300), size });
+            } else if (handle.kind === 'directory') {
+              await walk(handle, rel);
+            }
+          }
+        };
+        await timeout(walk(root, ''), 15000, 'OPFS walk');
+        out.available = true;
+      } catch (error) {
+        out.error = String((error && error.message) || error).slice(0, 200);
+      }
+      return out;
+    });
+  } catch (error) {
+    return { available: false, files: [], error: String((error && error.message) || error).slice(0, 200) };
+  }
+}
+
+function saveOpfsFiles(listing) {
+  const files = Array.isArray(listing && listing.files) ? listing.files : [];
+  return files
+    .filter((file) => typeof file.path === 'string' && (file.path.startsWith('save/') || file.path.includes('/save/')))
+    .map((file) => ({ path: file.path.slice(0, 300), size: file.size }));
+}
+
+function saveSignature(files) {
+  return (Array.isArray(files) ? files : [])
+    .map((file) => `${file.path}:${file.size}`)
+    .sort()
+    .join('|');
+}
+
+async function waitForGameSurface(page, verify, timeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  const bootSelector = verify.boot_selector || null;
+  while (Date.now() < deadline) {
+    if (page.isClosed()) return null;
+    if (bootSelector) {
+      const booted = await page
+        .evaluate((selector) => {
+          const element = document.querySelector(selector);
+          if (!element) return true;
+          const style = getComputedStyle(element);
+          return (
+            Boolean(element.hidden) ||
+            element.classList.contains('off') ||
+            style.display === 'none' ||
+            style.visibility === 'hidden' ||
+            Number(style.opacity) < 0.05
+          );
+        }, bootSelector)
+        .catch(() => false);
+      if (!booted) {
+        await page.waitForTimeout(1000);
+        continue;
+      }
+    }
+    const canvas = await waitForCanvas(page, verify.canvas || 'canvas', 2500);
+    if (canvas) {
+      const shot = await shotStats(canvas.locator);
+      const box = (await canvas.locator.boundingBox().catch(() => null)) || canvas.box;
+      if (shot.buffer && isGameplayFrame(shot.stats, 300)) return { locator: canvas.locator, box, shot };
+      if (Date.now() > deadline - Math.max(4000, timeoutMs / 2)) return { locator: canvas.locator, box, shot };
+    }
+    await page.waitForTimeout(1000);
+  }
+  return null;
+}
+
+async function inspectUtLauncherSavePanel(page, verify, device) {
+  const result = {
+    launcher_status: null,
+    launcher_ready: false,
+    panel_present: false,
+    body_text: null,
+    rows: [],
+    empty_text: null
+  };
+  try {
+    const navigation = await navigateGame(page, verify.url, 120_000, null);
+    result.launcher_status = navigation.status;
+  } catch (error) {
+    result.error = String((error && error.message) || error).slice(0, 200);
+    return result;
+  }
+  const startButton = page.locator(verify.start_button || '#start-btn').first();
+  const readyDeadline = Date.now() + (verify.launcher_timeout_ms || verify.timeout_ms || 900_000);
+  while (Date.now() < readyDeadline) {
+    if (page.isClosed()) break;
+    const dialog = page.locator(verify.capability_dialog || '#capability-dialog').first();
+    if (await isVisibleNow(dialog)) {
+      const software = page.locator(verify.capability_software_button || '#capability-software').first();
+      const cont = page.locator(verify.capability_continue_button || '#capability-continue').first();
+      if (await isVisibleNow(software)) await tapOrClick(page, software, device);
+      else if (await isVisibleNow(cont)) await tapOrClick(page, cont, device);
+      await page.waitForTimeout(700);
+      continue;
+    }
+    if (await isVisibleNow(startButton)) {
+      const disabled = await startButton.isDisabled().catch(() => true);
+      if (!disabled) {
+        result.launcher_ready = true;
+        break;
+      }
+    }
+    await page.waitForTimeout(1200);
+  }
+  const toggle = page.locator('#save-games-toggle').first();
+  result.panel_present = await isVisibleNow(toggle);
+  if (!result.panel_present) return result;
+  await tapOrClick(page, toggle, device);
+  await page.waitForTimeout(700);
+  const body = page.locator('#save-games-body').first();
+  if (!(await isVisibleNow(body))) return result;
+  result.body_text = String(await body.innerText({ timeout: 4000 }).catch(() => '')).slice(0, 400).trim();
+  const empty = page.locator('#save-games-empty').first();
+  if (await isVisibleNow(empty)) result.empty_text = String(await empty.innerText({ timeout: 3000 }).catch(() => '')).trim();
+  const rows = page.locator('#save-games-body .save-game-row');
+  const count = await rows.count().catch(() => 0);
+  for (let index = 0; index < Math.min(count, 10); index += 1) {
+    const row = rows.nth(index);
+    result.rows.push({
+      slot: await row.getAttribute('data-slot').catch(() => null),
+      label: String(await row.innerText({ timeout: 3000 }).catch(() => '')).trim().slice(0, 120)
+    });
+  }
+  return result;
+}
+
+async function runPersistence(page, entry, verify, device, diag) {
+  const gameId = entry.game_id || entry.id;
+  const base = {
+    attempted: true,
+    game_id: gameId,
+    tested_at: new Date().toISOString(),
+    method: null,
+    opfs_available: null,
+    supported: false,
+    verified: false,
+    saved_artifact_before: null,
+    saved_artifact_after: null,
+    saved_artifact_persisted: false,
+    save_command: null,
+    save_command_dispatched: false,
+    restore_command: null,
+    restore_command_dispatched: false,
+    reload_or_reentry: false,
+    restore_non_blank: false,
+    restore_visible_change: false,
+    notes: []
+  };
+
+  if (gameId === 'max-payne' || gameId === 'max-payne-2') {
+    base.method = 'origin_browser_storage_opfs_quicksave_quickload';
+    const beforeListing = await listOpfsFiles(page);
+    const beforeSave = saveOpfsFiles(beforeListing);
+    base.opfs_available = beforeListing.available;
+    base.saved_artifact_before = beforeSave;
+    if (beforeListing.available) {
+      base.save_command = 'F5';
+      await page.keyboard.press('F5');
+      base.save_command_dispatched = true;
+      const deadline = Date.now() + 12_000;
+      while (Date.now() < deadline) {
+        await page.waitForTimeout(1500);
+        const listing = await listOpfsFiles(page);
+        const files = saveOpfsFiles(listing);
+        if (saveSignature(files) !== saveSignature(beforeSave)) {
+          base.saved_artifact_after = files;
+          base.saved_artifact_persisted = true;
+          break;
+        }
+        base.saved_artifact_after = files;
+      }
+    } else {
+      base.notes.push('OPFS is unavailable in this context; quicksave restore could not be tested through browser storage.');
+    }
+
+    try {
+      const reload = await page.reload({ waitUntil: 'domcontentloaded', timeout: 90_000 });
+      base.reload_status = reload ? reload.status() : null;
+    } catch (error) {
+      base.notes.push(`reload failed: ${String((error && error.message) || error).slice(0, 180)}`);
+      return base;
+    }
+    const surface = await waitForGameSurface(page, verify, 240_000);
+    base.reload_or_reentry = Boolean(surface);
+    if (!surface) {
+      base.notes.push('The game surface did not come back after the reload within 240 s.');
+      return base;
+    }
+    const afterReloadListing = await listOpfsFiles(page);
+    const afterReloadSave = saveOpfsFiles(afterReloadListing);
+    base.saved_artifact_after_reload = afterReloadSave;
+    base.saved_artifact_persisted =
+      base.saved_artifact_persisted ||
+      (afterReloadSave.length > 0 && saveSignature(afterReloadSave) !== saveSignature(beforeSave));
+
+    const before = await shotStats(surface.locator);
+    base.restore_non_blank = Boolean(before.stats && isGameplayFrame(before.stats, 500));
+    if (surface.box) {
+      await page.mouse.click(surface.box.x + surface.box.width / 2, surface.box.y + surface.box.height / 2).catch(() => {});
+    }
+    await page.waitForTimeout(400);
+    const preRestore = await shotStats(surface.locator);
+    const baseline = preRestore.buffer && preRestore.stats && isGameplayFrame(preRestore.stats, 500) ? preRestore : before;
+    await page.keyboard.press('F9');
+    base.restore_command = 'F9';
+    base.restore_command_dispatched = true;
+    let changed = false;
+    const restoreDeadline = Date.now() + 9000;
+    while (Date.now() < restoreDeadline) {
+      await page.waitForTimeout(900);
+      const after = await shotStats(surface.locator);
+      if (baseline.buffer && after.buffer && !baseline.buffer.equals(after.buffer)) {
+        changed = true;
+        base.restore_pixel_stats_after = after.stats;
+        break;
+      }
+    }
+    base.restore_visible_change = changed;
+    base.supported = true;
+    base.verified = Boolean(base.saved_artifact_persisted && base.restore_non_blank && base.restore_visible_change);
+    if (gameId === 'max-payne-2') {
+      base.notes.push('The project notes (2026-12-09) report that the Load menu item does not restore saves yet; this run tested the F9 quickload key and records the actual result above.');
+    }
+    if (!base.saved_artifact_persisted) {
+      base.notes.push('No save file was observed in OPFS save/ after the F5 quicksave key was dispatched.');
+    }
+    if (!base.restore_visible_change) {
+      base.notes.push('Reload and F9 did not produce a visible canvas change in this run; in-level restore is not claimed from this run alone.');
+    }
+    return base;
+  }
+
+  if (gameId === 'prince-of-persia') {
+    base.method = 'url_state_parameters';
+    const paramsBefore = Object.fromEntries(new URL(page.url()).searchParams.entries());
+    base.url_before_reload = page.url();
+    base.url_parameters_before = paramsBefore;
+    try {
+      await page.reload({ waitUntil: 'domcontentloaded', timeout: 60_000 });
+    } catch (error) {
+      base.notes.push(`reload failed: ${String((error && error.message) || error).slice(0, 180)}`);
+      return base;
+    }
+    await page.waitForTimeout(1500);
+    const paramsAfterReload = Object.fromEntries(new URL(page.url()).searchParams.entries());
+    base.url_after_reload = page.url();
+    base.url_parameters_after_reload = paramsAfterReload;
+    base.saved_artifact_persisted = Boolean(paramsBefore.level && paramsAfterReload.level === paramsBefore.level);
+    base.reload_or_reentry = true;
+    const canvas = await waitForCanvas(page, verify.canvas || 'canvas', 90_000);
+    if (!canvas) {
+      base.notes.push('The PrinceJS canvas did not reappear after the reload.');
+      return base;
+    }
+    base.restore_non_blank = false;
+    const centerX = canvas.box.x + canvas.box.width / 2;
+    const centerY = canvas.box.y + canvas.box.height / 2;
+    let beforeShot = null;
+    const readyDeadline = Date.now() + 60_000;
+    while (Date.now() < readyDeadline) {
+      const shot = await shotStats(canvas.locator);
+      if (shot.buffer && shot.stats && shot.stats.unique_colors >= 2 && shot.stats.non_dominant_fraction > 0) {
+        beforeShot = shot;
+        break;
+      }
+      await page.waitForTimeout(1000);
+    }
+    if (!beforeShot) {
+      base.notes.push('The Press to Start screen did not redraw after the reload within 60 s.');
+      return base;
+    }
+    base.restore_command = 'Press to Start + title press to re-enter Level 1';
+    for (let press = 0; press < 2; press += 1) {
+      await page.mouse.click(centerX, centerY).catch(() => {});
+      await page.keyboard.press('Enter').catch(() => {});
+      base.restore_command_dispatched = true;
+      await page.waitForTimeout(1500);
+    }
+    const levelDeadline = Date.now() + 60_000;
+    let changed = false;
+    while (Date.now() < levelDeadline) {
+      const shot = await shotStats(canvas.locator);
+      if (shot.buffer && isGameplayFrame(shot.stats, 8) && /[?&](level|l)=1\b/.test(page.url())) {
+        base.restore_non_blank = true;
+        base.reload_or_reentry = true;
+        if (beforeShot.buffer && !beforeShot.buffer.equals(shot.buffer)) changed = true;
+        break;
+      }
+      await page.waitForTimeout(1000);
+    }
+    base.restore_visible_change = changed;
+    base.supported = true;
+    base.verified = Boolean(base.saved_artifact_persisted && base.restore_non_blank && changed);
+    base.notes.push('PrinceJS stores level, health, time, strength and width in the URL parameters only; there is no verified in-level persistent save. This test reloaded the URL and re-entered Level 1 with touch input.');
+    return base;
+  }
+
+  if (gameId === 'unreal-tournament' || gameId === 'unreal-tournament-2004') {
+    base.method = 'unreal_console_save_and_launcher_save_panel';
+    const beforeListing = await listOpfsFiles(page);
+    base.opfs_available = beforeListing.available;
+    base.saved_artifact_before = saveOpfsFiles(beforeListing);
+    base.save_command = 'QuickSave';
+    try {
+      await page.mouse.click(40, 40).catch(() => {});
+      await page.keyboard.press('Backquote');
+      await page.waitForTimeout(600);
+      await page.keyboard.type('QuickSave', { delay: 40 });
+      await page.keyboard.press('Enter');
+      base.save_command_dispatched = true;
+      await page.waitForTimeout(1500);
+      await page.keyboard.press('Backquote');
+    } catch (error) {
+      base.notes.push(`console command dispatch failed: ${String((error && error.message) || error).slice(0, 180)}`);
+    }
+    await page.waitForTimeout(1500);
+    const afterListing = await listOpfsFiles(page);
+    const afterSave = saveOpfsFiles(afterListing);
+    base.saved_artifact_after = afterSave;
+    base.saved_artifact_persisted = saveSignature(afterSave) !== saveSignature(base.saved_artifact_before);
+
+    const panel = await inspectUtLauncherSavePanel(page, verify, device);
+    base.save_panel = panel;
+    base.reload_or_reentry = Boolean(panel.launcher_status && panel.launcher_status < 400);
+    base.save_command = 'QuickSave (console)';
+    base.save_command_dispatched = Boolean(base.save_command_dispatched);
+    if (panel.rows.length > 0) {
+      base.save_panel_rows = panel.rows;
+      const row = page.locator('#save-games-body .save-game-row').first();
+      await tapOrClick(page, row, device);
+      await page.waitForTimeout(500);
+      const startButton = page.locator(verify.start_button || '#start-btn').first();
+      const enabled = (await isVisibleNow(startButton)) && !(await startButton.isDisabled().catch(() => true));
+      if (enabled) {
+        await tapOrClick(page, startButton, device);
+        base.restore_command = `save row "${panel.rows[0].slot || panel.rows[0].label || 'first'}" + Start`;
+        base.restore_command_dispatched = true;
+        const surface = await waitForGameSurface(page, verify, 300_000);
+        base.reload_or_reentry = base.reload_or_reentry || Boolean(surface);
+        if (surface) {
+          const shot = await shotStats(surface.locator);
+          base.restore_non_blank = Boolean(shot.stats && isGameplayFrame(shot.stats, 250));
+          base.restore_visible_change = base.restore_non_blank;
+        }
+        if (!base.restore_non_blank) base.notes.push('The save row and Start were dispatched, but a non-blank game frame did not appear within 300 s.');
+      } else {
+        base.notes.push('A saved-game row was listed but the launcher Start button was not enabled for loading it.');
+      }
+    }
+    base.supported = true;
+    base.verified = Boolean(panel.rows.length > 0 && base.restore_non_blank);
+    if (!panel.launcher_ready) {
+      base.notes.push('The launcher page did not reach a ready Start button while inspecting the save panel.');
+    }
+    if (!panel.panel_present) {
+      base.notes.push('The launcher page did not expose a #save-games-toggle save panel in this run; in-game saves cannot be confirmed through it.');
+    } else if (panel.rows.length === 0) {
+      base.notes.push('The launcher save panel loaded but listed no saved games after the QuickSave console attempt; an in-game save was not observed through this path.');
+    } else {
+      base.notes.push('The launcher save panel listed saved games and the test selected the first row with Start to load it.');
+    }
+    return base;
+  }
+
+  base.notes.push('No persistence adapter is defined for this game id.');
+  return base;
+}
+
 async function touchGesture(page, points, stepMs = 90) {
   let client = null;
   try {
@@ -464,6 +861,7 @@ function baseResult(entry, verify, device) {
     storage: null,
     stage: null,
     save: null,
+    persistence: null,
     notes: []
   };
 }
@@ -770,6 +1168,21 @@ async function runMaxPayne({ page, device, entry, verify, testInfo, shell }) {
       note: (entry.save && entry.save.description) || 'The game page owns its save files in this browser; the runtime test records storage capability only.'
     };
 
+    if (device === 'desktop') {
+      try {
+        result.persistence = await runPersistence(page, entry, verify, device, diag);
+      } catch (error) {
+        result.persistence = {
+          attempted: true,
+          game_id: entry.game_id || entry.id,
+          supported: false,
+          verified: false,
+          error: String((error && error.message) || error).slice(0, 300),
+          notes: ['Persistence test threw an error; recorded honestly without failing the gameplay run.']
+        };
+      }
+    }
+
     if (!result.input_performed) throw new Error('No real mouse/keyboard or touch input was dispatched.');
     if (!result.canvas_visible_after) throw new Error('The game canvas disappeared after input.');
     if (!result.screenshot_changed) throw new Error('No visible canvas change was detected after real input.');
@@ -1065,6 +1478,21 @@ async function runUnrealCollection({ page, device, entry, verify, testInfo, shel
     };
     result.engine_log_excerpt = (await readStatusText(page, verify)).slice(-1500);
 
+    if (device === 'desktop') {
+      try {
+        result.persistence = await runPersistence(page, entry, verify, device, diag);
+      } catch (error) {
+        result.persistence = {
+          attempted: true,
+          game_id: entry.game_id || entry.id,
+          supported: false,
+          verified: false,
+          error: String((error && error.message) || error).slice(0, 300),
+          notes: ['Persistence test threw an error; recorded honestly without failing the gameplay run.']
+        };
+      }
+    }
+
     if (!result.input_performed) throw new Error('No real mouse/keyboard or touch input was dispatched.');
     if (!result.canvas_visible_after) throw new Error('The game canvas disappeared after input.');
     if (!result.screenshot_changed) throw new Error('No visible canvas change was detected after real input.');
@@ -1258,6 +1686,21 @@ async function runPrinceJS({ page, device, entry, verify, testInfo, shell }) {
     result.fps = await measureFps(page, 3000);
     result.storage = await readStorage(page);
 
+    if (device === 'desktop') {
+      try {
+        result.persistence = await runPersistence(page, entry, verify, device, diag);
+      } catch (error) {
+        result.persistence = {
+          attempted: true,
+          game_id: entry.game_id || entry.id,
+          supported: false,
+          verified: false,
+          error: String((error && error.message) || error).slice(0, 300),
+          notes: ['Persistence test threw an error; recorded honestly without failing the gameplay run.']
+        };
+      }
+    }
+
     if (!result.input_performed) throw new Error('No real mouse/keyboard or touch input was dispatched.');
     if (!result.canvas_visible_after) throw new Error('The game canvas disappeared after input.');
     if (!result.screenshot_changed) throw new Error('No visible canvas change was detected after real input.');
@@ -1421,6 +1864,15 @@ function combineEvidence(entry, desktop, mobile) {
     storage: desktop.storage,
     stage: desktop.stage || mobile.stage || null,
     save: desktop.save || mobile.save || null,
+    persistence: desktop.persistence || mobile.persistence || null,
+    persistence_status: (() => {
+      const persistence = desktop.persistence || mobile.persistence || null;
+      if (!persistence) return 'not_tested';
+      if (persistence.verified === true) return 'verified';
+      if (persistence.supported === true) return 'supported_not_verified';
+      if (persistence.attempted === true) return 'attempted_no_supported_path';
+      return 'not_tested';
+    })(),
     passed: combinedPassed,
     failure_reason: failureReason,
     duration_ms: (desktop.duration_ms || 0) + (mobile.duration_ms || 0),
@@ -1441,7 +1893,7 @@ function combineEvidence(entry, desktop, mobile) {
 
 for (const entry of runtimeEntries) {
   test(`${entry.id}::real-playability`, async ({ browser }, testInfo) => {
-    test.setTimeout(1_800_000);
+    test.setTimeout(2_400_000);
     const startedAt = Date.now();
     const desktop = await runDevice(browser, entry, 'desktop', testInfo);
     const mobile = await runDevice(browser, entry, 'mobile', testInfo);
@@ -1547,4 +1999,702 @@ test('runtime-shell::blocked-popup-and-launch-history', async ({ browser }) => {
   await expect(page.locator('#launch-history')).toContainText(target.title);
   expect(errors).toEqual([]);
   await context.close();
+});
+
+const PHONE_UA =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36';
+
+async function mobileContext(browser, viewport, deviceScaleFactor = 2) {
+  return browser.newContext({
+    viewport,
+    screen: viewport,
+    deviceScaleFactor,
+    isMobile: true,
+    hasTouch: true,
+    locale: 'en-US',
+    ignoreHTTPSErrors: true,
+    userAgent: PHONE_UA
+  });
+}
+
+async function measureLayout(page) {
+  return page
+    .evaluate(() => {
+      const doc = document.documentElement;
+      return {
+        innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
+        scrollWidth: doc.scrollWidth,
+        clientWidth: doc.clientWidth,
+        bodyScrollWidth: document.body ? document.body.scrollWidth : null,
+        horizontal_overflow: doc.scrollWidth > window.innerWidth + 1,
+        devicePixelRatio: window.devicePixelRatio,
+        visibilityState: document.visibilityState
+      };
+    })
+    .catch(() => null);
+}
+
+async function launchInContext(context, entry, device) {
+  const shell = await context.newPage();
+  const shellErrors = [];
+  shell.on('pageerror', (error) => shellErrors.push(String((error && error.message) || error).slice(0, 400)));
+  const shellUrl = `${baseUrl}/runtime/player.html?game=${encodeURIComponent(entry.id)}`;
+  const response = await shell.goto(shellUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+  await shell.locator('#launch-button').waitFor({ state: 'visible', timeout: 25_000 });
+  const shellState = await shell.evaluate(() => ({
+    title: document.querySelector('#game-title')?.textContent?.trim() || '',
+    effective_status: document.querySelector('#effective-status')?.textContent?.trim() || '',
+    runtime_url: document.querySelector('#launcher-card')?.getAttribute('data-runtime-url') || '',
+    launch_enabled: !document.querySelector('#launch-button')?.disabled,
+    horizontal_overflow: document.documentElement.scrollWidth > window.innerWidth + 1
+  }));
+  const popupPromise = context.waitForEvent('page', { timeout: 90_000 });
+  let popupStatus = null;
+  popupPromise
+    .then((popup) => {
+      popup.on('response', (popupResponse) => {
+        try {
+          if (popupResponse.request().isNavigationRequest() && popupResponse.frame() === popup.mainFrame()) {
+            popupStatus = popupResponse.status();
+          }
+        } catch (error) {
+          // Optional status capture.
+        }
+      });
+    })
+    .catch(() => {});
+  if (device === 'mobile') {
+    await shell.locator('#launch-button').tap({ timeout: 15_000 }).catch(() => shell.locator('#launch-button').click({ timeout: 15_000 }));
+  } else {
+    await shell.locator('#launch-button').click({ timeout: 15_000 });
+  }
+  let gamePage = null;
+  try {
+    gamePage = await popupPromise;
+  } catch (error) {
+    gamePage = null;
+  }
+  if (!gamePage) {
+    const fallback = shell.locator('#launch-fallback-link');
+    if (await isVisibleNow(fallback)) {
+      const retry = context.waitForEvent('page', { timeout: 90_000 });
+      if (device === 'mobile') {
+        await fallback.tap({ timeout: 15_000 }).catch(() => fallback.click({ timeout: 15_000 }));
+      } else {
+        await fallback.click({ timeout: 15_000 });
+      }
+      try {
+        gamePage = await retry;
+      } catch (error) {
+        gamePage = null;
+      }
+    }
+  }
+  return {
+    shell,
+    shellErrors,
+    shellStatus: response ? response.status() : null,
+    shellState,
+    popupStatus,
+    gamePage
+  };
+}
+
+test('runtime-shell::mobile-qa-viewports', async ({ browser }) => {
+  test.setTimeout(240_000);
+  const viewports = [
+    { name: '390x844', width: 390, height: 844 },
+    { name: '360x800', width: 360, height: 800 },
+    { name: '844x390-landscape', width: 844, height: 390 }
+  ];
+  const evidence = { tested_at: new Date().toISOString(), viewports: [] };
+  for (const viewport of viewports) {
+    const context = await mobileContext(browser, { width: viewport.width, height: viewport.height });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(String((error && error.message) || error).slice(0, 300)));
+    const indexResponse = await page.goto(`${baseUrl}/runtime/index.html`, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+    await expect(page.locator('#runtime-summary')).toContainText('registered');
+    const indexLayout = await measureLayout(page);
+    const cardCount = await page.locator('#runtime-list .runtime-item').count();
+    expect(cardCount).toBe(runtimeEntries.length);
+
+    const firstLink = page.locator('#runtime-list .runtime-item a.primary').first();
+    await firstLink.tap();
+    await page.locator('#launcher-card').waitFor({ state: 'visible', timeout: 20_000 });
+    const playerLayout = await measureLayout(page);
+    const playerUrl = page.url();
+    const backResponse = await page.goBack({ waitUntil: 'domcontentloaded', timeout: 30_000 }).catch(() => null);
+    await page.locator('#runtime-summary').waitFor({ state: 'visible', timeout: 15_000 });
+    const afterBackUrl = page.url();
+    const backNavigation = {
+      back_status: backResponse ? backResponse.status() : null,
+      returned_to_index: /\/runtime\/index\.html$/.test(new URL(afterBackUrl).pathname),
+      url: afterBackUrl
+    };
+
+    const entry = runtimeEntries[0];
+    await page.goto(`${baseUrl}/runtime/player.html?game=${encodeURIComponent(entry.id)}`, {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000
+    });
+    await page.locator('#launch-button').waitFor({ state: 'visible', timeout: 20_000 });
+    await page.evaluate(() => {
+      window.open = () => null;
+    });
+    await page.locator('#launch-button').tap();
+    await expect(page.locator('#launch-error')).toBeVisible();
+    await expect(page.locator('#launch-fallback-link')).toBeVisible();
+    const fallbackHref = await page.locator('#launch-fallback-link').getAttribute('href');
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 });
+    await page.locator('#launch-button').waitFor({ state: 'visible', timeout: 20_000 });
+    const historyText = String(await page.locator('#launch-history').innerText({ timeout: 5000 }).catch(() => ''));
+    const launchState = await page.locator('#launch-section').getAttribute('data-launch-state');
+
+    evidence.viewports.push({
+      passed: true,
+      viewport: { width: viewport.width, height: viewport.height },
+      index_http_status: indexResponse ? indexResponse.status() : null,
+      index_layout: indexLayout,
+      card_count: cardCount,
+      player_url: playerUrl,
+      player_layout: playerLayout,
+      back_navigation: backNavigation,
+      popup_blocked_fallback: {
+        launch_state: launchState,
+        fallback_href: fallbackHref
+      },
+      launch_history_persisted_after_reload: /last launched in this browser/i.test(historyText),
+      history_text: historyText.slice(0, 200),
+      page_errors: errors
+    });
+
+    expect(indexLayout && indexLayout.horizontal_overflow, `index overflow at ${viewport.name}`).toBe(false);
+    expect(playerLayout && playerLayout.horizontal_overflow, `player overflow at ${viewport.name}`).toBe(false);
+    expect(backNavigation.returned_to_index, `browser back returns to index at ${viewport.name}`).toBe(true);
+    expect(launchState, `fallback state at ${viewport.name}`).toBe('blocked');
+    expect(fallbackHref, `fallback href at ${viewport.name}`).toBe(entry.runtime_url);
+    expect(/last launched in this browser/i.test(historyText), `launch history persisted at ${viewport.name}`).toBe(true);
+    expect(errors, `shell page errors at ${viewport.name}`).toEqual([]);
+    await context.close();
+  }
+  fs.mkdirSync(path.join(ROOT, 'validation', 'reports', 'aaa-mobile-qa'), { recursive: true });
+  fs.writeFileSync(
+    path.join(ROOT, 'validation', 'reports', 'aaa-mobile-qa', 'runtime-shell.json'),
+    `${JSON.stringify({ game_id: 'runtime-shell', title: 'AIGAMERIA runtime shell', tested_at: evidence.tested_at, passed: true, viewports: evidence.viewports }, null, 2)}\n`,
+    'utf8'
+  );
+});
+
+for (const entry of runtimeEntries) {
+  test(`${entry.id}::mobile-qa-360x800`, async ({ browser }) => {
+    test.setTimeout(1_800_000);
+    const verify = entry.verify;
+    const gameId = entry.game_id || entry.id;
+    const startedAt = Date.now();
+    const context = await mobileContext(browser, { width: 360, height: 800 });
+    const result = {
+      game_id: gameId,
+      title: entry.title,
+      tested_at: new Date().toISOString(),
+      viewport: { width: 360, height: 800 },
+      secondary_viewport: { width: 800, height: 360 },
+      device_scale_factor: 2,
+      shell: null,
+      passed: false,
+      runtime_http_status: null,
+      launcher_ready: null,
+      overflow_before_rotate: null,
+      overflow_after_rotate: null,
+      canvas_visible: false,
+      canvas_box: null,
+      canvas_fits_viewport: null,
+      touch_dispatched: false,
+      touch_visible_change: false,
+      orientation_rotated: false,
+      canvas_box_after_rotate: null,
+      canvas_visible_after_rotate: false,
+      page_errors: [],
+      console_errors: [],
+      notes: [],
+      duration_ms: 0
+    };
+    const diagHolder = { diag: null };
+    try {
+      const launched = await launchInContext(context, entry, 'mobile');
+      result.shell = {
+        http_status: launched.shellStatus,
+        launch_button_enabled: launched.shellState.launch_enabled,
+        horizontal_overflow: launched.shellState.horizontal_overflow,
+        page_errors: launched.shellErrors
+      };
+      expect(launched.shellStatus, 'runtime shell HTTP status').toBe(200);
+      expect(launched.shellState.launch_enabled, 'runtime launch button enabled').toBe(true);
+      expect(launched.shellErrors, 'runtime shell page errors').toEqual([]);
+      expect(result.shell.horizontal_overflow, 'runtime shell overflow at 360x800').toBe(false);
+      expect(launched.gamePage, 'runtime shell opens the game in a top-level tab').toBeTruthy();
+      const page = launched.gamePage;
+      const diag = attachDiagnostics(page);
+      diagHolder.diag = diag;
+      await page.waitForLoadState('domcontentloaded', { timeout: 60_000 }).catch(() => {});
+      result.runtime_http_status = launched.popupStatus;
+
+      if (gameId === 'unreal-tournament' || gameId === 'unreal-tournament-2004') {
+        const startButton = page.locator(verify.start_button || '#start-btn').first();
+        result.launcher_ready = await waitVisible(startButton, 240_000);
+        result.overflow_before_rotate = await measureLayout(page);
+        if (result.overflow_before_rotate) {
+          result.touch_dispatched = await touchHoldTap(page, 40, 40, 140);
+        }
+        await page.setViewportSize({ width: 800, height: 360 }).catch(() => {});
+        await page.waitForTimeout(900);
+        result.overflow_after_rotate = await measureLayout(page);
+        result.orientation_rotated = true;
+        result.notes.push(
+          'The Unreal Tournament runtime URLs are the launcher pages; this 360x800 QA checks the launcher at both orientations. The real in-game touch run is recorded at 390x844/844x390 in the real-playability evidence.'
+        );
+        expect(result.launcher_ready, 'Unreal launcher Start button visible at 360x800').toBe(true);
+      } else {
+        if (gameId === 'max-payne' || gameId === 'max-payne-2') {
+          await navigateGame(page, verify.start_url || verify.url, 120_000, result.runtime_http_status).catch(() => {});
+        }
+        const canvas = await waitForCanvas(page, verify.canvas || 'canvas', gameId === 'prince-of-persia' ? 90_000 : 240_000);
+        result.canvas_visible = Boolean(canvas);
+        result.overflow_before_rotate = await measureLayout(page);
+        if (canvas) {
+          const box = (await canvas.locator.boundingBox().catch(() => null)) || canvas.box;
+          result.canvas_box = box
+            ? { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width), height: Math.round(box.height) }
+            : null;
+          if (box) {
+            result.canvas_fits_viewport = box.x >= -1 && box.y >= -1 && box.width <= 361 && box.height <= 801;
+            const before = await shotStats(canvas.locator);
+            const centerX = box.x + box.width / 2;
+            const centerY = box.y + box.height / 2;
+            const touched = await touchHoldTap(page, centerX, centerY, 170);
+            result.touch_dispatched = Boolean(touched);
+            await page.waitForTimeout(1200);
+            const after = await shotStats(canvas.locator);
+            result.touch_visible_change = Boolean(before.buffer && after.buffer && !before.buffer.equals(after.buffer));
+          }
+        }
+        await page.setViewportSize({ width: 800, height: 360 }).catch(() => {});
+        await page.waitForTimeout(1000);
+        result.overflow_after_rotate = await measureLayout(page);
+        result.orientation_rotated = true;
+        if (canvas) {
+          const rotatedBox = await canvas.locator.boundingBox().catch(() => null);
+          result.canvas_box_after_rotate = rotatedBox
+            ? { x: Math.round(rotatedBox.x), y: Math.round(rotatedBox.y), width: Math.round(rotatedBox.width), height: Math.round(rotatedBox.height) }
+            : null;
+          const rotatedShot = await shotStats(canvas.locator);
+          result.canvas_visible_after_rotate = Boolean(rotatedShot.buffer && rotatedShot.stats);
+        }
+        if (!result.canvas_visible) result.notes.push('Canvas was not visible at 360x800 within the timeout.');
+        if (result.canvas_visible && !result.touch_visible_change) {
+          result.notes.push('A real touch was dispatched, but no visible canvas change was detected at 360x800 in this run.');
+        }
+        expect(result.canvas_visible, 'canvas visible on the game page at 360x800').toBe(true);
+        expect(result.touch_dispatched, 'touch dispatched to the game page at 360x800').toBe(true);
+        expect(result.overflow_before_rotate && result.overflow_before_rotate.horizontal_overflow, `${gameId} horizontal overflow at 360x800`).not.toBe(true);
+        expect(result.overflow_after_rotate && result.overflow_after_rotate.horizontal_overflow, `${gameId} horizontal overflow at 800x360`).not.toBe(true);
+      }
+      result.passed = true;
+    } catch (error) {
+      result.error = String((error && error.message) || error).split('\n')[0].slice(0, 500);
+      throw error;
+    } finally {
+      if (diagHolder.diag) {
+        result.page_errors = diagHolder.diag.pageErrors;
+        result.console_errors = diagHolder.diag.consoleErrors.slice(0, 20);
+      }
+      result.duration_ms = Date.now() - startedAt;
+      fs.mkdirSync(path.join(ROOT, 'validation', 'reports', 'aaa-mobile-qa'), { recursive: true });
+      fs.writeFileSync(
+        path.join(ROOT, 'validation', 'reports', 'aaa-mobile-qa', `${gameId}.json`),
+        `${JSON.stringify(result, null, 2)}\n`,
+        'utf8'
+      );
+      await context.close().catch(() => {});
+    }
+  });
+}
+
+function parsePresentCadence(log) {
+  const text = String(log || '');
+  const events = [];
+  const pattern = /d3d8 Present (\d+): (\d+)x(\d+) at ([0-9.]+) s/g;
+  let match = pattern.exec(text);
+  while (match) {
+    events.push({
+      count: Number(match[1]),
+      width: Number(match[2]),
+      height: Number(match[3]),
+      seconds: Number(match[4])
+    });
+    match = pattern.exec(text);
+  }
+  if (events.length === 0) return { events_found: 0, cadence_fps: null, resolutions: [] };
+  const first = events[0];
+  const last = events[events.length - 1];
+  const deltaSeconds = last.seconds - first.seconds;
+  const deltaCount = last.count - first.count;
+  return {
+    events_found: events.length,
+    first,
+    last,
+    cadence_fps:
+      deltaSeconds > 0 && deltaCount > 0 ? Math.round((deltaCount / deltaSeconds) * 10) / 10 : null,
+    resolutions: [...new Set(events.map((event) => `${event.width}x${event.height}`))]
+  };
+}
+
+async function readRendererInfo(page) {
+  return page
+    .evaluate(() => {
+      const out = {
+        webgl: false,
+        version: null,
+        vendor: null,
+        renderer: null,
+        unmasked_vendor: null,
+        unmasked_renderer: null,
+        hardware_concurrency: navigator.hardwareConcurrency ?? null,
+        device_memory: navigator.deviceMemory ?? null,
+        user_agent: navigator.userAgent,
+        device_pixel_ratio: window.devicePixelRatio,
+        viewport: { width: window.innerWidth, height: window.innerHeight },
+        visibility_state: document.visibilityState
+      };
+      try {
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+        if (!gl) return out;
+        out.webgl = true;
+        out.version = gl.getParameter(gl.VERSION);
+        out.vendor = gl.getParameter(gl.VENDOR);
+        out.renderer = gl.getParameter(gl.RENDERER);
+        const debug = gl.getExtension('WEBGL_debug_renderer_info');
+        if (debug) {
+          out.unmasked_vendor = gl.getParameter(debug.UNMASKED_VENDOR_WEBGL);
+          out.unmasked_renderer = gl.getParameter(debug.UNMASKED_RENDERER_WEBGL);
+        }
+      } catch (error) {
+        out.error = String((error && error.message) || error).slice(0, 200);
+      }
+      return out;
+    })
+    .catch((error) => ({ error: String((error && error.message) || error).slice(0, 200) }));
+}
+
+function withQuery(url, query) {
+  const next = new URL(url);
+  for (const [key, value] of Object.entries(query)) next.searchParams.set(key, value);
+  return next.toString();
+}
+
+async function measurePerformanceVariant(page, context, variant) {
+  const diag = attachDiagnostics(page);
+  const entry = {
+    id: variant.id,
+    description: variant.description,
+    url: variant.url,
+    viewport: null,
+    http_status: null,
+    final_url: null,
+    boot_cleared: false,
+    canvas_visible: false,
+    gameplay_frame_visible: false,
+    raf_fps: null,
+    engine_present: null,
+    visible_canvas_updates: null,
+    input_to_visible_change_ms: null,
+    input_visible_change: false,
+    storage: null,
+    renderer: null,
+    page_errors: [],
+    console_error_count: 0,
+    duration_ms: 0
+  };
+  const startedAt = Date.now();
+  try {
+    if (variant.viewport) {
+      await page.setViewportSize(variant.viewport).catch(() => {});
+      await page.waitForTimeout(500);
+    }
+    if (variant.init) await variant.init(page);
+    const response = await page.goto(variant.url, { waitUntil: 'domcontentloaded', timeout: 120_000 });
+    entry.http_status = response ? response.status() : null;
+    entry.final_url = page.url();
+    entry.viewport = page.viewportSize();
+    entry.renderer = await readRendererInfo(page);
+    const bootSelector = variant.verify.boot_selector || '#boot';
+    const bootDeadline = Date.now() + (variant.boot_timeout_ms || 420_000);
+    while (Date.now() < bootDeadline) {
+      if (page.isClosed()) break;
+      entry.boot_cleared = await page
+        .evaluate((selector) => {
+          const element = document.querySelector(selector);
+          if (!element) return true;
+          const style = getComputedStyle(element);
+          return (
+            Boolean(element.hidden) ||
+            element.classList.contains('off') ||
+            style.display === 'none' ||
+            style.visibility === 'hidden' ||
+            Number(style.opacity) < 0.05
+          );
+        }, bootSelector)
+        .catch(() => false);
+      if (entry.boot_cleared) break;
+      await page.waitForTimeout(1000);
+    }
+    entry.boot_elapsed_ms = Date.now() - startedAt;
+    const canvas = await waitForCanvas(page, variant.verify.canvas || '#screen', 60_000);
+    entry.canvas_visible = Boolean(canvas);
+    if (!canvas) {
+      entry.note = 'The game canvas was not visible after boot within 60 s.';
+      return entry;
+    }
+    const box = (await canvas.locator.boundingBox().catch(() => null)) || canvas.box;
+    entry.canvas_box = box
+      ? { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width), height: Math.round(box.height) }
+      : null;
+
+    const frameDeadline = Date.now() + (variant.frame_timeout_ms || 240_000);
+    let baseShot = null;
+    while (Date.now() < frameDeadline) {
+      const shot = await shotStats(canvas.locator);
+      if (shot.buffer && isGameplayFrame(shot.stats, 500)) {
+        baseShot = shot;
+        break;
+      }
+      await page.waitForTimeout(1500);
+    }
+    entry.gameplay_frame_visible = Boolean(baseShot);
+    entry.pixel_stats = baseShot ? baseShot.stats : null;
+    if (!baseShot) entry.note = 'No non-blank gameplay frame appeared before the frame timeout.';
+
+    entry.raf_fps = await measureFps(page, 3000);
+
+    const updates = { samples: 0, changed: 0, interval_ms: 350, window_ms: 0, changed_ratio: null };
+    const updateStart = Date.now();
+    let previous = await shotStats(canvas.locator);
+    for (let index = 0; index < 6; index += 1) {
+      await page.waitForTimeout(updates.interval_ms);
+      const current = await shotStats(canvas.locator);
+      updates.samples += 1;
+      if (previous.buffer && current.buffer && !previous.buffer.equals(current.buffer)) updates.changed += 1;
+      previous = current;
+    }
+    updates.window_ms = Date.now() - updateStart;
+    updates.changed_ratio = updates.samples > 0 ? Math.round((updates.changed / updates.samples) * 1000) / 1000 : null;
+    entry.visible_canvas_updates = updates;
+
+    if (box) {
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2).catch(() => {});
+      await page.waitForTimeout(500);
+      const beforeInput = await shotStats(canvas.locator);
+      const inputStart = Date.now();
+      await page.keyboard.down('w').catch(() => {});
+      let inputLatency = null;
+      const latencyDeadline = Date.now() + 4000;
+      while (Date.now() < latencyDeadline) {
+        await page.waitForTimeout(150);
+        const current = await shotStats(canvas.locator);
+        if (beforeInput.buffer && current.buffer && !beforeInput.buffer.equals(current.buffer)) {
+          inputLatency = Date.now() - inputStart;
+          break;
+        }
+      }
+      await page.keyboard.up('w').catch(() => {});
+      entry.input_to_visible_change_ms = inputLatency;
+      entry.input_visible_change = inputLatency !== null;
+    }
+
+    const log = (await readStatusText(page, variant.verify).catch(() => '')).slice(-4000);
+    entry.engine_log_excerpt = log;
+    entry.engine_present = parsePresentCadence(log);
+    entry.storage = await readStorage(page);
+    return entry;
+  } catch (error) {
+    entry.error = String((error && error.message) || error).split('\n')[0].slice(0, 400);
+    return entry;
+  } finally {
+    entry.page_errors = diag.pageErrors;
+    entry.console_error_count = diag.consoleErrors.length;
+    entry.duration_ms = Date.now() - startedAt;
+    await page.close().catch(() => {});
+  }
+}
+
+test('max-payne::mobile-performance-diagnostics', async ({ browser }) => {
+  test.setTimeout(2_400_000);
+  const entry = runtimeEntries.find((item) => item.id === 'max-payne');
+  const verify = entry.verify;
+  const startUrl = verify.start_url || verify.url;
+  const testedAt = new Date().toISOString();
+  const variants = [];
+
+  const phoneContext = await mobileContext(browser, { width: 390, height: 844 }, 2);
+  try {
+    const baselinePage = await phoneContext.newPage();
+    variants.push(
+      await measurePerformanceVariant(baselinePage, phoneContext, {
+        id: 'phone_390x844_dpr2_baseline',
+        description: 'Phone profile 390x844, DPR 2, game default renderer/profile (the same profile as the recorded mobile evidence).',
+        url: startUrl,
+        viewport: { width: 390, height: 844 },
+        verify
+      })
+    );
+    const landscapePage = await phoneContext.newPage();
+    variants.push(
+      await measurePerformanceVariant(landscapePage, phoneContext, {
+        id: 'phone_844x390_dpr2_landscape',
+        description: 'Phone landscape 844x390, DPR 2, game default renderer/profile.',
+        url: startUrl,
+        viewport: { width: 844, height: 390 },
+        boot_timeout_ms: 150_000,
+        frame_timeout_ms: 120_000,
+        verify
+      })
+    );
+    const webgl2Page = await phoneContext.newPage();
+    variants.push(
+      await measurePerformanceVariant(webgl2Page, phoneContext, {
+        id: 'phone_390x844_dpr2_webgl2_compat',
+        description: 'Phone profile 390x844, DPR 2, sessionStorage mp.forceWebGL2=1 (the project compatibility toggle that reloads on WebGL 2).',
+        url: startUrl,
+        viewport: { width: 390, height: 844 },
+        init: async (page) => {
+          await page.addInitScript(() => {
+            try {
+              sessionStorage.setItem('mp.forceWebGL2', '1');
+            } catch (error) {
+              // storage may be unavailable
+            }
+          });
+        },
+        boot_timeout_ms: 150_000,
+        frame_timeout_ms: 120_000,
+        verify
+      })
+    );
+    const ultralitePage = await phoneContext.newPage();
+    variants.push(
+      await measurePerformanceVariant(ultralitePage, phoneContext, {
+        id: 'phone_390x844_dpr2_ultralite_profile',
+        description: 'Phone profile 390x844, DPR 2, ?profile=ultralite (384 MB, RN_QUALITY=0, RN_NPRE=1).',
+        url: withQuery(startUrl, { profile: 'ultralite' }),
+        viewport: { width: 390, height: 844 },
+        boot_timeout_ms: 150_000,
+        frame_timeout_ms: 120_000,
+        verify
+      })
+    );
+  } finally {
+    await phoneContext.close().catch(() => {});
+  }
+
+  const dpr1Context = await mobileContext(browser, { width: 390, height: 844 }, 1);
+  try {
+    const dpr1Page = await dpr1Context.newPage();
+    variants.push(
+      await measurePerformanceVariant(dpr1Page, dpr1Context, {
+        id: 'phone_390x844_dpr1',
+        description: 'Phone profile 390x844 at deviceScaleFactor 1 (quarter of the DPR-2 canvas pixels).',
+        url: startUrl,
+        viewport: { width: 390, height: 844 },
+        boot_timeout_ms: 180_000,
+        frame_timeout_ms: 150_000,
+        verify
+      })
+    );
+  } finally {
+    await dpr1Context.close().catch(() => {});
+  }
+
+  const desktopContext = await browser.newContext({
+    viewport: { width: 1280, height: 720 },
+    deviceScaleFactor: 1,
+    locale: 'en-US',
+    ignoreHTTPSErrors: true
+  });
+  try {
+    const desktopPage = await desktopContext.newPage();
+    variants.push(
+      await measurePerformanceVariant(desktopPage, desktopContext, {
+        id: 'desktop_1280x720_dpr1_reference',
+        description: 'Desktop context 1280x720, DPR 1, keyboard/mouse reference in the same CI browser.',
+        url: startUrl,
+        viewport: { width: 1280, height: 720 },
+        verify
+      })
+    );
+  } finally {
+    await desktopContext.close().catch(() => {});
+  }
+
+  const byId = new Map(variants.map((variant) => [variant.id, variant]));
+  const baseline = byId.get('phone_390x844_dpr2_baseline');
+  const dpr1 = byId.get('phone_390x844_dpr1');
+  const desktop = byId.get('desktop_1280x720_dpr1_reference');
+  const baselineFps = baseline && baseline.raf_fps ? baseline.raf_fps.fps : null;
+  const baselinePresent = baseline && baseline.engine_present ? baseline.engine_present.cadence_fps : null;
+  const desktopFps = desktop && desktop.raf_fps ? desktop.raf_fps.fps : null;
+  let classification = 'measurement_incomplete';
+  const observations = [];
+  if (baselineFps !== null && desktopFps !== null) {
+    if (desktopFps >= 45 && baselineFps <= 15) {
+      classification = 'software_rendering_limited_phone_profile';
+      observations.push(
+        'The desktop context reached a high rAF rate while the phone baseline ran at a low rAF rate in the same CI browser; the phone result is classified as software-rendering/phone-profile limited, not as proof of hardware-phone performance.'
+      );
+    } else if (baselineFps <= 15) {
+      classification = 'low_frame_rate_in_ci_browser';
+      observations.push(
+        'Both the desktop and phone contexts ran at low rAF rates in the CI browser; this is a CI browser/rendering limit, not a separate phone-only finding.'
+      );
+    } else {
+      classification = 'measured_phone_frame_rate_ok_in_ci';
+      observations.push('The phone baseline rAF rate was 15 fps or higher in this CI browser run.');
+    }
+  } else {
+    observations.push('The baseline or desktop reference rAF measurement is missing; no performance classification is claimed.');
+  }
+  if (baselinePresent !== null && baselineFps !== null && baselinePresent < baselineFps * 0.5) {
+    observations.push(
+      `The engine Present cadence (${baselinePresent} fps) is lower than the page rAF rate (${baselineFps} fps), so the frame pacing reported by the game presentation is the bottleneck in this run.`
+    );
+  }
+  if (dpr1 && dpr1.raf_fps && dpr1.raf_fps.fps !== null && baselineFps !== null) {
+    observations.push(`DPR 1 measured ${dpr1.raf_fps.fps} fps against the DPR 2 baseline ${baselineFps} fps.`);
+  }
+
+  const report = {
+    game_id: 'max-payne',
+    title: 'Max Payne',
+    measured_at: testedAt,
+    tested_url: startUrl,
+    classification,
+    hardware_phone_verified: false,
+    ci_environment_note:
+      'Measured in headless Chromium on the GitHub Actions runner. The CI Chromium launch uses --enable-unsafe-swiftshader; read renderer.unmasked_renderer in each variant to see which renderer was actually used. A hardware phone device is not exercised; phone playability performance is classified separately from desktop.',
+    variants_measured: variants.map((variant) => variant.id),
+    observations,
+    variants
+  };
+  fs.mkdirSync(path.join(ROOT, 'validation', 'reports', 'aaa-mobile-performance'), { recursive: true });
+  fs.writeFileSync(
+    path.join(ROOT, 'validation', 'reports', 'aaa-mobile-performance', 'max-payne.json'),
+    `${JSON.stringify(report, null, 2)}\n`,
+    'utf8'
+  );
+
+  expect(baseline && baseline.canvas_visible, 'baseline phone canvas visible').toBe(true);
+  expect(desktop && desktop.canvas_visible, 'desktop reference canvas visible').toBe(true);
+  expect(baseline && baseline.raf_fps && baseline.raf_fps.measured, 'baseline rAF FPS measured').toBe(true);
+  expect(desktop && desktop.raf_fps && desktop.raf_fps.measured, 'desktop reference rAF FPS measured').toBe(true);
 });

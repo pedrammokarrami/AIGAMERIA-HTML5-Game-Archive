@@ -15,7 +15,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -81,6 +81,24 @@ jobs:
           else
             echo "No AAA real-playability report was produced." >> "$GITHUB_STEP_SUMMARY"
           fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f validation/reports/AAA-MOBILE-PERFORMANCE-REPORT.md ]; then
+            cat validation/reports/AAA-MOBILE-PERFORMANCE-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No AAA mobile performance report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f validation/reports/AAA-LEGAL-STATUS-REPORT.md ]; then
+            cat validation/reports/AAA-LEGAL-STATUS-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No AAA legal status report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f validation/reports/AAA-RELEASE-AUDIT-REGRESSION-REPORT.md ]; then
+            cat validation/reports/AAA-RELEASE-AUDIT-REGRESSION-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No AAA release audit regression report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload real validation artifacts
         if: always()
@@ -97,6 +115,8 @@ jobs:
             catalog/aaa-discovery.json
             runtime/catalog.js
             api/v1
+            validation/reports/aaa-mobile-performance
+            validation/reports/aaa-mobile-qa
             test-results
             playwright-report
           if-no-files-found: ignore

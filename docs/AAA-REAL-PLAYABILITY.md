@@ -31,6 +31,12 @@ A project link, README, screenshot or page opening alone never promotes a status
 4. Mobile context: 390x844 `isMobile` + `hasTouch`, touch input on the game's own touch controls; landscape-only projects are switched to a 844x390 phone viewport after load.
 5. Requires a visible, non-blank gameplay canvas, entry into a real game level/map (via the project's `?level=` start URL or the launcher's map selector), no fatal page errors, and records a real `requestAnimationFrame` FPS measurement and browser storage capability.
 6. Writes `validation/reports/aaa-evidence/<game_id>.json` on pass and fail. Screenshots stay in Playwright test artifacts only and are not committed; the committed evidence stores pixel statistics, device results, FPS and log excerpts, not game images.
+7. Desktop runs also attempt real persistence and record the honest outcome under `persistence` and `persistence_status` (`verified`, `supported_not_verified`, `attempted_no_supported_path`, `not_tested`); an unsupported capability never fails the gameplay run and is never claimed as verified:
+   - Max Payne / Max Payne 2: F5 quicksave via the game's own save system into OPFS `save/`, reload the start URL, F9 quickload and compare a real canvas frame. Max Payne 2's project notes (2026-12-09) say the Load menu item does not restore saves yet; the F9 result is recorded as measured.
+   - PrinceJS: URL parameters only (`level`, `health`, `time`, `strength`, `width`); the test reloads the URL and re-enters Level 1 with real input. No in-level persistent save is claimed.
+   - Unreal Tournament / UT2004: dispatches the `QuickSave` console command and reopens the launcher to inspect the Saved games panel (`#save-games-toggle`, `#save-games-body`, `.save-game-row`); if a save row exists it selects it with Start and checks for a non-blank game frame.
+8. Mobile QA tests: `runtime-shell::mobile-qa-viewports` runs 390x844, 360x800 and 844x390 landscape on `runtime/index.html` and `runtime/player.html` (no horizontal overflow, popup launch, blocked-popup fallback, browser back navigation, localStorage launch history after reload); `<game_id>::mobile-qa-360x800` runs each game at 360x800 rotated to 800x360 with real touch input and overflow/canvas measurements. Evidence goes to `validation/reports/aaa-mobile-qa/`.
+9. `max-payne::mobile-performance-diagnostics` measures real `requestAnimationFrame` FPS, engine `d3d8 Present` cadence from the engine log, visible canvas update cadence from successive screenshots, input-to-visible-change latency and renderer info across phone 390x844 DPR 2 baseline, 844x390 landscape, DPR 1, `mp.forceWebGL2=1` WebGL 2 compatibility, `?profile=ultralite` and a desktop 1280x720 reference. It writes `validation/reports/aaa-mobile-performance/max-payne.json`. Desktop playability and phone performance are classified separately; CI FPS is never edited or faked, and real hardware-phone performance stays unverified.
 
 Current adapter targets:
 
@@ -44,8 +50,8 @@ Current adapter targets:
 
 ## Build and verification flow
 
-1. `npm run validate` validates `catalog/aaa-discovery.json` (including the updated runtime URLs, projects and legal statuses), merges it into `catalog/games.json` and validates/deduplicates the catalog.
-2. `npm run build:catalog` builds `api/v1/*` and then runs `scripts/build-aaa-runtime.mjs`, which writes `api/v1/aaa-runtime.json`, `runtime/catalog.js` and `validation/reports/AAA-REAL-PLAYABILITY-REPORT.md`.
+1. `npm run validate` validates `catalog/aaa-discovery.json` (including the updated runtime URLs, projects and legal statuses), merges it into `catalog/games.json` and validates/deduplicates the catalog. Matched discovery-managed web ports are updated in place (technology, engine, controls, licence, asset requirements) while their verification fields are preserved; a stale earlier discovery port with the same `aaa_discovery_id` is removed when the verified route is linked (or replaced in place when no route is linked) instead of appending a duplicate.
+2. `npm run build:catalog` builds `api/v1/*` and then runs `scripts/build-aaa-runtime.mjs`, which writes `api/v1/aaa-runtime.json`, `runtime/catalog.js`, `validation/reports/AAA-REAL-PLAYABILITY-REPORT.md`, `validation/reports/AAA-MOBILE-PERFORMANCE-REPORT.md`, `validation/reports/AAA-LEGAL-STATUS-REPORT.md`, `validation/reports/AAA-MOBILE-QA-REPORT.md` and `validation/reports/AAA-RELEASE-AUDIT-REGRESSION-REPORT.md`.
 3. `npm test` runs the existing probes, `tests/aaa-playwright.spec.mjs` and `tests/aaa-real-playability.spec.mjs`.
 4. `npm run aaa:verify` reads the evidence and matches each runtime to the catalog web port by the evidence URL first (port launch/source URL matching the evidence runtime/final URL), then by `aaa_discovery_id`. A passing runtime marks that port `PLAYABLE` and the entry `PLAYABLE_VERIFIED`; a failed runtime marks it `BROKEN` and never promotes it.
 5. `npm run build:catalog` and `npm run aaa:report` regenerate the API and reports; CI commits them on a `mission/*` branch with `[skip ci]`.
@@ -53,7 +59,7 @@ Current adapter targets:
 ## Legal and asset boundary
 
 - No ROM, ISO, BIOS, game data, cover or copyrighted screenshot is stored in this repository.
-- Max Payne and Max Payne 2 are fan static recompilations: the port source is MIT-licensed, while original retail game data is served from the project domains (`maxpayne.cc`, `maxpayne2.cc`) and remains proprietary.
-- Unreal Tournament and Unreal Tournament 2004 are fan Unreal Engine WebAssembly projects: Unreal Engine and the game maps/mods remain the property of Epic Games and their respective authors. The launcher downloads game data into the browser's storage; AIGAMERIA does not store it.
-- PrinceJS is an open-source HTML5/JavaScript reimplementation (Unlicense for its code); the original MS-DOS assets and trademarks remain with their rights holders.
-- AIGAMERIA links to these projects and opens their runtime pages in a new top-level tab; it never frames, copies or rehosts the games.
+- Max Payne and Max Payne 2 are fan static recompilations: the port source is MIT-licensed (verified from each repository's LICENSE file), while original retail game data is served from the project domains (`maxpayne.cc`, `maxpayne2.cc`) and remains proprietary.
+- Unreal Tournament and Unreal Tournament 2004 are fan Unreal Engine WebAssembly projects: no repository licence was detected for the site, so their legal classification stays `UNVERIFIED`; the third-party notices list the engine/component licences, and Unreal Engine and the game maps/mods remain the property of Epic Games and their respective authors. The launcher downloads game data into the browser's storage; AIGAMERIA does not store it.
+- PrinceJS is an open-source HTML5/JavaScript reimplementation (Unlicense for its code, verified from the repository LICENSE and GitHub API); the original MS-DOS assets and trademarks remain with their rights holders.
+- AIGAMERIA links to these projects and opens their runtime pages in a new top-level tab; it never frames, copies or rehosts the games. Full details are in `validation/reports/AAA-LEGAL-STATUS-REPORT.md`.
