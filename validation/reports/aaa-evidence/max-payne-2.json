@@ -10,7 +10,7 @@
     "width": 1280,
     "height": 720
   },
-  "tested_at": "2026-12-19T16:34:03.592Z",
+  "tested_at": "2026-12-19T16:46:35.249Z",
   "canvas_selector": "#screen",
   "canvas_visible": true,
   "canvas_visible_after": true,
@@ -25,15 +25,15 @@
     "width": 1280,
     "height": 720,
     "sampled_pixels": 25680,
-    "unique_colors": 9305,
-    "dominant_fraction": 0.3711,
-    "non_dominant_fraction": 0.6289
+    "unique_colors": 9097,
+    "dominant_fraction": 0.3635,
+    "non_dominant_fraction": 0.6365
   },
   "pixel_stats_after": {
     "width": 1280,
     "height": 720,
     "sampled_pixels": 25680,
-    "unique_colors": 9108,
+    "unique_colors": 9117,
     "dominant_fraction": 0.3635,
     "non_dominant_fraction": 0.6365
   },
@@ -48,7 +48,7 @@
     "Space",
     "touch:drag-look-right-half"
   ],
-  "engine_log_excerpt": " 004028a0 call 1RN_JUMP: menu active at 28.95 sRN_JUMP: sent 'maxpayne_gamemode->gm_init(01_Survival);' at 28.95 s[saves] put registry.tsv 3913 bytessettings: menu mode 0x16f7b6e0 (active mode)page key 11 down t 30884.2RN_JUMP: sent 'x_modeswitch->s_modeswitch(game);' at 29.50 s[saves] put registry.tsv 18819 bytespage key 11 up t 31308.4audio running: mixed 1281145 played 1280088 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 1326/32767, clipped 0level load: start at 30.05 spage key 1e down t 31481.6cam: frame 25 at 30.1 s view@10873db0 eye (0.00 0.00 0.00) fwd (0.000 0.000 1.000)dsound stream 3: held, the game did not refill (11025 frames, 44100 Hz, 2 ch, 30 Unlocks)  thread c: in d3d8.dll!IDirect3DDevice8::Present (ret 1081ffd1)  thread 10: in kernel32.dll!WaitForSingleObject (ret 10604c30)files: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filefiles: pack 01_survival_manor_frontyard hd: 382 extents, 34.9 MB in 9 segmentsfiles: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filepage key 1e up t 31864.1page key 1f down t 31986.4page key 1f up t 32379.5page key 20 down t 32504.1page key 20 up t 32887.8page key 39 down t 33027.0page key 39 up t 33433.8d3d8: CreateCubeTexture(32, 1 levels, usage 0, fmt 31545844, pool 1)audio running: mixed 1501532 played 1500232 frames, silence 1032, resyncs 0 (skipped 0), overwritten 0, peak 1326/32767, clipped 0",
+  "engine_log_excerpt": "aves] put registry.tsv 18819 byteslevel load: start at 28.57 sdsound stream 3: held, the game did not refill (11025 frames, 44100 Hz, 2 ch, 33 Unlocks)  thread c: guest code after kernel32.dll!QueryPerformanceCounter (ret 10003647)  thread 10: in kernel32.dll!WaitForSingleObject (ret 10604c30)files: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filefiles: pack 01_survival_manor_frontyard hd: 382 extents, 34.9 MB in 9 segmentsfiles: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose fileaudio running: mixed 1276306 played 1275355 frames, silence 8168, resyncs 1 (skipped 7954), overwritten 0, peak 1326/32767, clipped 0d3d8: CreateCubeTexture(32, 1 levels, usage 0, fmt 31545844, pool 1)page key 11 down t 32705.0cam: frame 25 at 31.1 s view@10873db0 eye (0.00 0.00 0.00) fwd (0.000 0.000 1.000)page key 11 up t 33119.7page key 1e down t 33256.6page key 1e up t 33661.3page key 1f down t 33851.2page key 1f up t 34276.6page key 20 down t 34473.6page key 20 up t 34886.7page key 39 down t 35035.1page key 39 up t 35421.9audio running: mixed 1503528 played 1502548 frames, silence 8168, resyncs 1 (skipped 7954), overwritten 0, peak 1326/32767, clipped 0cam: frame 50 at 37.5 s view@10873db0 eye (0.00 0.00 0.00) fwd (0.000 0.000 1.000)[saves] mkdir Max Payne 2 Savegames[saves] put Max Payne 2 Savegames/savegame000.mp2s[saves] put Max Payne 2 Savegames/savegame000.mp2s 440822 bytes",
   "http_status": 200,
   "page_errors": [],
   "console_errors": [
@@ -57,11 +57,19 @@
   "console_error_count": 1,
   "failed_requests": [
     {
+      "url": "https://maxpayne2.cc/route.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
       "url": "https://maxpayne2.cc/out/maxpayne2.7ad76636ae.wasm",
       "error": "net::ERR_ABORTED"
     },
     {
       "url": "https://maxpayne2.cc/snaps.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://maxpayne2.cc/game-files.c5c8577d53.json",
       "error": "net::ERR_ABORTED"
     },
     {
@@ -73,21 +81,17 @@
       "error": "net::ERR_ABORTED"
     },
     {
-      "url": "https://maxpayne2.cc/packs.tsv",
-      "error": "net::ERR_ABORTED"
-    },
-    {
       "url": "https://maxpayne2.cc/snaps.json",
       "error": "net::ERR_ABORTED"
     }
   ],
-  "failed_request_count": 6,
+  "failed_request_count": 7,
   "fps": {
     "measured": true,
-    "frames": 60,
-    "measured_ms": 3078,
-    "median_frame_ms": 50,
-    "fps": 20
+    "frames": 95,
+    "measured_ms": 3016,
+    "median_frame_ms": 16.67,
+    "fps": 60
   },
   "storage": {
     "localStorage": true,
@@ -98,10 +102,10 @@
     "sharedArrayBuffer": true,
     "localStorageKeys": 0,
     "storage_estimate": {
-      "quota": 10737437537,
-      "usage": 19297,
+      "quota": 10737878725,
+      "usage": 460485,
       "usageDetails": {
-        "fileSystem": 19297
+        "fileSystem": 460485
       }
     },
     "persistent_storage": false
@@ -123,8 +127,8 @@
   },
   "passed": true,
   "failure_reason": null,
-  "duration_ms": 58514,
-  "verified_at": "2026-12-19T16:34:03.592Z",
+  "duration_ms": 65436,
+  "verified_at": "2026-12-19T16:46:35.249Z",
   "verified_with": "tests/aaa-real-playability.spec.mjs",
   "runtime_shell": {
     "mode": "top_level_new_tab",
@@ -142,7 +146,7 @@
     "device": "desktop",
     "passed": true,
     "failure_reason": null,
-    "duration_ms": 38667,
+    "duration_ms": 41178,
     "http_status": 200,
     "url": "https://maxpayne2.cc/?level=01_Survival",
     "runtime_url": "https://maxpayne2.cc/",
@@ -166,15 +170,15 @@
       "width": 1280,
       "height": 720,
       "sampled_pixels": 25680,
-      "unique_colors": 9305,
-      "dominant_fraction": 0.3711,
-      "non_dominant_fraction": 0.6289
+      "unique_colors": 9097,
+      "dominant_fraction": 0.3635,
+      "non_dominant_fraction": 0.6365
     },
     "pixel_stats_after": {
       "width": 1280,
       "height": 720,
       "sampled_pixels": 25680,
-      "unique_colors": 9108,
+      "unique_colors": 9117,
       "dominant_fraction": 0.3635,
       "non_dominant_fraction": 0.6365
     },
@@ -189,11 +193,15 @@
       "KeyD",
       "Space"
     ],
-    "engine_log_excerpt": " 004028a0 call 1RN_JUMP: menu active at 28.95 sRN_JUMP: sent 'maxpayne_gamemode->gm_init(01_Survival);' at 28.95 s[saves] put registry.tsv 3913 bytessettings: menu mode 0x16f7b6e0 (active mode)page key 11 down t 30884.2RN_JUMP: sent 'x_modeswitch->s_modeswitch(game);' at 29.50 s[saves] put registry.tsv 18819 bytespage key 11 up t 31308.4audio running: mixed 1281145 played 1280088 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 1326/32767, clipped 0level load: start at 30.05 spage key 1e down t 31481.6cam: frame 25 at 30.1 s view@10873db0 eye (0.00 0.00 0.00) fwd (0.000 0.000 1.000)dsound stream 3: held, the game did not refill (11025 frames, 44100 Hz, 2 ch, 30 Unlocks)  thread c: in d3d8.dll!IDirect3DDevice8::Present (ret 1081ffd1)  thread 10: in kernel32.dll!WaitForSingleObject (ret 10604c30)files: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filefiles: pack 01_survival_manor_frontyard hd: 382 extents, 34.9 MB in 9 segmentsfiles: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filepage key 1e up t 31864.1page key 1f down t 31986.4page key 1f up t 32379.5page key 20 down t 32504.1page key 20 up t 32887.8page key 39 down t 33027.0page key 39 up t 33433.8d3d8: CreateCubeTexture(32, 1 levels, usage 0, fmt 31545844, pool 1)audio running: mixed 1501532 played 1500232 frames, silence 1032, resyncs 0 (skipped 0), overwritten 0, peak 1326/32767, clipped 0",
+    "engine_log_excerpt": "aves] put registry.tsv 18819 byteslevel load: start at 28.57 sdsound stream 3: held, the game did not refill (11025 frames, 44100 Hz, 2 ch, 33 Unlocks)  thread c: guest code after kernel32.dll!QueryPerformanceCounter (ret 10003647)  thread 10: in kernel32.dll!WaitForSingleObject (ret 10604c30)files: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filefiles: pack 01_survival_manor_frontyard hd: 382 extents, 34.9 MB in 9 segmentsfiles: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose fileaudio running: mixed 1276306 played 1275355 frames, silence 8168, resyncs 1 (skipped 7954), overwritten 0, peak 1326/32767, clipped 0d3d8: CreateCubeTexture(32, 1 levels, usage 0, fmt 31545844, pool 1)page key 11 down t 32705.0cam: frame 25 at 31.1 s view@10873db0 eye (0.00 0.00 0.00) fwd (0.000 0.000 1.000)page key 11 up t 33119.7page key 1e down t 33256.6page key 1e up t 33661.3page key 1f down t 33851.2page key 1f up t 34276.6page key 20 down t 34473.6page key 20 up t 34886.7page key 39 down t 35035.1page key 39 up t 35421.9audio running: mixed 1503528 played 1502548 frames, silence 8168, resyncs 1 (skipped 7954), overwritten 0, peak 1326/32767, clipped 0cam: frame 50 at 37.5 s view@10873db0 eye (0.00 0.00 0.00) fwd (0.000 0.000 1.000)[saves] mkdir Max Payne 2 Savegames[saves] put Max Payne 2 Savegames/savegame000.mp2s[saves] put Max Payne 2 Savegames/savegame000.mp2s 440822 bytes",
     "page_errors": [],
     "console_errors": [],
     "console_error_count": 0,
     "failed_requests": [
+      {
+        "url": "https://maxpayne2.cc/route.json",
+        "error": "net::ERR_ABORTED"
+      },
       {
         "url": "https://maxpayne2.cc/out/maxpayne2.7ad76636ae.wasm",
         "error": "net::ERR_ABORTED"
@@ -201,15 +209,19 @@
       {
         "url": "https://maxpayne2.cc/snaps.json",
         "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://maxpayne2.cc/game-files.c5c8577d53.json",
+        "error": "net::ERR_ABORTED"
       }
     ],
-    "failed_request_count": 2,
+    "failed_request_count": 4,
     "fps": {
       "measured": true,
-      "frames": 60,
-      "measured_ms": 3078,
-      "median_frame_ms": 50,
-      "fps": 20
+      "frames": 95,
+      "measured_ms": 3016,
+      "median_frame_ms": 16.67,
+      "fps": 60
     },
     "storage": {
       "localStorage": true,
@@ -220,10 +232,10 @@
       "sharedArrayBuffer": true,
       "localStorageKeys": 0,
       "storage_estimate": {
-        "quota": 10737437537,
-        "usage": 19297,
+        "quota": 10737878725,
+        "usage": 460485,
         "usageDetails": {
-          "fileSystem": 19297
+          "fileSystem": 460485
         }
       },
       "persistent_storage": false
@@ -246,7 +258,7 @@
     "notes": [],
     "boot_cleared": true,
     "shell": {
-      "url": "http://127.0.0.1:45613/runtime/player.html?game=max-payne-2",
+      "url": "http://127.0.0.1:36463/runtime/player.html?game=max-payne-2",
       "http_status": 200,
       "title": "Max Payne 2: The Fall of Max Payne",
       "effective_status": "Playable verified",
@@ -259,7 +271,7 @@
     "device": "mobile",
     "passed": true,
     "failure_reason": null,
-    "duration_ms": 19847,
+    "duration_ms": 24258,
     "http_status": 200,
     "url": "https://maxpayne2.cc/?level=01_Survival",
     "runtime_url": "https://maxpayne2.cc/",
@@ -305,7 +317,7 @@
     "keys_pressed": [
       "touch:drag-look-right-half"
     ],
-    "engine_log_excerpt": "28c9660 (active mode)landmark 004028a0 call 10RN_JUMP: sent 'x_modeswitch->s_modeswitch(game);' at 11.33 scam: frame 25 at 11.4 s view@10873db0 eye (-0.00 -0.00 -4.00) fwd (0.000 0.000 1.000)level load: start at 11.70 sdsound stream 3: held, the game did not refill (11025 frames, 44100 Hz, 2 ch, 18 Unlocks)[saves] put registry.tsv 18819 bytes  thread c: guest code after kernel32.dll!SetLastError (ret 12e096a2)  thread 10: in kernel32.dll!WaitForSingleObject (ret 10604c30)files: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filefiles: pack 01_survival_manor_frontyard hd: 382 extents, 34.9 MB in 9 segmentsfiles: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filed3d8: CreateCubeTexture(32, 1 levels, usage 0, fmt 31545844, pool 1)GetProcAddress(d3d8.dll, ValidateVertexShader) -> NULL (not in the layer)GetProcAddress(d3d8.dll, ValidatePixelShader) -> NULL (not in the layer)cam: frame 50 at 14.3 s view@10873db0 eye (0.00 0.00 0.00) fwd (0.000 0.000 1.000)audio running: mixed 615182 played 612823 frames, silence 1253, resyncs 0 (skipped 0), overwritten 0, peak 1012/32767, clipped 0[saves] mkdir Max Payne 2 Savegames[saves] put Max Payne 2 Savegames/savegame000.mp2s[saves] put Max Payne 2 Savegames/savegame000.mp2s 419705 byteslevel load: done at 16.35 s, 4.65 s, 30 frames[saves] put registry.tsv 19074 bytescheats: level ready, mask 0 applied (16 lines sent, 0 failed)",
+    "engine_log_excerpt": "itch(game);' at 14.53 slandmark 004028a0 call 10cam: frame 25 at 14.6 s view@10873db0 eye (-0.00 -0.00 -4.00) fwd (0.000 0.000 1.000)audio running: mixed 611829 played 610535 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 1012/32767, clipped 0dsound stream 3: held, the game did not refill (11025 frames, 44100 Hz, 2 ch, 18 Unlocks)  thread c: guest code after kernel32.dll!HeapAlloc (ret 12e016b3)  thread 10: in kernel32.dll!WaitForSingleObject (ret 10604c30)[saves] put registry.tsv 18819 byteslevel load: start at 15.01 sfiles: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filefiles: pack 01_survival_manor_frontyard hd: 382 extents, 34.9 MB in 9 segmentsfiles: game opens C:\\MaxPayne\\data\\database\\Levels\\survival\\01_survival_manor_frontyard.ldb: missing as a loose filed3d8: CreateCubeTexture(32, 1 levels, usage 0, fmt 31545844, pool 1)GetProcAddress(d3d8.dll, ValidateVertexShader) -> NULL (not in the layer)GetProcAddress(d3d8.dll, ValidatePixelShader) -> NULL (not in the layer)cam: frame 50 at 18.8 s view@10873db0 eye (0.00 0.00 0.00) fwd (0.000 0.000 1.000)audio running: mixed 832308 played 830560 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 1012/32767, clipped 0[saves] mkdir Max Payne 2 Savegames[saves] put Max Payne 2 Savegames/savegame000.mp2s[saves] put Max Payne 2 Savegames/savegame000.mp2s 419720 byteslevel load: done at 20.83 s, 5.82 s, 30 frames[saves] put registry.tsv 19074 bytes",
     "page_errors": [],
     "console_errors": [
       "Failed to load resource: the server responded with a status of 401 ()"
@@ -321,19 +333,15 @@
         "error": "net::ERR_ABORTED"
       },
       {
-        "url": "https://maxpayne2.cc/packs.tsv",
-        "error": "net::ERR_ABORTED"
-      },
-      {
         "url": "https://maxpayne2.cc/snaps.json",
         "error": "net::ERR_ABORTED"
       }
     ],
-    "failed_request_count": 4,
+    "failed_request_count": 3,
     "fps": {
       "measured": true,
-      "frames": 89,
-      "measured_ms": 3041,
+      "frames": 127,
+      "measured_ms": 3234,
       "median_frame_ms": 16.67,
       "fps": 60
     },
@@ -346,10 +354,10 @@
       "sharedArrayBuffer": true,
       "localStorageKeys": 0,
       "storage_estimate": {
-        "quota": 10737857863,
-        "usage": 439623,
+        "quota": 10737857878,
+        "usage": 439638,
         "usageDetails": {
-          "fileSystem": 439623
+          "fileSystem": 439638
         }
       },
       "persistent_storage": false
@@ -372,7 +380,7 @@
     "notes": [],
     "boot_cleared": true,
     "shell": {
-      "url": "http://127.0.0.1:45613/runtime/player.html?game=max-payne-2",
+      "url": "http://127.0.0.1:36463/runtime/player.html?game=max-payne-2",
       "http_status": 200,
       "title": "Max Payne 2: The Fall of Max Payne",
       "effective_status": "Playable verified",
