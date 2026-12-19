@@ -299,7 +299,7 @@ for (const probe of probes) {
           for (const key of input.keys || []) {
             const normalized = normalizeKey(key);
             await page.keyboard.down(normalized);
-            await page.waitForTimeout(90);
+            await page.waitForTimeout(input.key_hold_ms ?? 90);
             await page.keyboard.up(normalized);
             await page.waitForTimeout(120);
           }
