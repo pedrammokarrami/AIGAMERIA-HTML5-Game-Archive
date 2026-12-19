@@ -155,7 +155,6 @@ for (const spec of runtimeCatalog.runtimes) {
   let effective = declared;
   if (passed) effective = 'PLAYABLE_VERIFIED';
   else if (declared === 'PLAYABLE_VERIFIED') effective = 'BROWSER_PORT';
-  else if (verificationEntry?.effective_status && !passed) effective = verificationEntry.effective_status;
   const evidenceStatus = evidence ? (passed ? 'passed' : 'failed') : 'missing';
   const evidenceRel = evidence ? `${evidenceDirectoryRel}/${spec.id}.json` : null;
   const desktop = evidence?.desktop && typeof evidence.desktop === 'object' ? evidence.desktop : null;

@@ -1134,15 +1134,31 @@ async function runPrinceJS({ page, device, entry, verify, testInfo, shell }) {
       throw new Error(`HTTP ${result.http_status} from ${verify.url}`);
     }
     result.viewport = page.viewportSize();
+    if (device === 'mobile') {
+      await page.setViewportSize({ width: 844, height: 390 });
+      result.landscape_viewport = page.viewportSize();
+      await page.waitForTimeout(400);
+    }
 
     const canvas = await waitForCanvas(page, verify.canvas || 'canvas', 90_000);
     if (!canvas) throw new Error(`PrinceJS canvas was not visible at ${verify.url}`);
     result.canvas_visible = true;
 
-    const readyShot = await shotStats(canvas.locator);
-    if (!readyShot.buffer || !isNonBlank(readyShot.stats)) {
-      throw new Error('The Press to Start canvas looks blank at princejs.com');
+    // Wait for the Phaser Preloader to finish loading its assets and draw the
+    // Press to Start screen; a pure black canvas is only the loading canvas.
+    const initialDeadline = Date.now() + 90_000;
+    let readyShot = null;
+    while (Date.now() < initialDeadline) {
+      if (page.isClosed()) break;
+      const shot = await shotStats(canvas.locator);
+      if (shot.buffer && shot.stats && shot.stats.unique_colors >= 2 && shot.stats.non_dominant_fraction > 0) {
+        readyShot = shot;
+        break;
+      }
+      await page.waitForTimeout(1000);
     }
+    result.initial_screen = readyShot ? readyShot.stats : null;
+    if (!readyShot) throw new Error('The Press to Start screen never drew on the canvas at princejs.com');
     const box = (await canvas.locator.boundingBox()) || canvas.box;
     if (!box) throw new Error('The PrinceJS canvas has no bounding box.');
     result.canvas_box = {

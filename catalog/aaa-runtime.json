@@ -391,20 +391,20 @@
         "storage_verified": false
       },
       "loading": {
-        "first_visit": "The first launch downloads the game data into browser storage (about 4.7 GB in the observed run) while the launcher shows progress and a Ready status.",
+        "first_visit": "The first launch downloads game data into browser storage (about 1 GB in the observed Playwright run; more data is downloaded as further maps and mods are used) while the launcher shows progress and a Ready status.",
         "subsequent_visit": "Game data already in browser storage is reused.",
         "ui": "The launcher shows Ready and a missing-browser-features dialog when needed (for example Pointer Lock), with Continue anyway; the engine then runs its intro/menu or the chosen map.",
         "error_handling": "The launcher shows the missing-browser-features dialog and a crash panel; the runtime test records the canvas, engine status text and page errors."
       },
       "requirements": [
         "Desktop or mobile browser with WebAssembly, WebGL/WebGL 2 and modern JavaScript",
-        "First launch downloads about 4.7 GB of game data into browser storage; a fast stable connection and free disk space are recommended",
+        "First launch downloads game data into browser storage (about 1 GB in the observed Playwright run; more data for extra maps and mods); a fast stable connection and free disk space are recommended",
         "Keyboard/mouse or gamepad; touch-friendly overlay on phones/tablets"
       ],
       "limitations": [
         "Non-commercial fan project, not affiliated with Epic Games or Atari",
         "Unreal Engine and the game's maps/mods remain property of Epic Games and their respective authors",
-        "The first launch downloads about 4.7 GB into browser storage; AIGAMERIA does not store the game data itself",
+        "The first launch downloads game data into browser storage (about 1 GB in the observed Playwright run; more for extra maps and mods); AIGAMERIA does not store the game data itself",
         "Pointer Lock is missing in some browsers (including headless Chromium and iPhone), so mouse look may not work while touch and keyboard still do"
       ],
       "verify": {
