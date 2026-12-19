@@ -248,6 +248,7 @@ function buildGame(spec, gameId, formats) {
     metadata_source: METADATA_SOURCE,
     source_refs: [],
     legendary_collection: true,
+    legendary_added_by_merge: true,
     legendary_status: spec.status,
     legendary_franchise: spec.franchise ?? null,
     legendary_runtime: spec.runtime ?? null,
@@ -346,8 +347,16 @@ for (const spec of specs) {
 
   if (existing) {
     annotateExisting(existing, spec, formats);
-    matched.push({ id: existing.id, title: existing.title, legendary_id: spec.id, status: spec.status });
-    matchedIds += 1;
+    // A record created by an earlier run of this merge is still a legendary
+    // addition, not one of main's pre-existing catalog records. This keeps the
+    // new/reused reconciliation stable on repeated idempotent runs.
+    if (existing.metadata_source === METADATA_SOURCE || existing.legendary_added_by_merge === true) {
+      added.push({ id: existing.id, title: existing.title, status: spec.status, runtime: spec.runtime ?? null });
+      addedIds += 1;
+    } else {
+      matched.push({ id: existing.id, title: existing.title, legendary_id: spec.id, status: spec.status });
+      matchedIds += 1;
+    }
   } else {
     let gameId = spec.id;
     if (byId.has(gameId)) gameId = slug(spec.title);
