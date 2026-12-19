@@ -119,13 +119,25 @@ function isBrowserRuntime(runtime, engine) {
   return /js-dos|dosbox|emulatorjs|openlara|openra|xash3d|webxash|ioquake3|q3js|wigle|wasm|webassembly|devilutionx|eaglercraft|browser|webgl|netquake|chrono divide|fheroes2|openttd|openrct2|openmw|vcm/.test(value);
 }
 
-function implementationVerified(spec) {
+function curatedImplementation(spec) {
   if (spec.impl) return spec.impl;
   if (spec.status === 'READY' || spec.status === 'BROWSER_PORT') return 'PLAYWRIGHT_PLAYABLE';
   if (spec.status === 'READY_WITH_USER_FILES' && isBrowserRuntime(spec.runtime, spec.engine)) return 'ENGINE_BROWSER_BUILD_VERIFIED';
   if (spec.status === 'EMULATOR_REQUIRED' && /emulatorjs|js-dos|dosbox/i.test(`${spec.runtime || ''} ${spec.engine || ''}`)) return 'ENGINE_BROWSER_BUILD_VERIFIED';
   if (spec.status === 'RESEARCH_REQUIRED' && isBrowserRuntime(spec.runtime, spec.engine)) return 'BROWSER_IMPLEMENTATION_RESEARCHED';
   return 'NOT_VERIFIED';
+}
+
+// Engine-level and curated research levels never make a game PLAYABLE. A
+// curated PLAYWRIGHT_PLAYABLE claim is only kept when this branch's catalog
+// actually has a web port with verification_status PLAYABLE from a real
+// Playwright probe; otherwise it is downgraded to BROWSER_IMPLEMENTATION_IDENTIFIED.
+function implementationVerified(spec, game) {
+  const curated = curatedImplementation(spec);
+  const hasPlayablePort = (game?.web_ports || []).some((port) => port.verification_status === 'PLAYABLE');
+  if (hasPlayablePort) return 'PLAYWRIGHT_PLAYABLE';
+  if (curated === 'PLAYWRIGHT_PLAYABLE') return 'BROWSER_IMPLEMENTATION_IDENTIFIED';
+  return curated;
 }
 
 function statusToVerification(status) {
@@ -240,7 +252,7 @@ function buildGame(spec, gameId, formats) {
     legendary_franchise: spec.franchise ?? null,
     legendary_runtime: spec.runtime ?? null,
     legendary_engine: spec.engine ?? null,
-    legendary_implementation_verification: implementationVerified(spec),
+    legendary_implementation_verification: null,
     legendary_runtime_url: runtimeUrlFor(spec),
     byog_supported: Boolean(spec.byog),
     byog_file_formats: formats,
@@ -248,6 +260,7 @@ function buildGame(spec, gameId, formats) {
   };
   game.execution_status = executionStatusFromPorts(game.web_ports);
   game.playability_class = playabilityClassForGame(game);
+  game.legendary_implementation_verification = implementationVerified(spec, game);
   port.playability_class = playabilityClassForStatus(port.verification_status);
   return game;
 }
@@ -260,7 +273,7 @@ function annotateExisting(game, spec, formats) {
   game.legendary_franchise = spec.franchise ?? null;
   game.legendary_runtime = spec.runtime ?? null;
   game.legendary_engine = spec.engine ?? null;
-  game.legendary_implementation_verification = implementationVerified(spec);
+  game.legendary_implementation_verification = implementationVerified(spec, game);
   game.legendary_runtime_url = runtimeUrl;
   game.byog_supported = Boolean(spec.byog);
   if (formats.length > 0) game.byog_file_formats = unique([...(game.byog_file_formats || []), ...formats]);
@@ -314,7 +327,7 @@ const byStatus = {};
 const byFranchise = {};
 const byPlatform = {};
 const byogGames = [];
-const verifiedImplementations = [];
+const implementationCounts = {};
 let addedIds = 0;
 let matchedIds = 0;
 
@@ -352,10 +365,6 @@ for (const spec of specs) {
   byFranchise[franchise] = (byFranchise[franchise] || 0) + 1;
   for (const platform of spec.platforms || []) byPlatform[platform] = (byPlatform[platform] || 0) + 1;
   if (spec.byog) byogGames.push(spec.id);
-  const verification = implementationVerified(spec);
-  if (verification === 'PLAYWRIGHT_PLAYABLE' || verification === 'ENGINE_BROWSER_BUILD_VERIFIED') {
-    verifiedImplementations.push(spec.id);
-  }
 }
 
 // Attach the common legend metadata to every new or matched record and make
@@ -365,7 +374,9 @@ for (const spec of specs) {
   if (!game) continue;
   if (!game.legendary_collection) game.legendary_collection = true;
   game.legendary_status = game.legendary_status || spec.status;
-  game.legendary_implementation_verification = game.legendary_implementation_verification || implementationVerified(spec);
+  const implementation = implementationVerified(spec, game);
+  game.legendary_implementation_verification = implementation;
+  implementationCounts[implementation] = (implementationCounts[implementation] || 0) + 1;
   game.execution_status = game.execution_status || executionStatusFromPorts(game.web_ports);
   game.playability_class = playabilityClassForGame(game);
   for (const port of game.web_ports || []) {
@@ -385,17 +396,27 @@ const summary = {
   schema_version: '1.0.0',
   generated_at: DATE,
   source_manifest: 'catalog/legendary-expansion.json',
-  policy: 'Quality over quantity. No duplicate game record is created. Existing web ports keep their verification status. Only real Playwright probes promote a port to PLAYABLE; this isolated branch never promotes a new port without one.',
-  isolation_note: 'Isolated legendary PR based on main: new game records use the legacy verification_status taxonomy. READY entries whose verified web ports are not present on main are cataloged with UNVERIFIED web ports; the curated legendary_status stays in the legendary layer.',
+  policy: 'Quality over quantity. No duplicate game record is created. Existing web ports keep their verification status. Only real Playwright probes promote a port to PLAYABLE; READY, BROWSER_PORT and ENGINE_BROWSER_BUILD_VERIFIED are never counted as PLAYABLE without an in-branch PLAYABLE web port.',
+  isolation_note: 'Isolated legendary PR based on main: new game records use the legacy verification_status taxonomy. READY entries whose verified web ports are not present on main are cataloged with UNVERIFIED web ports; the curated legendary_status stays in the legendary layer and their implementation level is BROWSER_IMPLEMENTATION_IDENTIFIED, not PLAYWRIGHT_PLAYABLE.',
   totals: {
     curated_entries: specs.length,
     new_game_records_added: addedIds,
     existing_records_reused: matchedIds,
     legendary_games_in_catalog: legendaryGames.length,
     byog_supported: unique(byogGames).length,
-    implementation_playwright_verified: verifiedImplementations.filter((id) => implementationVerified(specs.find((spec) => spec.id === id)) === 'PLAYWRIGHT_PLAYABLE').length,
-    implementation_engine_browser_verified: verifiedImplementations.filter((id) => implementationVerified(specs.find((spec) => spec.id === id)) === 'ENGINE_BROWSER_BUILD_VERIFIED').length,
-    implementation_verified_total: unique(verifiedImplementations).length,
+    implementation_playwright_verified: implementationCounts.PLAYWRIGHT_PLAYABLE || 0,
+    implementation_browser_identified: implementationCounts.BROWSER_IMPLEMENTATION_IDENTIFIED || 0,
+    implementation_engine_browser_verified: implementationCounts.ENGINE_BROWSER_BUILD_VERIFIED || 0,
+    implementation_researched: implementationCounts.BROWSER_IMPLEMENTATION_RESEARCHED || 0,
+    implementation_not_verified: implementationCounts.NOT_VERIFIED || 0,
+    implementation_verified_total: (implementationCounts.PLAYWRIGHT_PLAYABLE || 0) + (implementationCounts.ENGINE_BROWSER_BUILD_VERIFIED || 0),
+  },
+  implementation_levels: {
+    PLAYWRIGHT_PLAYABLE: 'A real Playwright gameplay probe passed for a web port in this branch; this is the only level counted as PLAYABLE.',
+    BROWSER_IMPLEMENTATION_IDENTIFIED: 'A browser build or port is identified by curated research, but it is NOT Playwright-verified in this branch and is not counted as PLAYABLE.',
+    ENGINE_BROWSER_BUILD_VERIFIED: 'Engine/runtime-level browser evidence only; not a per-game gameplay pass and not counted as PLAYABLE.',
+    BROWSER_IMPLEMENTATION_RESEARCHED: 'Browser port or engine candidate researched; per-game verification is still required.',
+    NOT_VERIFIED: 'Research or native-only candidate; no browser or gameplay verification.',
   },
   by_legendary_status: byStatus,
   by_franchise: byFranchise,

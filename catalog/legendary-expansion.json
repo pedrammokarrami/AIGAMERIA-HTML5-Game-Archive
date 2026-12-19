@@ -3,18 +3,22 @@
   "generated_at": "2026-12-19",
   "description": "Curated legendary games expansion. Researched titles, platform mapping, runtime strategy, legal and asset requirements, and BYOG support. No ROMs, ISOs, game assets or original executables are stored here.",
   "status_definitions": {
-    "READY": "Complete game with legally distributable assets and a real Playwright gameplay pass.",
-    "READY_WITH_USER_FILES": "Working browser engine/runtime; the user supplies legally owned original game files.",
-    "BROWSER_PORT": "Existing browser port, independently verified by a real Playwright gameplay probe.",
-    "EMULATOR_REQUIRED": "Requires a specific emulator and legally obtained compatible game files.",
+    "READY": "Curated browser-ready status: an identified direct browser build of the game with legally clear assets. READY is a curation status and does not by itself claim a Playwright pass in this branch; check verification_status and playability_class for real gameplay evidence.",
+    "READY_WITH_USER_FILES": "A working browser engine/runtime route is documented for legally owned user files. Engine-level evidence is not a gameplay pass and is not PLAYABLE by itself.",
+    "BROWSER_PORT": "An existing independent browser port identified by research. It counts as PLAYABLE only when a web port in this branch has verification_status PLAYABLE from a real Playwright probe.",
+    "EMULATOR_REQUIRED": "Requires a specific emulator and legally obtained compatible game files. Not a PLAYABLE claim.",
     "NATIVE_REQUIRED": "Cannot reasonably run inside the browser; requires native installation.",
-    "RESEARCH_REQUIRED": "Potential implementation identified but not verified for this game.",
+    "RESEARCH_REQUIRED": "Potential implementation identified but not verified for this game. Not a PLAYABLE claim.",
     "BLOCKED": "No viable or legally acceptable implementation identified."
   },
   "common_notes": [
     "Original commercial game assets, ROMs, ISOs, BIOS files and soundtracks remain with their owners and are never stored in this repository.",
     "No duplicate game record is created: the merge script matches an existing catalog game by id, title or alias before adding anything.",
-    "Existing working web ports keep their verification status; only a real Playwright pass may promote a port to PLAYABLE."
+    "Existing working web ports keep their verification status; only a real Playwright pass may promote a port to PLAYABLE.",
+    "PLAYABLE is a verification status, not a curated status: only a real Playwright gameplay pass in this branch may set a web port's verification_status and playability_class to PLAYABLE.",
+    "ENGINE_BROWSER_BUILD_VERIFIED is engine-level evidence only; it is never a per-game gameplay pass and never PLAYABLE.",
+    "READY and BROWSER_PORT are curated research statuses and are never counted as PLAYABLE unless a real Playwright probe passed in this branch.",
+    "BYOG identity is claimed only from filename or internal-structure evidence; a valid format without proven identity is FORMAT_DETECTED_IDENTITY_UNCONFIRMED."
   ],
   "games": [
     {"id":"grand-theft-auto","title":"Grand Theft Auto","year":1997,"dev":"DMA Design","pub":"BMG Interactive","genres":["action","action-adventure"],"platforms":["ms-dos","windows-classic","playstation"],"original_platform":"ms-dos","franchise":"Grand Theft Auto","status":"EMULATOR_REQUIRED","runtime":"js-dos / EmulatorJS","engine":"DOSBox-WASM or PlayStation core","license":"Original game data proprietary","legal":"UNVERIFIED","byog":true},

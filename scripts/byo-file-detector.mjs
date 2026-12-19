@@ -46,6 +46,64 @@ function hasTextAt(bytes, offset, text) {
   return pattern.every((value, index) => bytes[offset + index] === value);
 }
 
+function asciiBytes(text) {
+  return [...text].map((character) => character.charCodeAt(0));
+}
+
+function readUint32LE(bytes, offset) {
+  if (bytes.length < offset + 4) return null;
+  return (bytes[offset] | (bytes[offset + 1] << 8) | (bytes[offset + 2] << 16) | (bytes[offset + 3] << 24)) >>> 0;
+}
+
+function readAscii(bytes, offset, length) {
+  if (length <= 0 || offset < 0 || bytes.length < offset + length) return '';
+  let text = '';
+  for (let index = 0; index < length; index += 1) {
+    const code = bytes[offset + index];
+    if (code === 0) break;
+    if (code < 32 || code > 126) return '';
+    text += String.fromCharCode(code);
+  }
+  return text;
+}
+
+function zipEntryName(bytes) {
+  if (!startsWith(bytes, [0x50, 0x4b, 0x03, 0x04]) || bytes.length < 30) return null;
+  const nameLength = bytes[26] | (bytes[27] << 8);
+  if (nameLength <= 0 || nameLength > 256 || bytes.length < 30 + nameLength) return null;
+  const name = readAscii(bytes, 30, nameLength);
+  return name || null;
+}
+
+function wadLumpNames(bytes) {
+  if (!startsWith(bytes, asciiBytes('IWAD')) && !startsWith(bytes, asciiBytes('PWAD'))) return [];
+  const numLumps = readUint32LE(bytes, 4);
+  const directoryOffset = readUint32LE(bytes, 8);
+  if (numLumps === null || directoryOffset === null) return [];
+  if (numLumps <= 0 || numLumps > 4096 || directoryOffset < 12 || directoryOffset + numLumps * 16 > bytes.length) return [];
+  const names = [];
+  for (let index = 0; index < Math.min(numLumps, 64); index += 1) {
+    const name = readAscii(bytes, directoryOffset + index * 16 + 8, 8);
+    if (name.trim()) names.push(name.trim());
+  }
+  return names;
+}
+
+function pakFileNames(bytes) {
+  if (!startsWith(bytes, asciiBytes('PACK'))) return [];
+  const directoryOffset = readUint32LE(bytes, 4);
+  const directoryLength = readUint32LE(bytes, 8);
+  if (directoryOffset === null || directoryLength === null) return [];
+  if (directoryOffset < 12 || directoryLength < 64 || directoryOffset + directoryLength > bytes.length) return [];
+  const count = Math.floor(directoryLength / 64);
+  const names = [];
+  for (let index = 0; index < Math.min(count, 64); index += 1) {
+    const name = readAscii(bytes, directoryOffset + index * 64, 56);
+    if (name.trim()) names.push(name.trim());
+  }
+  return names;
+}
+
 export function detectByoFile(fileName, input) {
   const bytes = input instanceof Uint8Array ? input : new Uint8Array(input || []);
   const safeName = String(fileName || '');
@@ -62,6 +120,7 @@ export function detectByoFile(fileName, input) {
     header_checked: false,
     reasons: [],
     recommended_cores: entry ? [...entry.cores] : [],
+    identity_hints: [],
     local_only: true
   };
 
@@ -137,6 +196,20 @@ export function detectByoFile(fileName, input) {
 
   if (result.console_id === 'generic-disc') {
     result.reasons.push('Generic disc image; console is not inferred automatically. Use the selected core/platform to disambiguate.');
+  }
+
+  if (result.valid) {
+    if (extension === 'wad') {
+      result.identity_hints = wadLumpNames(bytes);
+    } else if (extension === 'pak') {
+      result.identity_hints = pakFileNames(bytes);
+    } else if (extension === 'pk3' || extension === 'pk4' || extension === 'zip') {
+      const entryName = zipEntryName(bytes);
+      if (entryName) result.identity_hints = [entryName];
+    }
+    if (result.identity_hints.length > 0) {
+      result.reasons.push(`Internal identifiers found: ${result.identity_hints.slice(0, 5).join(', ')}.`);
+    }
   }
 
   return result;

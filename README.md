@@ -109,17 +109,27 @@ https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/ma
 
 The API has stable game IDs and supports filtering without depending on any UI. AIGAMERIA can filter the full JSON by `title`, `original_release_year`, `genre`, `original_platform`, `web_ports[].verification_status`, `web_ports[].technology`, `web_ports[].license` and `legal_status`.
 
+## Legendary games collection (isolated PR #9)
+
+The legendary collection adds a curated manifest ([`catalog/legendary-expansion.json`](catalog/legendary-expansion.json)) and its generated static endpoint ([`api/v1/legendary-games.json`](api/v1/legendary-games.json)).
+
+- **Status truth:** `READY`, `READY_WITH_USER_FILES`, `BROWSER_PORT`, `EMULATOR_REQUIRED`, `NATIVE_REQUIRED`, `RESEARCH_REQUIRED` and `BLOCKED` are curated `legendary_status` values. They are not gameplay claims. A game is `PLAYABLE` only when one of its web ports has `verification_status: PLAYABLE` from a real Playwright probe in this branch. `ENGINE_BROWSER_BUILD_VERIFIED` is engine-level evidence only.
+- **Generated report:** [`LEGENDARY-GAMES-REPORT.md`](LEGENDARY-GAMES-REPORT.md) lists the curated counts, the actual in-branch PLAYABLE list, implementation verification levels, BYOG routes and the honest gaps.
+- **Local BYOG check:** [`demo/legendary-byo.html`](demo/legendary-byo.html) reads the generated manifest locally and validates user-selected files without uploading. Identity is confirmed only from filename or internal-structure evidence; a valid format without proven identity is reported as `FORMAT_DETECTED_IDENTITY_UNCONFIRMED`. The page never starts a runtime and shows `RUNTIME_NOT_STARTED` or `RUNTIME_URL_MISSING`, never a gameplay pass.
+- **Legal boundary:** no ROMs, ISOs, BIOS files or copyrighted game assets are stored; `byo-fixtures/` contains synthetic header-only fixtures.
+
 ## Playwright verification
 
-The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request:
+The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to `main`/`mission/**` and on pull requests to `main` with read-only permissions (`contents: read`):
 
 1. Validates catalog structure and cross-references.
 2. Runs the deduplication check.
 3. Checks external URLs and records dead, blocked or failing links in `validation/broken-links.json`.
-4. Installs Chromium and runs the real Playwright probes in `tests/games.spec.mjs`.
+4. Installs Chromium and runs the real Playwright probes in `tests/games.spec.mjs` and the BYOG acceptance tests in `tests/legendary-byo.spec.mjs`.
 5. Reads Playwright's JSON output, updates only the probed web ports, and writes `validation/reports/latest-summary.json` and `.md`.
 6. Uploads the reports, Playwright output and failure screenshots as a GitHub Actions artifact.
-7. On a `mission/*` branch push, commits the real verification result back to that branch with `[skip ci]`.
+
+Generated results for the isolated legendary branch are published by the separate [`publish-legendary-results.yml`](.github/workflows/publish-legendary-results.yml) workflow, which holds the `contents: write` permission and commits the generated catalog, API, fixtures, report and validation files back to `feat/legendary-games-independent-pr`.
 
 The probes check the items the mission requires: HTTP availability, fatal JavaScript errors, a visible canvas or DOM game surface, a non-blank surface, loading-overlay clearance, user input dispatch where automatable, and a visible effect. A page merely opening is not enough; see `tests/games.spec.mjs`.
 

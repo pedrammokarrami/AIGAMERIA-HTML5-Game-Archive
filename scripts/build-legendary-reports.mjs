@@ -13,6 +13,13 @@ const byFranchise = {};
 const byPlatform = {};
 const byImplementation = {};
 const byog = [];
+function effectiveImplementation(game) {
+  const stored = game.legendary_implementation_verification || 'NOT_VERIFIED';
+  const hasPlayablePort = (game.web_ports || []).some((port) => port.verification_status === 'PLAYABLE');
+  if (hasPlayablePort) return 'PLAYWRIGHT_PLAYABLE';
+  if (stored === 'PLAYWRIGHT_PLAYABLE') return 'BROWSER_IMPLEMENTATION_IDENTIFIED';
+  return stored;
+}
 for (const game of legendaryGames) {
   const status = game.legendary_status || 'RESEARCH_REQUIRED';
   byStatus[status] = (byStatus[status] || 0) + 1;
@@ -21,7 +28,7 @@ for (const game of legendaryGames) {
   for (const platform of new Set([game.original_platform, ...game.platform_releases.map((release) => release.platform)])) {
     byPlatform[platform] = (byPlatform[platform] || 0) + 1;
   }
-  const verification = game.legendary_implementation_verification || 'NOT_VERIFIED';
+  const verification = effectiveImplementation(game);
   byImplementation[verification] = (byImplementation[verification] || 0) + 1;
   if (game.byog_supported === true) byog.push(game);
 }
@@ -77,8 +84,9 @@ Generated: ${todayUTC()}
 - No duplicate game record: existing records are matched by id, title or alias and reused; their working web ports and verification statuses are preserved.
 - No ROMs, ISOs, BIOS files, executables, soundtracks or copyrighted game assets are stored in this repository.
 - Only a real Playwright pass may promote a port to PLAYABLE. A page opening is not enough.
+- \`READY\` and \`BROWSER_PORT\` are curated research statuses, not PLAYABLE claims. \`ENGINE_BROWSER_BUILD_VERIFIED\` is engine-level evidence only. PLAYABLE means a web port has verification_status PLAYABLE from a real Playwright probe in this branch.
 - This isolated PR is based on \`main\`; new game records keep the legacy verification taxonomy and are never promoted to PLAYABLE without a real probe in this branch.
-- BYOG means the user selects their legally obtained files locally; the files are validated in the browser and never uploaded.
+- BYOG means the user selects their legally obtained files locally; the files are validated in the browser and never uploaded. The page never guesses a game from an extension alone, and it never claims a runtime executed.
 
 ## Counts
 
@@ -88,17 +96,20 @@ Generated: ${todayUTC()}
 | New game records added | ${summary.totals?.new_game_records_added ?? '—'} |
 | Existing records reused (no duplicate) | ${summary.totals?.existing_records_reused ?? '—'} |
 | Legendary games now in catalog | **${legendaryGames.length}** |
-| READY | **${readyCount}** |
-| READY_WITH_USER_FILES | **${withUserFilesCount}** |
-| BROWSER_PORT | **${browserPortCount}** |
+| PLAYABLE in this branch (real Playwright pass on a web port) | **${playableNow.length}** |
+| READY (curated research status, not PLAYABLE by itself) | **${readyCount}** |
+| READY_WITH_USER_FILES (curated; engine-level evidence only) | **${withUserFilesCount}** |
+| BROWSER_PORT (curated research status, not PLAYABLE by itself) | **${browserPortCount}** |
 | EMULATOR_REQUIRED | **${emulatorCount}** |
 | NATIVE_REQUIRED | **${nativeCount}** |
 | RESEARCH_REQUIRED | **${researchCount}** |
 | BLOCKED | **${blockedCount}** |
 | BYOG-supported legendary games | **${byog.length}** |
-| Implementation: Playwright gameplay passed | ${byImplementation.PLAYWRIGHT_PLAYABLE || 0} |
-| Implementation: browser-build/source verified | ${byImplementation.ENGINE_BROWSER_BUILD_VERIFIED || 0} |
+| Implementation: Playwright gameplay passed in this branch | ${byImplementation.PLAYWRIGHT_PLAYABLE || 0} |
+| Implementation: browser build/port identified, not Playwright-verified here | ${byImplementation.BROWSER_IMPLEMENTATION_IDENTIFIED || 0} |
+| Implementation: engine-level browser build verified (not a gameplay pass) | ${byImplementation.ENGINE_BROWSER_BUILD_VERIFIED || 0} |
 | Implementation: researched candidate | ${byImplementation.BROWSER_IMPLEMENTATION_RESEARCHED || 0} |
+| Implementation: not verified | ${byImplementation.NOT_VERIFIED || 0} |
 
 ## Status breakdown
 
@@ -122,7 +133,11 @@ ${table(['Platform ID', 'Games'], platformRows)}
 
 ## BYOG games
 
-These games expose a browser engine/runtime and document the files the user supplies locally. The local BYOG page validates headers without uploading; the compatible runtime receives the user's files on the user's device.
+These games expose a browser engine/runtime and document the files the user supplies locally. The local BYOG page validates format and identity without uploading. The compatible runtime receives the user's files on the user's device; this archive never starts or executes a runtime in the page.
+
+- Identity is claimed only from filename evidence or internal-structure identifiers (WAD lumps, PAK directory names, ZIP/PK3/PK4 first-entry names). There is no fallback to the first candidate for a format.
+- A valid format without proven identity is reported as \`FORMAT_DETECTED_IDENTITY_UNCONFIRMED\`; a corrupt file with a known extension is \`INVALID_FORMAT\`; an unknown extension is \`UNSUPPORTED_FORMAT\`.
+- Runtime status is always honest: \`RUNTIME_NOT_STARTED\` means the page only validated the file; \`RUNTIME_URL_MISSING\` means the matched game has no recorded runtime URL and cannot be launched from here. Neither is a gameplay pass.
 
 ${table(['Game ID', 'Title', 'Supported local formats', 'Runtime', 'Runtime URL'], byogRows)}
 
@@ -130,8 +145,9 @@ ${table(['Game ID', 'Title', 'Supported local formats', 'Runtime', 'Runtime URL'
 
 ${table(['Verification level', 'Games'], implementationRows)}
 
-- \`PLAYWRIGHT_PLAYABLE\`: a real Playwright probe passed for the game's web port (asset-free playable or independently verified browser port).
-- \`ENGINE_BROWSER_BUILD_VERIFIED\`: a real browser-compatible engine/runtime is documented and verified at engine level, but the individual game is not claimed as gameplay-verified without user files.
+- \`PLAYWRIGHT_PLAYABLE\`: a real Playwright probe passed for the game's web port in this branch; this is the only implementation level counted as PLAYABLE.
+- \`BROWSER_IMPLEMENTATION_IDENTIFIED\`: a browser build or port is identified by curated research, but it is not Playwright-verified in this branch; it is not PLAYABLE.
+- \`ENGINE_BROWSER_BUILD_VERIFIED\`: engine/runtime-level browser evidence only; it is not a per-game gameplay pass and never PLAYABLE.
 - \`BROWSER_IMPLEMENTATION_RESEARCHED\`: a browser port/engine candidate was researched; per-game gameplay verification is still required.
 - \`NOT_VERIFIED\`: research or native-only candidate.
 
@@ -145,11 +161,11 @@ ${table(['Verification level', 'Games'], implementationRows)}
 
 ## Remaining blockers and honest gaps
 
-- Fully playable legendary games with asset-clear licenses: **${readyCount}** READY and **${browserPortCount}** BROWSER_PORT are the curated legendary statuses. The list above includes only ports whose verification_status is actually PLAYABLE in this branch, so unverified READY/BROWSER_PORT entries are never presented as currently playable.
-- The source branch's 57 reused existing records and its 18 Playwright-passed legendary implementations rely on earlier console/PC expansion records that are not present on \`main\`. This isolated PR reuses only records that exist on \`main\` and creates the rest as new records; see \`validation/legendary-expansion.json\` for the exact new/reused counts on this branch.
-- The curated manifest records **${(byImplementation.PLAYWRIGHT_PLAYABLE || 0) + (byImplementation.ENGINE_BROWSER_BUILD_VERIFIED || 0)}** legendary implementations at browser-engine or gameplay level (including ${byImplementation.PLAYWRIGHT_PLAYABLE || 0} Playwright-passed from the source branch's earlier runs). These levels were not re-verified by new probes in this isolated PR; the playable-now list above uses only this branch's real Playwright result.
+- Fully playable legendary games are only those whose web port has verification_status PLAYABLE in this branch: **${playableNow.length}**. The curated statuses READY (**${readyCount}**) and BROWSER_PORT (**${browserPortCount}**) are research statuses and are not PLAYABLE claims; ENGINE_BROWSER_BUILD_VERIFIED is engine-level evidence only.
+- The source branch's 57 reused existing records rely on earlier console/PC expansion records that are not present on \`main\`. This isolated PR reuses only records that exist on \`main\` (${summary.totals?.existing_records_reused ?? '—'} reused, ${summary.totals?.new_game_records_added ?? '—'} new = 211); see \`validation/legendary-expansion.json\` for the exact split.
+- The curated manifest contains 18 historical PLAYWRIGHT_PLAYABLE claims. In this branch only **${byImplementation.PLAYWRIGHT_PLAYABLE || 0}** are backed by a real Playwright pass on a web port; the other **${byImplementation.BROWSER_IMPLEMENTATION_IDENTIFIED || 0}** are \`BROWSER_IMPLEMENTATION_IDENTIFIED\` and are never counted as PLAYABLE.
 - Native-only or modern AAA entries (for example GTA IV/V, Skyrim, Dark Souls) remain RESEARCH_REQUIRED or NATIVE_REQUIRED; browser streaming is not claimed as local execution.
-- The downloadable page does not run copyrighted game data on the server; BYOG keeps the user's files local and opens the documented compatible runtime.
+- The downloadable page does not run copyrighted game data on the server; BYOG keeps the user's files local. A matched game without a recorded runtime URL is shown as \`RUNTIME_URL_MISSING\` and is not launched.
 `;
 
 await writeText('LEGENDARY-GAMES-REPORT.md', report);
@@ -162,4 +178,7 @@ console.log(JSON.stringify({
   research_required: researchCount,
   byog: byog.length,
   playable_now: playableNow.length,
+  implementation_playwright_verified: byImplementation.PLAYWRIGHT_PLAYABLE || 0,
+  implementation_browser_identified: byImplementation.BROWSER_IMPLEMENTATION_IDENTIFIED || 0,
+  implementation_engine_browser_verified: byImplementation.ENGINE_BROWSER_BUILD_VERIFIED || 0,
 }, null, 2));

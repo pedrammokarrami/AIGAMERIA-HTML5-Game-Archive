@@ -186,6 +186,14 @@ for (const game of legendaryGames) {
     legendaryPlatformCounts[platform] = (legendaryPlatformCounts[platform] || 0) + 1;
   }
 }
+function effectiveImplementation(game) {
+  const stored = game.legendary_implementation_verification ?? 'NOT_VERIFIED';
+  const hasPlayablePort = (game.web_ports || []).some((port) => port.verification_status === 'PLAYABLE');
+  if (hasPlayablePort) return 'PLAYWRIGHT_PLAYABLE';
+  if (stored === 'PLAYWRIGHT_PLAYABLE') return 'BROWSER_IMPLEMENTATION_IDENTIFIED';
+  return stored;
+}
+
 const legendaryEntries = legendaryGames.map((game) => ({
   id: game.id,
   title: game.title,
@@ -201,7 +209,7 @@ const legendaryEntries = legendaryGames.map((game) => ({
   runtime_strategy: game.legendary_runtime ?? null,
   engine: game.legendary_engine ?? null,
   runtime_url: game.legendary_runtime_url ?? null,
-  implementation_verification: game.legendary_implementation_verification ?? 'NOT_VERIFIED',
+  implementation_verification: effectiveImplementation(game),
   legal_status: game.legal_status,
   license: game.web_ports?.[0]?.license ?? game.license_information?.web_ports?.[0] ?? null,
   asset_requirements: game.required_user_assets ?? [],
@@ -244,14 +252,25 @@ await writeJson(`${apiRoot}/legendary-games.json`, {
     by_franchise: legendaryFranchiseCounts,
     by_platform: legendaryPlatformCounts,
     byog_supported: legendaryEntries.filter((game) => game.byog_supported).length,
-    implementation_engine_browser_verified: legendaryEntries.filter((game) => ['ENGINE_BROWSER_BUILD_VERIFIED', 'PLAYWRIGHT_PLAYABLE'].includes(game.implementation_verification)).length,
     implementation_playwright_verified: legendaryEntries.filter((game) => game.implementation_verification === 'PLAYWRIGHT_PLAYABLE').length,
+    implementation_browser_identified: legendaryEntries.filter((game) => game.implementation_verification === 'BROWSER_IMPLEMENTATION_IDENTIFIED').length,
+    implementation_engine_browser_verified: legendaryEntries.filter((game) => game.implementation_verification === 'ENGINE_BROWSER_BUILD_VERIFIED').length,
+    implementation_researched: legendaryEntries.filter((game) => game.implementation_verification === 'BROWSER_IMPLEMENTATION_RESEARCHED').length,
+    implementation_not_verified: legendaryEntries.filter((game) => game.implementation_verification === 'NOT_VERIFIED').length,
     playable_now: legendaryPlayableNow.length,
   },
+  implementation_levels: {
+    PLAYWRIGHT_PLAYABLE: 'A real Playwright gameplay probe passed for a web port in this branch; the only level counted as PLAYABLE.',
+    BROWSER_IMPLEMENTATION_IDENTIFIED: 'A browser build or port is identified by curated research but is NOT Playwright-verified in this branch; not PLAYABLE.',
+    ENGINE_BROWSER_BUILD_VERIFIED: 'Engine/runtime-level browser evidence only; not a per-game gameplay pass; not PLAYABLE.',
+    BROWSER_IMPLEMENTATION_RESEARCHED: 'Browser port or engine candidate researched; per-game verification still required.',
+    NOT_VERIFIED: 'Research or native-only candidate; no browser or gameplay verification.',
+  },
+  playable_definition: 'PLAYABLE is a verification_status/playability_class that requires a real Playwright probe pass in this branch; legendary_status READY or BROWSER_PORT alone never makes a game playable.',
   playable_now: legendaryPlayableNow,
   byog_games: legendaryEntries.filter((game) => game.byog_supported).map((game) => ({ id: game.id, title: game.title, formats: game.byog_file_formats, runtime: game.runtime_strategy, runtime_url: game.runtime_url })),
   curated_report: legendarySummary ? 'validation/legendary-expansion.json' : null,
-  note: 'No ROMs, ISOs, BIOS files or commercial game assets are stored in this repository. A PLAYABLE claim requires a real Playwright pass; other statuses are research or user-file routes and are never presented as asset-free playable games.',
+  note: 'No ROMs, ISOs, BIOS files or commercial game assets are stored in this repository. PLAYABLE requires a real Playwright pass in this branch; legendary_status READY/BROWSER_PORT are curated statuses and ENGINE_BROWSER_BUILD_VERIFIED is engine-level evidence only. BYOG files stay local: a valid format without proven identity is FORMAT_DETECTED_IDENTITY_UNCONFIRMED and the page never claims a runtime executed.',
   games: legendaryEntries,
 });
 
