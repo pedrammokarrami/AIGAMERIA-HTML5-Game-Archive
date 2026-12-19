@@ -9,13 +9,14 @@
     "discover": "node scripts/discover-sources.mjs",
     "validate": "node scripts/apply-aaa-discovery.mjs && node scripts/validate-games.mjs && node scripts/deduplicate.mjs",
     "validate:links": "node scripts/validate-links.mjs",
-    "build:catalog": "node scripts/build-catalog.mjs",
+    "build:catalog": "node scripts/build-catalog.mjs && node scripts/build-aaa-runtime.mjs",
     "test": "playwright test",
     "verify": "npm run validate && npm run test",
     "apply:verification": "node scripts/apply-verification.mjs",
     "aaa:merge": "node scripts/apply-aaa-discovery.mjs",
     "aaa:verify": "node scripts/aaa-apply-verification.mjs",
-    "aaa:report": "node scripts/build-aaa-report.mjs"
+    "aaa:report": "node scripts/build-aaa-report.mjs",
+    "aaa:runtime": "node scripts/build-aaa-runtime.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

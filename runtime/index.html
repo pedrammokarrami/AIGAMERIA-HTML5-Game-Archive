@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>AIGAMERIA Real Playability Runtimes</title>
+    <link rel="stylesheet" href="player.css" />
+  </head>
+  <body data-shell="index">
+    <header class="shell-header">
+      <span class="brand">AIGAMERIA · Real playability runtimes</span>
+      <a class="back-link" href="../api/v1/aaa-runtime.json">Runtime API</a>
+    </header>
+    <main class="shell-main">
+      <section class="hero">
+        <h1>Play the real browser runtimes</h1>
+        <p>
+          These are the discovered AAA and high-graphics games whose own browser runtime was opened in
+          AIGAMERIA. Every launcher opens the game in its own top-level tab and never frames or copies
+          the game. No ROM, ISO, BIOS or game data is stored in this repository.
+        </p>
+        <p id="runtime-summary" class="summary-line" role="status" aria-live="polite">Loading runtime catalog…</p>
+      </section>
+      <section id="runtime-error" class="card error-card" hidden role="alert">
+        <h1>Runtime catalog unavailable</h1>
+        <p id="runtime-error-message"></p>
+      </section>
+      <section id="runtime-list" class="runtime-list" aria-label="Registered game runtimes"></section>
+    </main>
+    <footer class="shell-footer">
+      <span>AIGAMERIA runtime shell · statuses come from real Playwright evidence</span>
+      <a href="player.html">Launcher</a>
+    </footer>
+    <script src="catalog.js"></script>
+    <script src="shell.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

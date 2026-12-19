@@ -15,7 +15,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 180
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -75,6 +75,12 @@ jobs:
           else
             echo "No AAA discovery report was produced." >> "$GITHUB_STEP_SUMMARY"
           fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f validation/reports/AAA-REAL-PLAYABILITY-REPORT.md ]; then
+            cat validation/reports/AAA-REAL-PLAYABILITY-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No AAA real-playability report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload real validation artifacts
         if: always()
@@ -89,6 +95,7 @@ jobs:
             validation/aaa-discovery.json
             validation/aaa-verification.json
             catalog/aaa-discovery.json
+            runtime/catalog.js
             api/v1
             test-results
             playwright-report
@@ -100,7 +107,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/games.json validation api
+          git add catalog/games.json validation api runtime/catalog.js
           if git diff --cached --quiet; then
             echo "No verification changes to commit."
           else

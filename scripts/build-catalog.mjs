@@ -115,8 +115,11 @@ if (aaaManifest && Array.isArray(aaaManifest.games)) {
     const effectiveStatus = verification?.effective_status || catalogGame?.aaa_effective_status || catalogGame?.aaa_status || spec.status;
     const declaredStatus = spec.status;
     const gameplayTested = Boolean(verification?.gameplay_tested || catalogGame?.aaa_gameplay_tested);
+    const verifiedPortIndex = Number.isInteger(verification?.catalog_web_port_index) ? verification.catalog_web_port_index : -1;
     const portIndex = catalogGame
-      ? catalogGame.web_ports.findIndex((port) => port.aaa_discovery_id === spec.id)
+      ? verifiedPortIndex >= 0 && verifiedPortIndex < catalogGame.web_ports.length
+        ? verifiedPortIndex
+        : catalogGame.web_ports.findIndex((port) => port.aaa_discovery_id === spec.id)
       : -1;
     const controls = mapping?.controls || catalogGame?.aaa_controls || fallbackControls(spec);
     const runtimeStrategy = AAA_RUNTIME_STRATEGY[effectiveStatus] || AAA_RUNTIME_STRATEGY[declaredStatus] || null;

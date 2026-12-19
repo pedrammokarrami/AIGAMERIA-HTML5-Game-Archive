@@ -21,14 +21,17 @@
       "browser_track": "browser_candidate",
       "game_count": 42,
       "web_port_count": 45,
-      "browser_playable_games": 0,
-      "browser_playable_web_ports": 0,
+      "browser_playable_games": 2,
+      "browser_playable_web_ports": 2,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0
     }
   },
   "count": 42,
-  "browser_playable_games": [],
+  "browser_playable_games": [
+    "max-payne",
+    "max-payne-2"
+  ],
   "browser_partial_games": [],
   "games": [
     {
@@ -2114,13 +2117,13 @@
           "license": "Fan project; original game data proprietary",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "UNVERIFIED",
-          "last_verified": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-19",
           "known_issues": [
-            "AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.",
-            "Fan static recompilation; not Playwright-verified here; legal status UNVERIFIED."
+            "Fan static recompilation; not Playwright-verified here; legal status UNVERIFIED.",
+            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/max-payne.json."
           ],
-          "test_report": null,
+          "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "AAA discovery manifest status: BROWSER_PORT.",
@@ -2128,7 +2131,9 @@
             "Source: https://maxpayne.cc/"
           ],
           "aaa_discovery_id": "max-payne",
-          "aaa_discovery_source": "catalog/aaa-discovery.json"
+          "aaa_discovery_source": "catalog/aaa-discovery.json",
+          "aaa_gameplay_tested": true,
+          "aaa_verified_at": "2026-12-19"
         }
       ],
       "artwork": [],
@@ -2140,20 +2145,20 @@
       "aaa_manifest": "catalog/aaa-discovery.json",
       "aaa_discovery_id": "max-payne",
       "aaa_status": "BROWSER_PORT",
-      "aaa_effective_status": "BROWSER_PORT",
+      "aaa_effective_status": "PLAYABLE_VERIFIED",
       "aaa_franchise": "Max Payne",
       "aaa_graphics_tier": "AAA_3D",
       "aaa_graphics_3d": "3D third-person action",
-      "aaa_project": "Max Payne browser recompilation (maxpayne.cc)",
-      "aaa_engine": "x86 -> WebAssembly static recompilation; WebGL",
+      "aaa_project": "MaxPayne.cc (Max Payne static recompilation)",
+      "aaa_engine": "x86 -> WebAssembly static recompilation; browser shim for Windows, Direct3D 8, DirectInput and DirectSound",
       "aaa_runtime_strategy": "browser_port",
       "aaa_browser_executable": true,
       "aaa_needs_user_files": false,
-      "aaa_gameplay_tested": false,
+      "aaa_gameplay_tested": true,
       "aaa_controls": {
         "keyboard": true,
         "mouse": true,
-        "gamepad": null,
+        "gamepad": true,
         "touch": true,
         "mobile": true,
         "desktop": true,
@@ -2161,24 +2166,27 @@
         "controller_support": [
           "keyboard",
           "mouse",
+          "gamepad",
           "touch"
         ]
       },
-      "aaa_limitations": "Fan static recompilation; not Playwright-verified here; legal status UNVERIFIED.",
-      "aaa_source_repository": null,
+      "aaa_limitations": "Fan static recompilation, not affiliated with Remedy Entertainment, Rockstar Games or Take-Two Interactive; retail game data is served from maxpayne.cc and the licence covers the port source, not the game data; saves stay in browser storage; phones use the lighter 30 fps textures in landscape; the game runs only in its own top-level tab.",
+      "aaa_source_repository": "https://github.com/Caliko06/maxpayne-re",
       "aaa_source_url": "https://maxpayne.cc/",
-      "aaa_license": "Fan project; original game data proprietary",
-      "aaa_legal": "UNVERIFIED",
+      "aaa_license": "MIT (recompilation source code); original retail game data proprietary and served from maxpayne.cc",
+      "aaa_legal": "PARTIAL_OPEN_LICENSE",
       "aaa_requirements": [
-        "Desktop/phone modern browser with WebAssembly",
-        "Keyboard/mouse or touch controls"
+        "WebAssembly, SharedArrayBuffer and WebGPU or WebGL 2",
+        "Modern Chrome, Edge or Safari; Firefox often works but is not tested by the project",
+        "Keyboard/mouse or gamepad; touch controls on phones and tablets (lighter textures, 30 fps, landscape)",
+        "First visit downloads the engine (about 100 MB) and streams levels, textures and sounds; needs a network connection"
       ],
       "aaa_media_url": "https://maxpayne.cc/",
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active browser port (2026 reports)",
-      "aaa_last_activity": "2026-12-19 research",
-      "aaa_verified_at": null,
-      "aaa_evidence_file": null
+      "aaa_last_activity": "2026-12-19 research and Playwright verification",
+      "aaa_verified_at": "2026-12-19",
+      "aaa_evidence_file": "validation/reports/aaa-evidence/max-payne.json"
     },
     {
       "id": "max-payne-2",
@@ -2244,13 +2252,13 @@
           "license": "Fan project; original game data proprietary",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "UNVERIFIED",
-          "last_verified": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-19",
           "known_issues": [
-            "AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.",
-            "Firefox not supported; fan project; not Playwright-verified here; legal status UNVERIFIED."
+            "Firefox not supported; fan project; not Playwright-verified here; legal status UNVERIFIED.",
+            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/max-payne-2.json."
           ],
-          "test_report": null,
+          "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "AAA discovery manifest status: BROWSER_PORT.",
@@ -2258,7 +2266,9 @@
             "Source: https://github.com/Caliko06/max-payne-2-browser"
           ],
           "aaa_discovery_id": "max-payne-2",
-          "aaa_discovery_source": "catalog/aaa-discovery.json"
+          "aaa_discovery_source": "catalog/aaa-discovery.json",
+          "aaa_gameplay_tested": true,
+          "aaa_verified_at": "2026-12-19"
         }
       ],
       "artwork": [],
@@ -2270,45 +2280,47 @@
       "aaa_manifest": "catalog/aaa-discovery.json",
       "aaa_discovery_id": "max-payne-2",
       "aaa_status": "BROWSER_PORT",
-      "aaa_effective_status": "BROWSER_PORT",
+      "aaa_effective_status": "PLAYABLE_VERIFIED",
       "aaa_franchise": "Max Payne",
       "aaa_graphics_tier": "AAA_3D",
       "aaa_graphics_3d": "3D third-person action",
-      "aaa_project": "Max Payne 2 browser (maxpayne2.cc)",
-      "aaa_engine": "x86 -> WebAssembly static recompilation; WebGL 2 / WebGPU",
+      "aaa_project": "MaxPayne2.cc (Max Payne 2 browser port)",
+      "aaa_engine": "Max Payne 2 PC v1.01 x86 -> WebAssembly static recompilation; browser layer for Windows and DirectX 8",
       "aaa_runtime_strategy": "browser_port",
       "aaa_browser_executable": true,
       "aaa_needs_user_files": false,
-      "aaa_gameplay_tested": false,
+      "aaa_gameplay_tested": true,
       "aaa_controls": {
         "keyboard": true,
         "mouse": true,
         "gamepad": true,
-        "touch": null,
-        "mobile": null,
+        "touch": true,
+        "mobile": true,
         "desktop": true,
         "requires_internet": true,
         "controller_support": [
           "keyboard",
           "mouse",
-          "gamepad"
+          "gamepad",
+          "touch"
         ]
       },
-      "aaa_limitations": "Firefox not supported; fan project; not Playwright-verified here; legal status UNVERIFIED.",
+      "aaa_limitations": "Fan project, not affiliated with Remedy Entertainment or Rockstar Games; original game data is served from maxpayne2.cc and the MIT licence covers the port source; saves stay in this browser (the project notes report the Load menu item does not restore saves yet); the phone/tablet build is the compact 30 fps mode; the game needs its own top-level tab.",
       "aaa_source_repository": "https://github.com/Caliko06/max-payne-2-browser",
       "aaa_source_url": "https://maxpayne2.cc/",
-      "aaa_license": "Fan project; original game data proprietary",
-      "aaa_legal": "UNVERIFIED",
+      "aaa_license": "MIT (browser port source code); original game data proprietary and streamed from maxpayne2.cc",
+      "aaa_legal": "PARTIAL_OPEN_LICENSE",
       "aaa_requirements": [
-        "Chrome or Safari with WebAssembly threads",
-        "WebGPU or WebGL 2; keyboard/mouse or gamepad"
+        "WebAssembly threads, SharedArrayBuffer and WebGPU or WebGL 2",
+        "Chrome or Safari; Firefox is not supported yet",
+        "Keyboard/mouse or gamepad; touch controls on phones/tablets; landscape on phones"
       ],
       "aaa_media_url": "https://maxpayne2.cc/",
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active browser port (2026 reports)",
-      "aaa_last_activity": "2026-12-19 research",
-      "aaa_verified_at": null,
-      "aaa_evidence_file": null
+      "aaa_last_activity": "2026-12-19 research and Playwright verification",
+      "aaa_verified_at": "2026-12-19",
+      "aaa_evidence_file": "validation/reports/aaa-evidence/max-payne-2.json"
     },
     {
       "id": "nba-live-2003",
