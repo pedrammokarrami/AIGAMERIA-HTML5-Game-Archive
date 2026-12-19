@@ -5,23 +5,49 @@
   "runtime_kind": "top_level_browser_html5",
   "runtime_url": "https://princejs.com/",
   "url": "https://princejs.com/",
-  "final_url": "https://princejs.com/",
+  "final_url": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
   "viewport": {
     "width": 1280,
     "height": 720
   },
-  "tested_at": "2026-12-19T15:55:45.771Z",
+  "tested_at": "2026-12-19T16:10:10.386Z",
   "canvas_selector": "canvas",
   "canvas_visible": true,
-  "canvas_visible_after": false,
-  "canvas_box": null,
-  "non_blank": false,
-  "pixel_stats_before": null,
-  "pixel_stats_after": null,
-  "screenshot_changed": false,
-  "input_performed": false,
-  "input_clicks": 0,
-  "keys_pressed": [],
+  "canvas_visible_after": true,
+  "canvas_box": {
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 720
+  },
+  "non_blank": true,
+  "pixel_stats_before": {
+    "width": 1280,
+    "height": 720,
+    "sampled_pixels": 25680,
+    "unique_colors": 25,
+    "dominant_fraction": 0.4394,
+    "non_dominant_fraction": 0.5606
+  },
+  "pixel_stats_after": {
+    "width": 1280,
+    "height": 720,
+    "sampled_pixels": 25680,
+    "unique_colors": 24,
+    "dominant_fraction": 0.4396,
+    "non_dominant_fraction": 0.5604
+  },
+  "screenshot_changed": true,
+  "input_performed": true,
+  "input_clicks": 10,
+  "keys_pressed": [
+    "ArrowRight",
+    "ArrowLeft",
+    "ArrowUp",
+    "ShiftLeft",
+    "touch:drag-right",
+    "touch:tap"
+  ],
   "engine_log_excerpt": "",
   "http_status": null,
   "page_errors": [],
@@ -29,14 +55,52 @@
   "console_error_count": 0,
   "failed_requests": [],
   "failed_request_count": 0,
-  "fps": null,
-  "storage": null,
-  "stage": null,
-  "save": null,
-  "passed": false,
-  "failure_reason": "desktop: The Press to Start canvas looks blank at princejs.com",
-  "duration_ms": 4581,
-  "verified_at": "2026-12-19T15:55:45.771Z",
+  "fps": {
+    "measured": true,
+    "frames": 113,
+    "measured_ms": 3001,
+    "median_frame_ms": 16.7,
+    "fps": 59.9
+  },
+  "storage": {
+    "localStorage": true,
+    "sessionStorage": true,
+    "indexedDB": true,
+    "cacheStorage": true,
+    "opfs": true,
+    "sharedArrayBuffer": false,
+    "localStorageKeys": 0,
+    "storage_estimate": {
+      "quota": 10737418240,
+      "usage": 0,
+      "usageDetails": {}
+    },
+    "persistent_storage": false
+  },
+  "stage": {
+    "kind": "game_level",
+    "identifier": "level 1",
+    "source": "url_state",
+    "final_url": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+    "url_state_verified": true,
+    "note": "A pointer press leaves Press to Start for the title; a second real press/Enter starts Level 1 and the page updates its URL state to level=1."
+  },
+  "save": {
+    "strategy": "url_parameters",
+    "url_state": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+    "url_parameters": [
+      "level",
+      "health",
+      "time",
+      "strength",
+      "width"
+    ],
+    "note": "Level, health, remaining time, guard strength and width are encoded in URL parameters, so a saved URL restores that preset; in-level progress is not independently verified as persistent storage."
+  },
+  "passed": true,
+  "failure_reason": null,
+  "duration_ms": 65043,
+  "verified_at": "2026-12-19T16:10:10.386Z",
   "verified_with": "tests/aaa-real-playability.spec.mjs",
   "runtime_shell": {
     "mode": "top_level_new_tab",
@@ -52,13 +116,13 @@
   },
   "desktop": {
     "device": "desktop",
-    "passed": false,
-    "failure_reason": "The Press to Start canvas looks blank at princejs.com",
-    "duration_ms": 2266,
+    "passed": true,
+    "failure_reason": null,
+    "duration_ms": 31797,
     "http_status": null,
     "url": "https://princejs.com/",
     "runtime_url": "https://princejs.com/",
-    "final_url": "https://princejs.com/",
+    "final_url": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
     "viewport": {
       "width": 1280,
       "height": 720
@@ -66,32 +130,102 @@
     "landscape_viewport": null,
     "canvas_selector": "canvas",
     "canvas_visible": true,
-    "canvas_visible_after": false,
-    "canvas_box": null,
-    "non_blank": false,
-    "pixel_stats_before": null,
-    "pixel_stats_after": null,
-    "screenshot_changed": false,
-    "input_performed": false,
+    "canvas_visible_after": true,
+    "canvas_box": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "non_blank": true,
+    "pixel_stats_before": {
+      "width": 1280,
+      "height": 720,
+      "sampled_pixels": 25680,
+      "unique_colors": 25,
+      "dominant_fraction": 0.4394,
+      "non_dominant_fraction": 0.5606
+    },
+    "pixel_stats_after": {
+      "width": 1280,
+      "height": 720,
+      "sampled_pixels": 25680,
+      "unique_colors": 24,
+      "dominant_fraction": 0.4396,
+      "non_dominant_fraction": 0.5604
+    },
+    "screenshot_changed": true,
+    "input_performed": true,
     "input_method": "keyboard_mouse",
-    "input_clicks": 0,
-    "keys_pressed": [],
+    "input_clicks": 4,
+    "keys_pressed": [
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowUp",
+      "ShiftLeft"
+    ],
     "engine_log_excerpt": "",
     "page_errors": [],
     "console_errors": [],
     "console_error_count": 0,
     "failed_requests": [],
     "failed_request_count": 0,
-    "fps": null,
-    "storage": null,
-    "stage": null,
-    "save": null,
+    "fps": {
+      "measured": true,
+      "frames": 113,
+      "measured_ms": 3001,
+      "median_frame_ms": 16.7,
+      "fps": 59.9
+    },
+    "storage": {
+      "localStorage": true,
+      "sessionStorage": true,
+      "indexedDB": true,
+      "cacheStorage": true,
+      "opfs": true,
+      "sharedArrayBuffer": false,
+      "localStorageKeys": 0,
+      "storage_estimate": {
+        "quota": 10737418240,
+        "usage": 0,
+        "usageDetails": {}
+      },
+      "persistent_storage": false
+    },
+    "stage": {
+      "kind": "game_level",
+      "identifier": "level 1",
+      "source": "url_state",
+      "final_url": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+      "url_state_verified": true,
+      "note": "A pointer press leaves Press to Start for the title; a second real press/Enter starts Level 1 and the page updates its URL state to level=1."
+    },
+    "save": {
+      "strategy": "url_parameters",
+      "url_state": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+      "url_parameters": [
+        "level",
+        "health",
+        "time",
+        "strength",
+        "width"
+      ],
+      "note": "Level, health, remaining time, guard strength and width are encoded in URL parameters, so a saved URL restores that preset; in-level progress is not independently verified as persistent storage."
+    },
     "notes": [],
+    "initial_screen": {
+      "width": 1280,
+      "height": 720,
+      "sampled_pixels": 25680,
+      "unique_colors": 2,
+      "dominant_fraction": 0.9981,
+      "non_dominant_fraction": 0.0019
+    },
     "shell": {
-      "url": "http://127.0.0.1:36431/runtime/player.html?game=prince-of-persia",
+      "url": "http://127.0.0.1:46723/runtime/player.html?game=prince-of-persia",
       "http_status": 200,
       "title": "Prince of Persia",
-      "effective_status": "Needs your own game files",
+      "effective_status": "Browser port — not verified yet",
       "runtime_url": "https://princejs.com/",
       "launch_button_enabled": true,
       "page_errors": []
@@ -99,46 +233,117 @@
   },
   "mobile": {
     "device": "mobile",
-    "passed": false,
-    "failure_reason": "The Press to Start canvas looks blank at princejs.com",
-    "duration_ms": 2315,
+    "passed": true,
+    "failure_reason": null,
+    "duration_ms": 33246,
     "http_status": null,
     "url": "https://princejs.com/",
     "runtime_url": "https://princejs.com/",
-    "final_url": "https://princejs.com/",
+    "final_url": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
     "viewport": {
       "width": 390,
       "height": 844
     },
-    "landscape_viewport": null,
+    "landscape_viewport": {
+      "width": 844,
+      "height": 390
+    },
     "canvas_selector": "canvas",
     "canvas_visible": true,
-    "canvas_visible_after": false,
-    "canvas_box": null,
-    "non_blank": false,
-    "pixel_stats_before": null,
-    "pixel_stats_after": null,
-    "screenshot_changed": false,
-    "input_performed": false,
+    "canvas_visible_after": true,
+    "canvas_box": {
+      "x": 0,
+      "y": 0,
+      "width": 844,
+      "height": 390
+    },
+    "non_blank": true,
+    "pixel_stats_before": {
+      "width": 1688,
+      "height": 780,
+      "sampled_pixels": 20678,
+      "unique_colors": 24,
+      "dominant_fraction": 0.543,
+      "non_dominant_fraction": 0.457
+    },
+    "pixel_stats_after": {
+      "width": 1688,
+      "height": 780,
+      "sampled_pixels": 20678,
+      "unique_colors": 23,
+      "dominant_fraction": 0.5462,
+      "non_dominant_fraction": 0.4538
+    },
+    "screenshot_changed": true,
+    "input_performed": true,
     "input_method": "touch",
-    "input_clicks": 0,
-    "keys_pressed": [],
+    "input_clicks": 6,
+    "keys_pressed": [
+      "touch:drag-right",
+      "touch:tap"
+    ],
     "engine_log_excerpt": "",
     "page_errors": [],
     "console_errors": [],
     "console_error_count": 0,
     "failed_requests": [],
     "failed_request_count": 0,
-    "fps": null,
-    "storage": null,
-    "stage": null,
-    "save": null,
+    "fps": {
+      "measured": true,
+      "frames": 100,
+      "measured_ms": 3025,
+      "median_frame_ms": 33.3,
+      "fps": 30
+    },
+    "storage": {
+      "localStorage": true,
+      "sessionStorage": true,
+      "indexedDB": true,
+      "cacheStorage": true,
+      "opfs": true,
+      "sharedArrayBuffer": false,
+      "localStorageKeys": 0,
+      "storage_estimate": {
+        "quota": 10737418240,
+        "usage": 0,
+        "usageDetails": {}
+      },
+      "persistent_storage": false
+    },
+    "stage": {
+      "kind": "game_level",
+      "identifier": "level 1",
+      "source": "url_state",
+      "final_url": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+      "url_state_verified": true,
+      "note": "A pointer press leaves Press to Start for the title; a second real press/Enter starts Level 1 and the page updates its URL state to level=1."
+    },
+    "save": {
+      "strategy": "url_parameters",
+      "url_state": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+      "url_parameters": [
+        "level",
+        "health",
+        "time",
+        "strength",
+        "width"
+      ],
+      "note": "Level, health, remaining time, guard strength and width are encoded in URL parameters, so a saved URL restores that preset; in-level progress is not independently verified as persistent storage."
+    },
     "notes": [],
+    "initial_screen": {
+      "width": 1688,
+      "height": 780,
+      "sampled_pixels": 20678,
+      "unique_colors": 2,
+      "dominant_fraction": 0.9985,
+      "non_dominant_fraction": 0.0015
+    },
     "shell": {
-      "url": "http://127.0.0.1:36431/runtime/player.html?game=prince-of-persia",
+      "url": "http://127.0.0.1:46723/runtime/player.html?game=prince-of-persia",
       "http_status": 200,
       "title": "Prince of Persia",
-      "effective_status": "Needs your own game files",
+      "effective_status": "Browser port — not verified yet",
       "runtime_url": "https://princejs.com/",
       "launch_button_enabled": true,
       "page_errors": []

@@ -1,29 +1,29 @@
 # AAA Real-Playability Expansion Report
 
-- Generated at: 2026-12-19 (2026-12-19T16:00:39.435Z)
+- Generated at: 2026-12-19 (2026-12-19T16:15:07.046Z)
 - Runtime catalog: `catalog/aaa-runtime.json`
 - Machine-readable runtime API: `api/v1/aaa-runtime.json`
 - Runtime shell: `runtime/index.html` and `runtime/player.html` (top-level new tab launcher)
 - Verification overlay: `validation/aaa-verification.json`
 - Real Playwright evidence: `validation/reports/aaa-evidence/<game_id>.json`
 - Playwright test suite: `tests/aaa-real-playability.spec.mjs` and `tests/aaa-playwright.spec.mjs`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50507542267
-- Commit SHA: `14bc469a9e3c907d94b7fc1833ed95c99c3d92a7`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50508935955
+- Commit SHA: `9d4796b026f3a8aa2431f66ad0de22480ba14339`
 
 ## Summary
 
 | Metric | Count |
 |---|---:|
 | Registered real-playability runtimes | 5 |
-| Actual PLAYABLE_VERIFIED (desktop and mobile Playwright evidence passed) | 4 |
-| Desktop runs passed | 4 |
-| Mobile runs passed | 4 |
+| Actual PLAYABLE_VERIFIED (desktop and mobile Playwright evidence passed) | 5 |
+| Desktop runs passed | 5 |
+| Mobile runs passed | 5 |
 | Evidence files found | 5 |
-| Evidence files passed | 4 |
-| Evidence files failed | 1 |
+| Evidence files passed | 5 |
+| Evidence files failed | 0 |
 | Evidence files missing | 0 |
-| Runtimes with measured FPS recorded | 4 |
-| Runtimes with browser storage capability recorded | 4 |
+| Runtimes with measured FPS recorded | 5 |
+| Runtimes with browser storage capability recorded | 5 |
 
 The actual playable count is the number of runtimes whose `effective_status` is `PLAYABLE_VERIFIED`: the real runtime shell opened the game in a new top-level tab, the game canvas was visible and non-blank, real keyboard/mouse input on desktop and real touch input on a phone profile both caused a visible canvas change, a real game stage/map was entered, and no fatal page errors occurred.
 
@@ -31,11 +31,11 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 
 | Game | Declared | Effective | Runtime | Stage | Desktop | Mobile | FPS desktop | FPS mobile | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
-| Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: part1_level1 | passed | passed | 2.2 fps (10 frames) | 6.7 fps (22 frames) | validation/reports/aaa-evidence/max-payne.json |
-| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: 01_Survival | passed | passed | 60 fps (95 frames) | 60 fps (114 frames) | validation/reports/aaa-evidence/max-payne-2.json |
+| Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: part1_level1 | passed | passed | 1.9 fps (9 frames) | 6 fps (20 frames) | validation/reports/aaa-evidence/max-payne.json |
+| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: 01_Survival | passed | passed | 60 fps (89 frames) | 60 fps (123 frames) | validation/reports/aaa-evidence/max-payne-2.json |
 | Unreal Tournament | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Deck16][ | passed | passed | 60 fps (181 frames) | 60 fps (181 frames) | validation/reports/aaa-evidence/unreal-tournament.json |
-| Unreal Tournament 2004 | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Rankin | passed | passed | 60 fps (181 frames) | 60 fps (176 frames) | validation/reports/aaa-evidence/unreal-tournament-2004.json |
-| Prince of Persia | `BROWSER_PORT` | `BROWSER_PORT` | top_level_browser_html5 | game_level (expected): level 1 | failed | failed | — | — | validation/reports/aaa-evidence/prince-of-persia.json |
+| Unreal Tournament 2004 | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Rankin | passed | passed | 60 fps (181 frames) | 60 fps (182 frames) | validation/reports/aaa-evidence/unreal-tournament-2004.json |
+| Prince of Persia | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_html5 | game_level: level 1 | passed | passed | 59.9 fps (113 frames) | 30 fps (100 frames) | validation/reports/aaa-evidence/prince-of-persia.json |
 
 ## What was verified
 
@@ -47,8 +47,8 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Licence: MIT (recompilation source code); original retail game data remains proprietary and is served from maxpayne.cc
 - Legal classification: PARTIAL_OPEN_LICENSE
 - Entered stage: game_level — part1_level1
-- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 2.2).
-- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 3 touches, input: touch:button[aria-label="Fire"], touch:drag-look-right-half, FPS 6.7).
+- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 1.9).
+- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 3 touches, input: touch:button[aria-label="Fire"], touch:drag-look-right-half, FPS 6).
 - Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 30988 bytes of 10737449228.
 - Save notes: The game's own save system writes saves and settings to this browser's storage; they survive a reload and stay on the user's device.
 - Real in-level save/restore was not exercised by this Playwright run; save support is recorded from the project documentation and the launcher preference is stored in this browser only.
@@ -79,7 +79,7 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Entered stage: game_map — DM-Deck16][
 - Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, ArrowUp, Space, FPS 60).
 - Mobile run: passed (390x844 isMobile+hasTouch, touch, 5 touches, input: touch:data-control=dpad-up, touch:data-control=a, touch:data-control=rt, touch:data-zone=move, touch:data-zone=look, FPS 60).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 837512364 bytes of 11574930604.
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 857997416 bytes of 11595415656.
 - Save notes: The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.
 - Real in-level save/restore was not exercised by this Playwright run; save support is recorded from the project documentation and the launcher preference is stored in this browser only.
 - Evidence file: `validation/reports/aaa-evidence/unreal-tournament.json`
@@ -94,10 +94,25 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Entered stage: game_map — DM-Rankin
 - Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, ArrowUp, Space, FPS 60).
 - Mobile run: passed (390x844 isMobile+hasTouch, touch, 5 touches, input: touch:data-control=dpad-up, touch:data-control=a, touch:data-control=rt, touch:data-zone=move, touch:data-zone=look, FPS 60).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 1008279017 bytes of 11745697257.
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 1024283533 bytes of 11761701773.
 - Save notes: The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.
 - Real in-level save/restore was not exercised by this Playwright run; save support is recorded from the project documentation and the launcher preference is stored in this browser only.
 - Evidence file: `validation/reports/aaa-evidence/unreal-tournament-2004.json`
+
+### Prince of Persia
+
+- Runtime: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version) — https://princejs.com/
+- Start URL used by the test: https://princejs.com/
+- Source control permission: https://github.com/oklemenz/PrinceJS
+- Licence: Unlicense (PrinceJS repository code); original MS-DOS game assets/trademarks remain with their rights holders
+- Legal classification: PARTIAL_OPEN_LICENSE
+- Entered stage: game_level — level 1
+- Desktop run: passed (1280x720, keyboard_mouse, 4 clicks, keys: ArrowRight, ArrowLeft, ArrowUp, ShiftLeft, FPS 59.9).
+- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 6 touches, input: touch:drag-right, touch:tap, FPS 30).
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true.
+- Save notes: Level, health, remaining time, guard strength and width are encoded in URL parameters, so a saved URL restores that preset; in-level progress is not independently verified as persistent storage.
+- Real in-level save/restore was not exercised by this Playwright run; save support is recorded from the project documentation and the launcher preference is stored in this browser only.
+- Evidence file: `validation/reports/aaa-evidence/prince-of-persia.json`
 
 ## FPS and device notes
 
@@ -107,8 +122,7 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 
 ## Failures, limitations and legal boundaries
 
-Failed evidence in this run:
-- Prince of Persia: desktop: The Press to Start canvas looks blank at princejs.com (desktop: The Press to Start canvas looks blank at princejs.com; mobile: The Press to Start canvas looks blank at princejs.com).
+No runtime evidence file failed in this run.
 - All five new runtime targets are fan projects or fan reimplementations. They are not official ports and are not affiliated with the original rights holders.
 - The Max Payne targets are statically recompiled PC game code; the port source is MIT-licensed but original retail game data is served from the project domains and its rights status is covered by the project notice, not by this archive.
 - The Unreal Tournament targets are Unreal Engine WebAssembly fan projects; Unreal Engine and the game maps/mods remain property of Epic Games and their respective authors. The launcher downloads game data into this browser's storage; AIGAMERIA stores no game data.
@@ -128,7 +142,6 @@ Failed evidence in this run:
 
 ## Playwright results file
 
-- Real playability specs: 5 total, 4 passed, 1 failed, 0 skipped.
+- Real playability specs: 5 total, 5 passed, 0 failed, 0 skipped.
 - Runtime shell specs: 0 total, 0 passed, 0 failed, 0 skipped.
-  - prince-of-persia::real-playability: failed
 - Machine-readable summary: `validation/reports/playwright-results.json` and `api/v1/aaa-runtime.json` (`playwright_results`).

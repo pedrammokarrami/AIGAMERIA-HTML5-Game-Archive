@@ -6,21 +6,22 @@
     "catalog/sources.json",
     "catalog/genres.json",
     "catalog/aaa-discovery.json",
-    "validation/aaa-verification.json"
+    "validation/aaa-verification.json",
+    "catalog/aaa-runtime.json"
   ],
   "metrics": {
     "games": {
       "total": 152,
       "with_web_ports": 152,
-      "with_playable_web_port": 8,
+      "with_playable_web_port": 13,
       "with_partial_web_port_only": 0,
       "by_best_status": {
-        "PLAYABLE": 8,
+        "PLAYABLE": 13,
         "PARTIALLY_PLAYABLE": 0,
         "EXTERNAL_ONLY": 39,
-        "NEEDS_ASSETS": 70,
+        "NEEDS_ASSETS": 67,
         "BROKEN": 2,
-        "UNVERIFIED": 32,
+        "UNVERIFIED": 30,
         "UNAVAILABLE": 1
       },
       "by_legal_status": {
@@ -50,7 +51,7 @@
         {
           "id": "prince-of-persia",
           "title": "Prince of Persia",
-          "web_port_count": 2,
+          "web_port_count": 3,
           "web_ports": [
             {
               "name": "DOS.Zone js-dos build",
@@ -59,6 +60,10 @@
             {
               "name": "AAA discovery: js-dos / DOSBox-WASM",
               "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "AAA discovery: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)",
+              "verification_status": "PLAYABLE"
             }
           ]
         },
@@ -230,33 +235,63 @@
               "verification_status": "NEEDS_ASSETS"
             }
           ]
+        },
+        {
+          "id": "unreal-tournament",
+          "title": "Unreal Tournament",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "AAA discovery: Unreal Engine Web Ports",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "AAA discovery: Unreal Engine Web Ports — Unreal Tournament v436",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "unreal-tournament-2004",
+          "title": "Unreal Tournament 2004",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "AAA discovery: UT2004-WASM (rgnv)",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "AAA discovery: Unreal Engine Web Ports — Unreal Tournament 2004 v3369",
+              "verification_status": "PLAYABLE"
+            }
+          ]
         }
       ]
     },
     "web_ports": {
-      "total": 166,
-      "playable": 8,
+      "total": 169,
+      "playable": 13,
       "partially_playable": 0,
       "external_only": 45,
       "needs_assets": 71,
-      "unverified": 38,
+      "unverified": 36,
       "broken": 3,
       "unavailable": 1,
       "by_status": {
-        "PLAYABLE": 8,
+        "PLAYABLE": 13,
         "PARTIALLY_PLAYABLE": 0,
         "EXTERNAL_ONLY": 45,
         "NEEDS_ASSETS": 71,
         "BROKEN": 3,
-        "UNVERIFIED": 38,
+        "UNVERIFIED": 36,
         "UNAVAILABLE": 1
       }
     },
     "platforms": {
       "total": 45,
       "with_any_game": 33,
-      "with_playable_browser_game": 5,
-      "with_playable_or_partial_browser_game": 5,
+      "with_playable_browser_game": 7,
+      "with_playable_or_partial_browser_game": 7,
       "by_family": {
         "PC & Browser Native": 8,
         "Microsoft": 175,
@@ -406,8 +441,8 @@
           "browser_track": "browser_candidate",
           "game_count": 42,
           "web_port_count": 45,
-          "browser_playable_games": 0,
-          "browser_playable_web_ports": 0,
+          "browser_playable_games": 2,
+          "browser_playable_web_ports": 2,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
         },
@@ -613,9 +648,9 @@
           "release_year": 1981,
           "browser_track": "browser_candidate",
           "game_count": 12,
-          "web_port_count": 16,
-          "browser_playable_games": 1,
-          "browser_playable_web_ports": 1,
+          "web_port_count": 17,
+          "browser_playable_games": 2,
+          "browser_playable_web_ports": 2,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
         },
@@ -626,9 +661,9 @@
           "release_year": 1995,
           "browser_track": "browser_candidate",
           "game_count": 97,
-          "web_port_count": 104,
-          "browser_playable_games": 2,
-          "browser_playable_web_ports": 2,
+          "web_port_count": 106,
+          "browser_playable_games": 6,
+          "browser_playable_web_ports": 6,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
         },
@@ -640,8 +675,8 @@
           "browser_track": "browser_candidate",
           "game_count": 27,
           "web_port_count": 29,
-          "browser_playable_games": 0,
-          "browser_playable_web_ports": 0,
+          "browser_playable_games": 2,
+          "browser_playable_web_ports": 2,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
         },
@@ -944,19 +979,19 @@
     "counts": {
       "total": 123,
       "by_status": {
-        "PLAYABLE_VERIFIED": 2,
-        "BROWSER_PORT": 17,
+        "PLAYABLE_VERIFIED": 7,
+        "BROWSER_PORT": 15,
         "ENGINE_AVAILABLE": 5,
-        "BYOG_REQUIRED": 63,
+        "BYOG_REQUIRED": 60,
         "CLOUD_ONLY": 24,
         "RESEARCH_REQUIRED": 12,
         "BLOCKED": 0
       },
       "by_declared_status": {
         "PLAYABLE_VERIFIED": 0,
-        "BROWSER_PORT": 19,
+        "BROWSER_PORT": 22,
         "ENGINE_AVAILABLE": 5,
-        "BYOG_REQUIRED": 63,
+        "BYOG_REQUIRED": 60,
         "CLOUD_ONLY": 24,
         "RESEARCH_REQUIRED": 12,
         "BLOCKED": 0
@@ -1050,21 +1085,70 @@
         "cps1": 1
       },
       "by_runtime_strategy": {
-        "bring_your_own_game_files": 63,
-        "browser_port": 17,
+        "bring_your_own_game_files": 60,
+        "browser_port": 15,
         "cloud_streaming": 24,
         "research": 12,
-        "verified_browser_play": 2,
+        "verified_browser_play": 7,
         "engine_or_source_build": 5
       },
       "by_legal_status": {
-        "UNVERIFIED": 55,
-        "PARTIAL_OPEN_LICENSE": 68
+        "UNVERIFIED": 53,
+        "PARTIAL_OPEN_LICENSE": 70
       },
       "browser_executable": 106,
-      "needs_user_files": 81,
-      "gameplay_tested": 2,
+      "needs_user_files": 78,
+      "gameplay_tested": 7,
       "high_graphics_3d": 62
+    }
+  },
+  "aaa_runtime": {
+    "source_manifest": "catalog/aaa-runtime.json",
+    "verification_file": "validation/aaa-verification.json",
+    "api_file": "api/v1/aaa-runtime.json",
+    "test_suite": "tests/aaa-real-playability.spec.mjs",
+    "evidence_directory": "validation/reports/aaa-evidence",
+    "counts": {
+      "total": 5,
+      "by_status": {
+        "PLAYABLE_VERIFIED": 5
+      },
+      "by_declared_status": {
+        "BROWSER_PORT": 5
+      },
+      "verified_playable": 5,
+      "verified_desktop": 5,
+      "verified_mobile": 5,
+      "evidence_found": 5,
+      "evidence_passed": 5,
+      "evidence_failed": 0,
+      "evidence_missing": 0,
+      "fps_reported": 5,
+      "storage_save_capability_recorded": 5
+    },
+    "playwright_results": {
+      "stats": {
+        "startTime": "2026-12-19T16:08:35.023Z",
+        "duration": 391152.309,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "real_playability": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "failures": []
+      },
+      "runtime_shell": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "failures": []
+      }
     }
   }
 }

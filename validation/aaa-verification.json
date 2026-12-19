@@ -2,10 +2,10 @@
   "schema_version": "1.0.0",
   "generated_at": "2026-12-19",
   "run": {
-    "run_at": "2026-12-19T16:00:39.023Z",
-    "github_sha": "14bc469a9e3c907d94b7fc1833ed95c99c3d92a7",
-    "github_run_id": "50507542267",
-    "github_run_number": "47",
+    "run_at": "2026-12-19T16:15:06.550Z",
+    "github_sha": "9d4796b026f3a8aa2431f66ad0de22480ba14339",
+    "github_run_id": "50508935955",
+    "github_run_number": "48",
     "github_workflow": "Catalog validation and Playwright probes",
     "github_ref": "refs/heads/mission/aaa-real-playability-2026-12-19",
     "github_ref_name": "mission/aaa-real-playability-2026-12-19",
@@ -22,17 +22,17 @@
     "verify_entries": 7,
     "runtime_entries": 5,
     "runtime_evidence_found": 5,
-    "runtime_evidence_passed": 4,
-    "runtime_desktop_passed": 4,
-    "runtime_mobile_passed": 4,
+    "runtime_evidence_passed": 5,
+    "runtime_desktop_passed": 5,
+    "runtime_mobile_passed": 5,
     "evidence_found": 7,
-    "evidence_passed": 6,
-    "evidence_failed": 1,
+    "evidence_passed": 7,
+    "evidence_failed": 0,
     "evidence_missing": 116,
-    "gameplay_tested": 6,
-    "promoted_to_playable_verified": 6,
-    "legacy_ports_marked_playable": 6,
-    "legacy_ports_marked_broken": 1
+    "gameplay_tested": 7,
+    "promoted_to_playable_verified": 7,
+    "legacy_ports_marked_playable": 7,
+    "legacy_ports_marked_broken": 0
   },
   "by_declared_status": {
     "BYOG_REQUIRED": 60,
@@ -42,8 +42,8 @@
     "ENGINE_AVAILABLE": 5
   },
   "by_effective_status": {
-    "PLAYABLE_VERIFIED": 6,
-    "BROWSER_PORT": 16,
+    "PLAYABLE_VERIFIED": 7,
+    "BROWSER_PORT": 15,
     "ENGINE_AVAILABLE": 5,
     "BYOG_REQUIRED": 60,
     "CLOUD_ONLY": 24,
@@ -499,10 +499,10 @@
       },
       "fps": {
         "measured": true,
-        "frames": 10,
-        "measured_ms": 3289,
-        "median_frame_ms": 449.98,
-        "fps": 2.2
+        "frames": 9,
+        "measured_ms": 3277,
+        "median_frame_ms": 533.31,
+        "fps": 1.9
       },
       "notes": [
         "Real Playwright runtime evidence passed the runtime shell launch, canvas, real desktop/mobile input, visible change and fatal-error checks."
@@ -536,8 +536,8 @@
       },
       "fps": {
         "measured": true,
-        "frames": 95,
-        "measured_ms": 3107,
+        "frames": 89,
+        "measured_ms": 3632,
         "median_frame_ms": 16.67,
         "fps": 60
       },
@@ -831,29 +831,35 @@
       "title": "Prince of Persia",
       "franchise": "Prince of Persia",
       "declared_status": "BROWSER_PORT",
-      "effective_status": "BROWSER_PORT",
-      "runtime_strategy": "browser_port",
-      "gameplay_tested": false,
+      "effective_status": "PLAYABLE_VERIFIED",
+      "runtime_strategy": "verified_browser_play",
+      "gameplay_tested": true,
       "evidence_file": "validation/reports/aaa-evidence/prince-of-persia.json",
       "evidence_found": true,
-      "evidence_status": "failed",
-      "evidence_passed": false,
-      "verified_at": null,
-      "test_report": null,
+      "evidence_status": "passed",
+      "evidence_passed": true,
+      "verified_at": "2026-12-19",
+      "test_report": "validation/reports/playwright-results.json",
       "catalog_web_port_index": 2,
       "web_port_match": "evidence_url",
-      "failure_reason": "desktop: The Press to Start canvas looks blank at princejs.com",
+      "failure_reason": null,
       "verify_defined": true,
       "runtime_defined": true,
       "runtime_kind": "top_level_browser_html5",
       "runtime_url": "https://princejs.com/",
       "devices_passed": {
-        "desktop": false,
-        "mobile": false
+        "desktop": true,
+        "mobile": true
       },
-      "fps": null,
+      "fps": {
+        "measured": true,
+        "frames": 113,
+        "measured_ms": 3001,
+        "median_frame_ms": 16.7,
+        "fps": 59.9
+      },
       "notes": [
-        "No passing AAA Playwright evidence was recorded; the declared status remains effective."
+        "Real Playwright runtime evidence passed the runtime shell launch, canvas, real desktop/mobile input, visible change and fatal-error checks."
       ]
     },
     {
@@ -1703,7 +1709,7 @@
       "fps": {
         "measured": true,
         "frames": 181,
-        "measured_ms": 3010,
+        "measured_ms": 3000,
         "median_frame_ms": 16.67,
         "fps": 60
       },
@@ -1740,7 +1746,7 @@
       "fps": {
         "measured": true,
         "frames": 181,
-        "measured_ms": 3005,
+        "measured_ms": 3001,
         "median_frame_ms": 16.67,
         "fps": 60
       },
