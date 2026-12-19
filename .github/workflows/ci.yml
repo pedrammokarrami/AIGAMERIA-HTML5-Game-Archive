@@ -10,7 +10,7 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   verify:
@@ -33,6 +33,9 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
 
+      - name: Ensure legal BYO test fixtures
+        run: npm run fixtures
+
       - name: Validate catalog schema and deduplication
         run: npm run validate
 
@@ -53,6 +56,10 @@ jobs:
         if: always()
         run: npm run build:catalog
 
+      - name: Build legendary games report
+        if: always()
+        run: npm run legendary:report
+
       - name: Add report to GitHub job summary
         if: always()
         run: |
@@ -72,33 +79,13 @@ jobs:
             validation/catalog-validation.json
             validation/duplicate-report.json
             validation/broken-links.json
+            validation/legendary-expansion.json
+            catalog/legendary-expansion.json
+            catalog/games.json
+            byo-fixtures
+            api/v1
+            LEGENDARY-GAMES-REPORT.md
             test-results
             playwright-report
           if-no-files-found: ignore
           retention-days: 30
-
-      - name: Commit verification results on a mission branch
-        if: success() && github.event_name == 'push' && startsWith(github.ref_name, 'mission/')
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/games.json validation api
-          if git diff --cached --quiet; then
-            echo "No verification changes to commit."
-          else
-            git commit -m "chore: record Playwright verification [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
-
-      - name: Commit diagnostic report after a failed run
-        if: failure() && github.event_name == 'push' && startsWith(github.ref_name, 'mission/')
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json
-          if git diff --cached --quiet; then
-            echo "No diagnostic report changes to commit."
-          else
-            git commit -m "chore: record failed verification report [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi

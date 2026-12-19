@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIGAMERIA Legendary BYOG check (local only)</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1020; color: #e9eefb; }
+    body { margin: 0; padding: 28px; }
+    main { max-width: 1280px; margin: 0 auto; }
+    h1 { font-size: 1.45rem; margin: 0 0 8px; }
+    p { color: #b6c2dc; line-height: 1.5; }
+    .drop { border: 1px dashed #5c7cfa; border-radius: 16px; padding: 26px; background: #121a33; text-align: center; margin: 18px 0; }
+    input[type=file] { color: #e9eefb; }
+    .badge { display: inline-block; padding: 5px 10px; border-radius: 999px; background: #173a2a; color: #9ef0b8; font-size: .8rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: .9rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #253050; vertical-align: top; }
+    th { color: #9fb0d0; font-weight: 600; }
+    code { color: #d6e0ff; }
+    .valid { color: #9ef0b8; }
+    .invalid { color: #ffb3b3; }
+    .empty { color: #9fb0d0; }
+    a { color: #9ec5ff; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>AIGAMERIA Legendary Games — BYOG file check</h1>
+  <p><span class="badge">LOCAL ONLY — files never leave this browser</span></p>
+  <p>The list is read from the generated <code>api/v1/legendary-games.json</code> manifest. Choose legally owned game data files (for example WAD, PAK, MPQ, PK3, PK4 or WL6 files). This page validates the format and identity locally with FileReader; it never uploads, fetches or stores the selected files.</p>
+  <p><strong>Honest identity and runtime rules:</strong> a game is named only when its identity is proven by filename evidence or internal structure identifiers. A valid format without proven identity is reported as <code>FORMAT_DETECTED_IDENTITY_UNCONFIRMED</code>. This page never starts a game runtime and never claims that a runtime executed; opening an external runtime is not a gameplay pass in this archive.</p>
+  <div id="manifestStatus" class="empty">Loading the legendary manifest…</div>
+  <div class="drop" id="dropZone">
+    <input id="fileInput" type="file" multiple accept="*/*">
+    <p>Legal local fixtures used by the browser test: <code>doom.wad</code>, <code>doom-3.pk4</code>, <code>quake.pak</code>, <code>quake-iii-arena.pk3</code>, <code>diablo.mpq</code>, <code>wolfenstein-3d.wl6</code>.</p>
+  </div>
+  <div id="status" class="empty">No files checked yet.</div>
+  <table id="results" hidden>
+    <thead><tr><th>File</th><th>Format</th><th>Game</th><th>Status</th><th>Runtime</th><th>Launch</th><th>Runtime status</th><th>Evidence / Notes</th></tr></thead>
+    <tbody id="resultBody"></tbody>
+  </table>
+</main>
+<script type="module">
+  import { detectByoFile } from '../scripts/byo-file-detector.mjs';
+
+  const input = document.getElementById('fileInput');
+  const dropZone = document.getElementById('dropZone');
+  const status = document.getElementById('status');
+  const manifestStatus = document.getElementById('manifestStatus');
+  const table = document.getElementById('results');
+  const body = document.getElementById('resultBody');
+  let games = [];
+
+  function normalize(value) {
+    return String(value || '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/^the\s+/, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+      .replace(/\s+/g, ' ');
+  }
+
+  function containsWholeTerm(haystack, term) {
+    if (!term) return false;
+    if (haystack === term) return true;
+    return haystack.startsWith(`${term} `) || haystack.endsWith(` ${term}`) || haystack.includes(` ${term} `);
+  }
+
+  function matchByName(haystack, game) {
+    let best = null;
+    for (const raw of [game.id, game.title, ...(game.aliases || [])]) {
+      const term = normalize(raw);
+      if (!term) continue;
+      let kind = null;
+      if (haystack === term) kind = 'exact';
+      else if (containsWholeTerm(haystack, term)) kind = 'contains';
+      if (!kind) continue;
+      if (!best || (kind === 'exact' && best.match !== 'exact') || (kind === best.match && term.length > best.term.length)) {
+        best = { game_id: game.id, game_title: game.title, term, match: kind };
+      }
+    }
+    return best;
+  }
+
+  function bestGame(result, fileName) {
+    const unconfirmed = { game: null, identity_confirmed: false, identity_evidence: [] };
+    if (!result.valid) return unconfirmed;
+    const candidates = games.filter((game) => Array.isArray(game.byog_file_formats) && game.byog_file_formats.includes(result.format));
+    if (candidates.length === 0) return unconfirmed;
+    const stem = normalize(fileName.replace(/\.[^.]+$/, ''));
+    const hints = (result.identity_hints || []).map((hint) => normalize(hint)).filter(Boolean);
+    const matches = [];
+    for (const game of candidates) {
+      let best = null;
+      for (const hint of hints) {
+        const found = matchByName(hint, game);
+        if (!found) continue;
+        const candidate = { ...found, source: 'internal_structure' };
+        if (!best || (candidate.match === 'exact' && best.match !== 'exact') || (candidate.match === best.match && candidate.term.length > best.term.length)) {
+          best = candidate;
+        }
+      }
+      if (!best) {
+        const found = matchByName(stem, game);
+        if (found) best = { ...found, source: 'filename' };
+      }
+      if (best) matches.push(best);
+    }
+    if (matches.length === 0) return unconfirmed;
+    const rank = (item) => (item.source === 'internal_structure' ? 20 : 10) + (item.match === 'exact' ? 2 : 1);
+    const topRank = Math.max(...matches.map(rank));
+    const topScore = matches.filter((item) => rank(item) === topRank);
+    const longest = Math.max(...topScore.map((item) => item.term.length));
+    const winners = topScore.filter((item) => item.term.length === longest);
+    if (winners.length !== 1) {
+      return { game: null, identity_confirmed: false, identity_evidence: winners };
+    }
+    const evidence = winners[0];
+    const game = games.find((entry) => entry.id === evidence.game_id) || null;
+    return { game, identity_confirmed: Boolean(game), identity_evidence: [evidence] };
+  }
+
+  async function loadManifest() {
+    try {
+      const answer = await fetch('../api/v1/legendary-games.json', { cache: 'no-store' });
+      if (!answer.ok) throw new Error(`HTTP ${answer.status}`);
+      const manifest = await answer.json();
+      games = Array.isArray(manifest.games) ? manifest.games : [];
+      const byog = games.filter((game) => game.byog_supported === true).length;
+      manifestStatus.textContent = `${games.length} curated legendary games loaded; ${byog} support BYOG. The manifest is local to this site.`;
+      manifestStatus.className = 'valid';
+      window.__legendaryByoManifest = { games: games.length, byog };
+    } catch (error) {
+      manifestStatus.textContent = `The legendary manifest could not be read: ${error.message}`;
+      manifestStatus.className = 'invalid';
+      window.__legendaryByoManifest = { games: 0, byog: 0, error: error.message };
+    }
+  }
+
+  function evidenceText(detection) {
+    if (!detection.identity_evidence || detection.identity_evidence.length === 0) return '';
+    return detection.identity_evidence.map((item) => `${item.source}: ${item.match} "${item.term}"`).join('; ');
+  }
+
+  function cellClassName(rowStatus) {
+    if (rowStatus === 'IDENTITY_CONFIRMED') return 'valid';
+    if (rowStatus === 'FORMAT_DETECTED_IDENTITY_UNCONFIRMED') return 'empty';
+    return 'invalid';
+  }
+
+  async function handleFiles(fileList) {
+    const files = [...fileList];
+    body.innerHTML = '';
+    if (files.length === 0) return;
+    let validCount = 0;
+    const matchedTitles = [];
+    const rows = [];
+    for (const file of files) {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const result = detectByoFile(file.name, bytes);
+      if (result.valid) validCount += 1;
+      const detection = result.valid ? bestGame(result, file.name) : { game: null, identity_confirmed: false, identity_evidence: [] };
+      const game = detection.identity_confirmed ? detection.game : null;
+      let rowStatus = 'UNSUPPORTED_FORMAT';
+      if (result.format) rowStatus = result.valid ? (game ? 'IDENTITY_CONFIRMED' : 'FORMAT_DETECTED_IDENTITY_UNCONFIRMED') : 'INVALID_FORMAT';
+      if (game) matchedTitles.push(game.title);
+      let runtimeStatus = 'NOT_APPLICABLE';
+      if (game) runtimeStatus = game.runtime_url ? 'RUNTIME_NOT_STARTED' : 'RUNTIME_URL_MISSING';
+      const runtimeStatusText = game
+        ? (game.runtime_url ? 'Not executed in this page — validation only' : 'Runtime URL unavailable — not executed')
+        : '—';
+      const notes = [];
+      if (game) notes.push(`Identity confirmed (${evidenceText(detection)}).`);
+      else if (result.valid) notes.push('Format valid; identity not proven, so no game is claimed.');
+      notes.push(...result.reasons);
+      if (game) notes.push('Runtime not started in this page.');
+      const row = document.createElement('tr');
+      row.dataset.gameId = game ? game.id : '';
+      row.dataset.status = rowStatus;
+      const values = [
+        file.name,
+        result.format ?? 'unknown',
+        game ? game.title : '—',
+        rowStatus,
+        game?.runtime_strategy ?? '—',
+        game && game.runtime_url ? 'link' : '—',
+        runtimeStatusText,
+        notes.filter(Boolean).join(' '),
+      ];
+      values.forEach((value, index) => {
+        const cell = document.createElement('td');
+        if (index === 5 && game && game.runtime_url) {
+          const link = document.createElement('a');
+          link.href = game.runtime_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'Open runtime';
+          cell.appendChild(link);
+        } else {
+          cell.textContent = value;
+        }
+        if (index === 3) cell.className = cellClassName(rowStatus);
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+      rows.push({
+        file_name: file.name,
+        format: result.format,
+        status: rowStatus,
+        identity_confirmed: Boolean(game),
+        game_id: game ? game.id : null,
+        game_title: game ? game.title : null,
+        identity_evidence: detection.identity_evidence,
+        runtime_status: runtimeStatus,
+        reasons: result.reasons,
+      });
+    }
+    table.hidden = false;
+    const runtimeErrors = rows.filter((row) => row.runtime_status === 'RUNTIME_URL_MISSING').map((row) => row.file_name);
+    status.textContent = `${files.length} local file(s) checked; ${validCount} valid format(s); ${matchedTitles.length} identity confirmed (${matchedTitles.join(', ') || 'none'}). This page does not start or execute any game runtime; opening an external runtime is not a gameplay pass in this archive. No file was uploaded and no external network request was made.`;
+    window.__legendaryByoResults = {
+      files: files.length,
+      valid: validCount,
+      matched: matchedTitles,
+      rows,
+      runtime: { executed: 0, errors: runtimeErrors },
+    };
+  }
+
+  input.addEventListener('change', () => handleFiles(input.files));
+  dropZone.addEventListener('dragover', (event) => { event.preventDefault(); });
+  dropZone.addEventListener('drop', (event) => {
+    event.preventDefault();
+    handleFiles(event.dataTransfer.files);
+  });
+  await loadManifest();
+</script>
+</body>
+</html>
