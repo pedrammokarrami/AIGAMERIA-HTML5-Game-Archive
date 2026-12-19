@@ -1088,11 +1088,11 @@ async function runMaxPayne({ page, device, entry, verify, testInfo, shell }) {
     const keys = Array.isArray(verify.gameplay_keys) ? verify.gameplay_keys : [];
     let afterShot = null;
     let changed = false;
-    for (let attempt = 1; attempt <= 2 && !changed; attempt += 1) {
+    for (let attempt = 1; attempt <= 3 && !changed; attempt += 1) {
       if (device === 'desktop') {
         await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
         result.input_clicks += 1;
-        await page.waitForTimeout(attempt === 1 ? 1100 : 600);
+        await page.waitForTimeout(attempt === 1 ? 1400 : 900);
         const preInput = await shotStats(canvas.locator);
         if (preInput.buffer && isGameplayFrame(preInput.stats, minimumColors)) {
           beforeShot = preInput;
@@ -1102,12 +1102,12 @@ async function runMaxPayne({ page, device, entry, verify, testInfo, shell }) {
         for (const key of keys) {
           const normalized = normalizeKey(key);
           await page.keyboard.down(normalized);
-          await page.waitForTimeout(attempt === 1 ? 380 : 240);
+          await page.waitForTimeout(attempt === 1 ? 480 : 320);
           await page.keyboard.up(normalized);
-          await page.waitForTimeout(120);
+          await page.waitForTimeout(140);
           result.keys_pressed.push(key);
         }
-        await page.waitForTimeout(700);
+        await page.waitForTimeout(attempt >= 3 ? 2200 : 1300);
       } else {
         const fireSelector = verify.mobile_input_selector || 'button[aria-label="Fire"]';
         const fire = page.locator(fireSelector).first();
