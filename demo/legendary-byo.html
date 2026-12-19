@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIGAMERIA Legendary BYOG check (local only)</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1020; color: #e9eefb; }
+    body { margin: 0; padding: 28px; }
+    main { max-width: 1080px; margin: 0 auto; }
+    h1 { font-size: 1.45rem; margin: 0 0 8px; }
+    p { color: #b6c2dc; line-height: 1.5; }
+    .drop { border: 1px dashed #5c7cfa; border-radius: 16px; padding: 26px; background: #121a33; text-align: center; margin: 18px 0; }
+    input[type=file] { color: #e9eefb; }
+    .badge { display: inline-block; padding: 5px 10px; border-radius: 999px; background: #173a2a; color: #9ef0b8; font-size: .8rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: .92rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #253050; vertical-align: top; }
+    th { color: #9fb0d0; font-weight: 600; }
+    code { color: #d6e0ff; }
+    .valid { color: #9ef0b8; }
+    .invalid { color: #ffb3b3; }
+    .empty { color: #9fb0d0; }
+    a { color: #9ec5ff; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>AIGAMERIA Legendary Games — BYOG file check</h1>
+  <p><span class="badge">LOCAL ONLY — files never leave this browser</span></p>
+  <p>The list is read from the generated <code>api/v1/legendary-games.json</code> manifest. Choose legally owned game data files (for example WAD, PAK, MPQ, PK3, PK4 or WL6 files). This page validates the format locally with FileReader and matches a curated runtime; it never uploads, fetches or stores the selected files.</p>
+  <div id="manifestStatus" class="empty">Loading the legendary manifest…</div>
+  <div class="drop" id="dropZone">
+    <input id="fileInput" type="file" multiple accept="*/*">
+    <p>Legal local fixtures used by the browser test: <code>doom.wad</code>, <code>doom-3.pk4</code>, <code>quake.pak</code>, <code>quake-iii-arena.pk3</code>, <code>diablo.mpq</code>, <code>wolfenstein-3d.wl6</code>.</p>
+  </div>
+  <div id="status" class="empty">No files checked yet.</div>
+  <table id="results" hidden>
+    <thead><tr><th>File</th><th>Format</th><th>Game</th><th>Status</th><th>Runtime</th><th>Launch</th><th>Notes</th></tr></thead>
+    <tbody id="resultBody"></tbody>
+  </table>
+</main>
+<script type="module">
+  import { detectByoFile } from '../scripts/byo-file-detector.mjs';
+
+  const input = document.getElementById('fileInput');
+  const dropZone = document.getElementById('dropZone');
+  const status = document.getElementById('status');
+  const manifestStatus = document.getElementById('manifestStatus');
+  const table = document.getElementById('results');
+  const body = document.getElementById('resultBody');
+  let games = [];
+
+  function normalize(value) {
+    return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function bestGame(result, fileName) {
+    const haystack = normalize(fileName.replace(/\.[^.]+$/, ''));
+    const candidates = games.filter((game) => Array.isArray(game.byog_file_formats) && game.byog_file_formats.includes(result.format));
+    if (candidates.length === 0) return null;
+    return candidates.find((game) => haystack.includes(normalize(game.id)) || haystack.includes(normalize(game.title))) || candidates[0];
+  }
+
+  async function loadManifest() {
+    try {
+      const answer = await fetch('../api/v1/legendary-games.json', { cache: 'no-store' });
+      if (!answer.ok) throw new Error(`HTTP ${answer.status}`);
+      const manifest = await answer.json();
+      games = Array.isArray(manifest.games) ? manifest.games : [];
+      const byog = games.filter((game) => game.byog_supported === true).length;
+      manifestStatus.textContent = `${games.length} curated legendary games loaded; ${byog} support BYOG. The manifest is local to this site.`;
+      manifestStatus.className = 'valid';
+      window.__legendaryByoManifest = { games: games.length, byog };
+    } catch (error) {
+      manifestStatus.textContent = `The legendary manifest could not be read: ${error.message}`;
+      manifestStatus.className = 'invalid';
+      window.__legendaryByoManifest = { games: 0, byog: 0, error: error.message };
+    }
+  }
+
+  async function handleFiles(fileList) {
+    const files = [...fileList];
+    body.innerHTML = '';
+    if (files.length === 0) return;
+    let validCount = 0;
+    const matchedTitles = [];
+    for (const file of files) {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const result = detectByoFile(file.name, bytes);
+      const game = result.valid ? bestGame(result, file.name) : null;
+      if (result.valid) validCount += 1;
+      if (game) matchedTitles.push(game.title);
+      const row = document.createElement('tr');
+      row.dataset.gameId = game ? game.id : '';
+      const launch = game && game.runtime_url
+        ? `<a href="${game.runtime_url}" target="_blank" rel="noopener noreferrer">Open runtime</a>`
+        : '—';
+      const cells = [
+        file.name,
+        result.format ?? 'unknown',
+        game ? game.title : (result.valid ? 'No curated game matched' : '—'),
+        game ? game.legendary_status : (result.valid ? 'FORMAT_ONLY' : 'INVALID'),
+        game?.runtime_strategy ?? '—',
+        launch,
+        result.reasons.join(' ') || 'Header accepted for the documented format.',
+      ];
+      cells.forEach((value, index) => {
+        const cell = document.createElement('td');
+        if (index === 5 && value.startsWith('<a ')) cell.innerHTML = value;
+        else cell.textContent = value;
+        if (index === 3) cell.className = result.valid && game ? 'valid' : (result.valid ? 'empty' : 'invalid');
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+    }
+    table.hidden = false;
+    status.textContent = `${files.length} local file(s) checked; ${validCount} valid format(s); ${matchedTitles.length} matched to a curated game (${matchedTitles.join(', ') || 'none'}). No file was uploaded and no external network request was made.`;
+    window.__legendaryByoResults = { files: files.length, valid: validCount, matched: matchedTitles };
+  }
+
+  input.addEventListener('change', () => handleFiles(input.files));
+  dropZone.addEventListener('dragover', (event) => { event.preventDefault(); });
+  dropZone.addEventListener('drop', (event) => {
+    event.preventDefault();
+    handleFiles(event.dataTransfer.files);
+  });
+  await loadManifest();
+</script>
+</body>
+</html>

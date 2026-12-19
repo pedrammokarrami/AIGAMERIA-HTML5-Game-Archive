@@ -35,7 +35,13 @@ const files = {
   })(),
   'sample.zip': withMagic([0x50, 0x4b, 0x03, 0x04]),
   'sample.3ds': zeroes(1024),
-  'sample.a26': zeroes(1024)
+  'sample.a26': zeroes(1024),
+  'doom.wad': withMagic('IWAD', 1024),
+  'doom-3.pk4': withMagic([0x50, 0x4b, 0x03, 0x04], 1024),
+  'quake.pak': withMagic('PACK', 1024),
+  'quake-iii-arena.pk3': withMagic([0x50, 0x4b, 0x03, 0x04], 1024),
+  'diablo.mpq': withMagic([0x4d, 0x50, 0x51, 0x1a], 1024),
+  'wolfenstein-3d.wl6': zeroes(1024)
 };
 
 for (const [name, bytes] of Object.entries(files)) {

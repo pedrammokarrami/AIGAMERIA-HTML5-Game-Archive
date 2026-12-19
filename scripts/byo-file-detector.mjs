@@ -26,6 +26,12 @@ const EXTENSIONS = {
   a78: { format: 'a78', console_id: 'atari-7800', kind: 'rom', header_required: false, cores: ['prosystem'] },
   lnx: { format: 'lnx', console_id: 'atari-lynx', kind: 'rom', header_required: false, cores: ['handy'] },
   '3ds': { format: '3ds', console_id: 'nintendo-3ds', kind: 'rom', header_required: false, cores: [] },
+  wad: { format: 'wad', console_id: 'pc-game-data', kind: 'game-data', header_required: true, cores: ['js-dos'] },
+  pak: { format: 'pak', console_id: 'pc-game-data', kind: 'game-data', header_required: true, cores: ['xash3d-fwgs', 'ioquake3'] },
+  mpq: { format: 'mpq', console_id: 'pc-game-data', kind: 'game-data', header_required: true, cores: ['devilutionx', 'js-dos'] },
+  pk3: { format: 'pk3', console_id: 'pc-game-data', kind: 'game-data', header_required: true, cores: ['ioquake3', 'iortcw'] },
+  pk4: { format: 'pk4', console_id: 'pc-game-data', kind: 'game-data', header_required: true, cores: ['js-dos'] },
+  wl6: { format: 'wl6', console_id: 'pc-game-data', kind: 'game-data', header_required: false, cores: ['js-dos'] },
   zip: { format: 'zip', console_id: null, kind: 'archive', header_required: false, cores: [] }
 };
 
@@ -97,6 +103,29 @@ export function detectByoFile(fileName, input) {
       result.reasons.push('Expected ZIP local-file header PK\\x03\\x04.');
     } else {
       result.reasons.push('ZIP is an archive, not a playable ROM; extract files when the selected core cannot read the archive directly.');
+    }
+  } else if (extension === 'wad') {
+    if (!startsWith(bytes, [...'IWAD'].map((character) => character.charCodeAt(0))) &&
+        !startsWith(bytes, [...'PWAD'].map((character) => character.charCodeAt(0)))) {
+      result.valid = false;
+      result.reasons.push('Expected a WAD header (IWAD or PWAD) for Doom engine game data.');
+    }
+  } else if (extension === 'pak') {
+    if (!startsWith(bytes, [...'PACK'].map((character) => character.charCodeAt(0)))) {
+      result.valid = false;
+      result.reasons.push('Expected a Quake PACK header for PAK game data.');
+    }
+  } else if (extension === 'mpq') {
+    if (!startsWith(bytes, [0x4d, 0x50, 0x51, 0x1a])) {
+      result.valid = false;
+      result.reasons.push('Expected the MPQ\\x1a header for Blizzard game data.');
+    }
+  } else if (extension === 'pk3' || extension === 'pk4') {
+    if (!startsWith(bytes, [0x50, 0x4b, 0x03, 0x04])) {
+      result.valid = false;
+      result.reasons.push('Expected a ZIP local-file header PK\\x03\\x04 for the PK3/PK4 game pack.');
+    } else {
+      result.reasons.push(`${extension.toUpperCase()} is a game data pack, not a standalone ROM; the compatible source port reads it.`);
     }
   } else if (extension === 'cue') {
     result.reasons.push('CUE is a disc sheet; pair it with its BIN track and select a compatible core.');
