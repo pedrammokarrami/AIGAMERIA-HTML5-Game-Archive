@@ -101,6 +101,11 @@ function expectLocalOnly(requests) {
   expect(requests.some((url) => !url.startsWith('http://127.0.0.1'))).toBe(false);
 }
 
+async function waitForResults(page, expectedFiles) {
+  await expect(page.locator('#results')).toBeVisible();
+  await page.waitForFunction((expected) => Boolean(window.__legendaryByoResults) && window.__legendaryByoResults.files === expected, expectedFiles);
+}
+
 test('Legendary BYOG page reads the generated manifest and validates local classic PC game files without uploading', async ({ page }) => {
   const requests = addLocalRequestGuard(page);
   await page.goto(`${baseUrl}/demo/legendary-byo.html`);
@@ -112,7 +117,7 @@ test('Legendary BYOG page reads the generated manifest and validates local class
   const fixtureDir = path.join(root, 'byo-fixtures');
   const names = ['doom.wad', 'doom-3.pk4', 'quake.pak', 'quake-iii-arena.pk3', 'diablo.mpq', 'wolfenstein-3d.wl6'];
   await page.setInputFiles('#fileInput', names.map((name) => path.join(fixtureDir, name)));
-  await expect(page.locator('#results')).toBeVisible();
+  await waitForResults(page, 6);
   const text = await page.locator('#resultBody').innerText();
   expect(text).toContain('Doom');
   expect(text).toContain('Doom 3');
@@ -153,6 +158,7 @@ test('BYOG valid formats without identity evidence are FORMAT_DETECTED_IDENTITY_
   await page.goto(`${baseUrl}/demo/legendary-byo.html`);
   await expect(page.locator('#manifestStatus')).toContainText('curated legendary games loaded');
   await page.setInputFiles('#fileInput', written);
+  await waitForResults(page, 4);
   const results = await page.evaluate(() => window.__legendaryByoResults);
   expect(results.files).toBe(4);
   expect(results.valid).toBe(4);
@@ -181,6 +187,7 @@ test('BYOG internal structure identifiers confirm a game even when the filename 
   await page.goto(`${baseUrl}/demo/legendary-byo.html`);
   await expect(page.locator('#manifestStatus')).toContainText('curated legendary games loaded');
   await page.setInputFiles('#fileInput', written);
+  await waitForResults(page, 2);
   const results = await page.evaluate(() => window.__legendaryByoResults);
   expect(results.files).toBe(2);
   expect(results.valid).toBe(2);
@@ -214,6 +221,7 @@ test('BYOG corrupt files with valid extensions and unknown formats are reported 
   await page.goto(`${baseUrl}/demo/legendary-byo.html`);
   await expect(page.locator('#manifestStatus')).toContainText('curated legendary games loaded');
   await page.setInputFiles('#fileInput', written);
+  await waitForResults(page, 4);
   const results = await page.evaluate(() => window.__legendaryByoResults);
   expect(results.files).toBe(4);
   expect(results.valid).toBe(0);
@@ -239,6 +247,7 @@ test('BYOG runtime errors are shown honestly and the page never claims a runtime
   await page.goto(`${baseUrl}/demo/legendary-byo.html`);
   await expect(page.locator('#manifestStatus')).toContainText('curated legendary games loaded');
   await page.setInputFiles('#fileInput', [...written, path.join(fixtureDir, 'doom.wad')]);
+  await waitForResults(page, 2);
   const results = await page.evaluate(() => window.__legendaryByoResults);
   expect(results.files).toBe(2);
   expect(results.matched.length).toBe(2);
