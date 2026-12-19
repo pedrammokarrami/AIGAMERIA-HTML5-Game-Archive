@@ -1,26 +1,26 @@
 # AAA Real-Playability Expansion Report
 
-- Generated at: 2026-12-19 (2026-12-19T22:14:38.853Z)
+- Generated at: 2026-12-19 (2026-12-19T23:06:50.950Z)
 - Runtime catalog: `catalog/aaa-runtime.json`
 - Machine-readable runtime API: `api/v1/aaa-runtime.json`
 - Runtime shell: `runtime/index.html` and `runtime/player.html` (top-level new tab launcher)
 - Verification overlay: `validation/aaa-verification.json`
 - Real Playwright evidence: `validation/reports/aaa-evidence/<game_id>.json`
 - Playwright test suite: `tests/aaa-real-playability.spec.mjs` and `tests/aaa-playwright.spec.mjs`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50541776813
-- Commit SHA: `c1a31a81837c55d08f4344774fac97523aec630d`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50549979602
+- Commit SHA: `b535c0e4bdbdb5534cef2ab7ac76f918bccdf816`
 
 ## Summary
 
 | Metric | Count |
 |---|---:|
 | Registered real-playability runtimes | 5 |
-| Actual PLAYABLE_VERIFIED (desktop and mobile Playwright evidence passed) | 5 |
-| Desktop runs passed | 5 |
-| Mobile runs passed | 5 |
+| Actual PLAYABLE_VERIFIED (desktop and mobile Playwright evidence passed) | 4 |
+| Desktop runs passed | 4 |
+| Mobile runs passed | 4 |
 | Evidence files found | 5 |
-| Evidence files passed | 5 |
-| Evidence files failed | 0 |
+| Evidence files passed | 4 |
+| Evidence files failed | 1 |
 | Evidence files missing | 0 |
 | Runtimes with measured FPS recorded | 5 |
 | Runtimes with browser storage capability recorded | 5 |
@@ -31,11 +31,11 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 
 | Game | Declared | Effective | Runtime | Stage | Desktop | Mobile | FPS desktop | FPS mobile | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
-| Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: part1_level1 | passed | passed | 2 fps (6 frames) | 2.6 fps (11 frames) | validation/reports/aaa-evidence/max-payne.json |
-| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: 01_Survival | passed | passed | 60 fps (53 frames) | 30 fps (85 frames) | validation/reports/aaa-evidence/max-payne-2.json |
-| Unreal Tournament | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Deck16][ | passed | passed | 60 fps (181 frames) | 60 fps (181 frames) | validation/reports/aaa-evidence/unreal-tournament.json |
+| Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: part1_level1 | passed | passed | 1.7 fps (7 frames) | 2.1 fps (8 frames) | validation/reports/aaa-evidence/max-payne.json |
+| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | `BROWSER_PORT` | top_level_browser_webassembly | game_level: 01_Survival | failed | passed | 60 fps (42 frames) | 60 fps (97 frames) | validation/reports/aaa-evidence/max-payne-2.json |
+| Unreal Tournament | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Deck16][ | passed | passed | 60 fps (181 frames) | 60 fps (180 frames) | validation/reports/aaa-evidence/unreal-tournament.json |
 | Unreal Tournament 2004 | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Rankin | passed | passed | 60 fps (181 frames) | 60 fps (181 frames) | validation/reports/aaa-evidence/unreal-tournament-2004.json |
-| Prince of Persia | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_html5 | game_level: level 1 | passed | passed | 59.9 fps (181 frames) | 59.9 fps (182 frames) | validation/reports/aaa-evidence/prince-of-persia.json |
+| Prince of Persia | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_html5 | game_level: level 1 | passed | passed | 59.9 fps (141 frames) | 59.9 fps (117 frames) | validation/reports/aaa-evidence/prince-of-persia.json |
 
 ## What was verified
 
@@ -47,27 +47,12 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Licence: MIT (recompilation source code); original retail game data remains proprietary and is served from maxpayne.cc
 - Legal classification: PARTIAL_OPEN_LICENSE
 - Entered stage: game_level — part1_level1
-- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 2).
-- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 3 touches, input: touch:button[aria-label="Fire"], touch:drag-look-right-half, FPS 2.6).
+- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 1.7).
+- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 3 touches, input: touch:button[aria-label="Fire"], touch:drag-look-right-half, FPS 2.1).
 - Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 30988 bytes of 10737449228.
 - Save notes: The game's own save system writes saves and settings to this browser's storage; they survive a reload and stay on the user's device.
 - Save/restore test: supported_not_verified — method: origin_browser_storage_opfs_quicksave_quickload, save command: F5, restore command: F9, saved artefact persisted: false, restore visible change: true, notes: No save file was observed in OPFS save/ after the F5 quicksave key was dispatched..
 - Evidence file: `validation/reports/aaa-evidence/max-payne.json`
-
-### Max Payne 2: The Fall of Max Payne
-
-- Runtime: MaxPayne2.cc — Max Payne 2 browser port — https://maxpayne2.cc/
-- Start URL used by the test: https://maxpayne2.cc/?level=01_Survival
-- Source control permission: https://github.com/Caliko06/max-payne-2-browser
-- Licence: MIT (browser port source code); original game data remains proprietary and is streamed from maxpayne2.cc
-- Legal classification: PARTIAL_OPEN_LICENSE
-- Entered stage: game_level — 01_Survival
-- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 60).
-- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 1 touches, input: touch:drag-look-right-half, FPS 30).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 4391 bytes of 10737422631.
-- Save notes: The game's own saves and settings stay in this browser's storage, survive a reload and closing the tab, and are never uploaded. The project notes report that quick save writes saves locally while the Load menu item is not yet restoring them (2026-12-09).
-- Save/restore test: verified — method: origin_browser_storage_opfs_quicksave_quickload, save command: F5, restore command: F9, saved artefact persisted: true, restore visible change: true, notes: The project notes (2026-12-09) report that the Load menu item does not restore saves yet; this run tested the F9 quickload key and records the actual result above..
-- Evidence file: `validation/reports/aaa-evidence/max-payne-2.json`
 
 ### Unreal Tournament
 
@@ -79,9 +64,9 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Entered stage: game_map — DM-Deck16][
 - Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, ArrowUp, Space, FPS 60).
 - Mobile run: passed (390x844 isMobile+hasTouch, touch, 5 touches, input: touch:data-control=dpad-up, touch:data-control=a, touch:data-control=rt, touch:data-zone=move, touch:data-zone=look, FPS 60).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 858005675 bytes of 11595423915.
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 858005633 bytes of 11595423873.
 - Save notes: The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.
-- Save/restore test: supported_not_verified — method: unreal_console_save_and_launcher_save_panel, save command: QuickSave (console), restore command: —, saved artefact persisted: false, restore visible change: false, notes: The launcher page did not reach a ready Start button while inspecting the save panel. The launcher page did not expose a #save-games-toggle save panel in this run; in-game saves cannot be confirmed through it..
+- Save/restore test: supported_not_verified — method: unreal_console_save_and_launcher_save_panel, save command: QuickSave (console), restore command: —, saved artefact persisted: false, restore visible change: false, notes: The launcher save panel loaded but listed no saved games after the QuickSave console attempt; an in-game save was not observed through this path..
 - Evidence file: `validation/reports/aaa-evidence/unreal-tournament.json`
 
 ### Unreal Tournament 2004
@@ -94,9 +79,9 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Entered stage: game_map — DM-Rankin
 - Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, ArrowUp, Space, FPS 60).
 - Mobile run: passed (390x844 isMobile+hasTouch, touch, 5 touches, input: touch:data-control=dpad-up, touch:data-control=a, touch:data-control=rt, touch:data-zone=move, touch:data-zone=look, FPS 60).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 1066428775 bytes of 11803847015.
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 1047153741 bytes of 11784571981.
 - Save notes: The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.
-- Save/restore test: supported_not_verified — method: unreal_console_save_and_launcher_save_panel, save command: QuickSave (console), restore command: —, saved artefact persisted: false, restore visible change: false, notes: The launcher page did not reach a ready Start button while inspecting the save panel. The launcher page did not expose a #save-games-toggle save panel in this run; in-game saves cannot be confirmed through it..
+- Save/restore test: supported_not_verified — method: unreal_console_save_and_launcher_save_panel, save command: QuickSave (console), restore command: —, saved artefact persisted: false, restore visible change: false, notes: The launcher page did not expose a #save-games-toggle save panel in this run; in-game saves cannot be confirmed through it..
 - Evidence file: `validation/reports/aaa-evidence/unreal-tournament-2004.json`
 
 ### Prince of Persia
@@ -122,7 +107,8 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 
 ## Failures, limitations and legal boundaries
 
-No runtime evidence file failed in this run.
+Failed evidence in this run:
+- Max Payne 2: The Fall of Max Payne: desktop: No visible canvas change was detected after real input. (desktop: No visible canvas change was detected after real input.; mobile: passed).
 - All five new runtime targets are fan projects or fan reimplementations. They are not official ports and are not affiliated with the original rights holders.
 - The Max Payne targets are statically recompiled PC game code; the port source is MIT-licensed but original retail game data is served from the project domains and its rights status is covered by the project notice, not by this archive.
 - The Unreal Tournament targets are Unreal Engine WebAssembly fan projects; Unreal Engine and the game maps/mods remain property of Epic Games and their respective authors. The launcher downloads game data into this browser's storage; AIGAMERIA stores no game data.
@@ -142,6 +128,7 @@ No runtime evidence file failed in this run.
 
 ## Playwright results file
 
-- Real playability specs: 5 total, 5 passed, 0 failed, 0 skipped.
-- Runtime shell specs: 4 total, 3 passed, 1 failed, 0 skipped.
+- Real playability specs: 5 total, 4 passed, 1 failed, 0 skipped.
+- Runtime shell specs: 4 total, 4 passed, 0 failed, 0 skipped.
+  - max-payne-2::real-playability: failed
 - Machine-readable summary: `validation/reports/playwright-results.json` and `api/v1/aaa-runtime.json` (`playwright_results`).

@@ -1,22 +1,22 @@
 # AAA & High-Graphics Gaming Discovery Report
 
-- Generated at: 2026-12-19 (2026-12-19T22:14:38.989Z)
+- Generated at: 2026-12-19 (2026-12-19T23:06:51.129Z)
 - Source manifest: `catalog/aaa-discovery.json`
 - Game catalog: `catalog/games.json`
 - Machine-readable API: `api/v1/aaa-games.json`
 - Verification overlay: `validation/aaa-verification.json`
 - Real Playwright evidence: `validation/reports/aaa-evidence/<id>.json`
 - Playwright results: `validation/reports/playwright-results.json`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50541776813
-- Commit SHA: `c1a31a81837c55d08f4344774fac97523aec630d`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50549979602
+- Commit SHA: `b535c0e4bdbdb5534cef2ab7ac76f918bccdf816`
 
 ## Summary
 
 | Metric | Count |
 |---|---:|
 | Discovered famous AAA / high-graphics games | 123 |
-| Actual PLAYABLE_VERIFIED (passing real Playwright evidence) | 7 |
-| BROWSER_PORT (browser route found, not verified by this mission) | 15 |
+| Actual PLAYABLE_VERIFIED (passing real Playwright evidence) | 6 |
+| BROWSER_PORT (browser route found, not verified by this mission) | 16 |
 | ENGINE_AVAILABLE (open/source engine exists, no verified browser build) | 5 |
 | BYOG_REQUIRED (needs the user's legally owned files) | 60 |
 | CLOUD_ONLY (remote/cloud streaming only) | 24 |
@@ -24,10 +24,10 @@
 | BLOCKED | 0 |
 | Browser-executable routes recorded | 106 |
 | Entries needing user-owned files | 78 |
-| Entries with passing or recorded gameplay tests | 7 |
+| Entries with passing or recorded gameplay tests | 6 |
 | High-graphics 3D entries (AAA_3D or 3D_HIGH) | 62 |
 | Real Playwright evidence files present | 7 |
-| Promoted from declared status by passing evidence | 7 |
+| Promoted from declared status by passing evidence | 6 |
 
 The actual playable count is the number of entries whose `status` is `PLAYABLE_VERIFIED`, not the number of entries that mention a browser port or have a project link.
 
@@ -47,8 +47,8 @@ The actual playable count is the number of entries whose `status` is `PLAYABLE_V
 
 | Status | Declared in manifest | Effective after evidence |
 |---|---:|---:|
-| `PLAYABLE_VERIFIED` | 0 | 7 |
-| `BROWSER_PORT` | 22 | 15 |
+| `PLAYABLE_VERIFIED` | 0 | 6 |
+| `BROWSER_PORT` | 22 | 16 |
 | `ENGINE_AVAILABLE` | 5 | 5 |
 | `BYOG_REQUIRED` | 60 | 60 |
 | `CLOUD_ONLY` | 24 | 24 |
@@ -72,7 +72,7 @@ Franchises represented: Age of Empires (3), Age of Mythology (1), Assassin's Cre
 
 Platforms referenced: `arcade` (12), `cps1` (1), `dreamcast` (8), `game-boy` (6), `game-boy-advance` (7), `game-boy-color` (1), `game-gear` (4), `gamecube` (17), `mega-drive` (7), `ms-dos` (7), `nintendo-3ds` (2), `nintendo-64` (6), `nintendo-ds` (9), `nintendo-switch` (2), `pc-engine` (1), `playstation` (24), `playstation-2` (43), `playstation-3` (23), `playstation-4` (9), `playstation-vita` (2), `psp` (11), `sega-saturn` (5), `snes` (7), `wii` (9), `wii-u` (3), `windows-classic` (95), `xbox-360` (33), `xbox-classic` (29), `xbox-one` (9).
 
-Runtime strategies: `bring_your_own_game_files` (60), `browser_port` (15), `cloud_streaming` (24), `engine_or_source_build` (5), `research` (12), `verified_browser_play` (7).
+Runtime strategies: `bring_your_own_game_files` (60), `browser_port` (16), `cloud_streaming` (24), `engine_or_source_build` (5), `research` (12), `verified_browser_play` (6).
 
 Legal statuses: `PARTIAL_OPEN_LICENSE` (70), `UNVERIFIED` (53).
 
@@ -81,7 +81,6 @@ Legal statuses: `PARTIAL_OPEN_LICENSE` (70), `UNVERIFIED` (53).
 | Game | Declared | Verified at | Evidence | Legacy web port | Official source |
 |---|---|---|---|---|---|
 | Max Payne | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/max-payne.json` | `PLAYABLE` (AAA discovery: MaxPayne.cc (Max Payne static recompilation)) | https://github.com/Caliko06/maxpayne-re |
-| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/max-payne-2.json` | `PLAYABLE` (AAA discovery: MaxPayne2.cc (Max Payne 2 browser port)) | https://github.com/Caliko06/max-payne-2-browser |
 | Prince of Persia | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/prince-of-persia.json` | `PLAYABLE` (AAA discovery: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)) | https://github.com/oklemenz/PrinceJS |
 | Quake | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/quake.json` | `PLAYABLE` (AAA discovery: Qwasm (GMH-Code)) | https://github.com/GMH-Code/Qwasm |
 | Quake II | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/quake-ii.json` | `PLAYABLE` (AAA discovery: Qwasm2 (GMH-Code)) | https://github.com/GMH-Code/Qwasm2 |
@@ -93,7 +92,7 @@ Legal statuses: `PARTIAL_OPEN_LICENSE` (70), `UNVERIFIED` (53).
 | Game | Test entry | Evidence status | Passed | Effective status | Failure |
 |---|---|---|---|---|---|
 | Max Payne | `max-payne::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
-| Max Payne 2: The Fall of Max Payne | `max-payne-2::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
+| Max Payne 2: The Fall of Max Payne | `max-payne-2::aaa` | failed | no | `BROWSER_PORT` | desktop: No visible canvas change was detected after real input. |
 | Prince of Persia | `prince-of-persia::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
 | Quake | `quake::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
 | Quake II | `quake-ii::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
@@ -101,6 +100,8 @@ Legal statuses: `PARTIAL_OPEN_LICENSE` (70), `UNVERIFIED` (53).
 | Unreal Tournament 2004 | `unreal-tournament-2004::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
 
 A target passes only when the real Chromium test loads the page, clicks the age/start controls, waits for a visible canvas, observes a non-blank canvas, sends real mouse/keyboard input and observes a visible canvas change with no fatal page errors. A screenshot or page load alone never promotes a status.
+
+Failed evidence in this run: max-payne-2 (`BROWSER_PORT`). Failed evidence is never hidden or counted as playable.
 
 ## Games worth implementing in AIGAMERIA next
 
@@ -117,6 +118,7 @@ These are the discovered entries with an existing browser port, an open/source e
 | Grand Theft Auto: Vice City | `BROWSER_PORT` | WASM Arcade reVC browser port | reVC compiled to WebAssembly + WebGL2; streamed assets | Chrome/Edge desktop with WebGL 2 and hardware acceleration; About 2 GB browser heap; iPhone/iPad Safari not supported | https://github.com/GTAmodding/reVC |
 | Half-Life 2 | `BROWSER_PORT` | Half-Life 2 browser port (lucasigel.com) | Source engine compiled to WebAssembly + WebGL2 (Emscripten) | Desktop browser with WebAssembly and WebGL2; Stable connection for asset load | https://lucasigel.com/hl2 |
 | Mafia: The City of Lost Heaven | `BROWSER_PORT` | Mafia browser build (streamed PC game) | WebAssembly streamed PC build (engine not stated) | Desktop browser with hardware acceleration; Keyboard and mouse; stable connection and browser storage; No touch layout | https://old-school-games.win/mafia |
+| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | MaxPayne2.cc (Max Payne 2 browser port) | Max Payne 2 PC v1.01 x86 -> WebAssembly static recompilation; browser layer for Windows and DirectX 8 | WebAssembly threads, SharedArrayBuffer and WebGPU or WebGL 2; Chrome or Safari; Firefox is not supported yet; Keyboard/mouse or gamepad; touch controls on phones/tablets; landscape on phones | https://github.com/Caliko06/max-payne-2-browser |
 | Minecraft 1.8.8 | `BROWSER_PORT` | WASM Arcade EaglercraftX browser build | EaglercraftX WebAssembly Java runtime | Desktop browser with WebGL/WebAssembly; Streamed/cached assets | https://wasmarcade.com/minecraft |
 | Need for Speed: Most Wanted | `BROWSER_PORT` | NFSMW Online / dezm0n web port | WebAssembly + WebGPU browser port/recompilation | Desktop browser with WebGPU and hardware acceleration; Stable connection and several GB of cache for streamed data | https://github.com/austynoconnor/most-wanted-web |
 | Pro Evolution Soccer 2011 | `BROWSER_PORT` | WASM Arcade PSP recomp port | PSP recompiled to WebAssembly; streamed assets | Desktop browser with WebAssembly/WebGL and gamepad or keyboard; Streamed assets cached in browser | https://wasmarcade.com/pes-2011 |
@@ -191,7 +193,7 @@ These are the discovered entries with an existing browser port, an open/source e
 
 ## Not yet runnable / not yet verified (by status)
 
-### BROWSER_PORT (15)
+### BROWSER_PORT (16)
 
 - Need for Speed: Most Wanted — https://github.com/austynoconnor/most-wanted-web
 - Grand Theft Auto III — https://github.com/Antriksh1984/GTA3-WASM
@@ -200,6 +202,7 @@ These are the discovered entries with an existing browser port, an open/source e
 - Grand Theft Auto IV — https://wasmarcade.com/gta4
 - Grand Theft Auto V — https://wasmarcade.com/gta-5
 - Mafia: The City of Lost Heaven — https://old-school-games.win/mafia
+- Max Payne 2: The Fall of Max Payne — https://github.com/Caliko06/max-payne-2-browser
 - Tomb Raider — https://github.com/XProger/OpenLara
 - Counter-Strike: Source — https://playcs.cc/
 - Quake III Arena — https://github.com/ioquake/ioq3
@@ -342,7 +345,7 @@ These are the discovered entries with an existing browser port, an open/source e
 | Grand Theft Auto V | 2013 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse | https://wasmarcade.com/gta-5 |
 | Mafia: The City of Lost Heaven | 2002 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse | https://old-school-games.win/mafia |
 | Max Payne | 2001 | AAA_3D | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | yes | no | keyboard, mouse, gamepad, touch | https://github.com/Caliko06/maxpayne-re |
-| Max Payne 2: The Fall of Max Payne | 2003 | AAA_3D | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | yes | no | keyboard, mouse, gamepad, touch | https://github.com/Caliko06/max-payne-2-browser |
+| Max Payne 2: The Fall of Max Payne | 2003 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse, gamepad, touch | https://github.com/Caliko06/max-payne-2-browser |
 | Driver | 1999 | 3D_CLASSIC | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/EmulatorJS/EmulatorJS |
 | Bully | 2006 | AAA_3D | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/TabStationToo/TabStationToo |
 | Tomb Raider | 1996 | 3D_CLASSIC | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse | https://github.com/XProger/OpenLara |
@@ -464,7 +467,7 @@ These are the discovered entries with an existing browser port, an open/source e
 - Real-playability runtime layer: `catalog/aaa-runtime.json`, `runtime/index.html`, `runtime/player.html`, `api/v1/aaa-runtime.json` and `validation/reports/AAA-REAL-PLAYABILITY-REPORT.md`.
 - Evidence files: `validation/reports/aaa-evidence/max-payne-2.json`, `validation/reports/aaa-evidence/max-payne.json`, `validation/reports/aaa-evidence/prince-of-persia.json`, `validation/reports/aaa-evidence/quake-ii.json`, `validation/reports/aaa-evidence/quake.json`, `validation/reports/aaa-evidence/unreal-tournament-2004.json`, `validation/reports/aaa-evidence/unreal-tournament.json`.
 - Machine-readable counts: `api/v1/aaa-games.json` and `api/v1/stats.json`.
-- Verification overlay totals: verify targets 7, evidence found 7, passed 7, failed 0, missing 116, promoted 7.
+- Verification overlay totals: verify targets 7, evidence found 7, passed 6, failed 1, missing 116, promoted 6.
 - Quake verification target: Qwasm auto-downloads the shareware `quake106.zip` and verifies shareware Episode 1; the full game still needs a user-supplied `PAK1.PAK`. Quake II verification target: Qwasm2 auto-downloads the `q2-314-demo-x86.exe` demo and verifies the first three demo levels; the full game still needs user-supplied PAK files.
 - Existing `catalog/games.json` web-port statuses are preserved separately. A prior probe can still be `BROKEN` (for example an old Q3JS or OpenLara probe); this mission does not claim it was re-verified. `catalog_web_ports` in the API shows the underlying catalog status next to each discovery entry.
 - This report is generated from the manifest, the built API and the real evidence overlay; it does not test anything by itself. `PLAYABLE_VERIFIED` is a claim only when `validation/aaa-verification.json` records passed evidence for that entry.

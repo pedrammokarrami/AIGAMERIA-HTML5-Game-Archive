@@ -1,16 +1,20 @@
 # AAA Mobile QA Report
 
-- Generated at: 2026-12-19 (2026-12-19T22:14:38.853Z)
+- Generated at: 2026-12-19 (2026-12-19T23:06:50.950Z)
 - Evidence directory: `validation/reports/aaa-mobile-qa`
 - Test suite: `tests/aaa-real-playability.spec.mjs` (`runtime-shell::mobile-qa-viewports` and `<game_id>::mobile-qa-360x800`)
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50541776813
-- Commit SHA: `c1a31a81837c55d08f4344774fac97523aec630d`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50549979602
+- Commit SHA: `b535c0e4bdbdb5534cef2ab7ac76f918bccdf816`
 
 Two real phone profiles were tested with `isMobile` and `hasTouch`: 390x844 (with the 844x390 landscape switch for landscape-only games, part of the real-playability run) and 360x800 rotated to 800x360.
 
 ## Runtime shell at 390x844, 360x800 and 844x390 landscape
 
-No runtime-shell mobile QA evidence file was found in this run.
+| Viewport | Index overflow | Player overflow | Cards | Browser back to index | Blocked-popup fallback | Launch history after reload | Page errors |
+|---|---|---|---|---|---|---|---|
+| 390x844 | none | none | 5 | yes | blocked state + fallback link | yes | 0 |
+| 360x800 | none | none | 5 | yes | blocked state + fallback link | yes | 0 |
+| 844x390 | none | none | 5 | yes | blocked state + fallback link | yes | 0 |
 
 ## Game pages at 360x800, rotated to 800x360
 
