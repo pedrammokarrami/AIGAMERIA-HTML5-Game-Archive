@@ -1,20 +1,20 @@
 # Latest Playwright verification summary
 
-- Run at: 2026-12-19T14:34:16.550Z
-- Workflow run: Catalog validation and Playwright probes #44
-- Commit SHA: 31e625c86f3a4e598182e97f017d544f9d4029b5
+- Run at: 2026-12-19T14:37:46.876Z
+- Workflow run: Catalog validation and Playwright probes #45
+- Commit SHA: 28b7cc85fe4a4edd4fe45cbbdd26b4f0a1a1b784
 - Branch/ref: mission/aaa-graphics-discovery-2026-12-19
 - Playwright report: `validation/reports/playwright-results.json`
 - Probes: 6 total, 6 passed, 0 failed, 0 missing
 
 | Game | Port | Test | Verification | Duration (ms) | URL |
 |---|---:|---|---|---:|---|
-| a-dark-room | 0 | passed | PLAYABLE | 3448 | https://adarkroom.doublespeakgames.com/ |
-| hextris | 0 | passed | PLAYABLE | 5340 | https://hextris.io/ |
-| astray | 0 | passed | PLAYABLE | 10929 | https://wwwtyro.github.io/Astray/ |
-| chrome-dino | 0 | passed | PLAYABLE | 5724 | https://chromedino.com/ |
-| battle-city | 0 | passed | PLAYABLE | 5350 | https://battle-city.berrry.app/ |
-| river-raid | 0 | passed | PLAYABLE | 5477 | https://plicerin.github.io/riverraid-rom-port/ |
+| a-dark-room | 0 | passed | PLAYABLE | 3165 | https://adarkroom.doublespeakgames.com/ |
+| hextris | 0 | passed | PLAYABLE | 5347 | https://hextris.io/ |
+| astray | 0 | passed | PLAYABLE | 11003 | https://wwwtyro.github.io/Astray/ |
+| chrome-dino | 0 | passed | PLAYABLE | 5645 | https://chromedino.com/ |
+| battle-city | 0 | passed | PLAYABLE | 5158 | https://battle-city.berrry.app/ |
+| river-raid | 0 | passed | PLAYABLE | 5197 | https://plicerin.github.io/riverraid-rom-port/ |
 
 ## Catalog counts after this run
 
