@@ -2,17 +2,27 @@
   "schema_version": "1.0.0",
   "generated_at": "2026-12-19",
   "source_manifest": "catalog/legendary-expansion.json",
-  "policy": "Quality over quantity. No duplicate game record is created. Existing web ports keep their verification status. Only real Playwright probes promote a port to PLAYABLE; this isolated branch never promotes a new port without one.",
-  "isolation_note": "Isolated legendary PR based on main: new game records use the legacy verification_status taxonomy. READY entries whose verified web ports are not present on main are cataloged with UNVERIFIED web ports; the curated legendary_status stays in the legendary layer.",
+  "policy": "Quality over quantity. No duplicate game record is created. Existing web ports keep their verification status. Only real Playwright probes promote a port to PLAYABLE; READY, BROWSER_PORT and ENGINE_BROWSER_BUILD_VERIFIED are never counted as PLAYABLE without an in-branch PLAYABLE web port.",
+  "isolation_note": "Isolated legendary PR based on main: new game records use the legacy verification_status taxonomy. READY entries whose verified web ports are not present on main are cataloged with UNVERIFIED web ports; the curated legendary_status stays in the legendary layer and their implementation level is BROWSER_IMPLEMENTATION_IDENTIFIED, not PLAYWRIGHT_PLAYABLE.",
   "totals": {
     "curated_entries": 211,
     "new_game_records_added": 0,
     "existing_records_reused": 211,
     "legendary_games_in_catalog": 211,
     "byog_supported": 165,
-    "implementation_playwright_verified": 18,
+    "implementation_playwright_verified": 5,
+    "implementation_browser_identified": 13,
     "implementation_engine_browser_verified": 144,
-    "implementation_verified_total": 162
+    "implementation_researched": 48,
+    "implementation_not_verified": 1,
+    "implementation_verified_total": 149
+  },
+  "implementation_levels": {
+    "PLAYWRIGHT_PLAYABLE": "A real Playwright gameplay probe passed for a web port in this branch; this is the only level counted as PLAYABLE.",
+    "BROWSER_IMPLEMENTATION_IDENTIFIED": "A browser build or port is identified by curated research, but it is NOT Playwright-verified in this branch and is not counted as PLAYABLE.",
+    "ENGINE_BROWSER_BUILD_VERIFIED": "Engine/runtime-level browser evidence only; not a per-game gameplay pass and not counted as PLAYABLE.",
+    "BROWSER_IMPLEMENTATION_RESEARCHED": "Browser port or engine candidate researched; per-game verification is still required.",
+    "NOT_VERIFIED": "Research or native-only candidate; no browser or gameplay verification."
   },
   "by_legendary_status": {
     "EMULATOR_REQUIRED": 116,
