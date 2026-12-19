@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
   "source_file": "catalog/games.json",
-  "count": 38,
-  "native_port_count": 42,
+  "count": 61,
+  "native_port_count": 65,
   "by_playability_class": {
-    "PLAYABLE": 16,
+    "PLAYABLE": 37,
     "PLAYABLE_WITH_USER_FILES": 0,
     "PARTIALLY_PLAYABLE": 0,
-    "NEEDS_COMPATIBILITY_TEST": 22,
+    "NEEDS_COMPATIBILITY_TEST": 24,
     "RESEARCH_ONLY": 0,
     "BROKEN": 0,
     "UNAVAILABLE": 0
@@ -77,7 +77,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -92,7 +92,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 10213,
+              "duration_ms": 10611,
               "error": null,
               "evidence": {
                 "game_id": "2048",
@@ -124,6 +124,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -144,7 +149,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 5900
+                "duration_ms": 6121
               }
             },
             "mobile": {
@@ -157,7 +162,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:02:42.229Z",
+              "collected_at": "2026-12-19T07:53:56.511Z",
               "http_status": 200,
               "final_url": "https://peter.tilde.team/games/w4-2048/",
               "surface_selector": "canvas",
@@ -169,8 +174,10 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 4177
+              "duration_ms": 4354
             }
           }
         }
@@ -214,7 +221,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -229,7 +236,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 6826,
+              "duration_ms": 6728,
               "error": null,
               "evidence": {
                 "game_id": "a-dark-room",
@@ -254,6 +261,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": true,
                 "input_keys": [],
@@ -268,7 +280,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 3158
+                "duration_ms": 3153
               }
             },
             "mobile": {
@@ -281,7 +293,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:01:22.849Z",
+              "collected_at": "2026-12-19T07:52:53.908Z",
               "http_status": 200,
               "final_url": "https://adarkroom.doublespeakgames.com/",
               "surface_selector": "#main",
@@ -293,8 +305,10 @@
               "text_changed": true,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 3563
+              "duration_ms": 3466
             }
           }
         }
@@ -336,7 +350,7 @@
           "legal_status": "UNVERIFIED",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -351,7 +365,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 9119,
+              "duration_ms": 9312,
               "error": null,
               "evidence": {
                 "game_id": "hextris",
@@ -376,13 +390,31 @@
                   "width": 1280,
                   "height": 720,
                   "sampled_pixels": 25680,
-                  "unique_colors": 186,
+                  "unique_colors": 187,
                   "dominant_fraction": 0.8198,
                   "non_dominant_fraction": 0.1802
                 },
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [
+                  {
+                    "url": "http://fonts.googleapis.com/css?family=Exo+2",
+                    "method": "GET",
+                    "resource_type": "stylesheet",
+                    "error": "mixed-content"
+                  },
+                  {
+                    "url": "http://hextris.io/a.js",
+                    "method": "GET",
+                    "resource_type": "script",
+                    "error": "mixed-content"
+                  }
+                ],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -406,7 +438,7 @@
                   "Permissions policy violation: unload is not allowed in this document."
                 ],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 5025
+                "duration_ms": 5151
               }
             },
             "mobile": {
@@ -419,7 +451,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:01:24.924Z",
+              "collected_at": "2026-12-19T07:52:56.350Z",
               "http_status": 200,
               "final_url": "https://hextris.io/",
               "surface_selector": "canvas",
@@ -431,8 +463,19 @@
               "text_changed": true,
               "page_errors": [],
               "console_error_count": 3,
+              "failed_requests": [
+                {
+                  "url": "http://fonts.googleapis.com/css?family=Exo+2",
+                  "error": "mixed-content"
+                },
+                {
+                  "url": "http://hextris.io/a.js",
+                  "error": "mixed-content"
+                }
+              ],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 4014
+              "duration_ms": 4056
             }
           }
         }
@@ -473,7 +516,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -488,7 +531,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 154555,
+              "duration_ms": 128829,
               "error": null,
               "evidence": {
                 "game_id": "hexgl",
@@ -513,13 +556,18 @@
                   "width": 1280,
                   "height": 720,
                   "sampled_pixels": 25680,
-                  "unique_colors": 16466,
+                  "unique_colors": 16118,
                   "dominant_fraction": 0.0009,
                   "non_dominant_fraction": 0.9991
                 },
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -539,7 +587,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 75623
+                "duration_ms": 58429
               }
             },
             "mobile": {
@@ -552,7 +600,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:03:14.861Z",
+              "collected_at": "2026-12-19T07:54:27.723Z",
               "http_status": 200,
               "final_url": "https://hexgl.bkcore.com/play/",
               "surface_selector": "canvas",
@@ -564,8 +612,10 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 78775
+              "duration_ms": 70278
             }
           }
         }
@@ -607,7 +657,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -622,7 +672,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 69753,
+              "duration_ms": 52850,
               "error": null,
               "evidence": {
                 "game_id": "astray",
@@ -647,13 +697,25 @@
                   "width": 1280,
                   "height": 720,
                   "sampled_pixels": 25680,
-                  "unique_colors": 3115,
+                  "unique_colors": 3422,
                   "dominant_fraction": 0.0633,
                   "non_dominant_fraction": 0.9367
                 },
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [
+                  {
+                    "url": "https://s3.amazonaws.com/github/ribbons/forkme_right_red_aa0000.png",
+                    "method": "GET",
+                    "resource_type": "image",
+                    "error": "net::ERR_BLOCKED_BY_ORB"
+                  }
+                ],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -673,7 +735,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 17642
+                "duration_ms": 14965
               }
             },
             "mobile": {
@@ -686,7 +748,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:01:44.126Z",
+              "collected_at": "2026-12-19T07:53:12.405Z",
               "http_status": 200,
               "final_url": "https://wwwtyro.github.io/Astray/",
               "surface_selector": "canvas",
@@ -698,8 +760,15 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [
+                {
+                  "url": "https://s3.amazonaws.com/github/ribbons/forkme_right_red_aa0000.png",
+                  "error": "net::ERR_BLOCKED_BY_ORB"
+                }
+              ],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 52022
+              "duration_ms": 37806
             }
           }
         }
@@ -766,7 +835,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -781,7 +850,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 9355,
+              "duration_ms": 9030,
               "error": null,
               "evidence": {
                 "game_id": "floppy-bird",
@@ -806,6 +875,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -828,7 +902,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 5006
+                "duration_ms": 5046
               }
             },
             "mobile": {
@@ -841,7 +915,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:02:51.544Z",
+              "collected_at": "2026-12-19T07:54:06.006Z",
               "http_status": 200,
               "final_url": "https://nebez.github.io/floppybird/",
               "surface_selector": "#gamecontainer",
@@ -855,8 +929,10 @@
                 "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
               ],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 4235
+              "duration_ms": 3892
             }
           }
         }
@@ -898,7 +974,7 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -913,7 +989,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 10875,
+              "duration_ms": 9825,
               "error": null,
               "evidence": {
                 "game_id": "chrome-dino",
@@ -945,6 +1021,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -959,12 +1040,10 @@
                 "page_errors": [],
                 "fatal_page_errors": [],
                 "allowed_page_error_patterns": [],
-                "console_error_count": 1,
-                "console_error_samples": [
-                  "Permissions policy violation: unload is not allowed in this document."
-                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 5686
+                "duration_ms": 5153
               }
             },
             "mobile": {
@@ -977,7 +1056,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:01:34.742Z",
+              "collected_at": "2026-12-19T07:53:05.673Z",
               "http_status": 200,
               "final_url": "https://chromedino.com/",
               "surface_selector": "canvas",
@@ -989,8 +1068,10 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 5079
+              "duration_ms": 4543
             }
           }
         }
@@ -1845,7 +1926,7 @@
           "legal_status": "UNVERIFIED",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -1860,7 +1941,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 9432,
+              "duration_ms": 9239,
               "error": null,
               "evidence": {
                 "game_id": "battle-city",
@@ -1892,6 +1973,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -1912,7 +1998,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 5381
+                "duration_ms": 5298
               }
             },
             "mobile": {
@@ -1925,20 +2011,22 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:01:45.381Z",
+              "collected_at": "2026-12-19T07:53:15.657Z",
               "http_status": 200,
               "final_url": "https://battle-city.berrry.app/",
               "surface_selector": "canvas",
               "surface_mode": "canvas",
               "non_blank": true,
               "input_performed": true,
-              "input_effect_observed": true,
-              "screenshot_changed": true,
+              "input_effect_observed": false,
+              "screenshot_changed": false,
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 3898
+              "duration_ms": 3841
             }
           }
         }
@@ -2154,7 +2242,7 @@
           "legal_status": "UNVERIFIED",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -2169,7 +2257,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 9782,
+              "duration_ms": 9659,
               "error": null,
               "evidence": {
                 "game_id": "river-raid",
@@ -2201,6 +2289,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -2221,7 +2314,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 5368
+                "duration_ms": 5438
               }
             },
             "mobile": {
@@ -2234,7 +2327,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:01:54.767Z",
+              "collected_at": "2026-12-19T07:53:25.068Z",
               "http_status": 200,
               "final_url": "https://plicerin.github.io/riverraid-rom-port/",
               "surface_selector": "canvas",
@@ -2246,8 +2339,10 @@
               "text_changed": true,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 4304
+              "duration_ms": 4110
             }
           }
         }
@@ -2315,7 +2410,7 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -2330,7 +2425,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 14004,
+              "duration_ms": 15398,
               "error": null,
               "evidence": {
                 "game_id": "pac-man",
@@ -2355,13 +2450,18 @@
                   "width": 540,
                   "height": 390,
                   "sampled_pixels": 23400,
-                  "unique_colors": 94,
-                  "dominant_fraction": 0.7065,
-                  "non_dominant_fraction": 0.2935
+                  "unique_colors": 113,
+                  "dominant_fraction": 0.7064,
+                  "non_dominant_fraction": 0.2936
                 },
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -2381,7 +2481,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 7899
+                "duration_ms": 8741
               }
             },
             "mobile": {
@@ -2394,7 +2494,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:03:03.815Z",
+              "collected_at": "2026-12-19T07:54:18.746Z",
               "http_status": 200,
               "final_url": "https://pacman.platzh1rsch.ch/",
               "surface_selector": "canvas",
@@ -2406,8 +2506,10 @@
               "text_changed": true,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 5960
+              "duration_ms": 6570
             }
           }
         }
@@ -2450,7 +2552,7 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -2465,7 +2567,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 9728,
+              "duration_ms": 9674,
               "error": null,
               "evidence": {
                 "game_id": "skifree-js",
@@ -2497,6 +2599,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -2516,7 +2623,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 5553
+                "duration_ms": 5635
               }
             },
             "mobile": {
@@ -2529,7 +2636,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:03:15.456Z",
+              "collected_at": "2026-12-19T07:54:31.071Z",
               "http_status": 200,
               "final_url": "https://basicallydan.github.io/skifree.js/",
               "surface_selector": "canvas",
@@ -2541,8 +2648,10 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 4049
+              "duration_ms": 3941
             }
           }
         }
@@ -2586,7 +2695,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -2601,7 +2710,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 9369,
+              "duration_ms": 9137,
               "error": null,
               "evidence": {
                 "game_id": "clumsy-bird",
@@ -2626,13 +2735,18 @@
                   "width": 1080,
                   "height": 720,
                   "sampled_pixels": 21600,
-                  "unique_colors": 78,
-                  "dominant_fraction": 0.4518,
-                  "non_dominant_fraction": 0.5482
+                  "unique_colors": 77,
+                  "dominant_fraction": 0.4517,
+                  "non_dominant_fraction": 0.5483
                 },
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -2650,7 +2764,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 5443
+                "duration_ms": 5381
               }
             },
             "mobile": {
@@ -2663,7 +2777,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:03:25.117Z",
+              "collected_at": "2026-12-19T07:54:40.501Z",
               "http_status": 200,
               "final_url": "https://ellisonleao.github.io/clumsy-bird/",
               "surface_selector": "canvas",
@@ -2675,8 +2789,10 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 3795
+              "duration_ms": 3659
             }
           }
         }
@@ -2720,7 +2836,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -2735,7 +2851,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 10795,
+              "duration_ms": 11349,
               "error": null,
               "evidence": {
                 "game_id": "blockly-games-maze",
@@ -2760,6 +2876,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": true,
                 "input_keys": [],
@@ -2774,7 +2895,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 6666
+                "duration_ms": 7012
               }
             },
             "mobile": {
@@ -2787,7 +2908,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:03:35.680Z",
+              "collected_at": "2026-12-19T07:54:51.290Z",
               "http_status": 200,
               "final_url": "https://blockly.games/maze?lang=en",
               "surface_selector": "#svgMaze",
@@ -2799,8 +2920,10 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 4041
+              "duration_ms": 4233
             }
           }
         }
@@ -2844,7 +2967,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -2859,7 +2982,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 10874,
+              "duration_ms": 11295,
               "error": null,
               "evidence": {
                 "game_id": "blockly-games-bird",
@@ -2884,6 +3007,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": true,
                 "input_keys": [],
@@ -2898,7 +3026,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 6699
+                "duration_ms": 6922
               }
             },
             "mobile": {
@@ -2911,7 +3039,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:03:46.533Z",
+              "collected_at": "2026-12-19T07:55:02.560Z",
               "http_status": 200,
               "final_url": "https://blockly.games/bird?lang=en",
               "surface_selector": "#svgBird",
@@ -2923,8 +3051,10 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 4061
+              "duration_ms": 4269
             }
           }
         }
@@ -2967,7 +3097,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -2982,7 +3112,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 10065,
+              "duration_ms": 9847,
               "error": null,
               "evidence": {
                 "game_id": "formula-1-wasm4",
@@ -3014,6 +3144,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -3035,7 +3170,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 6001
+                "duration_ms": 6025
               }
             },
             "mobile": {
@@ -3048,7 +3183,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:03:56.723Z",
+              "collected_at": "2026-12-19T07:55:12.956Z",
               "http_status": 200,
               "final_url": "https://joyrider3774.github.io/formula1_wasm4/",
               "surface_selector": "canvas",
@@ -3060,8 +3195,10 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 3945
+              "duration_ms": 3728
             }
           }
         }
@@ -3103,7 +3240,7 @@
           "legal_status": "OPEN_LICENSE",
           "verification_status": "PLAYABLE",
           "playability_class": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "test_report": "validation/reports/playwright-results.json",
           "asset_requirements": [],
           "evidence": {
@@ -3118,7 +3255,7 @@
               "playability_class_before": "PLAYABLE",
               "playability_class_after": "PLAYABLE",
               "classification_on_pass": "PLAYABLE",
-              "duration_ms": 9946,
+              "duration_ms": 9784,
               "error": null,
               "evidence": {
                 "game_id": "sapper-wasm4",
@@ -3150,6 +3287,11 @@
                 "non_blank": true,
                 "loading_cleared": true,
                 "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
                 "input_performed": true,
                 "input_click_text_performed": false,
                 "input_keys": [
@@ -3171,7 +3313,7 @@
                 "console_error_count": 0,
                 "console_error_samples": [],
                 "classification_on_pass": "PLAYABLE",
-                "duration_ms": 5932
+                "duration_ms": 5936
               }
             },
             "mobile": {
@@ -3184,7 +3326,7 @@
                 "height": 844
               },
               "has_touch": true,
-              "collected_at": "2026-12-17T19:04:06.729Z",
+              "collected_at": "2026-12-19T07:55:22.713Z",
               "http_status": 200,
               "final_url": "https://ov7a.github.io/sapper/",
               "surface_selector": "canvas",
@@ -3196,8 +3338,3684 @@
               "text_changed": false,
               "page_errors": [],
               "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
               "error": null,
-              "duration_ms": 3899
+              "duration_ms": 3755
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "javascript-racer",
+      "title": "Javascript Racer",
+      "developer": "Jake Gordon",
+      "original_release_year": null,
+      "genre": [
+        "racing"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D/3D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A pseudo-3D OutRun-style arcade racing game written in JavaScript and Canvas by Jake Gordon and published as a playable browser game and development tutorial.",
+      "source_repositories": [
+        "https://github.com/jakesgordon/javascript-racer"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official author browser build",
+          "source_url": "https://jakesgordon.com/games/racer",
+          "source_repository": "https://github.com/jakesgordon/javascript-racer",
+          "launch_url": "https://jakesgordon.com/games/racer",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom Canvas pseudo-3D racing engine",
+          "license": "MIT repository LICENSE covers code; music tracks are licensed from Lucky Lion Studios ONLY for use in this project; sprite graphics are placeholders borrowed from Genesis OutRun; third-party assets are not MIT and are not redistributed here",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "javascript-racer",
+              "port_index": 0,
+              "title": "javascript-racer::0",
+              "url": "https://jakesgordon.com/games/racer",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 14678,
+              "error": null,
+              "evidence": {
+                "game_id": "javascript-racer",
+                "port_index": 0,
+                "url": "https://jakesgordon.com/games/racer",
+                "final_url": "https://jakesgordon.com/games/racer/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "canvas",
+                  "class_name": "",
+                  "canvas_width": 1024,
+                  "canvas_height": 768,
+                  "text_length": 92,
+                  "child_count": 0,
+                  "width": 640,
+                  "height": 480
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 640,
+                  "height": 480,
+                  "sampled_pixels": 34240,
+                  "unique_colors": 6389,
+                  "dominant_fraction": 0.107,
+                  "non_dominant_fraction": 0.893
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": true,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [
+                  {
+                    "url": "https://jakesgordon.com/games/racer/music/racer.ogg",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  }
+                ],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowUp",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowDown",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [
+                  "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+                ],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "play\\(\\) failed because the user didn't interact with the document first"
+                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 9287
+              }
+            },
+            "mobile": {
+              "game_id": "javascript-racer",
+              "port_index": 0,
+              "url": "https://jakesgordon.com/games/racer",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:55:35.874Z",
+              "http_status": 200,
+              "final_url": "https://jakesgordon.com/games/racer/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": true,
+              "page_errors": [
+                "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+              ],
+              "console_error_count": 0,
+              "failed_requests": [
+                {
+                  "url": "https://jakesgordon.com/games/racer/music/racer.ogg",
+                  "error": "net::ERR_ABORTED"
+                }
+              ],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 5309
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "javascript-tetris",
+      "title": "Javascript Tetris",
+      "developer": "Jake Gordon",
+      "original_release_year": null,
+      "genre": [
+        "puzzle",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A JavaScript and Canvas falling-blocks puzzle game by Jake Gordon, published as a playable browser implementation of classic Tetris.",
+      "source_repositories": [
+        "https://github.com/jakesgordon/javascript-tetris"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official author browser build",
+          "source_url": "https://jakesgordon.com/games/tetris",
+          "source_repository": "https://github.com/jakesgordon/javascript-tetris",
+          "launch_url": "https://jakesgordon.com/games/tetris",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom Canvas game",
+          "license": "MIT (repository LICENSE; Tetris name and original game rights remain with their owners; no original assets copied)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "javascript-tetris",
+              "port_index": 0,
+              "title": "javascript-tetris::0",
+              "url": "https://jakesgordon.com/games/tetris",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11111,
+              "error": null,
+              "evidence": {
+                "game_id": "javascript-tetris",
+                "port_index": 0,
+                "url": "https://jakesgordon.com/games/tetris",
+                "final_url": "https://jakesgordon.com/games/tetris/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "canvas",
+                  "class_name": "",
+                  "canvas_width": 300,
+                  "canvas_height": 600,
+                  "text_length": 92,
+                  "child_count": 0,
+                  "width": 304,
+                  "height": 604
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 305,
+                  "height": 604,
+                  "sampled_pixels": 20604,
+                  "unique_colors": 758,
+                  "dominant_fraction": 0.0195,
+                  "non_dominant_fraction": 0.9805
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "Space",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "play\\(\\) failed because the user didn't interact with the document first"
+                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7201
+              }
+            },
+            "mobile": {
+              "game_id": "javascript-tetris",
+              "port_index": 0,
+              "url": "https://jakesgordon.com/games/tetris",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:55:45.405Z",
+              "http_status": 200,
+              "final_url": "https://jakesgordon.com/games/tetris/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": false,
+              "text_changed": true,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3769
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "javascript-breakout",
+      "title": "Javascript Breakout",
+      "developer": "Jake Gordon",
+      "original_release_year": null,
+      "genre": [
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A JavaScript and Canvas Breakout-style brick-breaker game by Jake Gordon.",
+      "source_repositories": [
+        "https://github.com/jakesgordon/javascript-breakout"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official author browser build",
+          "source_url": "https://jakesgordon.com/games/breakout",
+          "source_repository": "https://github.com/jakesgordon/javascript-breakout",
+          "launch_url": "https://jakesgordon.com/games/breakout",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom Canvas game",
+          "license": "MIT (repository LICENSE; Breakout name and original game rights remain with their owners; no original assets copied)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "javascript-breakout",
+              "port_index": 0,
+              "title": "javascript-breakout::0",
+              "url": "https://jakesgordon.com/games/breakout",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11616,
+              "error": null,
+              "evidence": {
+                "game_id": "javascript-breakout",
+                "port_index": 0,
+                "url": "https://jakesgordon.com/games/breakout",
+                "final_url": "https://jakesgordon.com/games/breakout/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "canvas",
+                  "class_name": "",
+                  "canvas_width": 800,
+                  "canvas_height": 600,
+                  "text_length": 92,
+                  "child_count": 1,
+                  "width": 800,
+                  "height": 600
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 800,
+                  "height": 600,
+                  "sampled_pixels": 30000,
+                  "unique_colors": 742,
+                  "dominant_fraction": 0.0559,
+                  "non_dominant_fraction": 0.9441
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "Space",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "play\\(\\) failed because the user didn't interact with the document first"
+                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7295
+              }
+            },
+            "mobile": {
+              "game_id": "javascript-breakout",
+              "port_index": 0,
+              "url": "https://jakesgordon.com/games/breakout",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:55:48.525Z",
+              "http_status": 200,
+              "final_url": "https://jakesgordon.com/games/breakout/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": false,
+              "screenshot_changed": false,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 4282
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "javascript-pong",
+      "title": "Javascript Pong",
+      "developer": "Jake Gordon",
+      "original_release_year": null,
+      "genre": [
+        "arcade",
+        "sports"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A JavaScript and Canvas Pong-style table tennis arcade game by Jake Gordon.",
+      "source_repositories": [
+        "https://github.com/jakesgordon/javascript-pong"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official author browser build",
+          "source_url": "https://jakesgordon.com/games/pong",
+          "source_repository": "https://github.com/jakesgordon/javascript-pong",
+          "launch_url": "https://jakesgordon.com/games/pong",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom Canvas game",
+          "license": "MIT (repository LICENSE; Pong name and original game rights remain with their owners; no original assets copied)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "javascript-pong",
+              "port_index": 0,
+              "title": "javascript-pong::0",
+              "url": "https://jakesgordon.com/games/pong",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11150,
+              "error": null,
+              "evidence": {
+                "game_id": "javascript-pong",
+                "port_index": 0,
+                "url": "https://jakesgordon.com/games/pong",
+                "final_url": "https://jakesgordon.com/games/pong/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "game",
+                  "class_name": "",
+                  "canvas_width": 640,
+                  "canvas_height": 480,
+                  "text_length": 92,
+                  "child_count": 1,
+                  "width": 800,
+                  "height": 600
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 800,
+                  "height": 600,
+                  "sampled_pixels": 30000,
+                  "unique_colors": 174,
+                  "dominant_fraction": 0.907,
+                  "non_dominant_fraction": 0.093
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "load",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "Space",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "KeyW",
+                  "KeyS",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "play\\(\\) failed because the user didn't interact with the document first"
+                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7380
+              }
+            },
+            "mobile": {
+              "game_id": "javascript-pong",
+              "port_index": 0,
+              "url": "https://jakesgordon.com/games/pong",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:55:56.600Z",
+              "http_status": 200,
+              "final_url": "https://jakesgordon.com/games/pong/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3727
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "javascript-snakes",
+      "title": "Javascript Snakes",
+      "developer": "Jake Gordon",
+      "original_release_year": null,
+      "genre": [
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A JavaScript and Canvas Snake-style arcade game by Jake Gordon.",
+      "source_repositories": [
+        "https://github.com/jakesgordon/javascript-snakes"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official author browser build",
+          "source_url": "https://jakesgordon.com/games/snakes",
+          "source_repository": "https://github.com/jakesgordon/javascript-snakes",
+          "launch_url": "https://jakesgordon.com/games/snakes",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom Canvas game",
+          "license": "MIT (repository LICENSE; in-page asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "javascript-snakes",
+              "port_index": 0,
+              "title": "javascript-snakes::0",
+              "url": "https://jakesgordon.com/games/snakes",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11123,
+              "error": null,
+              "evidence": {
+                "game_id": "javascript-snakes",
+                "port_index": 0,
+                "url": "https://jakesgordon.com/games/snakes",
+                "final_url": "https://jakesgordon.com/games/snakes/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "canvas",
+                  "class_name": "",
+                  "canvas_width": 720,
+                  "canvas_height": 540,
+                  "text_length": 92,
+                  "child_count": 1,
+                  "width": 720,
+                  "height": 540
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 720,
+                  "height": 540,
+                  "sampled_pixels": 24300,
+                  "unique_colors": 695,
+                  "dominant_fraction": 0.8515,
+                  "non_dominant_fraction": 0.1485
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [
+                  {
+                    "url": "https://jakesgordon.com/games/snakes/sounds/game.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/snakes/sounds/menu.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/snakes/sounds/turn.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  }
+                ],
+                "bad_responses": [
+                  {
+                    "url": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-3104041342997940&output=html&h=90&slotname=5317116315&adk=2920783462&adf=1670648628&pi=t.ma~as.5317116315&abgtt=1&w=728&lmt=1797666953&format=728x90&url=https%3A%2F%2Fjakesgordon.com%2Fgames%2Fsnakes%2F&aiof=14&asro=0&aimartd=4&aieuf=1&aicrs=1&uach=WyJMaW51eCIsIiIsIng4NiIsIiIsIjE2MC4wLjgxOTUuMTkiLG51bGwsMCxudWxsLCI2NCIsW1siQ2hyb21pdW0iLCIxNjAuMC44MTk1LjE5Il0sWyJIZWFkbGVzc0Nocm9tZSIsIjE2MC4wLjgxOTUuMTkiXSxbIk5vdClBO0JyYW5kIiwiOTkuMC4wLj",
+                    "status": 400,
+                    "resource_type": "document"
+                  }
+                ],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowUp",
+                  "ArrowDown",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "Space",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [
+                  "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+                ],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "play\\(\\) failed because the user didn't interact with the document first"
+                ],
+                "console_error_count": 1,
+                "console_error_samples": [
+                  "Failed to load resource: the server responded with a status of 400 ()"
+                ],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7092
+              }
+            },
+            "mobile": {
+              "game_id": "javascript-snakes",
+              "port_index": 0,
+              "url": "https://jakesgordon.com/games/snakes",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:55:59.946Z",
+              "http_status": 200,
+              "final_url": "https://jakesgordon.com/games/snakes/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": true,
+              "page_errors": [
+                "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+              ],
+              "console_error_count": 1,
+              "failed_requests": [
+                {
+                  "url": "https://jakesgordon.com/games/snakes/sounds/eat.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/snakes/sounds/menu.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/snakes/sounds/turn.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/snakes/sounds/eat.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/snakes/sounds/game.mp3",
+                  "error": "net::ERR_ABORTED"
+                }
+              ],
+              "bad_responses": [
+                {
+                  "url": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-3104041342997940&output=html&h=390&twa=1&slotname=5317116315&adk=328273555&adf=1670648628&pi=t.ma~as.5317116315&abgtt=1&w=390&lmt=1797666960&rafmt=1&armr=4&format=390x390&url=https%3A%2F%2Fjakesgordon.com%2Fgames%2Fsnakes%2F&fwr=1&rs=1&rh=90&rw=390&rpe=1&resp_fmts=3&sfro=1&uach=WyJMaW51eCIsIiIsIng4NiIsIiIsIjE2MC4wLjgxOTUuMTkiLG51bGwsMCxudWxsLCI2NCIsW1siQ2hyb21pdW0iLCIxNjAuMC44MTk1LjE5Il0sWyJIZWFkbGVzc0Nocm9tZSIsIjE2MC4wLjgxOTUuMTkiXSxb",
+                  "status": 400
+                }
+              ],
+              "error": null,
+              "duration_ms": 3983
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "javascript-gauntlet",
+      "title": "Javascript Gauntlet",
+      "developer": "Jake Gordon",
+      "original_release_year": null,
+      "genre": [
+        "action",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A JavaScript and Canvas dungeon-crawling action game by Jake Gordon.",
+      "source_repositories": [
+        "https://github.com/jakesgordon/javascript-gauntlet"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official author browser build",
+          "source_url": "https://jakesgordon.com/games/gauntlet",
+          "source_repository": "https://github.com/jakesgordon/javascript-gauntlet",
+          "launch_url": "https://jakesgordon.com/games/gauntlet",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom Canvas game",
+          "license": "MIT repository LICENSE covers code; music from Lucky Lion Studios and sound effects from Premium Beat are licensed royalty-free for this project only; assets are not MIT and are not redistributed here",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "javascript-gauntlet",
+              "port_index": 0,
+              "title": "javascript-gauntlet::0",
+              "url": "https://jakesgordon.com/games/gauntlet",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 12258,
+              "error": null,
+              "evidence": {
+                "game_id": "javascript-gauntlet",
+                "port_index": 0,
+                "url": "https://jakesgordon.com/games/gauntlet",
+                "final_url": "https://jakesgordon.com/games/gauntlet/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "canvas",
+                  "class_name": "",
+                  "canvas_width": 576,
+                  "canvas_height": 576,
+                  "text_length": 92,
+                  "child_count": 1,
+                  "width": 576,
+                  "height": 576
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 576,
+                  "height": 577,
+                  "sampled_pixels": 20880,
+                  "unique_colors": 12262,
+                  "dominant_fraction": 0.3026,
+                  "non_dominant_fraction": 0.6974
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/music.bloodyhalo.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/firewarrior.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/music.mountingassault.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/music.fleshandsteel.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/opendoor.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/generatordeath.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/collectgold.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/firewizard.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/victory.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/music.thebeginning.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/collectfood.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/generatordeath.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/collectgold.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/firewarrior.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/music.citrinitas.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/monsterdeath1.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/collectkey.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/opendoor.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/music.phantomdrone.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/monsterdeath2.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/firewizard.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/collectpotion.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/music.lostcorridors.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/monsterdeath3.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/collectgold.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/generatordeath.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/monsterdeath1.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/collectkey.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/gauntlet/sounds/music.warbringer.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  }
+                ],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowUp",
+                  "ArrowDown",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "Space",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [
+                  "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+                ],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "play\\(\\) failed because the user didn't interact with the document first"
+                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 8050
+              }
+            },
+            "mobile": {
+              "game_id": "javascript-gauntlet",
+              "port_index": 0,
+              "url": "https://jakesgordon.com/games/gauntlet",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:56:08.427Z",
+              "http_status": 200,
+              "final_url": "https://jakesgordon.com/games/gauntlet/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": false,
+              "text_changed": true,
+              "page_errors": [
+                "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+              ],
+              "console_error_count": 0,
+              "failed_requests": [
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/music.thebeginning.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/victory.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/music.citrinitas.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/music.fleshandsteel.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/music.mountingassault.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/music.lostcorridors.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/music.warbringer.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/music.phantomdrone.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/music.bloodyhalo.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/firewarrior.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/fireelf.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/monsterdeath2.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/opendoor.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/collectpotion.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/firewizard.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/collectkey.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/collectfood.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/generatordeath.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/fireelf.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/monsterdeath2.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/collectkey.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/gauntlet/sounds/fireelf.mp3",
+                  "error": "net::ERR_ABORTED"
+                }
+              ],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 4156
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "javascript-delta",
+      "title": "Javascript Delta",
+      "developer": "Jake Gordon",
+      "original_release_year": null,
+      "genre": [
+        "shoot-em-up",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A top-down arcade shooter written in JavaScript by Jake Gordon.",
+      "source_repositories": [
+        "https://github.com/jakesgordon/javascript-delta"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official author browser build",
+          "source_url": "https://jakesgordon.com/games/delta",
+          "source_repository": "https://github.com/jakesgordon/javascript-delta",
+          "launch_url": "https://jakesgordon.com/games/delta",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom Canvas game",
+          "license": "MIT repository LICENSE covers code; sound effects are CC-licensed from freesound.org with linked attributions; music is borrowed from Rob Hubbard / High Voltage SID Collection; graphics are ripped from original R-Type arcade games; third-party assets are not MIT and are not redistributed here",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "javascript-delta",
+              "port_index": 0,
+              "title": "javascript-delta::0",
+              "url": "https://jakesgordon.com/games/delta",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11857,
+              "error": null,
+              "evidence": {
+                "game_id": "javascript-delta",
+                "port_index": 0,
+                "url": "https://jakesgordon.com/games/delta",
+                "final_url": "https://jakesgordon.com/games/delta/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "canvas",
+                  "class_name": "",
+                  "canvas_width": 1024,
+                  "canvas_height": 768,
+                  "text_length": 92,
+                  "child_count": 1,
+                  "width": 768,
+                  "height": 576
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 768,
+                  "height": 577,
+                  "sampled_pixels": 27840,
+                  "unique_colors": 68,
+                  "dominant_fraction": 0.9356,
+                  "non_dominant_fraction": 0.0644
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [
+                  {
+                    "url": "https://jakesgordon.com/games/delta/sounds/game.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/delta/sounds/title.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/delta/sounds/shoot.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/delta/sounds/explode.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/delta/sounds/shoot.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  },
+                  {
+                    "url": "https://jakesgordon.com/games/delta/sounds/explode.mp3",
+                    "method": "GET",
+                    "resource_type": "media",
+                    "error": "net::ERR_ABORTED"
+                  }
+                ],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowUp",
+                  "ArrowDown",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "Space",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [
+                  "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+                ],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "play\\(\\) failed because the user didn't interact with the document first"
+                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 8003
+              }
+            },
+            "mobile": {
+              "game_id": "javascript-delta",
+              "port_index": 0,
+              "url": "https://jakesgordon.com/games/delta",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:56:11.985Z",
+              "http_status": 200,
+              "final_url": "https://jakesgordon.com/games/delta/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [
+                "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+              ],
+              "console_error_count": 0,
+              "failed_requests": [
+                {
+                  "url": "https://jakesgordon.com/games/delta/sounds/title.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/delta/sounds/game.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/delta/sounds/shoot.mp3",
+                  "error": "net::ERR_ABORTED"
+                },
+                {
+                  "url": "https://jakesgordon.com/games/delta/sounds/shoot.mp3",
+                  "error": "net::ERR_ABORTED"
+                }
+              ],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3808
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "javascript-tiny-platformer",
+      "title": "Javascript Tiny Platformer",
+      "developer": "Jake Gordon",
+      "original_release_year": null,
+      "genre": [
+        "platformer",
+        "arcade"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A small JavaScript and Canvas platformer by Jake Gordon.",
+      "source_repositories": [
+        "https://github.com/jakesgordon/javascript-tiny-platformer"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official author browser build",
+          "source_url": "https://jakesgordon.com/games/tiny-platformer",
+          "source_repository": "https://github.com/jakesgordon/javascript-tiny-platformer",
+          "launch_url": "https://jakesgordon.com/games/tiny-platformer",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "custom Canvas game",
+          "license": "MIT (repository LICENSE; in-page asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "javascript-tiny-platformer",
+              "port_index": 0,
+              "title": "javascript-tiny-platformer::0",
+              "url": "https://jakesgordon.com/games/tiny-platformer",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11566,
+              "error": null,
+              "evidence": {
+                "game_id": "javascript-tiny-platformer",
+                "port_index": 0,
+                "url": "https://jakesgordon.com/games/tiny-platformer",
+                "final_url": "https://jakesgordon.com/games/tiny-platformer/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "canvas",
+                  "class_name": "",
+                  "canvas_width": 2048,
+                  "canvas_height": 1536,
+                  "text_length": 92,
+                  "child_count": 1,
+                  "width": 768,
+                  "height": 576
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 768,
+                  "height": 577,
+                  "sampled_pixels": 27840,
+                  "unique_colors": 9,
+                  "dominant_fraction": 0.6763,
+                  "non_dominant_fraction": 0.3237
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "Space",
+                  "KeyA",
+                  "KeyD",
+                  "KeyW",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "play\\(\\) failed because the user didn't interact with the document first"
+                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7465
+              }
+            },
+            "mobile": {
+              "game_id": "javascript-tiny-platformer",
+              "port_index": 0,
+              "url": "https://jakesgordon.com/games/tiny-platformer",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:56:20.115Z",
+              "http_status": 200,
+              "final_url": "https://jakesgordon.com/games/tiny-platformer/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 4037
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-panzercorn",
+      "title": "Panzercorn",
+      "developer": "Chris Subagio",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "arcade",
+        "shooter"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D/3D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 action-arcade shooter entry by Chris Subagio, delivered as a 13 KB HTML5 browser game.",
+      "source_repositories": [
+        "https://github.com/js13kGames/panzercorn"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/panzercorn",
+          "source_repository": "https://github.com/js13kGames/panzercorn",
+          "launch_url": "https://play.js13kgames.com/panzercorn/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-panzercorn",
+              "port_index": 0,
+              "title": "js13k-2026-panzercorn::0",
+              "url": "https://play.js13kgames.com/panzercorn/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 87212,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-panzercorn",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/panzercorn/",
+                "final_url": "https://play.js13kgames.com/panzercorn/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "C",
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 17288,
+                  "child_count": 1,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 3987,
+                  "dominant_fraction": 0.0244,
+                  "non_dominant_fraction": 0.9756
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 1,
+                "console_error_samples": [
+                  "Could not create a session because: No runtimes supported the requested configuration"
+                ],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 31970
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-panzercorn",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/panzercorn/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:56:47.815Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/panzercorn/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 1,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 55178
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-prismhoof",
+      "title": "PRISMHOOF",
+      "developer": "BeluBruh123",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "adventure",
+        "platformer"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 action-adventure platformer entry by BeluBruh123.",
+      "source_repositories": [
+        "https://github.com/js13kGames/prismhoof"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/prismhoof",
+          "source_repository": "https://github.com/js13kGames/prismhoof",
+          "launch_url": "https://play.js13kgames.com/prismhoof/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "CC0-1.0 (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-prismhoof",
+              "port_index": 0,
+              "title": "js13k-2026-prismhoof::0",
+              "url": "https://play.js13kgames.com/prismhoof/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 14347,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-prismhoof",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/prismhoof/",
+                "final_url": "https://play.js13kgames.com/prismhoof/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 1000,
+                  "dominant_fraction": 0.1083,
+                  "non_dominant_fraction": 0.8917
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 8478
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-prismhoof",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/prismhoof/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:56:32.719Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/prismhoof/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 5791
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-suupaa-yunikoon",
+      "title": "SUUPAA YUNIKOON",
+      "developer": "Almar Suarez",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "arcade",
+        "platformer"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "description": "A js13kGames 2026 action-arcade platformer entry by Almar Suarez: chomp stars to reach the sky and avoid your own tail.",
+      "source_repositories": [
+        "https://github.com/js13kGames/suupaa-yunikoon",
+        "https://github.com/wololoa/js13k2026"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/suupaa-yunikoon",
+          "source_repository": "https://github.com/js13kGames/suupaa-yunikoon",
+          "launch_url": "https://play.js13kgames.com/suupaa-yunikoon/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "NEEDS_COMPATIBILITY_TEST",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": {
+              "game_id": "js13k-2026-suupaa-yunikoon",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/suupaa-yunikoon/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T00:02:16.071Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/suupaa-yunikoon/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": false,
+              "text_changed": true,
+              "page_errors": [],
+              "console_error_count": 0,
+              "error": null,
+              "duration_ms": 152149
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-unifrost",
+      "title": "Unifrost",
+      "developer": "Benjamin",
+      "original_release_year": 2026,
+      "genre": [
+        "adventure",
+        "platformer"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "3D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legacy_execution_status": "NEEDS_COMPATIBILITY_TEST",
+      "description": "A js13kGames 2026 3D adventure-platformer by Benjamin: gallop, leap and fling yourself across the clouds in search of seven lost Bifrost shards.",
+      "source_repositories": [
+        "https://github.com/js13kGames/unifrost",
+        "https://github.com/Nallebeorn/js13k2026"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/unifrost",
+          "source_repository": "https://github.com/js13kGames/unifrost",
+          "launch_url": "https://play.js13kgames.com/unifrost/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror, license.md; bundles ZzFX by Frank Force under MIT with its copyright notice preserved in zzfx.js; visuals generated in code; attribution documented in the audit)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "NEEDS_COMPATIBILITY_TEST",
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "last_verified": null,
+          "test_report": null,
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": null,
+            "mobile": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-out-of-office",
+      "title": "Out Of Office",
+      "developer": "Raimon Ràfols and Alfred Ferrer",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "shooter",
+        "survival"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 action-shooter survival entry by Raimon Ràfols and Alfred Ferrer.",
+      "source_repositories": [
+        "https://github.com/js13kGames/out-of-office"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/out-of-office",
+          "source_repository": "https://github.com/js13kGames/out-of-office",
+          "launch_url": "https://play.js13kgames.com/out-of-office/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "Apache-2.0 (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-out-of-office",
+              "port_index": 0,
+              "title": "js13k-2026-out-of-office::0",
+              "url": "https://play.js13kgames.com/out-of-office/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 12088,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-out-of-office",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/out-of-office/",
+                "final_url": "https://play.js13kgames.com/out-of-office/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "cv",
+                  "class_name": "",
+                  "canvas_width": 320,
+                  "canvas_height": 180,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 500,
+                  "dominant_fraction": 0.0175,
+                  "non_dominant_fraction": 0.9825
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7916
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-out-of-office",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/out-of-office/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:56:46.514Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/out-of-office/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 4096
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-unicorn-tycoon",
+      "title": "Unicorn Tycoon",
+      "developer": "Naeliah",
+      "original_release_year": 2026,
+      "genre": [
+        "simulation",
+        "strategy"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 management-simulation and strategy game by Naeliah in which the player is a unicorn who builds parks.",
+      "source_repositories": [
+        "https://github.com/js13kGames/unicorn-tycoon",
+        "https://github.com/Naeliah/Unicorn-Tycoon-js13k"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/unicorn-tycoon",
+          "source_repository": "https://github.com/js13kGames/unicorn-tycoon",
+          "launch_url": "https://play.js13kgames.com/unicorn-tycoon/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-unicorn-tycoon",
+              "port_index": 0,
+              "title": "js13k-2026-unicorn-tycoon::0",
+              "url": "https://play.js13kgames.com/unicorn-tycoon/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 15944,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-unicorn-tycoon",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/unicorn-tycoon/",
+                "final_url": "https://play.js13kgames.com/unicorn-tycoon/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "c",
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 691,
+                  "dominant_fraction": 0.351,
+                  "non_dominant_fraction": 0.649
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 9865
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-unicorn-tycoon",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/unicorn-tycoon/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:57:00.595Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/unicorn-tycoon/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": true,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 5965
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-unicorn-rescue",
+      "title": "Unicorn Rescue",
+      "developer": "LazyLuigi",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "arcade",
+        "shooter"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 action-arcade shoot-'em-up by LazyLuigi about freeing unicorns from steam-powered goblins.",
+      "source_repositories": [
+        "https://github.com/js13kGames/unicorn-rescue",
+        "https://github.com/LazyLuigi/unicorn-rescue-js13k"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/unicorn-rescue",
+          "source_repository": "https://github.com/js13kGames/unicorn-rescue",
+          "launch_url": "https://play.js13kgames.com/unicorn-rescue/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-unicorn-rescue",
+              "port_index": 0,
+              "title": "js13k-2026-unicorn-rescue::0",
+              "url": "https://play.js13kgames.com/unicorn-rescue/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 12036,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-unicorn-rescue",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/unicorn-rescue/",
+                "final_url": "https://play.js13kgames.com/unicorn-rescue/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "c",
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 476,
+                  "dominant_fraction": 0.5794,
+                  "non_dominant_fraction": 0.4206
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 8034
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-unicorn-rescue",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/unicorn-rescue/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:57:14.691Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/unicorn-rescue/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3897
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-jetout",
+      "title": "Jetout",
+      "developer": "Brégeau",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "arcade",
+        "survival"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 action-arcade survival flight game by Brégeau: fly a unicorn across 13 stages before the rainbow fuel runs dry.",
+      "source_repositories": [
+        "https://github.com/js13kGames/jetout",
+        "https://github.com/GregPeck/jetout"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/jetout",
+          "source_repository": "https://github.com/js13kGames/jetout",
+          "launch_url": "https://play.js13kgames.com/jetout/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-jetout",
+              "port_index": 0,
+              "title": "js13k-2026-jetout::0",
+              "url": "https://play.js13kgames.com/jetout/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 13660,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-jetout",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/jetout/",
+                "final_url": "https://play.js13kgames.com/jetout/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "c",
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 2953,
+                  "dominant_fraction": 0.0656,
+                  "non_dominant_fraction": 0.9344
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 9847
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-jetout",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/jetout/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:57:28.524Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/jetout/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3751
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-hornbound",
+      "title": "Hornbound",
+      "developer": "Karthikeyan Jayakumar",
+      "original_release_year": 2026,
+      "genre": [
+        "adventure",
+        "roguelike",
+        "strategy"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 adventure-roguelike strategy entry by Karthikeyan Jayakumar.",
+      "source_repositories": [
+        "https://github.com/js13kGames/hornbound",
+        "https://github.com/goldenratio/hornbound"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/hornbound",
+          "source_repository": "https://github.com/js13kGames/hornbound",
+          "launch_url": "https://play.js13kgames.com/hornbound/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "Zlib (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-hornbound",
+              "port_index": 0,
+              "title": "js13k-2026-hornbound::0",
+              "url": "https://play.js13kgames.com/hornbound/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11486,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-hornbound",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/hornbound/",
+                "final_url": "https://play.js13kgames.com/hornbound/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 506,
+                  "canvas_height": 900,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 404,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 404,
+                  "height": 720,
+                  "sampled_pixels": 32400,
+                  "unique_colors": 81,
+                  "dominant_fraction": 0.7528,
+                  "non_dominant_fraction": 0.2472
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7757
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-hornbound",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/hornbound/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:57:40.114Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/hornbound/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": true,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3642
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-runicorn-zombie-apocalypse",
+      "title": "Runicorn Zombie Apocalypse",
+      "developer": "Christian D'Albano",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "arcade",
+        "roguelike"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 action-arcade roguelike entry by Christian D'Albano.",
+      "source_repositories": [
+        "https://github.com/js13kGames/runicorn-zombie-apocalypse"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/runicorn-zombie-apocalypse",
+          "source_repository": "https://github.com/js13kGames/runicorn-zombie-apocalypse",
+          "launch_url": "https://play.js13kgames.com/runicorn-zombie-apocalypse/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-runicorn-zombie-apocalypse",
+              "port_index": 0,
+              "title": "js13k-2026-runicorn-zombie-apocalypse::0",
+              "url": "https://play.js13kgames.com/runicorn-zombie-apocalypse/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 14442,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-runicorn-zombie-apocalypse",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/runicorn-zombie-apocalypse/",
+                "final_url": "https://play.js13kgames.com/runicorn-zombie-apocalypse/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "b",
+                  "class_name": "",
+                  "canvas_width": 640,
+                  "canvas_height": 400,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1152,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1152,
+                  "height": 720,
+                  "sampled_pixels": 23040,
+                  "unique_colors": 216,
+                  "dominant_fraction": 0.2726,
+                  "non_dominant_fraction": 0.7274
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": true,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 9282
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-runicorn-zombie-apocalypse",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/runicorn-zombie-apocalypse/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:57:52.375Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/runicorn-zombie-apocalypse/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 5080
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-rainbow-fight",
+      "title": "Rainbow Fight",
+      "developer": "LazyLuigi",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "arcade",
+        "fighting"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 action-arcade beat-'em-up by LazyLuigi in which a unicorn punches wolves and fires a rainbow beam from its horn.",
+      "source_repositories": [
+        "https://github.com/js13kGames/rainbow-fight",
+        "https://github.com/LazyLuigi/rainbows-fight-js13k"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/rainbow-fight",
+          "source_repository": "https://github.com/js13kGames/rainbow-fight",
+          "launch_url": "https://play.js13kgames.com/rainbow-fight/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-rainbow-fight",
+              "port_index": 0,
+              "title": "js13k-2026-rainbow-fight::0",
+              "url": "https://play.js13kgames.com/rainbow-fight/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11020,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-rainbow-fight",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/rainbow-fight/",
+                "final_url": "https://play.js13kgames.com/rainbow-fight/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "c",
+                  "class_name": "",
+                  "canvas_width": 320,
+                  "canvas_height": 180,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1279,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 911,
+                  "dominant_fraction": 0.1521,
+                  "non_dominant_fraction": 0.8479
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7599
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-rainbow-fight",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/rainbow-fight/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:57:51.420Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/rainbow-fight/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3374
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-unicorn-mining-co",
+      "title": "Unicorn Mining Co",
+      "developer": "burntcustard",
+      "original_release_year": 2026,
+      "genre": [
+        "simulation",
+        "sandbox"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 management-simulation and sandbox entry by burntcustard.",
+      "source_repositories": [
+        "https://github.com/js13kGames/unicorn-mining-co",
+        "https://github.com/burntcustard/unicorn-mining-co"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/unicorn-mining-co",
+          "source_repository": "https://github.com/js13kGames/unicorn-mining-co",
+          "launch_url": "https://play.js13kgames.com/unicorn-mining-co/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-unicorn-mining-co",
+              "port_index": 0,
+              "title": "js13k-2026-unicorn-mining-co::0",
+              "url": "https://play.js13kgames.com/unicorn-mining-co/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 16272,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-unicorn-mining-co",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/unicorn-mining-co/",
+                "final_url": "https://play.js13kgames.com/unicorn-mining-co/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "z",
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 5221,
+                  "dominant_fraction": 0.021,
+                  "non_dominant_fraction": 0.979
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 10137
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-unicorn-mining-co",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/unicorn-mining-co/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:58:04.980Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/unicorn-mining-co/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 6088
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-dr1ll3r",
+      "title": "DR1LL3R",
+      "developer": "Lee Reilly",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "arcade",
+        "survival"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 action-arcade survival entry by Lee Reilly: drill glowing cores horn-first, dodge spikes and chain hits for a double rainbow.",
+      "source_repositories": [
+        "https://github.com/js13kGames/dr1ll3r",
+        "https://github.com/leereilly/DR1LL3R"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/dr1ll3r",
+          "source_repository": "https://github.com/js13kGames/dr1ll3r",
+          "launch_url": "https://play.js13kgames.com/dr1ll3r/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-dr1ll3r",
+              "port_index": 0,
+              "title": "js13k-2026-dr1ll3r::0",
+              "url": "https://play.js13kgames.com/dr1ll3r/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11677,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-dr1ll3r",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/dr1ll3r/",
+                "final_url": "https://play.js13kgames.com/dr1ll3r/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "c",
+                  "class_name": "",
+                  "canvas_width": 1280,
+                  "canvas_height": 720,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 1280,
+                  "height": 720,
+                  "sampled_pixels": 25680,
+                  "unique_colors": 1054,
+                  "dominant_fraction": 0.017,
+                  "non_dominant_fraction": 0.983
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7729
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-dr1ll3r",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/dr1ll3r/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:58:05.245Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/dr1ll3r/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3884
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-railbow",
+      "title": "RAILBOW",
+      "developer": "m-nakasato",
+      "original_release_year": 2026,
+      "genre": [
+        "casual",
+        "puzzle"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 casual slide-puzzle entry by m-nakasato: click a rainbow tile, slide it and connect RAIL-BOW.",
+      "source_repositories": [
+        "https://github.com/js13kGames/railbow",
+        "https://github.com/m-nakasato/railbow"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/railbow",
+          "source_repository": "https://github.com/js13kGames/railbow",
+          "launch_url": "https://play.js13kgames.com/railbow/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "MIT (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-railbow",
+              "port_index": 0,
+              "title": "js13k-2026-railbow::0",
+              "url": "https://play.js13kgames.com/railbow/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 10656,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-railbow",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/railbow/",
+                "final_url": "https://play.js13kgames.com/railbow/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": null,
+                  "class_name": "",
+                  "canvas_width": 768,
+                  "canvas_height": 672,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 768,
+                  "height": 672
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 768,
+                  "height": 672,
+                  "sampled_pixels": 20790,
+                  "unique_colors": 15,
+                  "dominant_fraction": 0.3365,
+                  "non_dominant_fraction": 0.6635
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [
+                  "Failed to execute 'setValueAtTime' on 'AudioParam': Time must be a finite non-negative number: -0.1"
+                ],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [
+                  "play\\(\\) failed because the user didn't interact with the document first",
+                  "setValueAtTime.*finite non-negative"
+                ],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 6905
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-railbow",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/railbow/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:58:16.117Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/railbow/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [
+                "Failed to execute 'setValueAtTime' on 'AudioParam': Time must be a finite non-negative number: -0.1"
+              ],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3690
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "js13k-2026-rainbowball-2",
+      "title": "Rainbowball 2",
+      "developer": "Raimon Ràfols",
+      "original_release_year": 2026,
+      "genre": [
+        "action",
+        "fighting",
+        "sports"
+      ],
+      "original_platform": "browser-html5",
+      "graphics_type": "2D",
+      "legal_status": "PARTIAL_OPEN_LICENSE",
+      "playability_class": "PLAYABLE",
+      "legacy_execution_status": "PLAYABLE",
+      "description": "A js13kGames 2026 action-fighting sports entry by Raimon Ràfols, described on its entry page as a Speedball 2-inspired future sport played by unicorns.",
+      "source_repositories": [
+        "https://github.com/js13kGames/rainbowball-2",
+        "https://github.com/rrafols/rainbowball_js13k"
+      ],
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Official js13kGames browser build",
+          "source_url": "https://js13kgames.com/games/rainbowball-2",
+          "source_repository": "https://github.com/js13kGames/rainbowball-2",
+          "launch_url": "https://play.js13kgames.com/rainbowball-2/",
+          "launch_method": "external",
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "Canvas"
+          ],
+          "engine": "js13kGames browser entry",
+          "license": "Apache-2.0 (js13kGames source mirror; asset credits not independently audited)",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "verification_status": "PLAYABLE",
+          "playability_class": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "test_report": "validation/reports/playwright-results.json",
+          "asset_requirements": [],
+          "evidence": {
+            "playwright": {
+              "game_id": "js13k-2026-rainbowball-2",
+              "port_index": 0,
+              "title": "js13k-2026-rainbowball-2::0",
+              "url": "https://play.js13kgames.com/rainbowball-2/",
+              "test_status": "passed",
+              "verification_status_before": "PLAYABLE",
+              "verification_status_after": "PLAYABLE",
+              "playability_class_before": "PLAYABLE",
+              "playability_class_after": "PLAYABLE",
+              "classification_on_pass": "PLAYABLE",
+              "duration_ms": 11039,
+              "error": null,
+              "evidence": {
+                "game_id": "js13k-2026-rainbowball-2",
+                "port_index": 0,
+                "url": "https://play.js13kgames.com/rainbowball-2/",
+                "final_url": "https://play.js13kgames.com/rainbowball-2/",
+                "http_status": 200,
+                "surface_selector": "canvas",
+                "surface_info": {
+                  "tag_name": "CANVAS",
+                  "id": "cv",
+                  "class_name": "",
+                  "canvas_width": 200,
+                  "canvas_height": 300,
+                  "text_length": 0,
+                  "child_count": 0,
+                  "width": 400,
+                  "height": 600
+                },
+                "surface_mode": "canvas",
+                "pixel_stats": {
+                  "width": 400,
+                  "height": 600,
+                  "sampled_pixels": 26800,
+                  "unique_colors": 323,
+                  "dominant_fraction": 0.7794,
+                  "non_dominant_fraction": 0.2206
+                },
+                "non_blank": true,
+                "loading_cleared": true,
+                "loading_overlay_allowed": false,
+                "wait_until": "domcontentloaded",
+                "blank_reload_performed": false,
+                "blank_reload_recovered": false,
+                "failed_requests": [],
+                "bad_responses": [],
+                "input_performed": true,
+                "input_click_text_performed": false,
+                "input_keys": [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Space",
+                  "Enter",
+                  "KeyW",
+                  "KeyA",
+                  "KeyS",
+                  "KeyD",
+                  "1",
+                  "KeyZ",
+                  "KeyX"
+                ],
+                "screenshot_changed": true,
+                "text_changed": false,
+                "dom_effect": null,
+                "dom_effect_passed": null,
+                "effect_observed": true,
+                "page_errors": [],
+                "fatal_page_errors": [],
+                "allowed_page_error_patterns": [],
+                "console_error_count": 0,
+                "console_error_samples": [],
+                "classification_on_pass": "PLAYABLE",
+                "duration_ms": 7567
+              }
+            },
+            "mobile": {
+              "game_id": "js13k-2026-rainbowball-2",
+              "port_index": 0,
+              "url": "https://play.js13kgames.com/rainbowball-2/",
+              "mode": "mobile_emulation",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "has_touch": true,
+              "collected_at": "2026-12-19T07:58:18.694Z",
+              "http_status": 200,
+              "final_url": "https://play.js13kgames.com/rainbowball-2/",
+              "surface_selector": "canvas",
+              "surface_mode": "canvas",
+              "non_blank": true,
+              "input_performed": true,
+              "input_effect_observed": true,
+              "screenshot_changed": true,
+              "text_changed": false,
+              "page_errors": [],
+              "console_error_count": 0,
+              "failed_requests": [],
+              "bad_responses": [],
+              "error": null,
+              "duration_ms": 3423
             }
           }
         }

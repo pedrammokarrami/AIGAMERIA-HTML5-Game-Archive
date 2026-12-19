@@ -471,6 +471,828 @@
       "notes": [
         "Sapper WASM-4 game. The probe focuses the Canvas with a real click and sends real arrow/X/Z input; it requires a screenshot change."
       ]
+    },
+    {
+      "game_id": "javascript-racer",
+      "port_index": 0,
+      "url": "https://jakesgordon.com/games/racer",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": true,
+      "allowed_page_errors": [
+        "play\\(\\) failed because the user didn't interact with the document first"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowDown",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "The live page says to use the arrow keys to drive the car and keeps a 'Loading...' text node inside the #racer container after the game runs, so the probe allows that overlay text; it still requires a non-blank changing Canvas and an observed input effect after real clicks and held arrow keys."
+      ]
+    },
+    {
+      "game_id": "javascript-tetris",
+      "port_index": 0,
+      "url": "https://jakesgordon.com/games/tetris",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "allowed_page_errors": [
+        "play\\(\\) failed because the user didn't interact with the document first"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "The live page says 'Press Space to Play'; the probe clicks the playfield canvas, presses Space to start and then arrow keys, requiring a changing Canvas."
+      ]
+    },
+    {
+      "game_id": "javascript-breakout",
+      "port_index": 0,
+      "url": "https://jakesgordon.com/games/breakout",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "allowed_page_errors": [
+        "play\\(\\) failed because the user didn't interact with the document first"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "javascript-pong",
+      "port_index": 0,
+      "url": "https://jakesgordon.com/games/pong",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "wait_until": "load",
+      "reload_on_blank": true,
+      "allowed_page_errors": [
+        "play\\(\\) failed because the user didn't interact with the document first"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "ArrowUp",
+          "ArrowDown",
+          "KeyW",
+          "KeyS",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Pong waits for its three images (press1.png, press2.png, winner.png) to load before it starts its render loop. The probe waits for the load event and, if the Canvas is still blank, reloads once; it still requires a non-blank Canvas, no fatal page error and an observed real input effect."
+      ]
+    },
+    {
+      "game_id": "javascript-snakes",
+      "port_index": 0,
+      "url": "https://jakesgordon.com/games/snakes",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "allowed_page_errors": [
+        "play\\(\\) failed because the user didn't interact with the document first"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight",
+          "Space",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "javascript-gauntlet",
+      "port_index": 0,
+      "url": "https://jakesgordon.com/games/gauntlet",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "allowed_page_errors": [
+        "play\\(\\) failed because the user didn't interact with the document first"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight",
+          "Space",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "javascript-delta",
+      "port_index": 0,
+      "url": "https://jakesgordon.com/games/delta",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "allowed_page_errors": [
+        "play\\(\\) failed because the user didn't interact with the document first"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight",
+          "Space",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "javascript-tiny-platformer",
+      "port_index": 0,
+      "url": "https://jakesgordon.com/games/tiny-platformer",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "allowed_page_errors": [
+        "play\\(\\) failed because the user didn't interact with the document first"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "Space",
+          "KeyA",
+          "KeyD",
+          "KeyW",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-panzercorn",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/panzercorn/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-prismhoof",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/prismhoof/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-out-of-office",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/out-of-office/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-unicorn-tycoon",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/unicorn-tycoon/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "pre_surface_click_texts": [
+        "Tap to start"
+      ],
+      "pre_surface_click_wait_ms": 1500,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-unicorn-rescue",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/unicorn-rescue/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-jetout",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/jetout/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-hornbound",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/hornbound/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-runicorn-zombie-apocalypse",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/runicorn-zombie-apocalypse/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "pre_surface_click_texts": [
+        "PRESS START"
+      ],
+      "pre_surface_click_wait_ms": 1500,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-rainbow-fight",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/rainbow-fight/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-unicorn-mining-co",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/unicorn-mining-co/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-dr1ll3r",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/dr1ll3r/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-railbow",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/railbow/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "allowed_page_errors": [
+        "play\\(\\) failed because the user didn't interact with the document first",
+        "setValueAtTime.*finite non-negative"
+      ],
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
+    },
+    {
+      "game_id": "js13k-2026-rainbowball-2",
+      "port_index": 0,
+      "url": "https://play.js13kgames.com/rainbowball-2/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 90,
+        "height": 80
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space",
+          "Enter",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD",
+          "1",
+          "KeyZ",
+          "KeyX"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 1200,
+        "post_input_wait_ms": 2000
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+      ]
     }
   ]
 }
