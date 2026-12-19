@@ -37,8 +37,8 @@ const SHARED_GENERIC_LAUNCH_URLS = new Set([
   'https://emulatorjs.org/',
   'https://tabstationtoo.github.io/tabstationtoo',
   'https://www.openra.net/',
-  'http://xproger.info/projects/openlara/',
-  'https://xproger.info/projects/openlara/',
+  'http://xproger.info/projects/openlara',
+  'https://xproger.info/projects/openlara',
   'https://unrealcollection.games/'
 ]);
 
