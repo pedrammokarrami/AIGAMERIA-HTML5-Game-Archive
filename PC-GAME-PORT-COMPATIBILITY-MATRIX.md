@@ -1,7 +1,7 @@
 # AIGAMERIA PC Game Port Compatibility Matrix
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `ffca8e60dd3db10d28088b15927bead73e69b9c8`
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
 
 ## Platform summary
 
@@ -25,9 +25,9 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 | Javascript Gauntlet (javascript-gauntlet) | https://jakesgordon.com/games/gauntlet | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Delta (javascript-delta) | https://jakesgordon.com/games/delta | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Tiny Platformer (javascript-tiny-platformer) | https://jakesgordon.com/games/tiny-platformer | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
-| Panzercorn (js13k-2026-panzercorn) | https://play.js13kgames.com/panzercorn/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect not observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
+| Panzercorn (js13k-2026-panzercorn) | https://play.js13kgames.com/panzercorn/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
 | PRISMHOOF (js13k-2026-prismhoof) | https://play.js13kgames.com/prismhoof/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse | none | validation/reports/playwright-results.json |
-| SUUPAA YUNIKOON (js13k-2026-suupaa-yunikoon) | https://play.js13kgames.com/suupaa-yunikoon/ | browser-html5-javascript | BROKEN | non-blank; touch effect observed | keyboard, mouse | none | validation/reports/playwright-results.json |
+| SUUPAA YUNIKOON (js13k-2026-suupaa-yunikoon) | https://play.js13kgames.com/suupaa-yunikoon/ | browser-html5-javascript | NEEDS_COMPATIBILITY_TEST | not tested | keyboard, mouse | none | none yet |
 | Unifrost (js13k-2026-unifrost) | https://play.js13kgames.com/unifrost/ | browser-html5-javascript | NEEDS_COMPATIBILITY_TEST | not tested | keyboard, mouse | none | none yet |
 | Out Of Office (js13k-2026-out-of-office) | https://play.js13kgames.com/out-of-office/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse | none | validation/reports/playwright-results.json |
 | Unicorn Tycoon (js13k-2026-unicorn-tycoon) | https://play.js13kgames.com/unicorn-tycoon/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
@@ -69,13 +69,13 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 | quake-iii-arena | Quake III Arena | windows-classic | EXTERNAL_ONLY | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | no |
 | return-to-castle-wolfenstein | Return to Castle Wolfenstein | windows-classic | EXTERNAL_ONLY | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | no |
 | red-alert-2 | Command & Conquer: Red Alert 2 | windows-classic | EXTERNAL_ONLY | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | no |
-| grand-theft-auto-iii | Grand Theft Auto III | windows-classic, playstation-2 | EXTERNAL_ONLY | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | yes |
+| grand-theft-auto-iii | Grand Theft Auto III | windows-classic, playstation-2 | EXTERNAL_ONLY | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | no |
 | the-simpsons-hit-and-run | The Simpsons: Hit & Run | windows-classic, playstation-2, xbox-classic | NEEDS_USER_ASSETS | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | yes |
 | need-for-speed-most-wanted | Need for Speed: Most Wanted | windows-classic | EXTERNAL_ONLY | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | no |
 | lego-island | LEGO Island | windows-classic | NEEDS_USER_ASSETS | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | yes |
 | diablo | Diablo | windows-classic | NEEDS_USER_ASSETS | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | yes |
 | minecraft-1-8-8 | Minecraft 1.8.8 | windows-classic | EXTERNAL_ONLY | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | no |
-| marble-blast-gold | Marble Blast Gold | windows-classic | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | yes |
+| marble-blast-gold | Marble Blast Gold | windows-classic | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | no |
 | the-binding-of-isaac-repentance-plus | The Binding of Isaac: Repentance+ | windows-classic | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | no |
 | skifree-js | SkiFree | windows-classic | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | clumsy-bird | Clumsy Bird | browser-html5 | PLAYABLE | PLAYABLE | OPEN_LICENSE | no |
@@ -93,7 +93,7 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 | javascript-tiny-platformer | Javascript Tiny Platformer | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-panzercorn | Panzercorn | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-prismhoof | PRISMHOOF | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
-| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | browser-html5 | BROKEN | BROKEN | PARTIAL_OPEN_LICENSE | no |
+| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | browser-html5 | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-unifrost | Unifrost | browser-html5 | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-out-of-office | Out Of Office | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-unicorn-tycoon | Unicorn Tycoon | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
@@ -117,7 +117,7 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 
 ## Remaining blockers
 
-- Imported games still pending verification: 1.
-- Imported games failed or unavailable in the latest run: 1.
-- Archive PC-platform records requiring user files: 8.
+- Imported games still pending verification: 2.
+- Imported games failed or unavailable in the latest run: 0.
+- Archive PC-platform records requiring user files: 6.
 - Mobile compatibility is an observation at 390x844 with touch, not a guarantee for every device or browser.

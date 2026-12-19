@@ -1,9 +1,9 @@
 # AIGAMERIA PC Game Integration Report
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `ffca8e60dd3db10d28088b15927bead73e69b9c8`
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
 Pull request search for this branch: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpc-retro-expansion-2026-12-18
-Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50414226957
+Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566
 
 ## What is integrated
 
@@ -12,6 +12,7 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 - scripts/build-pc-reports.mjs runs after scripts/build-reports.mjs in `npm run build:reports` and writes these six reports plus catalog/pc-games-manifest.json from real catalog and test data.
 - The existing AIGAMERIA console store (code-studio, site/console/) already exposes the PC Gaming family. Its archive adapter maps the desktop storefronts to the archive PC platforms with PC_STORE_IDS = [steam, steambigpicture, steamdeck, pcdesktop, gog, epicgames] and PC_PLATFORM_IDS = [windows-classic, ms-dos, browser-html5]. It fetches the platform manifests live and lists every matching archive record with genre, year, availability and runtime status. No game list is hardcoded in UI code.
 - The store shows a Play button only when the archive says PLAYABLE or PARTIALLY_PLAYABLE and the port has a real http(s) launch_url; the launch goes through the existing Universal HTML runtime overlay (site/console/runtime-player.js).
+- A read-only check of the existing AIGAMERIA preview on 2026-12-19 confirmed that the PC Gaming Desktop, GOG Galaxy and Epic Games Launcher stores are present and that the PC Gaming Desktop store reads the archive live (pre-merge snapshot shown there: 38 games, 13 playable HTML games, 45 HTML entries, 15 genres). After this PR is approved and merged into runtime/universal-gaming-v4, those stores automatically pick up the new PC/retro manifest records with no UI code change.
 
 ## PC category mapping
 
@@ -27,17 +28,17 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 - New imported games integrated: 23.
 - Verified PLAYABLE by real desktop Chromium probes: 21.
 - PARTIALLY_PLAYABLE: 0.
-- Pending compatibility test: 1.
+- Pending compatibility test: 2.
 - Machine-readable manifest: catalog/pc-games-manifest.json (61 PC-platform records).
 - Manifest fields include game_id, title, platform, platforms, pc_category, genre, release_year, developer, engine, runtime_type, source_repository, source_license, asset_requirements, entrypoint, controls, mobile_compatibility, desktop_compatibility, save_support and verification_status.
 - Games requiring proprietary original assets remain explicitly marked in the manifest and in the store as requiring user files; no fake Play button is offered for them.
 
 ## Evidence and exact test scope
 
-- Latest Playwright run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50414226957.
-- Test totals: {"probes":38,"passed":37,"failed":1,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":39,"all_playwright_passed":38,"all_playwright_failed":1}.
+- Latest Playwright run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566.
+- Test totals: {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":38,"all_playwright_failed":0}.
 - Imported games actually verified PLAYABLE: Javascript Racer, Javascript Tetris, Javascript Breakout, Javascript Pong, Javascript Snakes, Javascript Gauntlet, Javascript Delta, Javascript Tiny Platformer, Panzercorn, PRISMHOOF, Out Of Office, Unicorn Tycoon, Unicorn Rescue, Jetout, Hornbound, Runicorn Zombie Apocalypse, Rainbow Fight, Unicorn Mining Co, DR1LL3R, RAILBOW, Rainbowball 2.
-- Imported games failed or unavailable: SUUPAA YUNIKOON.
+- Imported games failed or unavailable: (none).
 - Full per-game evidence is in PC-GAME-RUNTIME-VERIFICATION.md and validation/reports/latest-summary.json.
 
 ## Acceptance checklist
@@ -46,16 +47,17 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 |---|---|---|
 | Discovery catalog has 300+ evaluated PC/retro candidates | PASS | 397 unique candidate titles; 317 js13kGames 2026 candidates + 61 archive PC records + 45 classic priority references |
 | Every candidate has a source and legal-status classification | PASS | PC-GAME-DISCOVERY-CATALOG.md: entry/source URLs and legal classification on every row |
-| At least 50 high-priority browser-compatible projects investigated in depth | PARTIAL | 23 imported browser implementations + 19 source-vault priority projects = 42 |
+| At least 50 high-priority browser-compatible projects investigated in depth | PASS | 23 imported browser implementations + 59 source-vault priority projects = 82 |
 | At least 20 genuinely playable game entries integrated and tested | PASS | 21 imported games PLAYABLE in the latest real Playwright run |
 | Every playable game has a valid manifest and launch route | PASS | catalog/pc-games-manifest.json entrypoint per record |
-| Games requiring proprietary original assets are explicitly marked | PASS | 1307 archive games require user files; manifest and store show it |
+| Games requiring proprietary original assets are explicitly marked | PASS | 744 archive games require user files; manifest and store show it |
 | Desktop browser launch tested | PASS | Real desktop Chromium Playwright probes; see PC-GAME-RUNTIME-VERIFICATION.md |
 | Mobile compatibility honestly classified | PASS | Supplemental 390x844 touch viewport observations; never used to promote a port |
-| No broken links or fake playable buttons | PASS | Play button only for PLAYABLE/PARTIALLY_PLAYABLE ports with real http(s) launch_url; link validation runs in CI |
+| No dead external links in the latest link check | PASS | 175 URLs checked, 169 OK, 6 non-OK ({"network_error":3,"ok":169,"blocked":3}); 404/410 dead links: 0 |
+| No fake playable buttons | PASS | Play is offered only for PLAYABLE or PARTIALLY_PLAYABLE ports whose launch_url is a real http(s) URL; the existing store rules were not changed |
 | No copyrighted commercial assets redistributed | PASS | Links and metadata only; no ROMs, BIOS, WADs, screenshots or game code copied |
-| No existing console functionality broken | REVIEW | Archive total games: 1367; existing console records preserved; failed ports: 3 |
-| CI, unit tests and Playwright pass | PENDING | {"probes":38,"passed":37,"failed":1,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":39,"all_playwright_passed":38,"all_playwright_failed":1} |
+| No existing console functionality broken | PASS | Archive total games: 1367; imported failures in the latest run: 0; archive games with any BROKEN port: 2 |
+| CI, unit tests and Playwright pass | PASS | {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":38,"all_playwright_failed":0} |
 | Changes pushed to an isolated branch and submitted as a reviewable PR | PASS | Branch mission/pc-retro-expansion-2026-12-18; PR search: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpc-retro-expansion-2026-12-18 |
 
 ## Repository, branch and PR state

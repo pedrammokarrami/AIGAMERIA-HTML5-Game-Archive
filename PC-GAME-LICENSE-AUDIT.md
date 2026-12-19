@@ -1,7 +1,7 @@
 # AIGAMERIA PC Game License Audit
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `ffca8e60dd3db10d28088b15927bead73e69b9c8`
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
 
 This is an engineering license audit, not legal advice. Repository licenses were read from GitHub metadata and/or repository license files; in-page asset credits were not independently audited. No copyrighted commercial game assets are redistributed by this archive.
 
@@ -46,6 +46,23 @@ License verification notes:
 | Repository | Project | Imported | License | License status |
 |---|---|---|---|---|
 | caiiiycuk/js-dos | js-dos | yes | UNVERIFIED | UNVERIFIED |
+| nasomers/flycast-wasm | flycast-wasm | yes | GPL-2.0 | DETECTED |
+| Mpcsj/ps1-web-emulator | ps1-web-emulator | no | MIT | UNVERIFIED |
+| alvaro-zamorano/ps2web | ps2web | no | UNVERIFIED | UNVERIFIED |
+| brayanspagnol/ps2-web | ps2-web | no | BSD-2-Clause | UNVERIFIED |
+| snuri00/psp-web-recomp | psp-web-recomp | no | MIT | UNVERIFIED |
+| ultimatejeeves/WebstationX | WebstationX | no | MIT | UNVERIFIED |
+| rtmtree/rpcs3-wasm | rpcs3-wasm | no | GPL-2.0 | UNVERIFIED |
+| dougchansan/wasm-dolphin | wasm-dolphin | no | GPL-2.0 | UNVERIFIED |
+| L1games/Cube-Wasm | Cube-Wasm | no | GPL-3.0 | UNVERIFIED |
+| timmysmathwork/playstation-web-emulator | PlayStation Web Emulator launcher | yes | MIT | DETECTED |
+| ptitSeb/box64 | box64 | no | MIT | UNVERIFIED |
+| ptitSeb/box86 | box86 | no | MIT | UNVERIFIED |
+| wine-mirror/wine | Wine | no | UNVERIFIED | UNVERIFIED |
+| ValveSoftware/Proton | Proton | no | UNVERIFIED | UNVERIFIED |
+| doitsujin/dxvk | DXVK | no | Zlib | UNVERIFIED |
+| HansKristian-Work/vkd3d-proton | VKD3D-Proton | no | LGPL-2.1 | UNVERIFIED |
+| FEX-Emu/FEX | FEX | no | MIT | UNVERIFIED |
 | OpenMW/openmw | OpenMW | no | GPL-3.0 | UNVERIFIED |
 | XProger/OpenLara | OpenLara | no | BSD-2-Clause | UNVERIFIED |
 | OpenXcom/OpenXcom | OpenXcom | no | GPL-3.0 | UNVERIFIED |
@@ -55,6 +72,7 @@ License verification notes:
 | rwengine/openrw | OpenRW | no | GPL-3.0 | UNVERIFIED |
 | GTAmodding/re3 | re3 | no | UNVERIFIED | UNVERIFIED |
 | GTAmodding/reVC | reVC | no | UNVERIFIED | UNVERIFIED |
+| screeny05/openrw.js | openrw.js | no | GPL-3.0 | UNVERIFIED |
 | HarbourMasters/Shipwright | Ship of Harkinian (Shipwright) | no | UNVERIFIED | UNVERIFIED |
 | sm64pc/sm64ex | sm64ex | no | UNVERIFIED | UNVERIFIED |
 | zeldaret/oot | Ocarina of Time decompilation | no | UNVERIFIED | UNVERIFIED |
@@ -64,6 +82,28 @@ License verification notes:
 | OpenRA/OpenRA | OpenRA | no | GPL-3.0 | UNVERIFIED |
 | DaggerfallWorkshop/DaggerfallUnity | Daggerfall Unity | no | UNVERIFIED | UNVERIFIED |
 | CorsixTH/CorsixTH | CorsixTH | no | UNVERIFIED | UNVERIFIED |
+| dk8827/ra-port | ra-port (Red Alert native port) | no | UNVERIFIED | UNVERIFIED |
+| shirai91/nx2android | nx2android | no | UNVERIFIED | UNVERIFIED |
+| Brandon04Gonzalez/p5r-android | p5r-android | no | MIT | UNVERIFIED |
+| khorne-hub/gu-native | gu-native | no | UNVERIFIED | UNVERIFIED |
+| PojavLauncherTeam/PojavLauncher | PojavLauncher | no | LGPL-3.0 | UNVERIFIED |
+| ZalithLauncher/ZalithLauncher | ZalithLauncher | no | GPL-3.0 | UNVERIFIED |
+| FCL-Team/FoldCraftLauncher | FoldCraftLauncher | no | GPL-3.0 | UNVERIFIED |
+| mcpelauncher/mcpelauncher-manifest | mcpelauncher-manifest | no | UNVERIFIED | UNVERIFIED |
+| uberspot/2048-android | 2048-android | no | MIT | UNVERIFIED |
+| colyseus/colyseus | Colyseus | no | MIT | UNVERIFIED |
+| geckosio/geckos.io | geckos.io | no | UNVERIFIED | UNVERIFIED |
+| socketio/socket.io | Socket.IO | no | MIT | UNVERIFIED |
+| lance-gg/lance | Lance | no | Apache-2.0 | UNVERIFIED |
+| godotengine/godot | Godot Engine | no | MIT | UNVERIFIED |
+| raysan5/raylib | raylib | no | Zlib | UNVERIFIED |
+| libgdx/libgdx | libGDX | no | Apache-2.0 | UNVERIFIED |
+| love2d/love | LÖVE | no | UNVERIFIED | UNVERIFIED |
+| pygame/pygame | pygame | no | UNVERIFIED | UNVERIFIED |
+| MonoGame/MonoGame | MonoGame | no | UNVERIFIED | UNVERIFIED |
+| fheroes2/fheroes2 | fheroes2 | no | UNVERIFIED | UNVERIFIED |
+| corsix/corsix-th | CorsixTH | no | UNVERIFIED | UNVERIFIED |
+| geckos.io/geckos.io | geckos.io | no | UNVERIFIED | UNVERIFIED |
 
 ## License classification totals
 

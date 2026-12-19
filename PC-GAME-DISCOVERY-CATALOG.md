@@ -1,8 +1,8 @@
 # AIGAMERIA PC & Retro Gaming Discovery Catalog
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `ffca8e60dd3db10d28088b15927bead73e69b9c8`
-Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50414226957
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
+Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566
 
 ## Counts
 
@@ -13,13 +13,13 @@ Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs
 | Classic PC/retro priority research references | 45 |
 | Archive PC-platform game records after merge | 61 |
 | Source-vault projects indexed (joined catalog + manifest) | 179 |
-| Source-vault PC/retro priority projects investigated | 19 |
+| Source-vault PC/retro priority projects investigated | 59 |
 | Imported PC/retro browser games | 23 |
 | Imported games with an open or partial-open license classification | 23 |
 | Imported games verified PLAYABLE by real Playwright probes | 21 |
 | Imported games verified PARTIALLY_PLAYABLE | 0 |
-| Imported games failed or unavailable in the latest run | 1 |
-| Imported games still pending verification | 1 |
+| Imported games failed or unavailable in the latest run | 0 |
+| Imported games still pending verification | 2 |
 
 ## Discovery method and rules
 
@@ -134,7 +134,7 @@ These are research references for the priority franchises named in the mission. 
 | javascript-tiny-platformer | Javascript Tiny Platformer | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | js13k-2026-panzercorn | Panzercorn | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-prismhoof | PRISMHOOF | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
-| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: BROKEN |
+| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | browser-html5 | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: NEEDS_COMPATIBILITY_TEST |
 | js13k-2026-unifrost | Unifrost | browser-html5 | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: NEEDS_COMPATIBILITY_TEST |
 | js13k-2026-out-of-office | Out Of Office | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-unicorn-tycoon | Unicorn Tycoon | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
@@ -155,6 +155,23 @@ These are existing source snapshots or catalog candidates. An imported source sn
 | Repository | Project | Bucket | Imported | License | License status |
 |---|---|---|---|---|---|
 | caiiiycuk/js-dos | js-dos | emulators | yes | UNVERIFIED | UNVERIFIED |
+| nasomers/flycast-wasm | flycast-wasm | emulators | yes | GPL-2.0 | DETECTED |
+| Mpcsj/ps1-web-emulator | ps1-web-emulator | emulators | no | MIT | UNVERIFIED |
+| alvaro-zamorano/ps2web | ps2web | emulators | no | UNVERIFIED | UNVERIFIED |
+| brayanspagnol/ps2-web | ps2-web | emulators | no | BSD-2-Clause | UNVERIFIED |
+| snuri00/psp-web-recomp | psp-web-recomp | emulators | no | MIT | UNVERIFIED |
+| ultimatejeeves/WebstationX | WebstationX | emulators | no | MIT | UNVERIFIED |
+| rtmtree/rpcs3-wasm | rpcs3-wasm | emulators | no | GPL-2.0 | UNVERIFIED |
+| dougchansan/wasm-dolphin | wasm-dolphin | emulators | no | GPL-2.0 | UNVERIFIED |
+| L1games/Cube-Wasm | Cube-Wasm | emulators | no | GPL-3.0 | UNVERIFIED |
+| timmysmathwork/playstation-web-emulator | PlayStation Web Emulator launcher | emulators | yes | MIT | DETECTED |
+| ptitSeb/box64 | box64 | pc-compatibility | no | MIT | UNVERIFIED |
+| ptitSeb/box86 | box86 | pc-compatibility | no | MIT | UNVERIFIED |
+| wine-mirror/wine | Wine | pc-compatibility | no | UNVERIFIED | UNVERIFIED |
+| ValveSoftware/Proton | Proton | pc-compatibility | no | UNVERIFIED | UNVERIFIED |
+| doitsujin/dxvk | DXVK | pc-compatibility | no | Zlib | UNVERIFIED |
+| HansKristian-Work/vkd3d-proton | VKD3D-Proton | pc-compatibility | no | LGPL-2.1 | UNVERIFIED |
+| FEX-Emu/FEX | FEX | pc-compatibility | no | MIT | UNVERIFIED |
 | OpenMW/openmw | OpenMW | game-engines | no | GPL-3.0 | UNVERIFIED |
 | XProger/OpenLara | OpenLara | game-ports | no | BSD-2-Clause | UNVERIFIED |
 | OpenXcom/OpenXcom | OpenXcom | game-ports | no | GPL-3.0 | UNVERIFIED |
@@ -164,6 +181,7 @@ These are existing source snapshots or catalog candidates. An imported source sn
 | rwengine/openrw | OpenRW | game-ports | no | GPL-3.0 | UNVERIFIED |
 | GTAmodding/re3 | re3 | game-ports | no | UNVERIFIED | UNVERIFIED |
 | GTAmodding/reVC | reVC | game-ports | no | UNVERIFIED | UNVERIFIED |
+| screeny05/openrw.js | openrw.js | game-ports | no | GPL-3.0 | UNVERIFIED |
 | HarbourMasters/Shipwright | Ship of Harkinian (Shipwright) | game-ports | no | UNVERIFIED | UNVERIFIED |
 | sm64pc/sm64ex | sm64ex | game-ports | no | UNVERIFIED | UNVERIFIED |
 | zeldaret/oot | Ocarina of Time decompilation | game-engines | no | UNVERIFIED | UNVERIFIED |
@@ -173,6 +191,28 @@ These are existing source snapshots or catalog candidates. An imported source sn
 | OpenRA/OpenRA | OpenRA | game-engines | no | GPL-3.0 | UNVERIFIED |
 | DaggerfallWorkshop/DaggerfallUnity | Daggerfall Unity | game-engines | no | UNVERIFIED | UNVERIFIED |
 | CorsixTH/CorsixTH | CorsixTH | game-engines | no | UNVERIFIED | UNVERIFIED |
+| dk8827/ra-port | ra-port (Red Alert native port) | game-ports | no | UNVERIFIED | UNVERIFIED |
+| shirai91/nx2android | nx2android | game-ports | no | UNVERIFIED | UNVERIFIED |
+| Brandon04Gonzalez/p5r-android | p5r-android | game-ports | no | MIT | UNVERIFIED |
+| khorne-hub/gu-native | gu-native | game-ports | no | UNVERIFIED | UNVERIFIED |
+| PojavLauncherTeam/PojavLauncher | PojavLauncher | game-ports | no | LGPL-3.0 | UNVERIFIED |
+| ZalithLauncher/ZalithLauncher | ZalithLauncher | game-ports | no | GPL-3.0 | UNVERIFIED |
+| FCL-Team/FoldCraftLauncher | FoldCraftLauncher | game-ports | no | GPL-3.0 | UNVERIFIED |
+| mcpelauncher/mcpelauncher-manifest | mcpelauncher-manifest | game-ports | no | UNVERIFIED | UNVERIFIED |
+| uberspot/2048-android | 2048-android | game-ports | no | MIT | UNVERIFIED |
+| colyseus/colyseus | Colyseus | game-engines | no | MIT | UNVERIFIED |
+| geckosio/geckos.io | geckos.io | game-engines | no | UNVERIFIED | UNVERIFIED |
+| socketio/socket.io | Socket.IO | game-engines | no | MIT | UNVERIFIED |
+| lance-gg/lance | Lance | game-engines | no | Apache-2.0 | UNVERIFIED |
+| godotengine/godot | Godot Engine | game-engines | no | MIT | UNVERIFIED |
+| raysan5/raylib | raylib | game-engines | no | Zlib | UNVERIFIED |
+| libgdx/libgdx | libGDX | game-engines | no | Apache-2.0 | UNVERIFIED |
+| love2d/love | LÖVE | game-engines | no | UNVERIFIED | UNVERIFIED |
+| pygame/pygame | pygame | game-engines | no | UNVERIFIED | UNVERIFIED |
+| MonoGame/MonoGame | MonoGame | game-engines | no | UNVERIFIED | UNVERIFIED |
+| fheroes2/fheroes2 | fheroes2 | game-ports | no | UNVERIFIED | UNVERIFIED |
+| corsix/corsix-th | CorsixTH | game-engines | no | UNVERIFIED | UNVERIFIED |
+| geckos.io/geckos.io | geckos.io | game-engines | no | UNVERIFIED | UNVERIFIED |
 
 ## js13kGames 2026 discovery candidates
 

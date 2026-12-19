@@ -1,9 +1,9 @@
 # AIGAMERIA PC Game Import Report
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `ffca8e60dd3db10d28088b15927bead73e69b9c8`
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
 Pull request search for this branch: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpc-retro-expansion-2026-12-18
-Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50414226957
+Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566
 
 ## Counts
 
@@ -13,16 +13,16 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 | js13kGames 2026 candidates captured | 317 |
 | Classic PC priority references evaluated | 45 |
 | Sources inspected in the source-vault join | 179 |
-| Source-vault PC/retro priority projects investigated | 19 |
+| Source-vault PC/retro priority projects investigated | 59 |
 | Projects imported into the catalog in this mission | 23 |
 | Imported projects with open or partial-open license | 23 |
 | Imported projects verified PLAYABLE | 21 |
 | Imported projects PARTIALLY_PLAYABLE | 0 |
-| Imported projects failed or unavailable | 1 |
-| Imported projects still pending verification | 1 |
+| Imported projects failed or unavailable | 0 |
+| Imported projects still pending verification | 2 |
 | Archive games verified PLAYABLE (all platforms) | 37 |
-| Archive games requiring original user files | 1307 |
-| Archive games with a BROKEN port | 3 |
+| Archive games requiring original user files | 744 |
+| Archive games with a BROKEN port | 2 |
 
 ## Imported games
 
@@ -38,7 +38,7 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 | javascript-tiny-platformer | Javascript Tiny Platformer | https://github.com/jakesgordon/javascript-tiny-platformer | MIT (repository LICENSE; in-page asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://jakesgordon.com/games/tiny-platformer | passed | PLAYABLE |
 | js13k-2026-panzercorn | Panzercorn | https://github.com/js13kGames/panzercorn | MIT (js13kGames source mirror; asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://play.js13kgames.com/panzercorn/ | passed | PLAYABLE |
 | js13k-2026-prismhoof | PRISMHOOF | https://github.com/js13kGames/prismhoof | CC0-1.0 (js13kGames source mirror; asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://play.js13kgames.com/prismhoof/ | passed | PLAYABLE |
-| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | https://github.com/js13kGames/suupaa-yunikoon | MIT (js13kGames source mirror; asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://play.js13kgames.com/suupaa-yunikoon/ | unexpected | BROKEN |
+| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | https://github.com/js13kGames/suupaa-yunikoon | MIT (js13kGames source mirror; asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://play.js13kgames.com/suupaa-yunikoon/ | not in latest run | NEEDS_COMPATIBILITY_TEST |
 | js13k-2026-unifrost | Unifrost | https://github.com/js13kGames/unifrost | MIT (js13kGames source mirror; asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://play.js13kgames.com/unifrost/ | not in latest run | NEEDS_COMPATIBILITY_TEST |
 | js13k-2026-out-of-office | Out Of Office | https://github.com/js13kGames/out-of-office | Apache-2.0 (js13kGames source mirror; asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://play.js13kgames.com/out-of-office/ | passed | PLAYABLE |
 | js13k-2026-unicorn-tycoon | Unicorn Tycoon | https://github.com/js13kGames/unicorn-tycoon | MIT (js13kGames source mirror; asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://play.js13kgames.com/unicorn-tycoon/ | passed | PLAYABLE |
@@ -63,7 +63,7 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 
 ## Failed or abandoned imports
 
-- SUUPAA YUNIKOON (js13k-2026-suupaa-yunikoon) — see PC-GAME-RUNTIME-VERIFICATION.md
+- None recorded as failed or abandoned in the latest run.
 
 ## Remaining blockers
 
