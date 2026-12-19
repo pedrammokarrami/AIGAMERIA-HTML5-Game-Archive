@@ -8,12 +8,12 @@ This repository is designed to be consumed by AIGAMERIA's Game Library without c
 
 ## What is in the archive
 
-- **48 game entities** in the initial catalog. A game with several console releases has multiple `platform_releases`; a game with several browser implementations has multiple `web_ports`, so a port is not counted as a second game.
-- **52 web-port entries** across browser-native titles, source ports and browser-embedded retro games.
+- **152 game entities**: 48 in the original catalog plus 104 AAA and high-graphics discovery titles. A game with several console releases has multiple `platform_releases`; a game with several browser implementations has multiple `web_ports`, so a port is not counted as a second game.
+- **166 web-port entries** across browser-native titles, source ports and browser-embedded retro games.
 - **15 reviewed research sources**, of which 8 had a clear license for the source's own code/list at review time.
-- **6 Playwright probes** in the current probe set, covering real browser launches. Their results are what may change a web port to `PLAYABLE` or `PARTIALLY_PLAYABLE`.
-- Latest committed run (2026-12-17): **6 of 6 probes passed**. Web ports: **6 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **21 EXTERNAL_ONLY**, **13 NEEDS_ASSETS**, **3 BROKEN**, **8 UNVERIFIED**, **1 UNAVAILABLE**. Three platform lines have a verified browser-playable game: **NES**, **Atari 2600** and **Browser HTML5**.
-- Latest external-link check: **91 URLs checked, 85 OK, 6 non-OK** (3 blocked by the remote site, 3 network errors); no 404/410 dead link was detected in that run.
+- **6 Playwright probes** in the current probe set, plus **2 AAA discovery verification targets** (Quake Qwasm and Quake II Qwasm2). Their results are what may change a web port to `PLAYABLE`/`PARTIALLY_PLAYABLE` or a discovery entry to `PLAYABLE_VERIFIED`.
+- Latest committed run (2026-12-19): **6 of 6 probes passed** and **2 of 2 AAA verification targets passed**. Web ports: **8 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **45 EXTERNAL_ONLY**, **71 NEEDS_ASSETS**, **3 BROKEN**, **38 UNVERIFIED**, **1 UNAVAILABLE**. Five platform lines have a verified browser-playable game: **NES**, **Atari 2600**, **Browser HTML5**, **MS-DOS** and **Windows Classic**.
+- Latest recorded external-link check: **136 URLs checked, 125 OK, 11 non-OK** (4 blocked by the remote site, 4 network errors, 3 dead links); see `validation/broken-links.json`.
 - No ROMs, BIOS files, game assets, screenshots of copyrighted games or copied third-party code are stored in this repository.
 
 The exact current status counts are generated, not hand-written, and are available in:

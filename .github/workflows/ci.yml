@@ -45,13 +45,13 @@ jobs:
       - name: Run real Playwright game probes
         run: npm test
 
-      - name: Summarize verification and update catalog statuses
-        if: always()
-        run: npm run apply:verification
-
       - name: Summarize AAA discovery verification
         if: always()
         run: npm run aaa:verify
+
+      - name: Summarize verification and update catalog statuses
+        if: always()
+        run: npm run apply:verification
 
       - name: Rebuild static catalog API after verification
         if: always()

@@ -240,7 +240,7 @@ const report = {
   by_effective_status: byEffectiveStatus,
   results,
   notes: [
-    'A manifest entry becomes PLAYABLE_VERIFIED only when validation/reports/aaa-evidence/<id>.json passes: handed evidence has passed=true, canvas_visible=true, non_blank=true, screenshot_changed=true, input_performed=true and no page_errors.',
+    'A manifest entry becomes PLAYABLE_VERIFIED only when validation/reports/aaa-evidence/<id>.json passes: the evidence has passed=true, canvas_visible=true, non_blank=true, screenshot_changed=true, input_performed=true and no page_errors.',
     'Legacy web port verification_status is updated only from the real AAA Playwright test result; failed evidence marks the catalog port BROKEN in this workspace, while the discovery manifest keeps its declared status.',
     'The discovery manifest is the declared research status; catalog/games.json and this verification overlay record the effective evidence-based status.',
     'Cloud-only, BYOG-required, engine-available and research entries without a real Playwright run stay at their declared effective status.'
