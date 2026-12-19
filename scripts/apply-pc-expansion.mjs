@@ -185,6 +185,27 @@ function buildProbe(spec, game) {
   };
 }
 
+function syncExpansionMetadata(game, spec) {
+  const port = (game.web_ports || [])[0] || null;
+  if (port && spec.license) {
+    port.license = spec.license;
+    port.notes = unique([...(port.notes || []), ...commonNotes, ...(spec.notes || [])]);
+  }
+  if (spec.legal_status) game.legal_status = spec.legal_status;
+  game.notes = unique([...(game.notes || []), ...commonNotes, ...(spec.notes || [])]);
+  game.source_repositories = unique([
+    ...(game.source_repositories || []),
+    spec.source_repository,
+    ...(spec.source_repositories || []),
+  ].filter(Boolean));
+  game.license_information = {
+    ...(game.license_information || {}),
+    game: spec.legal_status || game.legal_status,
+    web_ports: [spec.license || port?.license || (game.license_information?.web_ports || [])[0] || 'UNVERIFIED'],
+    metadata_source: 'pc expansion license audit 2026-12-19; repository code license verified; asset exceptions documented in PC-GAME-LICENSE-AUDIT.md',
+  };
+}
+
 for (const spec of expansion.games || []) {
   let game = gamesById.get(spec.id);
   if (!game) {
@@ -193,6 +214,7 @@ for (const spec of expansion.games || []) {
     gamesById.set(game.id, game);
     addedGames.push({ id: game.id, title: game.title, launch_url: spec.launch_url });
   } else {
+    syncExpansionMetadata(game, spec);
     existingGames.push({ id: game.id, title: game.title });
   }
 }

@@ -151,6 +151,7 @@ jobs:
             PC-GAME-RUNTIME-VERIFICATION.md
             PC-GAME-IMPORT-REPORT.md
             PC-GAME-INTEGRATION-REPORT.md
+            PR-7-FINAL-ACCEPTANCE-REPORT.md
           if-no-files-found: ignore
           retention-days: 30
 
@@ -159,7 +160,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/games.json catalog/pc-games-manifest.json validation api PC-GAME-DISCOVERY-CATALOG.md PC-GAME-PORT-COMPATIBILITY-MATRIX.md PC-GAME-LICENSE-AUDIT.md PC-GAME-RUNTIME-VERIFICATION.md PC-GAME-IMPORT-REPORT.md PC-GAME-INTEGRATION-REPORT.md
+          git add catalog/games.json catalog/pc-games-manifest.json validation api PC-GAME-DISCOVERY-CATALOG.md PC-GAME-PORT-COMPATIBILITY-MATRIX.md PC-GAME-LICENSE-AUDIT.md PC-GAME-RUNTIME-VERIFICATION.md PC-GAME-IMPORT-REPORT.md PC-GAME-INTEGRATION-REPORT.md PR-7-FINAL-ACCEPTANCE-REPORT.md
           if git diff --cached --quiet; then
             echo "No verification changes to commit."
           else
@@ -172,7 +173,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add validation/reports validation/playability-expansion.json validation/pc-expansion-merge.json validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json validation/source-verification.json validation/expansion-summary.json PC-GAME-DISCOVERY-CATALOG.md PC-GAME-PORT-COMPATIBILITY-MATRIX.md PC-GAME-LICENSE-AUDIT.md PC-GAME-RUNTIME-VERIFICATION.md PC-GAME-IMPORT-REPORT.md PC-GAME-INTEGRATION-REPORT.md catalog/pc-games-manifest.json
+          git add validation/reports validation/playability-expansion.json validation/pc-expansion-merge.json validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json validation/source-verification.json validation/expansion-summary.json PC-GAME-DISCOVERY-CATALOG.md PC-GAME-PORT-COMPATIBILITY-MATRIX.md PC-GAME-LICENSE-AUDIT.md PC-GAME-RUNTIME-VERIFICATION.md PC-GAME-IMPORT-REPORT.md PC-GAME-INTEGRATION-REPORT.md PR-7-FINAL-ACCEPTANCE-REPORT.md catalog/pc-games-manifest.json
           if git diff --cached --quiet; then
             echo "No diagnostic report changes to commit."
           else
