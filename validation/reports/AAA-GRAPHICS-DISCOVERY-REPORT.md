@@ -1,14 +1,14 @@
 # AAA & High-Graphics Gaming Discovery Report
 
-- Generated at: 2026-12-19 (2026-12-19T16:15:07.189Z)
+- Generated at: 2026-12-19 (2026-12-19T16:25:32.575Z)
 - Source manifest: `catalog/aaa-discovery.json`
 - Game catalog: `catalog/games.json`
 - Machine-readable API: `api/v1/aaa-games.json`
 - Verification overlay: `validation/aaa-verification.json`
 - Real Playwright evidence: `validation/reports/aaa-evidence/<id>.json`
 - Playwright results: `validation/reports/playwright-results.json`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50508935955
-- Commit SHA: `9d4796b026f3a8aa2431f66ad0de22480ba14339`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50510071064
+- Commit SHA: `aeae0df599681220cf5d0bba4f91b82fae45ee59`
 
 ## Summary
 
