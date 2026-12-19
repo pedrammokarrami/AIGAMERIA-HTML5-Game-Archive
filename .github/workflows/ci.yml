@@ -27,6 +27,24 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Sync runtime review base for the PC expansion
+        if: github.event_name == 'push' && startsWith(github.ref_name, 'mission/pc-retro-expansion-')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin runtime/universal-gaming-v4
+          if ! git merge-base --is-ancestor origin/runtime/universal-gaming-v4 HEAD; then
+            if git merge --no-edit -X theirs origin/runtime/universal-gaming-v4; then
+              echo "Merged runtime/universal-gaming-v4; conflicting generated validation files use the review base until this run regenerates them."
+            else
+              echo "Merge needed manual resolution; keeping review-base versions for generated validation files."
+              git checkout --theirs -- validation/catalog-validation.json validation/duplicate-report.json validation/reports/playwright-results.json validation/reports/mobile-evidence || true
+              git add -A
+              git commit --no-edit || true
+            fi
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
