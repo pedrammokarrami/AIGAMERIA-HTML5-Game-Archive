@@ -1,17 +1,17 @@
 # AIGAMERIA PC & Retro Gaming Discovery Catalog
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
-Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566
+Branch: `feature/legendary-games-archive-2026-12-19` · Commit: `a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3`
+Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50472826427
 
 ## Counts
 
 | Measure | Count |
 |---|---|
-| Unique candidate game titles evaluated | 397 |
+| Unique candidate game titles evaluated | 514 |
 | js13kGames 2026 discovery candidates (full public list snapshot) | 317 |
 | Classic PC/retro priority research references | 45 |
-| Archive PC-platform game records after merge | 61 |
+| Archive PC-platform game records after merge | 194 |
 | Source-vault projects indexed (joined catalog + manifest) | 179 |
 | Source-vault PC/retro priority projects investigated | 59 |
 | Imported PC/retro browser games | 23 |
@@ -147,6 +147,139 @@ These are research references for the priority franchises named in the mission. 
 | js13k-2026-dr1ll3r | DR1LL3R | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-railbow | RAILBOW | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-rainbowball-2 | Rainbowball 2 | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
+| grand-theft-auto-2 | Grand Theft Auto 2 | windows-classic, playstation, dreamcast, game-boy-color | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| grand-theft-auto-vice-city | Grand Theft Auto: Vice City | playstation-2, windows-classic, xbox-classic | RESEARCH_ONLY | UNVERIFIED | 1 | re3 / reVC WASM route: RESEARCH_ONLY |
+| grand-theft-auto-san-andreas | Grand Theft Auto: San Andreas | playstation-2, windows-classic, xbox-classic | RESEARCH_ONLY | UNVERIFIED | 1 | re3-style browser build route: RESEARCH_ONLY |
+| grand-theft-auto-iv | Grand Theft Auto IV | playstation-3, windows-classic, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | browser port / native streaming route: RESEARCH_ONLY |
+| grand-theft-auto-v | Grand Theft Auto V | playstation-3, xbox-360, playstation-4, xbox-one, windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | browser streaming / native required route: RESEARCH_ONLY |
+| nfs-1 | Road & Track Presents: The Need for Speed | ms-dos, playstation, sega-saturn | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| nfs-2 | Need for Speed II | windows-classic, playstation | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| nfs-hot-pursuit | Need for Speed III: Hot Pursuit | windows-classic, playstation | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / DOSBox-WASM route: NEEDS_USER_ASSETS |
+| nfs-porsche-unleashed | Need for Speed: Porsche Unleashed | windows-classic, playstation, game-boy-advance | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| nfs-underground | Need for Speed: Underground | playstation-2, windows-classic, gamecube, xbox-classic, game-boy-advance | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| nfs-underground-2 | Need for Speed: Underground 2 | playstation-2, windows-classic, gamecube, xbox-classic, game-boy-advance, nintendo-ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| nfs-carbon | Need for Speed: Carbon | windows-classic, playstation-2, gamecube, xbox-classic, xbox-360, wii, playstation-3, game-boy-advance, nintendo-ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| nfs-prostreet | Need for Speed: ProStreet | windows-classic, playstation-2, playstation-3, xbox-360, wii, nintendo-ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| nfs-undercover | Need for Speed: Undercover | windows-classic, playstation-2, playstation-3, xbox-360, wii, psp, nintendo-ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| nfs-hot-pursuit-2010 | Need for Speed: Hot Pursuit | windows-classic, playstation-3, xbox-360, wii | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| nfs-most-wanted-2012 | Need for Speed: Most Wanted (2012) | windows-classic, playstation-3, xbox-360 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-98 | FIFA 98: Road to World Cup | playstation, windows-classic, nintendo-64, snes, mega-drive | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-99 | FIFA 99 | playstation, windows-classic, nintendo-64 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-2000 | FIFA 2000 | playstation, windows-classic, nintendo-64 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-2003 | FIFA Soccer 2003 | playstation-2, windows-classic, gamecube, xbox-classic, game-boy-advance | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-2004 | FIFA Soccer 2004 | playstation-2, windows-classic, gamecube, xbox-classic, game-boy-advance | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-06 | FIFA 06 | playstation-2, windows-classic, gamecube, xbox-classic, xbox-360, psp, nintendo-ds, game-boy-advance | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-08 | FIFA 08 | playstation-2, windows-classic, playstation-3, xbox-360, wii, psp, nintendo-ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-09 | FIFA 09 | playstation-2, windows-classic, playstation-3, xbox-360, wii, psp, nintendo-ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-10 | FIFA 10 | playstation-2, windows-classic, playstation-3, xbox-360, wii, psp, nintendo-ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-11 | FIFA 11 | playstation-2, windows-classic, playstation-3, xbox-360, wii, psp, nintendo-ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-12 | FIFA 12 | playstation-3, windows-classic, playstation-2, xbox-360, wii, psp, nintendo-3ds, playstation-vita | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-14 | FIFA 14 | playstation-3, windows-classic, playstation-2, xbox-360, playstation-4, xbox-one, psp, nintendo-3ds, playstation-vita | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-15 | FIFA 15 | playstation-4, windows-classic, playstation-3, xbox-360, xbox-one, wii, psp, nintendo-3ds, playstation-vita | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-16 | FIFA 16 | playstation-4, windows-classic, playstation-3, xbox-360, xbox-one, wii, nintendo-3ds, playstation-vita | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-17 | FIFA 17 | playstation-4, windows-classic, playstation-3, xbox-360, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-18 | FIFA 18 | playstation-4, windows-classic, playstation-3, xbox-360, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-19 | FIFA 19 | playstation-4, windows-classic, playstation-3, xbox-360, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-20 | FIFA 20 | playstation-4, windows-classic, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-21 | FIFA 21 | playstation-4, windows-classic, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-22 | FIFA 22 | playstation-4, windows-classic, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| fifa-23 | FIFA 23 | playstation-4, windows-classic, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| ea-sports-fc-24 | EA SPORTS FC 24 | playstation-4, windows-classic, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| ea-sports-fc-25 | EA SPORTS FC 25 | playstation-4, windows-classic, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| ea-sports-fc-26 | EA SPORTS FC 26 | playstation-4, windows-classic, xbox-one, nintendo-switch | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| pes-3 | Pro Evolution Soccer 3 | playstation-2, windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| pes-4 | Pro Evolution Soccer 4 | playstation-2, windows-classic, xbox-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| pes-5 | Pro Evolution Soccer 5 | playstation-2, windows-classic, xbox-classic, psp | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| pes-6 | Pro Evolution Soccer 6 | playstation-2, windows-classic, xbox-360, psp, nintendo-ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| pes-2013 | Pro Evolution Soccer 2013 | playstation-3, windows-classic, playstation-2, xbox-360, psp, nintendo-3ds | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| pes-2017 | Pro Evolution Soccer 2017 | playstation-4, windows-classic, playstation-3, xbox-360, xbox-one | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| counter-strike-1-5 | Counter-Strike 1.5 | windows-classic | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | Xash3D-FWGS WASM route: NEEDS_USER_ASSETS |
+| counter-strike-condition-zero | Counter-Strike: Condition Zero | windows-classic | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | Xash3D-FWGS WASM route: NEEDS_USER_ASSETS |
+| counter-strike-source | Counter-Strike: Source | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | Source engine WASM route: RESEARCH_ONLY |
+| counter-strike-global-offensive | Counter-Strike: Global Offensive | windows-classic, playstation-3, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | Source engine WASM route: RESEARCH_ONLY |
+| counter-strike-2 | Counter-Strike 2 | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | Source 2 WASM route: RESEARCH_ONLY |
+| half-life-2 | Half-Life 2 | windows-classic, xbox-classic, playstation-3, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | Source engine WASM route: RESEARCH_ONLY |
+| team-fortress-classic | Team Fortress Classic | windows-classic | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | Xash3D-FWGS WASM route: NEEDS_USER_ASSETS |
+| unreal-tournament | Unreal Tournament | windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / Unreal WASM port route: NEEDS_USER_ASSETS |
+| doom-ii | Doom II | ms-dos | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | wasm-doom / js-dos route: NEEDS_USER_ASSETS |
+| doom-3 | Doom 3 | windows-classic, xbox-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | dhewm3 WASM candidate route: NEEDS_USER_ASSETS |
+| call-of-duty | Call of Duty | windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / native route: NEEDS_USER_ASSETS |
+| call-of-duty-2 | Call of Duty 2 | windows-classic, xbox-360 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / native route: NEEDS_USER_ASSETS |
+| call-of-duty-4-modern-warfare | Call of Duty 4: Modern Warfare | windows-classic, playstation-3, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | browser streaming / native route: RESEARCH_ONLY |
+| battlefield-1942 | Battlefield 1942 | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | browser streaming / native route: RESEARCH_ONLY |
+| battlefield-2 | Battlefield 2 | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | browser streaming / native route: RESEARCH_ONLY |
+| command-conquer | Command & Conquer | ms-dos, windows-classic, playstation, sega-saturn | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | OpenRA / js-dos route: NEEDS_USER_ASSETS |
+| command-conquer-yuris-revenge | Command & Conquer: Yuri's Revenge | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | Chrono Divide browser recreation route: RESEARCH_ONLY |
+| command-conquer-tiberian-sun | Command & Conquer: Tiberian Sun | windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / native route: NEEDS_USER_ASSETS |
+| command-conquer-generals | Command & Conquer: Generals | windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / native route: NEEDS_USER_ASSETS |
+| command-conquer-generals-zero-hour | Command & Conquer: Generals – Zero Hour | windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / native route: NEEDS_USER_ASSETS |
+| command-conquer-3-tiberium-wars | Command & Conquer 3: Tiberium Wars | windows-classic, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| command-conquer-red-alert-3 | Command & Conquer: Red Alert 3 | windows-classic, xbox-360, playstation-3 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| age-of-empires | Age of Empires | windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| age-of-empires-ii | Age of Empires II: The Age of Kings | windows-classic, playstation-2 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| age-of-empires-iii | Age of Empires III | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| warcraft-orcs-and-humans | Warcraft: Orcs & Humans | ms-dos | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos route: NEEDS_USER_ASSETS |
+| warcraft-iii-reign-of-chaos | Warcraft III: Reign of Chaos | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | browser streaming / native route: RESEARCH_ONLY |
+| starcraft | StarCraft | windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| starcraft-ii | StarCraft II: Wings of Liberty | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| stronghold | Stronghold | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| stronghold-crusader | Stronghold Crusader | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| empire-earth | Empire Earth | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| rise-of-nations | Rise of Nations | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| civilization | Sid Meier's Civilization | ms-dos, windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos route: NEEDS_USER_ASSETS |
+| civilization-ii | Sid Meier's Civilization II | windows-classic, playstation | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| civilization-iv | Sid Meier's Civilization IV | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| civilization-v | Sid Meier's Civilization V | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| age-of-mythology | Age of Mythology | windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| heroes-of-might-and-magic-iii | Heroes of Might and Magic III: The Restoration of Erathia | windows-classic | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | VCMI / js-dos route: NEEDS_USER_ASSETS |
+| tomb-raider-ii | Tomb Raider II | playstation, windows-classic | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | OpenLara WebGL/WASM route: NEEDS_USER_ASSETS |
+| tomb-raider-the-last-revelation | Tomb Raider: The Last Revelation | playstation, windows-classic, dreamcast | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | OpenLara WebGL/WASM route: NEEDS_USER_ASSETS |
+| tomb-raider-chronicles | Tomb Raider: Chronicles | playstation, windows-classic, dreamcast | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | OpenLara WebGL/WASM route: NEEDS_USER_ASSETS |
+| tomb-raider-the-angel-of-darkness | Tomb Raider: The Angel of Darkness | playstation-2, windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | browser port / EmulatorJS route: RESEARCH_ONLY |
+| tomb-raider-legend | Tomb Raider: Legend | playstation-2, windows-classic, xbox-classic, xbox-360, psp, nintendo-ds, game-boy-advance | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / native route: NEEDS_USER_ASSETS |
+| tomb-raider-anniversary | Tomb Raider: Anniversary | playstation-2, windows-classic, psp, wii, xbox-360 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / native route: NEEDS_USER_ASSETS |
+| tomb-raider-underworld | Tomb Raider: Underworld | playstation-3, windows-classic, xbox-360, wii, nintendo-ds, playstation-2 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| prince-of-persia-the-two-thrones | Prince of Persia: The Two Thrones | playstation-2, windows-classic, gamecube, xbox-classic, psp | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| assassins-creed | Assassin's Creed | playstation-3, windows-classic, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | browser streaming / native route: RESEARCH_ONLY |
+| assassins-creed-ii | Assassin's Creed II | playstation-3, windows-classic, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | browser streaming / native route: RESEARCH_ONLY |
+| assassins-creed-brotherhood | Assassin's Creed: Brotherhood | playstation-3, windows-classic, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | browser streaming / native route: RESEARCH_ONLY |
+| assassins-creed-revelations | Assassin's Creed: Revelations | playstation-3, windows-classic, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | browser streaming / native route: RESEARCH_ONLY |
+| resident-evil | Resident Evil | playstation, sega-saturn, windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| resident-evil-2 | Resident Evil 2 | playstation, nintendo-64, windows-classic, dreamcast | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| resident-evil-3-nemesis | Resident Evil 3: Nemesis | playstation, windows-classic, dreamcast | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| max-payne | Max Payne | windows-classic, playstation-2, xbox-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / native route: NEEDS_USER_ASSETS |
+| max-payne-2 | Max Payne 2: The Fall of Max Payne | windows-classic, playstation-2, xbox-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS / native route: NEEDS_USER_ASSETS |
+| max-payne-3 | Max Payne 3 | windows-classic, playstation-3, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| mafia | Mafia: The City of Lost Heaven | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| mafia-ii | Mafia II | windows-classic, playstation-3, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| hitman-codename-47 | Hitman: Codename 47 | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| hitman-2-silent-assassin | Hitman 2: Silent Assassin | windows-classic, playstation-2, xbox-classic, gamecube | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| hitman-blood-money | Hitman: Blood Money | windows-classic, playstation-2, xbox-classic, xbox-360 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| splinter-cell | Tom Clancy's Splinter Cell | xbox-classic, windows-classic, playstation-2, gamecube | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| far-cry | Far Cry | windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| just-cause | Just Cause | playstation-2, windows-classic, xbox-classic, xbox-360 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| true-crime-streets-of-la | True Crime: Streets of LA | playstation-2, xbox-classic, gamecube, windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| the-saboteur | The Saboteur | windows-classic, playstation-3, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| prototype | Prototype | windows-classic, playstation-3, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| bully | Bully | playstation-2, xbox-classic, windows-classic, wii, xbox-360 | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| the-sims | The Sims | windows-classic, playstation-2, gamecube, xbox-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| simcity-2000 | SimCity 2000 | ms-dos, windows-classic, playstation, sega-saturn, nintendo-64, game-boy-advance | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | js-dos / EmulatorJS route: NEEDS_USER_ASSETS |
+| rollercoaster-tycoon | RollerCoaster Tycoon | windows-classic, xbox-classic | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | OpenRCT2 / js-dos route: NEEDS_USER_ASSETS |
+| diablo-ii | Diablo II | windows-classic, playstation-2 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| tony-hawks-pro-skater-2 | Tony Hawk's Pro Skater 2 | playstation, nintendo-64, dreamcast, game-boy-color, windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| portal | Portal | windows-classic, playstation-3, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| the-elder-scrolls-v-skyrim | The Elder Scrolls V: Skyrim | windows-classic, playstation-3, xbox-360 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| dark-souls | Dark Souls | playstation-3, xbox-360, windows-classic | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| bioshock | BioShock | xbox-360, windows-classic, playstation-3 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| mass-effect-2 | Mass Effect 2 | xbox-360, windows-classic, playstation-3 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| batman-arkham-asylum | Batman: Arkham Asylum | xbox-360, windows-classic, playstation-3 | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| the-witcher-3-wild-hunt | The Witcher 3: Wild Hunt | windows-classic, playstation-4, xbox-one, nintendo-switch | RESEARCH_ONLY | UNVERIFIED | 1 | native / browser streaming route: RESEARCH_ONLY |
+| morrowind | The Elder Scrolls III: Morrowind | windows-classic, xbox-classic | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | OpenMW route: NEEDS_USER_ASSETS |
+| transport-tycoon-deluxe | Transport Tycoon Deluxe | ms-dos, windows-classic | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | OpenTTD route: NEEDS_USER_ASSETS |
+| openrct2 | RollerCoaster Tycoon 2 | windows-classic | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | OpenRCT2 route: NEEDS_USER_ASSETS |
+| heroes-of-might-and-magic-ii | Heroes of Might and Magic II | windows-classic, game-boy-color | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | fheroes2 route: NEEDS_USER_ASSETS |
+| crazy-taxi | Crazy Taxi | arcade, dreamcast, playstation-2, gamecube, windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
+| road-rash | Road Rash | mega-drive, master-system, game-gear, playstation, sega-saturn, windows-classic | NEEDS_COMPATIBILITY_TEST | UNVERIFIED | 1 | EmulatorJS route: NEEDS_USER_ASSETS |
 
 ## Source-vault PC/retro priority projects investigated
 

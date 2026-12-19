@@ -1,9 +1,9 @@
 # Latest Playwright verification summary
 
-- Run at: 2026-12-19T00:24:11.022Z
-- Workflow run: Catalog validation and Playwright probes #30
-- Commit SHA: 77b7ae22e7092682afe5caa74abf0808881c5ee3
-- Branch/ref: mission/pc-retro-expansion-2026-12-18
+- Run at: 2026-12-19T09:55:21.966Z
+- Workflow run: Catalog validation and Playwright probes #34
+- Commit SHA: a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3
+- Branch/ref: feature/legendary-games-archive-2026-12-19
 - Playwright report: `validation/reports/playwright-results.json`
 - Probes: 37 total, 37 passed, 0 failed, 0 missing
 - Additional Playwright tests (for example BYO local import): 1 total, 1 passed, 0 failed
@@ -55,19 +55,19 @@
 
 ## Catalog counts after this run
 
-- Games: 1367
+- Games: 1521
 - Games with a PLAYABLE web port: 37
 - Games with a PLAYABLE_WITH_USER_FILES web port: 0
 - Games with PARTIALLY_PLAYABLE web port only: 0
-- Games by playability class: `{"PLAYABLE":37,"PLAYABLE_WITH_USER_FILES":0,"PARTIALLY_PLAYABLE":0,"NEEDS_COMPATIBILITY_TEST":770,"RESEARCH_ONLY":559,"BROKEN":1,"UNAVAILABLE":0}`
-- Web ports: 1375
-- Web port statuses: `{"PLAYABLE":37,"PLAYABLE_WITH_USER_FILES":0,"PARTIALLY_PLAYABLE":0,"NEEDS_USER_ASSETS":731,"EXTERNAL_ONLY":21,"NEEDS_COMPATIBILITY_TEST":2,"BROKEN":2,"UNVERIFIED":8,"UNAVAILABLE":1,"RESEARCH_ONLY":560,"NEEDS_ASSETS":13}`
+- Games by playability class: `{"PLAYABLE":37,"PLAYABLE_WITH_USER_FILES":0,"PARTIALLY_PLAYABLE":0,"NEEDS_COMPATIBILITY_TEST":881,"RESEARCH_ONLY":602,"BROKEN":1,"UNAVAILABLE":0}`
+- Web ports: 1529
+- Web port statuses: `{"PLAYABLE":37,"PLAYABLE_WITH_USER_FILES":0,"PARTIALLY_PLAYABLE":0,"NEEDS_USER_ASSETS":842,"EXTERNAL_ONLY":21,"NEEDS_COMPATIBILITY_TEST":2,"BROKEN":2,"UNVERIFIED":8,"UNAVAILABLE":1,"RESEARCH_ONLY":603,"NEEDS_ASSETS":13}`
 - Platforms with a PLAYABLE browser game: 5
 - Platform IDs with a PLAYABLE browser game: arcade, atari-2600, browser-html5, nes, windows-classic
 - Sources reviewed: 18
 - Sources with clear license: 9
 - Games with OPEN_LICENSE legal_status: 10
-- Games with PARTIAL_OPEN_LICENSE legal_status: 29
+- Games with PARTIAL_OPEN_LICENSE legal_status: 43
 
 ## Failed or missing probes
 

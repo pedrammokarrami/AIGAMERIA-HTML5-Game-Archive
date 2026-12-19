@@ -1,8 +1,8 @@
 # AIGAMERIA PC Game Runtime Verification
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
-Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566 (#30)
+Branch: `feature/legendary-games-archive-2026-12-19` · Commit: `a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3`
+Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50472826427 (#34)
 Workflow: Catalog validation and Playwright probes
 
 ## What was tested
@@ -72,27 +72,27 @@ Playwright totals from validation/reports/latest-summary.json:
 | blockly-games-bird::0 | passed | PLAYABLE | PLAYABLE | 200 | dom | non-blank | cleared | yes | yes | 6704 | no touch effect observed | — |
 | formula-1-wasm4::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 6061 | no touch effect observed | — |
 | sapper-wasm4::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 5951 | no touch effect observed | — |
-| javascript-racer::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 9553 | touch effect observed | — |
-| javascript-tetris::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7185 | touch effect observed | — |
-| javascript-breakout::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7220 | no touch effect observed | — |
-| javascript-pong::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 6828 | touch effect observed | — |
-| javascript-snakes::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 6959 | touch effect observed | — |
-| javascript-gauntlet::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7768 | touch effect observed | — |
-| javascript-delta::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7720 | touch effect observed | — |
-| javascript-tiny-platformer::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7296 | touch effect observed | — |
-| js13k-2026-panzercorn::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 45137 | touch effect observed | — |
-| js13k-2026-prismhoof::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 8490 | touch effect observed | — |
-| js13k-2026-out-of-office::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 8299 | touch effect observed | — |
-| js13k-2026-unicorn-tycoon::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 10960 | touch effect observed | — |
-| js13k-2026-unicorn-rescue::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 8336 | touch effect observed | — |
-| js13k-2026-jetout::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 10353 | touch effect observed | — |
-| js13k-2026-hornbound::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7919 | touch effect observed | — |
-| js13k-2026-runicorn-zombie-apocalypse::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 9633 | touch effect observed | — |
-| js13k-2026-rainbow-fight::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7990 | touch effect observed | — |
-| js13k-2026-unicorn-mining-co::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 11039 | touch effect observed | — |
-| js13k-2026-dr1ll3r::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7885 | touch effect observed | — |
-| js13k-2026-railbow::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7095 | touch effect observed | — |
-| js13k-2026-rainbowball-2::0 | passed | NEEDS_COMPATIBILITY_TEST | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7624 | touch effect observed | — |
+| javascript-racer::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 9553 | touch effect observed | — |
+| javascript-tetris::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7185 | touch effect observed | — |
+| javascript-breakout::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7220 | no touch effect observed | — |
+| javascript-pong::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 6828 | touch effect observed | — |
+| javascript-snakes::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 6959 | touch effect observed | — |
+| javascript-gauntlet::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7768 | touch effect observed | — |
+| javascript-delta::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7720 | touch effect observed | — |
+| javascript-tiny-platformer::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7296 | touch effect observed | — |
+| js13k-2026-panzercorn::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 45137 | touch effect observed | — |
+| js13k-2026-prismhoof::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 8490 | touch effect observed | — |
+| js13k-2026-out-of-office::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 8299 | touch effect observed | — |
+| js13k-2026-unicorn-tycoon::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 10960 | touch effect observed | — |
+| js13k-2026-unicorn-rescue::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 8336 | touch effect observed | — |
+| js13k-2026-jetout::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 10353 | touch effect observed | — |
+| js13k-2026-hornbound::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7919 | touch effect observed | — |
+| js13k-2026-runicorn-zombie-apocalypse::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 9633 | touch effect observed | — |
+| js13k-2026-rainbow-fight::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7990 | touch effect observed | — |
+| js13k-2026-unicorn-mining-co::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 11039 | touch effect observed | — |
+| js13k-2026-dr1ll3r::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7885 | touch effect observed | — |
+| js13k-2026-railbow::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7095 | touch effect observed | — |
+| js13k-2026-rainbowball-2::0 | passed | PLAYABLE | PLAYABLE | 200 | canvas | non-blank | cleared | yes | yes | 7624 | touch effect observed | — |
 
 ## Evidence files
 
@@ -101,7 +101,7 @@ Playwright totals from validation/reports/latest-summary.json:
 - Mobile viewport observations: validation/reports/mobile-evidence/{game_id}__{port_index}.json
 - Machine-readable PC game manifest: catalog/pc-games-manifest.json
 - Probe definitions: validation/probes.json
-- Archive branch evidence: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/blob/mission/pc-retro-expansion-2026-12-18/validation/reports/latest-summary.json
+- Archive branch evidence: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/blob/feature/legendary-games-archive-2026-12-19/validation/reports/latest-summary.json
 
 ## Desktop and mobile compatibility
 
@@ -114,3 +114,25 @@ Playwright totals from validation/reports/latest-summary.json:
 ## Failed or pending probes
 
 - None in the latest run.
+
+## Repeated stability audit (Pong, Unifrost, SUUPAA YUNIKOON)
+
+Independent sequential Chromium audit run by scripts/audit-probe-stability.mjs; evidence is in validation/reports/pc-stability-audit.json. This audit is evidence only and never changes catalog verification statuses.
+
+| Target | Runs | Passed | Blank | Timeout | Errors | Page-error runs | Console-error runs | Failed-request runs | Bad-response runs |
+|---|---|---|---|---|---|---|---|---|---|
+| javascript-pong | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| js13k-2026-unifrost | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| js13k-2026-suupaa-yunikoon | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Audit run | Status | Non-blank | Effect observed | Duration (ms) | Page errors | Console errors | Failed requests | Bad responses | Error |
+|---|---|---|---|---|---|---|---|---|---|
+| javascript-pong #1 | passed | yes | yes | 7056 | 0 | 0 | 0 | 0 | — |
+| javascript-pong #2 | passed | yes | yes | 6744 | 0 | 0 | 0 | 0 | — |
+| javascript-pong #3 | passed | yes | yes | 6697 | 0 | 0 | 0 | 0 | — |
+| javascript-pong #4 | passed | yes | yes | 6729 | 0 | 0 | 0 | 0 | — |
+| javascript-pong #5 | passed | yes | yes | 6596 | 0 | 0 | 0 | 0 | — |
+| js13k-2026-unifrost #1 | passed | yes | yes | 59116 | 0 | 0 | 0 | 0 | — |
+| js13k-2026-unifrost #2 | passed | yes | yes | 59541 | 0 | 0 | 0 | 0 | — |
+| js13k-2026-suupaa-yunikoon #1 | passed | yes | yes | 13156 | 0 | 0 | 0 | 0 | — |
+| js13k-2026-suupaa-yunikoon #2 | passed | yes | yes | 13281 | 0 | 0 | 0 | 0 | — |
