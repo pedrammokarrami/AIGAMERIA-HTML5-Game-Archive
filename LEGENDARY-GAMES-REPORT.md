@@ -23,8 +23,8 @@ Generated: 2026-12-19
 | Measure | Count |
 | --- | ---: |
 | Curated legendary entries | **211** |
-| New game records added | 0 |
-| Existing records reused (no duplicate) | 211 |
+| New game records added | 184 |
+| Existing records reused (no duplicate) | 27 |
 | Legendary games now in catalog | **211** |
 | PLAYABLE in this branch (real Playwright pass on a web port) | **5** |
 | READY (curated research status, not PLAYABLE by itself) | **14** |
@@ -415,7 +415,7 @@ These games expose a browser engine/runtime and document the files the user supp
 ## Remaining blockers and honest gaps
 
 - Fully playable legendary games are only those whose web port has verification_status PLAYABLE in this branch: **5**. The curated statuses READY (**14**) and BROWSER_PORT (**4**) are research statuses and are not PLAYABLE claims; ENGINE_BROWSER_BUILD_VERIFIED is engine-level evidence only.
-- The source branch's 57 reused existing records rely on earlier console/PC expansion records that are not present on `main`. This isolated PR reuses only records that exist on `main` (211 reused, 0 new = 211); see `validation/legendary-expansion.json` for the exact split.
+- The source branch's 57 reused existing records rely on earlier console/PC expansion records that are not present on `main`. This isolated PR reuses only records that exist on `main` (27 reused, 184 new = 211); see `validation/legendary-expansion.json` for the exact split.
 - The curated manifest contains 18 historical PLAYWRIGHT_PLAYABLE claims. In this branch only **5** are backed by a real Playwright pass on a web port; the other **13** are `BROWSER_IMPLEMENTATION_IDENTIFIED` and are never counted as PLAYABLE.
 - Native-only or modern AAA entries (for example GTA IV/V, Skyrim, Dark Souls) remain RESEARCH_REQUIRED or NATIVE_REQUIRED; browser streaming is not claimed as local execution.
 - The downloadable page does not run copyrighted game data on the server; BYOG keeps the user's files local. A matched game without a recorded runtime URL is shown as `RUNTIME_URL_MISSING` and is not launched.
