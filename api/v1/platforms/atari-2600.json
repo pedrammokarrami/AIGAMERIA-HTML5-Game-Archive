@@ -19,20 +19,156 @@
       "family": "Atari",
       "release_year": 1977,
       "browser_track": "browser_candidate",
-      "game_count": 1,
-      "web_port_count": 1,
+      "game_count": 3,
+      "web_port_count": 3,
       "browser_playable_games": 1,
       "browser_playable_web_ports": 1,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0
     }
   },
-  "count": 1,
+  "count": 3,
   "browser_playable_games": [
     "river-raid"
   ],
   "browser_partial_games": [],
   "games": [
+    {
+      "id": "asteroids",
+      "title": "Asteroids",
+      "aliases": [],
+      "developer": "Atari",
+      "publisher": "Atari",
+      "original_release_year": 1979,
+      "genre": [
+        "shoot-em-up",
+        "arcade"
+      ],
+      "original_platform": "arcade",
+      "platform_releases": [
+        {
+          "platform": "arcade",
+          "release_year": 1979,
+          "is_original": true,
+          "region": null,
+          "notes": "Curated legendary archive release; no game files are bundled."
+        },
+        {
+          "platform": "atari-2600",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "atari-7800",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "game-boy",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "EmulatorJS route",
+          "source_url": "https://en.wikipedia.org/wiki/Special:Search?search=Asteroids",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "EmulatorJS"
+          ],
+          "engine": "Atari/arcade core",
+          "launch_url": null,
+          "runtime_url": "https://emulatorjs.org/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Original game data proprietary",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "User-supplied legally owned original game files/ROM/disc image"
+          ],
+          "verification_status": "NEEDS_ASSETS",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Legendary runtime route; no game data is bundled."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "legendary_collection": true,
+          "legendary_runtime": "EmulatorJS",
+          "byog_supported": true,
+          "byog_formats": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Curated legendary collection record; no ROMs, ISOs or game assets are included."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [],
+      "required_user_assets": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "Original game data proprietary"
+        ],
+        "metadata_source": "legendary games research 2026-12-19"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [],
+      "metadata_source": "legendary games research 2026-12-19",
+      "source_refs": [],
+      "legendary_collection": true,
+      "legendary_status": "EMULATOR_REQUIRED",
+      "legendary_franchise": "Asteroids",
+      "legendary_runtime": "EmulatorJS",
+      "legendary_engine": "Atari/arcade core",
+      "legendary_implementation_verification": "ENGINE_BROWSER_BUILD_VERIFIED",
+      "legendary_runtime_url": "https://emulatorjs.org/",
+      "byog_supported": true,
+      "byog_file_formats": [],
+      "required_components": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
+    },
     {
       "id": "river-raid",
       "title": "River Raid",
@@ -81,7 +217,7 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "known_issues": [
             "Repository has no detected license; the port is linked, not copied."
           ],
@@ -89,12 +225,173 @@
           "web_port_release_year": null,
           "notes": [
             "GitHub API on 2026-12-17 reports GitHub Pages enabled and no license. Repository description says the 1982 Atari 2600 game was ported to the browser instruction by instruction and verified against a real cartridge on a 6502 core."
-          ]
+          ],
+          "playability_class": "PLAYABLE"
         }
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [],
+      "legendary_collection": true,
+      "legendary_status": "BROWSER_PORT",
+      "legendary_franchise": "River Raid",
+      "legendary_runtime": "Plicerin ROM port",
+      "legendary_engine": "Browser ROM-port build",
+      "legendary_implementation_verification": "PLAYWRIGHT_PLAYABLE",
+      "legendary_runtime_url": null,
+      "byog_supported": false,
+      "execution_status": "PLAYABLE",
+      "playability_class": "PLAYABLE"
+    },
+    {
+      "id": "space-invaders",
+      "title": "Space Invaders",
+      "aliases": [],
+      "developer": "Taito",
+      "publisher": "Taito",
+      "original_release_year": 1980,
+      "genre": [
+        "shoot-em-up",
+        "arcade"
+      ],
+      "original_platform": "arcade",
+      "platform_releases": [
+        {
+          "platform": "arcade",
+          "release_year": 1980,
+          "is_original": true,
+          "region": null,
+          "notes": "Curated legendary archive release; no game files are bundled."
+        },
+        {
+          "platform": "atari-2600",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "nes",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "game-boy",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "snes",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "playstation",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "EmulatorJS route",
+          "source_url": "https://en.wikipedia.org/wiki/Special:Search?search=Space%20Invaders",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "EmulatorJS"
+          ],
+          "engine": "Arcade core",
+          "launch_url": null,
+          "runtime_url": "https://emulatorjs.org/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Original game data proprietary",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "User-supplied legally owned original game files/ROM/disc image"
+          ],
+          "verification_status": "NEEDS_ASSETS",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Legendary runtime route; no game data is bundled."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "legendary_collection": true,
+          "legendary_runtime": "EmulatorJS",
+          "byog_supported": true,
+          "byog_formats": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Curated legendary collection record; no ROMs, ISOs or game assets are included."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [],
+      "required_user_assets": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "Original game data proprietary"
+        ],
+        "metadata_source": "legendary games research 2026-12-19"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [],
+      "metadata_source": "legendary games research 2026-12-19",
+      "source_refs": [],
+      "legendary_collection": true,
+      "legendary_status": "EMULATOR_REQUIRED",
+      "legendary_franchise": "Space Invaders",
+      "legendary_runtime": "EmulatorJS",
+      "legendary_engine": "Arcade core",
+      "legendary_implementation_verification": "ENGINE_BROWSER_BUILD_VERIFIED",
+      "legendary_runtime_url": "https://emulatorjs.org/",
+      "byog_supported": true,
+      "byog_file_formats": [],
+      "required_components": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
     }
   ]
 }
