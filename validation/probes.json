@@ -595,6 +595,8 @@
         "height": 80
       },
       "allow_loading_overlay": false,
+      "wait_until": "load",
+      "reload_on_blank": true,
       "allowed_page_errors": [
         "play\\(\\) failed because the user didn't interact with the document first"
       ],
@@ -616,7 +618,7 @@
       },
       "partial_note": null,
       "notes": [
-        "Browser-native PC/retro entry. The probe requires a visible non-blank Canvas, no fatal page error, and a visible surface change after real click and keyboard input."
+        "Pong waits for its three images (press1.png, press2.png, winner.png) to load before it starts its render loop. The probe waits for the load event and, if the Canvas is still blank, reloads once; it still requires a non-blank Canvas, no fatal page error and an observed real input effect."
       ]
     },
     {

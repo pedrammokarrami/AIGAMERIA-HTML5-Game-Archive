@@ -1,8 +1,8 @@
 # AIGAMERIA PC & Retro Gaming Discovery Catalog
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
-Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566
+Branch: `mission/pr7-probe-audit` · Commit: `9755a6bbc9271de59bf25c304e61e80341fde9e3`
+Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50458824115
 
 ## Counts
 

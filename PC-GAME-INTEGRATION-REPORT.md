@@ -1,9 +1,9 @@
 # AIGAMERIA PC Game Integration Report
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
-Pull request search for this branch: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpc-retro-expansion-2026-12-18
-Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566
+Branch: `mission/pr7-probe-audit` · Commit: `9755a6bbc9271de59bf25c304e61e80341fde9e3`
+Pull request search for this branch: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpr7-probe-audit
+Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50458824115
 
 ## What is integrated
 
@@ -35,7 +35,7 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 
 ## Evidence and exact test scope
 
-- Latest Playwright run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566.
+- Latest Playwright run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50458824115.
 - Test totals: {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":38,"all_playwright_failed":0}.
 - Imported games actually verified PLAYABLE: Javascript Racer, Javascript Tetris, Javascript Breakout, Javascript Pong, Javascript Snakes, Javascript Gauntlet, Javascript Delta, Javascript Tiny Platformer, Panzercorn, PRISMHOOF, Out Of Office, Unicorn Tycoon, Unicorn Rescue, Jetout, Hornbound, Runicorn Zombie Apocalypse, Rainbow Fight, Unicorn Mining Co, DR1LL3R, RAILBOW, Rainbowball 2.
 - Imported games failed or unavailable: (none).
@@ -58,15 +58,15 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 | No copyrighted commercial assets redistributed | PASS | Links and metadata only; no ROMs, BIOS, WADs, screenshots or game code copied |
 | No existing console functionality broken | PASS | Archive total games: 1367; imported failures in the latest run: 0; archive games with any BROKEN port: 2 |
 | CI, unit tests and Playwright pass | PASS | {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":38,"all_playwright_failed":0} |
-| Changes pushed to an isolated branch and submitted as a reviewable PR | PASS | Branch mission/pc-retro-expansion-2026-12-18; PR search: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpc-retro-expansion-2026-12-18 |
+| Changes pushed to an isolated branch and submitted as a reviewable PR | PASS | Branch mission/pr7-probe-audit; PR search: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpr7-probe-audit |
 
 ## Repository, branch and PR state
 
 - Repository: pedrammokarami/AIGAMERIA-HTML5-Game-Archive.
-- Isolated branch: `mission/pc-retro-expansion-2026-12-18`.
+- Isolated branch: `mission/pr7-probe-audit`.
 - Backup branch created before edits: `backup/runtime-before-pc-retro-expansion-2026-12-18` (from runtime/universal-gaming-v4).
 - Base branch for review: `runtime/universal-gaming-v4` (main was not modified).
-- Pull request: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpc-retro-expansion-2026-12-18 — no merge and no deployment were performed.
+- Pull request: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpr7-probe-audit — no merge and no deployment were performed.
 - The console store reads the archive branch runtime/universal-gaming-v4; therefore new PC entries become visible in the live store only after the reviewable PR is approved and merged. This mission does not merge or deploy.
 
 ## Remaining blockers

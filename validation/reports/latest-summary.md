@@ -1,9 +1,9 @@
 # Latest Playwright verification summary
 
-- Run at: 2026-12-19T00:24:11.022Z
-- Workflow run: Catalog validation and Playwright probes #30
-- Commit SHA: 77b7ae22e7092682afe5caa74abf0808881c5ee3
-- Branch/ref: mission/pc-retro-expansion-2026-12-18
+- Run at: 2026-12-19T07:26:29.611Z
+- Workflow run: Catalog validation and Playwright probes #32
+- Commit SHA: 9755a6bbc9271de59bf25c304e61e80341fde9e3
+- Branch/ref: mission/pr7-probe-audit
 - Playwright report: `validation/reports/playwright-results.json`
 - Probes: 37 total, 37 passed, 0 failed, 0 missing
 - Additional Playwright tests (for example BYO local import): 1 total, 1 passed, 0 failed
@@ -11,47 +11,47 @@
 
 | Game | Port | Test | Verification | Duration (ms) | URL |
 |---|---:|---|---|---:|---|
-| a-dark-room | 0 | passed | PLAYABLE | 7354 | https://adarkroom.doublespeakgames.com/ |
-| hextris | 0 | passed | PLAYABLE | 9001 | https://hextris.io/ |
-| astray | 0 | passed | PLAYABLE | 81481 | https://wwwtyro.github.io/Astray/ |
-| chrome-dino | 0 | passed | PLAYABLE | 13111 | https://chromedino.com/ |
-| battle-city | 0 | passed | PLAYABLE | 9626 | https://battle-city.berrry.app/ |
-| river-raid | 0 | passed | PLAYABLE | 10047 | https://plicerin.github.io/riverraid-rom-port/ |
-| hexgl | 0 | passed | PLAYABLE | 162730 | https://hexgl.bkcore.com/play/ |
-| 2048 | 1 | passed | PLAYABLE | 10379 | https://peter.tilde.team/games/w4-2048/ |
-| floppy-bird | 1 | passed | PLAYABLE | 8853 | https://nebez.github.io/floppybird/ |
-| pac-man | 1 | passed | PLAYABLE | 14884 | https://pacman.platzh1rsch.ch/ |
-| skifree-js | 0 | passed | PLAYABLE | 9716 | https://basicallydan.github.io/skifree.js/ |
-| clumsy-bird | 0 | passed | PLAYABLE | 9343 | https://ellisonleao.github.io/clumsy-bird/ |
-| blockly-games-maze | 0 | passed | PLAYABLE | 10846 | https://blockly.games/maze?lang=en |
-| blockly-games-bird | 0 | passed | PLAYABLE | 10852 | https://blockly.games/bird?lang=en |
-| formula-1-wasm4 | 0 | passed | PLAYABLE | 10029 | https://joyrider3774.github.io/formula1_wasm4/ |
-| sapper-wasm4 | 0 | passed | PLAYABLE | 9940 | https://ov7a.github.io/sapper/ |
-| javascript-racer | 0 | passed | PLAYABLE | 16891 | https://jakesgordon.com/games/racer |
-| javascript-tetris | 0 | passed | PLAYABLE | 10799 | https://jakesgordon.com/games/tetris |
-| javascript-breakout | 0 | passed | PLAYABLE | 11630 | https://jakesgordon.com/games/breakout |
-| javascript-pong | 0 | passed | PLAYABLE | 10379 | https://jakesgordon.com/games/pong |
-| javascript-snakes | 0 | passed | PLAYABLE | 10777 | https://jakesgordon.com/games/snakes |
-| javascript-gauntlet | 0 | passed | PLAYABLE | 11768 | https://jakesgordon.com/games/gauntlet |
-| javascript-delta | 0 | passed | PLAYABLE | 11404 | https://jakesgordon.com/games/delta |
-| javascript-tiny-platformer | 0 | passed | PLAYABLE | 11261 | https://jakesgordon.com/games/tiny-platformer |
-| js13k-2026-panzercorn | 0 | passed | PLAYABLE | 115063 | https://play.js13kgames.com/panzercorn/ |
-| js13k-2026-prismhoof | 0 | passed | PLAYABLE | 14863 | https://play.js13kgames.com/prismhoof/ |
-| js13k-2026-out-of-office | 0 | passed | PLAYABLE | 12573 | https://play.js13kgames.com/out-of-office/ |
-| js13k-2026-unicorn-tycoon | 0 | passed | PLAYABLE | 18339 | https://play.js13kgames.com/unicorn-tycoon/ |
-| js13k-2026-unicorn-rescue | 0 | passed | PLAYABLE | 13006 | https://play.js13kgames.com/unicorn-rescue/ |
-| js13k-2026-jetout | 0 | passed | PLAYABLE | 14363 | https://play.js13kgames.com/jetout/ |
-| js13k-2026-hornbound | 0 | passed | PLAYABLE | 11787 | https://play.js13kgames.com/hornbound/ |
-| js13k-2026-runicorn-zombie-apocalypse | 0 | passed | PLAYABLE | 15236 | https://play.js13kgames.com/runicorn-zombie-apocalypse/ |
-| js13k-2026-rainbow-fight | 0 | passed | PLAYABLE | 11638 | https://play.js13kgames.com/rainbow-fight/ |
-| js13k-2026-unicorn-mining-co | 0 | passed | PLAYABLE | 18925 | https://play.js13kgames.com/unicorn-mining-co/ |
-| js13k-2026-dr1ll3r | 0 | passed | PLAYABLE | 13124 | https://play.js13kgames.com/dr1ll3r/ |
-| js13k-2026-railbow | 0 | passed | PLAYABLE | 11217 | https://play.js13kgames.com/railbow/ |
-| js13k-2026-rainbowball-2 | 0 | passed | PLAYABLE | 11193 | https://play.js13kgames.com/rainbowball-2/ |
+| a-dark-room | 0 | passed | PLAYABLE | 6600 | https://adarkroom.doublespeakgames.com/ |
+| hextris | 0 | passed | PLAYABLE | 8931 | https://hextris.io/ |
+| astray | 0 | passed | PLAYABLE | 54488 | https://wwwtyro.github.io/Astray/ |
+| chrome-dino | 0 | passed | PLAYABLE | 10022 | https://chromedino.com/ |
+| battle-city | 0 | passed | PLAYABLE | 9303 | https://battle-city.berrry.app/ |
+| river-raid | 0 | passed | PLAYABLE | 9678 | https://plicerin.github.io/riverraid-rom-port/ |
+| hexgl | 0 | passed | PLAYABLE | 129893 | https://hexgl.bkcore.com/play/ |
+| 2048 | 1 | passed | PLAYABLE | 10225 | https://peter.tilde.team/games/w4-2048/ |
+| floppy-bird | 1 | passed | PLAYABLE | 8914 | https://nebez.github.io/floppybird/ |
+| pac-man | 1 | passed | PLAYABLE | 14684 | https://pacman.platzh1rsch.ch/ |
+| skifree-js | 0 | passed | PLAYABLE | 9570 | https://basicallydan.github.io/skifree.js/ |
+| clumsy-bird | 0 | passed | PLAYABLE | 9022 | https://ellisonleao.github.io/clumsy-bird/ |
+| blockly-games-maze | 0 | passed | PLAYABLE | 10881 | https://blockly.games/maze?lang=en |
+| blockly-games-bird | 0 | passed | PLAYABLE | 11015 | https://blockly.games/bird?lang=en |
+| formula-1-wasm4 | 0 | passed | PLAYABLE | 9849 | https://joyrider3774.github.io/formula1_wasm4/ |
+| sapper-wasm4 | 0 | passed | PLAYABLE | 9815 | https://ov7a.github.io/sapper/ |
+| javascript-racer | 0 | passed | PLAYABLE | 15363 | https://jakesgordon.com/games/racer |
+| javascript-tetris | 0 | passed | PLAYABLE | 10828 | https://jakesgordon.com/games/tetris |
+| javascript-breakout | 0 | passed | PLAYABLE | 11518 | https://jakesgordon.com/games/breakout |
+| javascript-pong | 0 | passed | PLAYABLE | 10865 | https://jakesgordon.com/games/pong |
+| javascript-snakes | 0 | passed | PLAYABLE | 10835 | https://jakesgordon.com/games/snakes |
+| javascript-gauntlet | 0 | passed | PLAYABLE | 11954 | https://jakesgordon.com/games/gauntlet |
+| javascript-delta | 0 | passed | PLAYABLE | 11468 | https://jakesgordon.com/games/delta |
+| javascript-tiny-platformer | 0 | passed | PLAYABLE | 11251 | https://jakesgordon.com/games/tiny-platformer |
+| js13k-2026-panzercorn | 0 | passed | PLAYABLE | 85614 | https://play.js13kgames.com/panzercorn/ |
+| js13k-2026-prismhoof | 0 | passed | PLAYABLE | 14368 | https://play.js13kgames.com/prismhoof/ |
+| js13k-2026-out-of-office | 0 | passed | PLAYABLE | 11974 | https://play.js13kgames.com/out-of-office/ |
+| js13k-2026-unicorn-tycoon | 0 | passed | PLAYABLE | 16074 | https://play.js13kgames.com/unicorn-tycoon/ |
+| js13k-2026-unicorn-rescue | 0 | passed | PLAYABLE | 12271 | https://play.js13kgames.com/unicorn-rescue/ |
+| js13k-2026-jetout | 0 | passed | PLAYABLE | 13595 | https://play.js13kgames.com/jetout/ |
+| js13k-2026-hornbound | 0 | passed | PLAYABLE | 11311 | https://play.js13kgames.com/hornbound/ |
+| js13k-2026-runicorn-zombie-apocalypse | 0 | passed | PLAYABLE | 14392 | https://play.js13kgames.com/runicorn-zombie-apocalypse/ |
+| js13k-2026-rainbow-fight | 0 | passed | PLAYABLE | 10966 | https://play.js13kgames.com/rainbow-fight/ |
+| js13k-2026-unicorn-mining-co | 0 | passed | PLAYABLE | 16191 | https://play.js13kgames.com/unicorn-mining-co/ |
+| js13k-2026-dr1ll3r | 0 | passed | PLAYABLE | 11728 | https://play.js13kgames.com/dr1ll3r/ |
+| js13k-2026-railbow | 0 | passed | PLAYABLE | 10704 | https://play.js13kgames.com/railbow/ |
+| js13k-2026-rainbowball-2 | 0 | passed | PLAYABLE | 11016 | https://play.js13kgames.com/rainbowball-2/ |
 
 ## Additional Playwright tests
 
-- BYO local file import detects synthetic fixtures without uploading — passed (271 ms)
+- BYO local file import detects synthetic fixtures without uploading — passed (246 ms)
 
 ## Catalog counts after this run
 

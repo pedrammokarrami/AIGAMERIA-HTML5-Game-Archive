@@ -1,7 +1,7 @@
 # AIGAMERIA PC Game License Audit
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
+Branch: `mission/pr7-probe-audit` · Commit: `9755a6bbc9271de59bf25c304e61e80341fde9e3`
 
 This is an engineering license audit, not legal advice. Repository licenses were read from GitHub metadata and/or repository license files; in-page asset credits were not independently audited. No copyrighted commercial game assets are redistributed by this archive.
 
