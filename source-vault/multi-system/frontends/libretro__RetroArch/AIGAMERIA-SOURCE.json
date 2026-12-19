@@ -1,0 +1,1270 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "libretro-retroarch",
+  "title": "RetroArch",
+  "category": "multi-system",
+  "subcategory": "frontends",
+  "kind": "emulator_frontend",
+  "platforms": [
+    "Cross-platform"
+  ],
+  "execution_targets": [
+    "Native",
+    "libretro",
+    "WebAssembly"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/libretro/RetroArch",
+  "repository_owner": "libretro",
+  "repository_name": "RetroArch",
+  "repository_full_name": "libretro/RetroArch",
+  "original_repository_input": "libretro/RetroArch",
+  "upstream_default_branch": "master",
+  "upstream_commit_sha": "7f52456fdaaa7f21b2498d68d6f3bffbd682631a",
+  "upstream_commit_url": "https://github.com/libretro/RetroArch/commit/7f52456fdaaa7f21b2498d68d6f3bffbd682631a",
+  "upstream_version": "master@7f52456fdaaa",
+  "upstream_description": "Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3.",
+  "upstream_stars": 14868,
+  "upstream_forks": 2426,
+  "upstream_pushed_at": "2026-12-18T00:41:56Z",
+  "upstream_size_kb": 857121,
+  "upstream_language": "C",
+  "upstream_archived": false,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:42:51.568Z",
+  "local_directory": "source-vault/multi-system/frontends/libretro__RetroArch",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "112 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "HEALTHY_VERIFIED",
+  "license": {
+    "identifier": "GPL-3.0",
+    "spdx_identifier": "GPL-3.0",
+    "name": "GNU General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "COPYING",
+      "cores/libretro-imageviewer/LICENSE",
+      "cores/libretro-mpv/LICENSE",
+      "cores/libretro-video-processor/LICENSE",
+      "deps/openxr/COPYING.adoc",
+      "deps/openxr/LICENSE",
+      "deps/openxr/LICENSES/Unlicense.txt",
+      "deps/rcheevos/LICENSE",
+      "deps/wayland-protocols/COPYING",
+      "gfx/drivers/vita_shaders/LICENSE",
+      "gfx/drivers_context/vita_pib/LICENSE",
+      "libretro-common/formats/dts/libdca/COPYING",
+      "libretro-common/formats/dts/libdca/COPYING.LGPL2.1",
+      "libretro-common/formats/h264/COPYING.MIT",
+      "libretro-common/formats/h264/COPYING.OpenH264",
+      "libretro-common/formats/pyrowave/COPYING.MIT",
+      "libretro-common/formats/wma/COPYING.MIT",
+      "libretro-common/formats/wma/COPYING.MIT.WaxFlow",
+      "libretro-common/samples/formats/atrac9/COPYING.codebooks",
+      "media/icons/LICENSE/LICENSE.CC_BY_NC_3.txt"
+    ],
+    "upstream_license_api": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "node_id": "MDc6TGljZW5zZTk="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "112 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Cross-platform libretro frontend. Large repository; imported as a shallow source snapshot under the size policy with submodules intentionally not fetched.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 9304,
+    "directory_count": 1858,
+    "total_bytes": 260644293,
+    "source_file_count": 7219,
+    "source_bytes": 165767089,
+    "license_files": [
+      "COPYING",
+      "cores/libretro-imageviewer/LICENSE",
+      "cores/libretro-mpv/LICENSE",
+      "cores/libretro-video-processor/LICENSE",
+      "deps/openxr/COPYING.adoc",
+      "deps/openxr/LICENSE",
+      "deps/openxr/LICENSES/Unlicense.txt",
+      "deps/rcheevos/LICENSE",
+      "deps/wayland-protocols/COPYING",
+      "gfx/drivers/vita_shaders/LICENSE",
+      "gfx/drivers_context/vita_pib/LICENSE",
+      "libretro-common/formats/dts/libdca/COPYING",
+      "libretro-common/formats/dts/libdca/COPYING.LGPL2.1",
+      "libretro-common/formats/h264/COPYING.MIT",
+      "libretro-common/formats/h264/COPYING.OpenH264",
+      "libretro-common/formats/pyrowave/COPYING.MIT",
+      "libretro-common/formats/wma/COPYING.MIT",
+      "libretro-common/formats/wma/COPYING.MIT.WaxFlow",
+      "libretro-common/samples/formats/atrac9/COPYING.codebooks",
+      "media/icons/LICENSE/LICENSE.CC_BY_NC_3.txt"
+    ],
+    "readme_files": [
+      "README.md",
+      "cores/libretro-mpv/README.md",
+      "cores/libretro-video-processor/README.md",
+      "deps/game_ai_lib/README.md",
+      "deps/lua/README",
+      "deps/lua/doc/readme.html",
+      "deps/nvdec/README.md",
+      "deps/nvenc/README.md",
+      "deps/openxr/README.md",
+      "deps/rcheevos/README.md"
+    ],
+    "build_files": [
+      "Makefile",
+      "cores/libretro-ffmpeg/Makefile",
+      "cores/libretro-imageviewer/Makefile",
+      "cores/libretro-mpv/Makefile",
+      "cores/libretro-net-retropad/Makefile",
+      "cores/libretro-video-processor/Makefile",
+      "deps/game_ai_lib/CMakeLists.txt",
+      "deps/lua/Makefile",
+      "deps/lua/src/Makefile",
+      "gfx/drivers/vulkan_shaders/Makefile",
+      "gfx/drivers_context/vita_pib/piglet_stub/Makefile",
+      "gfx/video_filters/Makefile",
+      "libretro-common/audio/dsp_filters/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_cxx11_old_stl/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_extern_c_linkage/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_inline_override/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_ps2_backend/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_test/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_wiiu_backend/Makefile",
+      "libretro-common/samples/audio/audio_mixer_loop/Makefile",
+      "libretro-common/samples/audio/audio_mixer_rate_guard/Makefile",
+      "libretro-common/samples/audio/audio_mixer_voice_threads/Makefile",
+      "libretro-common/samples/audio/float_to_s16/Makefile",
+      "libretro-common/samples/audio/float_to_s32/Makefile",
+      "libretro-common/samples/audio/float_to_ulaw/Makefile"
+    ],
+    "test_markers": [
+      "libretro-common/audio/resampler/test/sinc_ref_float.c",
+      "libretro-common/audio/resampler/test/sinc_ref_float.h",
+      "libretro-common/audio/resampler/test/test_cc_int16.c",
+      "libretro-common/audio/resampler/test/test_nearest_int16.c",
+      "libretro-common/audio/resampler/test/test_sinc_int16.c",
+      "libretro-common/test/check_shim.h",
+      "libretro-common/test/compat/test_strl.c",
+      "libretro-common/test/crypto/crypto_threads_test.c",
+      "libretro-common/test/crypto/ec_first_use_test.c",
+      "libretro-common/test/crypto/test_crypto.c"
+    ],
+    "example_markers": [
+      "libretro-common/samples/atomic/retro_atomic_cxx11_old_stl/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_cxx11_old_stl/old_stl/atomic",
+      "libretro-common/samples/atomic/retro_atomic_cxx11_old_stl/retro_atomic_cxx11_old_stl_test.cpp",
+      "libretro-common/samples/atomic/retro_atomic_extern_c_linkage/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_extern_c_linkage/retro_atomic_extern_c_linkage_test.cpp",
+      "libretro-common/samples/atomic/retro_atomic_inline_override/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_inline_override/retro_atomic_inline_override_test.c",
+      "libretro-common/samples/atomic/retro_atomic_ps2_backend/Makefile",
+      "libretro-common/samples/atomic/retro_atomic_ps2_backend/ps2stub/kernel.h",
+      "libretro-common/samples/atomic/retro_atomic_ps2_backend/ps2stub/kernel_stub.c"
+    ],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/02-feature-request.md",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "AGENTS.md",
+      "CHANGES.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "SECURITY.md",
+      "cores/libretro-media/DVD.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/3DS.yml",
+      ".github/workflows/Android.yml",
+      ".github/workflows/Apple.yml",
+      ".github/workflows/Auto-state-load.yml",
+      ".github/workflows/CI-Local-Runner.yml",
+      ".github/workflows/Compile-Matrix.yml",
+      ".github/workflows/Cross-libc-vfs-samples.yml",
+      ".github/workflows/Ctx-Presentable-Check.yml",
+      ".github/workflows/DOS-DJGPP.yml",
+      ".github/workflows/Emscripten.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".el": 1,
+      "(no extension)": 1024,
+      ".yml": 118,
+      ".md": 118,
+      ".sh": 178,
+      ".ref": 6,
+      ".supp": 13,
+      ".py": 447,
+      ".apple": 1,
+      ".classic_sega_mini": 1,
+      ".classic_snesc": 1,
+      ".common": 2,
+      ".ctr": 1,
+      ".salamander": 8,
+      ".d3d_shaders": 1,
+      ".dingux": 1,
+      ".dos": 1,
+      ".emscripten": 1,
+      ".griffin": 1,
+      ".lfx000": 1,
+      ".libnx": 1,
+      ".libounce": 1,
+      ".miyoo": 1,
+      ".msvc": 1,
+      ".ngc": 1,
+      ".openpandora": 1,
+      ".orbis": 1,
+      ".pandora": 1,
+      ".ps2": 1,
+      ".psl1ght": 1,
+      ".psp1": 1,
+      ".pyrowave": 1,
+      ".retrofw": 1,
+      ".rg350": 1,
+      ".rg350_odbeta": 1,
+      ".rs90": 1,
+      ".vita": 1,
+      ".webos": 1,
+      ".wii": 1,
+      ".wiiu": 1,
+      ".win": 1,
+      ".h": 2479,
+      ".c": 2959,
+      ".m": 73,
+      ".desktop": 1,
+      ".xml": 50,
+      ".ffmpeg": 1,
+      ".t": 6,
+      ".mk": 12,
+      ".txt": 33,
+      ".cpp": 35,
+      ".hpp": 15,
+      ".html": 6,
+      ".css": 9,
+      ".gif": 1,
+      ".1": 3,
+      ".png": 352,
+      ".adoc": 1,
+      ".bat": 6,
+      ".jpg": 7,
+      ".6": 2,
+      ".s": 18,
+      ".ptx": 1,
+      ".gsh": 1,
+      ".vsh": 1,
+      ".hlsl": 37,
+      ".json": 151,
+      ".dxbc": 94,
+      ".dxil": 49,
+      ".glsl": 19,
+      ".vert": 18,
+      ".frag": 46,
+      ".metal": 5,
+      ".fcg": 3,
+      ".vcg": 3,
+      ".fpo": 2,
+      ".vpo": 2,
+      ".cg": 7,
+      ".inc": 81,
+      ".comp": 11,
+      ".hlsli": 1,
+      ".filt": 69,
+      ".yaml": 2,
+      ".test": 1,
+      ".dsp": 26,
+      ".asm": 1,
+      ".mit": 3,
+      ".openh264": 1,
+      ".licenses": 1,
+      ".spv": 3,
+      ".waxflow": 1,
+      ".codebooks": 1,
+      ".flac": 8,
+      ".mka": 1,
+      ".bin": 7,
+      ".rc": 3,
+      ".der": 3,
+      ".pem": 1,
+      ".java": 31,
+      ".lua": 2,
+      ".svg": 9,
+      ".ico": 5,
+      ".icns": 1,
+      ".specs": 1,
+      ".js": 19,
+      ".ld": 9,
+      ".pipe": 1,
+      ".exp": 1,
+      ".gradle": 5,
+      ".properties": 8,
+      ".prefs": 1,
+      ".vcxproj": 13,
+      ".filters": 13,
+      ".androidproj": 1,
+      ".sln": 16,
+      ".swift": 3,
+      ".xcconfig": 10,
+      ".plist": 26,
+      ".lock": 1,
+      ".storyboard": 1,
+      ".metallib": 1,
+      ".strings": 4,
+      ".entitlements": 8,
+      ".pbxproj": 13,
+      ".xcworkspacedata": 14,
+      ".xccheckout": 13,
+      ".xcsettings": 7,
+      ".intentdefinition": 1,
+      ".xcscheme": 13,
+      ".xcscmblueprint": 6,
+      ".eot": 1,
+      ".ttf": 1,
+      ".tmpl": 1,
+      ".config": 1,
+      ".cores": 1,
+      ".wav": 1,
+      ".rsf": 1,
+      ".lintian-overrides": 1,
+      ".rules": 1,
+      ".vcproj": 5,
+      ".targets": 2,
+      ".dsw": 1,
+      ".appxmanifest": 1,
+      ".pfx": 1,
+      ".p7s": 1,
+      ".props": 1,
+      ".ps1": 1,
+      ".cfg": 16,
+      ".sfo": 3,
+      ".conf": 2,
+      ".sfb": 1,
+      ".dat": 1,
+      ".pup": 1,
+      ".spec": 1,
+      ".example": 2,
+      ".awk": 13,
+      ".glslp": 22,
+      ".slangp": 40,
+      ".slang": 22,
+      ".cgp": 5,
+      ".ratst": 16,
+      ".mp4": 2,
+      ".webm": 3,
+      ".index": 14,
+      ".scn": 127,
+      ".inp": 19,
+      ".sav": 1,
+      ".sig": 1,
+      ".download_backup": 1,
+      ".pfd_switch": 1,
+      ".refresh_flags": 1,
+      ".signed_install": 1,
+      ".staged_install": 1,
+      ".update_installed": 1,
+      ".dedup": 1,
+      ".dns_evict": 1,
+      ".dns_lifetime": 1,
+      ".emsc_headers": 1,
+      ".init_failure": 1,
+      ".limits": 1,
+      ".resume": 1,
+      ".stress": 1,
+      ".task_lifetime": 1,
+      ".transport_fail": 1,
+      ".webdav_headers": 1,
+      ".visibility": 1,
+      ".license": 1,
+      ".bmp": 1,
+      ".list": 5,
+      ".pl": 1,
+      ".patch": 1,
+      ".in": 1,
+      ".all": 1,
+      ".dtd": 1,
+      ".template": 1
+    },
+    "top_level_entries": [
+      ".dir-locals.el",
+      ".editorconfig",
+      ".github",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".project",
+      "AGENTS.md",
+      "CHANGES.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CODING-GUIDELINES",
+      "CONTRIBUTING.md",
+      "COPYING",
+      "Doxyfile",
+      "Makefile",
+      "Makefile.apple",
+      "Makefile.classic_sega_mini",
+      "Makefile.classic_snesc",
+      "Makefile.common",
+      "Makefile.ctr",
+      "Makefile.ctr.salamander",
+      "Makefile.d3d_shaders",
+      "Makefile.dingux",
+      "Makefile.dos",
+      "Makefile.dos.salamander",
+      "Makefile.emscripten",
+      "Makefile.griffin",
+      "Makefile.lfx000",
+      "Makefile.libnx",
+      "Makefile.libounce",
+      "Makefile.miyoo",
+      "Makefile.msvc",
+      "Makefile.ngc",
+      "Makefile.openpandora",
+      "Makefile.orbis",
+      "Makefile.orbis.salamander",
+      "Makefile.pandora",
+      "Makefile.ps2",
+      "Makefile.ps2.salamander",
+      "Makefile.psl1ght",
+      "Makefile.psl1ght.salamander",
+      "Makefile.psp1",
+      "Makefile.psp1.salamander",
+      "Makefile.pyrowave",
+      "Makefile.retrofw",
+      "Makefile.rg350",
+      "Makefile.rg350_odbeta",
+      "Makefile.rs90",
+      "Makefile.vita",
+      "Makefile.vita.salamander",
+      "Makefile.webos",
+      "Makefile.wii",
+      "Makefile.wii.salamander",
+      "Makefile.wiiu",
+      "Makefile.win",
+      "README.md",
+      "SECURITY.md",
+      "accessibility.h",
+      "ai",
+      "apple_runtime.h",
+      "audio",
+      "autosave.h",
+      "bluetooth",
+      "calendar_time.c",
+      "calendar_time.h",
+      "camera",
+      "cheat_manager.c",
+      "cheat_manager.h",
+      "cheevos",
+      "com.libretro.RetroArch.desktop",
+      "com.libretro.RetroArch.metainfo.xml",
+      "command.c",
+      "command.h",
+      "config.def.h",
+      "config.def.keybinds.h",
+      "config.features.h",
+      "configuration.c",
+      "configuration.h",
+      "configuration_baseline.h",
+      "configure",
+      "content.h",
+      "core.h",
+      "core_backup.c",
+      "core_backup.h",
+      "core_info.c",
+      "core_info.h",
+      "core_install_check.c",
+      "core_install_check.h",
+      "core_instance.c",
+      "core_instance.h",
+      "core_load_check.c",
+      "core_load_check.h",
+      "core_load_file.c",
+      "core_load_file.h",
+      "core_option_manager.c",
+      "core_option_manager.h",
+      "core_session.c",
+      "core_session.h",
+      "core_session_bus.c",
+      "core_session_bus.h",
+      "core_signature.c",
+      "core_signature.h",
+      "core_signature_io.c",
+      "core_signing_keys.h",
+      "core_trust_runtime.c",
+      "core_trust_runtime.h",
+      "core_updater_list.c",
+      "core_updater_list.h",
+      "cores",
+      "database_info.c",
+      "database_info.h",
+      "default.txt",
+      "defaults.h",
+      "deps",
+      "disk_control_interface.c",
+      "disk_control_interface.h",
+      "disk_index_file.c",
+      "disk_index_file.h",
+      "dist-scripts",
+      "docs",
+      "driver.h",
+      "dynamic.h",
+      "fastlane",
+      "fetch-submodules.sh",
+      "file_path_special.c",
+      "file_path_special.h",
+      "frontend",
+      "gfx",
+      "griffin",
+      "input",
+      "intl",
+      "led",
+      "libretro-common",
+      "libretro-db",
+      "list_special.h",
+      "location",
+      "location_driver.h",
+      "manual_content_scan.c",
+      "manual_content_scan.h",
+      "media",
+      "menu",
+      "midi",
+      "midi_driver.h",
+      "msg_hash.c",
+      "msg_hash.h",
+      "msg_hash_lbl_str.h",
+      "network",
+      "os",
+      "paths.h",
+      "performance_counters.h",
+      "pkg",
+      "playlist.c",
+      "playlist.h",
+      "qb",
+      "record",
+      "retroarch-apple-packaging.sh",
+      "retroarch-mingw-build.sh",
+      "retroarch.c",
+      "retroarch.cfg",
+      "retroarch.h",
+      "retroarch_types.h",
+      "runahead.c",
+      "runahead.h",
+      "runloop.c",
+      "runloop.h",
+      "runtime_file.c",
+      "runtime_file.h",
+      "runtime_file_defines.h",
+      "samples",
+      "save.c",
+      "setting_list.h",
+      "settings",
+      "state_manager.c",
+      "state_manager.h",
+      "steam",
+      "tasks",
+      "tools",
+      "translation_defines.h",
+      "ui",
+      "verbosity.c",
+      "verbosity.h",
+      "version.all",
+      "version.dtd",
+      "version.h",
+      "version_git.c",
+      "version_git.h",
+      "wiiu-devel.properties.template"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 112,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 65809897,
+    "removed_files_examples": [
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/libgallium_wgl.dll",
+        "bytes": 15381504,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/vulkan_dzn.dll",
+        "bytes": 9989632,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/spirv_to_dxil.dll",
+        "bytes": 8624640,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/windows/x86_64/libGLESv2.dll",
+        "bytes": 7940096,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/apple/assets.zip",
+        "bytes": 6744993,
+        "reason": "blocked_asset_extension:.zip"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/ANGLE/x64/libGLESv2.dll",
+        "bytes": 4895232,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/ctr/tools/bannertool.exe",
+        "bytes": 3855873,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/dxil.dll",
+        "bytes": 1502760,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/msvc/packages/Microsoft.Windows.CppWinRT.3.0.260520.1/bin/cppwinrt.exe",
+        "bytes": 1287480,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/ANGLE/ARM64/libGLESv2.lib",
+        "bytes": 876280,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "pkg/msvc/packages/Microsoft.Windows.CppWinRT.3.0.260520.1/microsoft.windows.cppwinrt.3.0.260520.1.nupkg",
+        "bytes": 608046,
+        "reason": "blocked_asset_extension:.nupkg"
+      },
+      {
+        "path": "pkg/ctr/tools/makerom.exe",
+        "bytes": 493570,
+        "reason": "blocked_asset_extension:.exe"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/ANGLE/x64/libGLESv2.lib",
+        "bytes": 421250,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "pkg/windows/x86_64/libEGL.dll",
+        "bytes": 376832,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/ctr/assets/assets.7z",
+        "bytes": 369789,
+        "reason": "blocked_asset_extension:.7z"
+      },
+      {
+        "path": "pkg/msvc/packages/Microsoft.Windows.CppWinRT.3.0.260520.1/build/native/lib/arm64/cppwinrt_fast_forwarder.lib",
+        "bytes": 305552,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "pkg/msvc/packages/Microsoft.Windows.CppWinRT.3.0.260520.1/build/native/lib/x64/cppwinrt_fast_forwarder.lib",
+        "bytes": 259552,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "pkg/emscripten/libretro/browserfs.min.js",
+        "bytes": 249407,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "pkg/emscripten/libretro-thread/jsdeps/browserfs.min.js",
+        "bytes": 249407,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "pkg/msvc/packages/Microsoft.Windows.CppWinRT.3.0.260520.1/build/native/lib/win32/cppwinrt_fast_forwarder.lib",
+        "bytes": 218058,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "libretro-common/samples/formats/rrar/archives/ppmd_lzss_conversion.rar",
+        "bytes": 176700,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "pkg/emscripten/libretro-thread/jsdeps/zip-full.min.js",
+        "bytes": 135801,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/libEGL.dll",
+        "bytes": 130048,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/apple/WebServer/GCDWebUploader/GCDWebUploader.bundle/Contents/Resources/js/jquery.min.js",
+        "bytes": 96381,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "libretro-common/samples/formats/rrar/archives/filter.rar",
+        "bytes": 94301,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/z-1.dll",
+        "bytes": 84480,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/android/phoenix/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 54329,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "pkg/android/phoenix-jelly-bean/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 54329,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/ANGLE/x64/libEGL.dll",
+        "bytes": 47104,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/libGLESv2.dll",
+        "bytes": 46592,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/opengl32.dll",
+        "bytes": 41984,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "libretro-common/samples/formats/rrar/archives/rar5_arm.rar",
+        "bytes": 41082,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "pkg/apple/WebServer/GCDWebUploader/GCDWebUploader.bundle/Contents/Resources/js/bootstrap.min.js",
+        "bytes": 29110,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/ANGLE/x64/libEGL.lib",
+        "bytes": 28550,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/libGLESv1_CM.dll",
+        "bytes": 22528,
+        "reason": "blocked_asset_extension:.dll"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/ANGLE/ARM64/libEGL.lib",
+        "bytes": 20086,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "libretro-common/samples/formats/rrar/archives/compress_best.rar",
+        "bytes": 12186,
+        "reason": "blocked_asset_extension:.rar"
+      },
+      {
+        "path": "pkg/msvc/msvc-uwp/MESA/x64/libEGL.lib",
+        "bytes": 11432,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "pkg/apple/WebServer/GCDWebUploader/GCDWebUploader.bundle/Contents/Resources/js/respond.min.js",
+        "bytes": 4377,
+        "reason": "blocked_asset_extension:.min.js"
+      },
+      {
+        "path": "pkg/apple/WebServer/GCDWebUploader/GCDWebUploader.bundle/Contents/Resources/js/html5shiv.min.js",
+        "bytes": 2429,
+        "reason": "blocked_asset_extension:.min.js"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 100,
+    "present_count": 22,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "screenshot_api",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "memory_inspection",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "scripting",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "camera/drivers/ffmpeg.c",
+            "line": 598,
+            "pattern": "av_frame",
+            "excerpt": "ffmpeg->camera_frame = av_frame_alloc();"
+          },
+          {
+            "path": "camera/drivers/video4linux2.c",
+            "line": 98,
+            "pattern": "video_capture",
+            "excerpt": "req.type                       = V4L2_BUF_TYPE_VIDEO_CAPTURE;"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 1252,
+            "pattern": "screenshot",
+            "excerpt": "GRIFFIN_FULL=\"-DRARCH_INTERNAL -DHAVE_GRIFFIN=1 -DHAVE_MENU -DHAVE_RGUI -DHAVE_XMB -DHAVE_OZONE -DHAVE_MATERIALUI -DHAVE_GFX_WIDGETS -DHAVE_OVERLAY -DHAVE_CONFIGFILE -DHAVE_CHEEVOS -DRC_DISABLE_LUA -DHAVE_RUNAHEAD -DHAVE"
+          },
+          {
+            "path": "cheevos/cheevos.c",
+            "line": 502,
+            "pattern": "screenshot",
+            "excerpt": "#ifdef HAVE_SCREENSHOTS"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "camera/camera_driver.c",
+            "line": 35,
+            "pattern": "libavformat",
+            "excerpt": "#include <libavformat/version.h>"
+          },
+          {
+            "path": "camera/camera_driver.h",
+            "line": 119,
+            "pattern": "ffmpeg",
+            "excerpt": "extern camera_driver_t camera_ffmpeg;"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cores/dynamic_dummy.c",
+            "line": 41,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void retro_set_controller_port_device(unsigned port, unsigned device) { libretro_dummy_retro_set_controller_port_device(port, device); }"
+          },
+          {
+            "path": "cores/internal_cores.h",
+            "line": 54,
+            "pattern": "retro_set_controller_port_device",
+            "excerpt": "void libretro_dummy_retro_set_controller_port_device(unsigned port, unsigned device);"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/common/mmdevice_common.c",
+            "line": 115,
+            "pattern": "gamepad",
+            "excerpt": "* an HDMI sink waking up, or a gamepad with a headphone jack and a"
+          },
+          {
+            "path": "config.def.h",
+            "line": 792,
+            "pattern": "gamepad",
+            "excerpt": "#define DEFAULT_OVERLAY_HIDE_WHEN_GAMEPAD_CONNECTED false"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 1161,
+            "pattern": "keyboard",
+            "excerpt": "# input_driver.c's keyboard lane is HAVE_THREADS only, and what it shares"
+          },
+          {
+            "path": "cheat_manager.c",
+            "line": 1714,
+            "pattern": "keyboard",
+            "excerpt": "input_keyboard_line_complete_t cb)"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cheat_manager.c",
+            "line": 1389,
+            "pattern": "cheat_search",
+            "excerpt": "#define CHEAT_SEARCH_ITEMS(COND) \\"
+          },
+          {
+            "path": "cheat_manager.h",
+            "line": 46,
+            "pattern": "cheat_search",
+            "excerpt": "enum cheat_search_type"
+          }
+        ]
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cheevos/cheevos.c",
+            "line": 1023,
+            "pattern": "savestate",
+            "excerpt": "/* force sending a savestate to clients so they'll drop out of hardcore too */"
+          },
+          {
+            "path": "cheevos/cheevos_menu.c",
+            "line": 331,
+            "pattern": "game_state",
+            "excerpt": "int state = rc_client_get_load_game_state(rcheevos_locals->client);"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "cheevos/cheevos.c",
+            "line": 1023,
+            "pattern": "savestate",
+            "excerpt": "/* force sending a savestate to clients so they'll drop out of hardcore too */"
+          },
+          {
+            "path": "command.c",
+            "line": 829,
+            "pattern": "save_state",
+            "excerpt": "* name: STATE save 1 rather than SAVE_STATE_SLOT 1. */"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/audio_driver.h",
+            "line": 1898,
+            "pattern": "replay",
+            "excerpt": "* frame's audio is to be dropped - a replayed frame during rollback,"
+          },
+          {
+            "path": "command.c",
+            "line": 1237,
+            "pattern": "replay",
+            "excerpt": "else if (map[i].id == RARCH_RECORD_REPLAY_KEY)"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "deps/lua/doc/contents.html",
+            "line": 544,
+            "pattern": "luaL_newstate",
+            "excerpt": "<A HREF=\"manual.html#luaL_newstate\">luaL_newstate</A><BR>"
+          },
+          {
+            "path": "deps/lua/doc/manual.html",
+            "line": 3137,
+            "pattern": "luaL_newstate",
+            "excerpt": "It is used in the auxiliary library by <a href=\"#luaL_newstate\"><code>luaL_newstate</code></a>."
+          }
+        ]
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "audio/drivers/xaudio29.h",
+            "line": 390,
+            "pattern": "debugger",
+            "excerpt": "UINT32 BreakMask;                   /* Message types that will break into the debugger. */"
+          },
+          {
+            "path": "deps/lua/src/lua.h",
+            "line": 419,
+            "pattern": "debugger",
+            "excerpt": "/* Functions to be called by the debugger in specific events */"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 1252,
+            "pattern": "netplay",
+            "excerpt": "GRIFFIN_FULL=\"-DRARCH_INTERNAL -DHAVE_GRIFFIN=1 -DHAVE_MENU -DHAVE_RGUI -DHAVE_XMB -DHAVE_OZONE -DHAVE_MATERIALUI -DHAVE_GFX_WIDGETS -DHAVE_OVERLAY -DHAVE_CONFIGFILE -DHAVE_CHEEVOS -DRC_DISABLE_LUA -DHAVE_RUNAHEAD -DHAVE"
+          },
+          {
+            "path": "audio/audio_driver.c",
+            "line": 84,
+            "pattern": "netplay",
+            "excerpt": "#include \"../network/netplay/netplay.h\""
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 105,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "check \"mod+vorbis (emscripten)\"   \"-DHAVE_RMODTRACKER -DHAVE_RVORBIS\"             $AUDIO"
+          },
+          {
+            "path": "audio/drivers/audioworklet.c",
+            "line": 23,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "#include <emscripten/wasm_worker.h>"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 666,
+            "pattern": "android",
+            "excerpt": "# target - Android, Emscripten, Vita, PS4 - went red at once; a"
+          },
+          {
+            "path": "audio/audio_driver.h",
+            "line": 498,
+            "pattern": "android",
+            "excerpt": "* not always say so; that has broken the Android build before. */"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 264,
+            "pattern": "_WIN32",
+            "excerpt": "# target - VS2005's _WIN32_WINNT 0x0410 and XP's 0x0501. The stack keeps"
+          },
+          {
+            "path": "Makefile",
+            "line": 75,
+            "pattern": "WIN32",
+            "excerpt": "ifneq ($(findstring Win32,$(OS)),)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/apt-install.sh",
+            "line": 34,
+            "pattern": "linux",
+            "excerpt": "for w in /usr/lib/x86_64-linux-gnu/wine/wineserver /usr/lib/wine/wineserver64 \\"
+          },
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 30,
+            "pattern": "__linux__",
+            "excerpt": "HOSTOFF=\"-U__linux__ -U__gnu_linux__ -Ulinux -U__unix__ -U__unix -Uunix\""
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 636,
+            "pattern": "__APPLE__",
+            "excerpt": "arm \"macos\"      apple      \"-D__APPLE__\""
+          },
+          {
+            "path": "Makefile",
+            "line": 307,
+            "pattern": "macOS",
+            "excerpt": "# an older make (macOS ships 3.81) keeps the plain command line, and"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 637,
+            "pattern": "TARGET_OS_IPHONE",
+            "excerpt": "arm \"ios\"        apple      \"-D__APPLE__ -DTARGET_OS_IPHONE=1\""
+          },
+          {
+            "path": ".github/workflows/scripts/ios-legacy-check.sh",
+            "line": 27,
+            "pattern": "UIKit",
+            "excerpt": "if [ -z \"$SDK\" ] || [ ! -d \"$SDK/System/Library/Frameworks/UIKit.framework\" ]; then"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "ai/game_ai.c",
+            "line": 77,
+            "pattern": "LoadLibrary",
+            "excerpt": "g_lib_handle = LoadLibrary(TEXT(\"game_ai.dll\"));"
+          },
+          {
+            "path": "apple_runtime.h",
+            "line": 257,
+            "pattern": "dlsym",
+            "excerpt": "dlsym(RTLD_DEFAULT, \"class_addMethod\"); \\"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 578,
+            "pattern": "headless",
+            "excerpt": "# osmesa is the software context a headless build selects, and"
+          },
+          {
+            "path": "deps/openxr/include/openxr/openxr.h",
+            "line": 2851,
+            "pattern": "headless",
+            "excerpt": "// XR_MND_headless is a preprocessor guard. Do not pass it to API calls."
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": ".github/workflows/scripts/compile-matrix.sh",
+            "line": 129,
+            "pattern": "bot",
+            "excerpt": "# and its bodies must both follow that one choice.  When they were two"
+          },
+          {
+            "path": "Makefile",
+            "line": 364,
+            "pattern": "bot",
+            "excerpt": "# metal.m compiles correctly under BOTH ARC and MRC (its ownership"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 4880,
+    "scanned_bytes": 83895405,
+    "scan_truncated": true,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 2086,
+    "scanned_bytes": 42061456,
+    "scan_truncated": true
+  },
+  "local_content_hash": "2e97cac1342eedb858b522362ae592a29b9d8101b1612657433c01738f45f44e",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

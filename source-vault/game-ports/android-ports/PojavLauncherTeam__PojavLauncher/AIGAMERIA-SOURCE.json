@@ -1,0 +1,726 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "pojavlauncherteam-pojavlauncher",
+  "title": "PojavLauncher",
+  "category": "game-ports",
+  "subcategory": "android-ports",
+  "kind": "android_game_launcher",
+  "platforms": [
+    "Android",
+    "iOS",
+    "Minecraft Java Edition"
+  ],
+  "execution_targets": [
+    "Android",
+    "iOS",
+    "Touch controls"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/PojavLauncherTeam/PojavLauncher",
+  "repository_owner": "PojavLauncherTeam",
+  "repository_name": "PojavLauncher",
+  "repository_full_name": "PojavLauncherTeam/PojavLauncher",
+  "original_repository_input": "PojavLauncherTeam/PojavLauncher",
+  "upstream_default_branch": "v3_openjdk",
+  "upstream_commit_sha": "b12ad048157b3aa255d078c235dd4571e1900309",
+  "upstream_commit_url": "https://github.com/PojavLauncherTeam/PojavLauncher/commit/b12ad048157b3aa255d078c235dd4571e1900309",
+  "upstream_version": "v3_openjdk@b12ad048157b",
+  "upstream_description": "A Minecraft: Java Edition Launcher for Android and iOS based on Boardwalk. Succeeded by https://github.com/AngelAuraMC/Amethyst-Android",
+  "upstream_stars": 9587,
+  "upstream_forks": 2818,
+  "upstream_pushed_at": "2025-09-23T20:12:28Z",
+  "upstream_size_kb": 907961,
+  "upstream_language": "Java",
+  "upstream_archived": true,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:51:59.794Z",
+  "local_directory": "source-vault/game-ports/android-ports/PojavLauncherTeam__PojavLauncher",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "70 files and 0 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "ARCHIVED_BUT_USABLE",
+  "license": {
+    "identifier": "LGPL-3.0",
+    "spdx_identifier": "LGPL-3.0",
+    "name": "GNU Lesser General Public License v3.0",
+    "status": "DETECTED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "lgpl-3.0",
+      "name": "GNU Lesser General Public License v3.0",
+      "spdx_id": "LGPL-3.0",
+      "url": "https://api.github.com/licenses/lgpl-3.0",
+      "node_id": "MDc6TGljZW5zZTEy"
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "Upstream repository is archived; maintenance may have stopped.",
+    "70 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "Minecraft Java Edition launcher for Android and iOS with touch controls.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 570,
+    "directory_count": 184,
+    "total_bytes": 5751257,
+    "source_file_count": 342,
+    "source_bytes": 2936975,
+    "license_files": [
+      "LICENSE"
+    ],
+    "readme_files": [
+      "README.md"
+    ],
+    "build_files": [
+      "app_pojavlauncher/build.gradle",
+      "arc_dns_injector/build.gradle",
+      "build.gradle",
+      "forge_installer/build.gradle",
+      "jre_lwjgl3glfw/build.gradle"
+    ],
+    "test_markers": [],
+    "example_markers": [],
+    "docs_markers": [
+      "README.md",
+      "dataremoval.md"
+    ],
+    "ci_markers": [
+      ".github/workflows/android.yml"
+    ],
+    "gitmodules_present": false,
+    "declared_submodules": [],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 7,
+      "(no extension)": 13,
+      ".md": 2,
+      ".iml": 2,
+      ".gradle": 6,
+      ".keystore": 1,
+      ".pro": 1,
+      ".xml": 158,
+      ".txt": 4,
+      ".policy": 1,
+      ".json": 2,
+      ".png": 26,
+      ".conf": 1,
+      ".java": 291,
+      ".mk": 2,
+      ".h": 17,
+      ".c": 22,
+      ".webp": 4,
+      ".ttf": 2,
+      ".jks": 1,
+      ".properties": 2,
+      ".bat": 2,
+      ".z": 1,
+      ".sh": 2
+    },
+    "top_level_entries": [
+      ".github",
+      ".gitignore",
+      "GPLAY_PRIVACY_POLICY",
+      "LICENSE",
+      "PRIVACY_POLICY_ru",
+      "README.md",
+      "app_pojavlauncher",
+      "arc_dns_injector",
+      "build.gradle",
+      "crowdin.yml",
+      "dataremoval.md",
+      "forge_installer",
+      "gradle",
+      "gradle.properties",
+      "gradlew",
+      "gradlew.bat",
+      "jre_lwjgl3glfw",
+      "scripts",
+      "settings.gradle"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 70,
+    "removed_generated_dirs_count": 0,
+    "removed_bytes": 141127470,
+    "removed_files_examples": [
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86/libopenal.so",
+        "bytes": 17228488,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86_64/libopenal.so",
+        "bytes": 16112824,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/libopenal.so",
+        "bytes": 15914936,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/armeabi-v7a/libopenal.so",
+        "bytes": 15289544,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86_64/libOSMesa.so",
+        "bytes": 14532888,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/libOSMesa.so",
+        "bytes": 13322080,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/armeabi-v7a/libOSMesa.so",
+        "bytes": 12806436,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/libvulkan_freedreno.so",
+        "bytes": 7763168,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/assets/components/lwjgl3/lwjgl-glfw-classes.jar",
+        "bytes": 2940058,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86/libgl4es_114.so",
+        "bytes": 2808944,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86_64/libgl4es_114.so",
+        "bytes": 2760568,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/libgl4es_114.so",
+        "bytes": 2649480,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/armeabi-v7a/libgl4es_114.so",
+        "bytes": 1713044,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "jre_lwjgl3glfw/libs/lwjgl-opengl.jar",
+        "bytes": 932447,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86_64/libfreetype.so",
+        "bytes": 795216,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "jre_lwjgl3glfw/libs/lwjgl.jar",
+        "bytes": 777773,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86/libfreetype.so",
+        "bytes": 765656,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/libfreetype.so",
+        "bytes": 706136,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/armeabi-v7a/libfreetype.so",
+        "bytes": 651984,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/liblwjgl.so",
+        "bytes": 495456,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/libs/ExagearApacheCommons.jar",
+        "bytes": 474005,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86_64/liblwjgl.so",
+        "bytes": 471184,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "jre_lwjgl3glfw/libs/lwjgl-freetype.jar",
+        "bytes": 450170,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86/liblwjgl_opengl.so",
+        "bytes": 439024,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86/liblwjgl_nanovg.so",
+        "bytes": 432984,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86/liblwjgl_stb.so",
+        "bytes": 426088,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86_64/liblwjgl_nanovg.so",
+        "bytes": 419656,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86/liblwjgl.so",
+        "bytes": 419540,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86_64/liblwjgl_stb.so",
+        "bytes": 412368,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/armeabi-v7a/liblwjgl.so",
+        "bytes": 387072,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/x86_64/liblwjgl_opengl.so",
+        "bytes": 374504,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/liblwjgl_opengl.so",
+        "bytes": 360280,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/liblwjgl_nanovg.so",
+        "bytes": 351376,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/armeabi-v7a/liblwjgl_nanovg.so",
+        "bytes": 350996,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/liblwjgl_stb.so",
+        "bytes": 347408,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/armeabi-v7a/liblwjgl_stb.so",
+        "bytes": 326112,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/armeabi-v7a/liblwjgl_opengl.so",
+        "bytes": 301760,
+        "reason": "blocked_asset_extension:.so"
+      },
+      {
+        "path": "app_pojavlauncher/libs/gson-2.8.6.jar",
+        "bytes": 239939,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "jre_lwjgl3glfw/libs/lwjgl-lwjglx.jar",
+        "bytes": 229866,
+        "reason": "blocked_asset_extension:.jar"
+      },
+      {
+        "path": "app_pojavlauncher/src/main/jniLibs/arm64-v8a/libVkLayer_khronos_timeline_semaphore.so",
+        "bytes": 214936,
+        "reason": "blocked_asset_extension:.so"
+      }
+    ],
+    "removed_generated_dirs_examples": []
+  },
+  "submodules": {
+    "declared": [],
+    "missing": [],
+    "update": {
+      "attempted": false,
+      "exit_code": null,
+      "reason": "no .gitmodules file",
+      "output_tail": ""
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 73,
+    "present_count": 16,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "frame_capture",
+      "video_output_access",
+      "input_injection",
+      "controller_api",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "debugging_api",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/jni/GL/gl.h",
+            "line": 1209,
+            "pattern": "glReadPixels",
+            "excerpt": "GLAPI void GLAPIENTRY glReadPixels( GLint x, GLint y,"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/jni/ctxbridges/osmesa_loader.c",
+            "line": 20,
+            "pattern": "glReadPixels",
+            "excerpt": "void (*glReadPixels_p) (GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void * data);"
+          }
+        ]
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": false,
+        "evidence": []
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java",
+            "line": 59,
+            "pattern": "ffmpeg",
+            "excerpt": "import net.kdt.pojavlaunch.plugins.FFmpegPlugin;"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/plugins/FFmpegPlugin.java",
+            "line": 10,
+            "pattern": "ffmpeg",
+            "excerpt": "public class FFmpegPlugin {"
+          }
+        ]
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/customcontrols/buttons/ControlJoystick.java",
+            "line": 45,
+            "pattern": "sendInput",
+            "excerpt": "private static void sendInput(int[] keys, boolean isDown) {"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/customcontrols/gamepad/Gamepad.java",
+            "line": 163,
+            "pattern": "sendInput",
+            "excerpt": "public static void sendInput(short[] keycodes, boolean isDown){"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/build.gradle",
+            "line": 216,
+            "pattern": "gamepad",
+            "excerpt": "implementation 'com.github.Mathias-Boulay:android_gamepad_remapper:2.0.3'"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/MinecraftGLSurface.java",
+            "line": 30,
+            "pattern": "gamepad",
+            "excerpt": "import net.kdt.pojavlaunch.customcontrols.gamepad.DefaultDataProvider;"
+          }
+        ]
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/AWTInputBridge.java",
+            "line": 7,
+            "pattern": "mouse",
+            "excerpt": "public static final int EVENT_TYPE_MOUSE_BUTTON = 1006;"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/AWTInputEvent.java",
+            "line": 364,
+            "pattern": "keyboard",
+            "excerpt": "/* F13 - F24 are used on IBM 3270 keyboard; use random range for constants. */"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MicrosoftLoginFragment.java",
+            "line": 93,
+            "pattern": "savestate",
+            "excerpt": "mWebview.saveState(outState);"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MicrosoftLoginFragment.java",
+            "line": 93,
+            "pattern": "savestate",
+            "excerpt": "mWebview.saveState(outState);"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": false,
+        "evidence": []
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/jni/Android.mk",
+            "line": 6,
+            "pattern": "debugger",
+            "excerpt": "# include $(HERE_PATH)/crash_dump/debuggerd/Android.mk"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": false,
+        "evidence": []
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/build.gradle",
+            "line": 2,
+            "pattern": "android",
+            "excerpt": "id 'com.android.application' version '8.7.2'"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/com/ipaulpro/afilechooser/FileListAdapter.java",
+            "line": 19,
+            "pattern": "android",
+            "excerpt": "import android.content.*;"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/jni/GL/gl.h",
+            "line": 34,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32) && !defined(__WIN32__) && !defined(__CYGWIN__)"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/jni/GL/glext.h",
+            "line": 37,
+            "pattern": "_WIN32",
+            "excerpt": "#if defined(_WIN32) && !defined(APIENTRY) && !defined(__CYGWIN__) && !defined(__SCITECH_SNAP__)"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/AWTInputEvent.java",
+            "line": 170,
+            "pattern": "X11",
+            "excerpt": "public static final int VK_CONTROL        = 0x11;"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java",
+            "line": 397,
+            "pattern": "X11",
+            "excerpt": "javaArgList.add(\"-Dcacio.font.fontmanager=sun.awt.X11FontManager\");"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "jre_lwjgl3glfw/src/main/java/org/lwjgl/glfw/GLFW.java",
+            "line": 370,
+            "pattern": "Cocoa",
+            "excerpt": "GLFW_COCOA_CHDIR_RESOURCES = 0x51001,"
+          },
+          {
+            "path": "jre_lwjgl3glfw/src/main/java/org/lwjgl/glfw/GLFWNativeCocoa.java",
+            "line": 5,
+            "pattern": "Cocoa",
+            "excerpt": "public class GLFWNativeCocoa {"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/ImportControlActivity.java",
+            "line": 29,
+            "pattern": "ios",
+            "excerpt": "@SuppressWarnings(\"IOStreamConstructor\")"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java",
+            "line": 100,
+            "pattern": "ios",
+            "excerpt": "@SuppressWarnings(\"IOStreamConstructor\")"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/build.gradle",
+            "line": 1,
+            "pattern": "plugin",
+            "excerpt": "plugins {"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/AWTInputBridge.java",
+            "line": 38,
+            "pattern": "LoadLibrary",
+            "excerpt": "System.loadLibrary(\"pojavexec_awt\");"
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java",
+            "line": 395,
+            "pattern": "headless",
+            "excerpt": "javaArgList.add(\"-Djava.awt.headless=false\");"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/utils/JREUtils.java",
+            "line": 88,
+            "pattern": "headless",
+            "excerpt": "dlopen(findInLdLibPath(\"libawt_headless.so\"));"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "app_pojavlauncher/src/main/java/com/kdt/mcgui/ProgressLayout.java",
+            "line": 86,
+            "pattern": "bot",
+            "excerpt": "setBackgroundColor(getResources().getColor(R.color.background_bottom_bar));"
+          },
+          {
+            "path": "app_pojavlauncher/src/main/java/com/kdt/mcgui/TextProgressBar.java",
+            "line": 48,
+            "pattern": "bot",
+            "excerpt": "mTextPaint.setTextSize((float) ((getHeight()- getPaddingBottom() - getPaddingTop()) * 0.55));"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 342,
+    "scanned_bytes": 1861291,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 516,
+    "scanned_bytes": 3030033,
+    "scan_truncated": false
+  },
+  "local_content_hash": "afb7734598d916496ce1d777055e9a3a16e9bc5cbfe57d22e8839448ce737b83",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}

@@ -1,0 +1,143 @@
+#version 460
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, r32ui) uniform writeonly uimageBuffer _8;
+
+void main()
+{
+    if (!(gl_GlobalInvocationID.x == 0u))
+    {
+        uint _25 = 0u;
+        uint _27 = gl_GlobalInvocationID.x;
+        uint _29 = gl_GlobalInvocationID.y;
+        uint _31 = gl_GlobalInvocationID.z;
+        bool _33;
+        for (;;)
+        {
+            _33 = _31 < 10u;
+            if (_33)
+            {
+                imageStore(_8, int(_29), uvec4(20u));
+            }
+            else
+            {
+                if (_29 < 5u)
+                {
+                    imageStore(_8, int(_31), uvec4(40u));
+                }
+            }
+            uint _28 = _27 + 1u;
+            uint _26 = _25 + 1u;
+            if (_26 < _28)
+            {
+                _25 = _26;
+                _27 = _28;
+                _29++;
+                _31++;
+                continue;
+            }
+            else
+            {
+                break;
+            }
+        }
+    }
+}
+
+
+#if 0
+// SPIR-V disassembly
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 61
+; Schema: 0
+OpCapability Shader
+OpCapability ImageBuffer
+OpCapability VulkanMemoryModel
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %8 %12
+OpExecutionMode %3 LocalSize 1 1 1
+OpName %3 "main"
+OpDecorate %8 DescriptorSet 0
+OpDecorate %8 Binding 0
+OpDecorate %8 NonReadable
+OpDecorate %12 BuiltIn GlobalInvocationId
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeImage %5 Buffer 0 0 0 2 R32ui
+%7 = OpTypePointer UniformConstant %6
+%8 = OpVariable %7 UniformConstant
+%10 = OpTypeVector %5 3
+%11 = OpTypePointer Input %10
+%12 = OpVariable %11 Input
+%13 = OpTypePointer Input %5
+%15 = OpConstant %5 0
+%17 = OpTypeBool
+%20 = OpConstant %5 2
+%23 = OpConstant %5 1
+%34 = OpConstant %5 10
+%36 = OpConstant %5 5
+%37 = OpConstant %5 40
+%38 = OpTypeVector %5 4
+%40 = OpConstant %5 20
+%43 = OpTypePointer Function %5
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %48
+%48 = OpLabel
+%9 = OpLoad %6 %8
+%14 = OpAccessChain %13 %12 %15
+%16 = OpLoad %5 %14
+%18 = OpIEqual %17 %16 %15
+OpSelectionMerge %59 None
+OpBranchConditional %18 %59 %49
+%49 = OpLabel
+%19 = OpAccessChain %13 %12 %20
+%21 = OpLoad %5 %19
+%22 = OpAccessChain %13 %12 %23
+%24 = OpLoad %5 %22
+OpBranch %50
+%50 = OpLabel
+%25 = OpPhi %5 %15 %49 %26 %57
+%27 = OpPhi %5 %16 %49 %28 %57
+%29 = OpPhi %5 %24 %49 %30 %57
+%31 = OpPhi %5 %21 %49 %32 %57
+%33 = OpULessThan %17 %31 %34
+OpLoopMerge %58 %57 None
+OpBranch %51
+%51 = OpLabel
+OpSelectionMerge %56 None
+OpBranchConditional %33 %55 %52
+%52 = OpLabel
+%35 = OpULessThan %17 %29 %36
+OpSelectionMerge %54 None
+OpBranchConditional %35 %53 %54
+%53 = OpLabel
+%39 = OpCompositeConstruct %38 %37 %37 %37 %37
+OpImageWrite %9 %31 %39 NonPrivateTexel
+OpBranch %54
+%54 = OpLabel
+OpBranch %56
+%55 = OpLabel
+%41 = OpCompositeConstruct %38 %40 %40 %40 %40
+OpImageWrite %9 %29 %41 NonPrivateTexel
+OpBranch %56
+%56 = OpLabel
+OpBranch %57
+%57 = OpLabel
+%28 = OpIAdd %5 %27 %23
+%30 = OpIAdd %5 %29 %23
+%32 = OpIAdd %5 %31 %23
+%26 = OpIAdd %5 %25 %23
+%42 = OpULessThan %17 %26 %28
+OpBranchConditional %42 %50 %58
+%58 = OpLabel
+OpBranch %59
+%59 = OpLabel
+OpBranch %60
+%60 = OpLabel
+OpReturn
+OpFunctionEnd
+#endif

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T09:38:29.734Z",
+  "read_only_static_endpoints": {
+    "catalog": "/api/v1/runtime/catalog",
+    "platforms": "/api/v1/runtime/platforms",
+    "compatibility": "/api/v1/runtime/compatibility",
+    "license_audit": "/api/v1/runtime/licenses"
+  },
+  "dynamic_api_endpoints": {
+    "health": "/api/v1/runtime/health",
+    "catalog": "/api/v1/runtime/catalog",
+    "platforms": "/api/v1/runtime/platforms",
+    "compatibility": "/api/v1/runtime/compatibility",
+    "resolve": "/api/v1/runtime/resolve",
+    "install": "/api/v1/runtime/install",
+    "launch": "/api/v1/runtime/launch",
+    "pause": "/api/v1/runtime/pause",
+    "resume": "/api/v1/runtime/resume",
+    "stop": "/api/v1/runtime/stop",
+    "save_state": "/api/v1/runtime/save-state",
+    "load_state": "/api/v1/runtime/load-state",
+    "status": "/api/v1/runtime/status"
+  },
+  "authentication": "Bearer token required for dynamic endpoints except health; static JSON files are public source metadata.",
+  "counts": {
+    "imported_source_projects": 101,
+    "runtime_entries": 101,
+    "adapter_implemented": 20,
+    "build_verified": 8,
+    "runtime_verified": 1,
+    "functionally_verified": 1,
+    "license_classifications": {
+      "APPROVED_WITH_RESTRICTIONS": 45,
+      "APPROVED": 38,
+      "REVIEW_REQUIRED": 18
+    },
+    "source_manifest_imported_count": 101,
+    "source_manifest_generated_at": "2026-12-18T01:00:21.086Z"
+  }
+}

@@ -1,6 +1,6 @@
 # AIGAMERIA Universal Gaming Source Vault — Index
 
-Generated 2026-12-17T22:11:36.550Z. Import date 2026-12-17.
+Generated 2026-12-18T01:00:21.086Z. Import date 2026-12-18.
 
 This index links to locally stored upstream source snapshots. A link to a project directory is a real directory in this repository, not an external URL. Upstream links are provenance references only.
 
@@ -10,16 +10,16 @@ This index links to locally stored upstream source snapshots. A link to a projec
 | --- | --- |
 | Discovered projects (catalog + GitHub discovery) | 269 |
 | Catalog candidates | 178 |
-| Imported source repositories | 38 |
+| Imported source repositories | 101 |
 | Imported emulator cores | 21 |
-| Imported game ports | 0 |
-| Imported game engines | 0 |
-| Imported modding projects | 1 |
-| Imported AI Gaming tools | 0 |
-| Build verified / partial / not buildable | 2 / 0 / 3 |
-| Source storage (uncompressed) | 824 MB (863781604 bytes) |
-| Imported source files / code files | 36267 / 28203 |
-| Catalog candidates not imported | 140 |
+| Imported game ports | 12 |
+| Imported game engines | 11 |
+| Imported modding projects | 14 |
+| Imported AI Gaming tools | 15 |
+| Build verified / partial / not buildable | 8 / 0 / 0 |
+| Source storage (uncompressed) | 3.69 GB (3959869676 bytes) |
+| Imported source files / code files | 218429 / 130766 |
+| Catalog candidates not imported | 77 |
 
 
 ## Required reports
@@ -40,10 +40,14 @@ This index links to locally stored upstream source snapshots. A link to a projec
 
 | Bucket | Local directory | Imported | Not imported |
 | --- | --- | --- | --- |
+| ai-gaming | [source-vault/ai-gaming](source-vault/ai-gaming/) | 15 | 12 |
 | emulator-cores | [source-vault/emulator-cores](source-vault/emulator-cores/) | 21 | 1 |
-| emulators | [source-vault/emulators](source-vault/emulators/) | 10 | 41 |
-| modding | [source-vault/modding](source-vault/modding/) | 1 | 21 |
-| multi-system | [source-vault/multi-system](source-vault/multi-system/) | 6 | 3 |
+| emulators | [source-vault/emulators](source-vault/emulators/) | 13 | 38 |
+| game-engines | [source-vault/game-engines](source-vault/game-engines/) | 11 | 8 |
+| game-ports | [source-vault/game-ports](source-vault/game-ports/) | 12 | 9 |
+| modding | [source-vault/modding](source-vault/modding/) | 14 | 8 |
+| multi-system | [source-vault/multi-system](source-vault/multi-system/) | 8 | 1 |
+| pc-compatibility | [source-vault/pc-compatibility](source-vault/pc-compatibility/) | 7 | 0 |
 
 
 ## All imported source snapshots
@@ -58,19 +62,24 @@ This index links to locally stored upstream source snapshots. A link to a projec
 | **js-dos** | [source](source-vault/emulators/dos/caiiiycuk__js-dos/) | [caiiiycuk/js-dos](https://github.com/caiiiycuk/js-dos) | DOS | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 68/100 |
 | **v86** | [source](source-vault/emulators/dos/copy__v86/) | [copy/v86](https://github.com/copy/v86) | x86 PC, DOS, Windows compatibility | BSD-2-Clause | HEALTHY_VERIFIED | NOT_PROBED | 59/100 |
 | **bsnes** | [source](source-vault/emulators/nintendo/bsnes-emu__bsnes/) | [bsnes-emu/bsnes](https://github.com/bsnes-emu/bsnes) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
+| **Cemu** | [source](source-vault/emulators/nintendo/cemu-project__Cemu/) | [cemu-project/Cemu](https://github.com/cemu-project/Cemu) | Wii U | MPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
+| **Dolphin** | [source](source-vault/emulators/nintendo/dolphin-emu__dolphin/) | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | GameCube, Wii | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **FCEUX** | [source](source-vault/emulators/nintendo/TASEmulators__fceux/) | [TASEmulators/fceux](https://github.com/TASEmulators/fceux) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 | **melonDS** | [source](source-vault/emulators/nintendo/melonDS-emu__melonDS/) | [melonDS-emu/melonDS](https://github.com/melonDS-emu/melonDS) | Nintendo DS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 77/100 |
 | **Mesen 2** | [source](source-vault/emulators/nintendo/SourMesen__Mesen2/) | [SourMesen/Mesen2](https://github.com/SourMesen/Mesen2) | NES, SNES, Game Boy, Game Boy Advance, PC Engine | GPL-3.0 | ARCHIVED_BUT_USABLE | NOT_PROBED | 91/100 |
 | **mupen64plus-core** | [source](source-vault/emulators/nintendo/mupen64plus__mupen64plus-core/) | [mupen64plus/mupen64plus-core](https://github.com/mupen64plus/mupen64plus-core) | Nintendo 64 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 73/100 |
+| **Snes9x** | [source](source-vault/emulators/nintendo/snes9xgit__snes9x/) | [snes9xgit/snes9x](https://github.com/snes9xgit/snes9x) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 
 ### multi-system
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | HEALTHY_VERIFIED | FAILED | 100/100 |
+| **SDL** | [source](source-vault/multi-system/controllers/libsdl-org__SDL/) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | Windows, Linux, macOS, iOS, Android, Browser | Zlib | BUILD_VERIFIED | PASSED | 100/100 |
 | **Nostalgist.js** | [source](source-vault/multi-system/frameworks/arianrhodsandlot__nostalgist/) | [arianrhodsandlot/nostalgist](https://github.com/arianrhodsandlot/nostalgist) | Browser, WebAssembly | MIT | HEALTHY_VERIFIED | NOT_PROBED | 68/100 |
+| **BizHawk** | [source](source-vault/multi-system/frontends/TASEmulators__BizHawk/) | [TASEmulators/BizHawk](https://github.com/TASEmulators/BizHawk) | SNES, NES, Game Boy, Nintendo 64, PlayStation 1, Sega Genesis, Atari 2600, Arcade | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **EmulatorJS** | [source](source-vault/multi-system/frontends/EmulatorJS__EmulatorJS/) | [EmulatorJS/EmulatorJS](https://github.com/EmulatorJS/EmulatorJS) | Browser, WebAssembly | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
 | **EmulatorJS (ethanaobrien)** | [source](source-vault/multi-system/frontends/ethanaobrien__EmulatorJS/) | [ethanaobrien/EmulatorJS](https://github.com/ethanaobrien/EmulatorJS) | Browser, WebAssembly | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
+| **RetroArch** | [source](source-vault/multi-system/frontends/libretro__RetroArch/) | [libretro/RetroArch](https://github.com/libretro/RetroArch) | Cross-platform | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
 | **WebRetro** | [source](source-vault/multi-system/frontends/BinBashBanana__webretro/) | [BinBashBanana/webretro](https://github.com/BinBashBanana/webretro) | Browser, WebAssembly | MIT | HEALTHY_VERIFIED | NOT_PROBED | 59/100 |
 | **webЯcade** | [source](source-vault/multi-system/frontends/webrcade__webrcade/) | [webrcade/webrcade](https://github.com/webrcade/webrcade) | Browser, WebAssembly | Apache-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 32/100 |
 
@@ -93,18 +102,96 @@ This index links to locally stored upstream source snapshots. A link to a projec
 | **MAME 2003-Plus libretro core** | [source](source-vault/emulator-cores/libretro/libretro__mame2003-plus-libretro/) | [libretro/mame2003-plus-libretro](https://github.com/libretro/mame2003-plus-libretro) | Arcade, MAME 0.78-era systems | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 | **melonDS libretro core** | [source](source-vault/emulator-cores/libretro/libretro__melonDS/) | [libretro/melonDS](https://github.com/libretro/melonDS) | Nintendo DS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **Mupen64Plus-Next libretro core** | [source](source-vault/emulator-cores/libretro/libretro__mupen64plus-libretro-nx/) | [libretro/mupen64plus-libretro-nx](https://github.com/libretro/mupen64plus-libretro-nx) | Nintendo 64 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
-| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | [libretro/nestopia](https://github.com/libretro/nestopia) | NES, Famicom | GPL-2.0 | HEALTHY_VERIFIED | FAILED | 77/100 |
+| **Nestopia libretro core** | [source](source-vault/emulator-cores/libretro/libretro__nestopia/) | [libretro/nestopia](https://github.com/libretro/nestopia) | NES, Famicom | GPL-2.0 | BUILD_VERIFIED | PASSED | 77/100 |
 | **PCSX-ReARMed libretro core** | [source](source-vault/emulator-cores/libretro/libretro__pcsx_rearmed/) | [libretro/pcsx_rearmed](https://github.com/libretro/pcsx_rearmed) | PlayStation 1 | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
 | **PicoDrive libretro core** | [source](source-vault/emulator-cores/libretro/libretro__picodrive/) | [libretro/picodrive](https://github.com/libretro/picodrive) | Sega Genesis / Mega Drive, Sega CD, Sega 32X | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
-| **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | Atari 7800 | GPL-2.0 | HEALTHY_VERIFIED | FAILED | 68/100 |
+| **ProSystem libretro core** | [source](source-vault/emulator-cores/libretro/libretro__prosystem-libretro/) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | Atari 7800 | GPL-2.0 | BUILD_VERIFIED | PASSED | 68/100 |
 | **Snes9x libretro core** | [source](source-vault/emulator-cores/libretro/libretro__snes9x/) | [libretro/snes9x](https://github.com/libretro/snes9x) | SNES, Super Famicom | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 | **Virtual Jaguar libretro core** | [source](source-vault/emulator-cores/libretro/libretro__virtualjaguar-libretro/) | [libretro/virtualjaguar-libretro](https://github.com/libretro/virtualjaguar-libretro) | Atari Jaguar, Atari Jaguar CD | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 100/100 |
+
+### pc-compatibility
+
+| Project | Local source | Upstream | Platforms | License | Health | Build | AI score |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **box64** | [source](source-vault/pc-compatibility/box64/ptitSeb__box64/) | [ptitSeb/box64](https://github.com/ptitSeb/box64) | Linux ARM64, Android, x86_64 games on ARM64 | MIT | HEALTHY_VERIFIED | NOT_PROBED | 82/100 |
+| **box86** | [source](source-vault/pc-compatibility/box64/ptitSeb__box86/) | [ptitSeb/box86](https://github.com/ptitSeb/box86) | Linux ARM32, x86 games on ARM32 | MIT | HEALTHY_VERIFIED | NOT_PROBED | 73/100 |
+| **DXVK** | [source](source-vault/pc-compatibility/dxvk/doitsujin__dxvk/) | [doitsujin/dxvk](https://github.com/doitsujin/dxvk) | Linux, Windows, D3D9/D3D10/D3D11 over Vulkan | Zlib | HEALTHY_VERIFIED | NOT_PROBED | 77/100 |
+| **VKD3D-Proton** | [source](source-vault/pc-compatibility/dxvk/HansKristian-Work__vkd3d-proton/) | [HansKristian-Work/vkd3d-proton](https://github.com/HansKristian-Work/vkd3d-proton) | Linux, Windows, Direct3D 12 over Vulkan | LGPL-2.1 | HEALTHY_VERIFIED | NOT_PROBED | 59/100 |
+| **FEX** | [source](source-vault/pc-compatibility/fex/FEX-Emu__FEX/) | [FEX-Emu/FEX](https://github.com/FEX-Emu/FEX) | Linux ARM64, x86/x86_64 games on ARM64 | MIT | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
+| **Proton** | [source](source-vault/pc-compatibility/proton/ValveSoftware__Proton/) | [ValveSoftware/Proton](https://github.com/ValveSoftware/Proton) | Linux, Steam Deck, Windows games | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 68/100 |
+| **Wine** | [source](source-vault/pc-compatibility/wine/wine-mirror__wine/) | [wine-mirror/wine](https://github.com/wine-mirror/wine) | Linux, macOS, Windows API compatibility | UNVERIFIED | SOURCE_ONLY | NOT_PROBED | 91/100 |
+
+### game-ports
+
+| Project | Local source | Upstream | Platforms | License | Health | Build | AI score |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **p5r-android** | [source](source-vault/game-ports/android-ports/Brandon04Gonzalez__p5r-android/) | [Brandon04Gonzalez/p5r-android](https://github.com/Brandon04Gonzalez/p5r-android) | Android, Persona 5 Royal | MIT | EXPERIMENTAL | NOT_PROBED | 73/100 |
+| **PojavLauncher** | [source](source-vault/game-ports/android-ports/PojavLauncherTeam__PojavLauncher/) | [PojavLauncherTeam/PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher) | Android, iOS, Minecraft Java Edition | LGPL-3.0 | ARCHIVED_BUT_USABLE | NOT_PROBED | 73/100 |
+| **ra-port (Red Alert native port)** | [source](source-vault/game-ports/android-ports/dk8827__ra-port/) | [dk8827/ra-port](https://github.com/dk8827/ra-port) | Android, iOS, Linux, macOS | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
+| **openrw.js** | [source](source-vault/game-ports/browser-ports/screeny05__openrw.js/) | [screeny05/openrw.js](https://github.com/screeny05/openrw.js) | Browser, WebGL, TypeScript | GPL-3.0 | EXPERIMENTAL | NOT_PROBED | 23/100 |
+| **DevilutionX** | [source](source-vault/game-ports/pc-ports/diasurgical__devilutionX/) | [diasurgical/DevilutionX](https://github.com/diasurgical/DevilutionX) | PC, Linux, Windows, macOS, Android, iOS, Nintendo Switch | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 77/100 |
+| **fheroes2** | [source](source-vault/game-ports/pc-ports/ihhub__fheroes2/) | [ihhub/fheroes2](https://github.com/ihhub/fheroes2) | PC, Linux, Windows, macOS, Android, iOS, WebAssembly | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
+| **OpenLara** | [source](source-vault/game-ports/pc-ports/XProger__OpenLara/) | [XProger/OpenLara](https://github.com/XProger/OpenLara) | PC, Browser, WebAssembly, Android, iOS, Nintendo Switch, Xbox | BSD-2-Clause | HEALTHY_VERIFIED | NOT_PROBED | 82/100 |
+| **OpenRW** | [source](source-vault/game-ports/pc-ports/rwengine__openrw/) | [rwengine/openrw](https://github.com/rwengine/openrw) | PC, Linux, Windows, macOS | GPL-3.0 | EXPERIMENTAL | NOT_PROBED | 86/100 |
+| **OpenXcom** | [source](source-vault/game-ports/pc-ports/OpenXcom__OpenXcom/) | [OpenXcom/OpenXcom](https://github.com/OpenXcom/OpenXcom) | PC, Linux, Windows, macOS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 77/100 |
+| **Ship of Harkinian (Shipwright)** | [source](source-vault/game-ports/pc-ports/HarbourMasters__Shipwright/) | [HarbourMasters/Shipwright](https://github.com/HarbourMasters/Shipwright) | PC, Linux, Windows, macOS, Nintendo Switch | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 73/100 |
+| **sm64ex** | [source](source-vault/game-ports/pc-ports/sm64pc__sm64ex/) | [sm64pc/sm64ex](https://github.com/sm64pc/sm64ex) | PC, Linux, Windows, macOS | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 77/100 |
+| **VCMI** | [source](source-vault/game-ports/pc-ports/vcmi__vcmi/) | [vcmi/vcmi](https://github.com/vcmi/vcmi) | PC, Linux, Windows, macOS, Android, iOS | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 95/100 |
+
+### game-engines
+
+| Project | Local source | Upstream | Platforms | License | Health | Build | AI score |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Colyseus** | [source](source-vault/game-engines/browser-multiplayer/colyseus__colyseus/) | [colyseus/colyseus](https://github.com/colyseus/colyseus) | Node.js, Browser | MIT | HEALTHY_VERIFIED | NOT_PROBED | 73/100 |
+| **geckos.io** | [source](source-vault/game-engines/browser-multiplayer/geckosio__geckos.io/) | [geckosio/geckos.io](https://github.com/geckosio/geckos.io) | Node.js, Browser, WebRTC | BSD-3-Clause | HEALTHY_VERIFIED | NOT_PROBED | 14/100 |
+| **Lance** | [source](source-vault/game-engines/browser-multiplayer/lance-gg__lance/) | [lance-gg/lance](https://github.com/lance-gg/lance) | Node.js, Browser | Apache-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 41/100 |
+| **Socket.IO** | [source](source-vault/game-engines/browser-multiplayer/socketio__socket.io/) | [socketio/socket.io](https://github.com/socketio/socket.io) | Node.js, Browser | MIT | HEALTHY_VERIFIED | NOT_PROBED | 32/100 |
+| **CorsixTH** | [source](source-vault/game-engines/reimplementations/CorsixTH__CorsixTH/) | [CorsixTH/CorsixTH](https://github.com/CorsixTH/CorsixTH) | PC, Linux, Windows, macOS | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 73/100 |
+| **OpenMW** | [source](source-vault/game-engines/reimplementations/OpenMW__openmw/) | [OpenMW/openmw](https://github.com/OpenMW/openmw) | PC, Linux, Windows, macOS, Android | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
+| **OpenRA** | [source](source-vault/game-engines/reimplementations/OpenRA__OpenRA/) | [OpenRA/OpenRA](https://github.com/OpenRA/OpenRA) | PC, Linux, Windows, macOS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 59/100 |
+| **OpenRCT2** | [source](source-vault/game-engines/reimplementations/OpenRCT2__OpenRCT2/) | [OpenRCT2/OpenRCT2](https://github.com/OpenRCT2/OpenRCT2) | PC, Linux, Windows, macOS, Android, iOS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 82/100 |
+| **OpenTTD** | [source](source-vault/game-engines/reimplementations/OpenTTD__OpenTTD/) | [OpenTTD/OpenTTD](https://github.com/OpenTTD/OpenTTD) | PC, Linux, Windows, macOS | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
+| **Ocarina of Time decompilation** | [source](source-vault/game-engines/reverse-engineered-engines/zeldaret__oot/) | [zeldaret/oot](https://github.com/zeldaret/oot) | Nintendo 64 | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 73/100 |
+| **Super Mario 64 decompilation** | [source](source-vault/game-engines/reverse-engineered-engines/n64decomp__sm64/) | [n64decomp/sm64](https://github.com/n64decomp/sm64) | Nintendo 64 | CC0-1.0 | HEALTHY_VERIFIED | NOT_PROBED | 50/100 |
 
 ### modding
 
 | Project | Local source | Upstream | Platforms | License | Health | Build | AI score |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Iris** | [source](source-vault/modding/game-modifications/IrisShaders__Iris/) | [IrisShaders/Iris](https://github.com/IrisShaders/Iris) | Minecraft Java Edition | LGPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 50/100 |
+| **Sodium** | [source](source-vault/modding/game-modifications/CaffeineMC__sodium/) | [CaffeineMC/sodium](https://github.com/CaffeineMC/sodium) | Minecraft Java Edition | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 50/100 |
+| **TES3MP** | [source](source-vault/modding/game-modifications/TES3MP__TES3MP/) | [TES3MP/TES3MP](https://github.com/TES3MP/TES3MP) | PC, OpenMW | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
+| **VulkanMod** | [source](source-vault/modding/game-modifications/xCollateral__VulkanMod/) | [xCollateral/VulkanMod](https://github.com/xCollateral/VulkanMod) | Minecraft Java Edition, Android | LGPL-3.0 | EXPERIMENTAL | NOT_PROBED | 45/100 |
 | **BepInEx** | [source](source-vault/modding/mod-loaders/BepInEx__BepInEx/) | [BepInEx/BepInEx](https://github.com/BepInEx/BepInEx) | Unity, IL2CPP, Windows, Linux, macOS | LGPL-2.1 | HEALTHY_VERIFIED | NOT_PROBED | 45/100 |
+| **MelonLoader** | [source](source-vault/modding/mod-loaders/LavaGang__MelonLoader/) | [LavaGang/MelonLoader](https://github.com/LavaGang/MelonLoader) | Unity, Windows | Apache-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 50/100 |
+| **Minecraft Forge** | [source](source-vault/modding/mod-loaders/MinecraftForge__MinecraftForge/) | [MinecraftForge/MinecraftForge](https://github.com/MinecraftForge/MinecraftForge) | Minecraft Java Edition | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 41/100 |
+| **NeoForge** | [source](source-vault/modding/mod-loaders/neoforged__NeoForge/) | [neoforged/NeoForge](https://github.com/neoforged/NeoForge) | Minecraft Java Edition | LGPL-2.1 | HEALTHY_VERIFIED | NOT_PROBED | 45/100 |
+| **tModLoader** | [source](source-vault/modding/mod-loaders/tModLoader__tModLoader/) | [tModLoader/tModLoader](https://github.com/tModLoader/tModLoader) | Terraria, Windows, Linux, macOS | MIT | HEALTHY_VERIFIED | NOT_PROBED | 91/100 |
+| **Harmony** | [source](source-vault/modding/patches/pardeike__Harmony/) | [pardeike/Harmony](https://github.com/pardeike/Harmony) | C#, .NET, Unity | MIT | HEALTHY_VERIFIED | NOT_PROBED | 59/100 |
+| **MonoMod** | [source](source-vault/modding/patches/MonoMod__MonoMod/) | [MonoMod/MonoMod](https://github.com/MonoMod/MonoMod) | C#, .NET, Unity | MIT | HEALTHY_VERIFIED | NOT_PROBED | 50/100 |
+| **LOOT** | [source](source-vault/modding/tools/loot__loot/) | [loot/loot](https://github.com/loot/loot) | Windows, Linux, macOS | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 27/100 |
+| **Mod Organizer 2** | [source](source-vault/modding/tools/ModOrganizer2__modorganizer/) | [ModOrganizer2/modorganizer](https://github.com/ModOrganizer2/modorganizer) | Windows, Linux | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 50/100 |
+| **Vortex** | [source](source-vault/modding/tools/Nexus-Mods__Vortex/) | [Nexus-Mods/Vortex](https://github.com/Nexus-Mods/Vortex) | Windows, Linux | GPL-3.0 | HEALTHY_VERIFIED | NOT_PROBED | 73/100 |
+
+### ai-gaming
+
+| Project | Local source | Upstream | Platforms | License | Health | Build | AI score |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **SerpentAI** | [source](source-vault/ai-gaming/input-automation/SerpentAI__SerpentAI/) | [SerpentAI/SerpentAI](https://github.com/SerpentAI/SerpentAI) | Windows, Python | MIT | ARCHIVED_BUT_USABLE | NOT_PROBED | 55/100 |
+| **Gymnasium** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__Gymnasium/) | [Farama-Foundation/Gymnasium](https://github.com/Farama-Foundation/Gymnasium) | Python | MIT | BUILD_VERIFIED | PASSED | 45/100 |
+| **MiniGrid** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__MiniGrid/) | [Farama-Foundation/Minigrid](https://github.com/Farama-Foundation/Minigrid) | Python | UNVERIFIED | BUILD_VERIFIED | PASSED | 14/100 |
+| **OpenAI Gym** | [source](source-vault/ai-gaming/reinforcement-learning/openai__gym/) | [openai/gym](https://github.com/openai/gym) | Python | UNVERIFIED | ARCHIVED_BUT_USABLE | NOT_PROBED | 32/100 |
+| **PettingZoo** | [source](source-vault/ai-gaming/reinforcement-learning/Farama-Foundation__PettingZoo/) | [Farama-Foundation/PettingZoo](https://github.com/Farama-Foundation/PettingZoo) | Python | MIT | BUILD_VERIFIED | PASSED | 41/100 |
+| **Stable-Baselines3** | [source](source-vault/ai-gaming/reinforcement-learning/DLR-RM__stable-baselines3/) | [DLR-RM/stable-baselines3](https://github.com/DLR-RM/stable-baselines3) | Python | MIT | HEALTHY_VERIFIED | NOT_PROBED | 27/100 |
+| **Unity ML-Agents** | [source](source-vault/ai-gaming/reinforcement-learning/Unity-Technologies__ml-agents/) | [Unity-Technologies/ml-agents](https://github.com/Unity-Technologies/ml-agents) | Unity, Python | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 64/100 |
+| **Arcade Learning Environment** | [source](source-vault/ai-gaming/runtime-adapters/Farama-Foundation__Arcade-Learning-Environment/) | [Farama-Foundation/Arcade-Learning-Environment](https://github.com/Farama-Foundation/Arcade-Learning-Environment) | Atari 2600, Python, C++ | GPL-2.0 | HEALTHY_VERIFIED | NOT_PROBED | 59/100 |
+| **Godot RL Agents** | [source](source-vault/ai-gaming/runtime-adapters/edbeeching__godot_rl_agents/) | [edbeeching/godot_rl_agents](https://github.com/edbeeching/godot_rl_agents) | Godot, Python | MIT | EXPERIMENTAL | NOT_PROBED | 36/100 |
+| **Malmo** | [source](source-vault/ai-gaming/runtime-adapters/microsoft__malmo/) | [microsoft/malmo](https://github.com/microsoft/malmo) | Minecraft, Python | MIT | ARCHIVED_BUT_USABLE | NOT_PROBED | 55/100 |
+| **MineDojo** | [source](source-vault/ai-gaming/runtime-adapters/MineDojo__MineDojo/) | [MineDojo/MineDojo](https://github.com/MineDojo/MineDojo) | Minecraft, Python | MIT | EXPERIMENTAL | NOT_PROBED | 59/100 |
+| **MineRL** | [source](source-vault/ai-gaming/runtime-adapters/minerllabs__minerl/) | [minerllabs/minerl](https://github.com/minerllabs/minerl) | Minecraft, Python | UNVERIFIED | EXPERIMENTAL | NOT_PROBED | 50/100 |
+| **NetHack Learning Environment** | [source](source-vault/ai-gaming/runtime-adapters/facebookresearch__nle/) | [facebookresearch/nle](https://github.com/facebookresearch/nle) | NetHack, Python | UNVERIFIED | ARCHIVED_BUT_USABLE | NOT_PROBED | 77/100 |
+| **OpenAI Retro** | [source](source-vault/ai-gaming/runtime-adapters/openai__retro/) | [openai/retro](https://github.com/openai/retro) | Sega Genesis, NES, SNES, Game Boy, Python | MIT | ARCHIVED_BUT_USABLE | NOT_PROBED | 100/100 |
+| **ViZDoom** | [source](source-vault/ai-gaming/runtime-adapters/Farama-Foundation__ViZDoom/) | [Farama-Foundation/ViZDoom](https://github.com/Farama-Foundation/ViZDoom) | Doom, Python, C++ | UNVERIFIED | HEALTHY_VERIFIED | NOT_PROBED | 86/100 |
 
 
 ## Status and evidence rules

@@ -33,8 +33,8 @@
   "upstream_size_kb": 28072,
   "upstream_language": "C",
   "upstream_archived": false,
-  "import_date": "2026-12-17",
-  "imported_at": "2026-12-17T21:34:49.703Z",
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:52:15.093Z",
   "local_directory": "source-vault/emulator-cores/libretro/libretro__beetle-pce-fast-libretro",
   "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
   "source_completeness_notes": [
@@ -73,8 +73,8 @@
   "catalog_notes": "Standalone fork of Mednafen PCE Fast for libretro.",
   "storage_policy": {
     "max_file_bytes": 20000000,
-    "max_single_repo_bytes": 230000000,
-    "max_total_source_bytes": 900000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
     "max_repo_api_size_kb": 1500000
   },
   "source": {
@@ -291,12 +291,6 @@
             "line": 1866,
             "pattern": "mouse",
             "excerpt": "static float mouse_sensitivity = 1.0f;"
-          },
-          {
-            "path": "libretro_core_options.h",
-            "line": 61,
-            "pattern": "mouse",
-            "excerpt": "\"Configure light gun, mouse and NegCon input.\""
           }
         ]
       },
@@ -320,12 +314,6 @@
             "line": 2103,
             "pattern": "retro_serialize",
             "excerpt": "* supported. retro_serialize() will initially fail; retro_unserialize()"
-          },
-          {
-            "path": "libretro.c",
-            "line": 2759,
-            "pattern": "retro_serialize",
-            "excerpt": "size_t retro_serialize_size(void)"
           }
         ]
       },
@@ -344,12 +332,6 @@
             "line": 17,
             "pattern": "state_size",
             "excerpt": "for compression:   (dictSize * 11.5 + 6 MB) + state_size"
-          },
-          {
-            "path": "deps/lzma-19.00/src/Delta.c",
-            "line": 11,
-            "pattern": "state_size",
-            "excerpt": "for (i = 0; i < DELTA_STATE_SIZE; i++)"
           }
         ]
       },
@@ -385,12 +367,6 @@
             "line": 41,
             "pattern": "debugger",
             "excerpt": "(compile with -Dlocal if your debugger can't find static symbols) */"
-          },
-          {
-            "path": "libretro-common/include/compat/zutil.h",
-            "line": 44,
-            "pattern": "debugger",
-            "excerpt": "/* compile with -Dlocal if your debugger can't find static symbols */"
           }
         ]
       },
@@ -409,12 +385,6 @@
             "line": 96,
             "pattern": "netplay",
             "excerpt": "MDFN_MSC__LAST = 0x3F\t// WARNING: Increasing(or having the enum'd value of a command greater than this :b) this will necessitate a change to the netplay protocol."
-          },
-          {
-            "path": "mednafen/tremor/vorbisfile.c",
-            "line": 1179,
-            "pattern": "coop",
-            "excerpt": "} /* else, do nothing; next loop will scoop another page */"
           }
         ]
       },
@@ -433,12 +403,6 @@
             "line": 3267,
             "pattern": "EMSCRIPTEN",
             "excerpt": "* Despite being a 32-bit platform, Clang (and emscripten) define this type"
-          },
-          {
-            "path": "libretro-common/include/retro_timers.h",
-            "line": 42,
-            "pattern": "EMSCRIPTEN",
-            "excerpt": "#elif defined(EMSCRIPTEN)"
           }
         ]
       },
@@ -457,12 +421,6 @@
             "line": 51,
             "pattern": "android",
             "excerpt": "#if defined(__linux__) && !defined(ANDROID)"
-          },
-          {
-            "path": "libretro-common/file/file_path.c",
-            "line": 85,
-            "pattern": "android",
-            "excerpt": "#if !(defined(__linux__) && !defined(ANDROID))"
           }
         ]
       },
@@ -481,12 +439,6 @@
             "line": 31,
             "pattern": "MSVC",
             "excerpt": "# MSVC x86/x64"
-          },
-          {
-            "path": "deps/libchdr/include/dr_libs/dr_flac.h",
-            "line": 281,
-            "pattern": "_WIN32",
-            "excerpt": "#if defined(_WIN32)"
           }
         ]
       },
@@ -505,12 +457,6 @@
             "line": 1354,
             "pattern": "__linux__",
             "excerpt": "#ifdef __linux__"
-          },
-          {
-            "path": "deps/libchdr/src/libchdr_cdrom.c",
-            "line": 109,
-            "pattern": "X11",
-            "excerpt": "0x1d, 0x1f, 0x19, 0x1b, 0x15, 0x17, 0x11, 0x13, 0x0d, 0x0f, 0x09, 0x0b, 0x05, 0x07, 0x01, 0x03,"
           }
         ]
       },
@@ -529,12 +475,6 @@
             "line": 160,
             "pattern": "__APPLE__",
             "excerpt": "#ifdef __APPLE__"
-          },
-          {
-            "path": "deps/zstd/Makefile",
-            "line": 152,
-            "pattern": "macOS",
-            "excerpt": "# make install is validated only for Linux, macOS, Hurd and some BSD targets"
           }
         ]
       },
@@ -553,12 +493,6 @@
             "line": 180,
             "pattern": "ios",
             "excerpt": "The main opening APIs (`drflac_open()`, etc.) will fail if the header is not present. The presents a problem in certain scenarios such as broadcast style"
-          },
-          {
-            "path": "deps/zstd/Package.swift",
-            "line": 9,
-            "pattern": "ios",
-            "excerpt": ".macOS(.v10_10), .iOS(.v9), .tvOS(.v9)"
           }
         ]
       },
@@ -607,12 +541,6 @@
             "line": 42,
             "pattern": "bot",
             "excerpt": "SZ_FILTER_AUTO - it tries both alternatives to select best."
-          },
-          {
-            "path": "deps/zlib-1.2.11/adler32.c",
-            "line": 23,
-            "pattern": "bot",
-            "excerpt": "try it both ways to see which is faster */"
           }
         ]
       }
@@ -636,6 +564,9 @@
     "scan_truncated": false
   },
   "local_content_hash": "7e439ca02c96a5cb975d92b739a651c50c32463d57bd335423d87b78c208af35",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
   "git_history_included": false,
   "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
   "aigameria_specific_files": [

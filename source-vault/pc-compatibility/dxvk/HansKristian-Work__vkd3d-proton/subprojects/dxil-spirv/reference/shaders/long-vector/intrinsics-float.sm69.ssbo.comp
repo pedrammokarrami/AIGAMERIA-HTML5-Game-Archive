@@ -1,0 +1,1830 @@
+#version 460
+#extension GL_EXT_long_vector : require
+#extension GL_KHR_shader_subgroup_quad : require
+#extension GL_EXT_spirv_intrinsics : require
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+vector<float, 8> _65;
+vector<bool, 8> _99;
+float _111;
+vector<uint, 8> _425;
+vector<double, 8> _740;
+
+layout(set = 0, binding = 0, std430) restrict readonly buffer SSBO
+{
+    vector<uint, 8> _m0[];
+} _10;
+
+layout(set = 0, binding = 0, std430) writeonly buffer _12_14
+{
+    vector<uint, 8> _m0[];
+} _14;
+
+spirv_instruction(set = "GLSL.std.450", id = 79) float spvNMin(float, float);
+spirv_instruction(set = "GLSL.std.450", id = 79) vec2 spvNMin(vec2, vec2);
+spirv_instruction(set = "GLSL.std.450", id = 79) vec3 spvNMin(vec3, vec3);
+spirv_instruction(set = "GLSL.std.450", id = 79) vec4 spvNMin(vec4, vec4);
+spirv_instruction(set = "GLSL.std.450", id = 80) float spvNMax(float, float);
+spirv_instruction(set = "GLSL.std.450", id = 80) vec2 spvNMax(vec2, vec2);
+spirv_instruction(set = "GLSL.std.450", id = 80) vec3 spvNMax(vec3, vec3);
+spirv_instruction(set = "GLSL.std.450", id = 80) vec4 spvNMax(vec4, vec4);
+spirv_instruction(set = "GLSL.std.450", id = 81) float spvNClamp(float, float, float);
+spirv_instruction(set = "GLSL.std.450", id = 81) vec2 spvNClamp(vec2, vec2, vec2);
+spirv_instruction(set = "GLSL.std.450", id = 81) vec3 spvNClamp(vec3, vec3, vec3);
+spirv_instruction(set = "GLSL.std.450", id = 81) vec4 spvNClamp(vec4, vec4, vec4);
+
+bool QuadAny(bool _49)
+{
+    return ((subgroupQuadBroadcast(_49, 0u) || subgroupQuadBroadcast(_49, 1u)) || subgroupQuadBroadcast(_49, 2u)) || subgroupQuadBroadcast(_49, 3u);
+}
+
+void main()
+{
+    uint _22 = gl_GlobalInvocationID.x * 3u;
+    vector<float, 8> _30 = uintBitsToFloat(_10._m0[gl_GlobalInvocationID.x * 3u]);
+    vector<float, 8> _37 = uintBitsToFloat(_10._m0[(gl_GlobalInvocationID.x * 3u) + 1u]);
+    vector<float, 8> _44 = uintBitsToFloat(_10._m0[(gl_GlobalInvocationID.x * 3u) + 2u]);
+    vector<float, 8> _64;
+    vector<float, 8> _66;
+    vector<float, 8> _67;
+    vector<float, 8> _68;
+    if (QuadAny(gl_GlobalInvocationID.x == 28u))
+    {
+        _64 = dFdyFine(_30);
+        _66 = dFdxFine(_30);
+        _67 = dFdyCoarse(_30);
+        _68 = dFdxCoarse(_30);
+    }
+    else
+    {
+        _64 = _65;
+        _66 = _65;
+        _67 = _65;
+        _68 = _65;
+    }
+    vector<float, 8> _76;
+    vector<float, 8> _77;
+    vector<float, 8> _78;
+    vector<float, 8> _79;
+    if (QuadAny(gl_GlobalInvocationID.x == 56u))
+    {
+        _76 = subgroupQuadBroadcast(_30, 1u);
+        _77 = subgroupQuadSwapHorizontal(_30);
+        _78 = subgroupQuadSwapVertical(_30);
+        _79 = subgroupQuadSwapDiagonal(_30);
+    }
+    else
+    {
+        _76 = _65;
+        _77 = _65;
+        _78 = _65;
+        _79 = _65;
+    }
+    vector<float, 8> _954;
+    switch (gl_GlobalInvocationID.x)
+    {
+        case 0u:
+        {
+            _954 = abs(_30);
+            break;
+        }
+        case 1u:
+        {
+            _954 = spvNClamp(_30, vector<float, 8>(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), vector<float, 8>(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0));
+            break;
+        }
+        case 2u:
+        {
+            vector<bool, 8> _927 = isnan(_30);
+            vector<float, 8> _944;
+            _944[0] = float(_927[0]);
+            _944[1] = float(_927[1]);
+            _944[2] = float(_927[2]);
+            _944[3] = float(_927[3]);
+            _944[4] = float(_927[4]);
+            _944[5] = float(_927[5]);
+            _944[6] = float(_927[6]);
+            _944[7] = float(_927[7]);
+            _954 = _944;
+            break;
+        }
+        case 3u:
+        {
+            vector<bool, 8> _902 = isinf(_30);
+            vector<float, 8> _919;
+            _919[0] = float(_902[0]);
+            _919[1] = float(_902[1]);
+            _919[2] = float(_902[2]);
+            _919[3] = float(_902[3]);
+            _919[4] = float(_902[4]);
+            _919[5] = float(_902[5]);
+            _919[6] = float(_902[6]);
+            _919[7] = float(_902[7]);
+            _954 = _919;
+            break;
+        }
+        case 4u:
+        {
+            vector<bool, 8> _874 = isnan(_30);
+            vector<bool, 8> _875 = isinf(_30);
+            vector<bool, 8> _877 = not(vector<bool, 8>(_874[0] || _875[0], _874[1] || _875[1], _874[2] || _875[2], _874[3] || _875[3], _874[4] || _875[4], _874[5] || _875[5], _874[6] || _875[6], _874[7] || _875[7]));
+            vector<float, 8> _894;
+            _894[0] = float(_877[0]);
+            _894[1] = float(_877[1]);
+            _894[2] = float(_877[2]);
+            _894[3] = float(_877[3]);
+            _894[4] = float(_877[4]);
+            _894[5] = float(_877[5]);
+            _894[6] = float(_877[6]);
+            _894[7] = float(_877[7]);
+            _954 = _894;
+            break;
+        }
+        case 5u:
+        {
+            vector<float, 8> _842 = abs(_30);
+            vector<bool, 8> _847 = greaterThanEqual(_842, vector<float, 8>(1.1754943508222875079687365372222e-38, 1.1754943508222875079687365372222e-38, 1.1754943508222875079687365372222e-38, 1.1754943508222875079687365372222e-38, 1.1754943508222875079687365372222e-38, 1.1754943508222875079687365372222e-38, 1.1754943508222875079687365372222e-38, 1.1754943508222875079687365372222e-38));
+            vector<bool, 8> _848 = lessThan(_842, vector<float, 8>(uintBitsToFloat(0x7f800000u /* inf */), uintBitsToFloat(0x7f800000u /* inf */), uintBitsToFloat(0x7f800000u /* inf */), uintBitsToFloat(0x7f800000u /* inf */), uintBitsToFloat(0x7f800000u /* inf */), uintBitsToFloat(0x7f800000u /* inf */), uintBitsToFloat(0x7f800000u /* inf */), uintBitsToFloat(0x7f800000u /* inf */)));
+            vector<bool, 8> _849 = vector<bool, 8>(_847[0] && _848[0], _847[1] && _848[1], _847[2] && _848[2], _847[3] && _848[3], _847[4] && _848[4], _847[5] && _848[5], _847[6] && _848[6], _847[7] && _848[7]);
+            vector<float, 8> _866;
+            _866[0] = float(_849[0]);
+            _866[1] = float(_849[1]);
+            _866[2] = float(_849[2]);
+            _866[3] = float(_849[3]);
+            _866[4] = float(_849[4]);
+            _866[5] = float(_849[5]);
+            _866[6] = float(_849[6]);
+            _866[7] = float(_849[7]);
+            _954 = _866;
+            break;
+        }
+        case 6u:
+        {
+            _954 = cos(_30);
+            break;
+        }
+        case 7u:
+        {
+            _954 = sin(_30);
+            break;
+        }
+        case 8u:
+        {
+            _954 = tan(_30);
+            break;
+        }
+        case 9u:
+        {
+            _954 = acos(_30);
+            break;
+        }
+        case 10u:
+        {
+            _954 = asin(_30);
+            break;
+        }
+        case 11u:
+        {
+            _954 = atan(_30);
+            break;
+        }
+        case 12u:
+        {
+            _954 = cosh(_30);
+            break;
+        }
+        case 13u:
+        {
+            _954 = sinh(_30);
+            break;
+        }
+        case 14u:
+        {
+            _954 = tanh(_30);
+            break;
+        }
+        case 15u:
+        {
+            _954 = exp2(_30);
+            break;
+        }
+        case 16u:
+        {
+            _954 = fract(_30);
+            break;
+        }
+        case 17u:
+        {
+            _954 = log2(_30);
+            break;
+        }
+        case 18u:
+        {
+            _954 = sqrt(_30);
+            break;
+        }
+        case 19u:
+        {
+            _954 = inversesqrt(_30);
+            break;
+        }
+        case 20u:
+        {
+            _954 = roundEven(_30);
+            break;
+        }
+        case 21u:
+        {
+            _954 = trunc(_30);
+            break;
+        }
+        case 22u:
+        {
+            _954 = ceil(_30);
+            break;
+        }
+        case 23u:
+        {
+            _954 = floor(_30);
+            break;
+        }
+        case 24u:
+        {
+            _954 = spvNMax(_30, _37);
+            break;
+        }
+        case 25u:
+        {
+            _954 = spvNMin(_30, _37);
+            break;
+        }
+        case 26u:
+        {
+            _954 = fma(_30, _37, _44);
+            break;
+        }
+        case 27u:
+        {
+            vector<double, 8> _739;
+            _739[0] = double(_44[0]);
+            _739[1] = double(_44[1]);
+            _739[2] = double(_44[2]);
+            _739[3] = double(_44[3]);
+            _739[4] = double(_44[4]);
+            _739[5] = double(_44[5]);
+            _739[6] = double(_44[6]);
+            _739[7] = double(_44[7]);
+            vector<double, 8> _764;
+            _764[0] = double(_37[0]);
+            _764[1] = double(_37[1]);
+            _764[2] = double(_37[2]);
+            _764[3] = double(_37[3]);
+            _764[4] = double(_37[4]);
+            _764[5] = double(_37[5]);
+            _764[6] = double(_37[6]);
+            _764[7] = double(_37[7]);
+            vector<double, 8> _788;
+            _788[0] = double(_30[0]);
+            _788[1] = double(_30[1]);
+            _788[2] = double(_30[2]);
+            _788[3] = double(_30[3]);
+            _788[4] = double(_30[4]);
+            _788[5] = double(_30[5]);
+            _788[6] = double(_30[6]);
+            _788[7] = double(_30[7]);
+            vector<double, 8> _796 = fma(_788, _764, _739);
+            vector<float, 8> _813;
+            _813[0] = float(_796[0]);
+            _813[1] = float(_796[1]);
+            _813[2] = float(_796[2]);
+            _813[3] = float(_796[3]);
+            _813[4] = float(_796[4]);
+            _813[5] = float(_796[5]);
+            _813[6] = float(_796[6]);
+            _813[7] = float(_796[7]);
+            _954 = _813;
+            break;
+        }
+        case 28u:
+        {
+            _954 = _68;
+            break;
+        }
+        case 29u:
+        {
+            _954 = _67;
+            break;
+        }
+        case 30u:
+        {
+            _954 = _66;
+            break;
+        }
+        case 31u:
+        {
+            _954 = _64;
+            break;
+        }
+        case 32u:
+        {
+            vector<float, 8> _698 = atan(_30 / _37);
+            vector<bool, 8> _705 = lessThan(_37, vector<float, 8>(0));
+            vector<bool, 8> _706 = equal(_37, vector<float, 8>(0));
+            vector<bool, 8> _707 = greaterThanEqual(_30, vector<float, 8>(0));
+            vector<bool, 8> _708 = lessThan(_30, vector<float, 8>(0));
+            _954 = mix(mix(mix(mix(_698, _698 + (vector<float, 8>(3.1415927410125732421875, 3.1415927410125732421875, 3.1415927410125732421875, 3.1415927410125732421875, 3.1415927410125732421875, 3.1415927410125732421875, 3.1415927410125732421875, 3.1415927410125732421875)), vector<bool, 8>(_705[0] && _707[0], _705[1] && _707[1], _705[2] && _707[2], _705[3] && _707[3], _705[4] && _707[4], _705[5] && _707[5], _705[6] && _707[6], _705[7] && _707[7])), _698 + (vector<float, 8>(-3.1415927410125732421875, -3.1415927410125732421875, -3.1415927410125732421875, -3.1415927410125732421875, -3.1415927410125732421875, -3.1415927410125732421875, -3.1415927410125732421875, -3.1415927410125732421875)), vector<bool, 8>(_705[0] && _708[0], _705[1] && _708[1], _705[2] && _708[2], _705[3] && _708[3], _705[4] && _708[4], _705[5] && _708[5], _705[6] && _708[6], _705[7] && _708[7])), vector<float, 8>(-1.57079637050628662109375, -1.57079637050628662109375, -1.57079637050628662109375, -1.57079637050628662109375, -1.57079637050628662109375, -1.57079637050628662109375, -1.57079637050628662109375, -1.57079637050628662109375), vector<bool, 8>(_706[0] && _708[0], _706[1] && _708[1], _706[2] && _708[2], _706[3] && _708[3], _706[4] && _708[4], _706[5] && _708[5], _706[6] && _708[6], _706[7] && _708[7])), vector<float, 8>(1.57079637050628662109375, 1.57079637050628662109375, 1.57079637050628662109375, 1.57079637050628662109375, 1.57079637050628662109375, 1.57079637050628662109375, 1.57079637050628662109375, 1.57079637050628662109375), vector<bool, 8>(_706[0] && _707[0], _706[1] && _707[1], _706[2] && _707[2], _706[3] && _707[3], _706[4] && _707[4], _706[5] && _707[5], _706[6] && _707[6], _706[7] && _707[7]));
+            break;
+        }
+        case 33u:
+        {
+            _954 = _30 * (vector<float, 8>(57.295780181884765625, 57.295780181884765625, 57.295780181884765625, 57.295780181884765625, 57.295780181884765625, 57.295780181884765625, 57.295780181884765625, 57.295780181884765625));
+            break;
+        }
+        case 34u:
+        {
+            _954 = _30 * (vector<float, 8>(0.01745329238474369049072265625, 0.01745329238474369049072265625, 0.01745329238474369049072265625, 0.01745329238474369049072265625, 0.01745329238474369049072265625, 0.01745329238474369049072265625, 0.01745329238474369049072265625, 0.01745329238474369049072265625));
+            break;
+        }
+        case 35u:
+        {
+            _954 = spvNMin(spvNMax(_30, _37), _44);
+            break;
+        }
+        case 36u:
+        {
+            vector<float, 8> _681 = _30 / _37;
+            vector<float, 8> _685 = fract(abs(_681));
+            _954 = mix((vector<float, 8>(-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0)) - _685, _685, greaterThanEqual(_681, (vector<float, 8>(-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0)) - _681)) * _37;
+            break;
+        }
+        case 37u:
+        {
+            _954 = (_44 * (_37 - _30)) + _30;
+            break;
+        }
+        case 38u:
+        {
+            _954 = exp2(log2(_30) * _37);
+            break;
+        }
+        case 39u:
+        {
+            _954 = (vector<float, 8>(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)) / _30;
+            break;
+        }
+        case 40u:
+        {
+            _954 = vector<float, 8>(vector<int, 8>(mix(vector<uint, 8>(0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u), vector<uint, 8>(1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u), greaterThan(_30, vector<float, 8>(0))) - mix(vector<uint, 8>(0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u), vector<uint, 8>(1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u), lessThan(_30, vector<float, 8>(0)))));
+            break;
+        }
+        case 41u:
+        {
+            vector<float, 8> _657 = spvNClamp((_44 - _30) / (_37 - _30), vector<float, 8>(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), vector<float, 8>(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0));
+            _954 = (_657 * _657) * ((vector<float, 8>(3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0)) - (_657 * (vector<float, 8>(2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0))));
+            break;
+        }
+        case 42u:
+        {
+            _954 = mix(vector<float, 8>(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), vector<float, 8>(0), lessThan(_37, _30));
+            break;
+        }
+        case 43u:
+        {
+            vector<float, 8> _617 = trunc(_30);
+            vector<uint, 8> _621 = vector<uint, 8>(vector<int, 8>(_617));
+            vector<float, 8> _638;
+            _638[0] = float(int(_621[0]));
+            _638[1] = float(int(_621[1]));
+            _638[2] = float(int(_621[2]));
+            _638[3] = float(int(_621[3]));
+            _638[4] = float(int(_621[4]));
+            _638[5] = float(int(_621[5]));
+            _638[6] = float(int(_621[6]));
+            _638[7] = float(int(_621[7]));
+            _954 = (_30 + ((vector<float, 8>(-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0)) - _617)) + ((vector<float, 8>(-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0)) - _638);
+            break;
+        }
+        case 44u:
+        {
+            vector<float, 8> _612 = vector<float, 8>(_111, _111, _111, 0.0, 0.0, 0.0, 0.0, 0.0);
+            _612[0] = dot(_30, _37);
+            _612[1] = dot(_30, _44);
+            _612[2] = dot(_37, _44);
+            _954 = _612;
+            break;
+        }
+        case 45u:
+        {
+            vector<uint, 8> _601;
+            _601[0] = uint(int(_30[0]));
+            _601[1] = uint(int(_30[1]));
+            _601[2] = uint(int(_30[2]));
+            _601[3] = uint(int(_30[3]));
+            _601[4] = uint(int(_30[4]));
+            _601[5] = uint(int(_30[5]));
+            _601[6] = uint(int(_30[6]));
+            _601[7] = uint(int(_30[7]));
+            _954 = uintBitsToFloat(bitfieldReverse(_601));
+            break;
+        }
+        case 46u:
+        {
+            vector<uint, 8> _575;
+            _575[0] = uint(int(_30[0]));
+            _575[1] = uint(int(_30[1]));
+            _575[2] = uint(int(_30[2]));
+            _575[3] = uint(int(_30[3]));
+            _575[4] = uint(int(_30[4]));
+            _575[5] = uint(int(_30[5]));
+            _575[6] = uint(int(_30[6]));
+            _575[7] = uint(int(_30[7]));
+            _954 = uintBitsToFloat(vector<uint, 8>(bitCount(_575)));
+            break;
+        }
+        case 47u:
+        {
+            vector<uint, 8> _537;
+            _537[0] = uint(int(_30[0]));
+            _537[1] = uint(int(_30[1]));
+            _537[2] = uint(int(_30[2]));
+            _537[3] = uint(int(_30[3]));
+            _537[4] = uint(int(_30[4]));
+            _537[5] = uint(int(_30[5]));
+            _537[6] = uint(int(_30[6]));
+            _537[7] = uint(int(_30[7]));
+            vector<uint, 8> _545 = vector<uint, 8>(findMSB(vector<int, 8>(_537)));
+            vector<uint, 8> _552 = mix((vector<uint, 8>(31u, 31u, 31u, 31u, 31u, 31u, 31u, 31u)) - _545, vector<uint, 8>(4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u), equal(_545, (vector<uint, 8>(4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u))));
+            _954 = mix(uintBitsToFloat((vector<uint, 8>(31u, 31u, 31u, 31u, 31u, 31u, 31u, 31u)) - _552), vector<float, 8>(uintBitsToFloat(0xffffffffu /* nan */), uintBitsToFloat(0xffffffffu /* nan */), uintBitsToFloat(0xffffffffu /* nan */), uintBitsToFloat(0xffffffffu /* nan */), uintBitsToFloat(0xffffffffu /* nan */), uintBitsToFloat(0xffffffffu /* nan */), uintBitsToFloat(0xffffffffu /* nan */), uintBitsToFloat(0xffffffffu /* nan */)), equal(_552, (vector<uint, 8>(4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u, 4294967295u))));
+            break;
+        }
+        case 48u:
+        {
+            vector<uint, 8> _511;
+            _511[0] = uint(int(_30[0]));
+            _511[1] = uint(int(_30[1]));
+            _511[2] = uint(int(_30[2]));
+            _511[3] = uint(int(_30[3]));
+            _511[4] = uint(int(_30[4]));
+            _511[5] = uint(int(_30[5]));
+            _511[6] = uint(int(_30[6]));
+            _511[7] = uint(int(_30[7]));
+            _954 = uintBitsToFloat(vector<uint, 8>(findLSB(_511)));
+            break;
+        }
+        case 49u:
+        {
+            vector<float, 8> _473;
+            _473[0] = unpackHalf2x16(uint(int(_30[0]))).x;
+            _473[1] = unpackHalf2x16(uint(int(_30[1]))).x;
+            _473[2] = unpackHalf2x16(uint(int(_30[2]))).x;
+            _473[3] = unpackHalf2x16(uint(int(_30[3]))).x;
+            _473[4] = unpackHalf2x16(uint(int(_30[4]))).x;
+            _473[5] = unpackHalf2x16(uint(int(_30[5]))).x;
+            _473[6] = unpackHalf2x16(uint(int(_30[6]))).x;
+            _473[7] = unpackHalf2x16(uint(int(_30[7]))).x;
+            _954 = _473;
+            break;
+        }
+        case 50u:
+        {
+            vector<uint, 8> _424;
+            _424[0] = packHalf2x16(vec2(_30[0], 0.0));
+            _424[1] = packHalf2x16(vec2(_30[1], 0.0));
+            _424[2] = packHalf2x16(vec2(_30[2], 0.0));
+            _424[3] = packHalf2x16(vec2(_30[3], 0.0));
+            _424[4] = packHalf2x16(vec2(_30[4], 0.0));
+            _424[5] = packHalf2x16(vec2(_30[5], 0.0));
+            _424[6] = packHalf2x16(vec2(_30[6], 0.0));
+            _424[7] = packHalf2x16(vec2(_30[7], 0.0));
+            _954 = uintBitsToFloat(_424);
+            break;
+        }
+        case 51u:
+        {
+            vector<bool, 8> _362;
+            _362[0] = _37[0] != 0.0;
+            _362[1] = _37[1] != 0.0;
+            _362[2] = _37[2] != 0.0;
+            _362[3] = _37[3] != 0.0;
+            _362[4] = _37[4] != 0.0;
+            _362[5] = _37[5] != 0.0;
+            _362[6] = _37[6] != 0.0;
+            _362[7] = _37[7] != 0.0;
+            vector<bool, 8> _386;
+            _386[0] = _30[0] != 0.0;
+            _386[1] = _30[1] != 0.0;
+            _386[2] = _30[2] != 0.0;
+            _386[3] = _30[3] != 0.0;
+            _386[4] = _30[4] != 0.0;
+            _386[5] = _30[5] != 0.0;
+            _386[6] = _30[6] != 0.0;
+            _386[7] = _30[7] != 0.0;
+            vector<bool, 8> _394 = vector<bool, 8>(_362[0] && _386[0], _362[1] && _386[1], _362[2] && _386[2], _362[3] && _386[3], _362[4] && _386[4], _362[5] && _386[5], _362[6] && _386[6], _362[7] && _386[7]);
+            vector<float, 8> _411;
+            _411[0] = float(_394[0]);
+            _411[1] = float(_394[1]);
+            _411[2] = float(_394[2]);
+            _411[3] = float(_394[3]);
+            _411[4] = float(_394[4]);
+            _411[5] = float(_394[5]);
+            _411[6] = float(_394[6]);
+            _411[7] = float(_394[7]);
+            _954 = _411;
+            break;
+        }
+        case 52u:
+        {
+            vector<bool, 8> _289;
+            _289[0] = _37[0] != 0.0;
+            _289[1] = _37[1] != 0.0;
+            _289[2] = _37[2] != 0.0;
+            _289[3] = _37[3] != 0.0;
+            _289[4] = _37[4] != 0.0;
+            _289[5] = _37[5] != 0.0;
+            _289[6] = _37[6] != 0.0;
+            _289[7] = _37[7] != 0.0;
+            vector<bool, 8> _313;
+            _313[0] = _30[0] != 0.0;
+            _313[1] = _30[1] != 0.0;
+            _313[2] = _30[2] != 0.0;
+            _313[3] = _30[3] != 0.0;
+            _313[4] = _30[4] != 0.0;
+            _313[5] = _30[5] != 0.0;
+            _313[6] = _30[6] != 0.0;
+            _313[7] = _30[7] != 0.0;
+            vector<bool, 8> _321 = vector<bool, 8>(_289[0] || _313[0], _289[1] || _313[1], _289[2] || _313[2], _289[3] || _313[3], _289[4] || _313[4], _289[5] || _313[5], _289[6] || _313[6], _289[7] || _313[7]);
+            vector<float, 8> _338;
+            _338[0] = float(_321[0]);
+            _338[1] = float(_321[1]);
+            _338[2] = float(_321[2]);
+            _338[3] = float(_321[3]);
+            _338[4] = float(_321[4]);
+            _338[5] = float(_321[5]);
+            _338[6] = float(_321[6]);
+            _338[7] = float(_321[7]);
+            _954 = _338;
+            break;
+        }
+        case 53u:
+        {
+            vector<bool, 8> _264;
+            _264[0] = _30[0] != 0.0;
+            _264[1] = _30[1] != 0.0;
+            _264[2] = _30[2] != 0.0;
+            _264[3] = _30[3] != 0.0;
+            _264[4] = _30[4] != 0.0;
+            _264[5] = _30[5] != 0.0;
+            _264[6] = _30[6] != 0.0;
+            _264[7] = _30[7] != 0.0;
+            _954 = mix(_44, _37, _264);
+            break;
+        }
+        case 54u:
+        {
+            vector<bool, 8> _183;
+            _183[0] = _30[0] != 0.0;
+            _183[1] = _30[1] != 0.0;
+            _183[2] = _30[2] != 0.0;
+            _183[3] = _30[3] != 0.0;
+            _183[4] = _30[4] != 0.0;
+            _183[5] = _30[5] != 0.0;
+            _183[6] = _30[6] != 0.0;
+            _183[7] = _30[7] != 0.0;
+            vector<float, 8> _193 = vector<float, 8>(_111, _111, _111, 0.0, 0.0, 0.0, 0.0, 0.0);
+            _193[0] = float(all(_183));
+            vector<bool, 8> _210;
+            _210[0] = _37[0] != 0.0;
+            _210[1] = _37[1] != 0.0;
+            _210[2] = _37[2] != 0.0;
+            _210[3] = _37[3] != 0.0;
+            _210[4] = _37[4] != 0.0;
+            _210[5] = _37[5] != 0.0;
+            _210[6] = _37[6] != 0.0;
+            _210[7] = _37[7] != 0.0;
+            _193[1] = float(all(_210));
+            vector<bool, 8> _237;
+            _237[0] = _44[0] != 0.0;
+            _237[1] = _44[1] != 0.0;
+            _237[2] = _44[2] != 0.0;
+            _237[3] = _44[3] != 0.0;
+            _237[4] = _44[4] != 0.0;
+            _237[5] = _44[5] != 0.0;
+            _237[6] = _44[6] != 0.0;
+            _237[7] = _44[7] != 0.0;
+            _193[2] = float(all(_237));
+            _954 = _193;
+            break;
+        }
+        case 55u:
+        {
+            vector<bool, 8> _98;
+            _98[0] = _30[0] != 0.0;
+            _98[1] = _30[1] != 0.0;
+            _98[2] = _30[2] != 0.0;
+            _98[3] = _30[3] != 0.0;
+            _98[4] = _30[4] != 0.0;
+            _98[5] = _30[5] != 0.0;
+            _98[6] = _30[6] != 0.0;
+            _98[7] = _30[7] != 0.0;
+            vector<float, 8> _110 = vector<float, 8>(_111, _111, _111, 0.0, 0.0, 0.0, 0.0, 0.0);
+            _110[0] = float(any(_98));
+            vector<bool, 8> _129;
+            _129[0] = _37[0] != 0.0;
+            _129[1] = _37[1] != 0.0;
+            _129[2] = _37[2] != 0.0;
+            _129[3] = _37[3] != 0.0;
+            _129[4] = _37[4] != 0.0;
+            _129[5] = _37[5] != 0.0;
+            _129[6] = _37[6] != 0.0;
+            _129[7] = _37[7] != 0.0;
+            _110[1] = float(any(_129));
+            vector<bool, 8> _156;
+            _156[0] = _44[0] != 0.0;
+            _156[1] = _44[1] != 0.0;
+            _156[2] = _44[2] != 0.0;
+            _156[3] = _44[3] != 0.0;
+            _156[4] = _44[4] != 0.0;
+            _156[5] = _44[5] != 0.0;
+            _156[6] = _44[6] != 0.0;
+            _156[7] = _44[7] != 0.0;
+            _110[2] = float(any(_156));
+            _954 = _110;
+            break;
+        }
+        case 56u:
+        {
+            _954 = _76;
+            break;
+        }
+        case 57u:
+        {
+            _954 = _77;
+            break;
+        }
+        case 58u:
+        {
+            _954 = _78;
+            break;
+        }
+        case 59u:
+        {
+            _954 = _79;
+            break;
+        }
+        default:
+        {
+            _954 = vector<float, 8>(0);
+            break;
+        }
+    }
+    _14._m0[gl_GlobalInvocationID.x] = floatBitsToUint(_954);
+}
+
+
+#if 0
+// SPIR-V disassembly
+; SPIR-V
+; Version: 1.6
+; Generator: Unknown(30017); 21022
+; Bound: 1037
+; Schema: 0
+OpCapability Shader
+OpCapability Float64
+OpCapability DerivativeControl
+OpCapability GroupNonUniformQuad
+OpCapability DenormPreserve
+OpCapability VulkanMemoryModel
+OpCapability ComputeDerivativeGroupLinearKHR
+OpCapability LongVectorEXT
+OpExtension "SPV_EXT_long_vector"
+OpExtension "SPV_KHR_compute_shader_derivatives"
+OpExtension "SPV_KHR_float_controls"
+%420 = OpExtInstImport "GLSL.std.450"
+OpMemoryModel Logical Vulkan
+OpEntryPoint GLCompute %3 "main" %10 %14 %17
+OpExecutionMode %3 DerivativeGroupLinearKHR
+OpExecutionMode %3 LocalSize 64 1 1
+OpExecutionMode %3 DenormPreserve 64
+OpName %3 "main"
+OpName %8 "SSBO"
+OpName %12 "SSBO"
+OpName %50 "QuadAny"
+OpDecorate %7 ArrayStride 32
+OpMemberDecorate %8 0 Offset 0
+OpDecorate %8 Block
+OpDecorate %10 DescriptorSet 0
+OpDecorate %10 Binding 0
+OpDecorate %10 NonWritable
+OpDecorate %10 Restrict
+OpDecorate %11 ArrayStride 32
+OpMemberDecorate %12 0 Offset 0
+OpDecorate %12 Block
+OpDecorate %14 DescriptorSet 0
+OpDecorate %14 Binding 0
+OpDecorate %14 NonReadable
+OpDecorate %17 BuiltIn GlobalInvocationId
+%1 = OpTypeVoid
+%2 = OpTypeFunction %1
+%5 = OpTypeInt 32 0
+%6 = OpTypeVector %5 8
+%7 = OpTypeRuntimeArray %6
+%8 = OpTypeStruct %7
+%9 = OpTypePointer StorageBuffer %8
+%10 = OpVariable %9 StorageBuffer
+%11 = OpTypeRuntimeArray %6
+%12 = OpTypeStruct %11
+%13 = OpTypePointer StorageBuffer %12
+%14 = OpVariable %13 StorageBuffer
+%15 = OpTypeVector %5 3
+%16 = OpTypePointer Input %15
+%17 = OpVariable %16 Input
+%18 = OpTypePointer Input %5
+%20 = OpConstant %5 0
+%23 = OpConstant %5 3
+%25 = OpTypePointer StorageBuffer %6
+%28 = OpTypeFloat 32
+%29 = OpTypeVector %28 8
+%32 = OpConstant %5 1
+%39 = OpConstant %5 2
+%45 = OpTypeBool
+%47 = OpConstant %5 28
+%48 = OpTypeFunction %45 %45
+%65 = OpUndef %29
+%70 = OpConstant %5 56
+%89 = OpConstant %28 0
+%97 = OpTypeVector %45 8
+%99 = OpUndef %97
+%108 = OpConstant %28 1
+%111 = OpUndef %28
+%112 = OpConstantComposite %29 %111 %111 %111 %89 %89 %89 %89 %89
+%422 = OpTypeVector %28 2
+%425 = OpUndef %6
+%547 = OpConstant %5 4294967295
+%548 = OpConstantComposite %6 %547 %547 %547 %547 %547 %547 %547 %547
+%550 = OpConstant %5 31
+%551 = OpConstantComposite %6 %550 %550 %550 %550 %550 %550 %550 %550
+%557 = OpConstant %28 -0x1.fffffep+128
+%558 = OpConstantComposite %29 %557 %557 %557 %557 %557 %557 %557 %557
+%619 = OpConstant %28 -0
+%620 = OpConstantComposite %29 %619 %619 %619 %619 %619 %619 %619 %619
+%651 = OpConstantNull %29
+%652 = OpConstantComposite %29 %108 %108 %108 %108 %108 %108 %108 %108
+%656 = OpConstantComposite %29 %89 %89 %89 %89 %89 %89 %89 %89
+%659 = OpConstant %28 2
+%660 = OpConstantComposite %29 %659 %659 %659 %659 %659 %659 %659 %659
+%662 = OpConstant %28 3
+%663 = OpConstantComposite %29 %662 %662 %662 %662 %662 %662 %662 %662
+%668 = OpConstantComposite %6 %20 %20 %20 %20 %20 %20 %20 %20
+%669 = OpConstantComposite %6 %32 %32 %32 %32 %32 %32 %32 %32
+%692 = OpConstant %28 0.0174532924
+%693 = OpConstantComposite %29 %692 %692 %692 %692 %692 %692 %692 %692
+%695 = OpConstant %28 57.2957802
+%696 = OpConstantComposite %29 %695 %695 %695 %695 %695 %695 %695 %695
+%700 = OpConstant %28 3.14159274
+%701 = OpConstantComposite %29 %700 %700 %700 %700 %700 %700 %700 %700
+%703 = OpConstant %28 -3.14159274
+%704 = OpConstantComposite %29 %703 %703 %703 %703 %703 %703 %703 %703
+%715 = OpConstant %28 -1.57079637
+%716 = OpConstantComposite %29 %715 %715 %715 %715 %715 %715 %715 %715
+%719 = OpConstant %28 1.57079637
+%720 = OpConstantComposite %29 %719 %719 %719 %719 %719 %719 %719 %719
+%729 = OpTypeFloat 64
+%738 = OpTypeVector %729 8
+%740 = OpUndef %738
+%843 = OpConstant %28 1.17549435e-38
+%844 = OpConstantComposite %29 %843 %843 %843 %843 %843 %843 %843 %843
+%845 = OpConstant %28 0x1p+128
+%846 = OpConstantComposite %29 %845 %845 %845 %845 %845 %845 %845 %845
+%957 = OpTypePointer Function %29
+%3 = OpFunction %1 None %2
+%4 = OpLabel
+OpBranch %967
+%967 = OpLabel
+%19 = OpAccessChain %18 %17 %20
+%21 = OpLoad %5 %19
+%22 = OpIMul %5 %21 %23
+%24 = OpIMul %5 %21 %23
+%26 = OpAccessChain %25 %10 %20 %24
+%27 = OpLoad %6 %26
+%30 = OpBitcast %29 %27
+%31 = OpIAdd %5 %22 %32
+%33 = OpIMul %5 %21 %23
+%34 = OpIAdd %5 %33 %32
+%35 = OpAccessChain %25 %10 %20 %34
+%36 = OpLoad %6 %35
+%37 = OpBitcast %29 %36
+%38 = OpIAdd %5 %22 %39
+%40 = OpIMul %5 %21 %23
+%41 = OpIAdd %5 %40 %39
+%42 = OpAccessChain %25 %10 %20 %41
+%43 = OpLoad %6 %42
+%44 = OpBitcast %29 %43
+%46 = OpIEqual %45 %21 %47
+%59 = OpFunctionCall %45 %50 %46
+OpSelectionMerge %970 None
+OpBranchConditional %59 %969 %968
+%968 = OpLabel
+OpBranch %970
+%969 = OpLabel
+%60 = OpDPdxCoarse %29 %30
+%61 = OpDPdyCoarse %29 %30
+%62 = OpDPdxFine %29 %30
+%63 = OpDPdyFine %29 %30
+OpBranch %970
+%970 = OpLabel
+%64 = OpPhi %29 %63 %969 %65 %968
+%66 = OpPhi %29 %62 %969 %65 %968
+%67 = OpPhi %29 %61 %969 %65 %968
+%68 = OpPhi %29 %60 %969 %65 %968
+%69 = OpIEqual %45 %21 %70
+%71 = OpFunctionCall %45 %50 %69
+OpSelectionMerge %973 None
+OpBranchConditional %71 %972 %971
+%971 = OpLabel
+OpBranch %973
+%972 = OpLabel
+%72 = OpGroupNonUniformQuadBroadcast %29 %23 %30 %32
+%73 = OpGroupNonUniformQuadSwap %29 %23 %30 %20
+%74 = OpGroupNonUniformQuadSwap %29 %23 %30 %32
+%75 = OpGroupNonUniformQuadSwap %29 %23 %30 %39
+OpBranch %973
+%973 = OpLabel
+%76 = OpPhi %29 %72 %972 %65 %971
+%77 = OpPhi %29 %73 %972 %65 %971
+%78 = OpPhi %29 %74 %972 %65 %971
+%79 = OpPhi %29 %75 %972 %65 %971
+OpSelectionMerge %1035 None
+OpSwitch %21 %1034 0 %1033 1 %1032 2 %1031 3 %1030 4 %1029 5 %1028 6 %1027 7 %1026 8 %1025 9 %1024 10 %1023 11 %1022 12 %1021 13 %1020 14 %1019 15 %1018 16 %1017 17 %1016 18 %1015 19 %1014 20 %1013 21 %1012 22 %1011 23 %1010 24 %1009 25 %1008 26 %1007 27 %1006 28 %1005 29 %1004 30 %1003 31 %1002 32 %1001 33 %1000 34 %999 35 %998 36 %997 37 %996 38 %995 39 %994 40 %993 41 %992 42 %991 43 %990 44 %989 45 %988 46 %987 47 %986 48 %985 49 %984 50 %983 51 %982 52 %981 53 %980 54 %979 55 %978 56 %977 57 %976 58 %975 59 %974
+%974 = OpLabel
+OpBranch %1035
+%975 = OpLabel
+OpBranch %1035
+%976 = OpLabel
+OpBranch %1035
+%977 = OpLabel
+OpBranch %1035
+%978 = OpLabel
+%80 = OpCompositeExtract %28 %30 0
+%81 = OpCompositeExtract %28 %30 1
+%82 = OpCompositeExtract %28 %30 2
+%83 = OpCompositeExtract %28 %30 3
+%84 = OpCompositeExtract %28 %30 4
+%85 = OpCompositeExtract %28 %30 5
+%86 = OpCompositeExtract %28 %30 6
+%87 = OpCompositeExtract %28 %30 7
+%88 = OpFUnordNotEqual %45 %80 %89
+%90 = OpFUnordNotEqual %45 %81 %89
+%91 = OpFUnordNotEqual %45 %82 %89
+%92 = OpFUnordNotEqual %45 %83 %89
+%93 = OpFUnordNotEqual %45 %84 %89
+%94 = OpFUnordNotEqual %45 %85 %89
+%95 = OpFUnordNotEqual %45 %86 %89
+%96 = OpFUnordNotEqual %45 %87 %89
+%98 = OpCompositeInsert %97 %88 %99 0
+%100 = OpCompositeInsert %97 %90 %98 1
+%101 = OpCompositeInsert %97 %91 %100 2
+%102 = OpCompositeInsert %97 %92 %101 3
+%103 = OpCompositeInsert %97 %93 %102 4
+%104 = OpCompositeInsert %97 %94 %103 5
+%105 = OpCompositeInsert %97 %95 %104 6
+%106 = OpCompositeInsert %97 %96 %105 7
+%107 = OpAny %45 %106
+%109 = OpSelect %28 %107 %108 %89
+%110 = OpCompositeInsert %29 %109 %112 0
+%113 = OpCompositeExtract %28 %37 0
+%114 = OpCompositeExtract %28 %37 1
+%115 = OpCompositeExtract %28 %37 2
+%116 = OpCompositeExtract %28 %37 3
+%117 = OpCompositeExtract %28 %37 4
+%118 = OpCompositeExtract %28 %37 5
+%119 = OpCompositeExtract %28 %37 6
+%120 = OpCompositeExtract %28 %37 7
+%121 = OpFUnordNotEqual %45 %113 %89
+%122 = OpFUnordNotEqual %45 %114 %89
+%123 = OpFUnordNotEqual %45 %115 %89
+%124 = OpFUnordNotEqual %45 %116 %89
+%125 = OpFUnordNotEqual %45 %117 %89
+%126 = OpFUnordNotEqual %45 %118 %89
+%127 = OpFUnordNotEqual %45 %119 %89
+%128 = OpFUnordNotEqual %45 %120 %89
+%129 = OpCompositeInsert %97 %121 %99 0
+%130 = OpCompositeInsert %97 %122 %129 1
+%131 = OpCompositeInsert %97 %123 %130 2
+%132 = OpCompositeInsert %97 %124 %131 3
+%133 = OpCompositeInsert %97 %125 %132 4
+%134 = OpCompositeInsert %97 %126 %133 5
+%135 = OpCompositeInsert %97 %127 %134 6
+%136 = OpCompositeInsert %97 %128 %135 7
+%137 = OpAny %45 %136
+%138 = OpSelect %28 %137 %108 %89
+%139 = OpCompositeInsert %29 %138 %110 1
+%140 = OpCompositeExtract %28 %44 0
+%141 = OpCompositeExtract %28 %44 1
+%142 = OpCompositeExtract %28 %44 2
+%143 = OpCompositeExtract %28 %44 3
+%144 = OpCompositeExtract %28 %44 4
+%145 = OpCompositeExtract %28 %44 5
+%146 = OpCompositeExtract %28 %44 6
+%147 = OpCompositeExtract %28 %44 7
+%148 = OpFUnordNotEqual %45 %140 %89
+%149 = OpFUnordNotEqual %45 %141 %89
+%150 = OpFUnordNotEqual %45 %142 %89
+%151 = OpFUnordNotEqual %45 %143 %89
+%152 = OpFUnordNotEqual %45 %144 %89
+%153 = OpFUnordNotEqual %45 %145 %89
+%154 = OpFUnordNotEqual %45 %146 %89
+%155 = OpFUnordNotEqual %45 %147 %89
+%156 = OpCompositeInsert %97 %148 %99 0
+%157 = OpCompositeInsert %97 %149 %156 1
+%158 = OpCompositeInsert %97 %150 %157 2
+%159 = OpCompositeInsert %97 %151 %158 3
+%160 = OpCompositeInsert %97 %152 %159 4
+%161 = OpCompositeInsert %97 %153 %160 5
+%162 = OpCompositeInsert %97 %154 %161 6
+%163 = OpCompositeInsert %97 %155 %162 7
+%164 = OpAny %45 %163
+%165 = OpSelect %28 %164 %108 %89
+%166 = OpCompositeInsert %29 %165 %139 2
+OpBranch %1035
+%979 = OpLabel
+%167 = OpCompositeExtract %28 %30 0
+%168 = OpCompositeExtract %28 %30 1
+%169 = OpCompositeExtract %28 %30 2
+%170 = OpCompositeExtract %28 %30 3
+%171 = OpCompositeExtract %28 %30 4
+%172 = OpCompositeExtract %28 %30 5
+%173 = OpCompositeExtract %28 %30 6
+%174 = OpCompositeExtract %28 %30 7
+%175 = OpFUnordNotEqual %45 %167 %89
+%176 = OpFUnordNotEqual %45 %168 %89
+%177 = OpFUnordNotEqual %45 %169 %89
+%178 = OpFUnordNotEqual %45 %170 %89
+%179 = OpFUnordNotEqual %45 %171 %89
+%180 = OpFUnordNotEqual %45 %172 %89
+%181 = OpFUnordNotEqual %45 %173 %89
+%182 = OpFUnordNotEqual %45 %174 %89
+%183 = OpCompositeInsert %97 %175 %99 0
+%184 = OpCompositeInsert %97 %176 %183 1
+%185 = OpCompositeInsert %97 %177 %184 2
+%186 = OpCompositeInsert %97 %178 %185 3
+%187 = OpCompositeInsert %97 %179 %186 4
+%188 = OpCompositeInsert %97 %180 %187 5
+%189 = OpCompositeInsert %97 %181 %188 6
+%190 = OpCompositeInsert %97 %182 %189 7
+%191 = OpAll %45 %190
+%192 = OpSelect %28 %191 %108 %89
+%193 = OpCompositeInsert %29 %192 %112 0
+%194 = OpCompositeExtract %28 %37 0
+%195 = OpCompositeExtract %28 %37 1
+%196 = OpCompositeExtract %28 %37 2
+%197 = OpCompositeExtract %28 %37 3
+%198 = OpCompositeExtract %28 %37 4
+%199 = OpCompositeExtract %28 %37 5
+%200 = OpCompositeExtract %28 %37 6
+%201 = OpCompositeExtract %28 %37 7
+%202 = OpFUnordNotEqual %45 %194 %89
+%203 = OpFUnordNotEqual %45 %195 %89
+%204 = OpFUnordNotEqual %45 %196 %89
+%205 = OpFUnordNotEqual %45 %197 %89
+%206 = OpFUnordNotEqual %45 %198 %89
+%207 = OpFUnordNotEqual %45 %199 %89
+%208 = OpFUnordNotEqual %45 %200 %89
+%209 = OpFUnordNotEqual %45 %201 %89
+%210 = OpCompositeInsert %97 %202 %99 0
+%211 = OpCompositeInsert %97 %203 %210 1
+%212 = OpCompositeInsert %97 %204 %211 2
+%213 = OpCompositeInsert %97 %205 %212 3
+%214 = OpCompositeInsert %97 %206 %213 4
+%215 = OpCompositeInsert %97 %207 %214 5
+%216 = OpCompositeInsert %97 %208 %215 6
+%217 = OpCompositeInsert %97 %209 %216 7
+%218 = OpAll %45 %217
+%219 = OpSelect %28 %218 %108 %89
+%220 = OpCompositeInsert %29 %219 %193 1
+%221 = OpCompositeExtract %28 %44 0
+%222 = OpCompositeExtract %28 %44 1
+%223 = OpCompositeExtract %28 %44 2
+%224 = OpCompositeExtract %28 %44 3
+%225 = OpCompositeExtract %28 %44 4
+%226 = OpCompositeExtract %28 %44 5
+%227 = OpCompositeExtract %28 %44 6
+%228 = OpCompositeExtract %28 %44 7
+%229 = OpFUnordNotEqual %45 %221 %89
+%230 = OpFUnordNotEqual %45 %222 %89
+%231 = OpFUnordNotEqual %45 %223 %89
+%232 = OpFUnordNotEqual %45 %224 %89
+%233 = OpFUnordNotEqual %45 %225 %89
+%234 = OpFUnordNotEqual %45 %226 %89
+%235 = OpFUnordNotEqual %45 %227 %89
+%236 = OpFUnordNotEqual %45 %228 %89
+%237 = OpCompositeInsert %97 %229 %99 0
+%238 = OpCompositeInsert %97 %230 %237 1
+%239 = OpCompositeInsert %97 %231 %238 2
+%240 = OpCompositeInsert %97 %232 %239 3
+%241 = OpCompositeInsert %97 %233 %240 4
+%242 = OpCompositeInsert %97 %234 %241 5
+%243 = OpCompositeInsert %97 %235 %242 6
+%244 = OpCompositeInsert %97 %236 %243 7
+%245 = OpAll %45 %244
+%246 = OpSelect %28 %245 %108 %89
+%247 = OpCompositeInsert %29 %246 %220 2
+OpBranch %1035
+%980 = OpLabel
+%248 = OpCompositeExtract %28 %30 0
+%249 = OpCompositeExtract %28 %30 1
+%250 = OpCompositeExtract %28 %30 2
+%251 = OpCompositeExtract %28 %30 3
+%252 = OpCompositeExtract %28 %30 4
+%253 = OpCompositeExtract %28 %30 5
+%254 = OpCompositeExtract %28 %30 6
+%255 = OpCompositeExtract %28 %30 7
+%256 = OpFUnordNotEqual %45 %248 %89
+%257 = OpFUnordNotEqual %45 %249 %89
+%258 = OpFUnordNotEqual %45 %250 %89
+%259 = OpFUnordNotEqual %45 %251 %89
+%260 = OpFUnordNotEqual %45 %252 %89
+%261 = OpFUnordNotEqual %45 %253 %89
+%262 = OpFUnordNotEqual %45 %254 %89
+%263 = OpFUnordNotEqual %45 %255 %89
+%264 = OpCompositeInsert %97 %256 %99 0
+%265 = OpCompositeInsert %97 %257 %264 1
+%266 = OpCompositeInsert %97 %258 %265 2
+%267 = OpCompositeInsert %97 %259 %266 3
+%268 = OpCompositeInsert %97 %260 %267 4
+%269 = OpCompositeInsert %97 %261 %268 5
+%270 = OpCompositeInsert %97 %262 %269 6
+%271 = OpCompositeInsert %97 %263 %270 7
+%272 = OpSelect %29 %271 %37 %44
+OpBranch %1035
+%981 = OpLabel
+%273 = OpCompositeExtract %28 %37 0
+%274 = OpCompositeExtract %28 %37 1
+%275 = OpCompositeExtract %28 %37 2
+%276 = OpCompositeExtract %28 %37 3
+%277 = OpCompositeExtract %28 %37 4
+%278 = OpCompositeExtract %28 %37 5
+%279 = OpCompositeExtract %28 %37 6
+%280 = OpCompositeExtract %28 %37 7
+%281 = OpFUnordNotEqual %45 %273 %89
+%282 = OpFUnordNotEqual %45 %274 %89
+%283 = OpFUnordNotEqual %45 %275 %89
+%284 = OpFUnordNotEqual %45 %276 %89
+%285 = OpFUnordNotEqual %45 %277 %89
+%286 = OpFUnordNotEqual %45 %278 %89
+%287 = OpFUnordNotEqual %45 %279 %89
+%288 = OpFUnordNotEqual %45 %280 %89
+%289 = OpCompositeInsert %97 %281 %99 0
+%290 = OpCompositeInsert %97 %282 %289 1
+%291 = OpCompositeInsert %97 %283 %290 2
+%292 = OpCompositeInsert %97 %284 %291 3
+%293 = OpCompositeInsert %97 %285 %292 4
+%294 = OpCompositeInsert %97 %286 %293 5
+%295 = OpCompositeInsert %97 %287 %294 6
+%296 = OpCompositeInsert %97 %288 %295 7
+%297 = OpCompositeExtract %28 %30 0
+%298 = OpCompositeExtract %28 %30 1
+%299 = OpCompositeExtract %28 %30 2
+%300 = OpCompositeExtract %28 %30 3
+%301 = OpCompositeExtract %28 %30 4
+%302 = OpCompositeExtract %28 %30 5
+%303 = OpCompositeExtract %28 %30 6
+%304 = OpCompositeExtract %28 %30 7
+%305 = OpFUnordNotEqual %45 %297 %89
+%306 = OpFUnordNotEqual %45 %298 %89
+%307 = OpFUnordNotEqual %45 %299 %89
+%308 = OpFUnordNotEqual %45 %300 %89
+%309 = OpFUnordNotEqual %45 %301 %89
+%310 = OpFUnordNotEqual %45 %302 %89
+%311 = OpFUnordNotEqual %45 %303 %89
+%312 = OpFUnordNotEqual %45 %304 %89
+%313 = OpCompositeInsert %97 %305 %99 0
+%314 = OpCompositeInsert %97 %306 %313 1
+%315 = OpCompositeInsert %97 %307 %314 2
+%316 = OpCompositeInsert %97 %308 %315 3
+%317 = OpCompositeInsert %97 %309 %316 4
+%318 = OpCompositeInsert %97 %310 %317 5
+%319 = OpCompositeInsert %97 %311 %318 6
+%320 = OpCompositeInsert %97 %312 %319 7
+%321 = OpLogicalOr %97 %296 %320
+%322 = OpCompositeExtract %45 %321 0
+%323 = OpCompositeExtract %45 %321 1
+%324 = OpCompositeExtract %45 %321 2
+%325 = OpCompositeExtract %45 %321 3
+%326 = OpCompositeExtract %45 %321 4
+%327 = OpCompositeExtract %45 %321 5
+%328 = OpCompositeExtract %45 %321 6
+%329 = OpCompositeExtract %45 %321 7
+%330 = OpSelect %28 %322 %108 %89
+%331 = OpSelect %28 %323 %108 %89
+%332 = OpSelect %28 %324 %108 %89
+%333 = OpSelect %28 %325 %108 %89
+%334 = OpSelect %28 %326 %108 %89
+%335 = OpSelect %28 %327 %108 %89
+%336 = OpSelect %28 %328 %108 %89
+%337 = OpSelect %28 %329 %108 %89
+%338 = OpCompositeInsert %29 %330 %65 0
+%339 = OpCompositeInsert %29 %331 %338 1
+%340 = OpCompositeInsert %29 %332 %339 2
+%341 = OpCompositeInsert %29 %333 %340 3
+%342 = OpCompositeInsert %29 %334 %341 4
+%343 = OpCompositeInsert %29 %335 %342 5
+%344 = OpCompositeInsert %29 %336 %343 6
+%345 = OpCompositeInsert %29 %337 %344 7
+OpBranch %1035
+%982 = OpLabel
+%346 = OpCompositeExtract %28 %37 0
+%347 = OpCompositeExtract %28 %37 1
+%348 = OpCompositeExtract %28 %37 2
+%349 = OpCompositeExtract %28 %37 3
+%350 = OpCompositeExtract %28 %37 4
+%351 = OpCompositeExtract %28 %37 5
+%352 = OpCompositeExtract %28 %37 6
+%353 = OpCompositeExtract %28 %37 7
+%354 = OpFUnordNotEqual %45 %346 %89
+%355 = OpFUnordNotEqual %45 %347 %89
+%356 = OpFUnordNotEqual %45 %348 %89
+%357 = OpFUnordNotEqual %45 %349 %89
+%358 = OpFUnordNotEqual %45 %350 %89
+%359 = OpFUnordNotEqual %45 %351 %89
+%360 = OpFUnordNotEqual %45 %352 %89
+%361 = OpFUnordNotEqual %45 %353 %89
+%362 = OpCompositeInsert %97 %354 %99 0
+%363 = OpCompositeInsert %97 %355 %362 1
+%364 = OpCompositeInsert %97 %356 %363 2
+%365 = OpCompositeInsert %97 %357 %364 3
+%366 = OpCompositeInsert %97 %358 %365 4
+%367 = OpCompositeInsert %97 %359 %366 5
+%368 = OpCompositeInsert %97 %360 %367 6
+%369 = OpCompositeInsert %97 %361 %368 7
+%370 = OpCompositeExtract %28 %30 0
+%371 = OpCompositeExtract %28 %30 1
+%372 = OpCompositeExtract %28 %30 2
+%373 = OpCompositeExtract %28 %30 3
+%374 = OpCompositeExtract %28 %30 4
+%375 = OpCompositeExtract %28 %30 5
+%376 = OpCompositeExtract %28 %30 6
+%377 = OpCompositeExtract %28 %30 7
+%378 = OpFUnordNotEqual %45 %370 %89
+%379 = OpFUnordNotEqual %45 %371 %89
+%380 = OpFUnordNotEqual %45 %372 %89
+%381 = OpFUnordNotEqual %45 %373 %89
+%382 = OpFUnordNotEqual %45 %374 %89
+%383 = OpFUnordNotEqual %45 %375 %89
+%384 = OpFUnordNotEqual %45 %376 %89
+%385 = OpFUnordNotEqual %45 %377 %89
+%386 = OpCompositeInsert %97 %378 %99 0
+%387 = OpCompositeInsert %97 %379 %386 1
+%388 = OpCompositeInsert %97 %380 %387 2
+%389 = OpCompositeInsert %97 %381 %388 3
+%390 = OpCompositeInsert %97 %382 %389 4
+%391 = OpCompositeInsert %97 %383 %390 5
+%392 = OpCompositeInsert %97 %384 %391 6
+%393 = OpCompositeInsert %97 %385 %392 7
+%394 = OpLogicalAnd %97 %369 %393
+%395 = OpCompositeExtract %45 %394 0
+%396 = OpCompositeExtract %45 %394 1
+%397 = OpCompositeExtract %45 %394 2
+%398 = OpCompositeExtract %45 %394 3
+%399 = OpCompositeExtract %45 %394 4
+%400 = OpCompositeExtract %45 %394 5
+%401 = OpCompositeExtract %45 %394 6
+%402 = OpCompositeExtract %45 %394 7
+%403 = OpSelect %28 %395 %108 %89
+%404 = OpSelect %28 %396 %108 %89
+%405 = OpSelect %28 %397 %108 %89
+%406 = OpSelect %28 %398 %108 %89
+%407 = OpSelect %28 %399 %108 %89
+%408 = OpSelect %28 %400 %108 %89
+%409 = OpSelect %28 %401 %108 %89
+%410 = OpSelect %28 %402 %108 %89
+%411 = OpCompositeInsert %29 %403 %65 0
+%412 = OpCompositeInsert %29 %404 %411 1
+%413 = OpCompositeInsert %29 %405 %412 2
+%414 = OpCompositeInsert %29 %406 %413 3
+%415 = OpCompositeInsert %29 %407 %414 4
+%416 = OpCompositeInsert %29 %408 %415 5
+%417 = OpCompositeInsert %29 %409 %416 6
+%418 = OpCompositeInsert %29 %410 %417 7
+OpBranch %1035
+%983 = OpLabel
+%419 = OpCompositeExtract %28 %30 0
+%423 = OpCompositeConstruct %422 %419 %89
+%421 = OpExtInst %5 %420 PackHalf2x16 %423
+%424 = OpCompositeInsert %6 %421 %425 0
+%426 = OpCompositeExtract %28 %30 1
+%428 = OpCompositeConstruct %422 %426 %89
+%427 = OpExtInst %5 %420 PackHalf2x16 %428
+%429 = OpCompositeInsert %6 %427 %424 1
+%430 = OpCompositeExtract %28 %30 2
+%432 = OpCompositeConstruct %422 %430 %89
+%431 = OpExtInst %5 %420 PackHalf2x16 %432
+%433 = OpCompositeInsert %6 %431 %429 2
+%434 = OpCompositeExtract %28 %30 3
+%436 = OpCompositeConstruct %422 %434 %89
+%435 = OpExtInst %5 %420 PackHalf2x16 %436
+%437 = OpCompositeInsert %6 %435 %433 3
+%438 = OpCompositeExtract %28 %30 4
+%440 = OpCompositeConstruct %422 %438 %89
+%439 = OpExtInst %5 %420 PackHalf2x16 %440
+%441 = OpCompositeInsert %6 %439 %437 4
+%442 = OpCompositeExtract %28 %30 5
+%444 = OpCompositeConstruct %422 %442 %89
+%443 = OpExtInst %5 %420 PackHalf2x16 %444
+%445 = OpCompositeInsert %6 %443 %441 5
+%446 = OpCompositeExtract %28 %30 6
+%448 = OpCompositeConstruct %422 %446 %89
+%447 = OpExtInst %5 %420 PackHalf2x16 %448
+%449 = OpCompositeInsert %6 %447 %445 6
+%450 = OpCompositeExtract %28 %30 7
+%452 = OpCompositeConstruct %422 %450 %89
+%451 = OpExtInst %5 %420 PackHalf2x16 %452
+%453 = OpCompositeInsert %6 %451 %449 7
+%454 = OpBitcast %29 %453
+OpBranch %1035
+%984 = OpLabel
+%455 = OpCompositeExtract %28 %30 0
+%456 = OpCompositeExtract %28 %30 1
+%457 = OpCompositeExtract %28 %30 2
+%458 = OpCompositeExtract %28 %30 3
+%459 = OpCompositeExtract %28 %30 4
+%460 = OpCompositeExtract %28 %30 5
+%461 = OpCompositeExtract %28 %30 6
+%462 = OpCompositeExtract %28 %30 7
+%463 = OpConvertFToS %5 %455
+%464 = OpConvertFToS %5 %456
+%465 = OpConvertFToS %5 %457
+%466 = OpConvertFToS %5 %458
+%467 = OpConvertFToS %5 %459
+%468 = OpConvertFToS %5 %460
+%469 = OpConvertFToS %5 %461
+%470 = OpConvertFToS %5 %462
+%471 = OpExtInst %422 %420 UnpackHalf2x16 %463
+%472 = OpCompositeExtract %28 %471 0
+%473 = OpCompositeInsert %29 %472 %65 0
+%474 = OpExtInst %422 %420 UnpackHalf2x16 %464
+%475 = OpCompositeExtract %28 %474 0
+%476 = OpCompositeInsert %29 %475 %473 1
+%477 = OpExtInst %422 %420 UnpackHalf2x16 %465
+%478 = OpCompositeExtract %28 %477 0
+%479 = OpCompositeInsert %29 %478 %476 2
+%480 = OpExtInst %422 %420 UnpackHalf2x16 %466
+%481 = OpCompositeExtract %28 %480 0
+%482 = OpCompositeInsert %29 %481 %479 3
+%483 = OpExtInst %422 %420 UnpackHalf2x16 %467
+%484 = OpCompositeExtract %28 %483 0
+%485 = OpCompositeInsert %29 %484 %482 4
+%486 = OpExtInst %422 %420 UnpackHalf2x16 %468
+%487 = OpCompositeExtract %28 %486 0
+%488 = OpCompositeInsert %29 %487 %485 5
+%489 = OpExtInst %422 %420 UnpackHalf2x16 %469
+%490 = OpCompositeExtract %28 %489 0
+%491 = OpCompositeInsert %29 %490 %488 6
+%492 = OpExtInst %422 %420 UnpackHalf2x16 %470
+%493 = OpCompositeExtract %28 %492 0
+%494 = OpCompositeInsert %29 %493 %491 7
+OpBranch %1035
+%985 = OpLabel
+%495 = OpCompositeExtract %28 %30 0
+%496 = OpCompositeExtract %28 %30 1
+%497 = OpCompositeExtract %28 %30 2
+%498 = OpCompositeExtract %28 %30 3
+%499 = OpCompositeExtract %28 %30 4
+%500 = OpCompositeExtract %28 %30 5
+%501 = OpCompositeExtract %28 %30 6
+%502 = OpCompositeExtract %28 %30 7
+%503 = OpConvertFToS %5 %495
+%504 = OpConvertFToS %5 %496
+%505 = OpConvertFToS %5 %497
+%506 = OpConvertFToS %5 %498
+%507 = OpConvertFToS %5 %499
+%508 = OpConvertFToS %5 %500
+%509 = OpConvertFToS %5 %501
+%510 = OpConvertFToS %5 %502
+%511 = OpCompositeInsert %6 %503 %425 0
+%512 = OpCompositeInsert %6 %504 %511 1
+%513 = OpCompositeInsert %6 %505 %512 2
+%514 = OpCompositeInsert %6 %506 %513 3
+%515 = OpCompositeInsert %6 %507 %514 4
+%516 = OpCompositeInsert %6 %508 %515 5
+%517 = OpCompositeInsert %6 %509 %516 6
+%518 = OpCompositeInsert %6 %510 %517 7
+%519 = OpExtInst %6 %420 FindILsb %518
+%520 = OpBitcast %29 %519
+OpBranch %1035
+%986 = OpLabel
+%521 = OpCompositeExtract %28 %30 0
+%522 = OpCompositeExtract %28 %30 1
+%523 = OpCompositeExtract %28 %30 2
+%524 = OpCompositeExtract %28 %30 3
+%525 = OpCompositeExtract %28 %30 4
+%526 = OpCompositeExtract %28 %30 5
+%527 = OpCompositeExtract %28 %30 6
+%528 = OpCompositeExtract %28 %30 7
+%529 = OpConvertFToS %5 %521
+%530 = OpConvertFToS %5 %522
+%531 = OpConvertFToS %5 %523
+%532 = OpConvertFToS %5 %524
+%533 = OpConvertFToS %5 %525
+%534 = OpConvertFToS %5 %526
+%535 = OpConvertFToS %5 %527
+%536 = OpConvertFToS %5 %528
+%537 = OpCompositeInsert %6 %529 %425 0
+%538 = OpCompositeInsert %6 %530 %537 1
+%539 = OpCompositeInsert %6 %531 %538 2
+%540 = OpCompositeInsert %6 %532 %539 3
+%541 = OpCompositeInsert %6 %533 %540 4
+%542 = OpCompositeInsert %6 %534 %541 5
+%543 = OpCompositeInsert %6 %535 %542 6
+%544 = OpCompositeInsert %6 %536 %543 7
+%545 = OpExtInst %6 %420 FindSMsb %544
+%546 = OpIEqual %97 %545 %548
+%549 = OpISub %6 %551 %545
+%552 = OpSelect %6 %546 %548 %549
+%553 = OpISub %6 %551 %552
+%554 = OpIEqual %97 %552 %548
+%555 = OpBitcast %29 %553
+%556 = OpSelect %29 %554 %558 %555
+OpBranch %1035
+%987 = OpLabel
+%559 = OpCompositeExtract %28 %30 0
+%560 = OpCompositeExtract %28 %30 1
+%561 = OpCompositeExtract %28 %30 2
+%562 = OpCompositeExtract %28 %30 3
+%563 = OpCompositeExtract %28 %30 4
+%564 = OpCompositeExtract %28 %30 5
+%565 = OpCompositeExtract %28 %30 6
+%566 = OpCompositeExtract %28 %30 7
+%567 = OpConvertFToS %5 %559
+%568 = OpConvertFToS %5 %560
+%569 = OpConvertFToS %5 %561
+%570 = OpConvertFToS %5 %562
+%571 = OpConvertFToS %5 %563
+%572 = OpConvertFToS %5 %564
+%573 = OpConvertFToS %5 %565
+%574 = OpConvertFToS %5 %566
+%575 = OpCompositeInsert %6 %567 %425 0
+%576 = OpCompositeInsert %6 %568 %575 1
+%577 = OpCompositeInsert %6 %569 %576 2
+%578 = OpCompositeInsert %6 %570 %577 3
+%579 = OpCompositeInsert %6 %571 %578 4
+%580 = OpCompositeInsert %6 %572 %579 5
+%581 = OpCompositeInsert %6 %573 %580 6
+%582 = OpCompositeInsert %6 %574 %581 7
+%583 = OpBitCount %6 %582
+%584 = OpBitcast %29 %583
+OpBranch %1035
+%988 = OpLabel
+%585 = OpCompositeExtract %28 %30 0
+%586 = OpCompositeExtract %28 %30 1
+%587 = OpCompositeExtract %28 %30 2
+%588 = OpCompositeExtract %28 %30 3
+%589 = OpCompositeExtract %28 %30 4
+%590 = OpCompositeExtract %28 %30 5
+%591 = OpCompositeExtract %28 %30 6
+%592 = OpCompositeExtract %28 %30 7
+%593 = OpConvertFToS %5 %585
+%594 = OpConvertFToS %5 %586
+%595 = OpConvertFToS %5 %587
+%596 = OpConvertFToS %5 %588
+%597 = OpConvertFToS %5 %589
+%598 = OpConvertFToS %5 %590
+%599 = OpConvertFToS %5 %591
+%600 = OpConvertFToS %5 %592
+%601 = OpCompositeInsert %6 %593 %425 0
+%602 = OpCompositeInsert %6 %594 %601 1
+%603 = OpCompositeInsert %6 %595 %602 2
+%604 = OpCompositeInsert %6 %596 %603 3
+%605 = OpCompositeInsert %6 %597 %604 4
+%606 = OpCompositeInsert %6 %598 %605 5
+%607 = OpCompositeInsert %6 %599 %606 6
+%608 = OpCompositeInsert %6 %600 %607 7
+%609 = OpBitReverse %6 %608
+%610 = OpBitcast %29 %609
+OpBranch %1035
+%989 = OpLabel
+%611 = OpDot %28 %30 %37
+%612 = OpCompositeInsert %29 %611 %112 0
+%613 = OpDot %28 %30 %44
+%614 = OpCompositeInsert %29 %613 %612 1
+%615 = OpDot %28 %37 %44
+%616 = OpCompositeInsert %29 %615 %614 2
+OpBranch %1035
+%990 = OpLabel
+%617 = OpExtInst %29 %420 Trunc %30
+%618 = OpFSub %29 %620 %617
+%621 = OpConvertFToS %6 %617
+%622 = OpCompositeExtract %5 %621 0
+%623 = OpCompositeExtract %5 %621 1
+%624 = OpCompositeExtract %5 %621 2
+%625 = OpCompositeExtract %5 %621 3
+%626 = OpCompositeExtract %5 %621 4
+%627 = OpCompositeExtract %5 %621 5
+%628 = OpCompositeExtract %5 %621 6
+%629 = OpCompositeExtract %5 %621 7
+%630 = OpConvertSToF %28 %622
+%631 = OpConvertSToF %28 %623
+%632 = OpConvertSToF %28 %624
+%633 = OpConvertSToF %28 %625
+%634 = OpConvertSToF %28 %626
+%635 = OpConvertSToF %28 %627
+%636 = OpConvertSToF %28 %628
+%637 = OpConvertSToF %28 %629
+%638 = OpCompositeInsert %29 %630 %65 0
+%639 = OpCompositeInsert %29 %631 %638 1
+%640 = OpCompositeInsert %29 %632 %639 2
+%641 = OpCompositeInsert %29 %633 %640 3
+%642 = OpCompositeInsert %29 %634 %641 4
+%643 = OpCompositeInsert %29 %635 %642 5
+%644 = OpCompositeInsert %29 %636 %643 6
+%645 = OpCompositeInsert %29 %637 %644 7
+%646 = OpFSub %29 %620 %645
+%647 = OpFAdd %29 %30 %618
+%648 = OpFAdd %29 %647 %646
+OpBranch %1035
+%991 = OpLabel
+%649 = OpFOrdLessThan %97 %37 %30
+%650 = OpSelect %29 %649 %651 %652
+OpBranch %1035
+%992 = OpLabel
+%653 = OpFSub %29 %37 %30
+%654 = OpFSub %29 %44 %30
+%655 = OpFDiv %29 %654 %653
+%657 = OpExtInst %29 %420 NClamp %655 %656 %652
+%658 = OpFMul %29 %657 %660
+%661 = OpFSub %29 %663 %658
+%664 = OpFMul %29 %657 %657
+%665 = OpFMul %29 %664 %661
+OpBranch %1035
+%993 = OpLabel
+%666 = OpFOrdGreaterThan %97 %30 %651
+%667 = OpFOrdLessThan %97 %30 %651
+%670 = OpSelect %6 %666 %669 %668
+%671 = OpSelect %6 %667 %669 %668
+%672 = OpISub %6 %670 %671
+%673 = OpConvertSToF %29 %672
+OpBranch %1035
+%994 = OpLabel
+%674 = OpFDiv %29 %652 %30
+OpBranch %1035
+%995 = OpLabel
+%675 = OpExtInst %29 %420 Log2 %30
+%676 = OpFMul %29 %675 %37
+%677 = OpExtInst %29 %420 Exp2 %676
+OpBranch %1035
+%996 = OpLabel
+%678 = OpFSub %29 %37 %30
+%679 = OpFMul %29 %44 %678
+%680 = OpFAdd %29 %679 %30
+OpBranch %1035
+%997 = OpLabel
+%681 = OpFDiv %29 %30 %37
+%682 = OpFSub %29 %620 %681
+%683 = OpFOrdGreaterThanEqual %97 %681 %682
+%684 = OpExtInst %29 %420 FAbs %681
+%685 = OpExtInst %29 %420 Fract %684
+%686 = OpFSub %29 %620 %685
+%687 = OpSelect %29 %683 %685 %686
+%688 = OpFMul %29 %687 %37
+OpBranch %1035
+%998 = OpLabel
+%689 = OpExtInst %29 %420 NMax %30 %37
+%690 = OpExtInst %29 %420 NMin %689 %44
+OpBranch %1035
+%999 = OpLabel
+%691 = OpFMul %29 %30 %693
+OpBranch %1035
+%1000 = OpLabel
+%694 = OpFMul %29 %30 %696
+OpBranch %1035
+%1001 = OpLabel
+%697 = OpFDiv %29 %30 %37
+%698 = OpExtInst %29 %420 Atan %697
+%699 = OpFAdd %29 %698 %701
+%702 = OpFAdd %29 %698 %704
+%705 = OpFOrdLessThan %97 %37 %651
+%706 = OpFOrdEqual %97 %37 %651
+%707 = OpFOrdGreaterThanEqual %97 %30 %651
+%708 = OpFOrdLessThan %97 %30 %651
+%709 = OpLogicalAnd %97 %705 %707
+%710 = OpSelect %29 %709 %699 %698
+%711 = OpLogicalAnd %97 %705 %708
+%712 = OpSelect %29 %711 %702 %710
+%713 = OpLogicalAnd %97 %706 %708
+%714 = OpSelect %29 %713 %716 %712
+%717 = OpLogicalAnd %97 %706 %707
+%718 = OpSelect %29 %717 %720 %714
+OpBranch %1035
+%1002 = OpLabel
+OpBranch %1035
+%1003 = OpLabel
+OpBranch %1035
+%1004 = OpLabel
+OpBranch %1035
+%1005 = OpLabel
+OpBranch %1035
+%1006 = OpLabel
+%721 = OpCompositeExtract %28 %44 0
+%722 = OpCompositeExtract %28 %44 1
+%723 = OpCompositeExtract %28 %44 2
+%724 = OpCompositeExtract %28 %44 3
+%725 = OpCompositeExtract %28 %44 4
+%726 = OpCompositeExtract %28 %44 5
+%727 = OpCompositeExtract %28 %44 6
+%728 = OpCompositeExtract %28 %44 7
+%730 = OpFConvert %729 %721
+%731 = OpFConvert %729 %722
+%732 = OpFConvert %729 %723
+%733 = OpFConvert %729 %724
+%734 = OpFConvert %729 %725
+%735 = OpFConvert %729 %726
+%736 = OpFConvert %729 %727
+%737 = OpFConvert %729 %728
+%739 = OpCompositeInsert %738 %730 %740 0
+%741 = OpCompositeInsert %738 %731 %739 1
+%742 = OpCompositeInsert %738 %732 %741 2
+%743 = OpCompositeInsert %738 %733 %742 3
+%744 = OpCompositeInsert %738 %734 %743 4
+%745 = OpCompositeInsert %738 %735 %744 5
+%746 = OpCompositeInsert %738 %736 %745 6
+%747 = OpCompositeInsert %738 %737 %746 7
+%748 = OpCompositeExtract %28 %37 0
+%749 = OpCompositeExtract %28 %37 1
+%750 = OpCompositeExtract %28 %37 2
+%751 = OpCompositeExtract %28 %37 3
+%752 = OpCompositeExtract %28 %37 4
+%753 = OpCompositeExtract %28 %37 5
+%754 = OpCompositeExtract %28 %37 6
+%755 = OpCompositeExtract %28 %37 7
+%756 = OpFConvert %729 %748
+%757 = OpFConvert %729 %749
+%758 = OpFConvert %729 %750
+%759 = OpFConvert %729 %751
+%760 = OpFConvert %729 %752
+%761 = OpFConvert %729 %753
+%762 = OpFConvert %729 %754
+%763 = OpFConvert %729 %755
+%764 = OpCompositeInsert %738 %756 %740 0
+%765 = OpCompositeInsert %738 %757 %764 1
+%766 = OpCompositeInsert %738 %758 %765 2
+%767 = OpCompositeInsert %738 %759 %766 3
+%768 = OpCompositeInsert %738 %760 %767 4
+%769 = OpCompositeInsert %738 %761 %768 5
+%770 = OpCompositeInsert %738 %762 %769 6
+%771 = OpCompositeInsert %738 %763 %770 7
+%772 = OpCompositeExtract %28 %30 0
+%773 = OpCompositeExtract %28 %30 1
+%774 = OpCompositeExtract %28 %30 2
+%775 = OpCompositeExtract %28 %30 3
+%776 = OpCompositeExtract %28 %30 4
+%777 = OpCompositeExtract %28 %30 5
+%778 = OpCompositeExtract %28 %30 6
+%779 = OpCompositeExtract %28 %30 7
+%780 = OpFConvert %729 %772
+%781 = OpFConvert %729 %773
+%782 = OpFConvert %729 %774
+%783 = OpFConvert %729 %775
+%784 = OpFConvert %729 %776
+%785 = OpFConvert %729 %777
+%786 = OpFConvert %729 %778
+%787 = OpFConvert %729 %779
+%788 = OpCompositeInsert %738 %780 %740 0
+%789 = OpCompositeInsert %738 %781 %788 1
+%790 = OpCompositeInsert %738 %782 %789 2
+%791 = OpCompositeInsert %738 %783 %790 3
+%792 = OpCompositeInsert %738 %784 %791 4
+%793 = OpCompositeInsert %738 %785 %792 5
+%794 = OpCompositeInsert %738 %786 %793 6
+%795 = OpCompositeInsert %738 %787 %794 7
+%796 = OpExtInst %738 %420 Fma %795 %771 %747
+%797 = OpCompositeExtract %729 %796 0
+%798 = OpCompositeExtract %729 %796 1
+%799 = OpCompositeExtract %729 %796 2
+%800 = OpCompositeExtract %729 %796 3
+%801 = OpCompositeExtract %729 %796 4
+%802 = OpCompositeExtract %729 %796 5
+%803 = OpCompositeExtract %729 %796 6
+%804 = OpCompositeExtract %729 %796 7
+%805 = OpFConvert %28 %797
+%806 = OpFConvert %28 %798
+%807 = OpFConvert %28 %799
+%808 = OpFConvert %28 %800
+%809 = OpFConvert %28 %801
+%810 = OpFConvert %28 %802
+%811 = OpFConvert %28 %803
+%812 = OpFConvert %28 %804
+%813 = OpCompositeInsert %29 %805 %65 0
+%814 = OpCompositeInsert %29 %806 %813 1
+%815 = OpCompositeInsert %29 %807 %814 2
+%816 = OpCompositeInsert %29 %808 %815 3
+%817 = OpCompositeInsert %29 %809 %816 4
+%818 = OpCompositeInsert %29 %810 %817 5
+%819 = OpCompositeInsert %29 %811 %818 6
+%820 = OpCompositeInsert %29 %812 %819 7
+OpBranch %1035
+%1007 = OpLabel
+%821 = OpExtInst %29 %420 Fma %30 %37 %44
+OpBranch %1035
+%1008 = OpLabel
+%822 = OpExtInst %29 %420 NMin %30 %37
+OpBranch %1035
+%1009 = OpLabel
+%823 = OpExtInst %29 %420 NMax %30 %37
+OpBranch %1035
+%1010 = OpLabel
+%824 = OpExtInst %29 %420 Floor %30
+OpBranch %1035
+%1011 = OpLabel
+%825 = OpExtInst %29 %420 Ceil %30
+OpBranch %1035
+%1012 = OpLabel
+%826 = OpExtInst %29 %420 Trunc %30
+OpBranch %1035
+%1013 = OpLabel
+%827 = OpExtInst %29 %420 RoundEven %30
+OpBranch %1035
+%1014 = OpLabel
+%828 = OpExtInst %29 %420 InverseSqrt %30
+OpBranch %1035
+%1015 = OpLabel
+%829 = OpExtInst %29 %420 Sqrt %30
+OpBranch %1035
+%1016 = OpLabel
+%830 = OpExtInst %29 %420 Log2 %30
+OpBranch %1035
+%1017 = OpLabel
+%831 = OpExtInst %29 %420 Fract %30
+OpBranch %1035
+%1018 = OpLabel
+%832 = OpExtInst %29 %420 Exp2 %30
+OpBranch %1035
+%1019 = OpLabel
+%833 = OpExtInst %29 %420 Tanh %30
+OpBranch %1035
+%1020 = OpLabel
+%834 = OpExtInst %29 %420 Sinh %30
+OpBranch %1035
+%1021 = OpLabel
+%835 = OpExtInst %29 %420 Cosh %30
+OpBranch %1035
+%1022 = OpLabel
+%836 = OpExtInst %29 %420 Atan %30
+OpBranch %1035
+%1023 = OpLabel
+%837 = OpExtInst %29 %420 Asin %30
+OpBranch %1035
+%1024 = OpLabel
+%838 = OpExtInst %29 %420 Acos %30
+OpBranch %1035
+%1025 = OpLabel
+%839 = OpExtInst %29 %420 Tan %30
+OpBranch %1035
+%1026 = OpLabel
+%840 = OpExtInst %29 %420 Sin %30
+OpBranch %1035
+%1027 = OpLabel
+%841 = OpExtInst %29 %420 Cos %30
+OpBranch %1035
+%1028 = OpLabel
+%842 = OpExtInst %29 %420 FAbs %30
+%847 = OpFOrdGreaterThanEqual %97 %842 %844
+%848 = OpFOrdLessThan %97 %842 %846
+%849 = OpLogicalAnd %97 %847 %848
+%850 = OpCompositeExtract %45 %849 0
+%851 = OpCompositeExtract %45 %849 1
+%852 = OpCompositeExtract %45 %849 2
+%853 = OpCompositeExtract %45 %849 3
+%854 = OpCompositeExtract %45 %849 4
+%855 = OpCompositeExtract %45 %849 5
+%856 = OpCompositeExtract %45 %849 6
+%857 = OpCompositeExtract %45 %849 7
+%858 = OpSelect %28 %850 %108 %89
+%859 = OpSelect %28 %851 %108 %89
+%860 = OpSelect %28 %852 %108 %89
+%861 = OpSelect %28 %853 %108 %89
+%862 = OpSelect %28 %854 %108 %89
+%863 = OpSelect %28 %855 %108 %89
+%864 = OpSelect %28 %856 %108 %89
+%865 = OpSelect %28 %857 %108 %89
+%866 = OpCompositeInsert %29 %858 %65 0
+%867 = OpCompositeInsert %29 %859 %866 1
+%868 = OpCompositeInsert %29 %860 %867 2
+%869 = OpCompositeInsert %29 %861 %868 3
+%870 = OpCompositeInsert %29 %862 %869 4
+%871 = OpCompositeInsert %29 %863 %870 5
+%872 = OpCompositeInsert %29 %864 %871 6
+%873 = OpCompositeInsert %29 %865 %872 7
+OpBranch %1035
+%1029 = OpLabel
+%874 = OpIsNan %97 %30
+%875 = OpIsInf %97 %30
+%876 = OpLogicalOr %97 %874 %875
+%877 = OpLogicalNot %97 %876
+%878 = OpCompositeExtract %45 %877 0
+%879 = OpCompositeExtract %45 %877 1
+%880 = OpCompositeExtract %45 %877 2
+%881 = OpCompositeExtract %45 %877 3
+%882 = OpCompositeExtract %45 %877 4
+%883 = OpCompositeExtract %45 %877 5
+%884 = OpCompositeExtract %45 %877 6
+%885 = OpCompositeExtract %45 %877 7
+%886 = OpSelect %28 %878 %108 %89
+%887 = OpSelect %28 %879 %108 %89
+%888 = OpSelect %28 %880 %108 %89
+%889 = OpSelect %28 %881 %108 %89
+%890 = OpSelect %28 %882 %108 %89
+%891 = OpSelect %28 %883 %108 %89
+%892 = OpSelect %28 %884 %108 %89
+%893 = OpSelect %28 %885 %108 %89
+%894 = OpCompositeInsert %29 %886 %65 0
+%895 = OpCompositeInsert %29 %887 %894 1
+%896 = OpCompositeInsert %29 %888 %895 2
+%897 = OpCompositeInsert %29 %889 %896 3
+%898 = OpCompositeInsert %29 %890 %897 4
+%899 = OpCompositeInsert %29 %891 %898 5
+%900 = OpCompositeInsert %29 %892 %899 6
+%901 = OpCompositeInsert %29 %893 %900 7
+OpBranch %1035
+%1030 = OpLabel
+%902 = OpIsInf %97 %30
+%903 = OpCompositeExtract %45 %902 0
+%904 = OpCompositeExtract %45 %902 1
+%905 = OpCompositeExtract %45 %902 2
+%906 = OpCompositeExtract %45 %902 3
+%907 = OpCompositeExtract %45 %902 4
+%908 = OpCompositeExtract %45 %902 5
+%909 = OpCompositeExtract %45 %902 6
+%910 = OpCompositeExtract %45 %902 7
+%911 = OpSelect %28 %903 %108 %89
+%912 = OpSelect %28 %904 %108 %89
+%913 = OpSelect %28 %905 %108 %89
+%914 = OpSelect %28 %906 %108 %89
+%915 = OpSelect %28 %907 %108 %89
+%916 = OpSelect %28 %908 %108 %89
+%917 = OpSelect %28 %909 %108 %89
+%918 = OpSelect %28 %910 %108 %89
+%919 = OpCompositeInsert %29 %911 %65 0
+%920 = OpCompositeInsert %29 %912 %919 1
+%921 = OpCompositeInsert %29 %913 %920 2
+%922 = OpCompositeInsert %29 %914 %921 3
+%923 = OpCompositeInsert %29 %915 %922 4
+%924 = OpCompositeInsert %29 %916 %923 5
+%925 = OpCompositeInsert %29 %917 %924 6
+%926 = OpCompositeInsert %29 %918 %925 7
+OpBranch %1035
+%1031 = OpLabel
+%927 = OpIsNan %97 %30
+%928 = OpCompositeExtract %45 %927 0
+%929 = OpCompositeExtract %45 %927 1
+%930 = OpCompositeExtract %45 %927 2
+%931 = OpCompositeExtract %45 %927 3
+%932 = OpCompositeExtract %45 %927 4
+%933 = OpCompositeExtract %45 %927 5
+%934 = OpCompositeExtract %45 %927 6
+%935 = OpCompositeExtract %45 %927 7
+%936 = OpSelect %28 %928 %108 %89
+%937 = OpSelect %28 %929 %108 %89
+%938 = OpSelect %28 %930 %108 %89
+%939 = OpSelect %28 %931 %108 %89
+%940 = OpSelect %28 %932 %108 %89
+%941 = OpSelect %28 %933 %108 %89
+%942 = OpSelect %28 %934 %108 %89
+%943 = OpSelect %28 %935 %108 %89
+%944 = OpCompositeInsert %29 %936 %65 0
+%945 = OpCompositeInsert %29 %937 %944 1
+%946 = OpCompositeInsert %29 %938 %945 2
+%947 = OpCompositeInsert %29 %939 %946 3
+%948 = OpCompositeInsert %29 %940 %947 4
+%949 = OpCompositeInsert %29 %941 %948 5
+%950 = OpCompositeInsert %29 %942 %949 6
+%951 = OpCompositeInsert %29 %943 %950 7
+OpBranch %1035
+%1032 = OpLabel
+%952 = OpExtInst %29 %420 NClamp %30 %656 %652
+OpBranch %1035
+%1033 = OpLabel
+%953 = OpExtInst %29 %420 FAbs %30
+OpBranch %1035
+%1034 = OpLabel
+OpBranch %1035
+%1035 = OpLabel
+%954 = OpPhi %29 %651 %1034 %953 %1033 %952 %1032 %951 %1031 %926 %1030 %901 %1029 %873 %1028 %841 %1027 %840 %1026 %839 %1025 %838 %1024 %837 %1023 %836 %1022 %835 %1021 %834 %1020 %833 %1019 %832 %1018 %831 %1017 %830 %1016 %829 %1015 %828 %1014 %827 %1013 %826 %1012 %825 %1011 %824 %1010 %823 %1009 %822 %1008 %821 %1007 %820 %1006 %68 %1005 %67 %1004 %66 %1003 %64 %1002 %718 %1001 %694 %1000 %691 %999 %690 %998 %688 %997 %680 %996 %677 %995 %674 %994 %673 %993 %665 %992 %650 %991 %648 %990 %616 %989 %610 %988 %584 %987 %556 %986 %520 %985 %494 %984 %454 %983 %418 %982 %345 %981 %272 %980 %247 %979 %166 %978 %76 %977 %77 %976 %78 %975 %79 %974
+OpBranch %1036
+%1036 = OpLabel
+%955 = OpBitcast %6 %954
+%956 = OpAccessChain %25 %14 %20 %21
+OpStore %956 %955 NonPrivatePointer
+OpReturn
+OpFunctionEnd
+%50 = OpFunction %45 None %48
+%49 = OpFunctionParameter %45
+%51 = OpLabel
+%52 = OpGroupNonUniformQuadBroadcast %45 %23 %49 %20
+%53 = OpGroupNonUniformQuadBroadcast %45 %23 %49 %32
+%54 = OpGroupNonUniformQuadBroadcast %45 %23 %49 %39
+%55 = OpGroupNonUniformQuadBroadcast %45 %23 %49 %23
+%56 = OpLogicalOr %45 %52 %53
+%57 = OpLogicalOr %45 %56 %54
+%58 = OpLogicalOr %45 %57 %55
+OpReturnValue %58
+OpFunctionEnd
+#endif

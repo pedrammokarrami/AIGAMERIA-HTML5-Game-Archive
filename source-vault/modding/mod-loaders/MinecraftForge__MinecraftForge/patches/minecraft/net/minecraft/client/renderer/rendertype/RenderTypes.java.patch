@@ -1,0 +1,40 @@
+--- a/net/minecraft/client/renderer/rendertype/RenderTypes.java
++++ b/net/minecraft/client/renderer/rendertype/RenderTypes.java
+@@ -744,7 +_,7 @@
+     }
+ 
+     public static RenderType eyes(final Identifier texture) {
+-        return EYES.apply(texture);
++        return net.minecraftforge.client.ForgeRenderTypes.getText(texture);
+     }
+ 
+     public static RenderType breezeEyes(final Identifier texture) {
+@@ -805,23 +_,23 @@
+     }
+ 
+     public static RenderType textGrayscale(final Identifier texture) {
+-        return TEXT_GRAYSCALE.apply(texture);
++        return net.minecraftforge.client.ForgeRenderTypes.getTextGrayscale(texture);
+     }
+ 
+     public static RenderType textPolygonOffset(final Identifier texture) {
+-        return TEXT_POLYGON_OFFSET.apply(texture);
++        return net.minecraftforge.client.ForgeRenderTypes.getTextPolygonOffset(texture);
+     }
+ 
+     public static RenderType textGrayscalePolygonOffset(final Identifier texture) {
+-        return TEXT_GRAYSCALE_POLYGON_OFFSET.apply(texture);
++        return net.minecraftforge.client.ForgeRenderTypes.getTextGrayscalePolygonOffset(texture);
+     }
+ 
+     public static RenderType textSeeThrough(final Identifier texture) {
+-        return TEXT_SEE_THROUGH.apply(texture);
++        return net.minecraftforge.client.ForgeRenderTypes.getTextSeeThrough(texture);
+     }
+ 
+     public static RenderType textGrayscaleSeeThrough(final Identifier texture) {
+-        return TEXT_GRAYSCALE_SEE_THROUGH.apply(texture);
++        return net.minecraftforge.client.ForgeRenderTypes.getTextGrayscaleSeeThrough(texture);
+     }
+ 
+     public static RenderType lightning() {

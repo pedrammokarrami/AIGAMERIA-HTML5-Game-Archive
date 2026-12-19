@@ -1,0 +1,27 @@
+--- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -1362,9 +_,10 @@
+                     break;
+                 case SWAP_ITEM_WITH_OFFHAND:
+                     if (!this.player.isSpectator()) {
+-                        ItemStack swap = this.player.getItemInHand(InteractionHand.OFF_HAND);
+-                        this.player.setItemInHand(InteractionHand.OFF_HAND, this.player.getItemInHand(InteractionHand.MAIN_HAND));
+-                        this.player.setItemInHand(InteractionHand.MAIN_HAND, swap);
++                        var event = net.minecraftforge.event.ForgeEventFactory.onLivingSwapHandItems(this.player);
++                        if (event == null) return;
++                        this.player.setItemInHand(InteractionHand.OFF_HAND, event.getItemSwappedToOffHand());
++                        this.player.setItemInHand(InteractionHand.MAIN_HAND, event.getItemSwappedToMainHand());
+                         this.player.stopUsingItem();
+                     }
+                     break;
+@@ -1587,8 +_,9 @@
+                 }
+ 
+                 CompletableFuture<FilteredText> filteredFuture = this.filterTextPacket(signedMessage.signedContent());
+-                Component decorated = this.server.getChatDecorator().decorate(this.player, signedMessage.decoratedContent());
++                Component decorated = net.minecraftforge.common.ForgeHooks.onServerChatSubmittedEvent(this.player, signedMessage.decoratedContent());
+                 this.chatMessageChain.append(filteredFuture, filtered -> {
++                    if (decorated == null) return;
+                     PlayerChatMessage filteredMessage = signedMessage.withUnsignedContent(decorated).filter(filtered.mask());
+                     this.broadcastChatMessage(filteredMessage);
+                 });

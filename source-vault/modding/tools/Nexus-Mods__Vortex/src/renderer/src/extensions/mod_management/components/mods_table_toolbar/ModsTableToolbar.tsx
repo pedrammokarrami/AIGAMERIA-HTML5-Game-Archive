@@ -1,0 +1,353 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import { EditedViewStrip } from "@/ui/components/edited_view_strip/EditedViewStrip";
+import { FilterChips } from "@/ui/components/filters/filter_chips/FilterChips";
+import { FilterMenu } from "@/ui/components/filters/filter_menu/FilterMenu";
+import { SearchChip } from "@/ui/components/filters/search_chip/SearchChip";
+import { Toolbar } from "@/ui/components/toolbar/Toolbar";
+import { ToolbarSearch } from "@/ui/components/toolbar/toolbar_search/ToolbarSearch";
+import type { IToolbarAction } from "@/ui/components/toolbar/ToolbarGroup";
+import { ToolbarGroup } from "@/ui/components/toolbar/ToolbarGroup";
+import type { IToolbarPanelHandle } from "@/ui/components/toolbar/ToolbarPanelButton";
+import { useToolbarAnalytics } from "@/ui/components/toolbar/useToolbarAnalytics.hook";
+import { DeleteViewModal } from "@/ui/components/view_picker/delete_view_modal/DeleteViewModal";
+import { ViewNameModal } from "@/ui/components/view_picker/view_name_modal/ViewNameModal";
+import { type IViewPickerView, ViewPicker } from "@/ui/components/view_picker/ViewPicker";
+import { useSplitRoom } from "@/ui/utils/split_room/useSplitRoom.hook";
+
+import {
+  MODS_TABLE_TOOLBARS,
+  type ModsTableViewSource,
+} from "../../hooks/use_mods_table_analytics/useModsTableAnalytics.hook";
+import { useModsTableFilterControls } from "../../hooks/use_mods_table_filter_controls/useModsTableFilterControls.hook";
+import type { IModWithState } from "../../types/IModProps";
+import type {
+  CollectionMemberships,
+  IModsTableFilters,
+} from "../../util/mods_table_filters/modsTableFilters";
+import type { IModsTableView } from "../../util/mods_table_views/modsTableViews";
+
+/** Where the new Mods table's users tell us what they think of it, while it's in beta. */
+export const MODS_TABLE_FEEDBACK_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeQgFzQQjWgVGwsFOC22JL2KZpKcKltN6_narrxyxUYydChxQ/viewform";
+
+interface IModsTableToolbarProps {
+  /** The views to offer: the built-in ones, then the user's own. */
+  views: IModsTableView[];
+  /** The open view's id; unset while none is. */
+  selectedView?: string;
+  /** Opens a view, by id. */
+  onSelectView: (viewId: string) => void;
+  /** Makes a view of the user's own from what's showing, by name, and opens it, from `source`. */
+  onAddView: (name: string, source: ModsTableViewSource) => void;
+  /** Renames a view of the user's own, by id. */
+  onRenameView: (viewId: string, name: string) => void;
+  /** Deletes a view of the user's own, by id. */
+  onRemoveView: (viewId: string) => void;
+  /** The game's mods before any filter, which the Category and Collection menus count. */
+  mods: { [id: string]: IModWithState };
+  /** The collections each mod belongs to. */
+  memberships: CollectionMemberships;
+  /** Which mods the open view shows. */
+  filters: IModsTableFilters;
+  /** Which of its filters differ from the view's defaults, or on the user's own, from its save. */
+  changedFilters: Array<keyof IModsTableFilters>;
+  /** Whether the open view's filters differ from its defaults, or those it saved. */
+  isEdited: boolean;
+  /** Changes some of the open view's filters. */
+  onFiltersChange: (change: Partial<IModsTableFilters>) => void;
+  /** Saves the filters showing to the open view, one of the user's own; `source` says how. */
+  onUpdateView: (source: ModsTableViewSource) => void;
+  /** Puts the given filters, or all of them, back as the open view has them; `source` says how. */
+  onResetFilters: (
+    source: ModsTableViewSource,
+    keys: Array<keyof IModsTableFilters> | undefined,
+  ) => void;
+  /** The view options' toolbar action, opening its panel. */
+  displayOptions: IToolbarAction;
+  /** The text the rows are filtered by. */
+  search: string;
+  /** Filters the rows by what's typed into the search. */
+  onSearchChange: (search: string) => void;
+  /** Whether the Properties panel is open beside the table. */
+  propertiesOpen: boolean;
+  /** Opens or closes the Properties panel. */
+  onToggleProperties: () => void;
+}
+
+/**
+ * The new Mods table's sticky head: its views, sharing the row with the search and filter chips,
+ * the toolbar, and while a built-in view's filters are changed, the bar to reset or save it.
+ */
+export const ModsTableToolbar = ({
+  views,
+  selectedView,
+  onSelectView,
+  onAddView,
+  onRenameView,
+  onRemoveView,
+  mods,
+  memberships,
+  filters,
+  changedFilters,
+  isEdited,
+  onFiltersChange,
+  onResetFilters,
+  onUpdateView,
+  displayOptions,
+  search,
+  onSearchChange,
+  propertiesOpen,
+  onToggleProperties,
+}: IModsTableToolbarProps) => {
+  const { t } = useTranslation("mod_management");
+  const [naming, setNaming] = useState<IModsTableView | ModsTableViewSource>();
+  const [deleting, setDeleting] = useState<IModsTableView>();
+  const optionsPanelRef = useRef<IToolbarPanelHandle>(null);
+  const tracking = useToolbarAnalytics(MODS_TABLE_TOOLBARS.head);
+  const [optionsFor, setOptionsFor] = useState<string>();
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const split = useSplitRoom();
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+
+  /** Closes the search, dropping one of only spaces, which has no chip to show or clear it. */
+  const closeSearch = () => {
+    if (search && !search.trim()) {
+      onSearchChange("");
+    }
+
+    setIsSearchOpen(false);
+  };
+
+  const open = views.find((view) => view.id === selectedView);
+  const changedCount = changedFilters.length;
+  const {
+    menuItems: filterMenuItems,
+    chips: filterChips,
+    clearFilters,
+  } = useModsTableFilterControls({
+    mods,
+    memberships,
+    filters,
+    changedFilters,
+    onFiltersChange,
+    onResetFilters,
+    isOwnView: !!open?.isCustom,
+  });
+
+  const actions: IToolbarAction[] = [
+    {
+      id: "feedback",
+      label: t("modsTable::toolbar::giveFeedback"),
+      testId: "mods-table-feedback",
+      icon: "rate_review",
+      onClick: () => window.api.shell.openUrl(MODS_TABLE_FEEDBACK_URL),
+    },
+    {
+      id: "filter",
+      label: t("modsTable::filters::filter"),
+      icon: "filter_list",
+      testId: "mods-table-filter",
+      panelRole: "menu",
+      panelSize: "md",
+      panel: ({ dismiss }) => (
+        <FilterMenu
+          comingSoon={t("modsTable::filters::comingSoon")}
+          items={filterMenuItems}
+          label={t("modsTable::filters::filter")}
+          resetLabel={t(
+            open?.isCustom
+              ? "modsTable::filters::clearCountChanges"
+              : "modsTable::filters::resetCount",
+            { count: changedCount },
+          )}
+          onReset={changedCount ? () => onResetFilters("filter_menu", undefined) : undefined}
+          onSelect={dismiss}
+        />
+      ),
+    },
+    {
+      ...displayOptions,
+      id: "view-options",
+      testId: "mods-table-view-options",
+      panelHandle: optionsPanelRef,
+    },
+  ];
+
+  // After the search, at the edge the panel opens from.
+  const panelActions = useMemo<IToolbarAction[]>(
+    () => [
+      {
+        id: "properties",
+        label: t("modsTable::properties::toggle"),
+        testId: "mod-properties-toggle",
+        // Filled while the panel is open, as the toggle's on.
+        icon: { name: "dock_to_left", filled: propertiesOpen },
+        active: propertiesOpen,
+        trackingProperties: { opened: !propertiesOpen },
+        onClick: onToggleProperties,
+      },
+    ],
+    [onToggleProperties, propertiesOpen, t],
+  );
+
+  useEffect(() => {
+    if (optionsFor !== undefined && optionsFor === selectedView) {
+      optionsPanelRef.current?.open();
+      setOptionsFor(undefined);
+    }
+  }, [optionsFor, selectedView]);
+
+  const editOptions = (viewId: string) => {
+    onSelectView(viewId);
+    setOptionsFor(viewId);
+  };
+
+  const pickerViews = views.map((view): IViewPickerView => {
+    if (!view.isCustom) {
+      return { id: view.id, label: t(view.label) };
+    }
+
+    return {
+      id: view.id,
+      label: view.label,
+      // Rename and delete as Browse's views and the shared modals word them, from common.
+      actions: [
+        [
+          {
+            label: t("Rename view", { ns: "common" }),
+            icon: "edit",
+            onClick: () => setNaming(view),
+          },
+          {
+            label: t("modsTable::toolbar::editViewOptions"),
+            icon: "tune",
+            onClick: () => editOptions(view.id),
+          },
+          {
+            label: t("Delete view", { ns: "common" }),
+            icon: "delete",
+            onClick: () => setDeleting(view),
+          },
+        ],
+      ],
+    };
+  });
+
+  const hasSearchChip = !isSearchOpen && !!search.trim();
+  return (
+    <>
+      <div className="flex min-w-0 flex-1 flex-col gap-y-2">
+        <div className="flex min-w-0 items-start justify-between gap-x-8" ref={split.rowRef}>
+          <ViewPicker
+            label={t("modsTable::toolbar::views")}
+            selectedView={selectedView}
+            views={pickerViews}
+            onAddView={() => setNaming("picker")}
+            onMeasure={split.onFirstMeasure}
+            onSelectView={onSelectView}
+          />
+
+          {(hasSearchChip || !!filterChips.length) && (
+            <FilterChips
+              width={split.secondWidth}
+              onMeasure={split.onSecondMeasure}
+              leadingKey={hasSearchChip ? search : ""}
+              moreLabel={(count) => t("modsTable::filters::more", { count })}
+              moreMenuLabel={t("modsTable::filters::moreMenu")}
+              moreRemoveLabel={(count) => t("modsTable::filters::clearMore", { count })}
+              chips={filterChips}
+              leading={
+                hasSearchChip && (
+                  <SearchChip
+                    editLabel={t("modsTable::toolbar::editSearch", { term: search })}
+                    removeLabel={t("modsTable::toolbar::clearSearch")}
+                    term={search}
+                    testId="mods-table-search-chip"
+                    onEdit={() => setIsSearchOpen(true)}
+                    onRemove={() => {
+                      onSearchChange("");
+                      searchButtonRef.current?.focus();
+                    }}
+                  />
+                )
+              }
+              onRemoveMany={clearFilters}
+            />
+          )}
+
+          <Toolbar className="shrink-0 justify-end" tracking={tracking}>
+            <ToolbarGroup actions={actions} />
+
+            <ToolbarSearch
+              isOpen={isSearchOpen}
+              label={t("modsTable::toolbar::search")}
+              ref={searchButtonRef}
+              testId="mods-table-search"
+              value={search}
+              onBlur={closeSearch}
+              onChange={onSearchChange}
+              onOpenChange={setIsSearchOpen}
+              onSubmit={closeSearch}
+            />
+
+            <ToolbarGroup actions={panelActions} />
+          </Toolbar>
+        </div>
+
+        {isEdited && !!open && (
+          <div className="rounded-sm bg-surface-mid px-3 py-2">
+            {open.isCustom ? (
+              <EditedViewStrip
+                isOwnView
+                resetHint={t("modsTable::editedView::clearHint")}
+                saveHint={t("modsTable::editedView::updateHint")}
+                viewLabel={open.label}
+                onReset={() => onResetFilters("edited_strip", undefined)}
+                onSave={() => onUpdateView("edited_strip")}
+              />
+            ) : (
+              <EditedViewStrip
+                resetHint={t("modsTable::editedView::resetHint")}
+                saveHint={t("modsTable::editedView::saveHint")}
+                viewLabel={t(open.label)}
+                onReset={() => onResetFilters("edited_strip", undefined)}
+                onSave={() => setNaming("edited_strip")}
+              />
+            )}
+          </div>
+        )}
+      </div>
+
+      <DeleteViewModal
+        description={t("modsTable::deleteView::body", { name: deleting?.label })}
+        name={deleting?.label}
+        onClose={() => setDeleting(undefined)}
+        onDelete={() => {
+          if (deleting !== undefined) {
+            onRemoveView(deleting.id);
+          }
+          setDeleting(undefined);
+        }}
+      />
+
+      <ViewNameModal
+        createDescription={t("modsTable::viewName::createIntro")}
+        isOpen={naming !== undefined}
+        placeholder={t("modsTable::viewName::placeholder")}
+        renameDescription={t("modsTable::viewName::renameIntro")}
+        renaming={typeof naming === "object" ? naming.label : undefined}
+        onClose={() => setNaming(undefined)}
+        onSubmit={(name) => {
+          if (typeof naming === "object") {
+            onRenameView(naming.id, name);
+          } else if (naming !== undefined) {
+            onAddView(name, naming);
+          }
+          setNaming(undefined);
+        }}
+      />
+    </>
+  );
+};

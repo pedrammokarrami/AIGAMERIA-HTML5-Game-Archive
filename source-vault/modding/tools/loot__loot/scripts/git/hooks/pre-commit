@@ -1,0 +1,62 @@
+#!/bin/sh
+# This is a Git pre-commit hook. Install it to `.git/hooks`.
+#
+# Run xgettext to write a new resources/l10n/template.pot, then add it to the
+# commit if more than one line in it has changed, otherwise discard any changes
+# to it.
+set -e
+
+# The options that are used by every xgettext run.
+set -- \
+  --add-location=full \
+  --from-code=utf-8 \
+  --package-name=LOOT \
+  --package-version=0.29.2 \
+  --copyright-holder="The LOOT Contributors" \
+  --msgid-bugs-address="https://github.com/loot/loot/issues" \
+  -o resources/l10n/template.pot
+
+xgettext \
+  "$@" \
+  --keyword="qTranslate:1,1t" \
+  --keyword="translate:1,1t" \
+  --keyword="translate:1,2,3t" \
+  --add-comments=translators: \
+  src/gui/*.cpp \
+  src/gui/qt/*.cpp \
+  src/gui/qt/groups_editor/*.cpp \
+  src/gui/qt/plugin_editor/*.cpp \
+  src/gui/qt/plugin_editor/models/*.cpp \
+  src/gui/qt/settings/*.cpp \
+  src/gui/qt/tasks/*.cpp \
+  src/gui/query/*.cpp \
+  src/gui/state/*.cpp \
+  src/gui/state/game/*.cpp
+
+sed -i 's|charset=CHARSET|charset=UTF-8|' resources/l10n/template.pot
+
+# Add the translatable strings from the Linux desktop entry and AppStream
+# metainfo files. The desktop entry's Name is not translatable, and the
+# metainfo file needs its own rules to limit what gets extracted from it, so
+# they're added by separate xgettext runs.
+xgettext \
+  "$@" \
+  --join-existing \
+  --keyword \
+  --keyword=Comment \
+  resources/linux/io.github.loot.loot.desktop
+
+xgettext \
+  "$@" \
+  --join-existing \
+  --its=resources/linux/gettext/its/metainfo.its \
+  resources/linux/io.github.loot.loot.metainfo.xml
+
+LINES_ADDED=$(git diff --numstat resources/l10n/template.pot | cut -f 1)
+LINES_REMOVED=$(git diff --numstat resources/l10n/template.pot | cut -f 2)
+
+if [ "$LINES_ADDED" = "$LINES_REMOVED" -a "$LINES_ADDED" = "1" ]; then
+  git checkout -- resources/l10n/template.pot
+else
+  git add resources/l10n/template.pot
+fi

@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T09:38:30.273Z",
+  "test_result": "PASS",
+  "started_at": "2026-12-18T09:38:30.075Z",
+  "test_command": "node --test runtime/test/api.test.mjs",
+  "result": "PASS",
+  "requests": [
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/health",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/catalog",
+      "status": 401,
+      "ok": false,
+      "error_code": "MISSING_AUTHORIZATION"
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/catalog",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/platforms",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/compatibility",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resolve",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resolve",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resolve",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resolve",
+      "status": 400,
+      "ok": false,
+      "error_code": "INVALID_ENVIRONMENT_OS"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/install",
+      "status": 403,
+      "ok": false,
+      "error_code": "INSUFFICIENT_SCOPE"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/install",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/launch",
+      "status": 400,
+      "ok": false,
+      "error_code": "UNKNOWN_FIELD"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/launch",
+      "status": 400,
+      "ok": false,
+      "error_code": "UNSAFE_PATH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/launch",
+      "status": 400,
+      "ok": false,
+      "error_code": "UNSAFE_PATH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/launch",
+      "status": 201,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/status?session_id=c14d0f2b-0e63-4771-8fac-031d605ab5b7",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/pause",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/resume",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/reset",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/save-state",
+      "status": 201,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/load-state",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/stop",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/status?session_id=c14d0f2b-0e63-4771-8fac-031d605ab5b7",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/nope",
+      "status": 404,
+      "ok": false,
+      "error_code": "ROUTE_NOT_FOUND"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/runtime/catalog",
+      "status": 405,
+      "ok": false,
+      "error_code": "METHOD_NOT_ALLOWED"
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/runtime/health",
+      "status": 200,
+      "ok": true,
+      "error_code": null
+    }
+  ],
+  "checks": [
+    {
+      "check": "health is reachable without auth and does not expose secrets",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.130Z"
+    },
+    {
+      "check": "catalog rejects unauthenticated access",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.134Z"
+    },
+    {
+      "check": "catalog returns the 101 generated source-vault runtimes",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.157Z"
+    },
+    {
+      "check": "platform strategies honestly report no verified browser adapter",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.159Z"
+    },
+    {
+      "check": "compatibility matrix is generated from catalog metadata",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.162Z"
+    },
+    {
+      "check": "resolver recommends FCEUmm with runtime verification evidence on Linux x64",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.170Z"
+    },
+    {
+      "check": "resolver refuses to invent browser execution",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.174Z"
+    },
+    {
+      "check": "resolver reports Switch source entries but no launchable adapter",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.187Z"
+    },
+    {
+      "check": "resolve validates environment input",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.190Z"
+    },
+    {
+      "check": "install requires write scope",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.192Z"
+    },
+    {
+      "check": "install copies a real compiled core artifact and enforces license policy",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.203Z"
+    },
+    {
+      "check": "launch rejects unknown fields",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.205Z"
+    },
+    {
+      "check": "launch rejects path traversal game files",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.207Z"
+    },
+    {
+      "check": "launch rejects shell metacharacters in game_file",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.212Z"
+    },
+    {
+      "check": "launch starts a real isolated FCEUmm session",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.236Z"
+    },
+    {
+      "check": "status reports live emulator state and frame count",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.238Z"
+    },
+    {
+      "check": "pause transitions a live session to paused",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.240Z"
+    },
+    {
+      "check": "resume transitions a paused session to running",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.241Z"
+    },
+    {
+      "check": "reset invokes the emulator reset operation",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.243Z"
+    },
+    {
+      "check": "save-state writes an isolated per-user/game/runtime state",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.246Z"
+    },
+    {
+      "check": "load-state restores the saved state",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.248Z"
+    },
+    {
+      "check": "stop halts the running emulator session",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.250Z"
+    },
+    {
+      "check": "status reflects stopped state",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.251Z"
+    },
+    {
+      "check": "unknown routes and wrong methods return structured errors",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.253Z"
+    },
+    {
+      "check": "lifecycle manager shuts down and cleans up the session",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.256Z"
+    },
+    {
+      "check": "audit log records lifecycle actions without bearer tokens",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.256Z"
+    },
+    {
+      "check": "health reports zero active sessions after cleanup",
+      "ok": true,
+      "timestamp": "2026-12-18T09:38:30.258Z"
+    }
+  ],
+  "endpoints_exercised": [
+    "/api/v1/runtime/health",
+    "/api/v1/runtime/catalog",
+    "/api/v1/runtime/platforms",
+    "/api/v1/runtime/compatibility",
+    "/api/v1/runtime/resolve",
+    "/api/v1/runtime/install",
+    "/api/v1/runtime/launch",
+    "/api/v1/runtime/status",
+    "/api/v1/runtime/pause",
+    "/api/v1/runtime/resume",
+    "/api/v1/runtime/reset",
+    "/api/v1/runtime/save-state",
+    "/api/v1/runtime/load-state",
+    "/api/v1/runtime/stop"
+  ],
+  "status": 200,
+  "session_id": "c14d0f2b-0e63-4771-8fac-031d605ab5b7",
+  "install_sha256": "13959b4aa589df49180c41c179e8a0bbe3ccc0cb70279ec5ebb7fbe9c3e9939d",
+  "audit_log": "runtime/evidence/logs/api-audit.log.jsonl",
+  "audit_lines": 42,
+  "request_count": 26,
+  "request_statuses": {
+    "200": 16,
+    "201": 2,
+    "400": 4,
+    "401": 1,
+    "403": 1,
+    "404": 1,
+    "405": 1
+  },
+  "final_health": {
+    "ok": true,
+    "active_sessions": 0,
+    "implemented_adapter_count": 20,
+    "installed_runtimes": 1
+  },
+  "limitations": [
+    "API tests use the compiled FCEUmm core and generated homebrew NES fixture; they are not commercial game tests.",
+    "Only the Linux x64 native adapter path is exercised.",
+    "Browser, Android, iOS, Windows and macOS runtime execution remain unverified by this API test."
+  ],
+  "finished_at": "2026-12-18T09:38:30.273Z"
+}

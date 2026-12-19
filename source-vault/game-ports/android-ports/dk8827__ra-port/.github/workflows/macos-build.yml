@@ -1,0 +1,27 @@
+name: macOS build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: brew install cmake ninja pkg-config sdl2
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja
+
+      - name: Build
+        run: cmake --build build --target redalert_mac connection_test -j 3
+
+      - name: Test
+        run: |
+          tests/run_script_tests.sh
+          ctest --test-dir build --output-on-failure

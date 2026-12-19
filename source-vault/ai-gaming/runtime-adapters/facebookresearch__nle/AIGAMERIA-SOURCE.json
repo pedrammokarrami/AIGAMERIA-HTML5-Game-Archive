@@ -1,0 +1,872 @@
+{
+  "schema_version": "1.0.0",
+  "aigameria_source_vault": true,
+  "id": "facebookresearch-nle",
+  "title": "NetHack Learning Environment",
+  "category": "ai-gaming",
+  "subcategory": "runtime-adapters",
+  "kind": "rl_game_environment",
+  "platforms": [
+    "NetHack",
+    "Python"
+  ],
+  "execution_targets": [
+    "RL environment"
+  ],
+  "maturity": "stable",
+  "original_url": "https://github.com/facebookresearch/nle",
+  "repository_owner": "facebookresearch",
+  "repository_name": "nle",
+  "repository_full_name": "facebookresearch/nle",
+  "original_repository_input": "facebookresearch/nle",
+  "upstream_default_branch": "main",
+  "upstream_commit_sha": "862a439a84f52abca94d1f744d57061da12c5831",
+  "upstream_commit_url": "https://github.com/facebookresearch/nle/commit/862a439a84f52abca94d1f744d57061da12c5831",
+  "upstream_version": "main@862a439a84f5",
+  "upstream_description": "The NetHack Learning Environment",
+  "upstream_stars": 983,
+  "upstream_forks": 136,
+  "upstream_pushed_at": "2024-05-06T17:06:54Z",
+  "upstream_size_kb": 108388,
+  "upstream_language": "C",
+  "upstream_archived": true,
+  "import_date": "2026-12-18",
+  "imported_at": "2026-12-18T00:51:05.003Z",
+  "local_directory": "source-vault/ai-gaming/runtime-adapters/facebookresearch__nle",
+  "source_completeness_status": "SOURCE_COMPLETE_WITH_NONSOURCE_EXCLUSIONS",
+  "source_completeness_notes": [
+    "27 files and 1 generated directories were excluded by policy."
+  ],
+  "build_status": "NOT_PROBED",
+  "build_probe_configured": false,
+  "health_status": "ARCHIVED_BUT_USABLE",
+  "license": {
+    "identifier": "UNVERIFIED",
+    "spdx_identifier": "NOASSERTION",
+    "name": "Other",
+    "status": "UNVERIFIED",
+    "license_files_present": true,
+    "license_files": [
+      "LICENSE",
+      "dat/license",
+      "third_party/deboost.context/LICENSE",
+      "third_party/pybind11/LICENSE"
+    ],
+    "upstream_license_api": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "note": "Upstream license files and copyright headers are preserved verbatim. License presence is not a commercial redistribution audit."
+  },
+  "known_limitations": [
+    "Upstream repository is archived; maintenance may have stopped.",
+    "License identifier is UNVERIFIED upstream; review before redistribution.",
+    "27 non-source/asset files were excluded by the AIGAMERIA asset policy.",
+    "No automated build probe is configured; build status is NOT_PROBED unless separately verified."
+  ],
+  "catalog_notes": "NetHack Learning Environment exposing game state and actions.",
+  "storage_policy": {
+    "max_file_bytes": 20000000,
+    "max_single_repo_bytes": 500000000,
+    "max_total_source_bytes": 4000000000,
+    "max_repo_api_size_kb": 1500000
+  },
+  "source": {
+    "file_count": 1472,
+    "directory_count": 108,
+    "total_bytes": 26127554,
+    "source_file_count": 865,
+    "source_bytes": 14511840,
+    "license_files": [
+      "LICENSE",
+      "dat/license",
+      "third_party/deboost.context/LICENSE",
+      "third_party/pybind11/LICENSE"
+    ],
+    "readme_files": [
+      "README.md",
+      "README.nh",
+      "doc/nle/README.md",
+      "docker/README.md",
+      "sys/be/README",
+      "sys/mac/README",
+      "sys/share/sounds/README",
+      "sys/unix/README.linux",
+      "sys/unix/README.xcode",
+      "third_party/deboost.context/README.md"
+    ],
+    "build_files": [
+      "CMakeLists.txt",
+      "dat/CMakeLists.txt",
+      "doc/nle/Makefile",
+      "pyproject.toml",
+      "setup.py",
+      "third_party/deboost.context/CMakeLists.txt",
+      "third_party/pybind11/CMakeLists.txt",
+      "third_party/pybind11/docs/Makefile",
+      "third_party/pybind11/pyproject.toml",
+      "third_party/pybind11/setup.cfg",
+      "third_party/pybind11/setup.py",
+      "third_party/pybind11/tests/CMakeLists.txt",
+      "third_party/pybind11/tests/test_cmake_build/CMakeLists.txt",
+      "third_party/pybind11/tests/test_cmake_build/installed_embed/CMakeLists.txt",
+      "third_party/pybind11/tests/test_cmake_build/installed_function/CMakeLists.txt",
+      "third_party/pybind11/tests/test_cmake_build/installed_target/CMakeLists.txt",
+      "third_party/pybind11/tests/test_cmake_build/subdirectory_embed/CMakeLists.txt",
+      "third_party/pybind11/tests/test_cmake_build/subdirectory_function/CMakeLists.txt",
+      "third_party/pybind11/tests/test_cmake_build/subdirectory_target/CMakeLists.txt",
+      "third_party/pybind11/tests/test_embed/CMakeLists.txt",
+      "third_party/pybind11/tools/pyproject.toml",
+      "util/CMakeLists.txt",
+      "win/win32/vs2017/NetHack.sln",
+      "win/win32/vs2017/NetHack.vcxproj",
+      "win/win32/vs2017/NetHackW.vcxproj"
+    ],
+    "test_markers": [
+      "nle/tests/2009-02-05.10_33_51.frame.10.txt",
+      "nle/tests/2012-02-16.21_09_51.frame.10.txt",
+      "nle/tests/2017-07-28.18_44_17.frame.10.txt",
+      "nle/tests/2019-11-18.08_52_15.frame.10.txt",
+      "nle/tests/2020-10-03.17_27_10.finalframe.colors.txt",
+      "nle/tests/2020-10-03.17_27_10.finalframe.txt",
+      "nle/tests/2020-10-03.17_27_10.rowscols.txt",
+      "nle/tests/altorg/about.txt",
+      "nle/tests/altorg/blacklist.txt",
+      "nle/tests/altorg/db.json"
+    ],
+    "example_markers": [],
+    "docs_markers": [
+      ".github/ISSUE_TEMPLATE/bug-report.md",
+      ".github/ISSUE_TEMPLATE/feature-request.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "DATASET.md",
+      "README.md",
+      "doc/.gitattributes",
+      "doc/.gitignore",
+      "doc/Gbk-1pg-pfx.mn",
+      "doc/Gbk-1pg-sfx.mn"
+    ],
+    "ci_markers": [
+      ".github/workflows/build_docker.yml",
+      ".github/workflows/check_license.yml",
+      ".github/workflows/lint_cc.yml",
+      ".github/workflows/lint_python.yml",
+      ".github/workflows/pr-labeler.yml",
+      ".github/workflows/release-drafter.yml",
+      ".github/workflows/test_and_deploy.yml",
+      ".github/workflows/test_package.yml"
+    ],
+    "gitmodules_present": true,
+    "declared_submodules": [
+      "third_party/deboost.context",
+      "third_party/pybind11"
+    ],
+    "lfs_pointer_files": [],
+    "extension_histogram": {
+      ".yml": 25,
+      "(no extension)": 129,
+      ".md": 13,
+      ".yaml": 3,
+      ".cff": 1,
+      ".txt": 56,
+      ".pl": 5,
+      ".pm": 1,
+      ".nh": 5,
+      ".nle": 1,
+      ".in": 7,
+      ".des": 24,
+      ".base": 1,
+      ".def": 5,
+      ".gif": 1,
+      ".png": 58,
+      ".fal": 1,
+      ".tru": 1,
+      ".mn": 3,
+      ".tex": 1,
+      ".6": 7,
+      ".0": 8,
+      ".f": 1,
+      ".e": 1,
+      ".pl01": 1,
+      ".pl02": 1,
+      ".pl03": 1,
+      ".pl04": 1,
+      ".pl05": 1,
+      ".pl06": 1,
+      ".pl07": 1,
+      ".pl08": 1,
+      ".pl09": 1,
+      ".pl10": 1,
+      ".1": 5,
+      ".2": 4,
+      ".3": 4,
+      ".4": 1,
+      ".5": 2,
+      ".7": 3,
+      ".bat": 6,
+      ".py": 97,
+      ".rst": 40,
+      ".n": 1,
+      ".doc": 4,
+      ".valgrind": 1,
+      ".h": 241,
+      ".sh": 8,
+      ".json": 2,
+      ".nh363": 1,
+      ".toml": 3,
+      ".c": 296,
+      ".ami": 3,
+      ".agc": 1,
+      ".cnf": 2,
+      ".p": 3,
+      ".uu": 33,
+      ".hlp": 1,
+      ".xpm": 7,
+      ".tos": 1,
+      ".uue": 1,
+      ".mnu": 1,
+      ".g": 1,
+      ".sed": 1,
+      ".r": 1,
+      ".mw": 1,
+      ".hqx": 4,
+      ".plist": 3,
+      ".dos": 1,
+      ".bc": 3,
+      ".gcc": 2,
+      ".msc": 4,
+      ".cross": 2,
+      ".pat": 1,
+      ".os2": 2,
+      ".cpp": 84,
+      ".unx": 2,
+      ".dat": 2,
+      ".src": 2,
+      ".top": 2,
+      ".utl": 2,
+      ".pbxproj": 1,
+      ".xcworkspacedata": 1,
+      ".xcsettings": 1,
+      ".xcscheme": 3,
+      ".linux": 1,
+      ".xcode": 1,
+      ".xcconfig": 1,
+      ".shr": 4,
+      ".awk": 1,
+      ".10": 1,
+      ".10-qt": 1,
+      ".14": 1,
+      ".8": 1,
+      ".cc": 4,
+      ".vms": 1,
+      ".com": 4,
+      ".ce": 1,
+      ".mak": 7,
+      ".rc": 6,
+      ".template": 2,
+      ".nt": 1,
+      ".s": 78,
+      ".asm": 15,
+      ".cmake": 8,
+      ".css": 1,
+      ".svg": 2,
+      ".typed": 1,
+      ".cfg": 1,
+      ".ini": 3,
+      ".inl": 1,
+      ".supp": 2,
+      ".l": 2,
+      ".y": 2,
+      ".qt": 1,
+      ".lnk": 1,
+      ".control": 1,
+      ".x11": 1,
+      ".ad": 1,
+      ".bdf": 2,
+      ".xbm": 2,
+      ".gem": 1,
+      ".applescript": 3,
+      ".manifest": 1,
+      ".sln": 1,
+      ".vcxproj": 15,
+      ".appxmanifest": 1,
+      ".wapproj": 1,
+      ".props": 10,
+      ".xml": 1,
+      ".proj": 9
+    },
+    "top_level_entries": [
+      ".circleci",
+      ".clang-format",
+      ".flake8",
+      ".git",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      ".pre-commit-config.yaml",
+      ".travis.yml",
+      "CITATION.cff",
+      "CMakeLists.txt",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "DATASET.md",
+      "DEVEL",
+      "Files",
+      "Files.nh",
+      "Files.nle",
+      "LICENSE",
+      "MANIFEST.in",
+      "Porting",
+      "README.md",
+      "README.nh",
+      "dat",
+      "doc",
+      "docker",
+      "include",
+      "nle",
+      "pyproject.toml",
+      "setup.py",
+      "src",
+      "sys",
+      "third_party",
+      "util",
+      "version.txt",
+      "win"
+    ]
+  },
+  "exclusions": {
+    "removed_files_count": 27,
+    "removed_generated_dirs_count": 1,
+    "removed_bytes": 148621,
+    "removed_files_examples": [
+      {
+        "path": "nle/tests/2020-10-03.17_27_10.ttyrec.bz2",
+        "bytes": 58697,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/2020-10-03.17_27_10.timestamps.txt.bz2",
+        "bytes": 12282,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/2018-09-27.00_20_39.ttyrec.bz2",
+        "bytes": 10003,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/2012-02-16.21_09_51.ttyrec.bz2",
+        "bytes": 9568,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/nle.2734875.0.ttyrec2.bz2",
+        "bytes": 6333,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/2019-11-18.08_52_15.ttyrec.bz2",
+        "bytes": 5642,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/2017-07-28.18_44_17.ttyrec.bz2",
+        "bytes": 4281,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/nle.2783801.0.ttyrec3.bz2",
+        "bytes": 4166,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/2009-02-05.10_33_51.ttyrec.bz2",
+        "bytes": 1779,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "sys/share/Makefile.lib",
+        "bytes": 523,
+        "reason": "blocked_asset_extension:.lib"
+      },
+      {
+        "path": "nle/tests/altorg/FlamingKetchup/2019-07-25.22_03_29.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/FlamingKetchup/2019-07-25.22_08_03.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/FlamingKetchup/2019-07-25.22_16_19.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/FlamingKetchup/2019-07-30.16_06_23.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aanderson/2019-07-21.15_10_27.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aanderson/2019-07-29.21_13_49.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aanderson/2019-08-03.16_56_46.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aanderson/2019-08-03.18_44_49.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aanderson/2019-08-04.09_40_55.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aanderson/2019-08-04.15_56_08.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aartist/2008-09-08.06_37_20.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aartist/2008-09-08.06_45_16.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aartist/2008-09-09.02_02_56.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aartist/2008-09-09.02_21_28.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aartist/2008-09-09.02_29_21.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aartist/2008-10-11.04_39_04.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      },
+      {
+        "path": "nle/tests/altorg/aartist/2008-10-11.04_53_42.ttyrec.bz2",
+        "bytes": 22,
+        "reason": "blocked_asset_extension:.bz2"
+      }
+    ],
+    "removed_generated_dirs_examples": [
+      {
+        "path": "nle/env",
+        "files": 3,
+        "bytes": 34973
+      }
+    ]
+  },
+  "submodules": {
+    "declared": [
+      "third_party/deboost.context",
+      "third_party/pybind11"
+    ],
+    "missing": [],
+    "update": {
+      "attempted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 3148,
+      "output_tail": "Submodule path 'third_party/deboost.context': checked out '0010a6074872349d0089223fea4a1556cb172b27'\nSubmodule path 'third_party/pybind11': checked out '8a099e44b3d5f85b20f05828d919d2332a8de841'\n\nSubmodule 'third_party/deboost.context' (https://github.com/septag/deboost.context.git) registered for path 'third_party/deboost.context'\nSubmodule 'third_party/pybind11' (https://github.com/pybind/pybind11.git) registered for path 'third_party/pybind11'\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/facebookresearch-nle-1797555059219/third_party/deboost.context'...\nCloning into '/home/runner/work/AIGAMERIA-HTML5-Game-Archive/AIGAMERIA-HTML5-Game-Archive/source-vault/.staging/facebookresearch-nle-1797555059219/third_party/pybind11'...\nFrom https://github.com/septag/deboost.context\n * branch            0010a6074872349d0089223fea4a1556cb172b27 -> FETCH_HEAD\nFrom https://github.com/pybind/pybind11\n * branch            8a099e44b3d5f85b20f05828d919d2332a8de841 -> FETCH_HEAD\n"
+    },
+    "tarball_fallback": false,
+    "tarball_fallback_detail": null
+  },
+  "ai_integration": {
+    "score": 77,
+    "present_count": 17,
+    "total_capabilities_checked": 22,
+    "present_capabilities": [
+      "screenshot_api",
+      "input_injection",
+      "keyboard_mouse_api",
+      "game_state_access",
+      "save_state_support",
+      "replay_support",
+      "debugging_api",
+      "multiplayer_interface",
+      "wasm_support",
+      "android_support",
+      "windows_support",
+      "linux_support",
+      "macos_support",
+      "ios_support",
+      "plugin_architecture",
+      "headless_mode",
+      "automation_support"
+    ],
+    "capabilities": {
+      "frame_capture": {
+        "label": "Frame capture",
+        "present": false,
+        "evidence": []
+      },
+      "screenshot_api": {
+        "label": "Screenshot APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "win/win32/mhmain.c",
+            "line": 36,
+            "pattern": "screenshot",
+            "excerpt": "static char *nh_compose_ascii_screenshot();"
+          }
+        ]
+      },
+      "video_output_access": {
+        "label": "Video output access",
+        "present": false,
+        "evidence": []
+      },
+      "input_injection": {
+        "label": "Input injection",
+        "present": true,
+        "evidence": [
+          {
+            "path": "win/win32/mhmain.c",
+            "line": 803,
+            "pattern": "sendInput",
+            "excerpt": "SendInput(i_pos, input, sizeof(input[0]));"
+          }
+        ]
+      },
+      "controller_api": {
+        "label": "Controller APIs",
+        "present": false,
+        "evidence": []
+      },
+      "keyboard_mouse_api": {
+        "label": "Keyboard/mouse APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/extern.h",
+            "line": 1151,
+            "pattern": "mouse",
+            "excerpt": "E void FDECL(lock_mouse_cursor, (Boolean));"
+          },
+          {
+            "path": "include/flag.h",
+            "line": 417,
+            "pattern": "keyboard",
+            "excerpt": "boolean wc2_softkeyboard;   /* use software keyboard */"
+          }
+        ]
+      },
+      "memory_inspection": {
+        "label": "Memory inspection",
+        "present": false,
+        "evidence": []
+      },
+      "game_state_access": {
+        "label": "Game state access",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/extern.h",
+            "line": 2218,
+            "pattern": "savestate",
+            "excerpt": "E void NDECL(savestateinlock);"
+          },
+          {
+            "path": "src/do.c",
+            "line": 1200,
+            "pattern": "savestate",
+            "excerpt": "savestateinlock();"
+          }
+        ]
+      },
+      "save_state_support": {
+        "label": "Save-state support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/extern.h",
+            "line": 2218,
+            "pattern": "savestate",
+            "excerpt": "E void NDECL(savestateinlock);"
+          },
+          {
+            "path": "include/nleobs.h",
+            "line": 7,
+            "pattern": "state_size",
+            "excerpt": "#define NLE_PROGRAM_STATE_SIZE 6"
+          }
+        ]
+      },
+      "replay_support": {
+        "label": "Replay support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/cmd.c",
+            "line": 324,
+            "pattern": "replay",
+            "excerpt": "* replaying a previous command."
+          },
+          {
+            "path": "util/makedefs.c",
+            "line": 377,
+            "pattern": "movie",
+            "excerpt": "that 1984 movie; some attribute it to Confucius */"
+          }
+        ]
+      },
+      "scripting": {
+        "label": "Scripting interfaces",
+        "present": false,
+        "evidence": []
+      },
+      "debugging_api": {
+        "label": "Debugging APIs",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/macwin.h",
+            "line": 71,
+            "pattern": "debugger",
+            "excerpt": "Bitfield(hasDebugger, 1);"
+          },
+          {
+            "path": "include/sp_lev.h",
+            "line": 481,
+            "pattern": "breakpoint",
+            "excerpt": "struct opvar *breakpoint;"
+          }
+        ]
+      },
+      "multiplayer_interface": {
+        "label": "Multiplayer interfaces",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/patchlevel.h",
+            "line": 194,
+            "pattern": "coop",
+            "excerpt": "*  message recall window extensions (by Christian Cooper)"
+          },
+          {
+            "path": "src/mhitu.c",
+            "line": 1520,
+            "pattern": "coop",
+            "excerpt": "verbalize(\"Doc, I can't help you unless you cooperate.\");"
+          }
+        ]
+      },
+      "wasm_support": {
+        "label": "WebAssembly support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "third_party/pybind11/tools/FindPythonLibsNew.cmake",
+            "line": 184,
+            "pattern": "EMSCRIPTEN",
+            "excerpt": "# This should be skipped for (non-Apple) cross-compiles (like EMSCRIPTEN)"
+          }
+        ]
+      },
+      "android_support": {
+        "label": "Android support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "third_party/deboost.context/CMakeLists.txt",
+            "line": 30,
+            "pattern": "android",
+            "excerpt": "elseif (ANDROID)"
+          },
+          {
+            "path": "third_party/deboost.context/cmake/ios.toolchain.cmake",
+            "line": 92,
+            "pattern": "android",
+            "excerpt": "#   iOS environment.  Thanks to the android-cmake project for providing the"
+          }
+        ]
+      },
+      "windows_support": {
+        "label": "Windows support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 22,
+            "pattern": "MSVC",
+            "excerpt": "if(MSVC)"
+          },
+          {
+            "path": "DEVEL/gitinfo.pl",
+            "line": 19,
+            "pattern": "WIN32",
+            "excerpt": "if($^O eq \"MSWin32\"){"
+          }
+        ]
+      },
+      "linux_support": {
+        "label": "Linux support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/config.h",
+            "line": 51,
+            "pattern": "X11",
+            "excerpt": "/* #define X11_GRAPHICS */   /* X11 interface */"
+          },
+          {
+            "path": "include/config1.h",
+            "line": 140,
+            "pattern": "__linux__",
+            "excerpt": "#if defined(__linux__) && defined(__GNUC__) && !defined(_GNU_SOURCE)"
+          }
+        ]
+      },
+      "macos_support": {
+        "label": "macOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/config.h",
+            "line": 16,
+            "pattern": "macOS",
+            "excerpt": "*              MacOSX uses the UNIX configuration, not the old MAC one."
+          },
+          {
+            "path": "include/config1.h",
+            "line": 36,
+            "pattern": "__APPLE__",
+            "excerpt": "#if defined(__APPLE__) && defined(__MACH__)"
+          }
+        ]
+      },
+      "ios_support": {
+        "label": "iOS support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 10,
+            "pattern": "Xcode",
+            "excerpt": "set(CMAKE_XCODE_ATTRIBUTE_DEBUG_INFORMATION_FORMAT \"dwarf-with-dsym\")"
+          },
+          {
+            "path": "include/def_os2.h",
+            "line": 48,
+            "pattern": "ios",
+            "excerpt": "#define VioSetCurPos VIO16SETCURPOS"
+          }
+        ]
+      },
+      "plugin_architecture": {
+        "label": "Plugin architecture",
+        "present": true,
+        "evidence": [
+          {
+            "path": "CMakeLists.txt",
+            "line": 125,
+            "pattern": "dlopen",
+            "excerpt": "# dlopen wrapper library"
+          },
+          {
+            "path": "include/nledl.h",
+            "line": 2,
+            "pattern": "dlopen",
+            "excerpt": "* Wrapper for dlopen."
+          }
+        ]
+      },
+      "headless_mode": {
+        "label": "Headless mode",
+        "present": true,
+        "evidence": [
+          {
+            "path": "src/mondata.c",
+            "line": 370,
+            "pattern": "headless",
+            "excerpt": "constriction of the arteries in the neck, so all headless"
+          },
+          {
+            "path": "src/uhitm.c",
+            "line": 506,
+            "pattern": "headless",
+            "excerpt": "/* could be headless monster or worm tail */"
+          }
+        ]
+      },
+      "automation_support": {
+        "label": "Automation support",
+        "present": true,
+        "evidence": [
+          {
+            "path": "include/botl.h",
+            "line": 1,
+            "pattern": "bot",
+            "excerpt": "/* NetHack 3.6  botl.h  $NHDT-Date: 1554591222 2019/04/06 22:53:42 $  $NHDT-Branch: NetHack-3.6.2-beta01 $:$NHDT-Revision: 1.24 $ */"
+          },
+          {
+            "path": "include/config.h",
+            "line": 318,
+            "pattern": "bot",
+            "excerpt": "/* # define INTERNAL_COMP */ /* defines both ZEROCOMP and RLECOMP */"
+          }
+        ]
+      }
+    },
+    "verification_method": "source_keyword_scan",
+    "runtime_verified": false,
+    "scanned_files": 865,
+    "scanned_bytes": 14293886,
+    "scan_truncated": false,
+    "note": "Capabilities are inferred only from literal API/keyword evidence in imported source files. They are not runtime-verified and do not prove functional availability."
+  },
+  "suspicious_code_scan": {
+    "heuristic": true,
+    "finding_count": 0,
+    "high_count": 0,
+    "medium_count": 0,
+    "high_findings": [],
+    "medium_findings": [],
+    "scanned_files": 944,
+    "scanned_bytes": 14657971,
+    "scan_truncated": false
+  },
+  "local_content_hash": "b4ef76088744eb53e208b15be255c0d42277d951fb3a8f2fd48e9c54e16f52a5",
+  "policy_reimport_tags": [
+    "bios-source-filter-fix-v2"
+  ],
+  "git_history_included": false,
+  "upstream_history_note": "Shallow snapshot; full upstream git history is not stored. Exact commit SHA is recorded above.",
+  "aigameria_specific_files": [
+    "AIGAMERIA-SOURCE.json"
+  ]
+}
