@@ -1,9 +1,9 @@
 # AIGAMERIA PC Game Import Report
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `3a536af2966ac79e5379556e3fcbc3645ff5a592`
 Pull request search for this branch: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpc-retro-expansion-2026-12-18
-Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566
+Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50420683984
 
 ## Counts
 
@@ -12,17 +12,17 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 | Total candidates discovered and evaluated (unique titles) | 397 |
 | js13kGames 2026 candidates captured | 317 |
 | Classic PC priority references evaluated | 45 |
-| Sources inspected in the source-vault join | 179 |
-| Source-vault PC/retro priority projects investigated | 59 |
+| Sources inspected in the source-vault join | 173 |
+| Source-vault PC/retro priority projects investigated | 56 |
 | Projects imported into the catalog in this mission | 23 |
 | Imported projects with open or partial-open license | 23 |
-| Imported projects verified PLAYABLE | 21 |
+| Imported projects verified PLAYABLE | 20 |
 | Imported projects PARTIALLY_PLAYABLE | 0 |
-| Imported projects failed or unavailable | 0 |
+| Imported projects failed or unavailable | 1 |
 | Imported projects still pending verification | 2 |
-| Archive games verified PLAYABLE (all platforms) | 37 |
+| Archive games verified PLAYABLE (all platforms) | 36 |
 | Archive games requiring original user files | 744 |
-| Archive games with a BROKEN port | 2 |
+| Archive games with a BROKEN port | 3 |
 
 ## Imported games
 
@@ -31,7 +31,7 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 | javascript-racer | Javascript Racer | https://github.com/jakesgordon/javascript-racer | MIT (repository LICENSE; in-page asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://jakesgordon.com/games/racer | passed | PLAYABLE |
 | javascript-tetris | Javascript Tetris | https://github.com/jakesgordon/javascript-tetris | MIT (repository LICENSE; Tetris name and original game rights remain with their owners; no original assets copied) | PARTIAL_OPEN_LICENSE | https://jakesgordon.com/games/tetris | passed | PLAYABLE |
 | javascript-breakout | Javascript Breakout | https://github.com/jakesgordon/javascript-breakout | MIT (repository LICENSE; Breakout name and original game rights remain with their owners; no original assets copied) | PARTIAL_OPEN_LICENSE | https://jakesgordon.com/games/breakout | passed | PLAYABLE |
-| javascript-pong | Javascript Pong | https://github.com/jakesgordon/javascript-pong | MIT (repository LICENSE; Pong name and original game rights remain with their owners; no original assets copied) | PARTIAL_OPEN_LICENSE | https://jakesgordon.com/games/pong | passed | PLAYABLE |
+| javascript-pong | Javascript Pong | https://github.com/jakesgordon/javascript-pong | MIT (repository LICENSE; Pong name and original game rights remain with their owners; no original assets copied) | PARTIAL_OPEN_LICENSE | https://jakesgordon.com/games/pong | unexpected | BROKEN |
 | javascript-snakes | Javascript Snakes | https://github.com/jakesgordon/javascript-snakes | MIT (repository LICENSE; in-page asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://jakesgordon.com/games/snakes | passed | PLAYABLE |
 | javascript-gauntlet | Javascript Gauntlet | https://github.com/jakesgordon/javascript-gauntlet | MIT (repository LICENSE; in-page asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://jakesgordon.com/games/gauntlet | passed | PLAYABLE |
 | javascript-delta | Javascript Delta | https://github.com/jakesgordon/javascript-delta | MIT (repository LICENSE; in-page asset credits not independently audited) | PARTIAL_OPEN_LICENSE | https://jakesgordon.com/games/delta | passed | PLAYABLE |
@@ -63,7 +63,7 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 
 ## Failed or abandoned imports
 
-- None recorded as failed or abandoned in the latest run.
+- Javascript Pong (javascript-pong) — see PC-GAME-RUNTIME-VERIFICATION.md
 
 ## Remaining blockers
 

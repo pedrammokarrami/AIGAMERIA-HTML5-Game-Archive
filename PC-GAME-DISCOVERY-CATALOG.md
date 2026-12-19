@@ -1,8 +1,8 @@
 # AIGAMERIA PC & Retro Gaming Discovery Catalog
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
-Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `3a536af2966ac79e5379556e3fcbc3645ff5a592`
+Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50420683984
 
 ## Counts
 
@@ -12,13 +12,13 @@ Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs
 | js13kGames 2026 discovery candidates (full public list snapshot) | 317 |
 | Classic PC/retro priority research references | 45 |
 | Archive PC-platform game records after merge | 61 |
-| Source-vault projects indexed (joined catalog + manifest) | 179 |
-| Source-vault PC/retro priority projects investigated | 59 |
+| Source-vault projects indexed (joined catalog + manifest) | 173 |
+| Source-vault PC/retro priority projects investigated | 56 |
 | Imported PC/retro browser games | 23 |
 | Imported games with an open or partial-open license classification | 23 |
-| Imported games verified PLAYABLE by real Playwright probes | 21 |
+| Imported games verified PLAYABLE by real Playwright probes | 20 |
 | Imported games verified PARTIALLY_PLAYABLE | 0 |
-| Imported games failed or unavailable in the latest run | 0 |
+| Imported games failed or unavailable in the latest run | 1 |
 | Imported games still pending verification | 2 |
 
 ## Discovery method and rules
@@ -127,7 +127,7 @@ These are research references for the priority franchises named in the mission. 
 | javascript-racer | Javascript Racer | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-tetris | Javascript Tetris | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-breakout | Javascript Breakout | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
-| javascript-pong | Javascript Pong | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
+| javascript-pong | Javascript Pong | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: BROKEN |
 | javascript-snakes | Javascript Snakes | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-gauntlet | Javascript Gauntlet | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-delta | Javascript Delta | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
@@ -165,54 +165,51 @@ These are existing source snapshots or catalog candidates. An imported source sn
 | dougchansan/wasm-dolphin | wasm-dolphin | emulators | no | GPL-2.0 | UNVERIFIED |
 | L1games/Cube-Wasm | Cube-Wasm | emulators | no | GPL-3.0 | UNVERIFIED |
 | timmysmathwork/playstation-web-emulator | PlayStation Web Emulator launcher | emulators | yes | MIT | DETECTED |
-| ptitSeb/box64 | box64 | pc-compatibility | no | MIT | UNVERIFIED |
-| ptitSeb/box86 | box86 | pc-compatibility | no | MIT | UNVERIFIED |
-| wine-mirror/wine | Wine | pc-compatibility | no | UNVERIFIED | UNVERIFIED |
-| ValveSoftware/Proton | Proton | pc-compatibility | no | UNVERIFIED | UNVERIFIED |
-| doitsujin/dxvk | DXVK | pc-compatibility | no | Zlib | UNVERIFIED |
-| HansKristian-Work/vkd3d-proton | VKD3D-Proton | pc-compatibility | no | LGPL-2.1 | UNVERIFIED |
-| FEX-Emu/FEX | FEX | pc-compatibility | no | MIT | UNVERIFIED |
-| OpenMW/openmw | OpenMW | game-engines | no | GPL-3.0 | UNVERIFIED |
-| XProger/OpenLara | OpenLara | game-ports | no | BSD-2-Clause | UNVERIFIED |
-| OpenXcom/OpenXcom | OpenXcom | game-ports | no | GPL-3.0 | UNVERIFIED |
-| vcmi/vcmi | VCMI | game-ports | no | GPL-2.0 | UNVERIFIED |
-| ihhub/fheroes2 | fheroes2 | game-ports | no | UNVERIFIED | UNVERIFIED |
-| diasurgical/devilutionX | DevilutionX | game-ports | no | UNVERIFIED | UNVERIFIED |
-| rwengine/openrw | OpenRW | game-ports | no | GPL-3.0 | UNVERIFIED |
+| ptitSeb/box64 | box64 | pc-compatibility | yes | MIT | DETECTED |
+| ptitSeb/box86 | box86 | pc-compatibility | yes | MIT | DETECTED |
+| wine-mirror/wine | Wine | pc-compatibility | yes | NOASSERTION | UNVERIFIED |
+| ValveSoftware/Proton | Proton | pc-compatibility | yes | NOASSERTION | UNVERIFIED |
+| doitsujin/dxvk | DXVK | pc-compatibility | yes | Zlib | DETECTED |
+| HansKristian-Work/vkd3d-proton | VKD3D-Proton | pc-compatibility | yes | LGPL-2.1 | DETECTED |
+| FEX-Emu/FEX | FEX | pc-compatibility | yes | MIT | DETECTED |
+| OpenMW/openmw | OpenMW | game-engines | yes | GPL-3.0 | DETECTED |
+| XProger/OpenLara | OpenLara | game-ports | yes | BSD-2-Clause | DETECTED |
+| OpenXcom/OpenXcom | OpenXcom | game-ports | yes | GPL-3.0 | DETECTED |
+| vcmi/vcmi | VCMI | game-ports | yes | GPL-2.0 | DETECTED |
+| ihhub/fheroes2 | fheroes2 | game-ports | yes | GPL-2.0 | DETECTED |
+| diasurgical/devilutionX | DevilutionX | game-ports | yes | NOASSERTION | UNVERIFIED |
+| rwengine/openrw | OpenRW | game-ports | yes | GPL-3.0 | DETECTED |
 | GTAmodding/re3 | re3 | game-ports | no | UNVERIFIED | UNVERIFIED |
 | GTAmodding/reVC | reVC | game-ports | no | UNVERIFIED | UNVERIFIED |
-| screeny05/openrw.js | openrw.js | game-ports | no | GPL-3.0 | UNVERIFIED |
-| HarbourMasters/Shipwright | Ship of Harkinian (Shipwright) | game-ports | no | UNVERIFIED | UNVERIFIED |
-| sm64pc/sm64ex | sm64ex | game-ports | no | UNVERIFIED | UNVERIFIED |
-| zeldaret/oot | Ocarina of Time decompilation | game-engines | no | UNVERIFIED | UNVERIFIED |
-| n64decomp/sm64 | Super Mario 64 decompilation | game-engines | no | CC0-1.0 | UNVERIFIED |
+| screeny05/openrw.js | openrw.js | game-ports | yes | GPL-3.0 | DETECTED |
+| HarbourMasters/Shipwright | Ship of Harkinian (Shipwright) | game-ports | yes | NOASSERTION | UNVERIFIED |
+| sm64pc/sm64ex | sm64ex | game-ports | yes | UNVERIFIED | UNVERIFIED |
+| zeldaret/oot | Ocarina of Time decompilation | game-engines | yes | UNVERIFIED | UNVERIFIED |
+| n64decomp/sm64 | Super Mario 64 decompilation | game-engines | yes | CC0-1.0 | DETECTED |
 | OpenRCT2/OpenRCT2 | OpenRCT2 | game-engines | no | UNVERIFIED | UNVERIFIED |
-| OpenTTD/OpenTTD | OpenTTD | game-engines | no | UNVERIFIED | UNVERIFIED |
-| OpenRA/OpenRA | OpenRA | game-engines | no | GPL-3.0 | UNVERIFIED |
+| OpenTTD/OpenTTD | OpenTTD | game-engines | yes | NOASSERTION | UNVERIFIED |
+| OpenRA/OpenRA | OpenRA | game-engines | yes | GPL-3.0 | DETECTED |
 | DaggerfallWorkshop/DaggerfallUnity | Daggerfall Unity | game-engines | no | UNVERIFIED | UNVERIFIED |
-| CorsixTH/CorsixTH | CorsixTH | game-engines | no | UNVERIFIED | UNVERIFIED |
-| dk8827/ra-port | ra-port (Red Alert native port) | game-ports | no | UNVERIFIED | UNVERIFIED |
+| CorsixTH/CorsixTH | CorsixTH | game-engines | yes | NOASSERTION | UNVERIFIED |
+| dk8827/ra-port | ra-port (Red Alert native port) | game-ports | yes | NOASSERTION | UNVERIFIED |
 | shirai91/nx2android | nx2android | game-ports | no | UNVERIFIED | UNVERIFIED |
-| Brandon04Gonzalez/p5r-android | p5r-android | game-ports | no | MIT | UNVERIFIED |
+| Brandon04Gonzalez/p5r-android | p5r-android | game-ports | yes | MIT | DETECTED |
 | khorne-hub/gu-native | gu-native | game-ports | no | UNVERIFIED | UNVERIFIED |
-| PojavLauncherTeam/PojavLauncher | PojavLauncher | game-ports | no | LGPL-3.0 | UNVERIFIED |
+| PojavLauncherTeam/PojavLauncher | PojavLauncher | game-ports | yes | LGPL-3.0 | DETECTED |
 | ZalithLauncher/ZalithLauncher | ZalithLauncher | game-ports | no | GPL-3.0 | UNVERIFIED |
 | FCL-Team/FoldCraftLauncher | FoldCraftLauncher | game-ports | no | GPL-3.0 | UNVERIFIED |
 | mcpelauncher/mcpelauncher-manifest | mcpelauncher-manifest | game-ports | no | UNVERIFIED | UNVERIFIED |
 | uberspot/2048-android | 2048-android | game-ports | no | MIT | UNVERIFIED |
-| colyseus/colyseus | Colyseus | game-engines | no | MIT | UNVERIFIED |
-| geckosio/geckos.io | geckos.io | game-engines | no | UNVERIFIED | UNVERIFIED |
-| socketio/socket.io | Socket.IO | game-engines | no | MIT | UNVERIFIED |
-| lance-gg/lance | Lance | game-engines | no | Apache-2.0 | UNVERIFIED |
+| colyseus/colyseus | Colyseus | game-engines | yes | MIT | DETECTED |
+| geckosio/geckos.io | geckos.io | game-engines | yes | BSD-3-Clause | DETECTED |
+| socketio/socket.io | Socket.IO | game-engines | yes | MIT | DETECTED |
+| lance-gg/lance | Lance | game-engines | yes | Apache-2.0 | DETECTED |
 | godotengine/godot | Godot Engine | game-engines | no | MIT | UNVERIFIED |
 | raysan5/raylib | raylib | game-engines | no | Zlib | UNVERIFIED |
 | libgdx/libgdx | libGDX | game-engines | no | Apache-2.0 | UNVERIFIED |
 | love2d/love | LÖVE | game-engines | no | UNVERIFIED | UNVERIFIED |
 | pygame/pygame | pygame | game-engines | no | UNVERIFIED | UNVERIFIED |
 | MonoGame/MonoGame | MonoGame | game-engines | no | UNVERIFIED | UNVERIFIED |
-| fheroes2/fheroes2 | fheroes2 | game-ports | no | UNVERIFIED | UNVERIFIED |
-| corsix/corsix-th | CorsixTH | game-engines | no | UNVERIFIED | UNVERIFIED |
-| geckos.io/geckos.io | geckos.io | game-engines | no | UNVERIFIED | UNVERIFIED |
 
 ## js13kGames 2026 discovery candidates
 

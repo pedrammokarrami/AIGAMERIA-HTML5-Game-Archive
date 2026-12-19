@@ -1,9 +1,9 @@
 # AIGAMERIA PC Game Integration Report
 
 Generated: 2026-12-19
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `77b7ae22e7092682afe5caa74abf0808881c5ee3`
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `3a536af2966ac79e5379556e3fcbc3645ff5a592`
 Pull request search for this branch: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpc-retro-expansion-2026-12-18
-Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566
+Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50420683984
 
 ## What is integrated
 
@@ -26,7 +26,7 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 ## Discoverability and runtime capability data
 
 - New imported games integrated: 23.
-- Verified PLAYABLE by real desktop Chromium probes: 21.
+- Verified PLAYABLE by real desktop Chromium probes: 20.
 - PARTIALLY_PLAYABLE: 0.
 - Pending compatibility test: 2.
 - Machine-readable manifest: catalog/pc-games-manifest.json (61 PC-platform records).
@@ -35,10 +35,10 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 
 ## Evidence and exact test scope
 
-- Latest Playwright run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50416733566.
-- Test totals: {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":38,"all_playwright_failed":0}.
-- Imported games actually verified PLAYABLE: Javascript Racer, Javascript Tetris, Javascript Breakout, Javascript Pong, Javascript Snakes, Javascript Gauntlet, Javascript Delta, Javascript Tiny Platformer, Panzercorn, PRISMHOOF, Out Of Office, Unicorn Tycoon, Unicorn Rescue, Jetout, Hornbound, Runicorn Zombie Apocalypse, Rainbow Fight, Unicorn Mining Co, DR1LL3R, RAILBOW, Rainbowball 2.
-- Imported games failed or unavailable: (none).
+- Latest Playwright run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50420683984.
+- Test totals: {"probes":37,"passed":36,"failed":1,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":37,"all_playwright_failed":1}.
+- Imported games actually verified PLAYABLE: Javascript Racer, Javascript Tetris, Javascript Breakout, Javascript Snakes, Javascript Gauntlet, Javascript Delta, Javascript Tiny Platformer, Panzercorn, PRISMHOOF, Out Of Office, Unicorn Tycoon, Unicorn Rescue, Jetout, Hornbound, Runicorn Zombie Apocalypse, Rainbow Fight, Unicorn Mining Co, DR1LL3R, RAILBOW, Rainbowball 2.
+- Imported games failed or unavailable: Javascript Pong.
 - Full per-game evidence is in PC-GAME-RUNTIME-VERIFICATION.md and validation/reports/latest-summary.json.
 
 ## Acceptance checklist
@@ -47,8 +47,8 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 |---|---|---|
 | Discovery catalog has 300+ evaluated PC/retro candidates | PASS | 397 unique candidate titles; 317 js13kGames 2026 candidates + 61 archive PC records + 45 classic priority references |
 | Every candidate has a source and legal-status classification | PASS | PC-GAME-DISCOVERY-CATALOG.md: entry/source URLs and legal classification on every row |
-| At least 50 high-priority browser-compatible projects investigated in depth | PASS | 23 imported browser implementations + 59 source-vault priority projects = 82 |
-| At least 20 genuinely playable game entries integrated and tested | PASS | 21 imported games PLAYABLE in the latest real Playwright run |
+| At least 50 high-priority browser-compatible projects investigated in depth | PASS | 23 imported browser implementations + 56 source-vault priority projects = 79 |
+| At least 20 genuinely playable game entries integrated and tested | PASS | 20 imported games PLAYABLE in the latest real Playwright run |
 | Every playable game has a valid manifest and launch route | PASS | catalog/pc-games-manifest.json entrypoint per record |
 | Games requiring proprietary original assets are explicitly marked | PASS | 744 archive games require user files; manifest and store show it |
 | Desktop browser launch tested | PASS | Real desktop Chromium Playwright probes; see PC-GAME-RUNTIME-VERIFICATION.md |
@@ -56,8 +56,8 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 | No dead external links in the latest link check | PASS | 175 URLs checked, 169 OK, 6 non-OK ({"network_error":3,"ok":169,"blocked":3}); 404/410 dead links: 0 |
 | No fake playable buttons | PASS | Play is offered only for PLAYABLE or PARTIALLY_PLAYABLE ports whose launch_url is a real http(s) URL; the existing store rules were not changed |
 | No copyrighted commercial assets redistributed | PASS | Links and metadata only; no ROMs, BIOS, WADs, screenshots or game code copied |
-| No existing console functionality broken | PASS | Archive total games: 1367; imported failures in the latest run: 0; archive games with any BROKEN port: 2 |
-| CI, unit tests and Playwright pass | PASS | {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":38,"all_playwright_failed":0} |
+| No existing console functionality broken | REVIEW | Archive total games: 1367; imported failures in the latest run: 1; archive games with any BROKEN port: 3 |
+| CI, unit tests and Playwright pass | PENDING | {"probes":37,"passed":36,"failed":1,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":37,"all_playwright_failed":1} |
 | Changes pushed to an isolated branch and submitted as a reviewable PR | PASS | Branch mission/pc-retro-expansion-2026-12-18; PR search: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Amission%2Fpc-retro-expansion-2026-12-18 |
 
 ## Repository, branch and PR state
