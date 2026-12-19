@@ -157,6 +157,13 @@ function buildProbe(spec, game) {
     surface_selectors: ['canvas'],
     surface_min: { width: 90, height: 80 },
     allow_loading_overlay: Boolean(spec.allow_loading_overlay),
+    ...(typeof spec.wait_until === 'string' && ['domcontentloaded', 'load', 'networkidle'].includes(spec.wait_until)
+      ? { wait_until: spec.wait_until }
+      : {}),
+    ...(spec.reload_on_blank ? { reload_on_blank: true } : {}),
+    ...(Number.isInteger(spec.test_timeout_ms) ? { test_timeout_ms: spec.test_timeout_ms } : {}),
+    ...(Number.isInteger(spec.visual_retries) ? { visual_retries: spec.visual_retries } : {}),
+    ...(spec.mobile_check === false ? { mobile_check: false } : {}),
     ...(Array.isArray(spec.allowed_page_errors) && spec.allowed_page_errors.length > 0
       ? { allowed_page_errors: spec.allowed_page_errors }
       : {}),

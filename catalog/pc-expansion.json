@@ -115,6 +115,9 @@
       "touch_support": null,
       "probe_keys": ["Space", "ArrowUp", "ArrowDown", "KeyW", "KeyS"],
       "allowed_page_errors": ["play\\(\\) failed because the user didn't interact with the document first"],
+      "wait_until": "load",
+      "reload_on_blank": true,
+      "probe_note": "Pong waits for its three images (press1.png, press2.png, winner.png) to load before it starts its render loop. The probe waits for the load event and, if the Canvas is still blank, reloads once; it still requires a non-blank Canvas, no fatal page error and an observed real input effect.",
       "notes": [
         "Live page checked on 2026-12-18; the project is an independent JavaScript implementation, not an official Pong release.",
         "The author's games index says these games were built between 2011 and 2013; exact first release dates are not independently established."

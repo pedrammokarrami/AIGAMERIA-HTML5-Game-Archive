@@ -259,6 +259,8 @@ async function collectMobileEvidence(browser, probe) {
     text_changed: false,
     page_errors: [],
     console_error_count: 0,
+    failed_requests: [],
+    bad_responses: [],
     error: null,
     duration_ms: null
   };
@@ -281,7 +283,17 @@ async function collectMobileEvidence(browser, probe) {
     page.on('console', (message) => {
       if (message.type() === 'error') evidence.console_error_count += 1;
     });
-    const response = await page.goto(probe.url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    page.on('requestfailed', (request) => {
+      evidence.failed_requests.push({
+        url: request.url().slice(0, 500),
+        error: String(request.failure()?.errorText || 'request failed').slice(0, 200)
+      });
+    });
+    page.on('response', (response) => {
+      if (response.status() >= 400) evidence.bad_responses.push({ url: response.url().slice(0, 500), status: response.status() });
+    });
+    const waitUntil = probe.wait_until || 'domcontentloaded';
+    const response = await page.goto(probe.url, { waitUntil, timeout: 60_000 });
     evidence.http_status = response?.status() ?? null;
     if (evidence.http_status !== null && evidence.http_status >= 400) {
       throw new Error(`Mobile HTTP ${evidence.http_status} from ${probe.url}`);
@@ -326,10 +338,11 @@ async function collectMobileEvidence(browser, probe) {
 
 for (const probe of probes) {
   test(`${probe.game_id}::${probe.port_index}`, async ({ page, browser }, testInfo) => {
-    test.setTimeout(180_000);
+    test.setTimeout(Number.isInteger(probe.test_timeout_ms) ? probe.test_timeout_ms : 180_000);
     const title = `${probe.game_id}::${probe.port_index}`;
     const pageErrors = [];
     const consoleErrors = [];
+    const waitUntil = probe.wait_until || 'domcontentloaded';
     const startedAt = Date.now();
 
     page.on('pageerror', (error) => {
@@ -338,11 +351,31 @@ for (const probe of probes) {
     page.on('console', (message) => {
       if (message.type() === 'error') consoleErrors.push(message.text().slice(0, 500));
     });
+    const failedRequests = [];
+    const badResponses = [];
+    page.on('requestfailed', (request) => {
+      failedRequests.push({
+        url: request.url().slice(0, 500),
+        method: request.method(),
+        resource_type: request.resourceType(),
+        error: String(request.failure()?.errorText || 'request failed').slice(0, 200)
+      });
+    });
+    page.on('response', (response) => {
+      const status = response.status();
+      if (status >= 400) {
+        badResponses.push({
+          url: response.url().slice(0, 500),
+          status,
+          resource_type: response.request()?.resourceType?.() || null
+        });
+      }
+    });
 
     try {
       let response;
       try {
-        response = await page.goto(probe.url, { waitUntil: 'domcontentloaded', timeout: 90_000 });
+        response = await page.goto(probe.url, { waitUntil, timeout: 90_000 });
       } catch (error) {
         throw new Error(`Navigation failed for ${probe.url}: ${String(error.message || error).split('\n')[0]}`);
       }
@@ -353,7 +386,7 @@ for (const probe of probes) {
 
       await page.waitForTimeout(1_200);
       await performPreSurfaceClicks(page, probe);
-      const surface = await detectSurface(page, probe);
+      let surface = await detectSurface(page, probe);
       expect(surface, `No visible game surface matched ${JSON.stringify(probe.surface_selectors)} at ${probe.url}`).toBeTruthy();
       expect(fatalPageErrors(probe, pageErrors), `Fatal page errors while loading ${probe.url}: ${fatalPageErrors(probe, pageErrors).join(' | ')}`).toEqual([]);
 
@@ -366,11 +399,37 @@ for (const probe of probes) {
         loading = { cleared: true, remaining: null, allowed: true };
       }
 
-      const visualLimit = 12;
+      const visualLimit = Number.isInteger(probe.visual_retries) ? probe.visual_retries : 12;
       let visual = await surfaceVisual(surface);
       for (let attempt = 0; attempt < visualLimit && !visual.non_blank; attempt += 1) {
         await page.waitForTimeout(1_000);
         visual = await surfaceVisual(surface);
+      }
+      let blankReloadPerformed = false;
+      let blankReloadRecovered = false;
+      if (!visual.non_blank && probe.reload_on_blank) {
+        blankReloadPerformed = true;
+        try {
+          await page.reload({ waitUntil, timeout: 90_000 });
+        } catch (error) {
+          throw new Error(`Blank-surface reload failed for ${probe.url}: ${String(error.message || error).split('\n')[0]}`);
+        }
+        await page.waitForTimeout(1_200);
+        await performPreSurfaceClicks(page, probe);
+        surface = await detectSurface(page, probe);
+        expect(surface, `No visible game surface after blank-surface reload matched ${JSON.stringify(probe.surface_selectors)} at ${probe.url}`).toBeTruthy();
+        expect(fatalPageErrors(probe, pageErrors), `Fatal page errors after blank-surface reload at ${probe.url}: ${fatalPageErrors(probe, pageErrors).join(' | ')}`).toEqual([]);
+        if (!probe.allow_loading_overlay) {
+          const reloadWait = await waitForLoadingToClear(page, 25_000);
+          loading = { ...reloadWait, allowed: false };
+          expect(loading.cleared, `Loading overlay still visible after blank-surface reload (${loading.remaining}) at ${probe.url}`).toBe(true);
+        }
+        visual = await surfaceVisual(surface);
+        for (let attempt = 0; attempt < visualLimit && !visual.non_blank; attempt += 1) {
+          await page.waitForTimeout(1_000);
+          visual = await surfaceVisual(surface);
+        }
+        blankReloadRecovered = visual.non_blank;
       }
       expect(visual.non_blank, `Game surface looks blank at ${probe.url}`).toBe(true);
 
@@ -470,6 +529,11 @@ for (const probe of probes) {
         non_blank: visual.non_blank,
         loading_cleared: loading.cleared,
         loading_overlay_allowed: loading.allowed,
+        wait_until: waitUntil,
+        blank_reload_performed: blankReloadPerformed,
+        blank_reload_recovered: blankReloadRecovered,
+        failed_requests: failedRequests,
+        bad_responses: badResponses,
         input_performed: hasInput,
         input_click_text_performed: clickTextPerformed,
         input_keys: input.keys || [],

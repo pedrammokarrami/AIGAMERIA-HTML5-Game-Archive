@@ -83,6 +83,11 @@ jobs:
       - name: Run real Playwright game probes
         run: npm test
 
+      - name: Audit unstable PC probes repeatedly
+        if: always()
+        continue-on-error: true
+        run: node scripts/audit-probe-stability.mjs
+
       - name: Summarize verification and update catalog statuses
         if: always()
         run: npm run apply:verification
@@ -138,6 +143,7 @@ jobs:
             LICENSE-AND-ASSET-AUDIT.md
             PLAYWRIGHT-EVIDENCE-REPORT.md
             UPDATED-API-DOCUMENTATION.md
+            validation/reports/pc-stability-audit.json
             catalog/pc-games-manifest.json
             PC-GAME-DISCOVERY-CATALOG.md
             PC-GAME-PORT-COMPATIBILITY-MATRIX.md
