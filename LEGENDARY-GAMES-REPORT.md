@@ -22,8 +22,8 @@ Generated: 2026-12-19
 | Measure | Count |
 | --- | ---: |
 | Curated legendary entries | **211** |
-| New game records added | 184 |
-| Existing records reused (no duplicate) | 27 |
+| New game records added | 0 |
+| Existing records reused (no duplicate) | 211 |
 | Legendary games now in catalog | **211** |
 | READY | **14** |
 | READY_WITH_USER_FILES | **29** |
@@ -406,6 +406,6 @@ These games expose a browser engine/runtime and document the files the user supp
 
 - Fully playable legendary games with asset-clear licenses: **14** READY and **4** BROWSER_PORT are the curated legendary statuses. The list above includes only ports whose verification_status is actually PLAYABLE in this branch, so unverified READY/BROWSER_PORT entries are never presented as currently playable.
 - The source branch's 57 reused existing records and its 18 Playwright-passed legendary implementations rely on earlier console/PC expansion records that are not present on `main`. This isolated PR reuses only records that exist on `main` and creates the rest as new records; see `validation/legendary-expansion.json` for the exact new/reused counts on this branch.
-- The browser port / engine research now covers **162** legendary implementations at verified engine or gameplay level; new external ports such as NFSMW Online, Chrono Divide, WASM Arcade GTA III/Minecraft and OpenLara demo have not been individually Playwright-verified in this branch.
+- The curated manifest records **162** legendary implementations at browser-engine or gameplay level (including 18 Playwright-passed from the source branch's earlier runs). These levels were not re-verified by new probes in this isolated PR; the playable-now list above uses only this branch's real Playwright result.
 - Native-only or modern AAA entries (for example GTA IV/V, Skyrim, Dark Souls) remain RESEARCH_REQUIRED or NATIVE_REQUIRED; browser streaming is not claimed as local execution.
 - The downloadable page does not run copyrighted game data on the server; BYOG keeps the user's files local and opens the documented compatible runtime.

@@ -3,7 +3,15 @@
   "source_file": "catalog/games.json",
   "curated_manifest": "catalog/legendary-expansion.json",
   "description": "Curated legendary games across platforms, with honest mission statuses, runtime strategy, legal/asset requirements and BYOG support.",
-  "status_definitions": {},
+  "status_definitions": {
+    "READY": "Complete game with legally distributable assets and a real Playwright gameplay pass.",
+    "READY_WITH_USER_FILES": "Working browser engine/runtime; the user supplies legally owned original game files.",
+    "BROWSER_PORT": "Existing browser port, independently verified by a real Playwright gameplay probe.",
+    "EMULATOR_REQUIRED": "Requires a specific emulator and legally obtained compatible game files.",
+    "NATIVE_REQUIRED": "Cannot reasonably run inside the browser; requires native installation.",
+    "RESEARCH_REQUIRED": "Potential implementation identified but not verified for this game.",
+    "BLOCKED": "No viable or legally acceptable implementation identified."
+  },
   "counts": {
     "games": 211,
     "by_legendary_status": {

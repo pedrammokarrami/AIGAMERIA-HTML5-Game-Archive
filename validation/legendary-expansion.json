@@ -6,8 +6,8 @@
   "isolation_note": "Isolated legendary PR based on main: new game records use the legacy verification_status taxonomy. READY entries whose verified web ports are not present on main are cataloged with UNVERIFIED web ports; the curated legendary_status stays in the legendary layer.",
   "totals": {
     "curated_entries": 211,
-    "new_game_records_added": 184,
-    "existing_records_reused": 27,
+    "new_game_records_added": 0,
+    "existing_records_reused": 211,
     "legendary_games_in_catalog": 211,
     "byog_supported": 165,
     "implementation_playwright_verified": 18,
@@ -329,1118 +329,97 @@
     "winning-eleven-6",
     "wolfenstein-3d"
   ],
-  "added_games": [
+  "added_games": [],
+  "matched_games": [
     {
       "id": "grand-theft-auto",
       "title": "Grand Theft Auto",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos / EmulatorJS"
+      "legendary_id": "grand-theft-auto",
+      "status": "EMULATOR_REQUIRED"
     },
     {
       "id": "grand-theft-auto-2",
       "title": "Grand Theft Auto 2",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos / EmulatorJS"
+      "legendary_id": "grand-theft-auto-2",
+      "status": "EMULATOR_REQUIRED"
     },
-    {
-      "id": "grand-theft-auto-vice-city",
-      "title": "Grand Theft Auto: Vice City",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "re3 / reVC WASM"
-    },
-    {
-      "id": "grand-theft-auto-san-andreas",
-      "title": "Grand Theft Auto: San Andreas",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "re3-style browser build"
-    },
-    {
-      "id": "grand-theft-auto-liberty-city-stories",
-      "title": "Grand Theft Auto: Liberty City Stories",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "grand-theft-auto-vice-city-stories",
-      "title": "Grand Theft Auto: Vice City Stories",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "grand-theft-auto-iv",
-      "title": "Grand Theft Auto IV",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser port / native streaming"
-    },
-    {
-      "id": "grand-theft-auto-v",
-      "title": "Grand Theft Auto V",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser streaming / native required"
-    },
-    {
-      "id": "nfs-1",
-      "title": "Road & Track Presents: The Need for Speed",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos / EmulatorJS"
-    },
-    {
-      "id": "nfs-2",
-      "title": "Need for Speed II",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos / EmulatorJS"
-    },
-    {
-      "id": "nfs-hot-pursuit",
-      "title": "Need for Speed III: Hot Pursuit",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / DOSBox-WASM"
-    },
-    {
-      "id": "nfs-porsche-unleashed",
-      "title": "Need for Speed: Porsche Unleashed",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "nfs-underground",
-      "title": "Need for Speed: Underground",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "nfs-underground-2",
-      "title": "Need for Speed: Underground 2",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "nfs-carbon",
-      "title": "Need for Speed: Carbon",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "nfs-prostreet",
-      "title": "Need for Speed: ProStreet",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "nfs-undercover",
-      "title": "Need for Speed: Undercover",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "nfs-hot-pursuit-2010",
-      "title": "Need for Speed: Hot Pursuit",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "nfs-most-wanted-2012",
-      "title": "Need for Speed: Most Wanted (2012)",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-98",
-      "title": "FIFA 98: Road to World Cup",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-99",
-      "title": "FIFA 99",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-2000",
-      "title": "FIFA 2000",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-2002",
-      "title": "FIFA Soccer 2002",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-2003",
-      "title": "FIFA Soccer 2003",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-2004",
-      "title": "FIFA Soccer 2004",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-2005",
-      "title": "FIFA Soccer 2005",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-06",
-      "title": "FIFA 06",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-07",
-      "title": "FIFA Soccer 07",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-08",
-      "title": "FIFA 08",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-09",
-      "title": "FIFA 09",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-10",
-      "title": "FIFA 10",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-11",
-      "title": "FIFA 11",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-12",
-      "title": "FIFA 12",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-13",
-      "title": "FIFA Soccer 13",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-14",
-      "title": "FIFA 14",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-15",
-      "title": "FIFA 15",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-16",
-      "title": "FIFA 16",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-17",
-      "title": "FIFA 17",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-18",
-      "title": "FIFA 18",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-19",
-      "title": "FIFA 19",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-20",
-      "title": "FIFA 20",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-21",
-      "title": "FIFA 21",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-22",
-      "title": "FIFA 22",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "fifa-23",
-      "title": "FIFA 23",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "ea-sports-fc-24",
-      "title": "EA SPORTS FC 24",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "ea-sports-fc-25",
-      "title": "EA SPORTS FC 25",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "ea-sports-fc-26",
-      "title": "EA SPORTS FC 26",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "pes-3",
-      "title": "Pro Evolution Soccer 3",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "pes-4",
-      "title": "Pro Evolution Soccer 4",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "pes-5",
-      "title": "Pro Evolution Soccer 5",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "pes-6",
-      "title": "Pro Evolution Soccer 6",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "pes-2013",
-      "title": "Pro Evolution Soccer 2013",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "pes-2017",
-      "title": "Pro Evolution Soccer 2017",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "winning-eleven-3",
-      "title": "Winning Eleven 3: Final Evolution",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "winning-eleven-5",
-      "title": "World Soccer: Winning Eleven 5",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "winning-eleven-6",
-      "title": "World Soccer: Winning Eleven 6",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "counter-strike-1-5",
-      "title": "Counter-Strike 1.5",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "Xash3D-FWGS WASM"
-    },
-    {
-      "id": "counter-strike-condition-zero",
-      "title": "Counter-Strike: Condition Zero",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "Xash3D-FWGS WASM"
-    },
-    {
-      "id": "counter-strike-source",
-      "title": "Counter-Strike: Source",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "Source engine WASM"
-    },
-    {
-      "id": "counter-strike-global-offensive",
-      "title": "Counter-Strike: Global Offensive",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "Source engine WASM"
-    },
-    {
-      "id": "counter-strike-2",
-      "title": "Counter-Strike 2",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "Source 2 WASM"
-    },
-    {
-      "id": "half-life-2",
-      "title": "Half-Life 2",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "Source engine WASM"
-    },
-    {
-      "id": "team-fortress-classic",
-      "title": "Team Fortress Classic",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "Xash3D-FWGS WASM"
-    },
-    {
-      "id": "unreal-tournament",
-      "title": "Unreal Tournament",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / Unreal WASM port"
-    },
-    {
-      "id": "doom-ii",
-      "title": "Doom II",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "wasm-doom / js-dos"
-    },
-    {
-      "id": "doom-3",
-      "title": "Doom 3",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "dhewm3 WASM candidate"
-    },
-    {
-      "id": "medal-of-honor",
-      "title": "Medal of Honor",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "call-of-duty",
-      "title": "Call of Duty",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "call-of-duty-2",
-      "title": "Call of Duty 2",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "call-of-duty-4-modern-warfare",
-      "title": "Call of Duty 4: Modern Warfare",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser streaming / native"
-    },
-    {
-      "id": "battlefield-1942",
-      "title": "Battlefield 1942",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser streaming / native"
-    },
-    {
-      "id": "battlefield-2",
-      "title": "Battlefield 2",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser streaming / native"
-    },
-    {
-      "id": "command-conquer",
-      "title": "Command & Conquer",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenRA / js-dos"
-    },
-    {
-      "id": "command-conquer-red-alert",
-      "title": "Command & Conquer: Red Alert",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenRA / js-dos"
-    },
-    {
-      "id": "command-conquer-yuris-revenge",
-      "title": "Command & Conquer: Yuri's Revenge",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "Chrono Divide browser recreation"
-    },
-    {
-      "id": "command-conquer-tiberian-sun",
-      "title": "Command & Conquer: Tiberian Sun",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "command-conquer-generals",
-      "title": "Command & Conquer: Generals",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "command-conquer-generals-zero-hour",
-      "title": "Command & Conquer: Generals – Zero Hour",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "command-conquer-3-tiberium-wars",
-      "title": "Command & Conquer 3: Tiberium Wars",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "command-conquer-red-alert-3",
-      "title": "Command & Conquer: Red Alert 3",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "age-of-empires",
-      "title": "Age of Empires",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "js-dos / EmulatorJS"
-    },
-    {
-      "id": "age-of-empires-ii",
-      "title": "Age of Empires II: The Age of Kings",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "js-dos / EmulatorJS"
-    },
-    {
-      "id": "age-of-empires-iii",
-      "title": "Age of Empires III",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "warcraft-orcs-and-humans",
-      "title": "Warcraft: Orcs & Humans",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos"
-    },
-    {
-      "id": "warcraft-iii-reign-of-chaos",
-      "title": "Warcraft III: Reign of Chaos",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser streaming / native"
-    },
-    {
-      "id": "starcraft",
-      "title": "StarCraft",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos / EmulatorJS"
-    },
-    {
-      "id": "starcraft-ii",
-      "title": "StarCraft II: Wings of Liberty",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "stronghold",
-      "title": "Stronghold",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "stronghold-crusader",
-      "title": "Stronghold Crusader",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "empire-earth",
-      "title": "Empire Earth",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "rise-of-nations",
-      "title": "Rise of Nations",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "civilization",
-      "title": "Sid Meier's Civilization",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos"
-    },
-    {
-      "id": "civilization-ii",
-      "title": "Sid Meier's Civilization II",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos / EmulatorJS"
-    },
-    {
-      "id": "civilization-iv",
-      "title": "Sid Meier's Civilization IV",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "civilization-v",
-      "title": "Sid Meier's Civilization V",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "age-of-mythology",
-      "title": "Age of Mythology",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "js-dos / EmulatorJS"
-    },
-    {
-      "id": "heroes-of-might-and-magic-iii",
-      "title": "Heroes of Might and Magic III: The Restoration of Erathia",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "VCMI / js-dos"
-    },
-    {
-      "id": "tomb-raider-ii",
-      "title": "Tomb Raider II",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenLara WebGL/WASM"
-    },
-    {
-      "id": "tomb-raider-iii",
-      "title": "Tomb Raider III: Adventures of Lara Croft",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenLara WebGL/WASM"
-    },
-    {
-      "id": "tomb-raider-the-last-revelation",
-      "title": "Tomb Raider: The Last Revelation",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenLara WebGL/WASM"
-    },
-    {
-      "id": "tomb-raider-chronicles",
-      "title": "Tomb Raider: Chronicles",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenLara WebGL/WASM"
-    },
-    {
-      "id": "tomb-raider-the-angel-of-darkness",
-      "title": "Tomb Raider: The Angel of Darkness",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser port / EmulatorJS"
-    },
-    {
-      "id": "tomb-raider-legend",
-      "title": "Tomb Raider: Legend",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "tomb-raider-anniversary",
-      "title": "Tomb Raider: Anniversary",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "tomb-raider-underworld",
-      "title": "Tomb Raider: Underworld",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "prince-of-persia-the-sands-of-time",
-      "title": "Prince of Persia: The Sands of Time",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "prince-of-persia-warrior-within",
-      "title": "Prince of Persia: Warrior Within",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "prince-of-persia-the-two-thrones",
-      "title": "Prince of Persia: The Two Thrones",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "assassins-creed",
-      "title": "Assassin's Creed",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser streaming / native"
-    },
-    {
-      "id": "assassins-creed-ii",
-      "title": "Assassin's Creed II",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser streaming / native"
-    },
-    {
-      "id": "assassins-creed-brotherhood",
-      "title": "Assassin's Creed: Brotherhood",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser streaming / native"
-    },
-    {
-      "id": "assassins-creed-revelations",
-      "title": "Assassin's Creed: Revelations",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "browser streaming / native"
-    },
-    {
-      "id": "resident-evil",
-      "title": "Resident Evil",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "resident-evil-2",
-      "title": "Resident Evil 2",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "resident-evil-3-nemesis",
-      "title": "Resident Evil 3: Nemesis",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "silent-hill",
-      "title": "Silent Hill",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "metal-gear-solid",
-      "title": "Metal Gear Solid",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "god-of-war",
-      "title": "God of War",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "devil-may-cry",
-      "title": "Devil May Cry",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "max-payne",
-      "title": "Max Payne",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "max-payne-2",
-      "title": "Max Payne 2: The Fall of Max Payne",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "max-payne-3",
-      "title": "Max Payne 3",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "mafia",
-      "title": "Mafia: The City of Lost Heaven",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "mafia-ii",
-      "title": "Mafia II",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "hitman-codename-47",
-      "title": "Hitman: Codename 47",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "hitman-2-silent-assassin",
-      "title": "Hitman 2: Silent Assassin",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "hitman-blood-money",
-      "title": "Hitman: Blood Money",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "splinter-cell",
-      "title": "Tom Clancy's Splinter Cell",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "far-cry",
-      "title": "Far Cry",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "just-cause",
-      "title": "Just Cause",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "true-crime-streets-of-la",
-      "title": "True Crime: Streets of LA",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "the-saboteur",
-      "title": "The Saboteur",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "prototype",
-      "title": "Prototype",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "bully",
-      "title": "Bully",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "terraria",
-      "title": "Terraria",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS / native"
-    },
-    {
-      "id": "the-sims",
-      "title": "The Sims",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos / EmulatorJS"
-    },
-    {
-      "id": "simcity-2000",
-      "title": "SimCity 2000",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "js-dos / EmulatorJS"
-    },
-    {
-      "id": "rollercoaster-tycoon",
-      "title": "RollerCoaster Tycoon",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenRCT2 / js-dos"
-    },
-    {
-      "id": "diablo-ii",
-      "title": "Diablo II",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "crash-bandicoot",
-      "title": "Crash Bandicoot",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "spyro-the-dragon",
-      "title": "Spyro the Dragon",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "tekken-3",
-      "title": "Tekken 3",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "street-fighter-ii",
-      "title": "Street Fighter II: The World Warrior",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "mortal-kombat",
-      "title": "Mortal Kombat",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "metal-slug",
-      "title": "Metal Slug: Super Vehicle-001",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "contra",
-      "title": "Contra",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "super-mario-bros",
-      "title": "Super Mario Bros.",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "pokemon-red-blue",
-      "title": "Pokémon Red and Blue",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "final-fantasy-vii",
-      "title": "Final Fantasy VII",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "gran-turismo",
-      "title": "Gran Turismo",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "burnout-3-takedown",
-      "title": "Burnout 3: Takedown",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "tony-hawks-pro-skater-2",
-      "title": "Tony Hawk's Pro Skater 2",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "javascript-tetris",
-      "title": "Javascript Tetris",
-      "status": "READY",
-      "runtime": "Browser-native HTML5/Canvas"
-    },
-    {
-      "id": "javascript-breakout",
-      "title": "Javascript Breakout",
-      "status": "READY",
-      "runtime": "Browser-native HTML5/Canvas"
-    },
-    {
-      "id": "javascript-pong",
-      "title": "Javascript Pong",
-      "status": "READY",
-      "runtime": "Browser-native HTML5/Canvas"
-    },
-    {
-      "id": "javascript-snakes",
-      "title": "Javascript Snakes",
-      "status": "READY",
-      "runtime": "Browser-native HTML5/Canvas"
-    },
-    {
-      "id": "javascript-gauntlet",
-      "title": "Javascript Gauntlet",
-      "status": "READY",
-      "runtime": "Browser-native HTML5/Canvas"
-    },
-    {
-      "id": "javascript-racer",
-      "title": "Javascript Racer",
-      "status": "READY",
-      "runtime": "Browser-native HTML5/Canvas"
-    },
-    {
-      "id": "skifree-js",
-      "title": "SkiFree",
-      "status": "READY",
-      "runtime": "skifree.js browser port"
-    },
-    {
-      "id": "clumsy-bird",
-      "title": "Clumsy Bird",
-      "status": "READY",
-      "runtime": "Browser-native HTML5/Canvas"
-    },
-    {
-      "id": "sapper-wasm4",
-      "title": "Sapper (WASM-4)",
-      "status": "BROWSER_PORT",
-      "runtime": "WASM-4 web runtime"
-    },
-    {
-      "id": "space-invaders",
-      "title": "Space Invaders",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "asteroids",
-      "title": "Asteroids",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "donkey-kong",
-      "title": "Donkey Kong",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "the-legend-of-zelda",
-      "title": "The Legend of Zelda",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "metroid",
-      "title": "Metroid",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "castlevania",
-      "title": "Castlevania",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "mega-man-2",
-      "title": "Mega Man 2",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "chrono-trigger",
-      "title": "Chrono Trigger",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "portal",
-      "title": "Portal",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "the-elder-scrolls-v-skyrim",
-      "title": "The Elder Scrolls V: Skyrim",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "dark-souls",
-      "title": "Dark Souls",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "bioshock",
-      "title": "BioShock",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "mass-effect-2",
-      "title": "Mass Effect 2",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "batman-arkham-asylum",
-      "title": "Batman: Arkham Asylum",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "the-witcher-3-wild-hunt",
-      "title": "The Witcher 3: Wild Hunt",
-      "status": "RESEARCH_REQUIRED",
-      "runtime": "native / browser streaming"
-    },
-    {
-      "id": "morrowind",
-      "title": "The Elder Scrolls III: Morrowind",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenMW"
-    },
-    {
-      "id": "transport-tycoon-deluxe",
-      "title": "Transport Tycoon Deluxe",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenTTD"
-    },
-    {
-      "id": "openrct2",
-      "title": "RollerCoaster Tycoon 2",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "OpenRCT2"
-    },
-    {
-      "id": "heroes-of-might-and-magic-ii",
-      "title": "Heroes of Might and Magic II",
-      "status": "READY_WITH_USER_FILES",
-      "runtime": "fheroes2"
-    },
-    {
-      "id": "driver",
-      "title": "Driver",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "crazy-taxi",
-      "title": "Crazy Taxi",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "road-rash",
-      "title": "Road Rash",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    },
-    {
-      "id": "midnight-club-3-dub-edition",
-      "title": "Midnight Club 3: DUB Edition",
-      "status": "EMULATOR_REQUIRED",
-      "runtime": "EmulatorJS"
-    }
-  ],
-  "matched_games": [
     {
       "id": "grand-theft-auto-iii",
       "title": "Grand Theft Auto III",
       "legendary_id": "grand-theft-auto-iii",
       "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "grand-theft-auto-vice-city",
+      "title": "Grand Theft Auto: Vice City",
+      "legendary_id": "grand-theft-auto-vice-city",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "grand-theft-auto-san-andreas",
+      "title": "Grand Theft Auto: San Andreas",
+      "legendary_id": "grand-theft-auto-san-andreas",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "grand-theft-auto-liberty-city-stories",
+      "title": "Grand Theft Auto: Liberty City Stories",
+      "legendary_id": "grand-theft-auto-liberty-city-stories",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "grand-theft-auto-vice-city-stories",
+      "title": "Grand Theft Auto: Vice City Stories",
+      "legendary_id": "grand-theft-auto-vice-city-stories",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "grand-theft-auto-iv",
+      "title": "Grand Theft Auto IV",
+      "legendary_id": "grand-theft-auto-iv",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "grand-theft-auto-v",
+      "title": "Grand Theft Auto V",
+      "legendary_id": "grand-theft-auto-v",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "nfs-1",
+      "title": "Road & Track Presents: The Need for Speed",
+      "legendary_id": "nfs-1",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "nfs-2",
+      "title": "Need for Speed II",
+      "legendary_id": "nfs-2",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "nfs-hot-pursuit",
+      "title": "Need for Speed III: Hot Pursuit",
+      "legendary_id": "nfs-hot-pursuit",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "nfs-porsche-unleashed",
+      "title": "Need for Speed: Porsche Unleashed",
+      "legendary_id": "nfs-porsche-unleashed",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "nfs-underground",
+      "title": "Need for Speed: Underground",
+      "legendary_id": "nfs-underground",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "nfs-underground-2",
+      "title": "Need for Speed: Underground 2",
+      "legendary_id": "nfs-underground-2",
+      "status": "EMULATOR_REQUIRED"
     },
     {
       "id": "need-for-speed-most-wanted",
@@ -1449,15 +428,309 @@
       "status": "RESEARCH_REQUIRED"
     },
     {
+      "id": "nfs-carbon",
+      "title": "Need for Speed: Carbon",
+      "legendary_id": "nfs-carbon",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "nfs-prostreet",
+      "title": "Need for Speed: ProStreet",
+      "legendary_id": "nfs-prostreet",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "nfs-undercover",
+      "title": "Need for Speed: Undercover",
+      "legendary_id": "nfs-undercover",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "nfs-hot-pursuit-2010",
+      "title": "Need for Speed: Hot Pursuit",
+      "legendary_id": "nfs-hot-pursuit-2010",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "nfs-most-wanted-2012",
+      "title": "Need for Speed: Most Wanted (2012)",
+      "legendary_id": "nfs-most-wanted-2012",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-98",
+      "title": "FIFA 98: Road to World Cup",
+      "legendary_id": "fifa-98",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-99",
+      "title": "FIFA 99",
+      "legendary_id": "fifa-99",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-2000",
+      "title": "FIFA 2000",
+      "legendary_id": "fifa-2000",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-2002",
+      "title": "FIFA Soccer 2002",
+      "legendary_id": "fifa-2002",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-2003",
+      "title": "FIFA Soccer 2003",
+      "legendary_id": "fifa-2003",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-2004",
+      "title": "FIFA Soccer 2004",
+      "legendary_id": "fifa-2004",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-2005",
+      "title": "FIFA Soccer 2005",
+      "legendary_id": "fifa-2005",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-06",
+      "title": "FIFA 06",
+      "legendary_id": "fifa-06",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-07",
+      "title": "FIFA Soccer 07",
+      "legendary_id": "fifa-07",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-08",
+      "title": "FIFA 08",
+      "legendary_id": "fifa-08",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-09",
+      "title": "FIFA 09",
+      "legendary_id": "fifa-09",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-10",
+      "title": "FIFA 10",
+      "legendary_id": "fifa-10",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-11",
+      "title": "FIFA 11",
+      "legendary_id": "fifa-11",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-12",
+      "title": "FIFA 12",
+      "legendary_id": "fifa-12",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-13",
+      "title": "FIFA Soccer 13",
+      "legendary_id": "fifa-13",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-14",
+      "title": "FIFA 14",
+      "legendary_id": "fifa-14",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-15",
+      "title": "FIFA 15",
+      "legendary_id": "fifa-15",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-16",
+      "title": "FIFA 16",
+      "legendary_id": "fifa-16",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-17",
+      "title": "FIFA 17",
+      "legendary_id": "fifa-17",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-18",
+      "title": "FIFA 18",
+      "legendary_id": "fifa-18",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-19",
+      "title": "FIFA 19",
+      "legendary_id": "fifa-19",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-20",
+      "title": "FIFA 20",
+      "legendary_id": "fifa-20",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-21",
+      "title": "FIFA 21",
+      "legendary_id": "fifa-21",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-22",
+      "title": "FIFA 22",
+      "legendary_id": "fifa-22",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "fifa-23",
+      "title": "FIFA 23",
+      "legendary_id": "fifa-23",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "ea-sports-fc-24",
+      "title": "EA SPORTS FC 24",
+      "legendary_id": "ea-sports-fc-24",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "ea-sports-fc-25",
+      "title": "EA SPORTS FC 25",
+      "legendary_id": "ea-sports-fc-25",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "ea-sports-fc-26",
+      "title": "EA SPORTS FC 26",
+      "legendary_id": "ea-sports-fc-26",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "pes-3",
+      "title": "Pro Evolution Soccer 3",
+      "legendary_id": "pes-3",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "pes-4",
+      "title": "Pro Evolution Soccer 4",
+      "legendary_id": "pes-4",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "pes-5",
+      "title": "Pro Evolution Soccer 5",
+      "legendary_id": "pes-5",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "pes-6",
+      "title": "Pro Evolution Soccer 6",
+      "legendary_id": "pes-6",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "pes-2013",
+      "title": "Pro Evolution Soccer 2013",
+      "legendary_id": "pes-2013",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "pes-2017",
+      "title": "Pro Evolution Soccer 2017",
+      "legendary_id": "pes-2017",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "winning-eleven-3",
+      "title": "Winning Eleven 3: Final Evolution",
+      "legendary_id": "winning-eleven-3",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "winning-eleven-5",
+      "title": "World Soccer: Winning Eleven 5",
+      "legendary_id": "winning-eleven-5",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "winning-eleven-6",
+      "title": "World Soccer: Winning Eleven 6",
+      "legendary_id": "winning-eleven-6",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "counter-strike-1-5",
+      "title": "Counter-Strike 1.5",
+      "legendary_id": "counter-strike-1-5",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
       "id": "counter-strike-1-6",
       "title": "Counter-Strike 1.6",
       "legendary_id": "counter-strike-1-6",
       "status": "READY_WITH_USER_FILES"
     },
     {
+      "id": "counter-strike-condition-zero",
+      "title": "Counter-Strike: Condition Zero",
+      "legendary_id": "counter-strike-condition-zero",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "counter-strike-source",
+      "title": "Counter-Strike: Source",
+      "legendary_id": "counter-strike-source",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "counter-strike-global-offensive",
+      "title": "Counter-Strike: Global Offensive",
+      "legendary_id": "counter-strike-global-offensive",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "counter-strike-2",
+      "title": "Counter-Strike 2",
+      "legendary_id": "counter-strike-2",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
       "id": "half-life",
       "title": "Half-Life",
       "legendary_id": "half-life",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "half-life-2",
+      "title": "Half-Life 2",
+      "legendary_id": "half-life-2",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "team-fortress-classic",
+      "title": "Team Fortress Classic",
+      "legendary_id": "team-fortress-classic",
       "status": "READY_WITH_USER_FILES"
     },
     {
@@ -1479,6 +752,12 @@
       "status": "READY_WITH_USER_FILES"
     },
     {
+      "id": "unreal-tournament",
+      "title": "Unreal Tournament",
+      "legendary_id": "unreal-tournament",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
       "id": "wolfenstein-3d",
       "title": "Wolfenstein 3D",
       "legendary_id": "wolfenstein-3d",
@@ -1491,9 +770,69 @@
       "status": "READY_WITH_USER_FILES"
     },
     {
+      "id": "doom-ii",
+      "title": "Doom II",
+      "legendary_id": "doom-ii",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "doom-3",
+      "title": "Doom 3",
+      "legendary_id": "doom-3",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
       "id": "return-to-castle-wolfenstein",
       "title": "Return to Castle Wolfenstein",
       "legendary_id": "return-to-castle-wolfenstein",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "medal-of-honor",
+      "title": "Medal of Honor",
+      "legendary_id": "medal-of-honor",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "call-of-duty",
+      "title": "Call of Duty",
+      "legendary_id": "call-of-duty",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "call-of-duty-2",
+      "title": "Call of Duty 2",
+      "legendary_id": "call-of-duty-2",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "call-of-duty-4-modern-warfare",
+      "title": "Call of Duty 4: Modern Warfare",
+      "legendary_id": "call-of-duty-4-modern-warfare",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "battlefield-1942",
+      "title": "Battlefield 1942",
+      "legendary_id": "battlefield-1942",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "battlefield-2",
+      "title": "Battlefield 2",
+      "legendary_id": "battlefield-2",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "command-conquer",
+      "title": "Command & Conquer",
+      "legendary_id": "command-conquer",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "command-conquer-red-alert",
+      "title": "Command & Conquer: Red Alert",
+      "legendary_id": "command-conquer-red-alert",
       "status": "READY_WITH_USER_FILES"
     },
     {
@@ -1503,10 +842,148 @@
       "status": "RESEARCH_REQUIRED"
     },
     {
+      "id": "command-conquer-yuris-revenge",
+      "title": "Command & Conquer: Yuri's Revenge",
+      "legendary_id": "command-conquer-yuris-revenge",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "command-conquer-tiberian-sun",
+      "title": "Command & Conquer: Tiberian Sun",
+      "legendary_id": "command-conquer-tiberian-sun",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "command-conquer-generals",
+      "title": "Command & Conquer: Generals",
+      "legendary_id": "command-conquer-generals",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "command-conquer-generals-zero-hour",
+      "title": "Command & Conquer: Generals – Zero Hour",
+      "legendary_id": "command-conquer-generals-zero-hour",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "command-conquer-3-tiberium-wars",
+      "title": "Command & Conquer 3: Tiberium Wars",
+      "legendary_id": "command-conquer-3-tiberium-wars",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "command-conquer-red-alert-3",
+      "title": "Command & Conquer: Red Alert 3",
+      "legendary_id": "command-conquer-red-alert-3",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "age-of-empires",
+      "title": "Age of Empires",
+      "legendary_id": "age-of-empires",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "age-of-empires-ii",
+      "title": "Age of Empires II: The Age of Kings",
+      "legendary_id": "age-of-empires-ii",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "age-of-empires-iii",
+      "title": "Age of Empires III",
+      "legendary_id": "age-of-empires-iii",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "warcraft-orcs-and-humans",
+      "title": "Warcraft: Orcs & Humans",
+      "legendary_id": "warcraft-orcs-and-humans",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
       "id": "warcraft-ii",
       "title": "Warcraft II: Tides of Darkness",
       "legendary_id": "warcraft-ii",
       "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "warcraft-iii-reign-of-chaos",
+      "title": "Warcraft III: Reign of Chaos",
+      "legendary_id": "warcraft-iii-reign-of-chaos",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "starcraft",
+      "title": "StarCraft",
+      "legendary_id": "starcraft",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "starcraft-ii",
+      "title": "StarCraft II: Wings of Liberty",
+      "legendary_id": "starcraft-ii",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "stronghold",
+      "title": "Stronghold",
+      "legendary_id": "stronghold",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "stronghold-crusader",
+      "title": "Stronghold Crusader",
+      "legendary_id": "stronghold-crusader",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "empire-earth",
+      "title": "Empire Earth",
+      "legendary_id": "empire-earth",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "rise-of-nations",
+      "title": "Rise of Nations",
+      "legendary_id": "rise-of-nations",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "civilization",
+      "title": "Sid Meier's Civilization",
+      "legendary_id": "civilization",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "civilization-ii",
+      "title": "Sid Meier's Civilization II",
+      "legendary_id": "civilization-ii",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "civilization-iv",
+      "title": "Sid Meier's Civilization IV",
+      "legendary_id": "civilization-iv",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "civilization-v",
+      "title": "Sid Meier's Civilization V",
+      "legendary_id": "civilization-v",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "age-of-mythology",
+      "title": "Age of Mythology",
+      "legendary_id": "age-of-mythology",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "heroes-of-might-and-magic-iii",
+      "title": "Heroes of Might and Magic III: The Restoration of Erathia",
+      "legendary_id": "heroes-of-might-and-magic-iii",
+      "status": "READY_WITH_USER_FILES"
     },
     {
       "id": "tomb-raider",
@@ -1515,9 +992,231 @@
       "status": "READY_WITH_USER_FILES"
     },
     {
+      "id": "tomb-raider-ii",
+      "title": "Tomb Raider II",
+      "legendary_id": "tomb-raider-ii",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "tomb-raider-iii",
+      "title": "Tomb Raider III: Adventures of Lara Croft",
+      "legendary_id": "tomb-raider-iii",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "tomb-raider-the-last-revelation",
+      "title": "Tomb Raider: The Last Revelation",
+      "legendary_id": "tomb-raider-the-last-revelation",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "tomb-raider-chronicles",
+      "title": "Tomb Raider: Chronicles",
+      "legendary_id": "tomb-raider-chronicles",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "tomb-raider-the-angel-of-darkness",
+      "title": "Tomb Raider: The Angel of Darkness",
+      "legendary_id": "tomb-raider-the-angel-of-darkness",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "tomb-raider-legend",
+      "title": "Tomb Raider: Legend",
+      "legendary_id": "tomb-raider-legend",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "tomb-raider-anniversary",
+      "title": "Tomb Raider: Anniversary",
+      "legendary_id": "tomb-raider-anniversary",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "tomb-raider-underworld",
+      "title": "Tomb Raider: Underworld",
+      "legendary_id": "tomb-raider-underworld",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
       "id": "prince-of-persia",
       "title": "Prince of Persia",
       "legendary_id": "prince-of-persia",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "prince-of-persia-the-sands-of-time",
+      "title": "Prince of Persia: The Sands of Time",
+      "legendary_id": "prince-of-persia-the-sands-of-time",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "prince-of-persia-warrior-within",
+      "title": "Prince of Persia: Warrior Within",
+      "legendary_id": "prince-of-persia-warrior-within",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "prince-of-persia-the-two-thrones",
+      "title": "Prince of Persia: The Two Thrones",
+      "legendary_id": "prince-of-persia-the-two-thrones",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "assassins-creed",
+      "title": "Assassin's Creed",
+      "legendary_id": "assassins-creed",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "assassins-creed-ii",
+      "title": "Assassin's Creed II",
+      "legendary_id": "assassins-creed-ii",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "assassins-creed-brotherhood",
+      "title": "Assassin's Creed: Brotherhood",
+      "legendary_id": "assassins-creed-brotherhood",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "assassins-creed-revelations",
+      "title": "Assassin's Creed: Revelations",
+      "legendary_id": "assassins-creed-revelations",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "resident-evil",
+      "title": "Resident Evil",
+      "legendary_id": "resident-evil",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "resident-evil-2",
+      "title": "Resident Evil 2",
+      "legendary_id": "resident-evil-2",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "resident-evil-3-nemesis",
+      "title": "Resident Evil 3: Nemesis",
+      "legendary_id": "resident-evil-3-nemesis",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "silent-hill",
+      "title": "Silent Hill",
+      "legendary_id": "silent-hill",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "metal-gear-solid",
+      "title": "Metal Gear Solid",
+      "legendary_id": "metal-gear-solid",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "god-of-war",
+      "title": "God of War",
+      "legendary_id": "god-of-war",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "devil-may-cry",
+      "title": "Devil May Cry",
+      "legendary_id": "devil-may-cry",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "max-payne",
+      "title": "Max Payne",
+      "legendary_id": "max-payne",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "max-payne-2",
+      "title": "Max Payne 2: The Fall of Max Payne",
+      "legendary_id": "max-payne-2",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "max-payne-3",
+      "title": "Max Payne 3",
+      "legendary_id": "max-payne-3",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "mafia",
+      "title": "Mafia: The City of Lost Heaven",
+      "legendary_id": "mafia",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "mafia-ii",
+      "title": "Mafia II",
+      "legendary_id": "mafia-ii",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "hitman-codename-47",
+      "title": "Hitman: Codename 47",
+      "legendary_id": "hitman-codename-47",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "hitman-2-silent-assassin",
+      "title": "Hitman 2: Silent Assassin",
+      "legendary_id": "hitman-2-silent-assassin",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "hitman-blood-money",
+      "title": "Hitman: Blood Money",
+      "legendary_id": "hitman-blood-money",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "splinter-cell",
+      "title": "Tom Clancy's Splinter Cell",
+      "legendary_id": "splinter-cell",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "far-cry",
+      "title": "Far Cry",
+      "legendary_id": "far-cry",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "just-cause",
+      "title": "Just Cause",
+      "legendary_id": "just-cause",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "true-crime-streets-of-la",
+      "title": "True Crime: Streets of LA",
+      "legendary_id": "true-crime-streets-of-la",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "the-saboteur",
+      "title": "The Saboteur",
+      "legendary_id": "the-saboteur",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "prototype",
+      "title": "Prototype",
+      "legendary_id": "prototype",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "bully",
+      "title": "Bully",
+      "legendary_id": "bully",
       "status": "EMULATOR_REQUIRED"
     },
     {
@@ -1527,9 +1226,117 @@
       "status": "RESEARCH_REQUIRED"
     },
     {
+      "id": "terraria",
+      "title": "Terraria",
+      "legendary_id": "terraria",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "the-sims",
+      "title": "The Sims",
+      "legendary_id": "the-sims",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "simcity-2000",
+      "title": "SimCity 2000",
+      "legendary_id": "simcity-2000",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "rollercoaster-tycoon",
+      "title": "RollerCoaster Tycoon",
+      "legendary_id": "rollercoaster-tycoon",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "diablo-ii",
+      "title": "Diablo II",
+      "legendary_id": "diablo-ii",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "crash-bandicoot",
+      "title": "Crash Bandicoot",
+      "legendary_id": "crash-bandicoot",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "spyro-the-dragon",
+      "title": "Spyro the Dragon",
+      "legendary_id": "spyro-the-dragon",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "tekken-3",
+      "title": "Tekken 3",
+      "legendary_id": "tekken-3",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "street-fighter-ii",
+      "title": "Street Fighter II: The World Warrior",
+      "legendary_id": "street-fighter-ii",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "mortal-kombat",
+      "title": "Mortal Kombat",
+      "legendary_id": "mortal-kombat",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "metal-slug",
+      "title": "Metal Slug: Super Vehicle-001",
+      "legendary_id": "metal-slug",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "contra",
+      "title": "Contra",
+      "legendary_id": "contra",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "super-mario-bros",
+      "title": "Super Mario Bros.",
+      "legendary_id": "super-mario-bros",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
       "id": "sonic-the-hedgehog-sms",
       "title": "Sonic the Hedgehog",
       "legendary_id": "sonic-the-hedgehog",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "pokemon-red-blue",
+      "title": "Pokémon Red and Blue",
+      "legendary_id": "pokemon-red-blue",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "final-fantasy-vii",
+      "title": "Final Fantasy VII",
+      "legendary_id": "final-fantasy-vii",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "gran-turismo",
+      "title": "Gran Turismo",
+      "legendary_id": "gran-turismo",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "burnout-3-takedown",
+      "title": "Burnout 3: Takedown",
+      "legendary_id": "burnout-3-takedown",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "tony-hawks-pro-skater-2",
+      "title": "Tony Hawk's Pro Skater 2",
+      "legendary_id": "tony-hawks-pro-skater-2",
       "status": "EMULATOR_REQUIRED"
     },
     {
@@ -1542,6 +1349,42 @@
       "id": "a-dark-room",
       "title": "A Dark Room",
       "legendary_id": "a-dark-room",
+      "status": "READY"
+    },
+    {
+      "id": "javascript-tetris",
+      "title": "Javascript Tetris",
+      "legendary_id": "javascript-tetris",
+      "status": "READY"
+    },
+    {
+      "id": "javascript-breakout",
+      "title": "Javascript Breakout",
+      "legendary_id": "javascript-breakout",
+      "status": "READY"
+    },
+    {
+      "id": "javascript-pong",
+      "title": "Javascript Pong",
+      "legendary_id": "javascript-pong",
+      "status": "READY"
+    },
+    {
+      "id": "javascript-snakes",
+      "title": "Javascript Snakes",
+      "legendary_id": "javascript-snakes",
+      "status": "READY"
+    },
+    {
+      "id": "javascript-gauntlet",
+      "title": "Javascript Gauntlet",
+      "legendary_id": "javascript-gauntlet",
+      "status": "READY"
+    },
+    {
+      "id": "javascript-racer",
+      "title": "Javascript Racer",
+      "legendary_id": "javascript-racer",
       "status": "READY"
     },
     {
@@ -1563,6 +1406,12 @@
       "status": "BROWSER_PORT"
     },
     {
+      "id": "skifree-js",
+      "title": "SkiFree",
+      "legendary_id": "skifree-js",
+      "status": "READY"
+    },
+    {
       "id": "chrome-dino",
       "title": "Chrome Dino (T-Rex Runner)",
       "legendary_id": "chrome-dino",
@@ -1581,10 +1430,70 @@
       "status": "READY"
     },
     {
+      "id": "clumsy-bird",
+      "title": "Clumsy Bird",
+      "legendary_id": "clumsy-bird",
+      "status": "READY"
+    },
+    {
       "id": "floppy-bird",
       "title": "Floppy Bird",
       "legendary_id": "floppy-bird",
       "status": "READY"
+    },
+    {
+      "id": "sapper-wasm4",
+      "title": "Sapper (WASM-4)",
+      "legendary_id": "sapper-wasm4",
+      "status": "BROWSER_PORT"
+    },
+    {
+      "id": "space-invaders",
+      "title": "Space Invaders",
+      "legendary_id": "space-invaders",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "asteroids",
+      "title": "Asteroids",
+      "legendary_id": "asteroids",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "donkey-kong",
+      "title": "Donkey Kong",
+      "legendary_id": "donkey-kong",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "the-legend-of-zelda",
+      "title": "The Legend of Zelda",
+      "legendary_id": "the-legend-of-zelda",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "metroid",
+      "title": "Metroid",
+      "legendary_id": "metroid",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "castlevania",
+      "title": "Castlevania",
+      "legendary_id": "castlevania",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "mega-man-2",
+      "title": "Mega Man 2",
+      "legendary_id": "mega-man-2",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "chrono-trigger",
+      "title": "Chrono Trigger",
+      "legendary_id": "chrono-trigger",
+      "status": "EMULATOR_REQUIRED"
     },
     {
       "id": "halo-combat-evolved",
@@ -1593,10 +1502,100 @@
       "status": "RESEARCH_REQUIRED"
     },
     {
+      "id": "portal",
+      "title": "Portal",
+      "legendary_id": "portal",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "the-elder-scrolls-v-skyrim",
+      "title": "The Elder Scrolls V: Skyrim",
+      "legendary_id": "the-elder-scrolls-v-skyrim",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "dark-souls",
+      "title": "Dark Souls",
+      "legendary_id": "dark-souls",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "bioshock",
+      "title": "BioShock",
+      "legendary_id": "bioshock",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "mass-effect-2",
+      "title": "Mass Effect 2",
+      "legendary_id": "mass-effect-2",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "batman-arkham-asylum",
+      "title": "Batman: Arkham Asylum",
+      "legendary_id": "batman-arkham-asylum",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "the-witcher-3-wild-hunt",
+      "title": "The Witcher 3: Wild Hunt",
+      "legendary_id": "the-witcher-3-wild-hunt",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "morrowind",
+      "title": "The Elder Scrolls III: Morrowind",
+      "legendary_id": "morrowind",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "transport-tycoon-deluxe",
+      "title": "Transport Tycoon Deluxe",
+      "legendary_id": "transport-tycoon-deluxe",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "openrct2",
+      "title": "RollerCoaster Tycoon 2",
+      "legendary_id": "openrct2",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
       "id": "diablo",
       "title": "Diablo",
       "legendary_id": "diablo",
       "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "heroes-of-might-and-magic-ii",
+      "title": "Heroes of Might and Magic II",
+      "legendary_id": "heroes-of-might-and-magic-ii",
+      "status": "READY_WITH_USER_FILES"
+    },
+    {
+      "id": "driver",
+      "title": "Driver",
+      "legendary_id": "driver",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "crazy-taxi",
+      "title": "Crazy Taxi",
+      "legendary_id": "crazy-taxi",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "road-rash",
+      "title": "Road Rash",
+      "legendary_id": "road-rash",
+      "status": "EMULATOR_REQUIRED"
+    },
+    {
+      "id": "midnight-club-3-dub-edition",
+      "title": "Midnight Club 3: DUB Edition",
+      "legendary_id": "midnight-club-3-dub-edition",
+      "status": "EMULATOR_REQUIRED"
     }
   ],
   "playable_now": [
