@@ -7,7 +7,10 @@
   "license": "MIT",
   "scripts": {
     "discover": "node scripts/discover-sources.mjs",
-    "validate": "node scripts/validate-games.mjs && node scripts/deduplicate.mjs",
+    "validate": "node scripts/apply-legendary-expansion.mjs && node scripts/validate-games.mjs && node scripts/deduplicate.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "legendary:merge": "node scripts/apply-legendary-expansion.mjs",
+    "legendary:report": "node scripts/build-legendary-reports.mjs",
     "validate:links": "node scripts/validate-links.mjs",
     "build:catalog": "node scripts/build-catalog.mjs",
     "test": "playwright test",

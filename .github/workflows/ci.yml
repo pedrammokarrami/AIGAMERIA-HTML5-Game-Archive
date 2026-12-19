@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - 'mission/**'
+      - 'feat/**'
   pull_request:
     branches:
       - main
@@ -33,6 +34,9 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
 
+      - name: Ensure legal BYO test fixtures
+        run: npm run fixtures
+
       - name: Validate catalog schema and deduplication
         run: npm run validate
 
@@ -53,6 +57,10 @@ jobs:
         if: always()
         run: npm run build:catalog
 
+      - name: Build legendary games report
+        if: always()
+        run: npm run legendary:report
+
       - name: Add report to GitHub job summary
         if: always()
         run: |
@@ -72,6 +80,11 @@ jobs:
             validation/catalog-validation.json
             validation/duplicate-report.json
             validation/broken-links.json
+            validation/legendary-expansion.json
+            catalog/legendary-expansion.json
+            byo-fixtures
+            api/v1
+            LEGENDARY-GAMES-REPORT.md
             test-results
             playwright-report
           if-no-files-found: ignore
@@ -100,5 +113,18 @@ jobs:
             echo "No diagnostic report changes to commit."
           else
             git commit -m "chore: record failed verification report [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Commit generated legendary results on a feature branch
+        if: success() && github.event_name == 'push' && startsWith(github.ref_name, 'feat/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No legendary archive changes to commit."
+          else
+            git commit -m "chore: record legendary games archive results [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

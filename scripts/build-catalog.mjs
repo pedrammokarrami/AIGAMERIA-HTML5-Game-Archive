@@ -1,7 +1,15 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { readJson, writeJson, ROOT } from './lib.mjs';
-import { computeMetrics, VERIFICATION_STATUSES, LEGAL_STATUSES } from './catalog-metrics.mjs';
+import { computeMetrics, VERIFICATION_STATUSES, LEGAL_STATUSES, playabilityClassForGame, playabilityClassForStatus, executionStatusFromPorts } from './catalog-metrics.mjs';
+
+async function optionalJson(relativePath) {
+  try {
+    return await readJson(relativePath);
+  } catch {
+    return null;
+  }
+}
 
 const [gamesData, platformsData, genresData, sourcesData] = await Promise.all([
   readJson('catalog/games.json'),
@@ -74,7 +82,8 @@ await writeJson(`${apiRoot}/index.json`, {
     genres: 'api/v1/genres.json',
     sources: 'api/v1/sources.json',
     search_index: 'api/v1/search-index.json',
-    stats: 'api/v1/stats.json'
+    stats: 'api/v1/stats.json',
+    legendary_games: 'api/v1/legendary-games.json'
   },
   filters: {
     name: 'title, aliases',
@@ -162,11 +171,96 @@ for (const platform of platformStats) {
   });
 }
 
+const legendarySummary = await optionalJson('validation/legendary-expansion.json');
+const legendaryGames = games.filter((game) => game.legendary_collection === true);
+const legendaryStatusCounts = {};
+const legendaryFranchiseCounts = {};
+const legendaryPlatformCounts = {};
+for (const game of legendaryGames) {
+  const status = game.legendary_status || 'RESEARCH_REQUIRED';
+  legendaryStatusCounts[status] = (legendaryStatusCounts[status] || 0) + 1;
+  const franchise = game.legendary_franchise || 'Other';
+  legendaryFranchiseCounts[franchise] = (legendaryFranchiseCounts[franchise] || 0) + 1;
+  for (const platform of new Set([game.original_platform, ...game.platform_releases.map((release) => release.platform)])) {
+    legendaryPlatformCounts[platform] = (legendaryPlatformCounts[platform] || 0) + 1;
+  }
+}
+const legendaryEntries = legendaryGames.map((game) => ({
+  id: game.id,
+  title: game.title,
+  aliases: game.aliases,
+  franchise: game.legendary_franchise ?? null,
+  developer: game.developer,
+  publisher: game.publisher,
+  original_release_year: game.original_release_year,
+  platforms: [...new Set([game.original_platform, ...game.platform_releases.map((release) => release.platform)])],
+  original_platform: game.original_platform,
+  genres: game.genre,
+  legendary_status: game.legendary_status ?? 'RESEARCH_REQUIRED',
+  runtime_strategy: game.legendary_runtime ?? null,
+  engine: game.legendary_engine ?? null,
+  runtime_url: game.legendary_runtime_url ?? null,
+  implementation_verification: game.legendary_implementation_verification ?? 'NOT_VERIFIED',
+  legal_status: game.legal_status,
+  license: game.web_ports?.[0]?.license ?? game.license_information?.web_ports?.[0] ?? null,
+  asset_requirements: game.required_user_assets ?? [],
+  verification_status: game.execution_status ?? executionStatusFromPorts(game.web_ports),
+  playability_class: game.playability_class ?? playabilityClassForGame(game),
+  byog_supported: game.byog_supported === true,
+  byog_file_formats: game.byog_file_formats ?? [],
+  controller_support: game.controller_support ?? game.web_ports?.[0]?.controller_support ?? [],
+  keyboard_support: game.web_ports?.[0]?.keyboard_support ?? null,
+  touch_support: game.web_ports?.[0]?.touch_support ?? null,
+  gamepad_support: game.web_ports?.[0]?.gamepad_support ?? null,
+  save_support: game.save_support ?? null,
+  web_ports: game.web_ports.map((port, index) => ({
+    port_index: index,
+    name: port.name,
+    launch_url: port.launch_url ?? null,
+    runtime_url: port.runtime_url ?? game.legendary_runtime_url ?? null,
+    verification_status: port.verification_status,
+    playability_class: port.playability_class ?? playabilityClassForStatus(port.verification_status),
+    test_report: port.test_report ?? null,
+    last_verified: port.last_verified ?? null,
+    license: port.license ?? null,
+    legal_status: port.legal_status,
+    asset_requirements: port.asset_requirements ?? [],
+  })),
+}));
+const legendaryPlayableNow = legendaryEntries
+  .filter((game) => game.web_ports.some((port) => port.verification_status === 'PLAYABLE' || port.verification_status === 'PARTIALLY_PLAYABLE'))
+  .sort((a, b) => a.title.localeCompare(b.title));
+
+await writeJson(`${apiRoot}/legendary-games.json`, {
+  schema_version: '1.0.0',
+  source_file: 'catalog/games.json',
+  curated_manifest: 'catalog/legendary-expansion.json',
+  description: 'Curated legendary games across platforms, with honest mission statuses, runtime strategy, legal/asset requirements and BYOG support.',
+  status_definitions: legendarySummary?.status_definitions ?? {},
+  counts: {
+    games: legendaryEntries.length,
+    by_legendary_status: legendaryStatusCounts,
+    by_franchise: legendaryFranchiseCounts,
+    by_platform: legendaryPlatformCounts,
+    byog_supported: legendaryEntries.filter((game) => game.byog_supported).length,
+    implementation_engine_browser_verified: legendaryEntries.filter((game) => ['ENGINE_BROWSER_BUILD_VERIFIED', 'PLAYWRIGHT_PLAYABLE'].includes(game.implementation_verification)).length,
+    implementation_playwright_verified: legendaryEntries.filter((game) => game.implementation_verification === 'PLAYWRIGHT_PLAYABLE').length,
+    playable_now: legendaryPlayableNow.length,
+  },
+  playable_now: legendaryPlayableNow,
+  byog_games: legendaryEntries.filter((game) => game.byog_supported).map((game) => ({ id: game.id, title: game.title, formats: game.byog_file_formats, runtime: game.runtime_strategy, runtime_url: game.runtime_url })),
+  curated_report: legendarySummary ? 'validation/legendary-expansion.json' : null,
+  note: 'No ROMs, ISOs, BIOS files or commercial game assets are stored in this repository. A PLAYABLE claim requires a real Playwright pass; other statuses are research or user-file routes and are never presented as asset-free playable games.',
+  games: legendaryEntries,
+});
+
 console.log(JSON.stringify({
   games: metrics.games.total,
   web_ports: metrics.web_ports.total,
   playable_web_ports: metrics.web_ports.playable,
   partially_playable_web_ports: metrics.web_ports.partially_playable,
   platform_files: platformStats.length,
+  legendary_games: legendaryEntries.length,
+  legendary_playable_now: legendaryPlayableNow.length,
   api_root: apiRoot
 }, null, 2));

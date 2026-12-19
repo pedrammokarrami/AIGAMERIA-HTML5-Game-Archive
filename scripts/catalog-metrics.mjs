@@ -10,6 +10,55 @@ export const VERIFICATION_STATUSES = [
 
 export const LEGAL_STATUSES = ['OPEN_LICENSE', 'PARTIAL_OPEN_LICENSE', 'UNVERIFIED'];
 
+// Additive helpers used by the legendary games collection. The legacy
+// verification_status values remain the only ones stored in web_ports; a
+// playability class is derived for reporting and is never used to promote a port.
+export const PLAYABILITY_CLASSES = [
+  'PLAYABLE',
+  'PLAYABLE_WITH_USER_FILES',
+  'PARTIALLY_PLAYABLE',
+  'NEEDS_COMPATIBILITY_TEST',
+  'RESEARCH_ONLY',
+  'BROKEN',
+  'UNAVAILABLE'
+];
+
+export const LEGACY_STATUS_TO_PLAYABILITY_CLASS = {
+  PLAYABLE: 'PLAYABLE',
+  PLAYABLE_WITH_USER_FILES: 'PLAYABLE_WITH_USER_FILES',
+  PARTIALLY_PLAYABLE: 'PARTIALLY_PLAYABLE',
+  NEEDS_COMPATIBILITY_TEST: 'NEEDS_COMPATIBILITY_TEST',
+  NEEDS_USER_ASSETS: 'NEEDS_COMPATIBILITY_TEST',
+  NEEDS_ASSETS: 'NEEDS_COMPATIBILITY_TEST',
+  EXTERNAL_ONLY: 'NEEDS_COMPATIBILITY_TEST',
+  UNVERIFIED: 'NEEDS_COMPATIBILITY_TEST',
+  RESEARCH_ONLY: 'RESEARCH_ONLY',
+  BROKEN: 'BROKEN',
+  UNAVAILABLE: 'UNAVAILABLE'
+};
+
+export function playabilityClassForStatus(status) {
+  return LEGACY_STATUS_TO_PLAYABILITY_CLASS[status] ?? 'NEEDS_COMPATIBILITY_TEST';
+}
+
+export function playabilityClassForGame(game) {
+  const classes = (game.web_ports || []).map((port) => port.playability_class ?? playabilityClassForStatus(port.verification_status));
+  return PLAYABILITY_CLASSES.find((status) => classes.includes(status)) ?? playabilityClassForStatus(game.execution_status ?? 'RESEARCH_ONLY');
+}
+
+export function executionStatusFromPorts(ports) {
+  const statuses = (ports || []).map((port) => port.verification_status);
+  if (statuses.includes('PLAYABLE')) return 'PLAYABLE';
+  if (statuses.includes('PLAYABLE_WITH_USER_FILES')) return 'PLAYABLE_WITH_USER_FILES';
+  if (statuses.includes('PARTIALLY_PLAYABLE')) return 'PARTIALLY_PLAYABLE';
+  if (statuses.some((status) => ['NEEDS_USER_ASSETS', 'NEEDS_ASSETS'].includes(status))) return 'NEEDS_USER_ASSETS';
+  if (statuses.includes('EXTERNAL_ONLY')) return 'EXTERNAL_ONLY';
+  if (statuses.includes('BROKEN')) return 'BROKEN';
+  if (statuses.includes('UNAVAILABLE')) return 'UNAVAILABLE';
+  if (statuses.includes('RESEARCH_ONLY')) return 'RESEARCH_ONLY';
+  return 'NEEDS_COMPATIBILITY_TEST';
+}
+
 export const launchMethods = ['external', 'iframe', 'internal'];
 export const browserTracks = ['browser_candidate', 'research_only', 'unsupported_research'];
 
