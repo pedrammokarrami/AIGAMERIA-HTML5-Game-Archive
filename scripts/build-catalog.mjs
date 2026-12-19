@@ -709,7 +709,7 @@ await writeJson(`${apiRoot}/legendary-games.json`, {
   source_file: 'catalog/games.json',
   curated_manifest: 'catalog/legendary-expansion.json',
   description: 'Curated legendary games across platforms, with honest mission statuses, runtime strategy, legal/asset requirements and BYOG support.',
-  status_definitions: legendary?.status_definitions ?? {},
+  status_definitions: legendarySummary?.status_definitions ?? {},
   counts: {
     games: legendaryEntries.length,
     by_legendary_status: legendaryStatusCounts,
