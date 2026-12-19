@@ -49,9 +49,17 @@ jobs:
         if: always()
         run: npm run apply:verification
 
+      - name: Summarize AAA discovery verification
+        if: always()
+        run: npm run aaa:verify
+
       - name: Rebuild static catalog API after verification
         if: always()
         run: npm run build:catalog
+
+      - name: Build AAA discovery report
+        if: always()
+        run: npm run aaa:report
 
       - name: Add report to GitHub job summary
         if: always()
@@ -60,6 +68,12 @@ jobs:
             cat validation/reports/latest-summary.md >> "$GITHUB_STEP_SUMMARY"
           else
             echo "No validation summary file was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f validation/reports/AAA-GRAPHICS-DISCOVERY-REPORT.md ]; then
+            cat validation/reports/AAA-GRAPHICS-DISCOVERY-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No AAA discovery report was produced." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Upload real validation artifacts
@@ -72,6 +86,10 @@ jobs:
             validation/catalog-validation.json
             validation/duplicate-report.json
             validation/broken-links.json
+            validation/aaa-discovery.json
+            validation/aaa-verification.json
+            catalog/aaa-discovery.json
+            api/v1
             test-results
             playwright-report
           if-no-files-found: ignore
@@ -95,7 +113,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json
+          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json validation/aaa-discovery.json validation/aaa-verification.json
           if git diff --cached --quiet; then
             echo "No diagnostic report changes to commit."
           else

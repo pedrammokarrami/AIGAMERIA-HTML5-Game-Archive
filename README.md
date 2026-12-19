@@ -98,6 +98,7 @@ The primary data file is [`catalog/games.json`](catalog/games.json). It is alrea
 | `api/v1/sources.json` | Research sources and their license status |
 | `api/v1/search-index.json` | Lightweight search/filter index |
 | `api/v1/stats.json` | Complete computed metrics and status by platform, genre, year and legal status |
+| `api/v1/aaa-games.json` | Separate AAA and high-graphics game discovery layer with its own evidence-based statuses, graphics tiers, runtime strategies, controls and legal requirements |
 
 Raw URLs on `main` look like:
 
@@ -124,6 +125,20 @@ The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on e
 The probes check the items the mission requires: HTTP availability, fatal JavaScript errors, a visible canvas or DOM game surface, a non-blank surface, loading-overlay clearance, user input dispatch where automatable, and a visible effect. A page merely opening is not enough; see `tests/games.spec.mjs`.
 
 Current results: [GitHub Actions](https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions) · committed summary in `validation/reports/latest-summary.md`.
+
+## AAA and high-graphics discovery
+
+`catalog/aaa-discovery.json` is a curated research layer for famous AAA, high-graphics and nostalgic PC/console games. It records a browser-port, engine-port, BYOG (bring your own game files), cloud, research or blocked route for each title, with source links and legal notes. It is not part of the main game count until `scripts/apply-aaa-discovery.mjs` merges it into `catalog/games.json`.
+
+The discovery statuses are `PLAYABLE_VERIFIED`, `BROWSER_PORT`, `ENGINE_AVAILABLE`, `BYOG_REQUIRED`, `CLOUD_ONLY`, `RESEARCH_REQUIRED` and `BLOCKED`. A title is `PLAYABLE_VERIFIED` only when `validation/reports/aaa-evidence/<id>.json` records a passing real Chromium Playwright test (page load, age/start controls, visible non-blank canvas, real mouse/keyboard input, visible canvas change and no fatal page errors). A README, screenshot, demo link or project page never promotes a status.
+
+- `npm run aaa:merge` validates the discovery manifest and merges its entries and browser routes into `catalog/games.json`.
+- `tests/aaa-playwright.spec.mjs` runs the real Playwright checks for entries that have a `verify` target.
+- `npm run aaa:verify` reads the real evidence and writes `validation/aaa-verification.json`; it promotes only entries with passing evidence.
+- `npm run aaa:report` writes `validation/reports/AAA-GRAPHICS-DISCOVERY-REPORT.md`.
+- `api/v1/aaa-games.json` is the machine-readable discovery API; `api/v1/stats.json` also exposes the counted effective statuses.
+
+The discovery layer follows the same legal boundary as the rest of the archive: no ROMs, ISOs, BIOS files, game assets or copyrighted screenshots are stored. `media_url` links to the official project or official game page; BYOG entries list the files the user must supply, and those files must be processed locally in any future AIGAMERIA import.
 
 ## Classification
 

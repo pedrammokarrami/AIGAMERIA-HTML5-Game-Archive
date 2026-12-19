@@ -4,6 +4,46 @@ const sharedLauncherExceptions = new Map([
   [
     'https://x8bitrain.github.io/webxash',
     'WebXash is a shared GoldSrc browser launcher that can start both Half-Life and Counter-Strike 1.6; it is not two duplicate games.'
+  ],
+  [
+    'https://github.com/tabstationtoo/tabstationtoo',
+    'TabStationToo is one shared PCSX2 WebAssembly frontend/distribution project used by several separately cataloged PS2 games; each game needs its own BIOS and disc image.'
+  ],
+  [
+    'https://github.com/emulatorjs/emulatorjs',
+    'EmulatorJS is a shared console emulator project; multiple games legitimately point at the same emulator source repository.'
+  ],
+  [
+    'https://github.com/js-dos/js-dos',
+    'js-dos is a shared DOSBox-WASM runtime project used by multiple DOS games; each title remains a separate game record.'
+  ],
+  [
+    'https://github.com/openra/openra',
+    'OpenRA is a shared open-source engine project used in several Command & Conquer research routes; the games remain separate titles.'
+  ],
+  [
+    'https://github.com/xproger/openlara',
+    'OpenLara is one shared engine used by several Tomb Raider titles; each title needs its own data files and remains a separate game.'
+  ],
+  [
+    'https://chronodivide.com/',
+    'Chrono Divide is one shared browser client for Command & Conquer: Red Alert 2 and Yuri\'s Revenge; both games import their own original data files.'
+  ],
+  [
+    'https://www.playstation.com/en-us/ps-plus',
+    'PlayStation Plus Premium is a shared cloud catalogue page for multiple cloud-only games; it is not a shared local browser build.'
+  ],
+  [
+    'https://www.xbox.com/en-us/play',
+    'Xbox Cloud Gaming is a shared cloud streaming portal for multiple cloud-only games; it is not a shared local browser build.'
+  ],
+  [
+    'https://www.ageofempires.com/',
+    'The Age of Empires official site is shared by Age of Empires and Age of Mythology research entries; they are separate games and neither is a verified browser port.'
+  ],
+  [
+    'https://en.wikipedia.org/wiki/command_%26_conquer:_generals',
+    'The same Wikipedia article is cited for Command & Conquer: Generals and its Zero Hour expansion; they are separate game records with no verified browser port.'
   ]
 ]);
 
