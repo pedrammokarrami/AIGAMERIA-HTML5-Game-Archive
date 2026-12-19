@@ -47,7 +47,9 @@ function summarizePlaywrightResults(playwrightResults) {
   if (!playwrightResults || !Array.isArray(playwrightResults.suites)) return null;
   const specs = collectSpecs(playwrightResults.suites, []);
   const runtimeSpecs = specs.filter((spec) => typeof spec.title === 'string' && spec.title.includes('::real-playability'));
-  const shellSpecs = specs.filter((spec) => typeof spec.title === 'string' && spec.title.includes('::runtime-shell'));
+  const shellSpecs = specs.filter(
+    (spec) => typeof spec.title === 'string' && (spec.title.includes('runtime-shell::') || spec.title.includes('::runtime-shell'))
+  );
   function summarize(list) {
     let passed = 0;
     let failed = 0;
