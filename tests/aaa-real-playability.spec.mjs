@@ -780,13 +780,10 @@ async function runMaxPayne({ page, device, entry, verify, testInfo, shell }) {
     try {
       const canvasLocator = page.locator(verify.canvas || '#screen').first();
       if (await isVisibleNow(canvasLocator)) {
-        const failureBuffer = await canvasLocator.screenshot({ timeout: 10_000 }).catch(() => null);
-        if (failureBuffer) {
-          await testInfo.attach(`${device}-failure-canvas`, { body: failureBuffer, contentType: 'image/png' }).catch(() => {});
-        }
+        await canvasLocator.screenshot({ timeout: 10_000 }).catch(() => {});
       }
     } catch (error) {
-      // Failure evidence is best-effort; the JSON record below is durable.
+      // Failure screenshots stay in Playwright artifacts; the JSON evidence below is durable.
     }
     try {
       await page.screenshot({ path: testInfo.outputPath(`${device}-failure-page.png`), fullPage: true, timeout: 15_000 });
@@ -804,12 +801,6 @@ async function runMaxPayne({ page, device, entry, verify, testInfo, shell }) {
     result.failed_requests = diag.failedRequests.slice(0, 20);
     result.failed_request_count = diag.failedRequests.length;
     result.canvas_visible_after = result.canvas_visible_after ?? false;
-    if (beforeBuffer) {
-      await testInfo.attach(`${device}-canvas-before`, { body: beforeBuffer, contentType: 'image/png' }).catch(() => {});
-    }
-    if (afterBuffer) {
-      await testInfo.attach(`${device}-canvas-after`, { body: afterBuffer, contentType: 'image/png' }).catch(() => {});
-    }
     result.duration_ms = Date.now() - startedAt;
   }
   return result;
@@ -1084,13 +1075,10 @@ async function runUnrealCollection({ page, device, entry, verify, testInfo, shel
     try {
       const canvasLocator = page.locator(verify.canvas || '#canvas').first();
       if (await isVisibleNow(canvasLocator)) {
-        const failureBuffer = await canvasLocator.screenshot({ timeout: 10_000 }).catch(() => null);
-        if (failureBuffer) {
-          await testInfo.attach(`${device}-failure-canvas`, { body: failureBuffer, contentType: 'image/png' }).catch(() => {});
-        }
+        await canvasLocator.screenshot({ timeout: 10_000 }).catch(() => {});
       }
     } catch (error) {
-      // Failure evidence is best-effort.
+      // Failure screenshots stay in Playwright artifacts; the JSON evidence below is durable.
     }
     try {
       await page.screenshot({ path: testInfo.outputPath(`${device}-failure-page.png`), fullPage: true, timeout: 15_000 });
@@ -1108,12 +1096,6 @@ async function runUnrealCollection({ page, device, entry, verify, testInfo, shel
     result.failed_requests = diag.failedRequests.slice(0, 20);
     result.failed_request_count = diag.failedRequests.length;
     result.canvas_visible_after = result.canvas_visible_after ?? false;
-    if (beforeBuffer) {
-      await testInfo.attach(`${device}-canvas-before`, { body: beforeBuffer, contentType: 'image/png' }).catch(() => {});
-    }
-    if (afterBuffer) {
-      await testInfo.attach(`${device}-canvas-after`, { body: afterBuffer, contentType: 'image/png' }).catch(() => {});
-    }
     result.duration_ms = Date.now() - startedAt;
   }
   return result;
@@ -1286,13 +1268,10 @@ async function runPrinceJS({ page, device, entry, verify, testInfo, shell }) {
     try {
       const canvasLocator = page.locator(verify.canvas || 'canvas').first();
       if (await isVisibleNow(canvasLocator)) {
-        const failureBuffer = await canvasLocator.screenshot({ timeout: 10_000 }).catch(() => null);
-        if (failureBuffer) {
-          await testInfo.attach(`${device}-failure-canvas`, { body: failureBuffer, contentType: 'image/png' }).catch(() => {});
-        }
+        await canvasLocator.screenshot({ timeout: 10_000 }).catch(() => {});
       }
     } catch (error) {
-      // Failure evidence is best-effort.
+      // Failure screenshots stay in Playwright artifacts; the JSON evidence below is durable.
     }
     try {
       await page.screenshot({ path: testInfo.outputPath(`${device}-failure-page.png`), fullPage: true, timeout: 15_000 });
@@ -1307,12 +1286,6 @@ async function runPrinceJS({ page, device, entry, verify, testInfo, shell }) {
     result.failed_requests = diag.failedRequests.slice(0, 20);
     result.failed_request_count = diag.failedRequests.length;
     result.canvas_visible_after = result.canvas_visible_after ?? false;
-    if (beforeBuffer) {
-      await testInfo.attach(`${device}-canvas-before`, { body: beforeBuffer, contentType: 'image/png' }).catch(() => {});
-    }
-    if (afterBuffer) {
-      await testInfo.attach(`${device}-canvas-after`, { body: afterBuffer, contentType: 'image/png' }).catch(() => {});
-    }
     result.duration_ms = Date.now() - startedAt;
   }
   return result;
@@ -1370,13 +1343,10 @@ async function runDevice(browser, entry, device, testInfo) {
       try {
         const canvasLocator = session.gamePage.locator(verify.canvas || 'canvas').first();
         if (await isVisibleNow(canvasLocator)) {
-          const failureBuffer = await canvasLocator.screenshot({ timeout: 10_000 }).catch(() => null);
-          if (failureBuffer) {
-            await testInfo.attach(`${device}-failure-canvas`, { body: failureBuffer, contentType: 'image/png' }).catch(() => {});
-          }
+          await canvasLocator.screenshot({ timeout: 10_000 }).catch(() => {});
         }
       } catch (error) {
-        // Failure evidence is best-effort.
+        // Failure screenshots stay in Playwright artifacts; the JSON evidence below is durable.
       }
       try {
         await session.gamePage.screenshot({ path: testInfo.outputPath(`${device}-failure-page.png`), fullPage: true, timeout: 15_000 });

@@ -460,7 +460,7 @@ lines.push('- All five new runtime targets are fan projects or fan reimplementat
 lines.push('- The Max Payne targets are statically recompiled PC game code; the port source is MIT-licensed but original retail game data is served from the project domains and its rights status is covered by the project notice, not by this archive.');
 lines.push('- The Unreal Tournament targets are Unreal Engine WebAssembly fan projects; Unreal Engine and the game maps/mods remain property of Epic Games and their respective authors. The launcher downloads game data into this browser\'s storage; AIGAMERIA stores no game data.');
 lines.push('- PrinceJS is an open-source HTML5/JavaScript reimplementation (Unlicense for its code); original MS-DOS assets and trademarks remain with their rights holders.');
-lines.push('- No ROM, ISO, BIOS, cover or copyrighted screenshot is stored in this repository. Test screenshots are attached to Playwright test artifacts only, not committed; evidence JSON files store pixel statistics, device results, FPS and log excerpts.');
+lines.push('- No ROM, ISO, BIOS, cover or copyrighted screenshot is stored in this repository. Playwright test screenshots stay out of the repository (test artifacts only); evidence JSON files store pixel statistics, device results, FPS and log excerpts.');
 lines.push('- Existing Quake and Quake II verification targets from the previous mission are unchanged; their evidence files remain in `validation/reports/aaa-evidence/`.');
 lines.push('');
 lines.push('## Official sources and runtimes');

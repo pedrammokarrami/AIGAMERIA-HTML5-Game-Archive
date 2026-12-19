@@ -30,7 +30,7 @@ A project link, README, screenshot or page opening alone never promotes a status
 3. Desktop context: 1280x720, keyboard and mouse; sends real gameplay keys and requires a visible canvas change.
 4. Mobile context: 390x844 `isMobile` + `hasTouch`, touch input on the game's own touch controls; landscape-only projects are switched to a 844x390 phone viewport after load.
 5. Requires a visible, non-blank gameplay canvas, entry into a real game level/map (via the project's `?level=` start URL or the launcher's map selector), no fatal page errors, and records a real `requestAnimationFrame` FPS measurement and browser storage capability.
-6. Writes `validation/reports/aaa-evidence/<game_id>.json` on pass and fail. Screenshots are attached to Playwright test artifacts only; the committed evidence stores pixel statistics, device results, FPS and log excerpts, not game images.
+6. Writes `validation/reports/aaa-evidence/<game_id>.json` on pass and fail. Screenshots stay in Playwright test artifacts only and are not committed; the committed evidence stores pixel statistics, device results, FPS and log excerpts, not game images.
 
 Current adapter targets:
 
