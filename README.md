@@ -8,12 +8,12 @@ This repository is designed to be consumed by AIGAMERIA's Game Library without c
 
 ## What is in the archive
 
-- **48 game entities** in the initial catalog. A game with several console releases has multiple `platform_releases`; a game with several browser implementations has multiple `web_ports`, so a port is not counted as a second game.
-- **52 web-port entries** across browser-native titles, source ports and browser-embedded retro games.
+- **152 game entities**: 48 in the original catalog plus 104 AAA and high-graphics discovery titles. A game with several console releases has multiple `platform_releases`; a game with several browser implementations has multiple `web_ports`, so a port is not counted as a second game.
+- **166 web-port entries** across browser-native titles, source ports and browser-embedded retro games.
 - **15 reviewed research sources**, of which 8 had a clear license for the source's own code/list at review time.
-- **6 Playwright probes** in the current probe set, covering real browser launches. Their results are what may change a web port to `PLAYABLE` or `PARTIALLY_PLAYABLE`.
-- Latest committed run (2026-12-17): **6 of 6 probes passed**. Web ports: **6 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **21 EXTERNAL_ONLY**, **13 NEEDS_ASSETS**, **3 BROKEN**, **8 UNVERIFIED**, **1 UNAVAILABLE**. Three platform lines have a verified browser-playable game: **NES**, **Atari 2600** and **Browser HTML5**.
-- Latest external-link check: **91 URLs checked, 85 OK, 6 non-OK** (3 blocked by the remote site, 3 network errors); no 404/410 dead link was detected in that run.
+- **6 Playwright probes** in the current probe set, plus **2 AAA discovery verification targets** (Quake Qwasm and Quake II Qwasm2). Their results are what may change a web port to `PLAYABLE`/`PARTIALLY_PLAYABLE` or a discovery entry to `PLAYABLE_VERIFIED`.
+- Latest committed run (2026-12-19): **6 of 6 probes passed** and **2 of 2 AAA verification targets passed**. Web ports: **8 PLAYABLE**, **0 PARTIALLY_PLAYABLE**, **45 EXTERNAL_ONLY**, **71 NEEDS_ASSETS**, **3 BROKEN**, **38 UNVERIFIED**, **1 UNAVAILABLE**. Five platform lines have a verified browser-playable game: **NES**, **Atari 2600**, **Browser HTML5**, **MS-DOS** and **Windows Classic**.
+- Latest recorded external-link check: **136 URLs checked, 125 OK, 11 non-OK** (4 blocked by the remote site, 4 network errors, 3 dead links); see `validation/broken-links.json`.
 - No ROMs, BIOS files, game assets, screenshots of copyrighted games or copied third-party code are stored in this repository.
 
 The exact current status counts are generated, not hand-written, and are available in:
@@ -98,6 +98,7 @@ The primary data file is [`catalog/games.json`](catalog/games.json). It is alrea
 | `api/v1/sources.json` | Research sources and their license status |
 | `api/v1/search-index.json` | Lightweight search/filter index |
 | `api/v1/stats.json` | Complete computed metrics and status by platform, genre, year and legal status |
+| `api/v1/aaa-games.json` | Separate AAA and high-graphics game discovery layer with its own evidence-based statuses, graphics tiers, runtime strategies, controls and legal requirements |
 
 Raw URLs on `main` look like:
 
@@ -124,6 +125,20 @@ The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on e
 The probes check the items the mission requires: HTTP availability, fatal JavaScript errors, a visible canvas or DOM game surface, a non-blank surface, loading-overlay clearance, user input dispatch where automatable, and a visible effect. A page merely opening is not enough; see `tests/games.spec.mjs`.
 
 Current results: [GitHub Actions](https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions) · committed summary in `validation/reports/latest-summary.md`.
+
+## AAA and high-graphics discovery
+
+`catalog/aaa-discovery.json` is a curated research layer for famous AAA, high-graphics and nostalgic PC/console games. It records a browser-port, engine-port, BYOG (bring your own game files), cloud, research or blocked route for each title, with source links and legal notes. It is not part of the main game count until `scripts/apply-aaa-discovery.mjs` merges it into `catalog/games.json`.
+
+The discovery statuses are `PLAYABLE_VERIFIED`, `BROWSER_PORT`, `ENGINE_AVAILABLE`, `BYOG_REQUIRED`, `CLOUD_ONLY`, `RESEARCH_REQUIRED` and `BLOCKED`. A title is `PLAYABLE_VERIFIED` only when `validation/reports/aaa-evidence/<id>.json` records a passing real Chromium Playwright test (page load, age/start controls, visible non-blank canvas, real mouse/keyboard input, visible canvas change and no fatal page errors). A README, screenshot, demo link or project page never promotes a status.
+
+- `npm run aaa:merge` validates the discovery manifest and merges its entries and browser routes into `catalog/games.json`.
+- `tests/aaa-playwright.spec.mjs` runs the real Playwright checks for entries that have a `verify` target.
+- `npm run aaa:verify` reads the real evidence and writes `validation/aaa-verification.json`; it promotes only entries with passing evidence.
+- `npm run aaa:report` writes `validation/reports/AAA-GRAPHICS-DISCOVERY-REPORT.md`.
+- `api/v1/aaa-games.json` is the machine-readable discovery API; `api/v1/stats.json` also exposes the counted effective statuses.
+
+The discovery layer follows the same legal boundary as the rest of the archive: no ROMs, ISOs, BIOS files, game assets or copyrighted screenshots are stored. `media_url` links to the official project or official game page; BYOG entries list the files the user must supply, and those files must be processed locally in any future AIGAMERIA import.
 
 ## Classification
 

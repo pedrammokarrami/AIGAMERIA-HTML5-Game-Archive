@@ -1,0 +1,6064 @@
+{
+  "schema_version": "1.0.0",
+  "applied_at": "2026-12-19",
+  "applied_at_iso": "2026-12-19T14:36:55.537Z",
+  "source_manifest": "catalog/aaa-discovery.json",
+  "catalog_file": "catalog/games.json",
+  "totals": {
+    "manifest_entries": 123,
+    "verify_entries": 2,
+    "matched_existing_games": 123,
+    "new_games_added": 0,
+    "new_web_ports_added": 0,
+    "matched_without_new_port": 123,
+    "existing_catalog_games_before": 152,
+    "existing_catalog_games_after": 152
+  },
+  "status_definitions": {
+    "PLAYABLE_VERIFIED": "A real Playwright run in this branch loaded the game runtime, drew a non-blank game surface, accepted real keyboard/mouse input and recorded visible gameplay change with no fatal page error.",
+    "BROWSER_PORT": "A browser port exists and is linked, but this mission has not verified real gameplay with a passing Playwright run.",
+    "ENGINE_AVAILABLE": "An open engine or source project exists for the game, but the game needs a build/source step or wrapper before it can run in a browser.",
+    "BYOG_REQUIRED": "The browser route exists but needs the user's legally owned original ROM/ISO/BIOS/game data files.",
+    "CLOUD_ONLY": "The game is only accessible through remote/cloud gaming streaming; it is not a local browser build.",
+    "RESEARCH_REQUIRED": "Not enough evidence of a real browser execution route yet; listed as a research target.",
+    "BLOCKED": "No viable legal browser execution route identified."
+  },
+  "media_policy": "Cover/screenshot fields link to the official project or official game page. No copyrighted screenshots, covers, logos, ROMs, ISOs, BIOS files or game data are stored in this repository.",
+  "by_status": {
+    "BYOG_REQUIRED": 63,
+    "BROWSER_PORT": 19,
+    "CLOUD_ONLY": 24,
+    "RESEARCH_REQUIRED": 12,
+    "ENGINE_AVAILABLE": 5
+  },
+  "by_graphics_tier": {
+    "AAA_3D": 54,
+    "3D_HIGH": 8,
+    "3D_CLASSIC": 34,
+    "2D_CLASSIC": 21,
+    "3D_PRE_RENDERED": 5,
+    "3D_VOXEL": 1
+  },
+  "by_franchise": {
+    "Need for Speed": 4,
+    "Burnout": 2,
+    "TrackMania": 1,
+    "FlatOut": 1,
+    "Midtown Madness": 1,
+    "Grand Theft Auto": 5,
+    "Mafia": 1,
+    "Max Payne": 2,
+    "Driver": 1,
+    "Bully": 1,
+    "Tomb Raider": 8,
+    "Prince of Persia": 6,
+    "Resident Evil": 4,
+    "Devil May Cry": 2,
+    "God of War": 3,
+    "Assassin's Creed": 4,
+    "Splinter Cell": 6,
+    "Counter-Strike": 2,
+    "Quake": 3,
+    "Unreal": 2,
+    "Half-Life": 2,
+    "Doom": 1,
+    "Halo": 3,
+    "FIFA": 5,
+    "Pro Evolution Soccer": 4,
+    "NBA": 2,
+    "NBA 2K": 1,
+    "WWE": 3,
+    "Tekken": 4,
+    "Street Fighter": 4,
+    "Mortal Kombat": 4,
+    "Command & Conquer": 9,
+    "Age of Empires": 3,
+    "Age of Mythology": 1,
+    "Warcraft": 3,
+    "StarCraft": 2,
+    "Stronghold": 2,
+    "Super Mario": 1,
+    "Minecraft": 1,
+    "The Simpsons": 1,
+    "Crash Bandicoot": 1,
+    "Spyro": 1,
+    "Silent Hill": 1,
+    "Metal Gear": 1,
+    "Diablo": 1,
+    "The Elder Scrolls": 1,
+    "The Legend of Zelda": 2
+  },
+  "by_platform": {
+    "playstation-2": 43,
+    "gamecube": 17,
+    "xbox-classic": 29,
+    "windows-classic": 95,
+    "game-boy-advance": 7,
+    "nintendo-ds": 9,
+    "xbox-360": 33,
+    "wii": 9,
+    "playstation-3": 23,
+    "playstation-4": 9,
+    "xbox-one": 9,
+    "playstation": 24,
+    "game-boy-color": 1,
+    "sega-saturn": 5,
+    "ms-dos": 7,
+    "dreamcast": 8,
+    "psp": 11,
+    "snes": 7,
+    "mega-drive": 7,
+    "game-boy": 6,
+    "nintendo-64": 6,
+    "wii-u": 3,
+    "nintendo-3ds": 2,
+    "playstation-vita": 2,
+    "nintendo-switch": 2,
+    "arcade": 12,
+    "game-gear": 4,
+    "pc-engine": 1,
+    "cps1": 1
+  },
+  "entries": [
+    {
+      "manifest_id": "nfs-underground",
+      "catalog_game_id": "nfs-underground",
+      "title": "Need for Speed: Underground",
+      "franchise": "Need for Speed",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world street racer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/yurasmetanka/nfsu1web",
+      "source_repository": "https://github.com/yurasmetanka/nfsu1web",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "gamecube",
+        "xbox-classic",
+        "windows-classic",
+        "game-boy-advance"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/nfs-underground.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "nfs-underground-2",
+      "catalog_game_id": "nfs-underground-2",
+      "title": "Need for Speed: Underground 2",
+      "franchise": "Need for Speed",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world street racer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": "https://nfsu2.xyz/",
+      "source_url": "https://github.com/th0mk/nfsu2-web",
+      "source_repository": "https://github.com/th0mk/nfsu2-web",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": false,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "gamecube",
+        "xbox-classic",
+        "windows-classic",
+        "game-boy-advance",
+        "nintendo-ds"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/nfs-underground-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "need-for-speed-most-wanted",
+      "catalog_game_id": "need-for-speed-most-wanted",
+      "title": "Need for Speed: Most Wanted",
+      "franchise": "Need for Speed",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world police-chase racer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://nfsmwo.com/en-us",
+      "source_url": "https://github.com/austynoconnor/most-wanted-web",
+      "source_repository": "https://github.com/austynoconnor/most-wanted-web",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "gamecube",
+        "xbox-classic",
+        "xbox-360"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/need-for-speed-most-wanted.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "nfs-carbon",
+      "catalog_game_id": "nfs-carbon",
+      "title": "Need for Speed: Carbon",
+      "franchise": "Need for Speed",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D night street racer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "gamecube",
+        "wii",
+        "xbox-classic",
+        "xbox-360",
+        "playstation-3",
+        "windows-classic",
+        "game-boy-advance",
+        "nintendo-ds"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/nfs-carbon.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "burnout-3-takedown",
+      "catalog_game_id": "burnout-3-takedown",
+      "title": "Burnout 3: Takedown",
+      "franchise": "Burnout",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D arcade crash racer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "xbox-classic"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/burnout-3-takedown.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "burnout-paradise",
+      "catalog_game_id": "burnout-paradise",
+      "title": "Burnout Paradise",
+      "franchise": "Burnout",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world crash racer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-3",
+        "xbox-360",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/burnout-paradise.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "trackmania-nations-forever",
+      "catalog_game_id": "trackmania-nations-forever",
+      "title": "TrackMania Nations Forever",
+      "franchise": "TrackMania",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "3D_HIGH",
+      "graphics_3d": "3D stunt time-trial racer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://www.trackmania.com/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": true,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/trackmania-nations-forever.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "flatout-2",
+      "catalog_game_id": "flatout-2",
+      "title": "FlatOut 2",
+      "franchise": "FlatOut",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "3D_HIGH",
+      "graphics_3d": "3D demolition racer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://en.wikipedia.org/wiki/FlatOut_2",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": null,
+        "controller_support": []
+      },
+      "platforms": [
+        "playstation-2",
+        "xbox-classic",
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/flatout-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "midtown-madness-2",
+      "catalog_game_id": "midtown-madness-2",
+      "title": "Midtown Madness 2",
+      "franchise": "Midtown Madness",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D open-city racer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://en.wikipedia.org/wiki/Midtown_Madness_2",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": null,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/midtown-madness-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "grand-theft-auto-iii",
+      "catalog_game_id": "grand-theft-auto-iii",
+      "title": "Grand Theft Auto III",
+      "franchise": "Grand Theft Auto",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://wasmarcade.com/gta3",
+      "source_url": "https://github.com/Antriksh1984/GTA3-WASM",
+      "source_repository": "https://github.com/Antriksh1984/GTA3-WASM",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "windows-classic",
+        "xbox-classic"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/grand-theft-auto-iii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "grand-theft-auto-vice-city",
+      "catalog_game_id": "grand-theft-auto-vice-city",
+      "title": "Grand Theft Auto: Vice City",
+      "franchise": "Grand Theft Auto",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://wasmarcade.com/vice-city",
+      "source_url": "https://github.com/GTAmodding/reVC",
+      "source_repository": "https://github.com/GTAmodding/reVC",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": false,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "windows-classic",
+        "xbox-classic"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/grand-theft-auto-vice-city.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "grand-theft-auto-san-andreas",
+      "catalog_game_id": "grand-theft-auto-san-andreas",
+      "title": "Grand Theft Auto: San Andreas",
+      "franchise": "Grand Theft Auto",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://wasmarcade.com/san-andreas",
+      "source_url": "https://wasmarcade.com/san-andreas",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": false,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "xbox-classic",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/grand-theft-auto-san-andreas.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "grand-theft-auto-iv",
+      "catalog_game_id": "grand-theft-auto-iv",
+      "title": "Grand Theft Auto IV",
+      "franchise": "Grand Theft Auto",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://wasmarcade.com/gta4",
+      "source_url": "https://wasmarcade.com/gta4",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-3",
+        "xbox-360",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/grand-theft-auto-iv.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "grand-theft-auto-v",
+      "catalog_game_id": "grand-theft-auto-v",
+      "title": "Grand Theft Auto V",
+      "franchise": "Grand Theft Auto",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://wasmarcade.com/gta-5",
+      "source_url": "https://wasmarcade.com/gta-5",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": false,
+        "touch": null,
+        "mobile": false,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-3",
+        "xbox-360",
+        "playstation-4",
+        "xbox-one",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/grand-theft-auto-v.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "mafia",
+      "catalog_game_id": "mafia",
+      "title": "Mafia: The City of Lost Heaven",
+      "franchise": "Mafia",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world crime action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://old-school-games.win/mafia",
+      "source_url": "https://old-school-games.win/mafia",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": false,
+        "mobile": false,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "xbox-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/mafia.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "max-payne",
+      "catalog_game_id": "max-payne",
+      "title": "Max Payne",
+      "franchise": "Max Payne",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D third-person action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://maxpayne.cc/",
+      "source_url": "https://maxpayne.cc/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": true,
+        "mobile": true,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse",
+          "touch"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "xbox-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "action"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/max-payne.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "max-payne-2",
+      "catalog_game_id": "max-payne-2",
+      "title": "Max Payne 2: The Fall of Max Payne",
+      "franchise": "Max Payne",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D third-person action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://maxpayne2.cc/",
+      "source_url": "https://github.com/Caliko06/max-payne-2-browser",
+      "source_repository": "https://github.com/Caliko06/max-payne-2-browser",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": true,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse",
+          "gamepad"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "xbox-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "action"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/max-payne-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "driver",
+      "catalog_game_id": "driver",
+      "title": "Driver",
+      "franchise": "Driver",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D open-city driving action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation",
+        "windows-classic",
+        "game-boy-color"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "action",
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/driver.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "bully",
+      "catalog_game_id": "bully",
+      "title": "Bully",
+      "franchise": "Bully",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world school action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "xbox-classic",
+        "windows-classic",
+        "wii",
+        "xbox-360"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/bully.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tomb-raider",
+      "catalog_game_id": "tomb-raider",
+      "title": "Tomb Raider",
+      "franchise": "Tomb Raider",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "http://xproger.info/projects/OpenLara/",
+      "source_url": "https://github.com/XProger/OpenLara",
+      "source_repository": "https://github.com/XProger/OpenLara",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation",
+        "sega-saturn",
+        "ms-dos"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tomb-raider.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tomb-raider-ii",
+      "catalog_game_id": "tomb-raider-ii",
+      "title": "Tomb Raider II",
+      "franchise": "Tomb Raider",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/XProger/OpenLara",
+      "source_repository": "https://github.com/XProger/OpenLara",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation",
+        "windows-classic"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tomb-raider-ii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tomb-raider-iii",
+      "catalog_game_id": "tomb-raider-iii",
+      "title": "Tomb Raider III: Adventures of Lara Croft",
+      "franchise": "Tomb Raider",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/XProger/OpenLara",
+      "source_repository": "https://github.com/XProger/OpenLara",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation",
+        "windows-classic"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tomb-raider-iii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tomb-raider-the-last-revelation",
+      "catalog_game_id": "tomb-raider-the-last-revelation",
+      "title": "Tomb Raider: The Last Revelation",
+      "franchise": "Tomb Raider",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/XProger/OpenLara",
+      "source_repository": "https://github.com/XProger/OpenLara",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation",
+        "windows-classic",
+        "dreamcast"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tomb-raider-the-last-revelation.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tomb-raider-chronicles",
+      "catalog_game_id": "tomb-raider-chronicles",
+      "title": "Tomb Raider: Chronicles",
+      "franchise": "Tomb Raider",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/XProger/OpenLara",
+      "source_repository": "https://github.com/XProger/OpenLara",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation",
+        "windows-classic",
+        "dreamcast"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tomb-raider-chronicles.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tomb-raider-legend",
+      "catalog_game_id": "tomb-raider-legend",
+      "title": "Tomb Raider: Legend",
+      "franchise": "Tomb Raider",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "xbox-classic",
+        "xbox-360",
+        "psp",
+        "nintendo-ds",
+        "game-boy-advance"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tomb-raider-legend.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tomb-raider-anniversary",
+      "catalog_game_id": "tomb-raider-anniversary",
+      "title": "Tomb Raider: Anniversary",
+      "franchise": "Tomb Raider",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "psp",
+        "wii",
+        "xbox-360"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tomb-raider-anniversary.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tomb-raider-underworld",
+      "catalog_game_id": "tomb-raider-underworld",
+      "title": "Tomb Raider: Underworld",
+      "franchise": "Tomb Raider",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-3",
+        "xbox-360",
+        "wii",
+        "nintendo-ds",
+        "playstation-2"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tomb-raider-underworld.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "prince-of-persia",
+      "catalog_game_id": "prince-of-persia",
+      "title": "Prince of Persia",
+      "franchise": "Prince of Persia",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D cinematic platformer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/js-dos/js-dos",
+      "source_repository": "https://github.com/js-dos/js-dos",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "ms-dos",
+        "windows-classic",
+        "snes",
+        "mega-drive",
+        "game-boy",
+        "nintendo-ds"
+      ],
+      "original_platform": "ms-dos",
+      "genres": [
+        "platformer",
+        "action"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/prince-of-persia.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "prince-of-persia-the-sands-of-time",
+      "catalog_game_id": "prince-of-persia-the-sands-of-time",
+      "title": "Prince of Persia: The Sands of Time",
+      "franchise": "Prince of Persia",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "gamecube",
+        "xbox-classic",
+        "game-boy-advance"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/prince-of-persia-the-sands-of-time.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "prince-of-persia-warrior-within",
+      "catalog_game_id": "prince-of-persia-warrior-within",
+      "title": "Prince of Persia: Warrior Within",
+      "franchise": "Prince of Persia",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "gamecube",
+        "xbox-classic"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/prince-of-persia-warrior-within.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "prince-of-persia-the-two-thrones",
+      "catalog_game_id": "prince-of-persia-the-two-thrones",
+      "title": "Prince of Persia: The Two Thrones",
+      "franchise": "Prince of Persia",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "gamecube",
+        "xbox-classic",
+        "psp"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/prince-of-persia-the-two-thrones.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "prince-of-persia-2008",
+      "catalog_game_id": "prince-of-persia-2008",
+      "title": "Prince of Persia (2008)",
+      "franchise": "Prince of Persia",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-3",
+        "xbox-360"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/prince-of-persia-2008.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "prince-of-persia-the-forgotten-sands",
+      "catalog_game_id": "prince-of-persia-the-forgotten-sands",
+      "title": "Prince of Persia: The Forgotten Sands",
+      "franchise": "Prince of Persia",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-3",
+        "xbox-360",
+        "wii",
+        "psp",
+        "nintendo-ds"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "action-adventure",
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/prince-of-persia-the-forgotten-sands.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "resident-evil",
+      "catalog_game_id": "resident-evil",
+      "title": "Resident Evil",
+      "franchise": "Resident Evil",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_PRE_RENDERED",
+      "graphics_3d": "3D pre-rendered survival horror",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation",
+        "sega-saturn",
+        "windows-classic",
+        "nintendo-ds"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "survival",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/resident-evil.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "resident-evil-2",
+      "catalog_game_id": "resident-evil-2",
+      "title": "Resident Evil 2",
+      "franchise": "Resident Evil",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_PRE_RENDERED",
+      "graphics_3d": "3D pre-rendered survival horror",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation",
+        "nintendo-64",
+        "windows-classic",
+        "dreamcast"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "survival",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/resident-evil-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "resident-evil-3-nemesis",
+      "catalog_game_id": "resident-evil-3-nemesis",
+      "title": "Resident Evil 3: Nemesis",
+      "franchise": "Resident Evil",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_PRE_RENDERED",
+      "graphics_3d": "3D pre-rendered survival horror",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation",
+        "windows-classic",
+        "dreamcast"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "survival",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/resident-evil-3-nemesis.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "resident-evil-code-veronica",
+      "catalog_game_id": "resident-evil-code-veronica",
+      "title": "Resident Evil: Code Veronica",
+      "franchise": "Resident Evil",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_PRE_RENDERED",
+      "graphics_3d": "3D pre-rendered survival horror",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "dreamcast",
+        "playstation-2",
+        "gamecube"
+      ],
+      "original_platform": "dreamcast",
+      "genres": [
+        "survival",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/resident-evil-code-veronica.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "devil-may-cry",
+      "catalog_game_id": "devil-may-cry",
+      "title": "Devil May Cry",
+      "franchise": "Devil May Cry",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D character action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/devil-may-cry.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "devil-may-cry-3",
+      "catalog_game_id": "devil-may-cry-3",
+      "title": "Devil May Cry 3: Dante's Awakening",
+      "franchise": "Devil May Cry",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D character action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/devil-may-cry-3.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "god-of-war",
+      "catalog_game_id": "god-of-war",
+      "title": "God of War",
+      "franchise": "God of War",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D hack-and-slash action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/god-of-war.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "god-of-war-ii",
+      "catalog_game_id": "god-of-war-ii",
+      "title": "God of War II",
+      "franchise": "God of War",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D hack-and-slash action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/god-of-war-ii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "god-of-war-chains-of-olympus",
+      "catalog_game_id": "god-of-war-chains-of-olympus",
+      "title": "God of War: Chains of Olympus",
+      "franchise": "God of War",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D hack-and-slash action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "psp"
+      ],
+      "original_platform": "psp",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/god-of-war-chains-of-olympus.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "assassins-creed",
+      "catalog_game_id": "assassins-creed",
+      "title": "Assassin's Creed",
+      "franchise": "Assassin's Creed",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-3",
+        "xbox-360",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/assassins-creed.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "assassins-creed-ii",
+      "catalog_game_id": "assassins-creed-ii",
+      "title": "Assassin's Creed II",
+      "franchise": "Assassin's Creed",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-3",
+        "xbox-360",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/assassins-creed-ii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "assassins-creed-brotherhood",
+      "catalog_game_id": "assassins-creed-brotherhood",
+      "title": "Assassin's Creed: Brotherhood",
+      "franchise": "Assassin's Creed",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-3",
+        "xbox-360",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/assassins-creed-brotherhood.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "assassins-creed-iv-black-flag",
+      "catalog_game_id": "assassins-creed-iv-black-flag",
+      "title": "Assassin's Creed IV: Black Flag",
+      "franchise": "Assassin's Creed",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-3",
+        "xbox-360",
+        "playstation-4",
+        "xbox-one",
+        "windows-classic",
+        "wii-u"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/assassins-creed-iv-black-flag.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "splinter-cell",
+      "catalog_game_id": "splinter-cell",
+      "title": "Tom Clancy's Splinter Cell",
+      "franchise": "Splinter Cell",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D stealth action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "xbox-classic",
+        "gamecube"
+      ],
+      "original_platform": "xbox-classic",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/splinter-cell.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "splinter-cell-pandora-tomorrow",
+      "catalog_game_id": "splinter-cell-pandora-tomorrow",
+      "title": "Tom Clancy's Splinter Cell: Pandora Tomorrow",
+      "franchise": "Splinter Cell",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D stealth action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "xbox-classic",
+        "gamecube"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/splinter-cell-pandora-tomorrow.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "splinter-cell-chaos-theory",
+      "catalog_game_id": "splinter-cell-chaos-theory",
+      "title": "Tom Clancy's Splinter Cell: Chaos Theory",
+      "franchise": "Splinter Cell",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D stealth action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "xbox-classic",
+        "gamecube",
+        "xbox-360"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/splinter-cell-chaos-theory.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "splinter-cell-double-agent",
+      "catalog_game_id": "splinter-cell-double-agent",
+      "title": "Tom Clancy's Splinter Cell: Double Agent",
+      "franchise": "Splinter Cell",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D stealth action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "xbox-classic",
+        "gamecube",
+        "xbox-360",
+        "wii",
+        "playstation-3"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/splinter-cell-double-agent.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "splinter-cell-conviction",
+      "catalog_game_id": "splinter-cell-conviction",
+      "title": "Tom Clancy's Splinter Cell: Conviction",
+      "franchise": "Splinter Cell",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D stealth action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "xbox-360"
+      ],
+      "original_platform": "xbox-360",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/splinter-cell-conviction.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "splinter-cell-blacklist",
+      "catalog_game_id": "splinter-cell-blacklist",
+      "title": "Tom Clancy's Splinter Cell: Blacklist",
+      "franchise": "Splinter Cell",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D stealth action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "xbox-360",
+        "playstation-3",
+        "wii-u"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "action",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/splinter-cell-blacklist.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "counter-strike-1-6",
+      "catalog_game_id": "counter-strike-1-6",
+      "title": "Counter-Strike 1.6",
+      "franchise": "Counter-Strike",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D tactical shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": "https://x8bitrain.github.io/webXash/",
+      "source_url": "https://github.com/FWGS/xash3d-fwgs",
+      "source_repository": "https://github.com/FWGS/xash3d-fwgs",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/counter-strike-1-6.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "counter-strike-source",
+      "catalog_game_id": "counter-strike-source",
+      "title": "Counter-Strike: Source",
+      "franchise": "Counter-Strike",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "3D_HIGH",
+      "graphics_3d": "3D tactical shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://playcs.cc/",
+      "source_url": "https://playcs.cc/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/counter-strike-source.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "quake",
+      "catalog_game_id": "quake",
+      "title": "Quake",
+      "franchise": "Quake",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://qwasm.m-h.org.uk/",
+      "source_url": "https://github.com/GMH-Code/Qwasm",
+      "source_repository": "https://github.com/GMH-Code/Qwasm",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "ms-dos",
+        "windows-classic"
+      ],
+      "original_platform": "ms-dos",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/quake.json",
+      "verify": true
+    },
+    {
+      "manifest_id": "quake-ii",
+      "catalog_game_id": "quake-ii",
+      "title": "Quake II",
+      "franchise": "Quake",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://qwasm2.m-h.org.uk/",
+      "source_url": "https://github.com/GMH-Code/Qwasm2",
+      "source_repository": "https://github.com/GMH-Code/Qwasm2",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/quake-ii.json",
+      "verify": true
+    },
+    {
+      "manifest_id": "quake-iii-arena",
+      "catalog_game_id": "quake-iii-arena",
+      "title": "Quake III Arena",
+      "franchise": "Quake",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D arena first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": "https://q3js.com/",
+      "source_url": "https://github.com/ioquake/ioq3",
+      "source_repository": "https://github.com/ioquake/ioq3",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "dreamcast",
+        "playstation-2"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/quake-iii-arena.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "unreal-tournament",
+      "catalog_game_id": "unreal-tournament",
+      "title": "Unreal Tournament",
+      "franchise": "Unreal",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D arena first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://unrealcollection.games/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/unreal-tournament.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "unreal-tournament-2004",
+      "catalog_game_id": "unreal-tournament-2004",
+      "title": "Unreal Tournament 2004",
+      "franchise": "Unreal",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D arena/vehicle first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/rgnv/ut2004-wasm",
+      "source_repository": "https://github.com/rgnv/ut2004-wasm",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/unreal-tournament-2004.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "half-life",
+      "catalog_game_id": "half-life",
+      "title": "Half-Life",
+      "franchise": "Half-Life",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": "https://x8bitrain.github.io/webXash/",
+      "source_url": "https://github.com/FWGS/xash3d-fwgs",
+      "source_repository": "https://github.com/FWGS/xash3d-fwgs",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/half-life.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "half-life-2",
+      "catalog_game_id": "half-life-2",
+      "title": "Half-Life 2",
+      "franchise": "Half-Life",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://lucasigel.com/hl2",
+      "source_url": "https://lucasigel.com/hl2",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "xbox-classic",
+        "playstation-3",
+        "xbox-360"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/half-life-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "doom-3",
+      "catalog_game_id": "doom-3",
+      "title": "Doom 3",
+      "franchise": "Doom",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://wasm.continuation-labs.com/d3demo/",
+      "source_url": "https://github.com/gabrielcuvillier/d3wasm",
+      "source_repository": "https://github.com/gabrielcuvillier/d3wasm",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "xbox-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/doom-3.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "halo-combat-evolved",
+      "catalog_game_id": "halo-combat-evolved",
+      "title": "Halo: Combat Evolved",
+      "franchise": "Halo",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": "https://mitchellhynes.com/halo/halo.html",
+      "source_url": "https://github.com/andrewnakas/halo-cleanroom",
+      "source_repository": "https://github.com/andrewnakas/halo-cleanroom",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": false,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "xbox-classic",
+        "windows-classic"
+      ],
+      "original_platform": "xbox-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/halo-combat-evolved.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "halo-2",
+      "catalog_game_id": "halo-2",
+      "title": "Halo 2",
+      "franchise": "Halo",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "xbox-classic",
+        "windows-classic"
+      ],
+      "original_platform": "xbox-classic",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/halo-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "halo-3",
+      "catalog_game_id": "halo-3",
+      "title": "Halo 3",
+      "franchise": "Halo",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D first-person shooter",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "xbox-360"
+      ],
+      "original_platform": "xbox-360",
+      "genres": [
+        "first-person-shooter"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/halo-3.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "fifa-98",
+      "catalog_game_id": "fifa-98",
+      "title": "FIFA 98: Road to World Cup",
+      "franchise": "FIFA",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation",
+        "nintendo-64",
+        "snes",
+        "mega-drive"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/fifa-98.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "fifa-2002",
+      "catalog_game_id": "fifa-2002",
+      "title": "FIFA Soccer 2002",
+      "franchise": "FIFA",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "gamecube",
+        "game-boy-advance"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/fifa-2002.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "fifa-08",
+      "catalog_game_id": "fifa-08",
+      "title": "FIFA 08",
+      "franchise": "FIFA",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "playstation-3",
+        "xbox-360",
+        "wii",
+        "psp",
+        "nintendo-ds",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/fifa-08.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "fifa-14",
+      "catalog_game_id": "fifa-14",
+      "title": "FIFA 14",
+      "franchise": "FIFA",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-3",
+        "xbox-360",
+        "playstation-2",
+        "psp",
+        "playstation-4",
+        "xbox-one",
+        "wii",
+        "nintendo-3ds",
+        "playstation-vita",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/fifa-14.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "fifa-23",
+      "catalog_game_id": "fifa-23",
+      "title": "FIFA 23",
+      "franchise": "FIFA",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-3",
+        "xbox-360",
+        "playstation-4",
+        "xbox-one",
+        "nintendo-switch"
+      ],
+      "original_platform": "playstation-4",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/fifa-23.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "pes-3",
+      "catalog_game_id": "pes-3",
+      "title": "Pro Evolution Soccer 3",
+      "franchise": "Pro Evolution Soccer",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/pes-3.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "pes-6",
+      "catalog_game_id": "pes-6",
+      "title": "Pro Evolution Soccer 6",
+      "franchise": "Pro Evolution Soccer",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "xbox-360",
+        "psp",
+        "nintendo-ds"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/pes-6.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "pes-2011",
+      "catalog_game_id": "pes-2011",
+      "title": "Pro Evolution Soccer 2011",
+      "franchise": "Pro Evolution Soccer",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://wasmarcade.com/pes-2011",
+      "source_url": "https://wasmarcade.com/pes-2011",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": true,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse",
+          "gamepad"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2",
+        "playstation-3",
+        "xbox-360",
+        "psp",
+        "wii"
+      ],
+      "original_platform": "psp",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/pes-2011.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "pes-2017",
+      "catalog_game_id": "pes-2017",
+      "title": "Pro Evolution Soccer 2017",
+      "franchise": "Pro Evolution Soccer",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_url": "https://www.playstation.com/en-US/ps-plus/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-3",
+        "xbox-360",
+        "playstation-4",
+        "xbox-one"
+      ],
+      "original_platform": "playstation-4",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/pes-2017.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "nba-live-2003",
+      "catalog_game_id": "nba-live-2003",
+      "title": "NBA Live 2003",
+      "franchise": "NBA",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "xbox-classic",
+        "gamecube",
+        "windows-classic",
+        "playstation"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/nba-live-2003.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "nba-jam-te",
+      "catalog_game_id": "nba-jam-te",
+      "title": "NBA Jam: Tournament Edition",
+      "franchise": "NBA",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D arcade sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "snes",
+        "mega-drive",
+        "game-boy",
+        "game-gear"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "sports",
+        "arcade"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/nba-jam-te.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "nba-2k14",
+      "catalog_game_id": "nba-2k14",
+      "title": "NBA 2K14",
+      "franchise": "NBA 2K",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D sports",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-3",
+        "xbox-360",
+        "playstation-4",
+        "xbox-one",
+        "windows-classic"
+      ],
+      "original_platform": "playstation-3",
+      "genres": [
+        "sports"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/nba-2k14.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "wwe-smackdown-vs-raw-2006",
+      "catalog_game_id": "wwe-smackdown-vs-raw-2006",
+      "title": "WWE SmackDown vs. Raw 2006",
+      "franchise": "WWE",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D wrestling",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "psp"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "sports",
+        "fighting"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/wwe-smackdown-vs-raw-2006.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "wwe-smackdown-vs-raw-2007",
+      "catalog_game_id": "wwe-smackdown-vs-raw-2007",
+      "title": "WWE SmackDown vs. Raw 2007",
+      "franchise": "WWE",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D wrestling",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation-2",
+        "psp",
+        "xbox-360"
+      ],
+      "original_platform": "playstation-2",
+      "genres": [
+        "sports",
+        "fighting"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/wwe-smackdown-vs-raw-2007.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "wwe-2k19",
+      "catalog_game_id": "wwe-2k19",
+      "title": "WWE 2K19",
+      "franchise": "WWE",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D wrestling",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-4",
+        "xbox-one"
+      ],
+      "original_platform": "playstation-4",
+      "genres": [
+        "sports",
+        "fighting"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/wwe-2k19.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tekken-2",
+      "catalog_game_id": "tekken-2",
+      "title": "Tekken 2",
+      "franchise": "Tekken",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "playstation"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tekken-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tekken-3",
+      "catalog_game_id": "tekken-3",
+      "title": "Tekken 3",
+      "franchise": "Tekken",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "playstation"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tekken-3.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tekken-5",
+      "catalog_game_id": "tekken-5",
+      "title": "Tekken 5",
+      "franchise": "Tekken",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/TabStationToo/TabStationToo",
+      "source_repository": "https://github.com/TabStationToo/TabStationToo",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "playstation-2"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tekken-5.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "tekken-7",
+      "catalog_game_id": "tekken-7",
+      "title": "Tekken 7",
+      "franchise": "Tekken",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-4",
+        "xbox-one"
+      ],
+      "original_platform": "playstation-4",
+      "genres": [
+        "fighting"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/tekken-7.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "street-fighter-ii",
+      "catalog_game_id": "street-fighter-ii",
+      "title": "Street Fighter II: The World Warrior",
+      "franchise": "Street Fighter",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D arcade fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "snes",
+        "mega-drive",
+        "game-boy",
+        "pc-engine",
+        "cps1"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting",
+        "arcade"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/street-fighter-ii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "street-fighter-alpha-3",
+      "catalog_game_id": "street-fighter-alpha-3",
+      "title": "Street Fighter Alpha 3",
+      "franchise": "Street Fighter",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D arcade fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "playstation",
+        "dreamcast",
+        "game-boy-advance"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting",
+        "arcade"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/street-fighter-alpha-3.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "street-fighter-iii-third-strike",
+      "catalog_game_id": "street-fighter-iii-third-strike",
+      "title": "Street Fighter III: 3rd Strike",
+      "franchise": "Street Fighter",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D arcade fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "dreamcast",
+        "playstation-2",
+        "xbox-classic"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting",
+        "arcade"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/street-fighter-iii-third-strike.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "street-fighter-iv",
+      "catalog_game_id": "street-fighter-iv",
+      "title": "Street Fighter IV",
+      "franchise": "Street Fighter",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "3D_HIGH",
+      "graphics_3d": "2.5D fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "windows-classic",
+        "playstation-3",
+        "xbox-360"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/street-fighter-iv.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "mortal-kombat",
+      "catalog_game_id": "mortal-kombat",
+      "title": "Mortal Kombat",
+      "franchise": "Mortal Kombat",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D digitized arcade fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "snes",
+        "mega-drive",
+        "game-boy",
+        "game-gear"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting",
+        "arcade"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/mortal-kombat.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "mortal-kombat-2",
+      "catalog_game_id": "mortal-kombat-2",
+      "title": "Mortal Kombat II",
+      "franchise": "Mortal Kombat",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D digitized arcade fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "snes",
+        "mega-drive",
+        "game-boy",
+        "game-gear",
+        "playstation",
+        "sega-saturn"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting",
+        "arcade"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/mortal-kombat-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "ultimate-mortal-kombat-3",
+      "catalog_game_id": "ultimate-mortal-kombat-3",
+      "title": "Ultimate Mortal Kombat 3",
+      "franchise": "Mortal Kombat",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D digitized arcade fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "snes",
+        "mega-drive",
+        "game-boy",
+        "game-gear"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting",
+        "arcade"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/ultimate-mortal-kombat-3.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "mortal-kombat-4",
+      "catalog_game_id": "mortal-kombat-4",
+      "title": "Mortal Kombat 4",
+      "franchise": "Mortal Kombat",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D fighting",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "arcade",
+        "playstation",
+        "nintendo-64",
+        "windows-classic"
+      ],
+      "original_platform": "arcade",
+      "genres": [
+        "fighting"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/mortal-kombat-4.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "command-conquer",
+      "catalog_game_id": "command-conquer",
+      "title": "Command & Conquer",
+      "franchise": "Command & Conquer",
+      "declared_status": "ENGINE_AVAILABLE",
+      "effective_status": "ENGINE_AVAILABLE",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "engine_or_source_build",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D/2.5D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/OpenRA/OpenRA",
+      "source_repository": "https://github.com/OpenRA/OpenRA",
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": null,
+        "controller_support": []
+      },
+      "platforms": [
+        "ms-dos",
+        "windows-classic",
+        "playstation",
+        "sega-saturn"
+      ],
+      "original_platform": "ms-dos",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/command-conquer.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "command-conquer-red-alert",
+      "catalog_game_id": "command-conquer-red-alert",
+      "title": "Command & Conquer: Red Alert",
+      "franchise": "Command & Conquer",
+      "declared_status": "ENGINE_AVAILABLE",
+      "effective_status": "ENGINE_AVAILABLE",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "engine_or_source_build",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D/2.5D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/OpenRA/OpenRA",
+      "source_repository": "https://github.com/OpenRA/OpenRA",
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": null,
+        "controller_support": []
+      },
+      "platforms": [
+        "ms-dos",
+        "windows-classic",
+        "playstation"
+      ],
+      "original_platform": "ms-dos",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/command-conquer-red-alert.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "red-alert-2",
+      "catalog_game_id": "red-alert-2",
+      "title": "Command & Conquer: Red Alert 2",
+      "franchise": "Command & Conquer",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D/2.5D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": "https://chronodivide.com/",
+      "source_url": "https://chronodivide.com/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/red-alert-2.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "command-conquer-yuris-revenge",
+      "catalog_game_id": "command-conquer-yuris-revenge",
+      "title": "Command & Conquer: Yuri's Revenge",
+      "franchise": "Command & Conquer",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D/2.5D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": "https://chronodivide.com/",
+      "source_url": "https://chronodivide.com/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/command-conquer-yuris-revenge.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "command-conquer-tiberian-sun",
+      "catalog_game_id": "command-conquer-tiberian-sun",
+      "title": "Command & Conquer: Tiberian Sun",
+      "franchise": "Command & Conquer",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D/2.5D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/OpenRA/OpenRA",
+      "source_repository": "https://github.com/OpenRA/OpenRA",
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": null,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/command-conquer-tiberian-sun.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "command-conquer-generals",
+      "catalog_game_id": "command-conquer-generals",
+      "title": "Command & Conquer: Generals",
+      "franchise": "Command & Conquer",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Generals",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": true,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/command-conquer-generals.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "command-conquer-generals-zero-hour",
+      "catalog_game_id": "command-conquer-generals-zero-hour",
+      "title": "Command & Conquer: Generals - Zero Hour",
+      "franchise": "Command & Conquer",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Generals",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": true,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/command-conquer-generals-zero-hour.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "command-conquer-3-tiberium-wars",
+      "catalog_game_id": "command-conquer-3-tiberium-wars",
+      "title": "Command & Conquer 3: Tiberium Wars",
+      "franchise": "Command & Conquer",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "3D_HIGH",
+      "graphics_3d": "3D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "xbox-360"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/command-conquer-3-tiberium-wars.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "command-conquer-red-alert-3",
+      "catalog_game_id": "command-conquer-red-alert-3",
+      "title": "Command & Conquer: Red Alert 3",
+      "franchise": "Command & Conquer",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "3D_HIGH",
+      "graphics_3d": "3D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "xbox-360",
+        "playstation-3"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/command-conquer-red-alert-3.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "age-of-empires",
+      "catalog_game_id": "age-of-empires",
+      "title": "Age of Empires",
+      "franchise": "Age of Empires",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D isometric real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://www.ageofempires.com/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": true,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/age-of-empires.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "age-of-empires-ii",
+      "catalog_game_id": "age-of-empires-ii",
+      "title": "Age of Empires II: The Age of Kings",
+      "franchise": "Age of Empires",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D isometric real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-2"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/age-of-empires-ii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "age-of-empires-iii",
+      "catalog_game_id": "age-of-empires-iii",
+      "title": "Age of Empires III",
+      "franchise": "Age of Empires",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "3D_HIGH",
+      "graphics_3d": "3D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/age-of-empires-iii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "age-of-mythology",
+      "catalog_game_id": "age-of-mythology",
+      "title": "Age of Mythology",
+      "franchise": "Age of Mythology",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://www.ageofempires.com/",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": true,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/age-of-mythology.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "warcraft-orcs-and-humans",
+      "catalog_game_id": "warcraft-orcs-and-humans",
+      "title": "Warcraft: Orcs & Humans",
+      "franchise": "Warcraft",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/js-dos/js-dos",
+      "source_repository": "https://github.com/js-dos/js-dos",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "ms-dos"
+      ],
+      "original_platform": "ms-dos",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/warcraft-orcs-and-humans.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "warcraft-ii",
+      "catalog_game_id": "warcraft-ii",
+      "title": "Warcraft II: Tides of Darkness",
+      "franchise": "Warcraft",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/js-dos/js-dos",
+      "source_repository": "https://github.com/js-dos/js-dos",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "ms-dos",
+        "windows-classic",
+        "playstation",
+        "sega-saturn"
+      ],
+      "original_platform": "ms-dos",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/warcraft-ii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "warcraft-iii-reign-of-chaos",
+      "catalog_game_id": "warcraft-iii-reign-of-chaos",
+      "title": "Warcraft III: Reign of Chaos",
+      "franchise": "Warcraft",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://en.wikipedia.org/wiki/Warcraft_III:_Reign_of_Chaos",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": true,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/warcraft-iii-reign-of-chaos.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "starcraft",
+      "catalog_game_id": "starcraft",
+      "title": "StarCraft",
+      "franchise": "StarCraft",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D isometric real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://en.wikipedia.org/wiki/StarCraft_(video_game)",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": true,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/starcraft.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "starcraft-ii",
+      "catalog_game_id": "starcraft-ii",
+      "title": "StarCraft II: Wings of Liberty",
+      "franchise": "StarCraft",
+      "declared_status": "CLOUD_ONLY",
+      "effective_status": "CLOUD_ONLY",
+      "legacy_verification_status": "EXTERNAL_ONLY",
+      "runtime_strategy": "cloud_streaming",
+      "graphics_tier": "3D_HIGH",
+      "graphics_3d": "3D real-time strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://www.xbox.com/en-US/play",
+      "source_url": "https://www.xbox.com/en-US/play",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/starcraft-ii.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "stronghold",
+      "catalog_game_id": "stronghold",
+      "title": "Stronghold",
+      "franchise": "Stronghold",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D isometric castle strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://en.wikipedia.org/wiki/Stronghold_(2001_video_game)",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": true,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy",
+        "strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/stronghold.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "stronghold-crusader",
+      "catalog_game_id": "stronghold-crusader",
+      "title": "Stronghold Crusader",
+      "franchise": "Stronghold",
+      "declared_status": "RESEARCH_REQUIRED",
+      "effective_status": "RESEARCH_REQUIRED",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "research",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D isometric castle strategy",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://en.wikipedia.org/wiki/Stronghold_Crusader",
+      "source_repository": null,
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": true,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "real-time-strategy",
+        "strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/stronghold-crusader.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "super-mario-64",
+      "catalog_game_id": "super-mario-64",
+      "title": "Super Mario 64",
+      "franchise": "Super Mario",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D platformer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": "https://sm64js.com/",
+      "source_url": "https://github.com/sm64js/sm64js",
+      "source_repository": "https://github.com/sm64js/sm64js",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "nintendo-64"
+      ],
+      "original_platform": "nintendo-64",
+      "genres": [
+        "platformer"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/super-mario-64.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "minecraft-1-8-8",
+      "catalog_game_id": "minecraft-1-8-8",
+      "title": "Minecraft 1.8.8",
+      "franchise": "Minecraft",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "3D_VOXEL",
+      "graphics_3d": "3D voxel sandbox",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://wasmarcade.com/minecraft",
+      "source_url": "https://wasmarcade.com/minecraft",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation-3",
+        "xbox-360",
+        "playstation-4",
+        "xbox-one",
+        "nintendo-switch",
+        "wii-u",
+        "playstation-vita",
+        "nintendo-3ds"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "sandbox",
+        "survival"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/minecraft-1-8-8.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "the-simpsons-hit-and-run",
+      "catalog_game_id": "the-simpsons-hit-and-run",
+      "title": "The Simpsons: Hit & Run",
+      "franchise": "The Simpsons",
+      "declared_status": "BROWSER_PORT",
+      "effective_status": "BROWSER_PORT",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "browser_port",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D open-world action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 2,
+      "browser_executable": true,
+      "needs_user_files": false,
+      "gameplay_tested": false,
+      "launch_url": "https://wasmarcade.com/simpsons",
+      "source_url": "https://wasmarcade.com/simpsons",
+      "source_repository": null,
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "gamecube",
+        "playstation-2",
+        "xbox-classic",
+        "windows-classic"
+      ],
+      "original_platform": "gamecube",
+      "genres": [
+        "action-adventure",
+        "racing"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/the-simpsons-hit-and-run.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "crash-bandicoot",
+      "catalog_game_id": "crash-bandicoot",
+      "title": "Crash Bandicoot",
+      "franchise": "Crash Bandicoot",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D platformer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "platformer",
+        "action"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/crash-bandicoot.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "spyro-the-dragon",
+      "catalog_game_id": "spyro-the-dragon",
+      "title": "Spyro the Dragon",
+      "franchise": "Spyro",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D platformer",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "platformer",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/spyro-the-dragon.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "silent-hill",
+      "catalog_game_id": "silent-hill",
+      "title": "Silent Hill",
+      "franchise": "Silent Hill",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_PRE_RENDERED",
+      "graphics_3d": "3D pre-rendered survival horror",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "survival",
+        "action-adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/silent-hill.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "metal-gear-solid",
+      "catalog_game_id": "metal-gear-solid",
+      "title": "Metal Gear Solid",
+      "franchise": "Metal Gear",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D stealth action",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/EmulatorJS/EmulatorJS",
+      "source_repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "playstation"
+      ],
+      "original_platform": "playstation",
+      "genres": [
+        "action-adventure",
+        "strategy"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/metal-gear-solid.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "diablo",
+      "catalog_game_id": "diablo",
+      "title": "Diablo",
+      "franchise": "Diablo",
+      "declared_status": "BYOG_REQUIRED",
+      "effective_status": "BYOG_REQUIRED",
+      "legacy_verification_status": "NEEDS_ASSETS",
+      "runtime_strategy": "bring_your_own_game_files",
+      "graphics_tier": "2D_CLASSIC",
+      "graphics_3d": "2D isometric action RPG",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": true,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": "https://d07riv.github.io/diabloweb/",
+      "source_url": "https://github.com/diasurgical/devilutionX",
+      "source_repository": "https://github.com/diasurgical/devilutionX",
+      "controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "platforms": [
+        "windows-classic",
+        "playstation"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "role-playing",
+        "action",
+        "roguelike"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/diablo.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "morrowind",
+      "catalog_game_id": "morrowind",
+      "title": "The Elder Scrolls III: Morrowind",
+      "franchise": "The Elder Scrolls",
+      "declared_status": "ENGINE_AVAILABLE",
+      "effective_status": "ENGINE_AVAILABLE",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "engine_or_source_build",
+      "graphics_tier": "AAA_3D",
+      "graphics_3d": "3D open-world RPG",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/OpenMW/openmw",
+      "source_repository": "https://github.com/OpenMW/openmw",
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": null,
+        "controller_support": []
+      },
+      "platforms": [
+        "windows-classic",
+        "xbox-classic"
+      ],
+      "original_platform": "windows-classic",
+      "genres": [
+        "role-playing",
+        "adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/morrowind.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "the-legend-of-zelda-ocarina-of-time",
+      "catalog_game_id": "the-legend-of-zelda-ocarina-of-time",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "franchise": "The Legend of Zelda",
+      "declared_status": "ENGINE_AVAILABLE",
+      "effective_status": "ENGINE_AVAILABLE",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "engine_or_source_build",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "id",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 0,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/HarbourMasters/Shipwright",
+      "source_repository": "https://github.com/HarbourMasters/Shipwright",
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": null,
+        "controller_support": []
+      },
+      "platforms": [
+        "nintendo-64",
+        "gamecube"
+      ],
+      "original_platform": "nintendo-64",
+      "genres": [
+        "action-adventure",
+        "adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/the-legend-of-zelda-ocarina-of-time.json",
+      "verify": false
+    },
+    {
+      "manifest_id": "the-legend-of-zelda-majoras-mask",
+      "catalog_game_id": "majoras-mask",
+      "title": "The Legend of Zelda: Majora's Mask",
+      "franchise": "The Legend of Zelda",
+      "declared_status": "ENGINE_AVAILABLE",
+      "effective_status": "ENGINE_AVAILABLE",
+      "legacy_verification_status": "UNVERIFIED",
+      "runtime_strategy": "engine_or_source_build",
+      "graphics_tier": "3D_CLASSIC",
+      "graphics_3d": "3D action-adventure",
+      "matched_existing_game": true,
+      "matched_by": "title",
+      "new_game": false,
+      "route_already_present": true,
+      "new_web_port": false,
+      "catalog_web_port_index": 1,
+      "browser_executable": false,
+      "needs_user_files": true,
+      "gameplay_tested": false,
+      "launch_url": null,
+      "source_url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+      "source_repository": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+      "controls": {
+        "keyboard": null,
+        "mouse": null,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": null,
+        "requires_internet": null,
+        "controller_support": []
+      },
+      "platforms": [
+        "nintendo-64",
+        "gamecube"
+      ],
+      "original_platform": "nintendo-64",
+      "genres": [
+        "action-adventure",
+        "adventure"
+      ],
+      "evidence_file": "validation/reports/aaa-evidence/the-legend-of-zelda-majoras-mask.json",
+      "verify": false
+    }
+  ],
+  "notes": [
+    "This file is generated by scripts/apply-aaa-discovery.mjs from catalog/aaa-discovery.json.",
+    "Matched existing games keep their existing core fields and existing web ports; a new browser port is appended only when the manifest route is not already linked.",
+    "Declared discovery status is not a playable claim. A real Playwright pass is required before any web port becomes PLAYABLE or any entry becomes PLAYABLE_VERIFIED.",
+    "status PLAYABLE_VERIFIED in the manifest is only effective after validation/aaa-verification.json records passed evidence."
+  ]
+}

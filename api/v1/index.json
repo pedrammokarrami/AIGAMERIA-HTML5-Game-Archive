@@ -4,7 +4,9 @@
     "catalog/games.json",
     "catalog/platforms.json",
     "catalog/genres.json",
-    "catalog/sources.json"
+    "catalog/sources.json",
+    "catalog/aaa-discovery.json",
+    "validation/aaa-verification.json"
   ],
   "endpoints": {
     "all_games": "api/v1/games.json",
@@ -14,7 +16,8 @@
     "genres": "api/v1/genres.json",
     "sources": "api/v1/sources.json",
     "search_index": "api/v1/search-index.json",
-    "stats": "api/v1/stats.json"
+    "stats": "api/v1/stats.json",
+    "aaa_games": "api/v1/aaa-games.json"
   },
   "filters": {
     "name": "title, aliases",
@@ -23,10 +26,14 @@
     "verification_status": "web_ports[].verification_status",
     "technology": "web_ports[].technology[]",
     "license": "web_ports[].license, legal_status",
-    "platform": "original_platform, platform_releases[].platform"
+    "platform": "original_platform, platform_releases[].platform",
+    "aaa_status": "api/v1/aaa-games.json games[].status",
+    "aaa_graphics_tier": "api/v1/aaa-games.json games[].graphics_tier",
+    "aaa_runtime_strategy": "api/v1/aaa-games.json games[].runtime_strategy"
   },
   "notes": [
     "The static API is independent of any emulator. AIGAMERIA may fetch these files directly from GitHub or GitHub Pages.",
-    "Only web ports with verification_status PLAYABLE have passed an automated Playwright probe. UNVERIFIED entries are explicitly not playable claims."
+    "Only web ports with verification_status PLAYABLE have passed an automated Playwright probe. UNVERIFIED entries are explicitly not playable claims.",
+    "api/v1/aaa-games.json is the separate AAA and high-graphics discovery layer. Its status is PLAYABLE_VERIFIED only when validation/aaa-verification.json records passing real Playwright evidence; other entries keep their declared discovery status."
   ]
 }

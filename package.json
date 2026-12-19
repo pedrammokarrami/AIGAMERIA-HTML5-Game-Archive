@@ -7,12 +7,15 @@
   "license": "MIT",
   "scripts": {
     "discover": "node scripts/discover-sources.mjs",
-    "validate": "node scripts/validate-games.mjs && node scripts/deduplicate.mjs",
+    "validate": "node scripts/apply-aaa-discovery.mjs && node scripts/validate-games.mjs && node scripts/deduplicate.mjs",
     "validate:links": "node scripts/validate-links.mjs",
     "build:catalog": "node scripts/build-catalog.mjs",
     "test": "playwright test",
     "verify": "npm run validate && npm run test",
-    "apply:verification": "node scripts/apply-verification.mjs"
+    "apply:verification": "node scripts/apply-verification.mjs",
+    "aaa:merge": "node scripts/apply-aaa-discovery.mjs",
+    "aaa:verify": "node scripts/aaa-apply-verification.mjs",
+    "aaa:report": "node scripts/build-aaa-report.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

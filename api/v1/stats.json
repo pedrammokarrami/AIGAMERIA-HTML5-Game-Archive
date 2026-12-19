@@ -4,31 +4,33 @@
     "catalog/games.json",
     "catalog/platforms.json",
     "catalog/sources.json",
-    "catalog/genres.json"
+    "catalog/genres.json",
+    "catalog/aaa-discovery.json",
+    "validation/aaa-verification.json"
   ],
   "metrics": {
     "games": {
-      "total": 48,
-      "with_web_ports": 48,
-      "with_playable_web_port": 6,
+      "total": 152,
+      "with_web_ports": 152,
+      "with_playable_web_port": 8,
       "with_partial_web_port_only": 0,
       "by_best_status": {
-        "PLAYABLE": 6,
+        "PLAYABLE": 8,
         "PARTIALLY_PLAYABLE": 0,
-        "EXTERNAL_ONLY": 20,
-        "NEEDS_ASSETS": 13,
+        "EXTERNAL_ONLY": 39,
+        "NEEDS_ASSETS": 70,
         "BROKEN": 2,
-        "UNVERIFIED": 6,
+        "UNVERIFIED": 32,
         "UNAVAILABLE": 1
       },
       "by_legal_status": {
         "OPEN_LICENSE": 5,
-        "UNVERIFIED": 38,
-        "PARTIAL_OPEN_LICENSE": 5
+        "UNVERIFIED": 88,
+        "PARTIAL_OPEN_LICENSE": 59
       },
       "open_license": 5,
-      "partial_open_license": 5,
-      "unverified_legal": 38,
+      "partial_open_license": 59,
+      "unverified_legal": 88,
       "multi_port_games": [
         {
           "id": "doom",
@@ -46,6 +48,36 @@
           ]
         },
         {
+          "id": "prince-of-persia",
+          "title": "Prince of Persia",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "DOS.Zone js-dos build",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "AAA discovery: js-dos / DOSBox-WASM",
+              "verification_status": "NEEDS_ASSETS"
+            }
+          ]
+        },
+        {
+          "id": "warcraft-ii",
+          "title": "Warcraft II: Tides of Darkness",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "DOS.Zone js-dos build",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "AAA discovery: js-dos / DOSBox-WASM",
+              "verification_status": "NEEDS_ASSETS"
+            }
+          ]
+        },
+        {
           "id": "counter-strike-1-6",
           "title": "Counter-Strike 1.6",
           "web_port_count": 2,
@@ -57,6 +89,36 @@
             {
               "name": "WebXash (browser GoldSrc build)",
               "verification_status": "NEEDS_ASSETS"
+            }
+          ]
+        },
+        {
+          "id": "quake",
+          "title": "Quake",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "NetQuake.io",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "AAA discovery: Qwasm (GMH-Code)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "quake-ii",
+          "title": "Quake II",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "q2.pieter.com browser edition",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "AAA discovery: Qwasm2 (GMH-Code)",
+              "verification_status": "PLAYABLE"
             }
           ]
         },
@@ -78,7 +140,7 @@
         {
           "id": "the-simpsons-hit-and-run",
           "title": "The Simpsons: Hit & Run",
-          "web_port_count": 2,
+          "web_port_count": 3,
           "web_ports": [
             {
               "name": "shar-wasm",
@@ -87,43 +149,123 @@
             {
               "name": "Vheissu Three.js reconstruction",
               "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "AAA discovery: WASM Arcade native WASM port",
+              "verification_status": "UNVERIFIED"
+            }
+          ]
+        },
+        {
+          "id": "need-for-speed-most-wanted",
+          "title": "Need for Speed: Most Wanted",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "NFSMW Online",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "AAA discovery: NFSMW Online / dezm0n web port",
+              "verification_status": "UNVERIFIED"
+            }
+          ]
+        },
+        {
+          "id": "super-mario-64",
+          "title": "Super Mario 64",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Super Mario 64 Multiplayer (browser)",
+              "verification_status": "UNVERIFIED"
+            },
+            {
+              "name": "AAA discovery: sm64js / sm64 WebAssembly decompilation ports",
+              "verification_status": "NEEDS_ASSETS"
+            }
+          ]
+        },
+        {
+          "id": "majoras-mask",
+          "title": "The Legend of Zelda: Majora's Mask",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Zelda64Recomp web fork",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "AAA discovery: Zelda64Recomp / browser research",
+              "verification_status": "UNVERIFIED"
+            }
+          ]
+        },
+        {
+          "id": "tekken-5",
+          "title": "Tekken 5",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Tekken 5 Online",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "AAA discovery: TabStationToo (PCSX2 WASM)",
+              "verification_status": "NEEDS_ASSETS"
+            }
+          ]
+        },
+        {
+          "id": "god-of-war-chains-of-olympus",
+          "title": "God of War: Chains of Olympus",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "PSP Web Recomp",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "AAA discovery: EmulatorJS (PSP core)",
+              "verification_status": "NEEDS_ASSETS"
             }
           ]
         }
       ]
     },
     "web_ports": {
-      "total": 52,
-      "playable": 6,
+      "total": 166,
+      "playable": 8,
       "partially_playable": 0,
-      "external_only": 21,
-      "needs_assets": 13,
-      "unverified": 8,
+      "external_only": 45,
+      "needs_assets": 71,
+      "unverified": 38,
       "broken": 3,
       "unavailable": 1,
       "by_status": {
-        "PLAYABLE": 6,
+        "PLAYABLE": 8,
         "PARTIALLY_PLAYABLE": 0,
-        "EXTERNAL_ONLY": 21,
-        "NEEDS_ASSETS": 13,
+        "EXTERNAL_ONLY": 45,
+        "NEEDS_ASSETS": 71,
         "BROKEN": 3,
-        "UNVERIFIED": 8,
+        "UNVERIFIED": 38,
         "UNAVAILABLE": 1
       }
     },
     "platforms": {
-      "total": 38,
-      "with_any_game": 13,
-      "with_playable_browser_game": 3,
-      "with_playable_or_partial_browser_game": 3,
+      "total": 45,
+      "with_any_game": 33,
+      "with_playable_browser_game": 5,
+      "with_playable_or_partial_browser_game": 5,
       "by_family": {
         "PC & Browser Native": 8,
-        "Microsoft": 27,
-        "Sony": 8,
-        "Nintendo": 6,
-        "Sega": 2,
-        "Arcade": 2,
-        "Atari": 1
+        "Microsoft": 175,
+        "Sony": 107,
+        "Nintendo": 64,
+        "Sega": 22,
+        "Arcade": 14,
+        "Atari": 1,
+        "Other": 1
       },
       "stats": {
         "nintendo-arcade-classics": {
@@ -158,8 +300,8 @@
           "family": "Nintendo",
           "release_year": 1990,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 6,
+          "web_port_count": 6,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -171,8 +313,8 @@
           "family": "Nintendo",
           "release_year": 1989,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 5,
+          "web_port_count": 5,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -184,8 +326,8 @@
           "family": "Nintendo",
           "release_year": 1998,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 1,
+          "web_port_count": 1,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -197,8 +339,8 @@
           "family": "Nintendo",
           "release_year": 2001,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 7,
+          "web_port_count": 7,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -210,8 +352,8 @@
           "family": "Nintendo",
           "release_year": 1996,
           "browser_track": "browser_candidate",
-          "game_count": 4,
-          "web_port_count": 4,
+          "game_count": 8,
+          "web_port_count": 10,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -223,8 +365,8 @@
           "family": "Nintendo",
           "release_year": 2004,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 8,
+          "web_port_count": 8,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -236,8 +378,8 @@
           "family": "Nintendo",
           "release_year": 2011,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 1,
+          "web_port_count": 1,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -249,8 +391,8 @@
           "family": "Sony",
           "release_year": 1994,
           "browser_track": "browser_candidate",
-          "game_count": 2,
-          "web_port_count": 2,
+          "game_count": 23,
+          "web_port_count": 23,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -262,8 +404,8 @@
           "family": "Sony",
           "release_year": 2000,
           "browser_track": "browser_candidate",
-          "game_count": 5,
-          "web_port_count": 6,
+          "game_count": 42,
+          "web_port_count": 45,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -275,8 +417,8 @@
           "family": "Sony",
           "release_year": 2004,
           "browser_track": "browser_candidate",
-          "game_count": 1,
-          "web_port_count": 1,
+          "game_count": 11,
+          "web_port_count": 12,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -288,8 +430,8 @@
           "family": "Sony",
           "release_year": 2011,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 1,
+          "web_port_count": 1,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -301,8 +443,8 @@
           "family": "Sony",
           "release_year": 2006,
           "browser_track": "unsupported_research",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 22,
+          "web_port_count": 22,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -314,8 +456,8 @@
           "family": "Sony",
           "release_year": 2013,
           "browser_track": "unsupported_research",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 8,
+          "web_port_count": 8,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -353,8 +495,8 @@
           "family": "Sega",
           "release_year": 1988,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 6,
+          "web_port_count": 6,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -379,8 +521,8 @@
           "family": "Sega",
           "release_year": 1990,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 4,
+          "web_port_count": 4,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -392,8 +534,8 @@
           "family": "Sega",
           "release_year": 1994,
           "browser_track": "research_only",
-          "game_count": 1,
-          "web_port_count": 1,
+          "game_count": 4,
+          "web_port_count": 4,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -470,10 +612,10 @@
           "family": "Microsoft",
           "release_year": 1981,
           "browser_track": "browser_candidate",
-          "game_count": 9,
-          "web_port_count": 10,
-          "browser_playable_games": 0,
-          "browser_playable_web_ports": 0,
+          "game_count": 12,
+          "web_port_count": 16,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
         },
@@ -483,10 +625,10 @@
           "family": "Microsoft",
           "release_year": 1995,
           "browser_track": "browser_candidate",
-          "game_count": 16,
-          "web_port_count": 19,
-          "browser_playable_games": 0,
-          "browser_playable_web_ports": 0,
+          "game_count": 97,
+          "web_port_count": 104,
+          "browser_playable_games": 2,
+          "browser_playable_web_ports": 2,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
         },
@@ -496,8 +638,8 @@
           "family": "Microsoft",
           "release_year": 2001,
           "browser_track": "browser_candidate",
-          "game_count": 2,
-          "web_port_count": 3,
+          "game_count": 27,
+          "web_port_count": 29,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -509,8 +651,8 @@
           "family": "Microsoft",
           "release_year": 2005,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 31,
+          "web_port_count": 31,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -522,8 +664,8 @@
           "family": "Arcade",
           "release_year": null,
           "browser_track": "browser_candidate",
-          "game_count": 2,
-          "web_port_count": 2,
+          "game_count": 13,
+          "web_port_count": 14,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -561,8 +703,8 @@
           "family": "Arcade",
           "release_year": 1988,
           "browser_track": "research_only",
-          "game_count": 0,
-          "web_port_count": 0,
+          "game_count": 1,
+          "web_port_count": 1,
           "browser_playable_games": 0,
           "browser_playable_web_ports": 0,
           "browser_partial_games": 0,
@@ -619,6 +761,97 @@
           "browser_playable_web_ports": 4,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
+        },
+        "gamecube": {
+          "id": "gamecube",
+          "name": "Nintendo GameCube",
+          "family": "Nintendo",
+          "release_year": 2001,
+          "browser_track": "research_only",
+          "game_count": 14,
+          "web_port_count": 14,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "wii": {
+          "id": "wii",
+          "name": "Nintendo Wii",
+          "family": "Nintendo",
+          "release_year": 2006,
+          "browser_track": "research_only",
+          "game_count": 9,
+          "web_port_count": 9,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "wii-u": {
+          "id": "wii-u",
+          "name": "Nintendo Wii U",
+          "family": "Nintendo",
+          "release_year": 2012,
+          "browser_track": "research_only",
+          "game_count": 2,
+          "web_port_count": 2,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "nintendo-switch": {
+          "id": "nintendo-switch",
+          "name": "Nintendo Switch",
+          "family": "Nintendo",
+          "release_year": 2017,
+          "browser_track": "research_only",
+          "game_count": 1,
+          "web_port_count": 1,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "dreamcast": {
+          "id": "dreamcast",
+          "name": "Dreamcast",
+          "family": "Sega",
+          "release_year": 1998,
+          "browser_track": "research_only",
+          "game_count": 7,
+          "web_port_count": 7,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "pc-engine": {
+          "id": "pc-engine",
+          "name": "PC Engine / TurboGrafx-16",
+          "family": "Other",
+          "release_year": 1987,
+          "browser_track": "browser_candidate",
+          "game_count": 1,
+          "web_port_count": 1,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "xbox-one": {
+          "id": "xbox-one",
+          "name": "Xbox One",
+          "family": "Microsoft",
+          "release_year": 2013,
+          "browser_track": "unsupported_research",
+          "game_count": 8,
+          "web_port_count": 8,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
         }
       }
     },
@@ -626,29 +859,29 @@
       "total": 25,
       "counts": {
         "puzzle": 3,
-        "adventure": 5,
-        "role-playing": 5,
-        "survival": 2,
+        "adventure": 7,
+        "role-playing": 6,
+        "survival": 7,
         "text-adventure": 1,
-        "arcade": 6,
-        "racing": 5,
+        "arcade": 13,
+        "racing": 14,
         "maze": 2,
         "casual": 1,
         "endless-runner": 1,
-        "strategy": 1,
+        "strategy": 4,
         "turn-based-strategy": 1,
         "4x": 1,
-        "first-person-shooter": 10,
-        "platformer": 8,
-        "action": 10,
-        "real-time-strategy": 3,
+        "first-person-shooter": 17,
+        "platformer": 19,
+        "action": 30,
+        "real-time-strategy": 21,
         "point-and-click": 2,
-        "action-adventure": 8,
+        "action-adventure": 46,
         "roguelike": 2,
         "sandbox": 1,
         "party": 1,
-        "sports": 2,
-        "fighting": 1,
+        "sports": 17,
+        "fighting": 15,
         "shoot-em-up": 1
       }
     },
@@ -659,26 +892,34 @@
       "1987": 1,
       "1989": 1,
       "1990": 1,
-      "1991": 1,
-      "1992": 2,
-      "1993": 2,
-      "1995": 1,
-      "1996": 6,
-      "1997": 2,
-      "1998": 2,
-      "1999": 1,
-      "2000": 3,
-      "2001": 4,
-      "2003": 4,
-      "2004": 1,
-      "2005": 1,
-      "2006": 1,
-      "2008": 1,
-      "2009": 1,
+      "1991": 2,
+      "1992": 3,
+      "1993": 4,
+      "1994": 1,
+      "1995": 4,
+      "1996": 9,
+      "1997": 7,
+      "1998": 9,
+      "1999": 9,
+      "2000": 6,
+      "2001": 9,
+      "2002": 8,
+      "2003": 10,
+      "2004": 11,
+      "2005": 7,
+      "2006": 8,
+      "2007": 6,
+      "2008": 8,
+      "2009": 2,
+      "2010": 5,
       "2011": 1,
       "2012": 3,
-      "2013": 1,
-      "2014": 4
+      "2013": 6,
+      "2014": 4,
+      "2015": 1,
+      "2016": 1,
+      "2018": 1,
+      "2022": 1
     },
     "sources": {
       "total": 15,
@@ -695,5 +936,135 @@
     "BROKEN": "A real test attempted the page and failed; see known_issues/test_report.",
     "UNVERIFIED": "Identified from a source, but no independent Playwright verification has passed yet.",
     "UNAVAILABLE": "The source or launch page is unavailable."
+  },
+  "aaa_discovery": {
+    "source_manifest": "catalog/aaa-discovery.json",
+    "verification_file": "validation/aaa-verification.json",
+    "api_file": "api/v1/aaa-games.json",
+    "counts": {
+      "total": 123,
+      "by_status": {
+        "PLAYABLE_VERIFIED": 2,
+        "BROWSER_PORT": 17,
+        "ENGINE_AVAILABLE": 5,
+        "BYOG_REQUIRED": 63,
+        "CLOUD_ONLY": 24,
+        "RESEARCH_REQUIRED": 12,
+        "BLOCKED": 0
+      },
+      "by_declared_status": {
+        "PLAYABLE_VERIFIED": 0,
+        "BROWSER_PORT": 19,
+        "ENGINE_AVAILABLE": 5,
+        "BYOG_REQUIRED": 63,
+        "CLOUD_ONLY": 24,
+        "RESEARCH_REQUIRED": 12,
+        "BLOCKED": 0
+      },
+      "by_graphics_tier": {
+        "AAA_3D": 54,
+        "3D_HIGH": 8,
+        "3D_CLASSIC": 34,
+        "2D_CLASSIC": 21,
+        "3D_PRE_RENDERED": 5,
+        "3D_VOXEL": 1
+      },
+      "by_franchise": {
+        "Need for Speed": 4,
+        "Burnout": 2,
+        "TrackMania": 1,
+        "FlatOut": 1,
+        "Midtown Madness": 1,
+        "Grand Theft Auto": 5,
+        "Mafia": 1,
+        "Max Payne": 2,
+        "Driver": 1,
+        "Bully": 1,
+        "Tomb Raider": 8,
+        "Prince of Persia": 6,
+        "Resident Evil": 4,
+        "Devil May Cry": 2,
+        "God of War": 3,
+        "Assassin's Creed": 4,
+        "Splinter Cell": 6,
+        "Counter-Strike": 2,
+        "Quake": 3,
+        "Unreal": 2,
+        "Half-Life": 2,
+        "Doom": 1,
+        "Halo": 3,
+        "FIFA": 5,
+        "Pro Evolution Soccer": 4,
+        "NBA": 2,
+        "NBA 2K": 1,
+        "WWE": 3,
+        "Tekken": 4,
+        "Street Fighter": 4,
+        "Mortal Kombat": 4,
+        "Command & Conquer": 9,
+        "Age of Empires": 3,
+        "Age of Mythology": 1,
+        "Warcraft": 3,
+        "StarCraft": 2,
+        "Stronghold": 2,
+        "Super Mario": 1,
+        "Minecraft": 1,
+        "The Simpsons": 1,
+        "Crash Bandicoot": 1,
+        "Spyro": 1,
+        "Silent Hill": 1,
+        "Metal Gear": 1,
+        "Diablo": 1,
+        "The Elder Scrolls": 1,
+        "The Legend of Zelda": 2
+      },
+      "by_platform": {
+        "playstation-2": 43,
+        "gamecube": 17,
+        "xbox-classic": 29,
+        "windows-classic": 95,
+        "game-boy-advance": 7,
+        "nintendo-ds": 9,
+        "xbox-360": 33,
+        "wii": 9,
+        "playstation-3": 23,
+        "playstation-4": 9,
+        "xbox-one": 9,
+        "playstation": 24,
+        "game-boy-color": 1,
+        "sega-saturn": 5,
+        "ms-dos": 7,
+        "dreamcast": 8,
+        "psp": 11,
+        "snes": 7,
+        "mega-drive": 7,
+        "game-boy": 6,
+        "nintendo-64": 6,
+        "wii-u": 3,
+        "nintendo-3ds": 2,
+        "playstation-vita": 2,
+        "nintendo-switch": 2,
+        "arcade": 12,
+        "game-gear": 4,
+        "pc-engine": 1,
+        "cps1": 1
+      },
+      "by_runtime_strategy": {
+        "bring_your_own_game_files": 63,
+        "browser_port": 17,
+        "cloud_streaming": 24,
+        "research": 12,
+        "verified_browser_play": 2,
+        "engine_or_source_build": 5
+      },
+      "by_legal_status": {
+        "UNVERIFIED": 55,
+        "PARTIAL_OPEN_LICENSE": 68
+      },
+      "browser_executable": 106,
+      "needs_user_files": 81,
+      "gameplay_tested": 2,
+      "high_graphics_3d": 62
+    }
   }
 }

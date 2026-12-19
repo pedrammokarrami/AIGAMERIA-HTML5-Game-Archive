@@ -5,7 +5,7 @@
     "PLAYABLE",
     "PARTIALLY_PLAYABLE"
   ],
-  "count": 6,
+  "count": 8,
   "note": "This file only contains games with a web port that passed a real Playwright probe (PLAYABLE) or the limited checks documented for PARTIALLY_PLAYABLE. UNVERIFIED, EXTERNAL_ONLY and NEEDS_ASSETS entries are excluded.",
   "games": [
     {
@@ -61,7 +61,7 @@
           "legal_status": "OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "known_issues": [],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": 2013,
@@ -124,7 +124,7 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "known_issues": [],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": 2014,
@@ -189,7 +189,7 @@
           "legal_status": "OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "known_issues": [],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": 2012,
@@ -255,7 +255,7 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "known_issues": [],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -268,6 +268,313 @@
       "artwork": [],
       "legal_status": "PARTIAL_OPEN_LICENSE",
       "notes": []
+    },
+    {
+      "id": "quake",
+      "title": "Quake",
+      "aliases": [],
+      "developer": "id Software",
+      "publisher": "GT Interactive",
+      "original_release_year": 1996,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "ms-dos",
+      "platform_releases": [
+        {
+          "platform": "ms-dos",
+          "release_year": 1996,
+          "is_original": true,
+          "region": null,
+          "notes": "Original 1996 release also shipped for Windows; the DOS lineage is used for classification."
+        },
+        {
+          "platform": "windows-classic",
+          "release_year": 1996,
+          "is_original": false,
+          "region": null,
+          "notes": "GLQuake and Windows release."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "NetQuake.io",
+          "source_url": "https://www.netquake.io/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "Quake engine (NetQuake)",
+          "launch_url": "https://www.netquake.io/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated source lists it as free demo and multiplayer; not Playwright-tested in this first pass."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Quake engine source has a GPL lineage; this review did not independently verify the site's build license."
+          ]
+        },
+        {
+          "name": "AAA discovery: Qwasm (GMH-Code)",
+          "source_url": "https://github.com/GMH-Code/Qwasm",
+          "source_repository": "https://github.com/GMH-Code/Qwasm",
+          "technology": [
+            "WebAssembly",
+            "WebGL",
+            "HTML5"
+          ],
+          "engine": "Quake engine compiled to WebAssembly (WebGL/software renderer)",
+          "launch_url": "https://qwasm.m-h.org.uk/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Quake shareware license; GPL engine lineage; original data proprietary",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "known_issues": [
+            "Shareware Episode 1 is the verified demo target; full game needs user PAK1.PAK; shareware license terms apply.",
+            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json."
+          ],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": null,
+          "notes": [
+            "AAA discovery manifest status: BROWSER_PORT.",
+            "Project: Qwasm (GMH-Code).",
+            "Source: https://github.com/GMH-Code/Qwasm"
+          ],
+          "aaa_discovery_id": "quake",
+          "aaa_discovery_source": "catalog/aaa-discovery.json",
+          "aaa_gameplay_tested": true,
+          "aaa_verified_at": "2026-12-19"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [],
+      "aaa_collection": true,
+      "aaa_manifest": "catalog/aaa-discovery.json",
+      "aaa_discovery_id": "quake",
+      "aaa_status": "BROWSER_PORT",
+      "aaa_effective_status": "PLAYABLE_VERIFIED",
+      "aaa_franchise": "Quake",
+      "aaa_graphics_tier": "3D_CLASSIC",
+      "aaa_graphics_3d": "3D first-person shooter",
+      "aaa_project": "Qwasm (GMH-Code)",
+      "aaa_engine": "Quake engine compiled to WebAssembly (WebGL/software renderer)",
+      "aaa_runtime_strategy": "browser_port",
+      "aaa_browser_executable": true,
+      "aaa_needs_user_files": false,
+      "aaa_gameplay_tested": true,
+      "aaa_controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "aaa_limitations": "Shareware Episode 1 is the verified demo target; full game needs user PAK1.PAK; shareware license terms apply.",
+      "aaa_source_repository": "https://github.com/GMH-Code/Qwasm",
+      "aaa_source_url": "https://qwasm.m-h.org.uk/",
+      "aaa_license": "Quake shareware license; GPL engine lineage; original data proprietary",
+      "aaa_legal": "PARTIAL_OPEN_LICENSE",
+      "aaa_requirements": [
+        "Desktop browser with WebAssembly and WebGL",
+        "Shareware quake106.zip auto-downloaded; full game needs PAK1.PAK"
+      ],
+      "aaa_media_url": "https://qwasm.m-h.org.uk/",
+      "aaa_cover_image_url": null,
+      "aaa_maintenance": "Active browser port (2026)",
+      "aaa_last_activity": "2026-12-19 research",
+      "aaa_verified_at": "2026-12-19",
+      "aaa_evidence_file": "validation/reports/aaa-evidence/quake.json"
+    },
+    {
+      "id": "quake-ii",
+      "title": "Quake II",
+      "aliases": [],
+      "developer": "id Software",
+      "publisher": "Activision",
+      "original_release_year": 1997,
+      "genre": [
+        "first-person-shooter"
+      ],
+      "original_platform": "windows-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": 1997,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "q2.pieter.com browser edition",
+          "source_url": "https://q2.pieter.com/",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "WebSockets",
+            "JavaScript"
+          ],
+          "engine": "FTE-based browser multiplayer edition",
+          "launch_url": "https://q2.pieter.com/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [
+            "Curated list calls this an unofficial FTE-based browser multiplayer edition; not tested in this archive."
+          ],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": []
+        },
+        {
+          "name": "AAA discovery: Qwasm2 (GMH-Code)",
+          "source_url": "https://github.com/GMH-Code/Qwasm2",
+          "source_repository": "https://github.com/GMH-Code/Qwasm2",
+          "technology": [
+            "WebAssembly",
+            "WebGL",
+            "HTML5"
+          ],
+          "engine": "Yamagi Quake II compiled to WebAssembly (WebGL 1/2)",
+          "launch_url": "https://qwasm2.m-h.org.uk/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Quake II demo license; GPL engine lineage; original data proprietary",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-19",
+          "known_issues": [
+            "Demo first three levels are the verified target; full game needs user PAK files.",
+            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake-ii.json."
+          ],
+          "test_report": "validation/reports/playwright-results.json",
+          "web_port_release_year": null,
+          "notes": [
+            "AAA discovery manifest status: BROWSER_PORT.",
+            "Project: Qwasm2 (GMH-Code).",
+            "Source: https://github.com/GMH-Code/Qwasm2"
+          ],
+          "aaa_discovery_id": "quake-ii",
+          "aaa_discovery_source": "catalog/aaa-discovery.json",
+          "aaa_gameplay_tested": true,
+          "aaa_verified_at": "2026-12-19"
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [],
+      "aaa_collection": true,
+      "aaa_manifest": "catalog/aaa-discovery.json",
+      "aaa_discovery_id": "quake-ii",
+      "aaa_status": "BROWSER_PORT",
+      "aaa_effective_status": "PLAYABLE_VERIFIED",
+      "aaa_franchise": "Quake",
+      "aaa_graphics_tier": "3D_CLASSIC",
+      "aaa_graphics_3d": "3D first-person shooter",
+      "aaa_project": "Qwasm2 (GMH-Code)",
+      "aaa_engine": "Yamagi Quake II compiled to WebAssembly (WebGL 1/2)",
+      "aaa_runtime_strategy": "browser_port",
+      "aaa_browser_executable": true,
+      "aaa_needs_user_files": false,
+      "aaa_gameplay_tested": true,
+      "aaa_controls": {
+        "keyboard": true,
+        "mouse": true,
+        "gamepad": null,
+        "touch": null,
+        "mobile": null,
+        "desktop": true,
+        "requires_internet": true,
+        "controller_support": [
+          "keyboard",
+          "mouse"
+        ]
+      },
+      "aaa_limitations": "Demo first three levels are the verified target; full game needs user PAK files.",
+      "aaa_source_repository": "https://github.com/GMH-Code/Qwasm2",
+      "aaa_source_url": "https://qwasm2.m-h.org.uk/",
+      "aaa_license": "Quake II demo license; GPL engine lineage; original data proprietary",
+      "aaa_legal": "PARTIAL_OPEN_LICENSE",
+      "aaa_requirements": [
+        "Desktop browser with WebAssembly and WebGL",
+        "q2-314-demo-x86.exe auto-downloaded; full game needs PAK0.PAK"
+      ],
+      "aaa_media_url": "https://qwasm2.m-h.org.uk/",
+      "aaa_cover_image_url": null,
+      "aaa_maintenance": "Active browser port (2026)",
+      "aaa_last_activity": "2026-12-19 research",
+      "aaa_verified_at": "2026-12-19",
+      "aaa_evidence_file": "validation/reports/aaa-evidence/quake-ii.json"
     },
     {
       "id": "battle-city",
@@ -319,7 +626,7 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "known_issues": [
             "Repository description calls it a reverse-engineered browser reimplementation; no repository license was detected."
           ],
@@ -382,7 +689,7 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-17",
+          "last_verified": "2026-12-19",
           "known_issues": [
             "Repository has no detected license; the port is linked, not copied."
           ],
