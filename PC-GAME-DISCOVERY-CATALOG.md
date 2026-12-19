@@ -1,8 +1,8 @@
 # AIGAMERIA PC & Retro Gaming Discovery Catalog
 
-Generated: 2026-12-18
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `bb82ed5bd8560392cd7008cad8b376c6a1dabb67`
-Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50410665539
+Generated: 2026-12-19
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `ffca8e60dd3db10d28088b15927bead73e69b9c8`
+Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50414226957
 
 ## Counts
 
@@ -16,10 +16,10 @@ Run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs
 | Source-vault PC/retro priority projects investigated | 19 |
 | Imported PC/retro browser games | 23 |
 | Imported games with an open or partial-open license classification | 23 |
-| Imported games verified PLAYABLE by real Playwright probes | 17 |
+| Imported games verified PLAYABLE by real Playwright probes | 21 |
 | Imported games verified PARTIALLY_PLAYABLE | 0 |
-| Imported games failed or unavailable in the latest run | 6 |
-| Imported games still pending verification | 0 |
+| Imported games failed or unavailable in the latest run | 1 |
+| Imported games still pending verification | 1 |
 
 ## Discovery method and rules
 
@@ -124,18 +124,18 @@ These are research references for the priority franchises named in the mission. 
 | blockly-games-bird | Blockly Games: Bird | browser-html5 | PLAYABLE | OPEN_LICENSE | 1 | Official Blockly Games page (Bird): PLAYABLE |
 | formula-1-wasm4 | Formula 1 (WASM-4) | browser-html5 | PLAYABLE | OPEN_LICENSE | 1 | Official GitHub Pages build: PLAYABLE |
 | sapper-wasm4 | Sapper (WASM-4) | browser-html5 | PLAYABLE | OPEN_LICENSE | 1 | Official GitHub Pages build: PLAYABLE |
-| javascript-racer | Javascript Racer | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: BROKEN |
+| javascript-racer | Javascript Racer | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-tetris | Javascript Tetris | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-breakout | Javascript Breakout | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-pong | Javascript Pong | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
-| javascript-snakes | Javascript Snakes | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: BROKEN |
-| javascript-gauntlet | Javascript Gauntlet | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: BROKEN |
-| javascript-delta | Javascript Delta | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: BROKEN |
+| javascript-snakes | Javascript Snakes | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
+| javascript-gauntlet | Javascript Gauntlet | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
+| javascript-delta | Javascript Delta | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | javascript-tiny-platformer | Javascript Tiny Platformer | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official author browser build: PLAYABLE |
 | js13k-2026-panzercorn | Panzercorn | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-prismhoof | PRISMHOOF | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
-| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
-| js13k-2026-unifrost | Unifrost | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: BROKEN |
+| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: BROKEN |
+| js13k-2026-unifrost | Unifrost | browser-html5 | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: NEEDS_COMPATIBILITY_TEST |
 | js13k-2026-out-of-office | Out Of Office | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-unicorn-tycoon | Unicorn Tycoon | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-unicorn-rescue | Unicorn Rescue | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
@@ -145,7 +145,7 @@ These are research references for the priority franchises named in the mission. 
 | js13k-2026-rainbow-fight | Rainbow Fight | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-unicorn-mining-co | Unicorn Mining Co | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-dr1ll3r | DR1LL3R | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
-| js13k-2026-railbow | RAILBOW | browser-html5 | BROKEN | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: BROKEN |
+| js13k-2026-railbow | RAILBOW | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 | js13k-2026-rainbowball-2 | Rainbowball 2 | browser-html5 | PLAYABLE | PARTIAL_OPEN_LICENSE | 1 | Official js13kGames browser build: PLAYABLE |
 
 ## Source-vault PC/retro priority projects investigated

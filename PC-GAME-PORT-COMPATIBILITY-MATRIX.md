@@ -1,7 +1,7 @@
 # AIGAMERIA PC Game Port Compatibility Matrix
 
-Generated: 2026-12-18
-Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `bb82ed5bd8560392cd7008cad8b376c6a1dabb67`
+Generated: 2026-12-19
+Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `ffca8e60dd3db10d28088b15927bead73e69b9c8`
 
 ## Platform summary
 
@@ -9,7 +9,7 @@ Branch: `mission/pc-retro-expansion-2026-12-18` · Commit: `bb82ed5bd8560392cd70
 |---|---|---|---|---|
 | DOS Classics | ms-dos | 9 | 0 | 9 |
 | Windows Classics | windows-classic | 17 | 1 | 16 |
-| Browser-Native Retro | browser-html5 | 36 | 29 | 7 |
+| Browser-Native Retro | browser-html5 | 36 | 33 | 3 |
 
 ## Imported PC/retro browser games
 
@@ -17,18 +17,18 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 
 | Game | Launch | Runtime type | Desktop probe | Mobile viewport check | Controls | User files required | Verification evidence |
 |---|---|---|---|---|---|---|---|
-| Javascript Racer (javascript-racer) | https://jakesgordon.com/games/racer | browser-html5-javascript | BROKEN | not tested | keyboard | none | validation/reports/playwright-results.json |
+| Javascript Racer (javascript-racer) | https://jakesgordon.com/games/racer | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Tetris (javascript-tetris) | https://jakesgordon.com/games/tetris | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Breakout (javascript-breakout) | https://jakesgordon.com/games/breakout | browser-html5-javascript | PLAYABLE | non-blank; touch effect not observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Pong (javascript-pong) | https://jakesgordon.com/games/pong | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
-| Javascript Snakes (javascript-snakes) | https://jakesgordon.com/games/snakes | browser-html5-javascript | BROKEN | not tested | keyboard | none | validation/reports/playwright-results.json |
-| Javascript Gauntlet (javascript-gauntlet) | https://jakesgordon.com/games/gauntlet | browser-html5-javascript | BROKEN | not tested | keyboard | none | validation/reports/playwright-results.json |
-| Javascript Delta (javascript-delta) | https://jakesgordon.com/games/delta | browser-html5-javascript | BROKEN | not tested | keyboard | none | validation/reports/playwright-results.json |
+| Javascript Snakes (javascript-snakes) | https://jakesgordon.com/games/snakes | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
+| Javascript Gauntlet (javascript-gauntlet) | https://jakesgordon.com/games/gauntlet | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
+| Javascript Delta (javascript-delta) | https://jakesgordon.com/games/delta | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Tiny Platformer (javascript-tiny-platformer) | https://jakesgordon.com/games/tiny-platformer | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Panzercorn (js13k-2026-panzercorn) | https://play.js13kgames.com/panzercorn/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect not observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
 | PRISMHOOF (js13k-2026-prismhoof) | https://play.js13kgames.com/prismhoof/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse | none | validation/reports/playwright-results.json |
-| SUUPAA YUNIKOON (js13k-2026-suupaa-yunikoon) | https://play.js13kgames.com/suupaa-yunikoon/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse | none | validation/reports/playwright-results.json |
-| Unifrost (js13k-2026-unifrost) | https://play.js13kgames.com/unifrost/ | browser-html5-javascript | BROKEN | not tested | keyboard, mouse | none | validation/reports/playwright-results.json |
+| SUUPAA YUNIKOON (js13k-2026-suupaa-yunikoon) | https://play.js13kgames.com/suupaa-yunikoon/ | browser-html5-javascript | BROKEN | non-blank; touch effect observed | keyboard, mouse | none | validation/reports/playwright-results.json |
+| Unifrost (js13k-2026-unifrost) | https://play.js13kgames.com/unifrost/ | browser-html5-javascript | NEEDS_COMPATIBILITY_TEST | not tested | keyboard, mouse | none | none yet |
 | Out Of Office (js13k-2026-out-of-office) | https://play.js13kgames.com/out-of-office/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse | none | validation/reports/playwright-results.json |
 | Unicorn Tycoon (js13k-2026-unicorn-tycoon) | https://play.js13kgames.com/unicorn-tycoon/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
 | Unicorn Rescue (js13k-2026-unicorn-rescue) | https://play.js13kgames.com/unicorn-rescue/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
@@ -38,7 +38,7 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 | Rainbow Fight (js13k-2026-rainbow-fight) | https://play.js13kgames.com/rainbow-fight/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
 | Unicorn Mining Co (js13k-2026-unicorn-mining-co) | https://play.js13kgames.com/unicorn-mining-co/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse | none | validation/reports/playwright-results.json |
 | DR1LL3R (js13k-2026-dr1ll3r) | https://play.js13kgames.com/dr1ll3r/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
-| RAILBOW (js13k-2026-railbow) | https://play.js13kgames.com/railbow/ | browser-html5-javascript | BROKEN | not tested | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
+| RAILBOW (js13k-2026-railbow) | https://play.js13kgames.com/railbow/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
 | Rainbowball 2 (js13k-2026-rainbowball-2) | https://play.js13kgames.com/rainbowball-2/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
 
 ## All PC-platform archive records
@@ -83,18 +83,18 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 | blockly-games-bird | Blockly Games: Bird | browser-html5 | PLAYABLE | PLAYABLE | OPEN_LICENSE | no |
 | formula-1-wasm4 | Formula 1 (WASM-4) | browser-html5 | PLAYABLE | PLAYABLE | OPEN_LICENSE | no |
 | sapper-wasm4 | Sapper (WASM-4) | browser-html5 | PLAYABLE | PLAYABLE | OPEN_LICENSE | no |
-| javascript-racer | Javascript Racer | browser-html5 | BROKEN | BROKEN | PARTIAL_OPEN_LICENSE | no |
+| javascript-racer | Javascript Racer | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | javascript-tetris | Javascript Tetris | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | javascript-breakout | Javascript Breakout | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | javascript-pong | Javascript Pong | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
-| javascript-snakes | Javascript Snakes | browser-html5 | BROKEN | BROKEN | PARTIAL_OPEN_LICENSE | no |
-| javascript-gauntlet | Javascript Gauntlet | browser-html5 | BROKEN | BROKEN | PARTIAL_OPEN_LICENSE | no |
-| javascript-delta | Javascript Delta | browser-html5 | BROKEN | BROKEN | PARTIAL_OPEN_LICENSE | no |
+| javascript-snakes | Javascript Snakes | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
+| javascript-gauntlet | Javascript Gauntlet | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
+| javascript-delta | Javascript Delta | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | javascript-tiny-platformer | Javascript Tiny Platformer | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-panzercorn | Panzercorn | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-prismhoof | PRISMHOOF | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
-| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
-| js13k-2026-unifrost | Unifrost | browser-html5 | BROKEN | BROKEN | PARTIAL_OPEN_LICENSE | no |
+| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | browser-html5 | BROKEN | BROKEN | PARTIAL_OPEN_LICENSE | no |
+| js13k-2026-unifrost | Unifrost | browser-html5 | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-out-of-office | Out Of Office | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-unicorn-tycoon | Unicorn Tycoon | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-unicorn-rescue | Unicorn Rescue | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
@@ -104,7 +104,7 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 | js13k-2026-rainbow-fight | Rainbow Fight | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-unicorn-mining-co | Unicorn Mining Co | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-dr1ll3r | DR1LL3R | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
-| js13k-2026-railbow | RAILBOW | browser-html5 | BROKEN | BROKEN | PARTIAL_OPEN_LICENSE | no |
+| js13k-2026-railbow | RAILBOW | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 | js13k-2026-rainbowball-2 | Rainbowball 2 | browser-html5 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | no |
 
 ## Compatibility rules
@@ -117,7 +117,7 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 
 ## Remaining blockers
 
-- Imported games still pending verification: 0.
-- Imported games failed or unavailable in the latest run: 6.
+- Imported games still pending verification: 1.
+- Imported games failed or unavailable in the latest run: 1.
 - Archive PC-platform records requiring user files: 8.
 - Mobile compatibility is an observation at 390x844 with touch, not a guarantee for every device or browser.
