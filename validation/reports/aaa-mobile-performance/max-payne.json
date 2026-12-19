@@ -1,0 +1,611 @@
+{
+  "game_id": "max-payne",
+  "title": "Max Payne",
+  "measured_at": "2026-12-19T21:29:25.419Z",
+  "tested_url": "https://maxpayne.cc/?level=part1_level1",
+  "classification": "low_frame_rate_in_ci_browser",
+  "hardware_phone_verified": false,
+  "ci_environment_note": "Measured in headless Chromium on the GitHub Actions runner. The CI Chromium launch uses --enable-unsafe-swiftshader; read renderer.unmasked_renderer in each variant to see which renderer was actually used. A hardware phone device is not exercised; phone playability performance is classified separately from desktop.",
+  "variants_measured": [
+    "phone_390x844_dpr2_baseline",
+    "phone_844x390_dpr2_landscape",
+    "phone_390x844_dpr2_webgl2_compat",
+    "phone_390x844_dpr2_ultralite_profile",
+    "phone_390x844_dpr1",
+    "desktop_1280x720_dpr1_reference"
+  ],
+  "observations": [
+    "Both the desktop and phone contexts ran at low rAF rates in the CI browser; this is a CI browser/rendering limit, not a separate phone-only finding.",
+    "DPR 1 measured 10 fps against the DPR 2 baseline 6.7 fps."
+  ],
+  "variants": [
+    {
+      "id": "phone_390x844_dpr2_baseline",
+      "description": "Phone profile 390x844, DPR 2, game default renderer/profile (the same profile as the recorded mobile evidence).",
+      "url": "https://maxpayne.cc/?level=part1_level1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "http_status": 200,
+      "final_url": "https://maxpayne.cc/?level=part1_level1",
+      "boot_cleared": true,
+      "canvas_visible": true,
+      "gameplay_frame_visible": false,
+      "raf_fps": {
+        "measured": true,
+        "frames": 21,
+        "measured_ms": 3069,
+        "median_frame_ms": 149.99,
+        "fps": 6.7
+      },
+      "engine_present": {
+        "events_found": 22,
+        "first": {
+          "count": 1,
+          "width": 1264,
+          "height": 584,
+          "seconds": 1
+        },
+        "last": {
+          "count": 2100,
+          "width": 1264,
+          "height": 584,
+          "seconds": 320.5
+        },
+        "cadence_fps": 6.6,
+        "resolutions": [
+          "1264x584"
+        ]
+      },
+      "visible_canvas_updates": {
+        "samples": 6,
+        "changed": 0,
+        "interval_ms": 350,
+        "window_ms": 21209,
+        "changed_ratio": 0
+      },
+      "input_to_visible_change_ms": null,
+      "input_visible_change": false,
+      "storage": {
+        "localStorage": true,
+        "sessionStorage": true,
+        "indexedDB": true,
+        "cacheStorage": true,
+        "opfs": true,
+        "sharedArrayBuffer": true,
+        "localStorageKeys": 3,
+        "storage_estimate": {
+          "quota": 10738122499,
+          "usage": 704259,
+          "usageDetails": {
+            "fileSystem": 704259
+          }
+        },
+        "persistent_storage": false
+      },
+      "renderer": {
+        "webgl": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "unmasked_vendor": "Google Inc. (Google)",
+        "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hardware_concurrency": 4,
+        "device_memory": 16,
+        "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        "device_pixel_ratio": 2,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "visibility_state": "visible"
+      },
+      "page_errors": [],
+      "console_error_count": 0,
+      "duration_ms": 325274,
+      "boot_elapsed_ms": 46746,
+      "canvas_box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "pixel_stats": null,
+      "note": "No non-blank gameplay frame appeared before the frame timeout.",
+      "engine_log_excerpt": "py)PATCH 006356c9 active (tools/recomp/patches.py)PATCH 006356cb active (tools/recomp/patches.py)PATCH 006356cf active (tools/recomp/patches.py)PATCH 004cd61e active (tools/recomp/patches.py)PATCH 004cd66d active (tools/recomp/patches.py)PATCH 1020437f active (tools/recomp/patches.py)PATCH 1002b048 active (tools/recomp/patches.py)heap: compact range 008e0000-1000000010 images mapped, guest memory 352 MBDllMain msvcrt.dll (10803428)DllMain mfc42.dll (106065ff)LoadLibraryA(C:\\WINDOWS\\system32\\MFC42LOC.DLL) -> not foundDllMain msvcirt.dll (10a01000)DllMain msvcp60.dll (10901000)DllMain rlmfc.dll (100283a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1264x565 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1264x584 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1264x584 at 1.0 sCreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 104387 played 103012 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 318784 played 317284 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0files: pack boot read: 3517 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldRN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 76 (mode 1 level ''): sentd3d8 Present 100: 1264x584 at 14.8 saudio running: mixed 539814 played 538724 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 137 (mode 1 level ''): sentaudio running: mixed 759102 played 757860 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 982325 played 981092 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1198160 played 1197156 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1422504 played 1421156 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1264x584 at 35.2 saudio running: mixed 1641383 played 1640292 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 238audio running: mixed 1886327 played 1885156 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 10084/32767, clipped 0audio running: mixed 2094842 played 2093668 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 64audio running: mixed 2308426 played 2307172 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 254d3d8 Present 300: 1264x584 at 56.0 saudio running: mixed 2543523 played 2542180 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 292d3d8 Present 400: 1264x584 at 75.2 sd3d8 Present 500: 1264x584 at 97.3 sfiles: pack part1_level1 read: 2135 reads 43.7 MB from the pack, 259 reads 2.0 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB heldd3d8 Present 600: 1264x584 at 111.0 sd3d8 Present 700: 1264x584 at 124.7 sd3d8 Present 800: 1264x584 at 138.2 sd3d8 Present 900: 1264x584 at 151.6 sd3d8 Present 1000: 1264x584 at 165.8 sd3d8 Present 1100: 1264x584 at 181.1 sd3d8 Present 1200: 1264x584 at 195.7 sd3d8 Present 1300: 1264x584 at 209.7 sd3d8 Present 1400: 1264x584 at 222.8 sd3d8 Present 1500: 1264x584 at 237.2 sd3d8 Present 1600: 1264x584 at 251.8 sd3d8 Present 1700: 1264x584 at 266.8 sd3d8 Present 1800: 1264x584 at 281.5 sd3d8 Present 1900: 1264x584 at 296.2 sd3d8 Present 2000: 1264x584 at 309.0 sd3d8 Present 2100: 1264x584 at 320.5 s"
+    },
+    {
+      "id": "phone_844x390_dpr2_landscape",
+      "description": "Phone landscape 844x390, DPR 2, game default renderer/profile.",
+      "url": "https://maxpayne.cc/?level=part1_level1",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "http_status": 200,
+      "final_url": "https://maxpayne.cc/?level=part1_level1",
+      "boot_cleared": true,
+      "canvas_visible": true,
+      "gameplay_frame_visible": true,
+      "raf_fps": {
+        "measured": true,
+        "frames": 16,
+        "measured_ms": 3279,
+        "median_frame_ms": 199.99,
+        "fps": 5
+      },
+      "engine_present": {
+        "events_found": 6,
+        "first": {
+          "count": 1,
+          "width": 1264,
+          "height": 584,
+          "seconds": 8.2
+        },
+        "last": {
+          "count": 500,
+          "width": 1264,
+          "height": 584,
+          "seconds": 112.9
+        },
+        "cadence_fps": 4.8,
+        "resolutions": [
+          "1264x584"
+        ]
+      },
+      "visible_canvas_updates": {
+        "samples": 6,
+        "changed": 6,
+        "interval_ms": 350,
+        "window_ms": 45882,
+        "changed_ratio": 1
+      },
+      "input_to_visible_change_ms": 8082,
+      "input_visible_change": true,
+      "storage": {
+        "localStorage": true,
+        "sessionStorage": true,
+        "indexedDB": true,
+        "cacheStorage": true,
+        "opfs": true,
+        "sharedArrayBuffer": true,
+        "localStorageKeys": 3,
+        "storage_estimate": {
+          "quota": 10738122252,
+          "usage": 704012,
+          "usageDetails": {
+            "fileSystem": 704012
+          }
+        },
+        "persistent_storage": false
+      },
+      "renderer": {
+        "webgl": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "unmasked_vendor": "Google Inc. (Google)",
+        "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hardware_concurrency": 4,
+        "device_memory": 16,
+        "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        "device_pixel_ratio": 2,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "visibility_state": "visible"
+      },
+      "page_errors": [],
+      "console_error_count": 0,
+      "duration_ms": 131806,
+      "boot_elapsed_ms": 59378,
+      "canvas_box": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "pixel_stats": {
+        "width": 1688,
+        "height": 780,
+        "sampled_pixels": 20678,
+        "unique_colors": 5617,
+        "dominant_fraction": 0.2352,
+        "non_dominant_fraction": 0.7648
+      },
+      "engine_log_excerpt": "83a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04files: save/registry.tsv blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0'., try 1files: save/registry.tsv blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0'., try 2files: save/registry.tsv blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0'., try 3files: save/registry.tsv blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0'., try 4audio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: save/registry.tsv blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/e447504c-fd52-44af-ad86-103e69075fc0'., try 5CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1264x565 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1264x584 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1264x584 at 8.2 sCreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 19778 played 18787 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 230455 played 229091 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: pack boot read: 3517 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldaudio running: mixed 449921 played 448739 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentaudio running: mixed 674725 played 673635 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 100: 1264x584 at 25.6 sRN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 894250 played 892899 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1116012 played 1114723 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1333377 played 1332067 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1561634 played 1560547 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1264x584 at 47.9 saudio running: mixed 1781440 played 1780195 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1994049 played 1992675 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 238audio running: mixed 2226579 played 2225123 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 10139/32767, clipped 0d3d8 Present 300: 1264x584 at 69.7 sd3d8 Present 400: 1264x584 at 89.3 spointer lockedd3d8 Present 500: 1264x584 at 112.9 spage key 11 down t 121255.1page key 11 up t 129322.3files: pack part1_level1 read: 2135 reads 43.7 MB from the pack, 309 reads 2.4 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB held"
+    },
+    {
+      "id": "phone_390x844_dpr2_webgl2_compat",
+      "description": "Phone profile 390x844, DPR 2, sessionStorage mp.forceWebGL2=1 (the project compatibility toggle that reloads on WebGL 2).",
+      "url": "https://maxpayne.cc/?level=part1_level1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "http_status": 200,
+      "final_url": "https://maxpayne.cc/?level=part1_level1",
+      "boot_cleared": true,
+      "canvas_visible": true,
+      "gameplay_frame_visible": false,
+      "raf_fps": {
+        "measured": true,
+        "frames": 22,
+        "measured_ms": 3059,
+        "median_frame_ms": 149.99,
+        "fps": 6.7
+      },
+      "engine_present": {
+        "events_found": 13,
+        "first": {
+          "count": 1,
+          "width": 1264,
+          "height": 584,
+          "seconds": 8.3
+        },
+        "last": {
+          "count": 1200,
+          "width": 1264,
+          "height": 584,
+          "seconds": 201.8
+        },
+        "cadence_fps": 6.2,
+        "resolutions": [
+          "1264x584"
+        ]
+      },
+      "visible_canvas_updates": {
+        "samples": 6,
+        "changed": 0,
+        "interval_ms": 350,
+        "window_ms": 22154,
+        "changed_ratio": 0
+      },
+      "input_to_visible_change_ms": null,
+      "input_visible_change": false,
+      "storage": {
+        "localStorage": true,
+        "sessionStorage": true,
+        "indexedDB": true,
+        "cacheStorage": true,
+        "opfs": true,
+        "sharedArrayBuffer": true,
+        "localStorageKeys": 3,
+        "storage_estimate": {
+          "quota": 10738121148,
+          "usage": 702908,
+          "usageDetails": {
+            "fileSystem": 702908
+          }
+        },
+        "persistent_storage": false
+      },
+      "renderer": {
+        "webgl": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "unmasked_vendor": "Google Inc. (Google)",
+        "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hardware_concurrency": 4,
+        "device_memory": 16,
+        "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        "device_pixel_ratio": 2,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "visibility_state": "visible"
+      },
+      "page_errors": [],
+      "console_error_count": 0,
+      "duration_ms": 212515,
+      "boot_elapsed_ms": 51781,
+      "canvas_box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "pixel_stats": null,
+      "note": "No non-blank gameplay frame appeared before the frame timeout.",
+      "engine_log_excerpt": "/maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b bytes=0-30663: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b'., try 1files: save/registry.tsv blob:https://maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b bytes=0-30663: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b'., try 2files: save/registry.tsv blob:https://maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b bytes=0-30663: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b'., try 3files: save/registry.tsv blob:https://maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b bytes=0-30663: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b'., try 4audio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: save/registry.tsv blob:https://maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b bytes=0-30663: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/4aa6e52a-27a0-4769-88ad-3f6e059d1d2b'., try 5CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1264x565 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1264x584 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1264x584 at 8.3 saudio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0CreateThread 108037c5(011ae720) -> thread 10 suspendedfiles: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 218997 played 217839 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: pack boot read: 3517 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldaudio running: mixed 443137 played 441967 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentd3d8 Present 100: 1264x584 at 22.0 sRN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 663482 played 662383 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 881168 played 879855 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1099982 played 1098607 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1322714 played 1321711 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1264x584 at 41.1 saudio running: mixed 1548344 played 1547119 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 240audio running: mixed 1774847 played 1773807 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 10084/32767, clipped 0audio running: mixed 1990074 played 1988975 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 57audio running: mixed 2212068 played 2210799 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 282d3d8 Present 300: 1264x584 at 60.0 sd3d8 Present 400: 1264x584 at 78.7 sd3d8 Present 500: 1264x584 at 99.4 sfiles: pack part1_level1 read: 2135 reads 43.7 MB from the pack, 221 reads 1.7 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB heldd3d8 Present 600: 1264x584 at 118.1 sd3d8 Present 700: 1264x584 at 132.0 sd3d8 Present 800: 1264x584 at 146.2 sd3d8 Present 900: 1264x584 at 160.1 sd3d8 Present 1000: 1264x584 at 174.0 sd3d8 Present 1100: 1264x584 at 188.0 sd3d8 Present 1200: 1264x584 at 201.8 s"
+    },
+    {
+      "id": "phone_390x844_dpr2_ultralite_profile",
+      "description": "Phone profile 390x844, DPR 2, ?profile=ultralite (384 MB, RN_QUALITY=0, RN_NPRE=1).",
+      "url": "https://maxpayne.cc/?level=part1_level1&profile=ultralite",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "http_status": 200,
+      "final_url": "https://maxpayne.cc/?level=part1_level1&profile=ultralite",
+      "boot_cleared": true,
+      "canvas_visible": true,
+      "gameplay_frame_visible": false,
+      "raf_fps": {
+        "measured": true,
+        "frames": 44,
+        "measured_ms": 3067,
+        "median_frame_ms": 66.67,
+        "fps": 15
+      },
+      "engine_present": {
+        "events_found": 22,
+        "first": {
+          "count": 1,
+          "width": 1038,
+          "height": 480,
+          "seconds": 8.3
+        },
+        "last": {
+          "count": 2100,
+          "width": 1038,
+          "height": 480,
+          "seconds": 186
+        },
+        "cadence_fps": 11.8,
+        "resolutions": [
+          "1038x480"
+        ]
+      },
+      "visible_canvas_updates": {
+        "samples": 6,
+        "changed": 0,
+        "interval_ms": 350,
+        "window_ms": 12581,
+        "changed_ratio": 0
+      },
+      "input_to_visible_change_ms": null,
+      "input_visible_change": false,
+      "storage": {
+        "localStorage": true,
+        "sessionStorage": true,
+        "indexedDB": true,
+        "cacheStorage": true,
+        "opfs": true,
+        "sharedArrayBuffer": true,
+        "localStorageKeys": 3,
+        "storage_estimate": {
+          "quota": 10738116820,
+          "usage": 698580,
+          "usageDetails": {
+            "fileSystem": 698580
+          }
+        },
+        "persistent_storage": false
+      },
+      "renderer": {
+        "webgl": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "unmasked_vendor": "Google Inc. (Google)",
+        "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hardware_concurrency": 4,
+        "device_memory": 16,
+        "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        "device_pixel_ratio": 2,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "visibility_state": "visible"
+      },
+      "page_errors": [],
+      "console_error_count": 0,
+      "duration_ms": 192232,
+      "boot_elapsed_ms": 45858,
+      "canvas_box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "pixel_stats": null,
+      "note": "No non-blank gameplay frame appeared before the frame timeout.",
+      "engine_log_excerpt": "send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/eeacc1b4-92be-4ef2-b24e-9f0051378ff8'., try 1files: save/registry.tsv blob:https://maxpayne.cc/eeacc1b4-92be-4ef2-b24e-9f0051378ff8 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/eeacc1b4-92be-4ef2-b24e-9f0051378ff8'., try 2files: save/registry.tsv blob:https://maxpayne.cc/eeacc1b4-92be-4ef2-b24e-9f0051378ff8 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/eeacc1b4-92be-4ef2-b24e-9f0051378ff8'., try 3files: save/registry.tsv blob:https://maxpayne.cc/eeacc1b4-92be-4ef2-b24e-9f0051378ff8 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/eeacc1b4-92be-4ef2-b24e-9f0051378ff8'., try 4audio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: save/registry.tsv blob:https://maxpayne.cc/eeacc1b4-92be-4ef2-b24e-9f0051378ff8 bytes=0-30910: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'blob:https://maxpayne.cc/eeacc1b4-92be-4ef2-b24e-9f0051378ff8'., try 5CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1038x461 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1038x480 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1038x480 at 8.3 saudio running: mixed 0 played 0 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0CreateThread 108037c5(011a3e40) -> thread 10 suspendedfiles: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 220034 played 218595 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentaudio running: mixed 440900 played 439523 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0d3d8 Present 100: 1038x480 at 20.1 sRN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 663382 played 661731 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 881487 played 880099 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1102658 played 1101027 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0d3d8 Present 200: 1038x480 at 36.4 saudio running: mixed 1330996 played 1329507 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: done at frame 242audio running: mixed 1545396 played 1544291 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 12d3d8 Present 300: 1038x480 at 48.4 saudio running: mixed 1769534 played 1768291 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 184audio running: mixed 1990720 played 1989603 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 216d3d8 Present 400: 1038x480 at 58.7 saudio running: mixed 2209426 played 2208355 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 216d3d8 Present 500: 1038x480 at 69.9 sd3d8 Present 600: 1038x480 at 79.7 sd3d8 Present 700: 1038x480 at 86.9 sd3d8 Present 800: 1038x480 at 93.9 sd3d8 Present 900: 1038x480 at 100.9 sd3d8 Present 1000: 1038x480 at 108.0 sd3d8 Present 1100: 1038x480 at 115.0 sd3d8 Present 1200: 1038x480 at 122.0 sd3d8 Present 1300: 1038x480 at 129.4 sd3d8 Present 1400: 1038x480 at 136.4 sd3d8 Present 1500: 1038x480 at 143.4 sd3d8 Present 1600: 1038x480 at 150.5 sd3d8 Present 1700: 1038x480 at 157.4 sd3d8 Present 1800: 1038x480 at 164.6 sd3d8 Present 1900: 1038x480 at 171.8 sd3d8 Present 2000: 1038x480 at 178.8 sd3d8 Present 2100: 1038x480 at 186.0 s"
+    },
+    {
+      "id": "phone_390x844_dpr1",
+      "description": "Phone profile 390x844 at deviceScaleFactor 1 (quarter of the DPR-2 canvas pixels).",
+      "url": "https://maxpayne.cc/?level=part1_level1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "http_status": 200,
+      "final_url": "https://maxpayne.cc/?level=part1_level1",
+      "boot_cleared": true,
+      "canvas_visible": true,
+      "gameplay_frame_visible": false,
+      "raf_fps": {
+        "measured": true,
+        "frames": 32,
+        "measured_ms": 3032,
+        "median_frame_ms": 99.99,
+        "fps": 10
+      },
+      "engine_present": {
+        "events_found": 20,
+        "first": {
+          "count": 1,
+          "width": 1038,
+          "height": 480,
+          "seconds": 1
+        },
+        "last": {
+          "count": 1900,
+          "width": 1038,
+          "height": 480,
+          "seconds": 207.2
+        },
+        "cadence_fps": 9.2,
+        "resolutions": [
+          "1038x480"
+        ]
+      },
+      "visible_canvas_updates": {
+        "samples": 6,
+        "changed": 0,
+        "interval_ms": 350,
+        "window_ms": 14278,
+        "changed_ratio": 0
+      },
+      "input_to_visible_change_ms": null,
+      "input_visible_change": false,
+      "storage": {
+        "localStorage": true,
+        "sessionStorage": true,
+        "indexedDB": true,
+        "cacheStorage": true,
+        "opfs": true,
+        "sharedArrayBuffer": true,
+        "localStorageKeys": 3,
+        "storage_estimate": {
+          "quota": 10738116089,
+          "usage": 697849,
+          "usageDetails": {
+            "fileSystem": 697849
+          }
+        },
+        "persistent_storage": false
+      },
+      "renderer": {
+        "webgl": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "unmasked_vendor": "Google Inc. (Google)",
+        "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hardware_concurrency": 4,
+        "device_memory": 16,
+        "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        "device_pixel_ratio": 1,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "visibility_state": "visible"
+      },
+      "page_errors": [],
+      "console_error_count": 0,
+      "duration_ms": 217853,
+      "boot_elapsed_ms": 38527,
+      "canvas_box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "pixel_stats": null,
+      "note": "No non-blank gameplay frame appeared before the frame timeout.",
+      "engine_log_excerpt": "tive (tools/recomp/patches.py)PATCH 006356bc active (tools/recomp/patches.py)PATCH 006356c9 active (tools/recomp/patches.py)PATCH 006356cb active (tools/recomp/patches.py)PATCH 006356cf active (tools/recomp/patches.py)PATCH 004cd61e active (tools/recomp/patches.py)PATCH 004cd66d active (tools/recomp/patches.py)PATCH 1020437f active (tools/recomp/patches.py)PATCH 1002b048 active (tools/recomp/patches.py)heap: compact range 008e0000-1000000010 images mapped, guest memory 352 MBDllMain msvcrt.dll (10803428)DllMain mfc42.dll (106065ff)LoadLibraryA(C:\\WINDOWS\\system32\\MFC42LOC.DLL) -> not foundDllMain msvcirt.dll (10a01000)DllMain msvcp60.dll (10901000)DllMain rlmfc.dll (100283a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1038x461 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1038x480 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1038x480 at 1.0 sCreateThread 108037c5(011ae720) -> thread 10 suspendedaudio running: mixed 109395 played 108033 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)files: pack boot read: 3515 reads 26.4 MB from the pack, 120 reads 0.7 MB not in it, 12 reads 0.6 MB let go, peak 17.2 MB heldaudio running: mixed 326972 played 325889 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 76 (mode 1 level ''): sentd3d8 Present 100: 1038x480 at 11.1 sRN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 137 (mode 1 level ''): sentaudio running: mixed 547444 played 546433 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 768870 played 767361 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 988014 played 986497 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0d3d8 Present 200: 1038x480 at 27.8 saudio running: mixed 1209048 played 1207425 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0audio running: mixed 1451239 played 1449985 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: done at frame 245audio running: mixed 1655196 played 1653761 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 65d3d8 Present 300: 1038x480 at 42.5 saudio running: mixed 1878471 played 1877377 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 253audio running: mixed 2093537 played 2092161 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 315audio running: mixed 2316594 played 2315265 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 315d3d8 Present 400: 1038x480 at 55.7 saudio running: mixed 2536199 played 2534913 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 315d3d8 Present 500: 1038x480 at 71.0 sfiles: pack part1_level1 read: 2149 reads 43.8 MB from the pack, 86 reads 0.6 MB not in it, 19 reads 0.1 MB let go, peak 20.0 MB heldd3d8 Present 600: 1038x480 at 83.3 sd3d8 Present 700: 1038x480 at 92.9 sd3d8 Present 800: 1038x480 at 102.4 sd3d8 Present 900: 1038x480 at 111.7 sd3d8 Present 1000: 1038x480 at 121.4 sd3d8 Present 1100: 1038x480 at 131.1 sd3d8 Present 1200: 1038x480 at 140.5 sd3d8 Present 1300: 1038x480 at 150.0 sd3d8 Present 1400: 1038x480 at 159.7 sd3d8 Present 1500: 1038x480 at 169.1 sd3d8 Present 1600: 1038x480 at 178.6 sd3d8 Present 1700: 1038x480 at 188.2 sd3d8 Present 1800: 1038x480 at 197.7 sd3d8 Present 1900: 1038x480 at 207.2 s"
+    },
+    {
+      "id": "desktop_1280x720_dpr1_reference",
+      "description": "Desktop context 1280x720, DPR 1, keyboard/mouse reference in the same CI browser.",
+      "url": "https://maxpayne.cc/?level=part1_level1",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "http_status": 200,
+      "final_url": "https://maxpayne.cc/?level=part1_level1",
+      "boot_cleared": true,
+      "canvas_visible": true,
+      "gameplay_frame_visible": true,
+      "raf_fps": {
+        "measured": true,
+        "frames": 11,
+        "measured_ms": 3015,
+        "median_frame_ms": 283.32,
+        "fps": 3.5
+      },
+      "engine_present": {
+        "events_found": 6,
+        "first": {
+          "count": 1,
+          "width": 1280,
+          "height": 720,
+          "seconds": 1
+        },
+        "last": {
+          "count": 500,
+          "width": 1280,
+          "height": 720,
+          "seconds": 149.4
+        },
+        "cadence_fps": 3.4,
+        "resolutions": [
+          "1280x720"
+        ]
+      },
+      "visible_canvas_updates": {
+        "samples": 6,
+        "changed": 6,
+        "interval_ms": 350,
+        "window_ms": 69871,
+        "changed_ratio": 1
+      },
+      "input_to_visible_change_ms": 11704,
+      "input_visible_change": true,
+      "storage": {
+        "localStorage": true,
+        "sessionStorage": true,
+        "indexedDB": true,
+        "cacheStorage": true,
+        "opfs": true,
+        "sharedArrayBuffer": true,
+        "localStorageKeys": 3,
+        "storage_estimate": {
+          "quota": 10737449228,
+          "usage": 30988,
+          "usageDetails": {
+            "fileSystem": 30988
+          }
+        },
+        "persistent_storage": false
+      },
+      "renderer": {
+        "webgl": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "unmasked_vendor": "Google Inc. (Google)",
+        "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hardware_concurrency": 4,
+        "device_memory": 16,
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+        "device_pixel_ratio": 1,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "visibility_state": "visible"
+      },
+      "page_errors": [],
+      "console_error_count": 0,
+      "duration_ms": 179416,
+      "boot_elapsed_ms": 68111,
+      "canvas_box": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "pixel_stats": {
+        "width": 1280,
+        "height": 720,
+        "sampled_pixels": 25680,
+        "unique_colors": 8282,
+        "dominant_fraction": 0.2422,
+        "non_dominant_fraction": 0.7578
+      },
+      "engine_log_excerpt": "\\MFC42LOC.DLL) -> not foundDllMain msvcirt.dll (10a01000)DllMain msvcp60.dll (10901000)DllMain rlmfc.dll (100283a1)DllMain grphmfc.dll (10211627)SetCurrentDirectoryA(rldriver) -> -1DllMain e2mfc.dll (1014580f)DllMain sndmfc.dll (1030e6ea)maxpayne.exe entry 0076fb04CreateWindowExA \"Max Payne v1.05\" class \"Afx:400000:3\" 1280x701 at 0,0 style 00ca0000 ex 00000000 -> 00010010DllMain e2_d3d8_driver_mfc.dll (10455a17)d3d8 Direct3DCreate8(120)d3d8 CreateDevice(0, type 1, focus 00010010, flags 80): 1280x720 fmt 22 x2 ms 0 swap 1 hwnd 00010010 windowed 0 autodepth 1 fmt 75 flags 0 0 Hz interval 1d3d8 Present 1: 1280x720 at 1.0 sCreateThread 108037c5(118dacf0) -> thread 10 suspendedaudio running: mixed 88582 played 87297 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 0/32767, clipped 0files: virtual data/menu/menu.txt ready (31859 B from x_data.ras)audio running: mixed 308171 played 306945 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 5808/32767, clipped 0files: pack boot read: 3411 reads 29.8 MB from the pack, 305 reads 2.7 MB not in it, 0 reads 0.0 MB let go, peak 19.1 MB heldaudio running: mixed 526853 played 525697 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 7986/32767, clipped 0RN_JUMP: 'maxpayne_gamemode->gm_init(part1_level1);' at frame 75 (mode 1 level ''): sentd3d8 Present 100: 1280x720 at 18.9 saudio running: mixed 749537 played 747905 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: 'x_modeswitch->s_modeswitch(game);' at frame 136 (mode 1 level ''): sentaudio running: mixed 964853 played 963585 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1188128 played 1186689 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1410824 played 1409409 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1632662 played 1631233 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 1854716 played 1853569 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2065982 played 2064769 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0audio running: mixed 2293707 played 2292353 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0d3d8 Present 200: 1280x720 at 55.2 saudio running: mixed 2508028 played 2506625 frames, silence 0, resyncs 0 (skipped 0), overwritten 0, peak 8712/32767, clipped 0RN_JUMP: done at frame 235d3d8 Present 300: 1280x720 at 79.9 sd3d8 Present 400: 1280x720 at 109.7 sd3d8 Present 500: 1280x720 at 149.4 saudio running: mixed 6472821 played 6472821 frames, silence 12044, resyncs 0 (skipped 0), overwritten 0, peak 32767/32767, clipped 358dsound stream 3: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 1755 Unlocks)  thread c: in dsound.dll!IDirectSoundBuffer::GetCurrentPosition (ret 10302e7b)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 3: held, the game did not refill (11026 frames, 22050 Hz, 2 ch, 1756 Unlocks)  thread c: guest code after kernel32.dll!ReleaseMutex (ret 10025447)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 4: held, the game did not refill (11028 frames, 18301 Hz, 1 ch, 1511 Unlocks)  thread c: guest code after kernel32.dll!ReleaseMutex (ret 10025447)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)dsound stream 8: held, the game did not refill (11028 frames, 18301 Hz, 1 ch, 1440 Unlocks)  thread c: guest code after kernel32.dll!ReleaseMutex (ret 10025447)  thread 10: in kernel32.dll!WaitForSingleObject (ret 1030338b)pointer lockedaudio running: mixed 6750019 played 6748714 frames, silence 24619, resyncs 2 (skipped 25172), overwritten 5632, peak 32767/32767, clipped 358page key 11 down t 164104.8page key 11 up t 175799.1"
+    }
+  ]
+}

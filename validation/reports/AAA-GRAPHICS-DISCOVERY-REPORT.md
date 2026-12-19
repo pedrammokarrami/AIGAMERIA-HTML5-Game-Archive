@@ -1,14 +1,14 @@
 # AAA & High-Graphics Gaming Discovery Report
 
-- Generated at: 2026-12-19 (2026-12-19T16:48:43.244Z)
+- Generated at: 2026-12-19 (2026-12-19T22:14:38.989Z)
 - Source manifest: `catalog/aaa-discovery.json`
 - Game catalog: `catalog/games.json`
 - Machine-readable API: `api/v1/aaa-games.json`
 - Verification overlay: `validation/aaa-verification.json`
 - Real Playwright evidence: `validation/reports/aaa-evidence/<id>.json`
 - Playwright results: `validation/reports/playwright-results.json`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50512448014
-- Commit SHA: `3372aa7633f9a2936c425019986189fc2c57555b`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50541776813
+- Commit SHA: `c1a31a81837c55d08f4344774fac97523aec630d`
 
 ## Summary
 
@@ -80,8 +80,8 @@ Legal statuses: `PARTIAL_OPEN_LICENSE` (70), `UNVERIFIED` (53).
 
 | Game | Declared | Verified at | Evidence | Legacy web port | Official source |
 |---|---|---|---|---|---|
-| Max Payne | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/max-payne.json` | `PLAYABLE` (AAA discovery: Max Payne browser recompilation (maxpayne.cc)) | https://github.com/Caliko06/maxpayne-re |
-| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/max-payne-2.json` | `PLAYABLE` (AAA discovery: Max Payne 2 browser (maxpayne2.cc)) | https://github.com/Caliko06/max-payne-2-browser |
+| Max Payne | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/max-payne.json` | `PLAYABLE` (AAA discovery: MaxPayne.cc (Max Payne static recompilation)) | https://github.com/Caliko06/maxpayne-re |
+| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/max-payne-2.json` | `PLAYABLE` (AAA discovery: MaxPayne2.cc (Max Payne 2 browser port)) | https://github.com/Caliko06/max-payne-2-browser |
 | Prince of Persia | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/prince-of-persia.json` | `PLAYABLE` (AAA discovery: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)) | https://github.com/oklemenz/PrinceJS |
 | Quake | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/quake.json` | `PLAYABLE` (AAA discovery: Qwasm (GMH-Code)) | https://github.com/GMH-Code/Qwasm |
 | Quake II | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/quake-ii.json` | `PLAYABLE` (AAA discovery: Qwasm2 (GMH-Code)) | https://github.com/GMH-Code/Qwasm2 |

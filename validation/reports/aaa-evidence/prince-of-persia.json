@@ -10,7 +10,7 @@
     "width": 1280,
     "height": 720
   },
-  "tested_at": "2026-12-19T16:43:47.916Z",
+  "tested_at": "2026-12-19T22:14:37.958Z",
   "canvas_selector": "canvas",
   "canvas_visible": true,
   "canvas_visible_after": true,
@@ -26,16 +26,16 @@
     "height": 720,
     "sampled_pixels": 25680,
     "unique_colors": 25,
-    "dominant_fraction": 0.4369,
-    "non_dominant_fraction": 0.5631
+    "dominant_fraction": 0.4396,
+    "non_dominant_fraction": 0.5604
   },
   "pixel_stats_after": {
     "width": 1280,
     "height": 720,
     "sampled_pixels": 25680,
-    "unique_colors": 24,
-    "dominant_fraction": 0.4397,
-    "non_dominant_fraction": 0.5603
+    "unique_colors": 25,
+    "dominant_fraction": 0.4358,
+    "non_dominant_fraction": 0.5642
   },
   "screenshot_changed": true,
   "input_performed": true,
@@ -57,10 +57,10 @@
   "failed_request_count": 0,
   "fps": {
     "measured": true,
-    "frames": 92,
-    "measured_ms": 3008,
-    "median_frame_ms": 33.3,
-    "fps": 30
+    "frames": 181,
+    "measured_ms": 3003,
+    "median_frame_ms": 16.7,
+    "fps": 59.9
   },
   "storage": {
     "localStorage": true,
@@ -97,10 +97,49 @@
     ],
     "note": "Level, health, remaining time, guard strength and width are encoded in URL parameters, so a saved URL restores that preset; in-level progress is not independently verified as persistent storage."
   },
+  "persistence": {
+    "attempted": true,
+    "game_id": "prince-of-persia",
+    "tested_at": "2026-12-19T22:14:03.311Z",
+    "method": "url_state_parameters",
+    "opfs_available": null,
+    "supported": true,
+    "verified": true,
+    "saved_artifact_before": null,
+    "saved_artifact_after": null,
+    "saved_artifact_persisted": true,
+    "save_command": null,
+    "save_command_dispatched": false,
+    "restore_command": "Press to Start + title press to re-enter Level 1",
+    "restore_command_dispatched": true,
+    "reload_or_reentry": true,
+    "restore_non_blank": true,
+    "restore_visible_change": true,
+    "notes": [
+      "PrinceJS stores level, health, time, strength and width in the URL parameters only; there is no verified in-level persistent save. This test reloaded the URL and re-entered Level 1 with touch input."
+    ],
+    "url_before_reload": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+    "url_parameters_before": {
+      "level": "1",
+      "health": "3",
+      "time": "60",
+      "strength": "100",
+      "width": "0"
+    },
+    "url_after_reload": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+    "url_parameters_after_reload": {
+      "level": "1",
+      "health": "3",
+      "time": "60",
+      "strength": "100",
+      "width": "0"
+    }
+  },
+  "persistence_status": "verified",
   "passed": true,
   "failure_reason": null,
-  "duration_ms": 67586,
-  "verified_at": "2026-12-19T16:43:47.916Z",
+  "duration_ms": 66974,
+  "verified_at": "2026-12-19T22:14:37.958Z",
   "verified_with": "tests/aaa-real-playability.spec.mjs",
   "runtime_shell": {
     "mode": "top_level_new_tab",
@@ -118,7 +157,7 @@
     "device": "desktop",
     "passed": true,
     "failure_reason": null,
-    "duration_ms": 34135,
+    "duration_ms": 37420,
     "http_status": null,
     "url": "https://princejs.com/",
     "runtime_url": "https://princejs.com/",
@@ -143,16 +182,16 @@
       "height": 720,
       "sampled_pixels": 25680,
       "unique_colors": 25,
-      "dominant_fraction": 0.4369,
-      "non_dominant_fraction": 0.5631
+      "dominant_fraction": 0.4396,
+      "non_dominant_fraction": 0.5604
     },
     "pixel_stats_after": {
       "width": 1280,
       "height": 720,
       "sampled_pixels": 25680,
-      "unique_colors": 24,
-      "dominant_fraction": 0.4397,
-      "non_dominant_fraction": 0.5603
+      "unique_colors": 25,
+      "dominant_fraction": 0.4358,
+      "non_dominant_fraction": 0.5642
     },
     "screenshot_changed": true,
     "input_performed": true,
@@ -172,10 +211,10 @@
     "failed_request_count": 0,
     "fps": {
       "measured": true,
-      "frames": 92,
-      "measured_ms": 3008,
-      "median_frame_ms": 33.3,
-      "fps": 30
+      "frames": 181,
+      "measured_ms": 3003,
+      "median_frame_ms": 16.7,
+      "fps": 59.9
     },
     "storage": {
       "localStorage": true,
@@ -212,6 +251,44 @@
       ],
       "note": "Level, health, remaining time, guard strength and width are encoded in URL parameters, so a saved URL restores that preset; in-level progress is not independently verified as persistent storage."
     },
+    "persistence": {
+      "attempted": true,
+      "game_id": "prince-of-persia",
+      "tested_at": "2026-12-19T22:14:03.311Z",
+      "method": "url_state_parameters",
+      "opfs_available": null,
+      "supported": true,
+      "verified": true,
+      "saved_artifact_before": null,
+      "saved_artifact_after": null,
+      "saved_artifact_persisted": true,
+      "save_command": null,
+      "save_command_dispatched": false,
+      "restore_command": "Press to Start + title press to re-enter Level 1",
+      "restore_command_dispatched": true,
+      "reload_or_reentry": true,
+      "restore_non_blank": true,
+      "restore_visible_change": true,
+      "notes": [
+        "PrinceJS stores level, health, time, strength and width in the URL parameters only; there is no verified in-level persistent save. This test reloaded the URL and re-entered Level 1 with touch input."
+      ],
+      "url_before_reload": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+      "url_parameters_before": {
+        "level": "1",
+        "health": "3",
+        "time": "60",
+        "strength": "100",
+        "width": "0"
+      },
+      "url_after_reload": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+      "url_parameters_after_reload": {
+        "level": "1",
+        "health": "3",
+        "time": "60",
+        "strength": "100",
+        "width": "0"
+      }
+    },
     "notes": [],
     "initial_screen": {
       "width": 1280,
@@ -222,7 +299,7 @@
       "non_dominant_fraction": 0.0019
     },
     "shell": {
-      "url": "http://127.0.0.1:39223/runtime/player.html?game=prince-of-persia",
+      "url": "http://127.0.0.1:46023/runtime/player.html?game=prince-of-persia",
       "http_status": 200,
       "title": "Prince of Persia",
       "effective_status": "Playable verified",
@@ -235,7 +312,7 @@
     "device": "mobile",
     "passed": true,
     "failure_reason": null,
-    "duration_ms": 33451,
+    "duration_ms": 29554,
     "http_status": null,
     "url": "https://princejs.com/",
     "runtime_url": "https://princejs.com/",
@@ -263,16 +340,16 @@
       "height": 780,
       "sampled_pixels": 20678,
       "unique_colors": 24,
-      "dominant_fraction": 0.5429,
-      "non_dominant_fraction": 0.4571
+      "dominant_fraction": 0.5457,
+      "non_dominant_fraction": 0.4543
     },
     "pixel_stats_after": {
       "width": 1688,
       "height": 780,
       "sampled_pixels": 20678,
-      "unique_colors": 23,
-      "dominant_fraction": 0.5461,
-      "non_dominant_fraction": 0.4539
+      "unique_colors": 24,
+      "dominant_fraction": 0.543,
+      "non_dominant_fraction": 0.457
     },
     "screenshot_changed": true,
     "input_performed": true,
@@ -290,10 +367,10 @@
     "failed_request_count": 0,
     "fps": {
       "measured": true,
-      "frames": 93,
-      "measured_ms": 3018,
-      "median_frame_ms": 33.3,
-      "fps": 30
+      "frames": 182,
+      "measured_ms": 3013,
+      "median_frame_ms": 16.7,
+      "fps": 59.9
     },
     "storage": {
       "localStorage": true,
@@ -330,6 +407,7 @@
       ],
       "note": "Level, health, remaining time, guard strength and width are encoded in URL parameters, so a saved URL restores that preset; in-level progress is not independently verified as persistent storage."
     },
+    "persistence": null,
     "notes": [],
     "initial_screen": {
       "width": 1688,
@@ -340,7 +418,7 @@
       "non_dominant_fraction": 0.0015
     },
     "shell": {
-      "url": "http://127.0.0.1:39223/runtime/player.html?game=prince-of-persia",
+      "url": "http://127.0.0.1:46023/runtime/player.html?game=prince-of-persia",
       "http_status": 200,
       "title": "Prince of Persia",
       "effective_status": "Playable verified",
