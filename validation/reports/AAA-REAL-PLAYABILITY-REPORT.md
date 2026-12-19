@@ -1,14 +1,14 @@
 # AAA Real-Playability Expansion Report
 
-- Generated at: 2026-12-19 (2026-12-19T16:25:32.429Z)
+- Generated at: 2026-12-19 (2026-12-19T16:36:00.887Z)
 - Runtime catalog: `catalog/aaa-runtime.json`
 - Machine-readable runtime API: `api/v1/aaa-runtime.json`
 - Runtime shell: `runtime/index.html` and `runtime/player.html` (top-level new tab launcher)
 - Verification overlay: `validation/aaa-verification.json`
 - Real Playwright evidence: `validation/reports/aaa-evidence/<game_id>.json`
 - Playwright test suite: `tests/aaa-real-playability.spec.mjs` and `tests/aaa-playwright.spec.mjs`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50510071064
-- Commit SHA: `aeae0df599681220cf5d0bba4f91b82fae45ee59`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50511255659
+- Commit SHA: `2621c49f653a01f37562ddaf74a3777f84b463c2`
 
 ## Summary
 
@@ -31,11 +31,11 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 
 | Game | Declared | Effective | Runtime | Stage | Desktop | Mobile | FPS desktop | FPS mobile | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
-| Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: part1_level1 | passed | passed | 1.6 fps (5 frames) | 6 fps (20 frames) | validation/reports/aaa-evidence/max-payne.json |
-| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: 01_Survival | passed | passed | 60 fps (79 frames) | 60 fps (139 frames) | validation/reports/aaa-evidence/max-payne-2.json |
+| Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: part1_level1 | passed | passed | 4 fps (12 frames) | 8.6 fps (26 frames) | validation/reports/aaa-evidence/max-payne.json |
+| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: 01_Survival | passed | passed | 20 fps (60 frames) | 60 fps (89 frames) | validation/reports/aaa-evidence/max-payne-2.json |
 | Unreal Tournament | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Deck16][ | passed | passed | 60 fps (181 frames) | 60 fps (181 frames) | validation/reports/aaa-evidence/unreal-tournament.json |
-| Unreal Tournament 2004 | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Rankin | passed | passed | 60 fps (181 frames) | 60 fps (181 frames) | validation/reports/aaa-evidence/unreal-tournament-2004.json |
-| Prince of Persia | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_html5 | game_level: level 1 | passed | passed | 59.9 fps (124 frames) | 30 fps (95 frames) | validation/reports/aaa-evidence/prince-of-persia.json |
+| Unreal Tournament 2004 | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Rankin | passed | passed | 60 fps (178 frames) | 60 fps (181 frames) | validation/reports/aaa-evidence/unreal-tournament-2004.json |
+| Prince of Persia | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_html5 | game_level: level 1 | passed | passed | 59.9 fps (125 frames) | 59.9 fps (128 frames) | validation/reports/aaa-evidence/prince-of-persia.json |
 
 ## What was verified
 
@@ -47,8 +47,8 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Licence: MIT (recompilation source code); original retail game data remains proprietary and is served from maxpayne.cc
 - Legal classification: PARTIAL_OPEN_LICENSE
 - Entered stage: game_level — part1_level1
-- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 1.6).
-- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 3 touches, input: touch:button[aria-label="Fire"], touch:drag-look-right-half, FPS 6).
+- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 4).
+- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 3 touches, input: touch:button[aria-label="Fire"], touch:drag-look-right-half, FPS 8.6).
 - Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 30988 bytes of 10737449228.
 - Save notes: The game's own save system writes saves and settings to this browser's storage; they survive a reload and stay on the user's device.
 - Real in-level save/restore was not exercised by this Playwright run; save support is recorded from the project documentation and the launcher preference is stored in this browser only.
@@ -62,9 +62,9 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Licence: MIT (browser port source code); original game data remains proprietary and is streamed from maxpayne2.cc
 - Legal classification: PARTIAL_OPEN_LICENSE
 - Entered stage: game_level — 01_Survival
-- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 60).
+- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 20).
 - Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 1 touches, input: touch:drag-look-right-half, FPS 60).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 460755 bytes of 10737878995.
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 19297 bytes of 10737437537.
 - Save notes: The game's own saves and settings stay in this browser's storage, survive a reload and closing the tab, and are never uploaded. The project notes report that quick save writes saves locally while the Load menu item is not yet restoring them (2026-12-09).
 - Real in-level save/restore was not exercised by this Playwright run; save support is recorded from the project documentation and the launcher preference is stored in this browser only.
 - Evidence file: `validation/reports/aaa-evidence/max-payne-2.json`
@@ -79,7 +79,7 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Entered stage: game_map — DM-Deck16][
 - Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, ArrowUp, Space, FPS 60).
 - Mobile run: passed (390x844 isMobile+hasTouch, touch, 5 touches, input: touch:data-control=dpad-up, touch:data-control=a, touch:data-control=rt, touch:data-zone=move, touch:data-zone=look, FPS 60).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 857997420 bytes of 11595415660.
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 857997494 bytes of 11595415734.
 - Save notes: The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.
 - Real in-level save/restore was not exercised by this Playwright run; save support is recorded from the project documentation and the launcher preference is stored in this browser only.
 - Evidence file: `validation/reports/aaa-evidence/unreal-tournament.json`
@@ -94,7 +94,7 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Entered stage: game_map — DM-Rankin
 - Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, ArrowUp, Space, FPS 60).
 - Mobile run: passed (390x844 isMobile+hasTouch, touch, 5 touches, input: touch:data-control=dpad-up, touch:data-control=a, touch:data-control=rt, touch:data-zone=move, touch:data-zone=look, FPS 60).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 1012783267 bytes of 11750201507.
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 962436579 bytes of 11699854819.
 - Save notes: The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.
 - Real in-level save/restore was not exercised by this Playwright run; save support is recorded from the project documentation and the launcher preference is stored in this browser only.
 - Evidence file: `validation/reports/aaa-evidence/unreal-tournament-2004.json`
@@ -108,7 +108,7 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Legal classification: PARTIAL_OPEN_LICENSE
 - Entered stage: game_level — level 1
 - Desktop run: passed (1280x720, keyboard_mouse, 4 clicks, keys: ArrowRight, ArrowLeft, ArrowUp, ShiftLeft, FPS 59.9).
-- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 6 touches, input: touch:drag-right, touch:tap, FPS 30).
+- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 6 touches, input: touch:drag-right, touch:tap, FPS 59.9).
 - Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true.
 - Save notes: Level, health, remaining time, guard strength and width are encoded in URL parameters, so a saved URL restores that preset; in-level progress is not independently verified as persistent storage.
 - Real in-level save/restore was not exercised by this Playwright run; save support is recorded from the project documentation and the launcher preference is stored in this browser only.
