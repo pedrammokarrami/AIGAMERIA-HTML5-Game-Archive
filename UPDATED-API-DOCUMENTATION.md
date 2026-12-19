@@ -1,6 +1,6 @@
 # Updated API documentation
 
-Generated: 2026-12-17
+Generated: 2026-12-19
 
 The existing API paths and legacy fields are preserved. The playability mission adds fields and endpoints without removing or renaming existing ones.
 
@@ -60,12 +60,12 @@ New endpoints:
 ## Raw URL examples on this branch
 
 ```text
-https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/universal-playability-expansion/api/v1/playability.json
-https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/universal-playability-expansion/api/v1/native-browser-games.json
-https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/universal-playability-expansion/api/v1/playwright-evidence.json
-https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/universal-playability-expansion/api/v1/emulator-integration.json
-https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/universal-playability-expansion/api/v1/platform-compatibility.json
-https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/universal-playability-expansion/api/v1/user-file-requirements.json
+https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/legendary-games-archive-2026-12-19/api/v1/playability.json
+https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/legendary-games-archive-2026-12-19/api/v1/native-browser-games.json
+https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/legendary-games-archive-2026-12-19/api/v1/playwright-evidence.json
+https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/legendary-games-archive-2026-12-19/api/v1/emulator-integration.json
+https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/legendary-games-archive-2026-12-19/api/v1/platform-compatibility.json
+https://raw.githubusercontent.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/feature/legendary-games-archive-2026-12-19/api/v1/user-file-requirements.json
 ```
 
 These URLs serve the pull-request branch until the change is reviewed and merged; the existing `main` URLs remain valid.

@@ -1,14 +1,14 @@
 # License audit
 
-Generated: 2026-12-17
+Generated: 2026-12-19
 
 ## Game-level legal status
 
 | Legal status | Games |
 |---|---|
 | OPEN_LICENSE | 10 |
-| UNVERIFIED | 1328 |
-| PARTIAL_OPEN_LICENSE | 6 |
+| UNVERIFIED | 1468 |
+| PARTIAL_OPEN_LICENSE | 43 |
 
 ## Source licenses
 
@@ -37,21 +37,21 @@ Generated: 2026-12-17
 
 | Emulator | License | Status | Evidence |
 |---|---|---|---|
-| emulatorjs | GPL-3.0 | CLEAR | GitHub API research on 2026-12-17 reported GPL-3.0 for EmulatorJS/EmulatorJS. |
-| webretro | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for BinBashBanana/webretro. |
-| nostalgist | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for arianrhodsandlot/nostalgist. |
-| webrcade | Apache-2.0 | CLEAR | GitHub API research on 2026-12-17 reported Apache-2.0 for webrcade/webrcade. |
-| retroarch-web | GPL-3.0 | CLEAR | GitHub API research on 2026-12-17 reported GPL-3.0 for libretro/RetroArch. |
-| js-dos | unclear | UNCLEAR | GitHub API research on 2026-12-17 reported no detected license for caiiiycuk/js-dos. |
-| v86 | BSD-2-Clause | CLEAR | GitHub API research on 2026-12-17 reported BSD-2-Clause for copy/v86. |
-| openlara | BSD-2-Clause | CLEAR | GitHub API research on 2026-12-17 reported BSD-2-Clause for XProger/OpenLara. |
-| psp-web-recomp | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for snuri00/psp-web-recomp. |
-| webstationx | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for ultimatejeeves/WebstationX. |
-| rs1emulator | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for CodingChar/RS1Emulator. |
-| ps1-web-emulator | MIT | CLEAR | GitHub API research on 2026-12-17 reported MIT for Mpcsj/ps1-web-emulator. |
-| ps2-web | BSD-2-Clause | CLEAR | GitHub API research on 2026-12-17 reported BSD-2-Clause for brayanspagnol/ps2-web. |
-| ps2web | unclear | UNCLEAR | GitHub API research on 2026-12-17 reported no detected license for alvaro-zamorano/ps2web. |
-| tabstationtoo | GPL-3.0 | CLEAR | GitHub API research on 2026-12-17 reported GPL-3.0 for TabStationToo/TabStationToo. |
+| emulatorjs | GPL-3.0 | CLEAR | GitHub API research on 2026-12-19 reported GPL-3.0 for EmulatorJS/EmulatorJS. |
+| webretro | MIT | CLEAR | GitHub API research on 2026-12-19 reported MIT for BinBashBanana/webretro. |
+| nostalgist | MIT | CLEAR | GitHub API research on 2026-12-19 reported MIT for arianrhodsandlot/nostalgist. |
+| webrcade | Apache-2.0 | CLEAR | GitHub API research on 2026-12-19 reported Apache-2.0 for webrcade/webrcade. |
+| retroarch-web | GPL-3.0 | CLEAR | GitHub API research on 2026-12-19 reported GPL-3.0 for libretro/RetroArch. |
+| js-dos | unclear | UNCLEAR | GitHub API research on 2026-12-19 reported no detected license for caiiiycuk/js-dos. |
+| v86 | BSD-2-Clause | CLEAR | GitHub API research on 2026-12-19 reported BSD-2-Clause for copy/v86. |
+| openlara | BSD-2-Clause | CLEAR | GitHub API research on 2026-12-19 reported BSD-2-Clause for XProger/OpenLara. |
+| psp-web-recomp | MIT | CLEAR | GitHub API research on 2026-12-19 reported MIT for snuri00/psp-web-recomp. |
+| webstationx | MIT | CLEAR | GitHub API research on 2026-12-19 reported MIT for ultimatejeeves/WebstationX. |
+| rs1emulator | MIT | CLEAR | GitHub API research on 2026-12-19 reported MIT for CodingChar/RS1Emulator. |
+| ps1-web-emulator | MIT | CLEAR | GitHub API research on 2026-12-19 reported MIT for Mpcsj/ps1-web-emulator. |
+| ps2-web | BSD-2-Clause | CLEAR | GitHub API research on 2026-12-19 reported BSD-2-Clause for brayanspagnol/ps2-web. |
+| ps2web | unclear | UNCLEAR | GitHub API research on 2026-12-19 reported no detected license for alvaro-zamorano/ps2web. |
+| tabstationtoo | GPL-3.0 | CLEAR | GitHub API research on 2026-12-19 reported GPL-3.0 for TabStationToo/TabStationToo. |
 
 ## Core licenses
 
@@ -92,8 +92,8 @@ Generated: 2026-12-17
 | emulators_clear | 13 |
 | cores_clear | 22 |
 | games_open_license | 10 |
-| games_partial_open_license | 6 |
-| total | 60 |
+| games_partial_open_license | 43 |
+| total | 97 |
 
 ## Audit notes
 

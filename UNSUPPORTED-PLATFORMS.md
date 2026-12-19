@@ -1,6 +1,6 @@
 # Unsupported and research-only platforms
 
-Generated: 2026-12-17
+Generated: 2026-12-19
 
 ## Explicitly unsupported / research
 

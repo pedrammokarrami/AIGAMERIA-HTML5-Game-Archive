@@ -1,6 +1,6 @@
 # Emulator and core registry
 
-Generated: 2026-12-17
+Generated: 2026-12-19
 
 ## Emulator/front-end projects
 

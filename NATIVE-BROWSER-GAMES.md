@@ -1,24 +1,24 @@
 # Native browser games
 
-Generated: 2026-12-17
+Generated: 2026-12-19
 
 ## Summary
 
-- Native browser game records (browser-html5 originals or direct HTML5/Canvas/WebGL/WASM builds without emulator cores): **38**.
-- Native browser web ports matching the same criteria: **42**.
+- Native browser game records (browser-html5 originals or direct HTML5/Canvas/WebGL/WASM builds without emulator cores): **61**.
+- Native browser web ports matching the same criteria: **65**.
 - Native games by playability class:
 
 | Playability class | Native games |
 |---|---|
-| PLAYABLE | 16 |
+| PLAYABLE | 37 |
 | PLAYABLE_WITH_USER_FILES | 0 |
 | PARTIALLY_PLAYABLE | 0 |
-| NEEDS_COMPATIBILITY_TEST | 22 |
+| NEEDS_COMPATIBILITY_TEST | 24 |
 | RESEARCH_ONLY | 0 |
 | BROKEN | 0 |
 | UNAVAILABLE | 0 |
 
-- Native browser games with a verified PLAYABLE port: **16**.
+- Native browser games with a verified PLAYABLE port: **37**.
 - Native browser games with PLAYABLE_WITH_USER_FILES: **0**.
 - No native browser entry requires a ROM, ISO, BIOS or emulator core.
 
@@ -64,6 +64,29 @@ Generated: 2026-12-17
 | blockly-games-bird | Blockly Games: Bird | PLAYABLE | PLAYABLE | OPEN_LICENSE | 2D | https://blockly.games/bird?lang=en | https://github.com/blockly-games/blockly-games |
 | formula-1-wasm4 | Formula 1 (WASM-4) | PLAYABLE | PLAYABLE | OPEN_LICENSE | 2D | https://joyrider3774.github.io/formula1_wasm4/ | https://github.com/joyrider3774/formula1_wasm4 |
 | sapper-wasm4 | Sapper (WASM-4) | PLAYABLE | PLAYABLE | OPEN_LICENSE | 2D | https://ov7a.github.io/sapper/ | https://github.com/ov7a/sapper |
+| javascript-racer | Javascript Racer | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D/3D | https://jakesgordon.com/games/racer | https://github.com/jakesgordon/javascript-racer |
+| javascript-tetris | Javascript Tetris | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://jakesgordon.com/games/tetris | https://github.com/jakesgordon/javascript-tetris |
+| javascript-breakout | Javascript Breakout | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://jakesgordon.com/games/breakout | https://github.com/jakesgordon/javascript-breakout |
+| javascript-pong | Javascript Pong | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://jakesgordon.com/games/pong | https://github.com/jakesgordon/javascript-pong |
+| javascript-snakes | Javascript Snakes | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://jakesgordon.com/games/snakes | https://github.com/jakesgordon/javascript-snakes |
+| javascript-gauntlet | Javascript Gauntlet | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://jakesgordon.com/games/gauntlet | https://github.com/jakesgordon/javascript-gauntlet |
+| javascript-delta | Javascript Delta | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://jakesgordon.com/games/delta | https://github.com/jakesgordon/javascript-delta |
+| javascript-tiny-platformer | Javascript Tiny Platformer | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://jakesgordon.com/games/tiny-platformer | https://github.com/jakesgordon/javascript-tiny-platformer |
+| js13k-2026-panzercorn | Panzercorn | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D/3D | https://play.js13kgames.com/panzercorn/ | https://github.com/js13kGames/panzercorn |
+| js13k-2026-prismhoof | PRISMHOOF | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/prismhoof/ | https://github.com/js13kGames/prismhoof |
+| js13k-2026-suupaa-yunikoon | SUUPAA YUNIKOON | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/suupaa-yunikoon/ | https://github.com/js13kGames/suupaa-yunikoon; https://github.com/wololoa/js13k2026 |
+| js13k-2026-unifrost | Unifrost | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | PARTIAL_OPEN_LICENSE | 3D | https://play.js13kgames.com/unifrost/ | https://github.com/js13kGames/unifrost; https://github.com/Nallebeorn/js13k2026 |
+| js13k-2026-out-of-office | Out Of Office | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/out-of-office/ | https://github.com/js13kGames/out-of-office |
+| js13k-2026-unicorn-tycoon | Unicorn Tycoon | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/unicorn-tycoon/ | https://github.com/js13kGames/unicorn-tycoon; https://github.com/Naeliah/Unicorn-Tycoon-js13k |
+| js13k-2026-unicorn-rescue | Unicorn Rescue | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/unicorn-rescue/ | https://github.com/js13kGames/unicorn-rescue; https://github.com/LazyLuigi/unicorn-rescue-js13k |
+| js13k-2026-jetout | Jetout | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/jetout/ | https://github.com/js13kGames/jetout; https://github.com/GregPeck/jetout |
+| js13k-2026-hornbound | Hornbound | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/hornbound/ | https://github.com/js13kGames/hornbound; https://github.com/goldenratio/hornbound |
+| js13k-2026-runicorn-zombie-apocalypse | Runicorn Zombie Apocalypse | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/runicorn-zombie-apocalypse/ | https://github.com/js13kGames/runicorn-zombie-apocalypse |
+| js13k-2026-rainbow-fight | Rainbow Fight | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/rainbow-fight/ | https://github.com/js13kGames/rainbow-fight; https://github.com/LazyLuigi/rainbows-fight-js13k |
+| js13k-2026-unicorn-mining-co | Unicorn Mining Co | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/unicorn-mining-co/ | https://github.com/js13kGames/unicorn-mining-co; https://github.com/burntcustard/unicorn-mining-co |
+| js13k-2026-dr1ll3r | DR1LL3R | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/dr1ll3r/ | https://github.com/js13kGames/dr1ll3r; https://github.com/leereilly/DR1LL3R |
+| js13k-2026-railbow | RAILBOW | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/railbow/ | https://github.com/js13kGames/railbow; https://github.com/m-nakasato/railbow |
+| js13k-2026-rainbowball-2 | Rainbowball 2 | PLAYABLE | PLAYABLE | PARTIAL_OPEN_LICENSE | 2D | https://play.js13kgames.com/rainbowball-2/ | https://github.com/js13kGames/rainbowball-2; https://github.com/rrafols/rainbowball_js13k |
 
 ## Native browser web ports
 
@@ -111,6 +134,29 @@ Generated: 2026-12-17
 | blockly-games-bird | Official Blockly Games page (Bird) | PLAYABLE | PLAYABLE | HTML5, JavaScript, SVG, Blockly | https://blockly.games/bird?lang=en | Apache-2.0 | passed |
 | formula-1-wasm4 | Official GitHub Pages build | PLAYABLE | PLAYABLE | WebAssembly, JavaScript, Canvas, WASM-4 | https://joyrider3774.github.io/formula1_wasm4/ | MIT | passed |
 | sapper-wasm4 | Official GitHub Pages build | PLAYABLE | PLAYABLE | WebAssembly, JavaScript, Canvas, WASM-4 | https://ov7a.github.io/sapper/ | MIT | passed |
+| javascript-racer | Official author browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://jakesgordon.com/games/racer | MIT repository LICENSE covers code; music tracks are licensed from Lucky Lion Studios ONLY for use in this project; sprite graphics are placeholders borrowed from Genesis OutRun; third-party assets are not MIT and are not redistributed here | passed |
+| javascript-tetris | Official author browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://jakesgordon.com/games/tetris | MIT (repository LICENSE; Tetris name and original game rights remain with their owners; no original assets copied) | passed |
+| javascript-breakout | Official author browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://jakesgordon.com/games/breakout | MIT (repository LICENSE; Breakout name and original game rights remain with their owners; no original assets copied) | passed |
+| javascript-pong | Official author browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://jakesgordon.com/games/pong | MIT (repository LICENSE; Pong name and original game rights remain with their owners; no original assets copied) | passed |
+| javascript-snakes | Official author browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://jakesgordon.com/games/snakes | MIT (repository LICENSE; in-page asset credits not independently audited) | passed |
+| javascript-gauntlet | Official author browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://jakesgordon.com/games/gauntlet | MIT repository LICENSE covers code; music from Lucky Lion Studios and sound effects from Premium Beat are licensed royalty-free for this project only; assets are not MIT and are not redistributed here | passed |
+| javascript-delta | Official author browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://jakesgordon.com/games/delta | MIT repository LICENSE covers code; sound effects are CC-licensed from freesound.org with linked attributions; music is borrowed from Rob Hubbard / High Voltage SID Collection; graphics are ripped from original R-Type arcade games; third-party assets are not MIT and are not redistributed here | passed |
+| javascript-tiny-platformer | Official author browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://jakesgordon.com/games/tiny-platformer | MIT (repository LICENSE; in-page asset credits not independently audited) | passed |
+| js13k-2026-panzercorn | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/panzercorn/ | MIT (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-prismhoof | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/prismhoof/ | CC0-1.0 (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-suupaa-yunikoon | Official js13kGames browser build | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | HTML5, JavaScript, Canvas | https://play.js13kgames.com/suupaa-yunikoon/ | MIT (js13kGames source mirror; asset credits not independently audited) | not in latest run |
+| js13k-2026-unifrost | Official js13kGames browser build | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | HTML5, JavaScript, Canvas | https://play.js13kgames.com/unifrost/ | MIT (js13kGames source mirror, license.md; bundles ZzFX by Frank Force under MIT with its copyright notice preserved in zzfx.js; visuals generated in code; attribution documented in the audit) | not in latest run |
+| js13k-2026-out-of-office | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/out-of-office/ | Apache-2.0 (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-unicorn-tycoon | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/unicorn-tycoon/ | MIT (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-unicorn-rescue | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/unicorn-rescue/ | MIT (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-jetout | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/jetout/ | MIT (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-hornbound | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/hornbound/ | Zlib (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-runicorn-zombie-apocalypse | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/runicorn-zombie-apocalypse/ | MIT (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-rainbow-fight | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/rainbow-fight/ | MIT (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-unicorn-mining-co | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/unicorn-mining-co/ | MIT (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-dr1ll3r | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/dr1ll3r/ | MIT (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-railbow | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/railbow/ | MIT (js13kGames source mirror; asset credits not independently audited) | passed |
+| js13k-2026-rainbowball-2 | Official js13kGames browser build | PLAYABLE | PLAYABLE | HTML5, JavaScript, Canvas | https://play.js13kgames.com/rainbowball-2/ | Apache-2.0 (js13kGames source mirror; asset credits not independently audited) | passed |
 
 ## Native additions and updates in this mission
 

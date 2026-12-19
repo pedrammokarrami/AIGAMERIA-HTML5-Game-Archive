@@ -6,10 +6,57 @@
     "catalog/emulators.json",
     "catalog/cores.json"
   ],
-  "count": 744,
+  "count": 855,
   "classified_playable_with_user_files": 0,
   "note": "Every route listed here requires user-supplied legal game files or BIOS. Research-only metadata entries without an emulator/core route are excluded. A route is not PLAYABLE_WITH_USER_FILES until a real Playwright run with those files passes; generic emulator routes remain NEEDS_COMPATIBILITY_TEST. No ROM, ISO or BIOS is bundled.",
   "platforms": {
+    "arcade": {
+      "route_count": 6,
+      "by_playability_class": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 6,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
+      "emulator_ids": [],
+      "core_ids": [],
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "sample_games": [
+        "asteroids",
+        "contra",
+        "crazy-taxi",
+        "metal-slug",
+        "mortal-kombat",
+        "street-fighter-ii"
+      ]
+    },
+    "game-boy": {
+      "route_count": 1,
+      "by_playability_class": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 1,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
+      "emulator_ids": [],
+      "core_ids": [],
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "sample_games": [
+        "pokemon-red-blue"
+      ]
+    },
     "master-system": {
       "route_count": 1,
       "by_playability_class": {
@@ -31,7 +78,7 @@
         "sonic-the-hedgehog-sms"
       ]
     },
-    "ms-dos": {
+    "mega-drive": {
       "route_count": 1,
       "by_playability_class": {
         "PLAYABLE": 0,
@@ -45,11 +92,43 @@
       "emulator_ids": [],
       "core_ids": [],
       "asset_requirements": [
-        "DOOM.WAD (shareware or a legally owned copy)"
+        "User-supplied legally owned original game files/ROM/disc image"
       ],
       "bios_requirements": [],
       "sample_games": [
-        "doom"
+        "road-rash"
+      ]
+    },
+    "ms-dos": {
+      "route_count": 8,
+      "by_playability_class": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 8,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
+      "emulator_ids": [],
+      "core_ids": [],
+      "asset_requirements": [
+        "DOOM.WAD (shareware or a legally owned copy)",
+        "DOOM2.WAD (IWAD)",
+        "Original Command & Conquer game data or OpenRA freeware assets",
+        "Original Transport Tycoon Deluxe data or open OpenGFX base graphics/sounds",
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "sample_games": [
+        "civilization",
+        "command-conquer",
+        "doom",
+        "doom-ii",
+        "nfs-1",
+        "simcity-2000",
+        "transport-tycoon-deluxe",
+        "warcraft-orcs-and-humans"
       ]
     },
     "neo-geo": {
@@ -92,12 +171,12 @@
       ]
     },
     "nes": {
-      "route_count": 25,
+      "route_count": 30,
       "by_playability_class": {
         "PLAYABLE": 0,
         "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
-        "NEEDS_COMPATIBILITY_TEST": 25,
+        "NEEDS_COMPATIBILITY_TEST": 30,
         "RESEARCH_ONLY": 0,
         "BROKEN": 0,
         "UNAVAILABLE": 0
@@ -111,12 +190,16 @@
       "asset_requirements": [
         "Famicom Disk System BIOS only for .fds images",
         "NES ROM (.nes)",
-        "Original Zelda II NES ROM (owned copy)"
+        "Original Zelda II NES ROM (owned copy)",
+        "User-supplied legally owned original game files/ROM/disc image"
       ],
       "bios_requirements": [
         "Famicom Disk System BIOS (FDS images only)"
       ],
       "sample_games": [
+        "castlevania",
+        "mega-man-2",
+        "metroid",
         "nes-8-bit-adv-steins-gate",
         "nes-akumajou-special-boku-dracula-kun",
         "nes-banana",
@@ -125,10 +208,7 @@
         "nes-donkey-kong",
         "nes-doraemon",
         "nes-famicombox",
-        "nes-famicomstation",
-        "nes-family-jockey",
-        "nes-galaxian",
-        "nes-kyuukyoku-harikiri-koushien"
+        "nes-famicomstation"
       ]
     },
     "nintendo-64": {
@@ -196,12 +276,12 @@
       ]
     },
     "playstation": {
-      "route_count": 440,
+      "route_count": 452,
       "by_playability_class": {
         "PLAYABLE": 0,
         "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
-        "NEEDS_COMPATIBILITY_TEST": 440,
+        "NEEDS_COMPATIBILITY_TEST": 452,
         "RESEARCH_ONLY": 0,
         "BROKEN": 0,
         "UNAVAILABLE": 0
@@ -213,13 +293,21 @@
         "pcsx-rearmed"
       ],
       "asset_requirements": [
+        "Original Tomb Raider II level/data files",
+        "Original Tomb Raider IV level/data files",
+        "Original Tomb Raider V level/data files",
         "PlayStation BIOS (SCPH-1001/5501 or another legally dumped compatible BIOS)",
-        "PlayStation disc image (BIN/CUE, ISO, CHD or PBP)"
+        "PlayStation disc image (BIN/CUE, ISO, CHD or PBP)",
+        "User-supplied legally owned original game files/ROM/disc image"
       ],
       "bios_requirements": [
         "PlayStation BIOS"
       ],
       "sample_games": [
+        "fifa-2000",
+        "fifa-98",
+        "fifa-99",
+        "medal-of-honor",
         "ps1-007-demain-ne-meurt-jamais",
         "ps1-007-le-monde-ne-suffit-pas",
         "ps1-70-s-robot-anime-geppy-x-the-super-boosted-armor",
@@ -227,20 +315,16 @@
         "ps1-action-puzzle-prism-land",
         "ps1-actua-golf",
         "ps1-adventure-of-puppet-princess-1-the",
-        "ps1-aero-dive",
-        "ps1-air-management-96",
-        "ps1-airs-the",
-        "ps1-all-star-slammin-dodgeball",
-        "ps1-all-star-tennis-2000"
+        "ps1-aero-dive"
       ]
     },
-    "psp": {
-      "route_count": 1,
+    "playstation-2": {
+      "route_count": 25,
       "by_playability_class": {
         "PLAYABLE": 0,
         "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
-        "NEEDS_COMPATIBILITY_TEST": 1,
+        "NEEDS_COMPATIBILITY_TEST": 25,
         "RESEARCH_ONLY": 0,
         "BROKEN": 0,
         "UNAVAILABLE": 0
@@ -248,11 +332,102 @@
       "emulator_ids": [],
       "core_ids": [],
       "asset_requirements": [
-        "Original PSP game files (ISO/ELF)"
+        "User-supplied legally owned original game files/ROM/disc image"
       ],
       "bios_requirements": [],
       "sample_games": [
-        "god-of-war-chains-of-olympus"
+        "bully",
+        "burnout-3-takedown",
+        "devil-may-cry",
+        "fifa-06",
+        "fifa-08",
+        "fifa-09",
+        "fifa-10",
+        "fifa-11",
+        "fifa-2003",
+        "fifa-2004",
+        "god-of-war",
+        "just-cause"
+      ]
+    },
+    "playstation-3": {
+      "route_count": 4,
+      "by_playability_class": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 4,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
+      "emulator_ids": [],
+      "core_ids": [],
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "sample_games": [
+        "fifa-12",
+        "fifa-14",
+        "pes-2013",
+        "tomb-raider-underworld"
+      ]
+    },
+    "playstation-4": {
+      "route_count": 13,
+      "by_playability_class": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 13,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
+      "emulator_ids": [],
+      "core_ids": [],
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "sample_games": [
+        "ea-sports-fc-24",
+        "ea-sports-fc-25",
+        "ea-sports-fc-26",
+        "fifa-15",
+        "fifa-16",
+        "fifa-17",
+        "fifa-18",
+        "fifa-19",
+        "fifa-20",
+        "fifa-21",
+        "fifa-22",
+        "fifa-23"
+      ]
+    },
+    "psp": {
+      "route_count": 3,
+      "by_playability_class": {
+        "PLAYABLE": 0,
+        "PLAYABLE_WITH_USER_FILES": 0,
+        "PARTIALLY_PLAYABLE": 0,
+        "NEEDS_COMPATIBILITY_TEST": 3,
+        "RESEARCH_ONLY": 0,
+        "BROKEN": 0,
+        "UNAVAILABLE": 0
+      },
+      "emulator_ids": [],
+      "core_ids": [],
+      "asset_requirements": [
+        "Original PSP game files (ISO/ELF)",
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "sample_games": [
+        "god-of-war-chains-of-olympus",
+        "grand-theft-auto-liberty-city-stories",
+        "grand-theft-auto-vice-city-stories"
       ]
     },
     "sega-saturn": {
@@ -323,12 +498,12 @@
       ]
     },
     "windows-classic": {
-      "route_count": 5,
+      "route_count": 39,
       "by_playability_class": {
         "PLAYABLE": 0,
         "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
-        "NEEDS_COMPATIBILITY_TEST": 5,
+        "NEEDS_COMPATIBILITY_TEST": 39,
         "RESEARCH_ONLY": 0,
         "BROKEN": 0,
         "UNAVAILABLE": 0
@@ -338,26 +513,46 @@
       "asset_requirements": [
         "Curated listings conflict: one says original assets are supported; another says a free demo needs no game files",
         "DIABDAT.MPQ; curated sources say shareware data works",
+        "Original Age of Empires II game files",
+        "Original Age of Empires game files",
+        "Original Age of Mythology game files",
+        "Original Condition Zero game files (cstrike folder)",
+        "Original Counter-Strike 1.5 game files (cstrike folder)",
+        "Original Doom 3 base game files (PK4)",
         "Original Half-Life game assets (owned copy); some curated listings also describe a free demo",
+        "Original Half-Life/TFC game files (valve folder: PAK/WAD)",
+        "Original Heroes II game data files",
+        "Original Heroes III game data files",
         "Original LEGO Island game files (expected by isle-portable; the curated page does not state this clearly)",
-        "Original map data (curated source says the Three.js reconstruction uses original map data)"
+        "Original Morrowind game data files (Data Files directory)",
+        "Original RollerCoaster Tycoon 2 game files",
+        "Original RollerCoaster Tycoon game data files (TTP/CDT)",
+        "Original map data (curated source says the Three.js reconstruction uses original map data)",
+        "User-supplied legally owned original game files/ROM/disc image"
       ],
       "bios_requirements": [],
       "sample_games": [
+        "age-of-empires",
+        "age-of-empires-ii",
+        "age-of-mythology",
+        "call-of-duty",
+        "call-of-duty-2",
+        "civilization-ii",
+        "command-conquer-generals",
+        "command-conquer-generals-zero-hour",
+        "command-conquer-tiberian-sun",
+        "counter-strike-1-5",
         "counter-strike-1-6",
-        "diablo",
-        "half-life",
-        "lego-island",
-        "the-simpsons-hit-and-run"
+        "counter-strike-condition-zero"
       ]
     },
     "xbox-classic": {
-      "route_count": 1,
+      "route_count": 2,
       "by_playability_class": {
         "PLAYABLE": 0,
         "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
-        "NEEDS_COMPATIBILITY_TEST": 1,
+        "NEEDS_COMPATIBILITY_TEST": 2,
         "RESEARCH_ONLY": 0,
         "BROKEN": 0,
         "UNAVAILABLE": 0
@@ -365,11 +560,13 @@
       "emulator_ids": [],
       "core_ids": [],
       "asset_requirements": [
-        "Original Halo: Combat Evolved Xbox game files (curated source says needs your game files)"
+        "Original Halo: Combat Evolved Xbox game files (curated source says needs your game files)",
+        "User-supplied legally owned original game files/ROM/disc image"
       ],
       "bios_requirements": [],
       "sample_games": [
-        "halo-combat-evolved"
+        "halo-combat-evolved",
+        "splinter-cell"
       ]
     }
   },
@@ -16675,6 +16872,2115 @@
         "PlayStation BIOS"
       ],
       "compatibility_status": "NEEDS_COMPATIBILITY_TEST",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "grand-theft-auto-2::0",
+      "game_id": "grand-theft-auto-2",
+      "game_title": "Grand Theft Auto 2",
+      "platform": "windows-classic",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "grand-theft-auto-liberty-city-stories::0",
+      "game_id": "grand-theft-auto-liberty-city-stories",
+      "game_title": "Grand Theft Auto: Liberty City Stories",
+      "platform": "psp",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "grand-theft-auto-vice-city-stories::0",
+      "game_id": "grand-theft-auto-vice-city-stories",
+      "game_title": "Grand Theft Auto: Vice City Stories",
+      "platform": "psp",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-1::0",
+      "game_id": "nfs-1",
+      "game_title": "Road & Track Presents: The Need for Speed",
+      "platform": "ms-dos",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-2::0",
+      "game_id": "nfs-2",
+      "game_title": "Need for Speed II",
+      "platform": "windows-classic",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-hot-pursuit::0",
+      "game_id": "nfs-hot-pursuit",
+      "game_title": "Need for Speed III: Hot Pursuit",
+      "platform": "windows-classic",
+      "name": "EmulatorJS / DOSBox-WASM route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-porsche-unleashed::0",
+      "game_id": "nfs-porsche-unleashed",
+      "game_title": "Need for Speed: Porsche Unleashed",
+      "platform": "windows-classic",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-underground::0",
+      "game_id": "nfs-underground",
+      "game_title": "Need for Speed: Underground",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-underground-2::0",
+      "game_id": "nfs-underground-2",
+      "game_title": "Need for Speed: Underground 2",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-carbon::0",
+      "game_id": "nfs-carbon",
+      "game_title": "Need for Speed: Carbon",
+      "platform": "windows-classic",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-prostreet::0",
+      "game_id": "nfs-prostreet",
+      "game_title": "Need for Speed: ProStreet",
+      "platform": "windows-classic",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-undercover::0",
+      "game_id": "nfs-undercover",
+      "game_title": "Need for Speed: Undercover",
+      "platform": "windows-classic",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-hot-pursuit-2010::0",
+      "game_id": "nfs-hot-pursuit-2010",
+      "game_title": "Need for Speed: Hot Pursuit",
+      "platform": "windows-classic",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "nfs-most-wanted-2012::0",
+      "game_id": "nfs-most-wanted-2012",
+      "game_title": "Need for Speed: Most Wanted (2012)",
+      "platform": "windows-classic",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-98::0",
+      "game_id": "fifa-98",
+      "game_title": "FIFA 98: Road to World Cup",
+      "platform": "playstation",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-99::0",
+      "game_id": "fifa-99",
+      "game_title": "FIFA 99",
+      "platform": "playstation",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-2000::0",
+      "game_id": "fifa-2000",
+      "game_title": "FIFA 2000",
+      "platform": "playstation",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-2003::0",
+      "game_id": "fifa-2003",
+      "game_title": "FIFA Soccer 2003",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-2004::0",
+      "game_id": "fifa-2004",
+      "game_title": "FIFA Soccer 2004",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-06::0",
+      "game_id": "fifa-06",
+      "game_title": "FIFA 06",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-08::0",
+      "game_id": "fifa-08",
+      "game_title": "FIFA 08",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-09::0",
+      "game_id": "fifa-09",
+      "game_title": "FIFA 09",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-10::0",
+      "game_id": "fifa-10",
+      "game_title": "FIFA 10",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-11::0",
+      "game_id": "fifa-11",
+      "game_title": "FIFA 11",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-12::0",
+      "game_id": "fifa-12",
+      "game_title": "FIFA 12",
+      "platform": "playstation-3",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-14::0",
+      "game_id": "fifa-14",
+      "game_title": "FIFA 14",
+      "platform": "playstation-3",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-15::0",
+      "game_id": "fifa-15",
+      "game_title": "FIFA 15",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-16::0",
+      "game_id": "fifa-16",
+      "game_title": "FIFA 16",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-17::0",
+      "game_id": "fifa-17",
+      "game_title": "FIFA 17",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-18::0",
+      "game_id": "fifa-18",
+      "game_title": "FIFA 18",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-19::0",
+      "game_id": "fifa-19",
+      "game_title": "FIFA 19",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-20::0",
+      "game_id": "fifa-20",
+      "game_title": "FIFA 20",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-21::0",
+      "game_id": "fifa-21",
+      "game_title": "FIFA 21",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-22::0",
+      "game_id": "fifa-22",
+      "game_title": "FIFA 22",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "fifa-23::0",
+      "game_id": "fifa-23",
+      "game_title": "FIFA 23",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "ea-sports-fc-24::0",
+      "game_id": "ea-sports-fc-24",
+      "game_title": "EA SPORTS FC 24",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "ea-sports-fc-25::0",
+      "game_id": "ea-sports-fc-25",
+      "game_title": "EA SPORTS FC 25",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "ea-sports-fc-26::0",
+      "game_id": "ea-sports-fc-26",
+      "game_title": "EA SPORTS FC 26",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "pes-3::0",
+      "game_id": "pes-3",
+      "game_title": "Pro Evolution Soccer 3",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "pes-4::0",
+      "game_id": "pes-4",
+      "game_title": "Pro Evolution Soccer 4",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "pes-5::0",
+      "game_id": "pes-5",
+      "game_title": "Pro Evolution Soccer 5",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "pes-6::0",
+      "game_id": "pes-6",
+      "game_title": "Pro Evolution Soccer 6",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "pes-2013::0",
+      "game_id": "pes-2013",
+      "game_title": "Pro Evolution Soccer 2013",
+      "platform": "playstation-3",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "pes-2017::0",
+      "game_id": "pes-2017",
+      "game_title": "Pro Evolution Soccer 2017",
+      "platform": "playstation-4",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "winning-eleven-3::0",
+      "game_id": "winning-eleven-3",
+      "game_title": "Winning Eleven 3: Final Evolution",
+      "platform": "playstation",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "winning-eleven-5::0",
+      "game_id": "winning-eleven-5",
+      "game_title": "World Soccer: Winning Eleven 5",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "winning-eleven-6::0",
+      "game_id": "winning-eleven-6",
+      "game_title": "World Soccer: Winning Eleven 6",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "counter-strike-1-5::0",
+      "game_id": "counter-strike-1-5",
+      "game_title": "Counter-Strike 1.5",
+      "platform": "windows-classic",
+      "name": "Xash3D-FWGS WASM route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Counter-Strike 1.5 game files (cstrike folder)"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "counter-strike-condition-zero::0",
+      "game_id": "counter-strike-condition-zero",
+      "game_title": "Counter-Strike: Condition Zero",
+      "platform": "windows-classic",
+      "name": "Xash3D-FWGS WASM route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Condition Zero game files (cstrike folder)"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "team-fortress-classic::0",
+      "game_id": "team-fortress-classic",
+      "game_title": "Team Fortress Classic",
+      "platform": "windows-classic",
+      "name": "Xash3D-FWGS WASM route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Half-Life/TFC game files (valve folder: PAK/WAD)"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "unreal-tournament::0",
+      "game_id": "unreal-tournament",
+      "game_title": "Unreal Tournament",
+      "platform": "windows-classic",
+      "name": "EmulatorJS / Unreal WASM port route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "doom-ii::0",
+      "game_id": "doom-ii",
+      "game_title": "Doom II",
+      "platform": "ms-dos",
+      "name": "wasm-doom / js-dos route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "DOOM2.WAD (IWAD)"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "doom-3::0",
+      "game_id": "doom-3",
+      "game_title": "Doom 3",
+      "platform": "windows-classic",
+      "name": "dhewm3 WASM candidate route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Doom 3 base game files (PK4)"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "medal-of-honor::0",
+      "game_id": "medal-of-honor",
+      "game_title": "Medal of Honor",
+      "platform": "playstation",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "call-of-duty::0",
+      "game_id": "call-of-duty",
+      "game_title": "Call of Duty",
+      "platform": "windows-classic",
+      "name": "EmulatorJS / native route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "call-of-duty-2::0",
+      "game_id": "call-of-duty-2",
+      "game_title": "Call of Duty 2",
+      "platform": "windows-classic",
+      "name": "EmulatorJS / native route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "command-conquer::0",
+      "game_id": "command-conquer",
+      "game_title": "Command & Conquer",
+      "platform": "ms-dos",
+      "name": "OpenRA / js-dos route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Command & Conquer game data or OpenRA freeware assets"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "command-conquer-tiberian-sun::0",
+      "game_id": "command-conquer-tiberian-sun",
+      "game_title": "Command & Conquer: Tiberian Sun",
+      "platform": "windows-classic",
+      "name": "EmulatorJS / native route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "command-conquer-generals::0",
+      "game_id": "command-conquer-generals",
+      "game_title": "Command & Conquer: Generals",
+      "platform": "windows-classic",
+      "name": "EmulatorJS / native route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "command-conquer-generals-zero-hour::0",
+      "game_id": "command-conquer-generals-zero-hour",
+      "game_title": "Command & Conquer: Generals – Zero Hour",
+      "platform": "windows-classic",
+      "name": "EmulatorJS / native route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "age-of-empires::0",
+      "game_id": "age-of-empires",
+      "game_title": "Age of Empires",
+      "platform": "windows-classic",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Age of Empires game files"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "age-of-empires-ii::0",
+      "game_id": "age-of-empires-ii",
+      "game_title": "Age of Empires II: The Age of Kings",
+      "platform": "windows-classic",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Age of Empires II game files"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "warcraft-orcs-and-humans::0",
+      "game_id": "warcraft-orcs-and-humans",
+      "game_title": "Warcraft: Orcs & Humans",
+      "platform": "ms-dos",
+      "name": "js-dos route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "starcraft::0",
+      "game_id": "starcraft",
+      "game_title": "StarCraft",
+      "platform": "windows-classic",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "civilization::0",
+      "game_id": "civilization",
+      "game_title": "Sid Meier's Civilization",
+      "platform": "ms-dos",
+      "name": "js-dos route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "civilization-ii::0",
+      "game_id": "civilization-ii",
+      "game_title": "Sid Meier's Civilization II",
+      "platform": "windows-classic",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "age-of-mythology::0",
+      "game_id": "age-of-mythology",
+      "game_title": "Age of Mythology",
+      "platform": "windows-classic",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Age of Mythology game files"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "heroes-of-might-and-magic-iii::0",
+      "game_id": "heroes-of-might-and-magic-iii",
+      "game_title": "Heroes of Might and Magic III: The Restoration of Erathia",
+      "platform": "windows-classic",
+      "name": "VCMI / js-dos route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Heroes III game data files"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "tomb-raider-ii::0",
+      "game_id": "tomb-raider-ii",
+      "game_title": "Tomb Raider II",
+      "platform": "playstation",
+      "name": "OpenLara WebGL/WASM route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Tomb Raider II level/data files"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "tomb-raider-the-last-revelation::0",
+      "game_id": "tomb-raider-the-last-revelation",
+      "game_title": "Tomb Raider: The Last Revelation",
+      "platform": "playstation",
+      "name": "OpenLara WebGL/WASM route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Tomb Raider IV level/data files"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "tomb-raider-chronicles::0",
+      "game_id": "tomb-raider-chronicles",
+      "game_title": "Tomb Raider: Chronicles",
+      "platform": "playstation",
+      "name": "OpenLara WebGL/WASM route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Tomb Raider V level/data files"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "tomb-raider-legend::0",
+      "game_id": "tomb-raider-legend",
+      "game_title": "Tomb Raider: Legend",
+      "platform": "playstation-2",
+      "name": "EmulatorJS / native route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "tomb-raider-anniversary::0",
+      "game_id": "tomb-raider-anniversary",
+      "game_title": "Tomb Raider: Anniversary",
+      "platform": "playstation-2",
+      "name": "EmulatorJS / native route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "tomb-raider-underworld::0",
+      "game_id": "tomb-raider-underworld",
+      "game_title": "Tomb Raider: Underworld",
+      "platform": "playstation-3",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "prince-of-persia-the-two-thrones::0",
+      "game_id": "prince-of-persia-the-two-thrones",
+      "game_title": "Prince of Persia: The Two Thrones",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "resident-evil::0",
+      "game_id": "resident-evil",
+      "game_title": "Resident Evil",
+      "platform": "playstation",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "resident-evil-2::0",
+      "game_id": "resident-evil-2",
+      "game_title": "Resident Evil 2",
+      "platform": "playstation",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "resident-evil-3-nemesis::0",
+      "game_id": "resident-evil-3-nemesis",
+      "game_title": "Resident Evil 3: Nemesis",
+      "platform": "playstation",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "god-of-war::0",
+      "game_id": "god-of-war",
+      "game_title": "God of War",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "devil-may-cry::0",
+      "game_id": "devil-may-cry",
+      "game_title": "Devil May Cry",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "max-payne::0",
+      "game_id": "max-payne",
+      "game_title": "Max Payne",
+      "platform": "windows-classic",
+      "name": "EmulatorJS / native route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "max-payne-2::0",
+      "game_id": "max-payne-2",
+      "game_title": "Max Payne 2: The Fall of Max Payne",
+      "platform": "windows-classic",
+      "name": "EmulatorJS / native route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "hitman-2-silent-assassin::0",
+      "game_id": "hitman-2-silent-assassin",
+      "game_title": "Hitman 2: Silent Assassin",
+      "platform": "windows-classic",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "hitman-blood-money::0",
+      "game_id": "hitman-blood-money",
+      "game_title": "Hitman: Blood Money",
+      "platform": "windows-classic",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "splinter-cell::0",
+      "game_id": "splinter-cell",
+      "game_title": "Tom Clancy's Splinter Cell",
+      "platform": "xbox-classic",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "just-cause::0",
+      "game_id": "just-cause",
+      "game_title": "Just Cause",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "true-crime-streets-of-la::0",
+      "game_id": "true-crime-streets-of-la",
+      "game_title": "True Crime: Streets of LA",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "bully::0",
+      "game_id": "bully",
+      "game_title": "Bully",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "the-sims::0",
+      "game_id": "the-sims",
+      "game_title": "The Sims",
+      "platform": "windows-classic",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "simcity-2000::0",
+      "game_id": "simcity-2000",
+      "game_title": "SimCity 2000",
+      "platform": "ms-dos",
+      "name": "js-dos / EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "rollercoaster-tycoon::0",
+      "game_id": "rollercoaster-tycoon",
+      "game_title": "RollerCoaster Tycoon",
+      "platform": "windows-classic",
+      "name": "OpenRCT2 / js-dos route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original RollerCoaster Tycoon game data files (TTP/CDT)"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "street-fighter-ii::0",
+      "game_id": "street-fighter-ii",
+      "game_title": "Street Fighter II: The World Warrior",
+      "platform": "arcade",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "mortal-kombat::0",
+      "game_id": "mortal-kombat",
+      "game_title": "Mortal Kombat",
+      "platform": "arcade",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "metal-slug::0",
+      "game_id": "metal-slug",
+      "game_title": "Metal Slug: Super Vehicle-001",
+      "platform": "arcade",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "contra::0",
+      "game_id": "contra",
+      "game_title": "Contra",
+      "platform": "arcade",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "super-mario-bros::0",
+      "game_id": "super-mario-bros",
+      "game_title": "Super Mario Bros.",
+      "platform": "nes",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "pokemon-red-blue::0",
+      "game_id": "pokemon-red-blue",
+      "game_title": "Pokémon Red and Blue",
+      "platform": "game-boy",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "burnout-3-takedown::0",
+      "game_id": "burnout-3-takedown",
+      "game_title": "Burnout 3: Takedown",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "tony-hawks-pro-skater-2::0",
+      "game_id": "tony-hawks-pro-skater-2",
+      "game_title": "Tony Hawk's Pro Skater 2",
+      "platform": "playstation",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "asteroids::0",
+      "game_id": "asteroids",
+      "game_title": "Asteroids",
+      "platform": "arcade",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "the-legend-of-zelda::0",
+      "game_id": "the-legend-of-zelda",
+      "game_title": "The Legend of Zelda",
+      "platform": "nes",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "metroid::0",
+      "game_id": "metroid",
+      "game_title": "Metroid",
+      "platform": "nes",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "castlevania::0",
+      "game_id": "castlevania",
+      "game_title": "Castlevania",
+      "platform": "nes",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "mega-man-2::0",
+      "game_id": "mega-man-2",
+      "game_title": "Mega Man 2",
+      "platform": "nes",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "morrowind::0",
+      "game_id": "morrowind",
+      "game_title": "The Elder Scrolls III: Morrowind",
+      "platform": "windows-classic",
+      "name": "OpenMW route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Morrowind game data files (Data Files directory)"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "transport-tycoon-deluxe::0",
+      "game_id": "transport-tycoon-deluxe",
+      "game_title": "Transport Tycoon Deluxe",
+      "platform": "ms-dos",
+      "name": "OpenTTD route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Transport Tycoon Deluxe data or open OpenGFX base graphics/sounds"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "openrct2::0",
+      "game_id": "openrct2",
+      "game_title": "RollerCoaster Tycoon 2",
+      "platform": "windows-classic",
+      "name": "OpenRCT2 route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original RollerCoaster Tycoon 2 game files"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "heroes-of-might-and-magic-ii::0",
+      "game_id": "heroes-of-might-and-magic-ii",
+      "game_title": "Heroes of Might and Magic II",
+      "platform": "windows-classic",
+      "name": "fheroes2 route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "Original Heroes II game data files"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "crazy-taxi::0",
+      "game_id": "crazy-taxi",
+      "game_title": "Crazy Taxi",
+      "platform": "arcade",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "road-rash::0",
+      "game_id": "road-rash",
+      "game_title": "Road Rash",
+      "platform": "mega-drive",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
+      "last_verified": null,
+      "test_report": null
+    },
+    {
+      "port_id": "midnight-club-3-dub-edition::0",
+      "game_id": "midnight-club-3-dub-edition",
+      "game_title": "Midnight Club 3: DUB Edition",
+      "platform": "playstation-2",
+      "name": "EmulatorJS route",
+      "verification_status": "NEEDS_USER_ASSETS",
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "launch_url": null,
+      "emulator_id": null,
+      "core_id": null,
+      "asset_requirements": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "compatibility_status": "NEEDS_USER_ASSETS",
       "last_verified": null,
       "test_report": null
     }

@@ -1,6 +1,6 @@
 # License and asset audit
 
-Generated: 2026-12-17
+Generated: 2026-12-19
 
 ## Curated playability additions and updates
 
@@ -68,8 +68,8 @@ Generated: 2026-12-17
 | Legal status | Games |
 |---|---|
 | OPEN_LICENSE | 10 |
-| UNVERIFIED | 1328 |
-| PARTIAL_OPEN_LICENSE | 6 |
+| UNVERIFIED | 1468 |
+| PARTIAL_OPEN_LICENSE | 43 |
 
 ## Asset boundary
 

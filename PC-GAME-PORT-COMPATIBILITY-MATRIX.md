@@ -1,7 +1,7 @@
 # AIGAMERIA PC Game Port Compatibility Matrix
 
 Generated: 2026-12-19
-Branch: `feature/legendary-games-archive-2026-12-19` · Commit: `a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3`
+Branch: `feature/legendary-games-archive-2026-12-19` · Commit: `9f2ac1e531a3d664ccf24d4eb6a87fe951ad6640`
 
 ## Platform summary
 
@@ -25,7 +25,7 @@ Desktop compatibility is a real desktop-viewport Chromium/Playwright probe with 
 | Javascript Gauntlet (javascript-gauntlet) | https://jakesgordon.com/games/gauntlet | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Delta (javascript-delta) | https://jakesgordon.com/games/delta | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
 | Javascript Tiny Platformer (javascript-tiny-platformer) | https://jakesgordon.com/games/tiny-platformer | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard | none | validation/reports/playwright-results.json |
-| Panzercorn (js13k-2026-panzercorn) | https://play.js13kgames.com/panzercorn/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
+| Panzercorn (js13k-2026-panzercorn) | https://play.js13kgames.com/panzercorn/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect not observed | keyboard, mouse, touch | none | validation/reports/playwright-results.json |
 | PRISMHOOF (js13k-2026-prismhoof) | https://play.js13kgames.com/prismhoof/ | browser-html5-javascript | PLAYABLE | non-blank; touch effect observed | keyboard, mouse | none | validation/reports/playwright-results.json |
 | SUUPAA YUNIKOON (js13k-2026-suupaa-yunikoon) | https://play.js13kgames.com/suupaa-yunikoon/ | browser-html5-javascript | NEEDS_COMPATIBILITY_TEST | not tested | keyboard, mouse | none | none yet |
 | Unifrost (js13k-2026-unifrost) | https://play.js13kgames.com/unifrost/ | browser-html5-javascript | NEEDS_COMPATIBILITY_TEST | not tested | keyboard, mouse | none | none yet |

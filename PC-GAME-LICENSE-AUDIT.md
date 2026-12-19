@@ -1,7 +1,7 @@
 # AIGAMERIA PC Game License Audit
 
 Generated: 2026-12-19
-Branch: `feature/legendary-games-archive-2026-12-19` · Commit: `a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3`
+Branch: `feature/legendary-games-archive-2026-12-19` · Commit: `9f2ac1e531a3d664ccf24d4eb6a87fe951ad6640`
 
 This is an engineering license audit, not legal advice. Repository licenses were read from GitHub metadata and/or repository license files; in-page asset credits were not independently audited. No copyrighted commercial game assets are redistributed by this archive.
 

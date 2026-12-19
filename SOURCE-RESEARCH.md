@@ -1,6 +1,6 @@
 # Source research
 
-Generated: 2026-12-17
+Generated: 2026-12-19
 
 ## Sources in the catalog
 
@@ -27,7 +27,7 @@ Generated: 2026-12-17
 
 ## GitHub repository verification
 
-Checked **51** repository candidates; **45** found, **6** missing; **39** have a detected license and **6** do not. Search queries: 8 (8 succeeded); top search results: 20.
+Checked **51** repository candidates; **45** found, **6** missing; **39** have a detected license and **6** do not. Search queries: 8 (8 succeeded); top search results: 21.
 
 ### Repository candidates
 
@@ -42,48 +42,48 @@ Checked **51** repository candidates; **45** found, **6** missing; **39** have a
 | caiiiycuk/js-dos | yes | none | no | 2026-11-24T14:20:34Z | 1353 | The best API for running dos programs in browser |
 | citra-emu/citra | no | none | — | — | — | Not Found |
 | CodingChar/RS1Emulator | yes | MIT | no | 2026-10-30T03:30:17Z | 0 | PlayStation 1 emulator written in Rust, compiled to WebAssembly. Runs in your browser. |
-| copy/v86 | yes | BSD-2-Clause | no | 2026-11-27T23:54:39Z | 23835 | x86 PC emulator and x86-to-wasm JIT, running in the browser |
-| dolphin-emu/dolphin | yes | NOASSERTION | no | 2026-12-14T20:16:10Z | 15982 | Dolphin is a GameCube / Wii emulator, allowing you to play games for these two platforms on PC with improvements. |
-| EmulatorJS/EmulatorJS | yes | GPL-3.0 | no | 2026-12-01T01:41:53Z | 4409 | A web-based frontend for RetroArch |
+| copy/v86 | yes | BSD-2-Clause | no | 2026-11-27T23:54:39Z | 23842 | x86 PC emulator and x86-to-wasm JIT, running in the browser |
+| dolphin-emu/dolphin | yes | NOASSERTION | no | 2026-12-19T03:53:31Z | 15987 | Dolphin is a GameCube / Wii emulator, allowing you to play games for these two platforms on PC with improvements. |
+| EmulatorJS/EmulatorJS | yes | GPL-3.0 | no | 2026-12-01T01:41:53Z | 4408 | A web-based frontend for RetroArch |
 | ethanaobrien/EmulatorJS | yes | GPL-3.0 | no | 2026-05-26T22:00:38Z | 29 | The official home of the EmulatorJS project |
-| hrydgard/ppsspp | yes | NOASSERTION | no | 2026-12-17T18:46:17Z | 15310 | A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C++. Want to contribute? Join us on Discord at https://discord.gg/5NJB6dD or just send pull requests / issues. |
+| hrydgard/ppsspp | yes | NOASSERTION | no | 2026-12-19T09:43:43Z | 15319 | A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C++. Want to contribute? Join us on Discord at https://discord.gg/5NJB6dD or just send pull requests / issues. |
 | libretro/beetle-pce-fast-libretro | yes | GPL-2.0 | no | 2026-11-27T11:15:08Z | 35 | Standalone fork of Mednafen PCE Fast to libretro |
 | libretro/beetle-saturn-libretro | yes | GPL-2.0 | no | 2026-12-17T10:41:06Z | 39 | Standalone hard fork of Mednafen Saturn to the libretro API. |
 | libretro/desmume | yes | GPL-2.0 | no | 2026-09-20T15:17:14Z | 37 | DeSmuME is a Nintendo DS emulator |
-| libretro/FBNeo | yes | NOASSERTION | no | 2026-12-17T16:39:56Z | 322 | FBNeo - We are Team FBNeo. |
-| libretro/gambatte-libretro | yes | GPL-2.0 | no | 2026-12-15T01:17:29Z | 129 | Hard fork of Gambatte to the libretro API. |
+| libretro/FBNeo | yes | NOASSERTION | no | 2026-12-18T10:01:26Z | 322 | FBNeo - We are Team FBNeo. |
+| libretro/gambatte-libretro | yes | GPL-2.0 | no | 2026-12-18T11:14:09Z | 129 | Hard fork of Gambatte to the libretro API. |
 | libretro/Genesis-Plus-GX | yes | NOASSERTION | no | 2026-11-25T10:49:05Z | 97 | An enhanced port of Genesis Plus - accurate & portable Sega 8/16 bit emulator |
-| libretro/libretro-database | yes | CC-BY-SA-4.0 | no | 2026-12-16T18:56:25Z | 1510 | Repository containing cheatcode files, content data files, etc. |
+| libretro/libretro-database | yes | CC-BY-SA-4.0 | no | 2026-12-18T15:34:20Z | 1512 | Repository containing cheatcode files, content data files, etc. |
 | libretro/libretro-fceumm | yes | GPL-2.0 | no | 2026-11-22T09:27:45Z | 159 | FCEUmm libretro port. |
 | libretro/libretro-handy | yes | none | no | 2026-04-20T17:30:56Z | 16 | K. Wilkins' Atari Lynx emulator Handy (http://handy.sourceforge.net/) for libretro |
 | libretro/libretro-mgba | no | none | — | — | — | Not Found |
-| libretro/mame | yes | NOASSERTION | no | 2026-12-17T10:44:02Z | 98 | MAME - Multiple Arcade Machine Emulator |
+| libretro/mame | yes | NOASSERTION | no | 2026-12-18T15:39:09Z | 99 | MAME - Multiple Arcade Machine Emulator |
 | libretro/melonDS | yes | GPL-3.0 | no | 2026-11-15T21:23:59Z | 47 | DS emulator, sorta |
 | libretro/mupen64plus-libretro-nx | yes | GPL-2.0 | no | 2026-11-24T13:26:50Z | 315 | Improved mupen64plus libretro core reimplementation |
 | libretro/nestopia | yes | GPL-2.0 | no | 2026-12-13T22:52:24Z | 82 | Extremely high accuracy NES/Famicom emulator brought to the libretro ecosystem |
 | libretro/pcsx_rearmed | yes | GPL-2.0 | no | 2026-12-14T00:22:35Z | 199 | ARM optimized PCSX fork |
 | libretro/picodrive | yes | NOASSERTION | no | 2026-12-16T18:50:16Z | 58 | Fast MegaDrive/MegaCD/32X emulator |
 | libretro/prosystem-libretro | yes | GPL-2.0 | no | 2026-08-22T13:45:00Z | 18 | Port of ProSystem to the libretro API. |
-| libretro/RetroArch | yes | GPL-3.0 | no | 2026-12-17T19:00:40Z | 14864 | Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. |
+| libretro/RetroArch | yes | GPL-3.0 | no | 2026-12-19T01:49:49Z | 14879 | Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. |
 | libretro/snes9x | yes | NOASSERTION | no | 2026-12-13T20:34:49Z | 62 | Snes9x - Portable Super Nintendo Entertainment System (TM) emulator |
 | libretro/stella2014-libretro | yes | none | no | 2026-09-04T12:28:37Z | 29 | Port of Stella to libretro. |
-| libretro/virtualjaguar-libretro | yes | GPL-3.0 | no | 2026-12-17T14:49:35Z | 64 | Atari Jaguar and Jaguar CD emulator for libretro/RetroArch — the actively maintained continuation of Virtual Jaguar. Embedded BIOS, save states, netplay link cable, RetroAchievements. |
+| libretro/virtualjaguar-libretro | yes | GPL-3.0 | no | 2026-12-19T09:27:08Z | 64 | Atari Jaguar and Jaguar CD emulator for libretro/RetroArch — the actively maintained continuation of Virtual Jaguar. Embedded BIOS, save states, netplay link cable, RetroAchievements. |
 | Mpcsj/ps1-web-emulator | yes | MIT | no | 2026-10-02T22:09:08Z | 0 | Browser emulator for Playstation 1 games |
-| no7z/awesome-rebuilt-games | yes | CC-BY-4.0 | no | 2026-12-17T01:08:29Z | 6 | Curated game decompilations, recompilations, engine reimplementations and ports, with screenshots, browser links and launch instructions. |
+| no7z/awesome-rebuilt-games | yes | CC-BY-4.0 | no | 2026-12-19T01:07:49Z | 8 | Curated game decompilations, recompilations, engine reimplementations and ports, with screenshots, browser links and launch instructions. |
 | nostalgist/nostalgist | no | none | — | — | — | Not Found |
 | OpenVGDB/OpenVGDB | yes | none | no | 2021-11-11T03:45:45Z | 74 | OpenVGDB |
-| PCSX2/pcsx2 | yes | GPL-3.0 | no | 2026-12-17T08:12:59Z | 16290 | PCSX2 - The Playstation 2 Emulator |
+| PCSX2/pcsx2 | yes | GPL-3.0 | no | 2026-12-19T09:37:24Z | 16297 | PCSX2 - The Playstation 2 Emulator |
 | RobLoach/libretro-database-gametdb | yes | none | no | 2026-11-21T19:14:55Z | 2 | Builds libretro-database GameCube and Wii DATs |
-| RPCS3/rpcs3 | yes | GPL-2.0 | no | 2026-12-17T18:49:29Z | 20647 | PlayStation 3 emulator and debugger |
+| RPCS3/rpcs3 | yes | GPL-2.0 | no | 2026-12-17T18:49:29Z | 20660 | PlayStation 3 emulator and debugger |
 | snuri00/psp-web-recomp | yes | MIT | no | 2026-10-15T09:21:04Z | 444 | PSP games in the browser, static recompilation to WebAssembly, an HLE kernel and a WebGL2 renderer |
-| SubmitGame/awesome-decomp-games | yes | CC0-1.0 | no | 2026-12-17T10:21:34Z | 3375 | Rated, auto-refreshed list of decompiled, recompiled & reverse-engineered games: decomps, static recomps, source ports, engine remakes, browser ports. |
+| SubmitGame/awesome-decomp-games | yes | CC0-1.0 | no | 2026-12-19T09:41:09Z | 3387 | Rated, auto-refreshed list of decompiled, recompiled & reverse-engineered games: decomps, static recomps, source ports, engine remakes, browser ports. |
 | TabStationToo/TabStationToo | yes | GPL-3.0 | no | 2026-11-16T17:24:14Z | 173 | TabStationToo - PS2 emulation in the browser: PCSX2 compiled to WebAssembly. |
 | ultimatejeeves/WebstationX | yes | MIT | no | 2026-10-11T15:26:00Z | 0 | A fully web based PSX/PS2 console emulator |
 | webrcade/webrcade | yes | Apache-2.0 | no | 2026-10-29T22:35:14Z | 1288 | Feed-driven gaming |
 | webretro/webretro | no | none | — | — | — | Not Found |
-| xemu-project/xemu | yes | NOASSERTION | no | 2026-12-15T23:51:53Z | 4368 | Original Xbox Emulator for Windows, macOS, and Linux (Active Development) |
-| xenia-project/xenia | yes | NOASSERTION | no | 2026-02-18T19:46:07Z | 9902 | Xbox 360 Emulator Research Project |
-| XProger/OpenLara | yes | BSD-2-Clause | no | 2026-07-26T16:56:52Z | 5178 | Classic Tomb Raider open-source engine |
+| xemu-project/xemu | yes | NOASSERTION | no | 2026-12-18T07:35:50Z | 4368 | Original Xbox Emulator for Windows, macOS, and Linux (Active Development) |
+| xenia-project/xenia | yes | NOASSERTION | no | 2026-02-18T19:46:07Z | 9905 | Xbox 360 Emulator Research Project |
+| XProger/OpenLara | yes | BSD-2-Clause | no | 2026-07-26T16:56:52Z | 5180 | Classic Tomb Raider open-source engine |
 
 ### Discovery searches
 
@@ -117,6 +117,7 @@ Checked **51** repository candidates; **45** found, **6** missing; **39** have a
 |---|---|---|---|---|
 | dougchansan/wasm-dolphin | 16 | GPL-2.0 | no | 2026-12-16T20:59:10Z |
 | MaxGuill888/WebCube | 2 | none | no | 2026-03-25T15:04:50Z |
+| coye2/ube | 0 | GPL-2.0 | no | 2026-12-19T08:50:57Z |
 | L1games/Cube-Wasm | 0 | GPL-3.0 | no | 2026-12-12T01:10:53Z |
 
 #### ps3 wasm emulator in:name,description

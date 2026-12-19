@@ -1,11 +1,11 @@
 # Duplicate report
 
-Generated: 2026-12-17
+Generated: 2026-12-19
 
 | Metric | Count |
 |---|---|
 | duplicate_game_candidates | 0 |
-| near_duplicate_game_candidates | 6 |
+| near_duplicate_game_candidates | 11 |
 | duplicate_web_port_candidates | 0 |
 | shared_launcher_exceptions | 1 |
 | shared_infrastructure_source_urls | 6 |

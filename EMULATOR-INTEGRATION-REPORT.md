@@ -1,14 +1,14 @@
 # Emulator integration report
 
-Generated: 2026-12-17
+Generated: 2026-12-19
 
 ## Summary
 
 - Emulator/front-end records: **15**; reusable cores: **26**.
 - Emulator/core routes in the catalog: **731**.
-- Routes requiring user files or BIOS: **744**.
+- Routes requiring user files or BIOS: **855**.
 - Routes marked PLAYABLE_WITH_USER_FILES: **0**.
-- Current PLAYABLE games (asset-free native/browser-playable probes): **16**.
+- Current PLAYABLE games (asset-free native/browser-playable probes): **37**.
 - No generic emulator route is counted as PLAYABLE simply because a core or front-end exists.
 
 ## Routes by emulator

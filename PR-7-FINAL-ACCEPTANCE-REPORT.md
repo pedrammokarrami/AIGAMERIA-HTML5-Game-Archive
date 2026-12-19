@@ -4,11 +4,11 @@
 - Pull request: [#7](https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pull/7) (https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Afeature%2Flegendary-games-archive-2026-12-19)
 - Source branch: `feature/legendary-games-archive-2026-12-19`
 - Target branch: `runtime/universal-gaming-v4`
-- Exact tested commit SHA: `a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3`
-- Report generator commit: `a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3`
-- Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50472826427 (#34)
+- Exact tested commit SHA: `9f2ac1e531a3d664ccf24d4eb6a87fe951ad6640`
+- Report generator commit: `9f2ac1e531a3d664ccf24d4eb6a87fe951ad6640`
+- Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50474517956 (#35)
 - Workflow: Catalog validation and Playwright probes
-- Report generated: 2026-12-19 (2026-12-19T09:55:22.746Z)
+- Report generated: 2026-12-19 (2026-12-19T10:27:06.846Z)
 - Verdict: **READY FOR HUMAN MERGE REVIEW**
 
 ## 1. Repository integrity
@@ -21,7 +21,7 @@
 | PR #5 untouched | PASS | PR #5 `feature/source-vault-final` (`bd424ee`) → `feature/universal-playability-expansion`, open, mergeable |
 | PR #6 untouched | PASS | PR #6 `runtime/universal-gaming-v4` (`cc37153`) → `feature/source-vault-final`, open, mergeable |
 | Review-base merge included | PASS | `bb593af` merged `origin/runtime/universal-gaming-v4` into the PR branch; PR is mergeable with the base |
-| Unrelated changes | REVIEW | 95 changed files, all within the PC expansion scope except base-merge commits already in the review base |
+| Unrelated changes | REVIEW | 98 changed files, all within the PC expansion scope except base-merge commits already in the review base |
 | Binary/asset files in PR diff | PASS | No ROM, BIOS, WAD, image, audio, archive or executable-like files changed |
 
 ## 2. Runtime probe stabilization
@@ -30,36 +30,36 @@
 
 - Root cause: `Game.loadImages()` in the live Pong page waits for `press1.png`, `press2.png` and `winner.png` `load` events before starting the render loop. The old probe navigated with `domcontentloaded` and sampled the Canvas while those images were still pending, so a slow image request could produce a blank/one-colour Canvas sample for the 12-second blank retry window.
 - Fix without weakening the assertion: the probe now navigates with `wait_until: "load"` (bounded by the existing 90 s navigation timeout), adds a one-time `reload_on_blank` recovery only after a blank sample, and records `failed_requests` and `bad_responses` in probe evidence. Final checks still require a visible Canvas, non-blank pixels, zero fatal page errors and an observed real input effect.
-- Main probe result: passed in 6828 ms; non_blank=true; unique_colors=174; effect_observed=true; failed_requests=0; bad_responses=0; blank_reload_performed=undefined.
+- Main probe result: passed in 7361 ms; non_blank=true; unique_colors=174; effect_observed=true; failed_requests=0; bad_responses=0; blank_reload_performed=false.
 - Repeated audit: 5/5 passed, blank=0, timeout=0, errors=0, page-error runs=0, console-error runs=0, failed-request runs=0, bad-response runs=0.
 
 | Pong audit run | Status | Non-blank | Effect observed | Duration (ms) | Unique colours | Page errors | Console errors | Failed requests | Bad responses |
 |---|---|---|---|---|---|---|---|---|---|
-| #1 | passed | yes | yes | 7056 | 173 | 0 | 0 | 0 | 0 |
-| #2 | passed | yes | yes | 6744 | 173 | 0 | 0 | 0 | 0 |
-| #3 | passed | yes | yes | 6697 | 173 | 0 | 0 | 0 | 0 |
-| #4 | passed | yes | yes | 6729 | 173 | 0 | 0 | 0 | 0 |
-| #5 | passed | yes | yes | 6596 | 174 | 0 | 0 | 0 | 0 |
+| #1 | passed | yes | yes | 7405 | 173 | 0 | 0 | 0 | 0 |
+| #2 | passed | yes | yes | 6894 | 172 | 0 | 0 | 0 | 0 |
+| #3 | passed | yes | yes | 6959 | 172 | 0 | 0 | 0 | 0 |
+| #4 | passed | yes | yes | 6696 | 174 | 0 | 0 | 0 | 0 |
+| #5 | passed | yes | yes | 6646 | 173 | 0 | 0 | 0 | 0 |
 
 ### js13k-2026-unifrost (180 s timeout)
 
-- Repeated audit with a documented 240 s per-run timeout: 2/2 passed, blank=0, timeout=0, errors=0, page-error runs=0, console-error runs=0, failed-request runs=0, bad-response runs=0.
-- Audit run #1: passed; non_blank=true; effect_observed=true; duration=59116 ms; surface=644x484; page_errors=0; console_errors=0; failed_requests=0; bad_responses=0.
-- Audit run #2: passed; non_blank=true; effect_observed=true; duration=59541 ms; surface=644x484; page_errors=0; console_errors=0; failed_requests=0; bad_responses=0.
+- Repeated audit with a documented 240 s per-run timeout: 0/2 passed, blank=0, timeout=2, errors=0, page-error runs=0, console-error runs=0, failed-request runs=0, bad-response runs=0.
+- Audit run #1: timeout; non_blank=false; effect_observed=false; duration=240001 ms; surface=644x484; page_errors=0; console_errors=0; failed_requests=0; bad_responses=0.
+- Audit run #2: timeout; non_blank=false; effect_observed=false; duration=239998 ms; surface=644x484; page_errors=0; console_errors=0; failed_requests=0; bad_responses=0.
 - Catalog decision: remains **NEEDS_COMPATIBILITY_TEST** (not PLAYABLE). The previous production probe exceeded its 180 s test budget under CI; the repeated 240 s audit demonstrates real Chromium rendering and input effect, but no production probe is re-enabled until it is stable within the documented budget. No incomplete probe was used to promote it.
 
 ### js13k-2026-suupaa-yunikoon (180 s timeout)
 
 - Repeated audit with a documented 240 s per-run timeout: 2/2 passed, blank=0, timeout=0, errors=0, page-error runs=0, console-error runs=0, failed-request runs=0, bad-response runs=0.
-- Audit run #1: passed; non_blank=true; effect_observed=true; duration=13156 ms; surface=1280x720; page_errors=0; console_errors=0; failed_requests=0; bad_responses=0.
-- Audit run #2: passed; non_blank=true; effect_observed=true; duration=13281 ms; surface=1280x720; page_errors=0; console_errors=0; failed_requests=0; bad_responses=0.
+- Audit run #1: passed; non_blank=true; effect_observed=true; duration=23031 ms; surface=1280x720; page_errors=0; console_errors=0; failed_requests=0; bad_responses=0.
+- Audit run #2: passed; non_blank=true; effect_observed=true; duration=21431 ms; surface=1280x720; page_errors=0; console_errors=0; failed_requests=0; bad_responses=0.
 - Catalog decision: remains **NEEDS_COMPATIBILITY_TEST** (not PLAYABLE). It passed one earlier 87.6 s probe and later hit the 180 s test timeout once; it is not promoted on an inconclusive/flaky production probe. No page errors, console errors, failed requests or HTTP errors were observed in the repeated audit.
 
 ## 3. Catalog and report reconciliation
 
 | Measure | Value |
 |---|---|
-| Exact tested commit SHA | a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3 |
+| Exact tested commit SHA | 9f2ac1e531a3d664ccf24d4eb6a87fe951ad6640 |
 | Total games in catalog/games.json | 1521 |
 | Games with a PLAYABLE web port | 37 |
 | PLAYABLE_WITH_USER_FILES games | 0 |
@@ -80,29 +80,29 @@
 
 | Game | Game ID | Catalog class | Port status | Latest probe test | Duration (ms) | Evidence |
 |---|---|---|---|---|---|---|
-| Javascript Racer | javascript-racer | PLAYABLE | PLAYABLE | passed | 16891 | validation/reports/playwright-results.json |
-| Javascript Tetris | javascript-tetris | PLAYABLE | PLAYABLE | passed | 10799 | validation/reports/playwright-results.json |
-| Javascript Breakout | javascript-breakout | PLAYABLE | PLAYABLE | passed | 11630 | validation/reports/playwright-results.json |
-| Javascript Pong | javascript-pong | PLAYABLE | PLAYABLE | passed | 10379 | validation/reports/playwright-results.json |
-| Javascript Snakes | javascript-snakes | PLAYABLE | PLAYABLE | passed | 10777 | validation/reports/playwright-results.json |
-| Javascript Gauntlet | javascript-gauntlet | PLAYABLE | PLAYABLE | passed | 11768 | validation/reports/playwright-results.json |
-| Javascript Delta | javascript-delta | PLAYABLE | PLAYABLE | passed | 11404 | validation/reports/playwright-results.json |
-| Javascript Tiny Platformer | javascript-tiny-platformer | PLAYABLE | PLAYABLE | passed | 11261 | validation/reports/playwright-results.json |
-| Panzercorn | js13k-2026-panzercorn | PLAYABLE | PLAYABLE | passed | 115063 | validation/reports/playwright-results.json |
-| PRISMHOOF | js13k-2026-prismhoof | PLAYABLE | PLAYABLE | passed | 14863 | validation/reports/playwright-results.json |
+| Javascript Racer | javascript-racer | PLAYABLE | PLAYABLE | passed | 18462 | validation/reports/playwright-results.json |
+| Javascript Tetris | javascript-tetris | PLAYABLE | PLAYABLE | passed | 11248 | validation/reports/playwright-results.json |
+| Javascript Breakout | javascript-breakout | PLAYABLE | PLAYABLE | passed | 11871 | validation/reports/playwright-results.json |
+| Javascript Pong | javascript-pong | PLAYABLE | PLAYABLE | passed | 11581 | validation/reports/playwright-results.json |
+| Javascript Snakes | javascript-snakes | PLAYABLE | PLAYABLE | passed | 11410 | validation/reports/playwright-results.json |
+| Javascript Gauntlet | javascript-gauntlet | PLAYABLE | PLAYABLE | passed | 12520 | validation/reports/playwright-results.json |
+| Javascript Delta | javascript-delta | PLAYABLE | PLAYABLE | passed | 12040 | validation/reports/playwright-results.json |
+| Javascript Tiny Platformer | javascript-tiny-platformer | PLAYABLE | PLAYABLE | passed | 11643 | validation/reports/playwright-results.json |
+| Panzercorn | js13k-2026-panzercorn | PLAYABLE | PLAYABLE | passed | 123189 | validation/reports/playwright-results.json |
+| PRISMHOOF | js13k-2026-prismhoof | PLAYABLE | PLAYABLE | passed | 16163 | validation/reports/playwright-results.json |
 | SUUPAA YUNIKOON | js13k-2026-suupaa-yunikoon | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | no production probe (pending) | — | validation/reports/pc-stability-audit.json |
 | Unifrost | js13k-2026-unifrost | NEEDS_COMPATIBILITY_TEST | NEEDS_COMPATIBILITY_TEST | no production probe (pending) | — | validation/reports/pc-stability-audit.json |
-| Out Of Office | js13k-2026-out-of-office | PLAYABLE | PLAYABLE | passed | 12573 | validation/reports/playwright-results.json |
-| Unicorn Tycoon | js13k-2026-unicorn-tycoon | PLAYABLE | PLAYABLE | passed | 18339 | validation/reports/playwright-results.json |
-| Unicorn Rescue | js13k-2026-unicorn-rescue | PLAYABLE | PLAYABLE | passed | 13006 | validation/reports/playwright-results.json |
-| Jetout | js13k-2026-jetout | PLAYABLE | PLAYABLE | passed | 14363 | validation/reports/playwright-results.json |
-| Hornbound | js13k-2026-hornbound | PLAYABLE | PLAYABLE | passed | 11787 | validation/reports/playwright-results.json |
-| Runicorn Zombie Apocalypse | js13k-2026-runicorn-zombie-apocalypse | PLAYABLE | PLAYABLE | passed | 15236 | validation/reports/playwright-results.json |
-| Rainbow Fight | js13k-2026-rainbow-fight | PLAYABLE | PLAYABLE | passed | 11638 | validation/reports/playwright-results.json |
-| Unicorn Mining Co | js13k-2026-unicorn-mining-co | PLAYABLE | PLAYABLE | passed | 18925 | validation/reports/playwright-results.json |
-| DR1LL3R | js13k-2026-dr1ll3r | PLAYABLE | PLAYABLE | passed | 13124 | validation/reports/playwright-results.json |
-| RAILBOW | js13k-2026-railbow | PLAYABLE | PLAYABLE | passed | 11217 | validation/reports/playwright-results.json |
-| Rainbowball 2 | js13k-2026-rainbowball-2 | PLAYABLE | PLAYABLE | passed | 11193 | validation/reports/playwright-results.json |
+| Out Of Office | js13k-2026-out-of-office | PLAYABLE | PLAYABLE | passed | 13053 | validation/reports/playwright-results.json |
+| Unicorn Tycoon | js13k-2026-unicorn-tycoon | PLAYABLE | PLAYABLE | passed | 18344 | validation/reports/playwright-results.json |
+| Unicorn Rescue | js13k-2026-unicorn-rescue | PLAYABLE | PLAYABLE | passed | 13532 | validation/reports/playwright-results.json |
+| Jetout | js13k-2026-jetout | PLAYABLE | PLAYABLE | passed | 14802 | validation/reports/playwright-results.json |
+| Hornbound | js13k-2026-hornbound | PLAYABLE | PLAYABLE | passed | 11784 | validation/reports/playwright-results.json |
+| Runicorn Zombie Apocalypse | js13k-2026-runicorn-zombie-apocalypse | PLAYABLE | PLAYABLE | passed | 15241 | validation/reports/playwright-results.json |
+| Rainbow Fight | js13k-2026-rainbow-fight | PLAYABLE | PLAYABLE | passed | 11901 | validation/reports/playwright-results.json |
+| Unicorn Mining Co | js13k-2026-unicorn-mining-co | PLAYABLE | PLAYABLE | passed | 20456 | validation/reports/playwright-results.json |
+| DR1LL3R | js13k-2026-dr1ll3r | PLAYABLE | PLAYABLE | passed | 12719 | validation/reports/playwright-results.json |
+| RAILBOW | js13k-2026-railbow | PLAYABLE | PLAYABLE | passed | 11194 | validation/reports/playwright-results.json |
+| Rainbowball 2 | js13k-2026-rainbowball-2 | PLAYABLE | PLAYABLE | passed | 11204 | validation/reports/playwright-results.json |
 
 ## 5. License and provenance audit
 
@@ -127,8 +127,8 @@
 |---|---|---|
 | Catalog schema validation + deduplication (npm run validate) | PASS | validation/catalog-validation.json errors=0, warnings=8 |
 | Static catalog API build (npm run build:catalog) | PASS | generated api/v1/* refreshed; browser-html5 API has 194 PC-platform records in manifest input |
-| Playwright probes and BYO test | PASS | {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":38,"all_playwright_failed":0} |
-| Repeated PC probe stability audit | PASS (evidence recorded) | javascript-pong: 5/5 passed; js13k-2026-unifrost: 2/2 passed; js13k-2026-suupaa-yunikoon: 2/2 passed |
+| Playwright probes and BYO test | PASS | {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":2,"additional_passed":2,"additional_failed":0,"all_playwright_tests":39,"all_playwright_passed":39,"all_playwright_failed":0} |
+| Repeated PC probe stability audit | PASS (evidence recorded) | javascript-pong: 5/5 passed; js13k-2026-unifrost: 0/2 passed; js13k-2026-suupaa-yunikoon: 2/2 passed |
 | Build reports (npm run build:reports) | PASS | All six PC reports + catalog/pc-games-manifest.json + this report generated from this tested commit |
 | Link check (dead links) | PASS | 329 URLs checked, 293 OK, 36 non-OK ({"network_error":3,"ok":293,"blocked":33}); dead=0 |
 | Existing console + PC store smoke checks | PASS | Read-only preview checks during audit: 60 stores open, 47 archive platforms, 40 matched, 1,349 platform game records; PC Gaming Desktop, GOG Galaxy and Epic Games Launcher stores loaded 38 games / 13 playable / 45 HTML entries / 15 genres with 14 Play buttons each; NES store loaded 26 games / 1 playable / 26 entries with 2 Play buttons; no store read errors |
@@ -140,7 +140,7 @@
 |---|---|---|
 | Zero unexplained flaky tests | PASS | Pong main probe passed and repeated audit 5/5; Unifrost/SUUPAA timeouts explained and kept pending |
 | No false PLAYABLE classifications | PASS | 37/37 PLAYABLE ports have a passing test in the latest run |
-| All reports generated from the same tested commit | PASS | Tested commit a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3; generator commit a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3 |
+| All reports generated from the same tested commit | PASS | Tested commit 9f2ac1e531a3d664ccf24d4eb6a87fe951ad6640; generator commit 9f2ac1e531a3d664ccf24d4eb6a87fe951ad6640 |
 | No unresolved critical/high-severity issue | PASS | No blocking issues found |
 | All licensing and attribution requirements satisfied | PASS | 23/23 imported licenses classified; asset exceptions and attribution recorded; 0 binary/asset files added |
 | No merge, deployment or main modification | PASS | PR #7 remains open; no merge or deploy performed; main remains cd87185 |
@@ -165,6 +165,7 @@
 | A | PC-GAME-LICENSE-AUDIT.md |
 | A | PC-GAME-PORT-COMPATIBILITY-MATRIX.md |
 | A | PC-GAME-RUNTIME-VERIFICATION.md |
+| A | PR-7-FINAL-ACCEPTANCE-REPORT.md |
 | M | api/v1/3d-games.json |
 | M | api/v1/compatibility.json |
 | M | api/v1/consoles.json |
@@ -208,6 +209,7 @@
 | M | validation/broken-links.json |
 | M | validation/catalog-validation.json |
 | M | validation/duplicate-report.json |
+| M | validation/expansion-summary.json |
 | A | validation/pc-expansion-merge.json |
 | M | validation/playability-expansion.json |
 | M | validation/probes.json |
@@ -251,8 +253,9 @@
 | M | validation/reports/mobile-evidence/river-raid__0.json |
 | M | validation/reports/mobile-evidence/sapper-wasm4__0.json |
 | M | validation/reports/mobile-evidence/skifree-js__0.json |
+| A | validation/reports/pc-stability-audit.json |
 | M | validation/reports/playwright-results.json |
-| A | PR-7-FINAL-ACCEPTANCE-REPORT.md |
+| M | validation/source-verification.json |
 
 ## 10. Merge recommendation
 

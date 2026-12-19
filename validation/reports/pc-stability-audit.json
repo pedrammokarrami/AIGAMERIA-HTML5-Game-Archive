@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T09:55:21.845Z",
+  "generated_at": "2026-12-19T10:27:05.600Z",
   "date": "2026-12-19",
-  "started_at": "2026-12-19T09:52:22.845Z",
+  "started_at": "2026-12-19T10:17:46.447Z",
   "script": "scripts/audit-probe-stability.mjs",
   "policy": "Independent repeated Chromium audit. This file is evidence only and never changes catalog verification statuses.",
   "targets": [
@@ -52,9 +52,9 @@
       "game_id": "js13k-2026-unifrost",
       "url": "https://play.js13kgames.com/unifrost/",
       "runs": 2,
-      "passed": 2,
+      "passed": 0,
       "blank": 0,
-      "timeout": 0,
+      "timeout": 2,
       "errors": 0,
       "page_error_runs": 0,
       "console_error_runs": 0,
@@ -109,8 +109,8 @@
       "failed_requests": [],
       "bad_responses": [],
       "error": null,
-      "duration_ms": 7056,
-      "updated_at": "2026-12-19T09:52:29.902Z"
+      "duration_ms": 7405,
+      "updated_at": "2026-12-19T10:17:53.852Z"
     },
     {
       "game_id": "javascript-pong",
@@ -131,7 +131,7 @@
       "pixel_stats": {
         "width": 800,
         "height": 600,
-        "unique_colors": 173,
+        "unique_colors": 172,
         "non_dominant_fraction": 0.093
       },
       "loading_clear_text_seen": null,
@@ -145,8 +145,8 @@
       "failed_requests": [],
       "bad_responses": [],
       "error": null,
-      "duration_ms": 6744,
-      "updated_at": "2026-12-19T09:52:36.651Z"
+      "duration_ms": 6894,
+      "updated_at": "2026-12-19T10:18:00.752Z"
     },
     {
       "game_id": "javascript-pong",
@@ -167,7 +167,7 @@
       "pixel_stats": {
         "width": 800,
         "height": 600,
-        "unique_colors": 173,
+        "unique_colors": 172,
         "non_dominant_fraction": 0.093
       },
       "loading_clear_text_seen": null,
@@ -181,49 +181,13 @@
       "failed_requests": [],
       "bad_responses": [],
       "error": null,
-      "duration_ms": 6697,
-      "updated_at": "2026-12-19T09:52:43.352Z"
+      "duration_ms": 6959,
+      "updated_at": "2026-12-19T10:18:07.717Z"
     },
     {
       "game_id": "javascript-pong",
       "port_index": 0,
       "run_index": 4,
-      "url": "https://jakesgordon.com/games/pong",
-      "wait_until": "load",
-      "note": "Pong starts its render loop after press1.png, press2.png and winner.png load; the audit waits for load and records failed requests.",
-      "timeout_ms": 120000,
-      "status": "passed",
-      "http_status": 200,
-      "final_url": "https://jakesgordon.com/games/pong/",
-      "surface": {
-        "width": 800,
-        "height": 600
-      },
-      "non_blank": true,
-      "pixel_stats": {
-        "width": 800,
-        "height": 600,
-        "unique_colors": 173,
-        "non_dominant_fraction": 0.093
-      },
-      "loading_clear_text_seen": null,
-      "click_text_performed": false,
-      "input_performed": true,
-      "effect_observed": true,
-      "screenshot_changed": true,
-      "text_changed": false,
-      "page_errors": [],
-      "console_errors": [],
-      "failed_requests": [],
-      "bad_responses": [],
-      "error": null,
-      "duration_ms": 6729,
-      "updated_at": "2026-12-19T09:52:50.084Z"
-    },
-    {
-      "game_id": "javascript-pong",
-      "port_index": 0,
-      "run_index": 5,
       "url": "https://jakesgordon.com/games/pong",
       "wait_until": "load",
       "note": "Pong starts its render loop after press1.png, press2.png and winner.png load; the audit waits for load and records failed requests.",
@@ -253,8 +217,44 @@
       "failed_requests": [],
       "bad_responses": [],
       "error": null,
-      "duration_ms": 6596,
-      "updated_at": "2026-12-19T09:52:56.684Z"
+      "duration_ms": 6696,
+      "updated_at": "2026-12-19T10:18:14.417Z"
+    },
+    {
+      "game_id": "javascript-pong",
+      "port_index": 0,
+      "run_index": 5,
+      "url": "https://jakesgordon.com/games/pong",
+      "wait_until": "load",
+      "note": "Pong starts its render loop after press1.png, press2.png and winner.png load; the audit waits for load and records failed requests.",
+      "timeout_ms": 120000,
+      "status": "passed",
+      "http_status": 200,
+      "final_url": "https://jakesgordon.com/games/pong/",
+      "surface": {
+        "width": 800,
+        "height": 600
+      },
+      "non_blank": true,
+      "pixel_stats": {
+        "width": 800,
+        "height": 600,
+        "unique_colors": 173,
+        "non_dominant_fraction": 0.093
+      },
+      "loading_clear_text_seen": null,
+      "click_text_performed": false,
+      "input_performed": true,
+      "effect_observed": true,
+      "screenshot_changed": true,
+      "text_changed": false,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "error": null,
+      "duration_ms": 6646,
+      "updated_at": "2026-12-19T10:18:21.067Z"
     },
     {
       "game_id": "js13k-2026-unifrost",
@@ -264,33 +264,27 @@
       "wait_until": "domcontentloaded",
       "note": "3D WebGL js13k entry; the audit allows up to 240 s and records the full failure mode.",
       "timeout_ms": 240000,
-      "status": "passed",
+      "status": "timeout",
       "http_status": 200,
       "final_url": "https://play.js13kgames.com/unifrost/",
       "surface": {
         "width": 644,
         "height": 484
       },
-      "non_blank": true,
-      "pixel_stats": {
-        "width": 644,
-        "height": 485,
-        "unique_colors": 531,
-        "non_dominant_fraction": 0.8142
-      },
+      "non_blank": false,
+      "pixel_stats": null,
       "loading_clear_text_seen": null,
       "click_text_performed": false,
-      "input_performed": true,
-      "effect_observed": true,
-      "screenshot_changed": true,
-      "text_changed": true,
+      "input_performed": false,
+      "effect_observed": false,
+      "screenshot_changed": false,
+      "text_changed": false,
       "page_errors": [],
       "console_errors": [],
       "failed_requests": [],
       "bad_responses": [],
-      "error": null,
-      "duration_ms": 59116,
-      "updated_at": "2026-12-19T09:53:55.803Z"
+      "error": "page.waitForTimeout: Target page, context or browser has been closed",
+      "duration_ms": 240001
     },
     {
       "game_id": "js13k-2026-unifrost",
@@ -300,33 +294,27 @@
       "wait_until": "domcontentloaded",
       "note": "3D WebGL js13k entry; the audit allows up to 240 s and records the full failure mode.",
       "timeout_ms": 240000,
-      "status": "passed",
+      "status": "timeout",
       "http_status": 200,
       "final_url": "https://play.js13kgames.com/unifrost/",
       "surface": {
         "width": 644,
         "height": 484
       },
-      "non_blank": true,
-      "pixel_stats": {
-        "width": 644,
-        "height": 485,
-        "unique_colors": 536,
-        "non_dominant_fraction": 0.8149
-      },
+      "non_blank": false,
+      "pixel_stats": null,
       "loading_clear_text_seen": null,
       "click_text_performed": false,
-      "input_performed": true,
-      "effect_observed": true,
-      "screenshot_changed": true,
-      "text_changed": true,
+      "input_performed": false,
+      "effect_observed": false,
+      "screenshot_changed": false,
+      "text_changed": false,
       "page_errors": [],
       "console_errors": [],
       "failed_requests": [],
       "bad_responses": [],
-      "error": null,
-      "duration_ms": 59541,
-      "updated_at": "2026-12-19T09:54:55.348Z"
+      "error": "page.waitForTimeout: Target page, context or browser has been closed",
+      "duration_ms": 239998
     },
     {
       "game_id": "js13k-2026-suupaa-yunikoon",
@@ -361,8 +349,8 @@
       "failed_requests": [],
       "bad_responses": [],
       "error": null,
-      "duration_ms": 13156,
-      "updated_at": "2026-12-19T09:55:08.508Z"
+      "duration_ms": 23031,
+      "updated_at": "2026-12-19T10:26:44.122Z"
     },
     {
       "game_id": "js13k-2026-suupaa-yunikoon",
@@ -397,8 +385,8 @@
       "failed_requests": [],
       "bad_responses": [],
       "error": null,
-      "duration_ms": 13281,
-      "updated_at": "2026-12-19T09:55:21.797Z"
+      "duration_ms": 21431,
+      "updated_at": "2026-12-19T10:27:05.559Z"
     }
   ]
 }

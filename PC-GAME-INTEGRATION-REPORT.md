@@ -1,9 +1,9 @@
 # AIGAMERIA PC Game Integration Report
 
 Generated: 2026-12-19
-Branch: `feature/legendary-games-archive-2026-12-19` · Commit: `a1d1ac3ebfec2adf14c900fd2ac5fd913bb335d3`
+Branch: `feature/legendary-games-archive-2026-12-19` · Commit: `9f2ac1e531a3d664ccf24d4eb6a87fe951ad6640`
 Pull request search for this branch: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Afeature%2Flegendary-games-archive-2026-12-19
-Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50472826427
+Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50474517956
 
 ## What is integrated
 
@@ -35,8 +35,8 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 
 ## Evidence and exact test scope
 
-- Latest Playwright run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50472826427.
-- Test totals: {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":38,"all_playwright_failed":0}.
+- Latest Playwright run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50474517956.
+- Test totals: {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":2,"additional_passed":2,"additional_failed":0,"all_playwright_tests":39,"all_playwright_passed":39,"all_playwright_failed":0}.
 - Imported games actually verified PLAYABLE: Javascript Racer, Javascript Tetris, Javascript Breakout, Javascript Pong, Javascript Snakes, Javascript Gauntlet, Javascript Delta, Javascript Tiny Platformer, Panzercorn, PRISMHOOF, Out Of Office, Unicorn Tycoon, Unicorn Rescue, Jetout, Hornbound, Runicorn Zombie Apocalypse, Rainbow Fight, Unicorn Mining Co, DR1LL3R, RAILBOW, Rainbowball 2.
 - Imported games failed or unavailable: (none).
 - Full per-game evidence is in PC-GAME-RUNTIME-VERIFICATION.md and validation/reports/latest-summary.json.
@@ -57,7 +57,7 @@ Workflow run: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/act
 | No fake playable buttons | PASS | Play is offered only for PLAYABLE or PARTIALLY_PLAYABLE ports whose launch_url is a real http(s) URL; the existing store rules were not changed |
 | No copyrighted commercial assets redistributed | PASS | Links and metadata only; no ROMs, BIOS, WADs, screenshots or game code copied |
 | No existing console functionality broken | PASS | Archive total games: 1521; imported failures in the latest run: 0; archive games with any BROKEN port: 2 |
-| CI, unit tests and Playwright pass | PASS | {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":1,"additional_passed":1,"additional_failed":0,"all_playwright_tests":38,"all_playwright_passed":38,"all_playwright_failed":0} |
+| CI, unit tests and Playwright pass | PASS | {"probes":37,"passed":37,"failed":0,"missing":0,"additional_playwright_tests":2,"additional_passed":2,"additional_failed":0,"all_playwright_tests":39,"all_playwright_passed":39,"all_playwright_failed":0} |
 | Changes pushed to an isolated branch and submitted as a reviewable PR | PASS | Branch feature/legendary-games-archive-2026-12-19; PR search: https://github.com/pedrammokarami/AIGAMERIA-HTML5-Game-Archive/pulls?q=is%3Apr%20head%3Afeature%2Flegendary-games-archive-2026-12-19 |
 
 ## Repository, branch and PR state

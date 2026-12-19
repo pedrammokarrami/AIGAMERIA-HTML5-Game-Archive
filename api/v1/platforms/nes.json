@@ -21,22 +21,22 @@
       "generation": 3,
       "release_year": 1983,
       "browser_track": "browser_candidate",
-      "game_count": 26,
-      "web_port_count": 26,
+      "game_count": 32,
+      "web_port_count": 32,
       "browser_playable_games": 1,
       "browser_playable_web_ports": 1,
       "browser_playable_with_user_files_games": 0,
       "browser_playable_with_user_files_web_ports": 0,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0,
-      "needs_user_assets_games": 25,
+      "needs_user_assets_games": 31,
       "external_only_games": 0,
       "research_only_games": 0,
       "playability_classes": {
         "PLAYABLE": 1,
         "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
-        "NEEDS_COMPATIBILITY_TEST": 25,
+        "NEEDS_COMPATIBILITY_TEST": 31,
         "RESEARCH_ONLY": 0,
         "BROKEN": 0,
         "UNAVAILABLE": 0
@@ -45,7 +45,7 @@
         "PLAYABLE": 1,
         "PLAYABLE_WITH_USER_FILES": 0,
         "PARTIALLY_PLAYABLE": 0,
-        "NEEDS_USER_ASSETS": 25,
+        "NEEDS_USER_ASSETS": 31,
         "EXTERNAL_ONLY": 0,
         "NEEDS_COMPATIBILITY_TEST": 0,
         "BROKEN": 0,
@@ -54,7 +54,7 @@
       }
     }
   },
-  "count": 26,
+  "count": 32,
   "browser_playable_games": [
     "battle-city"
   ],
@@ -72,6 +72,8 @@
       "nes-banana",
       "nes-bases-loaded",
       "nes-bionic-commando",
+      "castlevania",
+      "contra",
       "nes-donkey-kong",
       "nes-doraemon",
       "nes-famicombox",
@@ -82,14 +84,18 @@
       "nes-kyuukyoku-harikiri-stadium-heisei-gannen-ban",
       "nes-kyuukyoku-harikiri-stadium-iii",
       "nes-marble-madness",
+      "mega-man-2",
       "nes-metro-cross",
+      "metroid",
       "nes-namco-prism-zone-dream-master",
       "nes-ninja-jajamaru-the-ninja-skill-book",
       "nes-nintendo-campus-challenge-1991",
       "nes-popeye",
       "nes-sd-keiji-blader",
       "nes-sky-kid",
+      "super-mario-bros",
       "nes-sweet-home",
+      "the-legend-of-zelda",
       "nes-valkyrie-no-bouken-toki-no-kagi-densetsu",
       "zelda-ii"
     ],
@@ -766,7 +772,15 @@
       ],
       "metadata_source": "curated baseline",
       "source_refs": [],
-      "playability_class": "PLAYABLE"
+      "playability_class": "PLAYABLE",
+      "legendary_collection": true,
+      "legendary_status": "BROWSER_PORT",
+      "legendary_franchise": "Battle City",
+      "legendary_runtime": "vgrichina browser reimplementation",
+      "legendary_engine": "Custom Canvas reimplementation",
+      "legendary_implementation_verification": "PLAYWRIGHT_PLAYABLE",
+      "legendary_runtime_url": null,
+      "byog_supported": false
     },
     {
       "id": "nes-bionic-commando",
@@ -909,6 +923,307 @@
       "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
+      "id": "castlevania",
+      "title": "Castlevania",
+      "aliases": [],
+      "developer": "Konami",
+      "publisher": "Konami",
+      "original_release_year": 1986,
+      "genre": [
+        "platformer",
+        "action"
+      ],
+      "original_platform": "nes",
+      "platform_releases": [
+        {
+          "platform": "nes",
+          "release_year": 1986,
+          "is_original": true,
+          "region": null,
+          "notes": "Curated legendary archive release; no game files are bundled."
+        },
+        {
+          "platform": "arcade",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "game-boy",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "snes",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "mega-drive",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "playstation",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "EmulatorJS route",
+          "source_url": "https://en.wikipedia.org/wiki/Special:Search?search=Castlevania",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "EmulatorJS"
+          ],
+          "engine": "NES core",
+          "launch_url": null,
+          "runtime_url": "https://emulatorjs.org/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Original game data proprietary",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "User-supplied legally owned original game files/ROM/disc image"
+          ],
+          "verification_status": "NEEDS_USER_ASSETS",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Legendary runtime route; no game data is bundled."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "legendary_collection": true,
+          "legendary_runtime": "EmulatorJS",
+          "byog_supported": true,
+          "byog_formats": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Curated legendary collection record; no ROMs, ISOs or game assets are included."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [],
+      "required_user_assets": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "Original game data proprietary"
+        ],
+        "metadata_source": "legendary games research 2026-12-19"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [],
+      "metadata_source": "legendary games research 2026-12-19",
+      "source_refs": [],
+      "legendary_collection": true,
+      "legendary_status": "EMULATOR_REQUIRED",
+      "legendary_franchise": "Castlevania",
+      "legendary_runtime": "EmulatorJS",
+      "legendary_engine": "NES core",
+      "legendary_implementation_verification": "ENGINE_BROWSER_BUILD_VERIFIED",
+      "legendary_runtime_url": "https://emulatorjs.org/",
+      "byog_supported": true,
+      "byog_file_formats": [],
+      "required_components": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
+    },
+    {
+      "id": "contra",
+      "title": "Contra",
+      "aliases": [],
+      "developer": "Konami",
+      "publisher": "Konami",
+      "original_release_year": 1987,
+      "genre": [
+        "shoot-em-up",
+        "action",
+        "platformer"
+      ],
+      "original_platform": "arcade",
+      "platform_releases": [
+        {
+          "platform": "arcade",
+          "release_year": 1987,
+          "is_original": true,
+          "region": null,
+          "notes": "Curated legendary archive release; no game files are bundled."
+        },
+        {
+          "platform": "nes",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "snes",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "mega-drive",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "game-boy",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "nintendo-ds",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "EmulatorJS route",
+          "source_url": "https://en.wikipedia.org/wiki/Special:Search?search=Contra",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "EmulatorJS"
+          ],
+          "engine": "NES/arcade core",
+          "launch_url": null,
+          "runtime_url": "https://emulatorjs.org/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Original game data proprietary",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "User-supplied legally owned original game files/ROM/disc image"
+          ],
+          "verification_status": "NEEDS_USER_ASSETS",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Legendary runtime route; no game data is bundled."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "legendary_collection": true,
+          "legendary_runtime": "EmulatorJS",
+          "byog_supported": true,
+          "byog_formats": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Curated legendary collection record; no ROMs, ISOs or game assets are included."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [],
+      "required_user_assets": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "Original game data proprietary"
+        ],
+        "metadata_source": "legendary games research 2026-12-19"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [],
+      "metadata_source": "legendary games research 2026-12-19",
+      "source_refs": [],
+      "legendary_collection": true,
+      "legendary_status": "EMULATOR_REQUIRED",
+      "legendary_franchise": "Contra",
+      "legendary_runtime": "EmulatorJS",
+      "legendary_engine": "NES/arcade core",
+      "legendary_implementation_verification": "ENGINE_BROWSER_BUILD_VERIFIED",
+      "legendary_runtime_url": "https://emulatorjs.org/",
+      "byog_supported": true,
+      "byog_file_formats": [],
+      "required_components": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
+    },
+    {
       "id": "nes-donkey-kong",
       "title": "Donkey Kong",
       "aliases": [],
@@ -1046,7 +1361,15 @@
           "serial": null
         }
       ],
-      "playability_class": "NEEDS_COMPATIBILITY_TEST"
+      "playability_class": "NEEDS_COMPATIBILITY_TEST",
+      "legendary_collection": true,
+      "legendary_status": "EMULATOR_REQUIRED",
+      "legendary_franchise": "Donkey Kong",
+      "legendary_runtime": "EmulatorJS",
+      "legendary_engine": "Arcade or NES core",
+      "legendary_implementation_verification": "ENGINE_BROWSER_BUILD_VERIFIED",
+      "legendary_runtime_url": "https://emulatorjs.org/",
+      "byog_supported": true
     },
     {
       "id": "nes-doraemon",
@@ -2309,6 +2632,121 @@
       "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
+      "id": "mega-man-2",
+      "title": "Mega Man 2",
+      "aliases": [],
+      "developer": "Capcom",
+      "publisher": "Capcom",
+      "original_release_year": 1988,
+      "genre": [
+        "platformer",
+        "action"
+      ],
+      "original_platform": "nes",
+      "platform_releases": [
+        {
+          "platform": "nes",
+          "release_year": 1988,
+          "is_original": true,
+          "region": null,
+          "notes": "Curated legendary archive release; no game files are bundled."
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "EmulatorJS route",
+          "source_url": "https://en.wikipedia.org/wiki/Special:Search?search=Mega%20Man%202",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "EmulatorJS"
+          ],
+          "engine": "NES core",
+          "launch_url": null,
+          "runtime_url": "https://emulatorjs.org/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Original game data proprietary",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "User-supplied legally owned original game files/ROM/disc image"
+          ],
+          "verification_status": "NEEDS_USER_ASSETS",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Legendary runtime route; no game data is bundled."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "legendary_collection": true,
+          "legendary_runtime": "EmulatorJS",
+          "byog_supported": true,
+          "byog_formats": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Curated legendary collection record; no ROMs, ISOs or game assets are included."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [],
+      "required_user_assets": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "Original game data proprietary"
+        ],
+        "metadata_source": "legendary games research 2026-12-19"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [],
+      "metadata_source": "legendary games research 2026-12-19",
+      "source_refs": [],
+      "legendary_collection": true,
+      "legendary_status": "EMULATOR_REQUIRED",
+      "legendary_franchise": "Mega Man",
+      "legendary_runtime": "EmulatorJS",
+      "legendary_engine": "NES core",
+      "legendary_implementation_verification": "ENGINE_BROWSER_BUILD_VERIFIED",
+      "legendary_runtime_url": "https://emulatorjs.org/",
+      "byog_supported": true,
+      "byog_file_formats": [],
+      "required_components": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
+    },
+    {
       "id": "nes-metro-cross",
       "title": "Metro-Cross",
       "aliases": [],
@@ -2446,6 +2884,128 @@
           "serial": null
         }
       ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
+    },
+    {
+      "id": "metroid",
+      "title": "Metroid",
+      "aliases": [],
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "original_release_year": 1986,
+      "genre": [
+        "action-adventure",
+        "platformer"
+      ],
+      "original_platform": "nes",
+      "platform_releases": [
+        {
+          "platform": "nes",
+          "release_year": 1986,
+          "is_original": true,
+          "region": null,
+          "notes": "Curated legendary archive release; no game files are bundled."
+        },
+        {
+          "platform": "game-boy-advance",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "EmulatorJS route",
+          "source_url": "https://en.wikipedia.org/wiki/Special:Search?search=Metroid",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "EmulatorJS"
+          ],
+          "engine": "NES core",
+          "launch_url": null,
+          "runtime_url": "https://emulatorjs.org/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Original game data proprietary",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "User-supplied legally owned original game files/ROM/disc image"
+          ],
+          "verification_status": "NEEDS_USER_ASSETS",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Legendary runtime route; no game data is bundled."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "legendary_collection": true,
+          "legendary_runtime": "EmulatorJS",
+          "byog_supported": true,
+          "byog_formats": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Curated legendary collection record; no ROMs, ISOs or game assets are included."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [],
+      "required_user_assets": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "Original game data proprietary"
+        ],
+        "metadata_source": "legendary games research 2026-12-19"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [],
+      "metadata_source": "legendary games research 2026-12-19",
+      "source_refs": [],
+      "legendary_collection": true,
+      "legendary_status": "EMULATOR_REQUIRED",
+      "legendary_franchise": "Metroid",
+      "legendary_runtime": "EmulatorJS",
+      "legendary_engine": "NES core",
+      "legendary_implementation_verification": "ENGINE_BROWSER_BUILD_VERIFIED",
+      "legendary_runtime_url": "https://emulatorjs.org/",
+      "byog_supported": true,
+      "byog_file_formats": [],
+      "required_components": [],
       "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
@@ -3289,6 +3849,135 @@
       "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
+      "id": "super-mario-bros",
+      "title": "Super Mario Bros.",
+      "aliases": [],
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "original_release_year": 1985,
+      "genre": [
+        "platformer",
+        "action"
+      ],
+      "original_platform": "nes",
+      "platform_releases": [
+        {
+          "platform": "nes",
+          "release_year": 1985,
+          "is_original": true,
+          "region": null,
+          "notes": "Curated legendary archive release; no game files are bundled."
+        },
+        {
+          "platform": "game-boy-color",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "snes",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "EmulatorJS route",
+          "source_url": "https://en.wikipedia.org/wiki/Special:Search?search=Super%20Mario%20Bros.",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "EmulatorJS"
+          ],
+          "engine": "NES core (FCEUmm/Nestopia)",
+          "launch_url": null,
+          "runtime_url": "https://emulatorjs.org/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Original game data proprietary",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "User-supplied legally owned original game files/ROM/disc image"
+          ],
+          "verification_status": "NEEDS_USER_ASSETS",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Legendary runtime route; no game data is bundled."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "legendary_collection": true,
+          "legendary_runtime": "EmulatorJS",
+          "byog_supported": true,
+          "byog_formats": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Curated legendary collection record; no ROMs, ISOs or game assets are included."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [],
+      "required_user_assets": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "Original game data proprietary"
+        ],
+        "metadata_source": "legendary games research 2026-12-19"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [],
+      "metadata_source": "legendary games research 2026-12-19",
+      "source_refs": [],
+      "legendary_collection": true,
+      "legendary_status": "EMULATOR_REQUIRED",
+      "legendary_franchise": "Super Mario",
+      "legendary_runtime": "EmulatorJS",
+      "legendary_engine": "NES core (FCEUmm/Nestopia)",
+      "legendary_implementation_verification": "ENGINE_BROWSER_BUILD_VERIFIED",
+      "legendary_runtime_url": "https://emulatorjs.org/",
+      "byog_supported": true,
+      "byog_file_formats": [],
+      "required_components": [],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
+    },
+    {
       "id": "nes-sweet-home",
       "title": "Sweet Home",
       "aliases": [],
@@ -3426,6 +4115,135 @@
           "serial": null
         }
       ],
+      "playability_class": "NEEDS_COMPATIBILITY_TEST"
+    },
+    {
+      "id": "the-legend-of-zelda",
+      "title": "The Legend of Zelda",
+      "aliases": [],
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "original_release_year": 1986,
+      "genre": [
+        "action-adventure",
+        "adventure"
+      ],
+      "original_platform": "nes",
+      "platform_releases": [
+        {
+          "platform": "nes",
+          "release_year": 1986,
+          "is_original": true,
+          "region": null,
+          "notes": "Curated legendary archive release; no game files are bundled."
+        },
+        {
+          "platform": "game-boy-advance",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "gamecube",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "EmulatorJS route",
+          "source_url": "https://en.wikipedia.org/wiki/Special:Search?search=The%20Legend%20of%20Zelda",
+          "source_repository": null,
+          "technology": [
+            "WebAssembly",
+            "JavaScript",
+            "EmulatorJS"
+          ],
+          "engine": "NES core",
+          "launch_url": null,
+          "runtime_url": "https://emulatorjs.org/",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "Original game data proprietary",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "User-supplied legally owned original game files/ROM/disc image"
+          ],
+          "verification_status": "NEEDS_USER_ASSETS",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Legendary runtime route; no game data is bundled."
+          ],
+          "playability_class": "NEEDS_COMPATIBILITY_TEST",
+          "legendary_collection": true,
+          "legendary_runtime": "EmulatorJS",
+          "byog_supported": true,
+          "byog_formats": []
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Curated legendary collection record; no ROMs, ISOs or game assets are included."
+      ],
+      "description": null,
+      "cover_image_source": null,
+      "gameplay_screenshot_sources": [],
+      "graphics_type": "2D/3D",
+      "graphics_type_source": "curated",
+      "execution_status": "NEEDS_USER_ASSETS",
+      "emulator_requirements": [],
+      "required_user_assets": [
+        "User-supplied legally owned original game files/ROM/disc image"
+      ],
+      "bios_requirements": [],
+      "supported_file_formats": [],
+      "controller_support": [
+        "keyboard",
+        "mouse"
+      ],
+      "save_support": null,
+      "browser_compatibility": null,
+      "source_repositories": [],
+      "license_information": {
+        "game": "UNVERIFIED",
+        "web_ports": [
+          "Original game data proprietary"
+        ],
+        "metadata_source": "legendary games research 2026-12-19"
+      },
+      "verification_date": null,
+      "verification_evidence": [],
+      "known_issues": [],
+      "metadata_source": "legendary games research 2026-12-19",
+      "source_refs": [],
+      "legendary_collection": true,
+      "legendary_status": "EMULATOR_REQUIRED",
+      "legendary_franchise": "The Legend of Zelda",
+      "legendary_runtime": "EmulatorJS",
+      "legendary_engine": "NES core",
+      "legendary_implementation_verification": "ENGINE_BROWSER_BUILD_VERIFIED",
+      "legendary_runtime_url": "https://emulatorjs.org/",
+      "byog_supported": true,
+      "byog_file_formats": [],
+      "required_components": [],
       "playability_class": "NEEDS_COMPATIBILITY_TEST"
     },
     {
