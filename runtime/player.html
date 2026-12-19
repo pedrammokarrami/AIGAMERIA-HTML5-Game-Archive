@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>AIGAMERIA Runtime Launcher</title>
+    <link rel="stylesheet" href="player.css" />
+  </head>
+  <body data-shell="player">
+    <header class="shell-header">
+      <a class="back-link" href="index.html">← All runtimes</a>
+      <span class="brand">AIGAMERIA · Real playability runtime</span>
+    </header>
+    <main class="shell-main">
+      <section id="player-error" class="card error-card" hidden role="alert">
+        <h1 id="player-error-title">Runtime unavailable</h1>
+        <p id="player-error-message"></p>
+        <ul id="player-error-list" class="link-list"></ul>
+      </section>
+      <article id="launcher-card" class="card launcher-card" data-game-id="" data-runtime-url="" hidden>
+        <p class="eyebrow" id="game-meta"></p>
+        <h1 id="game-title"></h1>
+        <div class="status-row">
+          <span id="effective-status" class="badge">…</span>
+          <span id="declared-status" class="status-meta"></span>
+        </div>
+        <p id="evidence-line" class="status-meta"></p>
+        <section id="launch-section" class="launch-section" data-launch-state="idle">
+          <button id="launch-button" class="launch-button" type="button" disabled>Launch game in a new tab</button>
+          <p id="launch-status" class="status-line" role="status" aria-live="polite"></p>
+          <div id="launch-error" class="error-box" role="alert" hidden>
+            <p id="launch-error-text"></p>
+            <a id="launch-fallback-link" href="#" target="_blank" rel="noopener" hidden>Open the game in a new tab</a>
+          </div>
+          <p class="note">
+            The game opens in its own top-level tab because these runtimes need cross-origin isolation,
+            pointer lock or full-screen support. Keep that tab open while you play. AIGAMERIA never frames,
+            embeds or copies the game.
+          </p>
+        </section>
+        <p id="launch-history" class="status-meta" role="status" aria-live="polite"></p>
+        <section class="detail-grid">
+          <div class="detail">
+            <h2>Runtime</h2>
+            <dl id="runtime-info" class="kv"></dl>
+          </div>
+          <div class="detail">
+            <h2>Device support</h2>
+            <ul id="device-support" class="chips"></ul>
+          </div>
+          <div class="detail">
+            <h2>Controls</h2>
+            <ul id="controls-list" class="plain-list"></ul>
+          </div>
+          <div class="detail">
+            <h2>Save and restore</h2>
+            <div id="save-info" class="rich"></div>
+          </div>
+          <div class="detail">
+            <h2>Loading and errors</h2>
+            <div id="loading-info" class="rich"></div>
+          </div>
+          <div class="detail">
+            <h2>Legal and licensing</h2>
+            <div id="legal-info" class="rich"></div>
+          </div>
+          <div class="detail">
+            <h2>Requirements</h2>
+            <ul id="requirements-list" class="plain-list"></ul>
+          </div>
+          <div class="detail">
+            <h2>Limitations</h2>
+            <ul id="limitations-list" class="plain-list"></ul>
+          </div>
+        </section>
+        <section class="detail" style="margin-top: 16px">
+          <h2>Official project links</h2>
+          <ul id="links-list" class="link-list"></ul>
+        </section>
+      </article>
+    </main>
+    <footer class="shell-footer">
+      <span>AIGAMERIA runtime shell · no ROM, ISO, BIOS or game files are stored here</span>
+      <a href="../api/v1/aaa-runtime.json">Runtime API</a>
+    </footer>
+    <script src="catalog.js"></script>
+    <script src="shell.js"></script>
+    <script src="player.js"></script>
+  </body>
+</html>

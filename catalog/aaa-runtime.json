@@ -1,0 +1,526 @@
+{
+  "schema_version": "1.0.0",
+  "description": "AIGAMERIA real-playability runtime adapters. Each adapter opens a legal top-level browser runtime for a discovered AAA game, records loading/error handling, controls, device support, browser-storage save behaviour, measured rAF FPS and the real Playwright verification target. No game files are stored in this repository.",
+  "research_date": "2026-12-19",
+  "verification_policy": {
+    "required_evidence": [
+      "real Chromium page load of the runtime URL from the AIGAMERIA runtime shell (top-level new tab, never framed)",
+      "loading surface or boot overlay cleared",
+      "visible, non-blank game canvas at gameplay resolution",
+      "real keyboard/mouse input on desktop and a visible canvas change",
+      "real touch input on a mobile device profile and a visible canvas change",
+      "entry into a real game stage, map or menu-to-stage flow",
+      "no fatal page errors",
+      "desktop 1280x720 and phone 390x844 (isMobile + hasTouch) runs recorded separately"
+    ],
+    "not_enough_alone": [
+      "an iframe or anchor opening",
+      "a static screenshot",
+      "a README or repository link",
+      "a page that shows a loading message without a game canvas"
+    ],
+    "status_rule": "An entry is PLAYABLE_VERIFIED only when validation/reports/aaa-evidence/<game_id>.json records passed=true for the real desktop and mobile runtime test; a failure never promotes a title.",
+    "evidence_fields": [
+      "passed",
+      "canvas_visible",
+      "canvas_visible_after",
+      "non_blank",
+      "screenshot_changed",
+      "input_performed",
+      "page_errors",
+      "desktop",
+      "mobile",
+      "fps",
+      "storage",
+      "stage"
+    ]
+  },
+  "device_policy": {
+    "desktop": "Playwright desktop context at 1280x720, keyboard and mouse only.",
+    "mobile": "Playwright phone context at 390x844 with isMobile and hasTouch enabled; landscape-only games are switched to a 844x390 phone viewport after load and the real touch controls are used.",
+    "no_claim": "A responsive layout alone is not a PLAYABLE claim. Desktop and mobile runs are recorded separately in each evidence file."
+  },
+  "legal_policy": [
+    "No ROM, ISO, BIOS, game data, cover or copyrighted screenshot is stored here.",
+    "Project pages that serve game data from their own domain are linked, not copied; the underlying game data remains proprietary unless the project states otherwise.",
+    "A user-file route is explicit; files supplied by the user would be processed locally in the browser and never uploaded by this archive.",
+    "Fan projects are not official ports and are not affiliated with the original rights holders."
+  ],
+  "runtimes": [
+    {
+      "id": "max-payne",
+      "game_id": "max-payne",
+      "title": "Max Payne",
+      "runtime_kind": "top_level_browser_webassembly",
+      "runtime_url": "https://maxpayne.cc/",
+      "project": "MaxPayne.cc — Max Payne static recompilation",
+      "project_url": "https://maxpayne.cc/guide.html",
+      "source_url": "https://maxpayne.cc/",
+      "source_repository": "https://github.com/Caliko06/maxpayne-re",
+      "source_guide_url": "https://maxpayne.cc/guide.html",
+      "source_notice_url": "https://maxpayne.cc/notice.html",
+      "original_game_reference_url": "https://en.wikipedia.org/wiki/Max_Payne_(video_game)",
+      "engine": "Max Payne PC v1.05 x86 -> WebAssembly static recompilation; browser shim for Windows, Direct3D 8, DirectInput and DirectSound",
+      "renderer": "WebGPU or WebGL 2 with WebAssembly threads and SharedArrayBuffer",
+      "license": "MIT (recompilation source code); original retail game data remains proprietary and is served from maxpayne.cc",
+      "legal": "PARTIAL_OPEN_LICENSE",
+      "maintenance": "Active browser port (2026 reports)",
+      "last_activity": "2026-12-19 research and Playwright verification",
+      "needs_user_files": false,
+      "embed_allowed": false,
+      "embed_note": "The game runs in its own top-level, cross-origin isolated browser tab; the AIGAMERIA runtime opens it in a new tab instead of framing it.",
+      "device_support": {
+        "desktop": true,
+        "mobile": true,
+        "tablet": true,
+        "touch": true,
+        "keyboard_mouse": true,
+        "gamepad": true
+      },
+      "controls": {
+        "keyboard_mouse": [
+          "Keyboard and mouse use the game's original PC controls",
+          "Click the game once so the browser lets it capture the mouse",
+          "Esc opens the menu and frees the mouse"
+        ],
+        "gamepad": [
+          "Sticks move and aim",
+          "Right trigger fires; left trigger is bullet time",
+          "A/B jump and crouch",
+          "X/Y reload, use and zoom",
+          "Bumpers switch weapons",
+          "Back/Start painkillers and pause"
+        ],
+        "touch": [
+          "Left thumb stick appears under the left thumb to move",
+          "Drag the right thumb to look and aim",
+          "On-screen buttons: bullet time, jump, crouch, reload, use, zoom, painkillers, previous/next weapon, quick save and pause"
+        ]
+      },
+      "save": {
+        "supported": true,
+        "strategy": "origin_browser_storage",
+        "description": "The game's own save system writes saves and settings to this browser's storage; they survive a reload and stay on the user's device.",
+        "reset": "Clear this site's data in the browser",
+        "verified_in_this_mission": false,
+        "storage_verified": false
+      },
+      "loading": {
+        "first_visit": "The first visit downloads the engine (about 100 MB) and streams levels, textures and sounds from maxpayne.cc on demand.",
+        "subsequent_visit": "Later visits start faster from browser storage.",
+        "ui": "The page shows a chapter boot curtain (starting the renderer…) and a boot log; the game opens in its own menu or level.",
+        "error_handling": "The page exposes a boot log and documents black-screen, loading and browser errors in its guide."
+      },
+      "requirements": [
+        "WebAssembly, SharedArrayBuffer and WebGPU or WebGL 2",
+        "Modern Chrome, Edge or Safari; Firefox is often usable but not tested by the project",
+        "Keyboard/mouse or gamepad; touch controls on phones/tablets",
+        "First visit needs a network connection to download/stream game data"
+      ],
+      "limitations": [
+        "Fan static recompilation, not affiliated with Remedy Entertainment, Rockstar Games or Take-Two Interactive",
+        "Retail game data is served from the project's domain; rights status is covered by the fan-project notice",
+        "Saves stay in the browser and do not sync across devices",
+        "The phone version uses lighter textures at 30 fps and needs landscape mode"
+      ],
+      "verify": {
+        "adapter": "maxpayne",
+        "url": "https://maxpayne.cc/",
+        "start_url": "https://maxpayne.cc/?level=part1_level1",
+        "canvas": "#screen",
+        "boot_selector": "#boot",
+        "status_selector": "#status",
+        "log_selector": "#log",
+        "fullscreen_guide_selector": "#fsguide",
+        "fullscreen_guide_dismiss_text": "Keep playing here",
+        "gameplay_keys": ["KeyW", "KeyA", "KeyS", "KeyD", "Space"],
+        "mobile_input_selector": "button[aria-label=\"Fire\"]",
+        "gameplay_min_unique_colors": 500,
+        "boot_timeout_ms": 420000,
+        "gameplay_timeout_ms": 240000,
+        "timeout_ms": 900000,
+        "stage": {
+          "kind": "game_level",
+          "identifier": "part1_level1",
+          "note": "The project's ?level=part1_level1 parameter starts Chapter 1 (Roscoe Street Station) directly, the same choice as the launcher's chapter strip."
+        }
+      }
+    },
+    {
+      "id": "max-payne-2",
+      "game_id": "max-payne-2",
+      "title": "Max Payne 2: The Fall of Max Payne",
+      "runtime_kind": "top_level_browser_webassembly",
+      "runtime_url": "https://maxpayne2.cc/",
+      "project": "MaxPayne2.cc — Max Payne 2 browser port",
+      "project_url": "https://maxpayne2.cc/guide.html",
+      "source_url": "https://maxpayne2.cc/",
+      "source_repository": "https://github.com/Caliko06/max-payne-2-browser",
+      "source_guide_url": "https://maxpayne2.cc/guide.html",
+      "source_notice_url": null,
+      "original_game_reference_url": "https://en.wikipedia.org/wiki/Max_Payne_2",
+      "engine": "Max Payne 2 PC v1.01 x86 -> WebAssembly static recompilation; browser layer for Windows and DirectX 8",
+      "renderer": "WebGPU or WebGL 2 with WebAssembly threads and SharedArrayBuffer",
+      "license": "MIT (browser port source code); original game data remains proprietary and is streamed from maxpayne2.cc",
+      "legal": "PARTIAL_OPEN_LICENSE",
+      "maintenance": "Active browser port (2026 reports)",
+      "last_activity": "2026-12-19 research and Playwright verification",
+      "needs_user_files": false,
+      "embed_allowed": false,
+      "embed_note": "The embedded card opens the game in its own tab; the game itself needs a cross-origin isolated tab and cannot run inside another page's frame.",
+      "device_support": {
+        "desktop": true,
+        "mobile": true,
+        "tablet": true,
+        "touch": true,
+        "keyboard_mouse": true,
+        "gamepad": true
+      },
+      "controls": {
+        "keyboard_mouse": [
+          "The game's original PC controls; click once so the browser lets it capture the mouse",
+          "Esc opens the menu and frees the mouse"
+        ],
+        "gamepad": [
+          "Sticks move and aim",
+          "Right trigger fires; left trigger is bullet time",
+          "A/B jump and crouch; X/Y reload/use and zoom",
+          "Bumpers switch weapons; Back/Start painkillers and pause"
+        ],
+        "touch": [
+          "Left thumb moves with the stick; drag the right thumb to look and aim",
+          "Buttons cover bullet time, jump, crouch, reload, use, zoom, painkillers, weapon switch, quick save and pause"
+        ]
+      },
+      "save": {
+        "supported": true,
+        "strategy": "origin_browser_storage",
+        "description": "The game's own saves and settings stay in this browser's storage, survive a reload and closing the tab, and are never uploaded. The project notes report that quick save writes saves locally while the Load menu item is not yet restoring them (2026-12-09).",
+        "reset": "Clear this site's data in the browser",
+        "verified_in_this_mission": false,
+        "storage_verified": false
+      },
+      "loading": {
+        "first_visit": "The first visit downloads/streams the engine and level data from maxpayne2.cc; phone/tablet profiles use the compact 512 MB / 30 fps memory rung.",
+        "subsequent_visit": "Later visits reuse browser storage and the shared snapshot when available.",
+        "ui": "The page shows a boot panel with Loading / Initializing game engine and a level loading indicator; the game opens its own menu or level.",
+        "error_handling": "The guide documents black screen and browser-feature errors; the runtime test records page errors, the boot overlay state and the engine log."
+      },
+      "requirements": [
+        "WebAssembly threads, SharedArrayBuffer and WebGPU or WebGL 2",
+        "Chrome or Safari; Firefox is not supported yet",
+        "Keyboard/mouse or gamepad; touch controls on phones/tablets; landscape on phones"
+      ],
+      "limitations": [
+        "Fan project, not affiliated with Remedy Entertainment or Rockstar Games",
+        "Retail game data is served from maxpayne2.cc; MIT license covers the port source code",
+        "Saves stay in this browser and do not move across devices; the project notes report the Load menu item does not restore saves yet",
+        "Phone version is the lighter 30 fps compact mode; Firefox is unsupported; the game needs its own top-level tab"
+      ],
+      "verify": {
+        "adapter": "maxpayne",
+        "url": "https://maxpayne2.cc/",
+        "start_url": "https://maxpayne2.cc/?level=01_Survival",
+        "canvas": "#screen",
+        "boot_selector": "#boot",
+        "status_selector": "#status",
+        "log_selector": "#log",
+        "fullscreen_guide_selector": "#fsguide",
+        "fullscreen_guide_dismiss_text": "Keep playing here",
+        "gameplay_keys": ["KeyW", "KeyA", "KeyS", "KeyD", "Space"],
+        "mobile_input_selector": "button[aria-label=\"Fire\"]",
+        "gameplay_min_unique_colors": 500,
+        "boot_timeout_ms": 420000,
+        "gameplay_timeout_ms": 240000,
+        "timeout_ms": 900000,
+        "stage": {
+          "kind": "game_level",
+          "identifier": "01_Survival",
+          "note": "The project's ?level=01_Survival parameter starts the Survival level directly through the same RN_JUMP path as the chapter selector."
+        }
+      }
+    },
+    {
+      "id": "unreal-tournament",
+      "game_id": "unreal-tournament",
+      "title": "Unreal Tournament",
+      "runtime_kind": "top_level_browser_webassembly",
+      "runtime_url": "https://unrealcollection.games/ut99-436/",
+      "project": "Unreal Engine Web Ports — Unreal Tournament v436",
+      "project_url": "https://unrealcollection.games/",
+      "source_url": "https://unrealcollection.games/ut99-436/",
+      "source_repository": null,
+      "source_guide_url": "https://unrealcollection.games/",
+      "source_notice_url": "https://unrealcollection.games/third-party-notices.html",
+      "original_game_reference_url": "https://en.wikipedia.org/wiki/Unreal_Tournament",
+      "engine": "Unreal Engine compiled to WebAssembly (Emscripten); Unreal Tournament v436 content; browser storage and P2P/WebRTC support",
+      "renderer": "WebGL/WebGL 2 through the Unreal WebAssembly engine, with an optional software renderer when the browser lacks hardware WebGL",
+      "license": "Fan project; Unreal Engine and game content belong to Epic Games and their respective authors; no repository license detected for the site",
+      "legal": "UNVERIFIED",
+      "maintenance": "Active fan project (2026 reports)",
+      "last_activity": "2026-12-19 research and Playwright verification",
+      "needs_user_files": false,
+      "embed_allowed": false,
+      "embed_note": "The engine page runs as its own top-level tab; AIGAMERIA opens it in a new tab instead of framing it.",
+      "device_support": {
+        "desktop": true,
+        "mobile": true,
+        "tablet": true,
+        "touch": true,
+        "keyboard_mouse": true,
+        "gamepad": true
+      },
+      "controls": {
+        "keyboard_mouse": [
+          "Unreal Tournament's own keyboard/mouse bindings",
+          "Click the canvas once so the game captures pointer/input",
+          "Esc/console opens the game menu or console"
+        ],
+        "gamepad": [
+          "Standard Unreal Tournament gamepad bindings",
+          "On-screen touch gamepad (ABXY, triggers, bumpers, Back/Start, D-pad and sticks) on phones/tablets"
+        ],
+        "touch": [
+          "On-screen gamepad overlay with move/look zones and ABXY/triggers/bumpers/Back/Start controls",
+          "Tap the Dismiss button on the Touch gestures hint; double-tap with two fingers shows or hides the gamepad"
+        ]
+      },
+      "save": {
+        "supported": true,
+        "strategy": "origin_browser_storage",
+        "description": "The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.",
+        "reset": "Clear all data in the launcher",
+        "verified_in_this_mission": false,
+        "storage_verified": false
+      },
+      "loading": {
+        "first_visit": "The launcher downloads and caches the game data in browser storage and shows progress plus a Ready status; the engine then runs its intro/menu/map.",
+        "subsequent_visit": "Game data already in browser storage is reused.",
+        "ui": "The launcher shows Ready and a missing-browser-features dialog when needed (for example Pointer Lock), with Continue anyway; the engine runs its intro or the chosen map.",
+        "error_handling": "The launcher shows the missing-browser-features dialog and a crash panel; the runtime test records the canvas, engine status text and page errors."
+      },
+      "requirements": [
+        "Desktop or mobile browser with WebAssembly, WebGL/WebGL 2 and modern JavaScript",
+        "First launch downloads game data into browser storage; a stable connection is recommended",
+        "Keyboard/mouse or gamepad; touch-friendly overlay on phones/tablets"
+      ],
+      "limitations": [
+        "Non-commercial fan project, not affiliated with Epic Games or OldUnreal",
+        "Unreal Engine and the game's maps/mods remain property of Epic Games and their respective authors",
+        "Pointer Lock is missing in some browsers (including headless Chromium and iPhone), so mouse look may not work while touch and keyboard still do",
+        "Game data is downloaded into this browser's storage; AIGAMERIA does not store the game data itself"
+      ],
+      "verify": {
+        "adapter": "unreal-collection",
+        "url": "https://unrealcollection.games/ut99-436/",
+        "canvas": "#canvas",
+        "splash_selector": "#splash",
+        "status_selector": "#status",
+        "start_button": "#start-btn",
+        "capability_dialog": "#capability-dialog",
+        "capability_software_button": "#capability-software",
+        "capability_continue_button": "#capability-continue",
+        "config_toggle": "#config-form-toggle",
+        "map_input": "#map-input",
+        "map_query": "DM-Deck16][",
+        "option_selector": "[role=\"option\"]",
+        "start_button_pattern": "^Start in ",
+        "touch_hint_dismiss_text": "Dismiss",
+        "touch_controls": ["dpad-up", "a", "rt"],
+        "gameplay_keys": ["KeyW", "ArrowUp", "Space"],
+        "gameplay_min_unique_colors": 250,
+        "launcher_timeout_ms": 900000,
+        "timeout_ms": 900000,
+        "stage": {
+          "kind": "game_map",
+          "identifier": "DM-Deck16][",
+          "note": "The launcher's Start to custom map selector selects DM-Deck16][.unr and the Start in DM-Deck16][ button enters that map."
+        }
+      }
+    },
+    {
+      "id": "unreal-tournament-2004",
+      "game_id": "unreal-tournament-2004",
+      "title": "Unreal Tournament 2004",
+      "runtime_kind": "top_level_browser_webassembly",
+      "runtime_url": "https://unrealcollection.games/ut2004/",
+      "project": "Unreal Engine Web Ports — Unreal Tournament 2004 v3369",
+      "project_url": "https://unrealcollection.games/",
+      "source_url": "https://unrealcollection.games/ut2004/",
+      "source_repository": null,
+      "source_guide_url": "https://unrealcollection.games/",
+      "source_notice_url": "https://unrealcollection.games/third-party-notices.html",
+      "original_game_reference_url": "https://en.wikipedia.org/wiki/Unreal_Tournament_2004",
+      "engine": "Unreal Engine compiled to WebAssembly (Emscripten); Unreal Tournament 2004 v3369 content; browser storage and P2P/WebRTC support",
+      "renderer": "WebGL/WebGL 2 through the Unreal WebAssembly engine, with an optional software renderer when the browser lacks hardware WebGL",
+      "license": "Fan project; Unreal Engine and game content belong to Epic Games and their respective authors; no repository license detected for the site",
+      "legal": "UNVERIFIED",
+      "maintenance": "Active fan project (2026 reports)",
+      "last_activity": "2026-12-19 research and Playwright verification",
+      "needs_user_files": false,
+      "embed_allowed": false,
+      "embed_note": "The engine page runs as its own top-level tab; AIGAMERIA opens it in a new tab instead of framing it.",
+      "device_support": {
+        "desktop": true,
+        "mobile": true,
+        "tablet": true,
+        "touch": true,
+        "keyboard_mouse": true,
+        "gamepad": true
+      },
+      "controls": {
+        "keyboard_mouse": [
+          "Unreal Tournament 2004's own PC controls",
+          "Click the canvas once so the game captures pointer/input"
+        ],
+        "gamepad": [
+          "Standard Unreal Tournament 2004 gamepad bindings",
+          "On-screen touch gamepad (ABXY, triggers, bumpers, Back/Start, D-pad and sticks) on phones/tablets"
+        ],
+        "touch": [
+          "On-screen gamepad overlay with move/look zones and ABXY/triggers/bumpers/Back/Start controls",
+          "Tap the Dismiss button on the Touch gestures hint; double-tap with two fingers shows or hides the gamepad"
+        ]
+      },
+      "save": {
+        "supported": true,
+        "strategy": "origin_browser_storage",
+        "description": "The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.",
+        "reset": "Clear all data in the launcher",
+        "verified_in_this_mission": false,
+        "storage_verified": false
+      },
+      "loading": {
+        "first_visit": "The first launch downloads the game data into browser storage (about 4.7 GB in the observed run) while the launcher shows progress and a Ready status.",
+        "subsequent_visit": "Game data already in browser storage is reused.",
+        "ui": "The launcher shows Ready and a missing-browser-features dialog when needed (for example Pointer Lock), with Continue anyway; the engine then runs its intro/menu or the chosen map.",
+        "error_handling": "The launcher shows the missing-browser-features dialog and a crash panel; the runtime test records the canvas, engine status text and page errors."
+      },
+      "requirements": [
+        "Desktop or mobile browser with WebAssembly, WebGL/WebGL 2 and modern JavaScript",
+        "First launch downloads about 4.7 GB of game data into browser storage; a fast stable connection and free disk space are recommended",
+        "Keyboard/mouse or gamepad; touch-friendly overlay on phones/tablets"
+      ],
+      "limitations": [
+        "Non-commercial fan project, not affiliated with Epic Games or Atari",
+        "Unreal Engine and the game's maps/mods remain property of Epic Games and their respective authors",
+        "The first launch downloads about 4.7 GB into browser storage; AIGAMERIA does not store the game data itself",
+        "Pointer Lock is missing in some browsers (including headless Chromium and iPhone), so mouse look may not work while touch and keyboard still do"
+      ],
+      "verify": {
+        "adapter": "unreal-collection",
+        "url": "https://unrealcollection.games/ut2004/",
+        "canvas": "#canvas",
+        "splash_selector": "#splash",
+        "status_selector": "#status",
+        "start_button": "#start-btn",
+        "capability_dialog": "#capability-dialog",
+        "capability_software_button": "#capability-software",
+        "capability_continue_button": "#capability-continue",
+        "config_toggle": "#config-form-toggle",
+        "map_input": "#map-input",
+        "map_query": "DM-Rankin",
+        "option_selector": "[role=\"option\"]",
+        "start_button_pattern": "^Start in ",
+        "touch_hint_dismiss_text": "Dismiss",
+        "touch_controls": ["dpad-up", "a", "rt"],
+        "gameplay_keys": ["KeyW", "ArrowUp", "Space"],
+        "gameplay_min_unique_colors": 250,
+        "launcher_timeout_ms": 1200000,
+        "timeout_ms": 1200000,
+        "stage": {
+          "kind": "game_map",
+          "identifier": "DM-Rankin",
+          "note": "The launcher's Start to custom map selector selects the requested DM map (DM-Rankin when present, otherwise the first DM option) and the Start in <map> button enters it."
+        }
+      }
+    },
+    {
+      "id": "prince-of-persia",
+      "game_id": "prince-of-persia",
+      "title": "Prince of Persia",
+      "runtime_kind": "top_level_browser_html5",
+      "runtime_url": "https://princejs.com/",
+      "state_url_template": "https://princejs.com/?level={level}&health={health}&time={time}&strength={strength}&width={width}",
+      "project": "PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)",
+      "project_url": "https://princejs.com/",
+      "source_url": "https://princejs.com/",
+      "source_repository": "https://github.com/oklemenz/PrinceJS",
+      "source_guide_url": "https://github.com/oklemenz/PrinceJS/blob/master/README.md",
+      "source_notice_url": null,
+      "original_game_reference_url": "https://en.wikipedia.org/wiki/Prince_of_Persia_(1989_video_game)",
+      "engine": "PrinceJS, HTML5/JavaScript reimplementation using Phaser 3",
+      "renderer": "HTML5 Canvas/Phaser (2D); no WebAssembly or WebGPU required",
+      "license": "Unlicense (PrinceJS repository code); original MS-DOS game assets/trademarks remain with their rights holders",
+      "legal": "PARTIAL_OPEN_LICENSE",
+      "maintenance": "Open-source reimplementation (repository pushed 2024; site active)",
+      "last_activity": "2026-12-19 research and Playwright verification",
+      "needs_user_files": false,
+      "embed_allowed": true,
+      "embed_note": "The page is an ordinary HTML5/Canvas page and can also be opened top-level from the AIGAMERIA runtime.",
+      "device_support": {
+        "desktop": true,
+        "mobile": true,
+        "tablet": true,
+        "touch": true,
+        "keyboard_mouse": true,
+        "gamepad": true
+      },
+      "controls": {
+        "keyboard_mouse": [
+          "Cursor keys move, jump/climb/block; Down crouches/climbs down; Shift drinks potion/grabs edge/strikes; Space shows remaining time; Enter continues; R restarts the level"
+        ],
+        "gamepad": [
+          "Left/right stick or D-pad moves",
+          "A/R/ZR jumps; B/Y/L/ZL drinks/grab/strike",
+          "X shows time/restarts; Minus/Plus previous/next level; any continues"
+        ],
+        "touch": [
+          "Tap/drag on screen; drag left/right to move; drag up to jump; drag down to crouch; fight mode shifts sword"
+        ]
+      },
+      "save": {
+        "supported": true,
+        "scope": "level_and_state_url_parameters",
+        "strategy": "url_parameters",
+        "description": "Level, health, remaining time, guard strength and width are encoded in URL parameters, so a saved URL restores that preset; in-level progress is not independently verified as persistent storage.",
+        "reset": "Open the default URL or restart the level with R",
+        "verified_in_this_mission": false,
+        "storage_verified": false,
+        "url_parameters": ["level", "health", "time", "strength", "width"]
+      },
+      "loading": {
+        "first_visit": "The page loads the small HTML5/JavaScript game and shows Press to Start; a pointer press starts the title and level.",
+        "subsequent_visit": "The page is small and loads directly from the site.",
+        "ui": "A Press to Start screen and a title sequence, followed by Level 1; the level URL is updated with the current parameters.",
+        "error_handling": "The runtime test checks the canvas, level start, the URL state update, visible input change and page errors."
+      },
+      "requirements": [
+        "Any modern browser with HTML5 Canvas and JavaScript",
+        "Keyboard, gamepad or touch controls; phone landscape is recommended by the project",
+        "No WebAssembly, WebGPU or user files needed"
+      ],
+      "limitations": [
+        "Fan reimplementation, not the original 1989 game code and not an official port",
+        "Original game assets/trademarks remain with their rights holders; code is Unlicense",
+        "No verified in-level save system; URL parameters only save level/health/time/strength/width",
+        "Mobile is designed for a single tab in landscape"
+      ],
+      "verify": {
+        "adapter": "princejs",
+        "url": "https://princejs.com/",
+        "start_url": "https://princejs.com/",
+        "canvas": "canvas",
+        "gameplay_keys": ["ArrowRight", "ArrowLeft", "ArrowUp", "ShiftLeft"],
+        "gameplay_min_unique_colors": 8,
+        "stage_timeout_ms": 120000,
+        "timeout_ms": 300000,
+        "stage": {
+          "kind": "game_level",
+          "identifier": "level 1",
+          "note": "A pointer press leaves Press to Start for the title; a second real press/Enter starts Level 1 and the page updates its URL state to level=1."
+        }
+      }
+    }
+  ]
+}

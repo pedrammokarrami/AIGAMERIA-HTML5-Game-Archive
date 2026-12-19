@@ -64,8 +64,46 @@ function evidencePasses(evidence) {
   );
 }
 
+function normalizedBase(value) {
+  if (!value) return '';
+  try {
+    const url = new URL(value);
+    return `${url.protocol}//${url.host}${url.pathname.replace(/\/+$/, '') || '/'}`.toLowerCase();
+  } catch {
+    return String(value).trim().toLowerCase();
+  }
+}
+
+function portMatchesEvidence(port, evidence, runtime) {
+  if (!port) return false;
+  const wanted = new Set();
+  for (const value of [
+    evidence?.final_url,
+    evidence?.url,
+    evidence?.runtime_url,
+    runtime?.runtime_url,
+    evidence?.desktop?.final_url,
+    evidence?.mobile?.final_url
+  ]) {
+    if (value) wanted.add(normalizedBase(value));
+  }
+  if (wanted.size === 0) return false;
+  const actual = [port.launch_url, port.source_url, port.source_repository].map(normalizedBase).filter(Boolean);
+  return actual.some((value) => wanted.has(value));
+}
+
+async function optionalJson(relativePath) {
+  try {
+    return await readJson(relativePath);
+  } catch {
+    return null;
+  }
+}
+
 const manifest = await readJson('catalog/aaa-discovery.json');
 const catalogData = await readJson('catalog/games.json');
+const runtimeCatalog = await optionalJson('catalog/aaa-runtime.json');
+const runtimeById = new Map((runtimeCatalog?.runtimes || []).map((entry) => [entry.id, entry]));
 let discoveryReport = null;
 try {
   discoveryReport = await readJson('validation/aaa-discovery.json');
@@ -111,9 +149,14 @@ let gameplayTested = 0;
 let promoted = 0;
 let legacyPortsMarkedPlayable = 0;
 let legacyPortsMarkedBroken = 0;
+let runtimeEvidenceFound = 0;
+let runtimeEvidencePassed = 0;
+let runtimeDesktopPassed = 0;
+let runtimeMobilePassed = 0;
 
 for (const spec of manifest.games || []) {
   const declaredStatus = spec.status;
+  const runtimeSpec = runtimeById.get(spec.id) || null;
   const mapping = entriesById.get(spec.id) || null;
   let game = null;
   if (mapping?.catalog_game_id) game = games.find((entry) => entry.id === mapping.catalog_game_id) || null;
@@ -145,12 +188,36 @@ for (const spec of manifest.games || []) {
   }
   const tested = Boolean(passed);
   if (tested) gameplayTested += 1;
+  if (runtimeSpec) {
+    if (evidence) runtimeEvidenceFound += 1;
+    if (passed) {
+      runtimeEvidencePassed += 1;
+      if (evidence.desktop?.passed === true) runtimeDesktopPassed += 1;
+      if (evidence.mobile?.passed === true) runtimeMobilePassed += 1;
+    }
+  }
 
   let portIndex = -1;
+  let portMatch = 'none';
   if (game) {
-    portIndex = game.web_ports.findIndex((port) => port.aaa_discovery_id === spec.id);
+    const discoveryPorts = game.web_ports
+      .map((port, index) => ({ port, index }))
+      .filter(({ port }) => port && (port.aaa_discovery_id === spec.id || port.name === `AAA discovery: ${spec.project}`));
+    const candidates = discoveryPorts.length > 0 ? discoveryPorts : game.web_ports.map((port, index) => ({ port, index }));
+    if (evidence) {
+      const evidenceMatch = candidates.find(({ port }) => portMatchesEvidence(port, evidence, runtimeSpec));
+      if (evidenceMatch) {
+        portIndex = evidenceMatch.index;
+        portMatch = 'evidence_url';
+      }
+    }
+    if (portIndex < 0) {
+      portIndex = game.web_ports.findIndex((port) => port.aaa_discovery_id === spec.id);
+      if (portIndex >= 0) portMatch = 'aaa_discovery_id';
+    }
     if (portIndex < 0) {
       portIndex = game.web_ports.findIndex((port) => port.name === `AAA discovery: ${spec.project}`);
+      if (portIndex >= 0) portMatch = 'discovery_project_name';
     }
     const port = portIndex >= 0 ? game.web_ports[portIndex] : null;
     game.aaa_effective_status = effectiveStatus;
@@ -163,9 +230,11 @@ for (const spec of manifest.games || []) {
       port.last_verified = date;
       port.test_report = testReportRel;
       port.known_issues = (port.known_issues || []).filter(
-        (issue) => !issue.startsWith('AAA discovery merge:') && !issue.startsWith('AAA Playwright verification failed on ')
+        (issue) => !issue.startsWith('AAA discovery merge:') && !issue.startsWith('AAA Playwright verification failed on ') && !issue.startsWith('AAA real-playability Playwright verification failed on ')
       );
-      const passNote = `AAA Playwright verification passed on ${date}: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see ${evidenceRel}.`;
+      const passNote = runtimeSpec
+        ? `AAA real-playability Playwright verification passed on ${date}: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see ${evidenceRel}.`
+        : `AAA Playwright verification passed on ${date}: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see ${evidenceRel}.`;
       if (!port.known_issues.includes(passNote)) port.known_issues.push(passNote);
       port.aaa_gameplay_tested = true;
       port.aaa_verified_at = date;
@@ -176,9 +245,11 @@ for (const spec of manifest.games || []) {
       port.last_verified = date;
       port.test_report = testReportRel;
       port.known_issues = (port.known_issues || []).filter(
-        (issue) => !issue.startsWith('AAA discovery merge:') && !issue.startsWith('AAA Playwright verification failed on ')
+        (issue) => !issue.startsWith('AAA discovery merge:') && !issue.startsWith('AAA Playwright verification failed on ') && !issue.startsWith('AAA real-playability Playwright verification failed on ')
       );
-      const failureNote = `AAA Playwright verification failed on ${date}: ${String(evidence.failure_reason || 'test did not pass').slice(0, 400)}`;
+      const failureNote = runtimeSpec
+        ? `AAA real-playability Playwright verification failed on ${date}: ${String(evidence.failure_reason || 'test did not pass').slice(0, 400)}`
+        : `AAA Playwright verification failed on ${date}: ${String(evidence.failure_reason || 'test did not pass').slice(0, 400)}`;
       port.known_issues.push(failureNote);
       port.aaa_gameplay_tested = false;
       port.aaa_verified_at = null;
@@ -205,11 +276,23 @@ for (const spec of manifest.games || []) {
     verified_at: tested ? date : null,
     test_report: tested ? testReportRel : null,
     catalog_web_port_index: game && portIndex >= 0 ? portIndex : null,
+    web_port_match: portMatch,
     failure_reason: evidence && passed === false ? (evidence.failure_reason || 'evidence did not meet the pass criteria') : null,
-    verify_defined: Boolean(spec.verify),
+    verify_defined: Boolean(spec.verify || runtimeSpec),
+    runtime_defined: Boolean(runtimeSpec),
+    runtime_kind: runtimeSpec?.runtime_kind ?? null,
+    runtime_url: runtimeSpec?.runtime_url ?? null,
+    devices_passed: evidence
+      ? { desktop: evidence.desktop?.passed === true, mobile: evidence.mobile?.passed === true }
+      : null,
+    fps: evidence ? evidence.fps || null : null,
     notes: passed
-      ? ['Real Playwright evidence passed the canvas, input, change and fatal-error checks.']
-      : spec.verify
+      ? [
+          runtimeSpec
+            ? 'Real Playwright runtime evidence passed the runtime shell launch, canvas, real desktop/mobile input, visible change and fatal-error checks.'
+            : 'Real Playwright evidence passed the canvas, input, change and fatal-error checks.'
+        ]
+      : spec.verify || runtimeSpec
         ? ['No passing AAA Playwright evidence was recorded; the declared status remains effective.']
         : ['This entry has no Playwright verification target yet; the declared status remains effective.']
   });
@@ -227,6 +310,11 @@ const report = {
   totals: {
     manifest_entries: results.length,
     verify_entries: results.filter((entry) => entry.verify_defined).length,
+    runtime_entries: results.filter((entry) => entry.runtime_defined).length,
+    runtime_evidence_found: runtimeEvidenceFound,
+    runtime_evidence_passed: runtimeEvidencePassed,
+    runtime_desktop_passed: runtimeDesktopPassed,
+    runtime_mobile_passed: runtimeMobilePassed,
     evidence_found: evidenceFound,
     evidence_passed: evidencePassed,
     evidence_failed: evidenceFailed,
@@ -241,6 +329,8 @@ const report = {
   results,
   notes: [
     'A manifest entry becomes PLAYABLE_VERIFIED only when validation/reports/aaa-evidence/<id>.json passes: the evidence has passed=true, canvas_visible=true, non_blank=true, screenshot_changed=true, input_performed=true and no page_errors.',
+    'Real-playability runtime entries use catalog/aaa-runtime.json and tests/aaa-real-playability.spec.mjs: the runtime shell must open the game in a top-level tab and both the desktop and mobile device runs must pass before the evidence passes.',
+    'The matching catalog web port is selected by the evidence URL first (port launch/source URL matching the evidence runtime/final URL), then by aaa_discovery_id, then by the discovery project name.',
     'Legacy web port verification_status is updated only from the real AAA Playwright test result; failed evidence marks the catalog port BROKEN in this workspace, while the discovery manifest keeps its declared status.',
     'The discovery manifest is the declared research status; catalog/games.json and this verification overlay record the effective evidence-based status.',
     'Cloud-only, BYOG-required, engine-available and research entries without a real Playwright run stay at their declared effective status.'
@@ -253,6 +343,11 @@ await writeJson('validation/aaa-verification.json', report);
 console.log(JSON.stringify({
   manifest_entries: results.length,
   verify_entries: report.totals.verify_entries,
+  runtime_entries: report.totals.runtime_entries,
+  runtime_evidence_found: runtimeEvidenceFound,
+  runtime_evidence_passed: runtimeEvidencePassed,
+  runtime_desktop_passed: runtimeDesktopPassed,
+  runtime_mobile_passed: runtimeMobilePassed,
   evidence_found: evidenceFound,
   evidence_passed: evidencePassed,
   evidence_failed: evidenceFailed,
