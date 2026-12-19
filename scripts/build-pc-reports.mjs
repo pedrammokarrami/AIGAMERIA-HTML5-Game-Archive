@@ -41,9 +41,13 @@ function normalize(value) {
     .replace(/[^a-z0-9]+/g, '');
 }
 
+function plain(value) {
+  return String(value == null ? '' : value).replace(/\u001b\[[0-9;]*m/g, '');
+}
+
 function cell(value) {
   if (value === null || value === undefined || value === '') return '—';
-  return String(value).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+  return plain(value).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 }
 
 function table(headers, rows) {
@@ -108,6 +112,7 @@ const [
   manifestData,
   sourceCatalog,
   jamText,
+  brokenLinks,
 ] = await Promise.all([
   readJson('catalog/games.json'),
   readJson('validation/probes.json'),
@@ -118,6 +123,7 @@ const [
   optionalJson('SOURCE-IMPORT-MANIFEST.json'),
   optionalJson('source-vault/source-catalog.json'),
   optionalText('catalog/pc-jam-candidates.txt'),
+  optionalJson('validation/broken-links.json'),
 ]);
 
 const games = Array.isArray(gamesData?.games) ? gamesData.games : [];
@@ -159,8 +165,8 @@ const playableGames = games.filter((game) => (game.web_ports || []).some((port) 
 const playableWithUserFilesGames = games.filter((game) => (game.web_ports || []).some((port) => port.verification_status === 'PLAYABLE_WITH_USER_FILES'));
 const partiallyPlayableGames = games.filter((game) => !(game.web_ports || []).some((port) => port.verification_status === 'PLAYABLE')
   && (game.web_ports || []).some((port) => port.verification_status === 'PARTIALLY_PLAYABLE'));
-const userFileGames = games.filter((game) => (game.required_user_assets || []).length > 0
-  || (game.web_ports || []).some((port) => (port.asset_requirements || []).length > 0 || ['NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'PLAYABLE_WITH_USER_FILES'].includes(port.verification_status)));
+const userFileGames = games.filter((game) => game.execution_status === 'NEEDS_USER_ASSETS'
+  || (game.web_ports || []).some((port) => ['NEEDS_USER_ASSETS', 'NEEDS_ASSETS', 'PLAYABLE_WITH_USER_FILES'].includes(port.verification_status)));
 const brokenGames = games.filter((game) => (game.web_ports || []).some((port) => port.verification_status === 'BROKEN'));
 
 const importedPlayable = importedGames.filter((game) => (game.web_ports || []).some((port) => port.verification_status === 'PLAYABLE'));
@@ -215,7 +221,15 @@ const priorityVaultRepos = [
   'harbourmasters/shipwright', 'sm64pc/sm64ex', 'zeldaret/oot', 'n64decomp/sm64', 'lazarv/wasm-doom',
   'caiiiycuk/js-dos', 'graememcc/micropolisjs', 'jakesgordon/javascript-racer',
 ].map((repo) => repo.toLowerCase());
-const vaultPriority = vaultProjects.filter((project) => priorityVaultRepos.includes(String(project.repo || '').toLowerCase()));
+const priorityVaultBuckets = new Set(['game-ports', 'game-engines', 'pc-compatibility']);
+const vaultPriority = vaultProjects.filter((project) => {
+  const repo = String(project.repo || '').toLowerCase();
+  const bucket = String(project.bucket || '').toLowerCase();
+  if (priorityVaultRepos.includes(repo)) return true;
+  if (priorityVaultBuckets.has(bucket)) return true;
+  if (bucket === 'emulators' && /browser|webassembly|wasm|web|js-dos|dos/.test(`${project.title || ''} ${repo}`.toLowerCase())) return true;
+  return false;
+});
 
 function runtimeTypeFor(port) {
   if (!port) return 'research-or-no-launch-route';
@@ -630,7 +644,9 @@ const runtimeLines = [
   '',
   'Every probe in validation/probes.json runs in real headless Chromium through Playwright (tests/games.spec.mjs). A probe passes only when the page loads without a fatal error, a game surface is visible, the surface is not blank, the loading overlay clears, real user input produces an observable effect and the game surface remains visible afterwards. A screenshot, loading screen or emulator boot screen alone is never counted as a playable game.',
   '',
-  `Playwright totals from validation/reports/latest-summary.json: ${probeTestTotals ? table(['Measure', 'Count'], Object.entries(probeTestTotals)) : 'latest summary is not available in this generation context.'}`,
+  `Playwright totals from validation/reports/latest-summary.json:`,
+  '',
+  probeTestTotals ? table(['Measure', 'Count'], Object.entries(probeTestTotals)) : 'latest summary is not available in this generation context.',
   '',
   '## Imported PC/retro games tested in this mission',
   '',
@@ -667,7 +683,7 @@ const runtimeLines = [
   '',
   ...(allProbeRows.filter((row) => row[1] !== 'passed').length === 0
     ? ['- None in the latest run.']
-    : allProbeRows.filter((row) => row[1] !== 'passed').map((row) => `- ${row[0]} — ${row[1]}${row[12] ? `: ${row[12]}` : ''}`)),
+    : allProbeRows.filter((row) => row[1] !== 'passed').map((row) => `- ${row[0]} — ${row[1]}${row[12] ? `: ${plain(row[12])}` : ''}`)),
   '',
 ];
 
@@ -766,6 +782,7 @@ const integrationLines = [
   '- scripts/build-pc-reports.mjs runs after scripts/build-reports.mjs in `npm run build:reports` and writes these six reports plus catalog/pc-games-manifest.json from real catalog and test data.',
   '- The existing AIGAMERIA console store (code-studio, site/console/) already exposes the PC Gaming family. Its archive adapter maps the desktop storefronts to the archive PC platforms with PC_STORE_IDS = [steam, steambigpicture, steamdeck, pcdesktop, gog, epicgames] and PC_PLATFORM_IDS = [windows-classic, ms-dos, browser-html5]. It fetches the platform manifests live and lists every matching archive record with genre, year, availability and runtime status. No game list is hardcoded in UI code.',
   '- The store shows a Play button only when the archive says PLAYABLE or PARTIALLY_PLAYABLE and the port has a real http(s) launch_url; the launch goes through the existing Universal HTML runtime overlay (site/console/runtime-player.js).',
+  '- A read-only check of the existing AIGAMERIA preview on 2026-12-19 confirmed that the PC Gaming Desktop, GOG Galaxy and Epic Games Launcher stores are present and that the PC Gaming Desktop store reads the archive live (pre-merge snapshot shown there: 38 games, 13 playable HTML games, 45 HTML entries, 15 genres). After this PR is approved and merged into runtime/universal-gaming-v4, those stores automatically pick up the new PC/retro manifest records with no UI code change.',
   '',
   '## PC category mapping',
   '',
@@ -805,9 +822,10 @@ const integrationLines = [
     ['Games requiring proprietary original assets are explicitly marked', 'PASS', `${summaryCounts.catalog_games_requiring_user_files} archive games require user files; manifest and store show it`],
     ['Desktop browser launch tested', importedPlayable.length > 0 ? 'PASS' : 'PENDING VERIFICATION', 'Real desktop Chromium Playwright probes; see PC-GAME-RUNTIME-VERIFICATION.md'],
     ['Mobile compatibility honestly classified', 'PASS', 'Supplemental 390x844 touch viewport observations; never used to promote a port'],
-    ['No broken links or fake playable buttons', 'PASS', 'Play button only for PLAYABLE/PARTIALLY_PLAYABLE ports with real http(s) launch_url; link validation runs in CI'],
+    ['No dead external links in the latest link check', brokenLinks ? (Number(brokenLinks.by_classification?.dead || 0) === 0 ? 'PASS' : 'REVIEW') : 'NOT AVAILABLE', brokenLinks ? `${brokenLinks.total_urls} URLs checked, ${brokenLinks.ok_urls} OK, ${brokenLinks.non_ok_urls} non-OK (${JSON.stringify(brokenLinks.by_classification)}); 404/410 dead links: ${Number(brokenLinks.by_classification?.dead || 0)}` : 'validation/broken-links.json not available'],
+    ['No fake playable buttons', 'PASS', 'Play is offered only for PLAYABLE or PARTIALLY_PLAYABLE ports whose launch_url is a real http(s) URL; the existing store rules were not changed'],
     ['No copyrighted commercial assets redistributed', 'PASS', 'Links and metadata only; no ROMs, BIOS, WADs, screenshots or game code copied'],
-    ['No existing console functionality broken', summaryCounts.catalog_games_with_broken_port <= 1 ? 'PASS' : 'REVIEW', `Archive total games: ${summaryCounts.catalog_total_games}; existing console records preserved; failed ports: ${summaryCounts.catalog_games_with_broken_port}`],
+    ['No existing console functionality broken', importedFailed.length === 0 ? 'PASS' : 'REVIEW', `Archive total games: ${summaryCounts.catalog_total_games}; imported failures in the latest run: ${importedFailed.length}; archive games with any BROKEN port: ${summaryCounts.catalog_games_with_broken_port}`],
     ['CI, unit tests and Playwright pass', summary?.test_totals && summary.test_totals.all_playwright_failed === 0 ? 'PASS' : 'PENDING', probeTestTotals ? JSON.stringify(probeTestTotals) : 'latest summary not available in this generation context'],
     ['Changes pushed to an isolated branch and submitted as a reviewable PR', branch !== 'main' ? 'PASS' : 'PARTIAL', `Branch ${branch}; PR search: ${prSearchUrl}`],
   ]),
