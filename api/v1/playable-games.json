@@ -61,7 +61,7 @@
           "legal_status": "OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": 2013,
@@ -124,7 +124,7 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": 2014,
@@ -189,7 +189,7 @@
           "legal_status": "OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": 2012,
@@ -255,7 +255,7 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -328,58 +328,11 @@
           ]
         },
         {
-          "name": "AAA discovery: js-dos / DOSBox-WASM",
-          "source_url": "https://github.com/js-dos/js-dos",
-          "source_repository": "https://github.com/js-dos/js-dos",
-          "technology": [
-            "WebAssembly",
-            "DOSBox",
-            "HTML5"
-          ],
-          "engine": "DOSBox-WASM in browser",
-          "launch_url": null,
-          "launch_method": "external",
-          "iframe_supported": null,
-          "controller_support": [
-            "keyboard",
-            "mouse"
-          ],
-          "keyboard_support": true,
-          "gamepad_support": null,
-          "touch_support": null,
-          "fullscreen_supported": null,
-          "mobile_support": null,
-          "desktop_support": true,
-          "requires_internet": true,
-          "license": "js-dos GPL-2.0 (verify); game data proprietary",
-          "legal_status": "PARTIAL_OPEN_LICENSE",
-          "asset_requirements": [
-            "Own Prince of Persia DOS game files",
-            "js-dos/DOSBox-WASM browser runtime"
-          ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
-          "known_issues": [
-            "AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.",
-            "Needs user DOS files; not verified here."
-          ],
-          "test_report": null,
-          "web_port_release_year": null,
-          "notes": [
-            "AAA discovery manifest status: BYOG_REQUIRED.",
-            "Project: js-dos / DOSBox-WASM.",
-            "Source: https://github.com/js-dos/js-dos"
-          ],
-          "aaa_discovery_id": "prince-of-persia",
-          "aaa_discovery_source": "catalog/aaa-discovery.json"
-        },
-        {
           "name": "AAA discovery: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)",
           "source_url": "https://github.com/oklemenz/PrinceJS",
           "source_repository": "https://github.com/oklemenz/PrinceJS",
           "technology": [
-            "WebAssembly",
-            "WebGPU",
+            "Phaser",
             "HTML5"
           ],
           "engine": "PrinceJS, HTML5/JavaScript reimplementation using Phaser 3",
@@ -403,10 +356,11 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Fan reimplementation, not the original 1989 game code and not an official port; original game assets/trademarks remain with their rights holders; saves are URL parameters only (level, health, time, strength, width) with no verified in-level persistent save; mobile is designed for a single tab in landscape.",
-            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/prince-of-persia.json."
+            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/prince-of-persia.json.",
+            "AAA real-playability Playwright verification passed on 2026-12-20: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/prince-of-persia.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -418,7 +372,7 @@
           "aaa_discovery_id": "prince-of-persia",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -467,7 +421,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Open-source reimplementation (repository pushed 2024; site active)",
       "aaa_last_activity": "2026-12-19 research and Playwright verification",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/prince-of-persia.json"
     },
     {
@@ -564,10 +518,11 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Shareware Episode 1 is the verified demo target; full game needs user PAK1.PAK; shareware license terms apply.",
-            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json."
+            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json.",
+            "AAA Playwright verification passed on 2026-12-20: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -579,7 +534,7 @@
           "aaa_discovery_id": "quake",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -625,7 +580,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active browser port (2026)",
       "aaa_last_activity": "2026-12-19 research",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/quake.json"
     },
     {
@@ -713,10 +668,11 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Demo first three levels are the verified target; full game needs user PAK files.",
-            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake-ii.json."
+            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake-ii.json.",
+            "AAA Playwright verification passed on 2026-12-20: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake-ii.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -728,7 +684,7 @@
           "aaa_discovery_id": "quake-ii",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -774,7 +730,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active browser port (2026)",
       "aaa_last_activity": "2026-12-19 research",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/quake-ii.json"
     },
     {
@@ -827,7 +783,7 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Repository description calls it a reverse-engineered browser reimplementation; no repository license was detected."
           ],
@@ -890,7 +846,7 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Repository has no detected license; the port is linked, not copied."
           ],
@@ -941,50 +897,53 @@
       ],
       "web_ports": [
         {
-          "name": "AAA discovery: Max Payne browser recompilation (maxpayne.cc)",
-          "source_url": "https://maxpayne.cc/",
-          "source_repository": null,
+          "name": "AAA discovery: MaxPayne.cc (Max Payne static recompilation)",
+          "source_url": "https://github.com/Caliko06/maxpayne-re",
+          "source_repository": "https://github.com/Caliko06/maxpayne-re",
           "technology": [
             "WebAssembly",
-            "WebGL",
+            "WebGPU",
+            "WebGL2",
             "HTML5"
           ],
-          "engine": "x86 -> WebAssembly static recompilation; WebGL",
+          "engine": "x86 -> WebAssembly static recompilation; browser shim for Windows, Direct3D 8, DirectInput and DirectSound",
           "launch_url": "https://maxpayne.cc/",
           "launch_method": "external",
           "iframe_supported": null,
           "controller_support": [
             "keyboard",
             "mouse",
+            "gamepad",
             "touch"
           ],
           "keyboard_support": true,
-          "gamepad_support": null,
+          "gamepad_support": true,
           "touch_support": true,
           "fullscreen_supported": null,
           "mobile_support": true,
           "desktop_support": true,
           "requires_internet": true,
-          "license": "Fan project; original game data proprietary",
-          "legal_status": "UNVERIFIED",
+          "license": "MIT (recompilation source code); original retail game data proprietary and served from maxpayne.cc",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
-            "Fan static recompilation; not Playwright-verified here; legal status UNVERIFIED.",
-            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/max-payne.json."
+            "Fan static recompilation, not affiliated with Remedy Entertainment, Rockstar Games or Take-Two Interactive; retail game data is served from maxpayne.cc and the licence covers the port source, not the game data; saves stay in browser storage; phones use the lighter 30 fps textures in landscape; the game runs only in its own top-level tab.",
+            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/max-payne.json.",
+            "AAA real-playability Playwright verification passed on 2026-12-20: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/max-payne.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "AAA discovery manifest status: BROWSER_PORT.",
-            "Project: Max Payne browser recompilation (maxpayne.cc).",
-            "Source: https://maxpayne.cc/"
+            "Project: MaxPayne.cc (Max Payne static recompilation).",
+            "Source: https://github.com/Caliko06/maxpayne-re"
           ],
           "aaa_discovery_id": "max-payne",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -1036,7 +995,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active browser port (2026 reports)",
       "aaa_last_activity": "2026-12-19 research and Playwright verification",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/max-payne.json"
     },
     {
@@ -1075,7 +1034,7 @@
       ],
       "web_ports": [
         {
-          "name": "AAA discovery: Max Payne 2 browser (maxpayne2.cc)",
+          "name": "AAA discovery: MaxPayne2.cc (Max Payne 2 browser port)",
           "source_url": "https://github.com/Caliko06/max-payne-2-browser",
           "source_repository": "https://github.com/Caliko06/max-payne-2-browser",
           "technology": [
@@ -1084,42 +1043,44 @@
             "WebGL2",
             "HTML5"
           ],
-          "engine": "x86 -> WebAssembly static recompilation; WebGL 2 / WebGPU",
+          "engine": "Max Payne 2 PC v1.01 x86 -> WebAssembly static recompilation; browser layer for Windows and DirectX 8",
           "launch_url": "https://maxpayne2.cc/",
           "launch_method": "external",
           "iframe_supported": null,
           "controller_support": [
             "keyboard",
             "mouse",
-            "gamepad"
+            "gamepad",
+            "touch"
           ],
           "keyboard_support": true,
           "gamepad_support": true,
-          "touch_support": null,
+          "touch_support": true,
           "fullscreen_supported": null,
-          "mobile_support": null,
+          "mobile_support": true,
           "desktop_support": true,
           "requires_internet": true,
-          "license": "Fan project; original game data proprietary",
-          "legal_status": "UNVERIFIED",
+          "license": "MIT (browser port source code); original game data proprietary and streamed from maxpayne2.cc",
+          "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
-            "Firefox not supported; fan project; not Playwright-verified here; legal status UNVERIFIED.",
-            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/max-payne-2.json."
+            "Fan project, not affiliated with Remedy Entertainment or Rockstar Games; original game data is served from maxpayne2.cc and the MIT licence covers the port source; saves stay in this browser (the project notes report the Load menu item does not restore saves yet); the phone/tablet build is the compact 30 fps mode; the game needs its own top-level tab.",
+            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/max-payne-2.json.",
+            "AAA real-playability Playwright verification passed on 2026-12-20: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/max-payne-2.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "AAA discovery manifest status: BROWSER_PORT.",
-            "Project: Max Payne 2 browser (maxpayne2.cc).",
+            "Project: MaxPayne2.cc (Max Payne 2 browser port).",
             "Source: https://github.com/Caliko06/max-payne-2-browser"
           ],
           "aaa_discovery_id": "max-payne-2",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -1170,7 +1131,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active browser port (2026 reports)",
       "aaa_last_activity": "2026-12-19 research and Playwright verification",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/max-payne-2.json"
     },
     {
@@ -1194,52 +1155,6 @@
         }
       ],
       "web_ports": [
-        {
-          "name": "AAA discovery: Unreal Engine Web Ports",
-          "source_url": "https://unrealcollection.games/",
-          "source_repository": null,
-          "technology": [
-            "WebAssembly",
-            "WebGL",
-            "HTML5"
-          ],
-          "engine": "Unreal Engine compiled to WebAssembly",
-          "launch_url": null,
-          "launch_method": "external",
-          "iframe_supported": null,
-          "controller_support": [
-            "keyboard",
-            "mouse"
-          ],
-          "keyboard_support": true,
-          "gamepad_support": null,
-          "touch_support": null,
-          "fullscreen_supported": null,
-          "mobile_support": null,
-          "desktop_support": true,
-          "requires_internet": true,
-          "license": "Fan project; game data proprietary",
-          "legal_status": "UNVERIFIED",
-          "asset_requirements": [
-            "Desktop browser with WebAssembly and WebGL",
-            "User-supplied Unreal/UT game data where the build does not include it"
-          ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
-          "known_issues": [
-            "AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.",
-            "Fan WebAssembly engine builds; data inclusion varies by build; legal status UNVERIFIED; not Playwright-verified here."
-          ],
-          "test_report": null,
-          "web_port_release_year": null,
-          "notes": [
-            "AAA discovery manifest status: BYOG_REQUIRED.",
-            "Project: Unreal Engine Web Ports.",
-            "Source: https://unrealcollection.games/"
-          ],
-          "aaa_discovery_id": "unreal-tournament",
-          "aaa_discovery_source": "catalog/aaa-discovery.json"
-        },
         {
           "name": "AAA discovery: Unreal Engine Web Ports — Unreal Tournament v436",
           "source_url": "https://unrealcollection.games/ut99-436/",
@@ -1271,10 +1186,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Non-commercial fan project, not affiliated with Epic Games or OldUnreal; Unreal Engine and the game maps/mods remain property of Epic Games and their respective authors; game data is downloaded into this browser's storage; Pointer Lock is missing on some browsers (including headless Chromium and iPhone), so mouse look may not work while touch and keyboard still do; the launcher opens a real DM map from the Start to custom map selector.",
-            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/unreal-tournament.json."
+            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/unreal-tournament.json.",
+            "AAA real-playability Playwright verification passed on 2026-12-20: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/unreal-tournament.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -1286,7 +1202,7 @@
           "aaa_discovery_id": "unreal-tournament",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -1337,7 +1253,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active fan project (2026 reports)",
       "aaa_last_activity": "2026-12-19 research and Playwright verification",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/unreal-tournament.json"
     },
     {
@@ -1361,54 +1277,6 @@
         }
       ],
       "web_ports": [
-        {
-          "name": "AAA discovery: UT2004-WASM (rgnv)",
-          "source_url": "https://github.com/rgnv/ut2004-wasm",
-          "source_repository": "https://github.com/rgnv/ut2004-wasm",
-          "technology": [
-            "WebAssembly",
-            "WebGL",
-            "WebSockets",
-            "Emscripten",
-            "HTML5"
-          ],
-          "engine": "Emscripten/WebAssembly engine port; WebSocket multiplayer",
-          "launch_url": null,
-          "launch_method": "external",
-          "iframe_supported": null,
-          "controller_support": [
-            "keyboard",
-            "mouse"
-          ],
-          "keyboard_support": true,
-          "gamepad_support": null,
-          "touch_support": null,
-          "fullscreen_supported": null,
-          "mobile_support": null,
-          "desktop_support": true,
-          "requires_internet": true,
-          "license": "Fan project; game data proprietary",
-          "legal_status": "UNVERIFIED",
-          "asset_requirements": [
-            "Own Unreal Tournament 2004 game data (about 2 GB)",
-            "Desktop browser with WebAssembly and WebGL"
-          ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
-          "known_issues": [
-            "AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.",
-            "No game assets included; 2 GB download; experimental; not Playwright-verified here."
-          ],
-          "test_report": null,
-          "web_port_release_year": null,
-          "notes": [
-            "AAA discovery manifest status: BYOG_REQUIRED.",
-            "Project: UT2004-WASM (rgnv).",
-            "Source: https://github.com/rgnv/ut2004-wasm"
-          ],
-          "aaa_discovery_id": "unreal-tournament-2004",
-          "aaa_discovery_source": "catalog/aaa-discovery.json"
-        },
         {
           "name": "AAA discovery: Unreal Engine Web Ports — Unreal Tournament 2004 v3369",
           "source_url": "https://unrealcollection.games/ut2004/",
@@ -1440,10 +1308,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Non-commercial fan project, not affiliated with Epic Games or Atari; Unreal Engine and the game maps/mods remain property of Epic Games and their respective authors; the first launch downloads game data into browser storage (about 1 GB in the observed Playwright run; more for extra maps and mods); Pointer Lock is missing on some browsers (including headless Chromium and iPhone), so mouse look may not work while touch and keyboard still do; the launcher opens a real DM map from the Start to custom map selector.",
-            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/unreal-tournament-2004.json."
+            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/unreal-tournament-2004.json.",
+            "AAA real-playability Playwright verification passed on 2026-12-20: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/unreal-tournament-2004.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -1455,7 +1324,7 @@
           "aaa_discovery_id": "unreal-tournament-2004",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -1506,7 +1375,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active fan project (2026 reports)",
       "aaa_last_activity": "2026-12-19 research and Playwright verification",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/unreal-tournament-2004.json"
     }
   ]

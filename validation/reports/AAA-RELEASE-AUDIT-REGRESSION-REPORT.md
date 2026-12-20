@@ -1,12 +1,12 @@
 # AAA Release Audit & Regression Report — PR #11
 
-- Generated at: 2026-12-19 (2026-12-19T23:46:05.325Z)
+- Generated at: 2026-12-20 (2026-12-20T00:15:10.193Z)
 - Repository: `pedrammokarrami/AIGAMERIA-HTML5-Game-Archive`
 - PR: #11 (`mission/aaa-real-playability-2026-12-19` → `mission/aaa-graphics-discovery-2026-12-19`), head commit branch `mission/aaa-real-playability-2026-12-19`
-- Tested code commit SHA (run): `e2939af09bb7d8e906844400bf2703a960e1f850`
-- HEAD commit at report generation: `e2939af09bb7d8e906844400bf2703a960e1f850`
+- Tested code commit SHA (run): `98067f1e90fd6dc07b04df9c0e62cda8ab92f336`
+- HEAD commit at report generation: `98067f1e90fd6dc07b04df9c0e62cda8ab92f336`
 - Base reference used for scope diff: `origin/mission/aaa-graphics-discovery-2026-12-19` at `7ce39762a90cba486b694e93ff82ea1144220412`; merge base: `7ce39762a90cba486b694e93ff82ea1144220412`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50553636326
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50556328571
 - Runtime API: `api/v1/aaa-runtime.json`
 - Machine-readable runtime catalogue: `catalog/aaa-runtime.json`
 - Playwright results: `validation/reports/playwright-results.json`
@@ -27,7 +27,7 @@ This audit does not merge, deploy, modify `main` or close PR #10. Merge remains 
 - Committed files changed vs the base merge base: 63
 - Scope by prefix: .github/workflows (1), README.md (1), api/v1 (12), catalog/aaa-discovery.json (1), catalog/aaa-runtime.json (1), catalog/games.json (1), docs/AAA-GRAPHICS-DISCOVERY.md (1), docs/AAA-REAL-PLAYABILITY.md (1), package.json (1), runtime/catalog.js (1), runtime/index.html (1), runtime/index.js (1), runtime/player.css (1), runtime/player.html (1), runtime/player.js (1), runtime/shell.js (1), scripts/aaa-apply-verification.mjs (1), scripts/apply-aaa-discovery.mjs (1), scripts/build-aaa-report.mjs (1), scripts/build-aaa-runtime.mjs (1), scripts/build-catalog.mjs (1), tests/aaa-real-playability.spec.mjs (1), tests/games.spec.mjs (1), validation/aaa-discovery.json (1), validation/aaa-verification.json (1), validation/broken-links.json (1), validation/catalog-validation.json (1), validation/duplicate-report.json (1), validation/probes.json (1), validation/reports (23)
 - Unexpected files outside the audit scope: none
-- Accidental scope expansion — `validation/probes.json` (and the matching generic retry support in `tests/games.spec.mjs`): changed (the existing Astray WebGL probe now sets longer SwiftShader waits — `post_click_wait_ms`, `post_input_wait_ms`, `retry_wait_ms` — and `attempts: 5`; this is kept and documented as a deliberate, unrelated test-stability change to stop the SwiftShader flake, not a game feature change).
+- Accidental scope expansion — `validation/probes.json` (and the matching generic retry support in `tests/games.spec.mjs`): changed (the existing Astray WebGL probe now holds each arrow key for 1500 ms (`key_hold_ms`), waits 5000 ms after click and input (`post_click_wait_ms`, `post_input_wait_ms`), and retries up to 3 times (`attempts`, `retry_wait_ms`) with the matching generic support in the probe runner; this is kept and documented as a deliberate, unrelated test-stability change so a slow SwiftShader frame still sees held-key movement, not a game feature change).
 - `validation/reports/aaa-evidence/quake*.json` changes are regenerated evidence/timestamps from rerunning the existing Quake/Quake II tests, not source changes to those games.
 - The existing Astray WebGL probe under SwiftShader was stabilized by longer post-click/post-input waits, retry attempts and the generic `attempts`/`retry_wait_ms` support in `tests/games.spec.mjs`; the real Max Payne input check also retries up to 3 attempts with longer waits under CI load. Neither change invents an effect: the probe still requires a real visible change.
 - Existing PR #10 (`mission/aaa-graphics-discovery-2026-12-19`) and `main` are not modified by this audit branch.
@@ -36,7 +36,7 @@ This audit does not merge, deploy, modify `main` or close PR #10. Merge remains 
 
 - Catalog games: 152
 - Catalog web ports: 166
-- Web ports by verification status: NEEDS_ASSETS 68, EXTERNAL_ONLY 45, UNVERIFIED 36, PLAYABLE 12, BROKEN 4, UNAVAILABLE 1
+- Web ports by verification status: NEEDS_ASSETS 68, EXTERNAL_ONLY 45, UNVERIFIED 36, PLAYABLE 13, BROKEN 3, UNAVAILABLE 1
 - AAA discovery-managed web ports: 114
 - Duplicate AAA discovery ports: none. Every `aaa_discovery_id` appears at most once inside its game.
 - Discovery merge totals recorded by `validation/aaa-discovery.json`: matched existing games 123, new web ports added 0, updated existing web ports 114, stale web ports removed 3, stale web ports replaced 0.
@@ -76,9 +76,9 @@ The mobile QA and mobile performance diagnostics are separate Playwright tests (
 
 ## Exact commit and run references
 
-- Tested code commit SHA: `e2939af09bb7d8e906844400bf2703a960e1f850`
-- HEAD commit at report generation: `e2939af09bb7d8e906844400bf2703a960e1f850`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50553636326
+- Tested code commit SHA: `98067f1e90fd6dc07b04df9c0e62cda8ab92f336`
+- HEAD commit at report generation: `98067f1e90fd6dc07b04df9c0e62cda8ab92f336`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50556328571
 - PR: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/pull/11
 
 ## Deliverables

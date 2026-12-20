@@ -20,7 +20,7 @@
       "release_year": 1981,
       "browser_track": "browser_candidate",
       "game_count": 12,
-      "web_port_count": 17,
+      "web_port_count": 16,
       "browser_playable_games": 2,
       "browser_playable_web_ports": 2,
       "browser_partial_games": 0,
@@ -639,58 +639,11 @@
           ]
         },
         {
-          "name": "AAA discovery: js-dos / DOSBox-WASM",
-          "source_url": "https://github.com/js-dos/js-dos",
-          "source_repository": "https://github.com/js-dos/js-dos",
-          "technology": [
-            "WebAssembly",
-            "DOSBox",
-            "HTML5"
-          ],
-          "engine": "DOSBox-WASM in browser",
-          "launch_url": null,
-          "launch_method": "external",
-          "iframe_supported": null,
-          "controller_support": [
-            "keyboard",
-            "mouse"
-          ],
-          "keyboard_support": true,
-          "gamepad_support": null,
-          "touch_support": null,
-          "fullscreen_supported": null,
-          "mobile_support": null,
-          "desktop_support": true,
-          "requires_internet": true,
-          "license": "js-dos GPL-2.0 (verify); game data proprietary",
-          "legal_status": "PARTIAL_OPEN_LICENSE",
-          "asset_requirements": [
-            "Own Prince of Persia DOS game files",
-            "js-dos/DOSBox-WASM browser runtime"
-          ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
-          "known_issues": [
-            "AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.",
-            "Needs user DOS files; not verified here."
-          ],
-          "test_report": null,
-          "web_port_release_year": null,
-          "notes": [
-            "AAA discovery manifest status: BYOG_REQUIRED.",
-            "Project: js-dos / DOSBox-WASM.",
-            "Source: https://github.com/js-dos/js-dos"
-          ],
-          "aaa_discovery_id": "prince-of-persia",
-          "aaa_discovery_source": "catalog/aaa-discovery.json"
-        },
-        {
           "name": "AAA discovery: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)",
           "source_url": "https://github.com/oklemenz/PrinceJS",
           "source_repository": "https://github.com/oklemenz/PrinceJS",
           "technology": [
-            "WebAssembly",
-            "WebGPU",
+            "Phaser",
             "HTML5"
           ],
           "engine": "PrinceJS, HTML5/JavaScript reimplementation using Phaser 3",
@@ -714,10 +667,11 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Fan reimplementation, not the original 1989 game code and not an official port; original game assets/trademarks remain with their rights holders; saves are URL parameters only (level, health, time, strength, width) with no verified in-level persistent save; mobile is designed for a single tab in landscape.",
-            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/prince-of-persia.json."
+            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/prince-of-persia.json.",
+            "AAA real-playability Playwright verification passed on 2026-12-20: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/prince-of-persia.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -729,7 +683,7 @@
           "aaa_discovery_id": "prince-of-persia",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -778,7 +732,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Open-source reimplementation (repository pushed 2024; site active)",
       "aaa_last_activity": "2026-12-19 research and Playwright verification",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/prince-of-persia.json"
     },
     {
@@ -875,10 +829,11 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Shareware Episode 1 is the verified demo target; full game needs user PAK1.PAK; shareware license terms apply.",
-            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json."
+            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json.",
+            "AAA Playwright verification passed on 2026-12-20: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -890,7 +845,7 @@
           "aaa_discovery_id": "quake",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -936,7 +891,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active browser port (2026)",
       "aaa_last_activity": "2026-12-19 research",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/quake.json"
     },
     {

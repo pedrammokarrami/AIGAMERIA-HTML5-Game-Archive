@@ -1,14 +1,14 @@
 # AAA & High-Graphics Gaming Discovery Report
 
-- Generated at: 2026-12-19 (2026-12-19T23:46:05.528Z)
+- Generated at: 2026-12-20 (2026-12-20T00:15:10.363Z)
 - Source manifest: `catalog/aaa-discovery.json`
 - Game catalog: `catalog/games.json`
 - Machine-readable API: `api/v1/aaa-games.json`
 - Verification overlay: `validation/aaa-verification.json`
 - Real Playwright evidence: `validation/reports/aaa-evidence/<id>.json`
 - Playwright results: `validation/reports/playwright-results.json`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50553636326
-- Commit SHA: `e2939af09bb7d8e906844400bf2703a960e1f850`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50556328571
+- Commit SHA: `98067f1e90fd6dc07b04df9c0e62cda8ab92f336`
 
 ## Summary
 
@@ -80,13 +80,13 @@ Legal statuses: `PARTIAL_OPEN_LICENSE` (70), `UNVERIFIED` (53).
 
 | Game | Declared | Verified at | Evidence | Legacy web port | Official source |
 |---|---|---|---|---|---|
-| Max Payne | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/max-payne.json` | `PLAYABLE` (AAA discovery: MaxPayne.cc (Max Payne static recompilation)) | https://github.com/Caliko06/maxpayne-re |
-| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/max-payne-2.json` | `PLAYABLE` (AAA discovery: MaxPayne2.cc (Max Payne 2 browser port)) | https://github.com/Caliko06/max-payne-2-browser |
-| Prince of Persia | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/prince-of-persia.json` | `PLAYABLE` (AAA discovery: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)) | https://github.com/oklemenz/PrinceJS |
-| Quake | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/quake.json` | `PLAYABLE` (AAA discovery: Qwasm (GMH-Code)) | https://github.com/GMH-Code/Qwasm |
-| Quake II | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/quake-ii.json` | `PLAYABLE` (AAA discovery: Qwasm2 (GMH-Code)) | https://github.com/GMH-Code/Qwasm2 |
-| Unreal Tournament | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/unreal-tournament.json` | `PLAYABLE` (AAA discovery: Unreal Engine Web Ports — Unreal Tournament v436) | https://unrealcollection.games/ut99-436/ |
-| Unreal Tournament 2004 | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/unreal-tournament-2004.json` | `PLAYABLE` (AAA discovery: Unreal Engine Web Ports — Unreal Tournament 2004 v3369) | https://unrealcollection.games/ut2004/ |
+| Max Payne | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/max-payne.json` | `PLAYABLE` (AAA discovery: MaxPayne.cc (Max Payne static recompilation)) | https://github.com/Caliko06/maxpayne-re |
+| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/max-payne-2.json` | `PLAYABLE` (AAA discovery: MaxPayne2.cc (Max Payne 2 browser port)) | https://github.com/Caliko06/max-payne-2-browser |
+| Prince of Persia | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/prince-of-persia.json` | `PLAYABLE` (AAA discovery: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)) | https://github.com/oklemenz/PrinceJS |
+| Quake | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/quake.json` | `PLAYABLE` (AAA discovery: Qwasm (GMH-Code)) | https://github.com/GMH-Code/Qwasm |
+| Quake II | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/quake-ii.json` | `PLAYABLE` (AAA discovery: Qwasm2 (GMH-Code)) | https://github.com/GMH-Code/Qwasm2 |
+| Unreal Tournament | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/unreal-tournament.json` | `PLAYABLE` (AAA discovery: Unreal Engine Web Ports — Unreal Tournament v436) | https://unrealcollection.games/ut99-436/ |
+| Unreal Tournament 2004 | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/unreal-tournament-2004.json` | `PLAYABLE` (AAA discovery: Unreal Engine Web Ports — Unreal Tournament 2004 v3369) | https://unrealcollection.games/ut2004/ |
 
 ## Real Playwright verification targets
 

@@ -1,10 +1,10 @@
 # AAA Mobile QA Report
 
-- Generated at: 2026-12-19 (2026-12-19T23:46:05.325Z)
+- Generated at: 2026-12-20 (2026-12-20T00:15:10.193Z)
 - Evidence directory: `validation/reports/aaa-mobile-qa`
 - Test suite: `tests/aaa-real-playability.spec.mjs` (`runtime-shell::mobile-qa-viewports` and `<game_id>::mobile-qa-360x800`)
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50553636326
-- Commit SHA: `e2939af09bb7d8e906844400bf2703a960e1f850`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50556328571
+- Commit SHA: `98067f1e90fd6dc07b04df9c0e62cda8ab92f336`
 
 Two real phone profiles were tested with `isMobile` and `hasTouch`: 390x844 (with the 844x390 landscape switch for landscape-only games, part of the real-playability run) and 360x800 rotated to 800x360.
 

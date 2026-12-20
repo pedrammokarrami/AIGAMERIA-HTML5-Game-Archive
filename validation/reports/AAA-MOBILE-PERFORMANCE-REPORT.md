@@ -1,10 +1,10 @@
 # AAA Mobile Performance Report
 
-- Generated at: 2026-12-19 (2026-12-19T23:46:05.325Z)
+- Generated at: 2026-12-20 (2026-12-20T00:15:10.193Z)
 - Diagnostic evidence directory: `validation/reports/aaa-mobile-performance`
 - Diagnostic test: `tests/aaa-real-playability.spec.mjs` → `max-payne::mobile-performance-diagnostics`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50553636326
-- Commit SHA: `e2939af09bb7d8e906844400bf2703a960e1f850`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50556328571
+- Commit SHA: `98067f1e90fd6dc07b04df9c0e62cda8ab92f336`
 
 This report keeps desktop playability and phone performance as separate findings. No frame rate is edited, estimated or faked: every number below comes from the measured variant in the evidence file.
 
@@ -14,7 +14,7 @@ Desktop and phone results are classified separately. A low phone frame rate in C
 
 ## Max Payne
 
-- Measured at: 2026-12-19T23:28:41.703Z (2026-12-19)
+- Measured at: 2026-12-19T23:57:35.104Z (2026-12-19)
 - Tested URL: https://maxpayne.cc/?level=part1_level1
 - Classification: `software_rendering_limited_phone_profile`
 - Hardware phone verified: no
@@ -22,23 +22,23 @@ Desktop and phone results are classified separately. A low phone frame rate in C
 
 ### Observations (measured)
 
-- Both measured contexts used the software renderer (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)); the phone baseline rAF rate was 2.5 fps and the desktop reference measured 2.9 fps in this run under concurrent CI test load. Desktop playability is verified separately by the real-playability run (60 fps recorded there in the same CI job); this phone result is a SwiftShader software-rendering measurement, not hardware-phone performance.
-- Phone baseline: rAF 2.5 fps; engine Present cadence 3.6 fps at 1264x584.
-- DPR 1 measured 5.5 fps (Present 5.5 fps at 1038x480) against the DPR 2 baseline 2.5 fps.
-- ?profile=ultralite measured 6.7 fps (Present 6.5 fps at 1038x480) against the DPR 2 baseline 2.5 fps.
-- WebGL 2 compatibility mode (mp.forceWebGL2=1) measured 2.3 fps against the DPR 2 baseline 2.5 fps.
+- Both measured contexts used the software renderer (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)); the phone baseline rAF rate was 2.1 fps and the desktop reference measured 3.8 fps in this run under concurrent CI test load. Desktop playability is verified separately by the real-playability run (60 fps recorded there in the same CI job); this phone result is a SwiftShader software-rendering measurement, not hardware-phone performance.
+- Phone baseline: rAF 2.1 fps; engine Present cadence 3.3 fps at 1264x584.
+- DPR 1 measured 2.9 fps (Present 5.3 fps at 1038x480) against the DPR 2 baseline 2.1 fps.
+- ?profile=ultralite measured 7.5 fps (Present 6.5 fps at 1038x480) against the DPR 2 baseline 2.1 fps.
+- WebGL 2 compatibility mode (mp.forceWebGL2=1) measured 3 fps against the DPR 2 baseline 2.1 fps.
 - The 390x844 portrait phone profile did not show a non-blank gameplay frame (the game switches its phone layout to landscape); portrait rAF/Present numbers are still measured from the running page, and the 844x390 landscape variant and the 390x844/844x390 real-playability mobile run carry the visible gameplay-frame evidence.
 
 ### Variants
 
 | Variant | Viewport | DPR | Canvas | Gameplay frame | rAF FPS | Engine Present cadence | Visible canvas updates | Input→visible change | Renderer |
 |---|---|---|---|---|---|---|---|---|---|
-| phone_390x844_dpr2_baseline | 390x844 | 2 | 390x844 | no | 2.5 fps (9 frames) | 3.6 fps (7 events) | 0/6 changed | no visible change within 4 s | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
-| phone_844x390_dpr2_landscape | 844x390 | 2 | 844x390 | yes | 2.1 fps (7 frames) | 2.8 fps (5 events) | 6/6 changed | 2284 ms | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
-| phone_390x844_dpr2_webgl2_compat | 390x844 | 2 | 390x844 | no | 2.3 fps (9 frames) | 4 fps (7 events) | 0/6 changed | no visible change within 4 s | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
-| phone_390x844_dpr2_ultralite_profile | 390x844 | 2 | 390x844 | no | 6.7 fps (21 frames) | 6.5 fps (8 events) | 0/6 changed | no visible change within 4 s | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
-| phone_390x844_dpr1 | 390x844 | 1 | 390x844 | no | 5.5 fps (15 frames) | 5.5 fps (7 events) | 0/6 changed | no visible change within 4 s | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
-| desktop_1280x720_dpr1_reference | 1280x720 | 1 | 1280x720 | yes | 2.9 fps (9 frames) | 2.4 fps (4 events) | 6/6 changed | 19043 ms | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
+| phone_390x844_dpr2_baseline | 390x844 | 2 | 390x844 | no | 2.1 fps (8 frames) | 3.3 fps (7 events) | 0/6 changed | no visible change within 4 s | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
+| phone_844x390_dpr2_landscape | 844x390 | 2 | 844x390 | yes | 1.9 fps (8 frames) | 2.5 fps (5 events) | 6/6 changed | 14421 ms | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
+| phone_390x844_dpr2_webgl2_compat | 390x844 | 2 | 390x844 | no | 3 fps (9 frames) | 3.7 fps (7 events) | 0/6 changed | no visible change within 4 s | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
+| phone_390x844_dpr2_ultralite_profile | 390x844 | 2 | 390x844 | no | 7.5 fps (23 frames) | 6.5 fps (8 events) | 0/6 changed | no visible change within 4 s | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
+| phone_390x844_dpr1 | 390x844 | 1 | 390x844 | no | 2.9 fps (12 frames) | 5.3 fps (7 events) | 0/6 changed | no visible change within 4 s | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
+| desktop_1280x720_dpr1_reference | 1280x720 | 1 | 1280x720 | yes | 3.8 fps (10 frames) | 3 fps (6 events) | 6/6 changed | 11275 ms | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) |
 
 ### Variant descriptions
 

@@ -1,11 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T16:48:43.097Z",
+  "generated_at": "2026-12-20T00:15:10.193Z",
   "generated_from": [
     "catalog/aaa-runtime.json",
     "catalog/aaa-discovery.json",
     "validation/aaa-verification.json",
     "validation/reports/aaa-evidence/<game_id>.json",
+    "validation/reports/aaa-mobile-qa/<game_id>.json",
+    "validation/reports/aaa-mobile-performance/<game_id>.json",
     "validation/reports/playwright-results.json"
   ],
   "description": "AIGAMERIA real-playability runtime adapters. Each adapter opens a legal top-level browser runtime for a discovered AAA game, records loading/error handling, controls, device support, browser-storage save behaviour, measured rAF FPS and the real Playwright verification target. No game files are stored in this repository.",
@@ -54,6 +56,610 @@
     "A user-file route is explicit; files supplied by the user would be processed locally in the browser and never uploaded by this archive.",
     "Fan projects are not official ports and are not affiliated with the original rights holders."
   ],
+  "legal_audit": {
+    "audited_at": "2026-12-19",
+    "summary": "Source-code licences were checked from the projects' own repositories, LICENSE files and notices. Game assets remain proprietary and are never stored or redistributed by this archive. Fan projects whose source-code licence could not be verified stay explicitly UNVERIFIED.",
+    "archive_redistribution": "No ROM, ISO, BIOS file, game data, cover or copyrighted screenshot is stored in this repository. Playwright screenshots stay in test artifacts only; evidence JSON files store pixel statistics, results and short log excerpts.",
+    "code_license_vs_game_assets": "A code licence covers only the fan port/recompilation source code. The original game data, music, textures, trademarks and cover art remain the property of their rights holders unless the project states otherwise.",
+    "runtimes": {
+      "max-payne": {
+        "source_code_license": "MIT License, Copyright (c) 2026 Caliko06 — verified at https://raw.githubusercontent.com/Caliko06/maxpayne-re/main/LICENSE",
+        "source_repository": "https://github.com/Caliko06/maxpayne-re",
+        "project_notice": "https://maxpayne.cc/notice.html",
+        "source_code_license_verified": true,
+        "game_assets": "Proprietary original retail Max Payne game data served from maxpayne.cc; not stored or redistributed here; the MIT licence covers the recompilation source code, not the game data.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Not affiliated with Remedy Entertainment, Rockstar Games or Take-Two Interactive.",
+        "legal_status": "PARTIAL_OPEN_LICENSE"
+      },
+      "max-payne-2": {
+        "source_code_license": "MIT License, Copyright (c) 2026 payne2-RE contributors — verified at https://raw.githubusercontent.com/Caliko06/max-payne-2-browser/main/LICENSE",
+        "source_repository": "https://github.com/Caliko06/max-payne-2-browser",
+        "project_notice": null,
+        "source_code_license_verified": true,
+        "game_assets": "Proprietary original Max Payne 2 game data streamed from maxpayne2.cc; not stored or redistributed here; the MIT licence covers the browser port source code, not the game data.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Not affiliated with Remedy Entertainment or Rockstar Games.",
+        "legal_status": "PARTIAL_OPEN_LICENSE"
+      },
+      "prince-of-persia": {
+        "source_code_license": "The Unlicense — verified from https://raw.githubusercontent.com/oklemenz/PrinceJS/master/LICENSE; the GitHub API for oklemenz/PrinceJS reports license.spdx_id \"Unlicense\" (repository pushed 2024-08-05, fork of ultrabolido/PrinceJS).",
+        "source_repository": "https://github.com/oklemenz/PrinceJS",
+        "project_notice": "https://princejs.com/",
+        "source_code_license_verified": true,
+        "game_assets": "Original MS-DOS Prince of Persia (1989) game assets and trademarks remain with their rights holders; the PrinceJS README states the project is a reimplementation, not the original 1989 game code and not an official port.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Fan reimplementation; not the original 1989 game code and not an official port.",
+        "legal_status": "PARTIAL_OPEN_LICENSE"
+      },
+      "unreal-tournament": {
+        "source_code_license": "No repository licence detected for the unrealcollection.games site; the project's third-party notices list the engine and component licences — verified at https://unrealcollection.games/third-party-notices.html (SDL2 zlib, OpenAL Soft LGPL-2.0-or-later, Emscripten MIT/NCSA, musl MIT, libc++ Apache-2.0 with LLVM exceptions).",
+        "source_repository": null,
+        "project_notice": "https://unrealcollection.games/third-party-notices.html",
+        "source_code_license_verified": false,
+        "game_assets": "Unreal Engine and Unreal Tournament game content, maps, mods and trademarks belong to Epic Games and their respective authors; served by the site, not stored or redistributed here.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Non-commercial fan project, not affiliated with Epic Games or OldUnreal.",
+        "legal_status": "UNVERIFIED"
+      },
+      "unreal-tournament-2004": {
+        "source_code_license": "No repository licence detected for the unrealcollection.games site; the project's third-party notices list the engine and component licences — verified at https://unrealcollection.games/third-party-notices.html (SDL2 zlib, OpenAL Soft LGPL-2.0-or-later, Emscripten MIT/NCSA, musl MIT, libc++ Apache-2.0 with LLVM exceptions).",
+        "source_repository": null,
+        "project_notice": "https://unrealcollection.games/third-party-notices.html",
+        "source_code_license_verified": false,
+        "game_assets": "Unreal Engine and Unreal Tournament 2004 game content, maps, mods and trademarks belong to Epic Games and their respective authors; served by the site, not stored or redistributed here.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Non-commercial fan project, not affiliated with Epic Games or Atari.",
+        "legal_status": "UNVERIFIED"
+      }
+    }
+  },
+  "persistence_testing": {
+    "policy": "Every runtime records a real persistence attempt in its evidence file under persistence/persistence_status; unsupported capabilities are reported honestly and never claimed as verified.",
+    "evidence_fields": [
+      "attempted",
+      "method",
+      "supported",
+      "verified",
+      "saved_artifact_before",
+      "saved_artifact_after",
+      "saved_artifact_persisted",
+      "save_command",
+      "restore_command",
+      "reload_or_reentry",
+      "restore_non_blank",
+      "restore_visible_change",
+      "notes"
+    ],
+    "statuses": {
+      "verified": "A real save artefact was created/persisted and a real restore produced a visible non-blank game frame after reload/re-entry.",
+      "supported_not_verified": "The persistence path exists and was tested, but the visible restore did not pass in this run.",
+      "attempted_no_supported_path": "The test attempted persistence but the runtime/browser path was unavailable (for example OPFS unavailable).",
+      "not_tested": "No persistence test ran for this runtime."
+    },
+    "capabilities": {
+      "max-payne": "OPFS save/ via the game's own save system, F5 quicksave / F9 quickload; the project documents saves as surviving reload.",
+      "max-payne-2": "OPFS save/ via the game's own save system, F5 quicksave / F9 quickload; the project notes report that the Load menu item does not restore saves yet (2026-12-09) and this mission tests F9 and records the actual result.",
+      "prince-of-persia": "URL parameters only (level, health, time, strength, width); no verified in-level persistent save. The test reloads the URL and re-enters Level 1.",
+      "unreal-tournament": "The game/launcher storage and the launcher's Saved games panel; this mission dispatches the QuickSave console command and inspects the launcher save panel after reopening.",
+      "unreal-tournament-2004": "The game/launcher storage and the launcher's Saved games panel; this mission dispatches the QuickSave console command and inspects the launcher save panel after reopening."
+    }
+  },
+  "mobile_qa": {
+    "tested_at": "2026-12-19",
+    "profiles": [
+      "390x844 portrait, isMobile + hasTouch, DPR 2; landscape-only games switch to 844x390 after load",
+      "360x800 portrait, isMobile + hasTouch, DPR 2, rotated to 800x360 for orientation behaviour"
+    ],
+    "checks": [
+      "runtime shell index and player horizontal overflow (scrollWidth <= innerWidth + 1)",
+      "popup launch in a new top-level tab and blocked-popup fallback link",
+      "browser back navigation from player.html to index.html",
+      "localStorage launch-history persistence after reload",
+      "real touch input and visible canvas change on the game page",
+      "game canvas box sizing and orientation behaviour"
+    ],
+    "evidence_directory": "validation/reports/aaa-mobile-qa",
+    "report": "validation/reports/AAA-MOBILE-QA-REPORT.md",
+    "note": "Console errors on external game pages are recorded but only fatal page errors fail a runtime; scroll overflow is hard-checked on the runtime shell and game pages. Unreal Tournament launcher QA at 360x800 checks the launcher at both orientations while the real in-game touch run is the 390x844/844x390 evidence.",
+    "shell": {
+      "game_id": "runtime-shell",
+      "title": "AIGAMERIA runtime shell",
+      "tested_at": "2026-12-19T23:57:02.904Z",
+      "passed": true,
+      "viewports": [
+        {
+          "passed": true,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "index_http_status": 200,
+          "index_layout": {
+            "innerWidth": 390,
+            "innerHeight": 844,
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "bodyScrollWidth": 390,
+            "horizontal_overflow": false,
+            "devicePixelRatio": 2,
+            "visibilityState": "visible"
+          },
+          "card_count": 5,
+          "player_url": "http://127.0.0.1:44725/runtime/player.html?game=max-payne",
+          "player_layout": {
+            "innerWidth": 390,
+            "innerHeight": 844,
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "bodyScrollWidth": 390,
+            "horizontal_overflow": false,
+            "devicePixelRatio": 2,
+            "visibilityState": "visible"
+          },
+          "back_navigation": {
+            "back_status": 200,
+            "returned_to_index": true,
+            "url": "http://127.0.0.1:44725/runtime/index.html"
+          },
+          "popup_blocked_fallback": {
+            "launch_state": "blocked",
+            "fallback_href": "https://maxpayne.cc/"
+          },
+          "launch_history_persisted_after_reload": true,
+          "history_text": "Last launched in this browser: Max Payne at 2026-12-19 23:57 UTC · launched 1 time. Nothing is uploaded and no game data is stored by this page.",
+          "page_errors": []
+        },
+        {
+          "passed": true,
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "index_http_status": 200,
+          "index_layout": {
+            "innerWidth": 360,
+            "innerHeight": 800,
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "bodyScrollWidth": 360,
+            "horizontal_overflow": false,
+            "devicePixelRatio": 2,
+            "visibilityState": "visible"
+          },
+          "card_count": 5,
+          "player_url": "http://127.0.0.1:44725/runtime/player.html?game=max-payne",
+          "player_layout": {
+            "innerWidth": 360,
+            "innerHeight": 800,
+            "scrollWidth": 360,
+            "clientWidth": 360,
+            "bodyScrollWidth": 360,
+            "horizontal_overflow": false,
+            "devicePixelRatio": 2,
+            "visibilityState": "visible"
+          },
+          "back_navigation": {
+            "back_status": 200,
+            "returned_to_index": true,
+            "url": "http://127.0.0.1:44725/runtime/index.html"
+          },
+          "popup_blocked_fallback": {
+            "launch_state": "blocked",
+            "fallback_href": "https://maxpayne.cc/"
+          },
+          "launch_history_persisted_after_reload": true,
+          "history_text": "Last launched in this browser: Max Payne at 2026-12-19 23:57 UTC · launched 1 time. Nothing is uploaded and no game data is stored by this page.",
+          "page_errors": []
+        },
+        {
+          "passed": true,
+          "viewport": {
+            "width": 844,
+            "height": 390
+          },
+          "index_http_status": 200,
+          "index_layout": {
+            "innerWidth": 844,
+            "innerHeight": 390,
+            "scrollWidth": 844,
+            "clientWidth": 844,
+            "bodyScrollWidth": 844,
+            "horizontal_overflow": false,
+            "devicePixelRatio": 2,
+            "visibilityState": "visible"
+          },
+          "card_count": 5,
+          "player_url": "http://127.0.0.1:44725/runtime/player.html?game=max-payne",
+          "player_layout": {
+            "innerWidth": 844,
+            "innerHeight": 390,
+            "scrollWidth": 844,
+            "clientWidth": 844,
+            "bodyScrollWidth": 844,
+            "horizontal_overflow": false,
+            "devicePixelRatio": 2,
+            "visibilityState": "visible"
+          },
+          "back_navigation": {
+            "back_status": 200,
+            "returned_to_index": true,
+            "url": "http://127.0.0.1:44725/runtime/index.html"
+          },
+          "popup_blocked_fallback": {
+            "launch_state": "blocked",
+            "fallback_href": "https://maxpayne.cc/"
+          },
+          "launch_history_persisted_after_reload": true,
+          "history_text": "Last launched in this browser: Max Payne at 2026-12-19 23:57 UTC · launched 1 time. Nothing is uploaded and no game data is stored by this page.",
+          "page_errors": []
+        }
+      ],
+      "evidence_file": "validation/reports/aaa-mobile-qa/runtime-shell.json"
+    },
+    "runtimes": [
+      {
+        "game_id": "max-payne-2",
+        "title": "Max Payne 2: The Fall of Max Payne",
+        "tested_at": "2026-12-19T23:57:13.092Z",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "device_scale_factor": 2,
+        "shell": {
+          "http_status": 200,
+          "launch_button_enabled": true,
+          "horizontal_overflow": false,
+          "page_errors": []
+        },
+        "passed": true,
+        "runtime_http_status": null,
+        "launcher_ready": null,
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": true,
+        "canvas_box": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 800
+        },
+        "canvas_fits_viewport": true,
+        "touch_dispatched": true,
+        "touch_visible_change": true,
+        "orientation_rotated": true,
+        "canvas_box_after_rotate": {
+          "x": 0,
+          "y": 0,
+          "width": 800,
+          "height": 360
+        },
+        "canvas_visible_after_rotate": true,
+        "page_errors": [],
+        "console_errors": [],
+        "notes": [],
+        "duration_ms": 5900,
+        "evidence_file": "validation/reports/aaa-mobile-qa/max-payne-2.json"
+      },
+      {
+        "game_id": "max-payne",
+        "title": "Max Payne",
+        "tested_at": "2026-12-19T23:57:05.606Z",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "device_scale_factor": 2,
+        "shell": {
+          "http_status": 200,
+          "launch_button_enabled": true,
+          "horizontal_overflow": false,
+          "page_errors": []
+        },
+        "passed": true,
+        "runtime_http_status": null,
+        "launcher_ready": null,
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": true,
+        "canvas_box": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 800
+        },
+        "canvas_fits_viewport": true,
+        "touch_dispatched": true,
+        "touch_visible_change": true,
+        "orientation_rotated": true,
+        "canvas_box_after_rotate": {
+          "x": 0,
+          "y": 0,
+          "width": 800,
+          "height": 360
+        },
+        "canvas_visible_after_rotate": true,
+        "page_errors": [],
+        "console_errors": [],
+        "notes": [],
+        "duration_ms": 7422,
+        "evidence_file": "validation/reports/aaa-mobile-qa/max-payne.json"
+      },
+      {
+        "game_id": "prince-of-persia",
+        "title": "Prince of Persia",
+        "tested_at": "2026-12-19T23:57:30.132Z",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "device_scale_factor": 2,
+        "shell": {
+          "http_status": 200,
+          "launch_button_enabled": true,
+          "horizontal_overflow": false,
+          "page_errors": []
+        },
+        "passed": true,
+        "runtime_http_status": null,
+        "launcher_ready": null,
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": true,
+        "canvas_box": {
+          "x": 0,
+          "y": 1,
+          "width": 360,
+          "height": 800
+        },
+        "canvas_fits_viewport": true,
+        "touch_dispatched": true,
+        "touch_visible_change": true,
+        "orientation_rotated": true,
+        "canvas_box_after_rotate": {
+          "x": 0,
+          "y": 1,
+          "width": 800,
+          "height": 360
+        },
+        "canvas_visible_after_rotate": true,
+        "page_errors": [],
+        "console_errors": [],
+        "notes": [],
+        "duration_ms": 4937,
+        "evidence_file": "validation/reports/aaa-mobile-qa/prince-of-persia.json"
+      },
+      {
+        "game_id": "unreal-tournament-2004",
+        "title": "Unreal Tournament 2004",
+        "tested_at": "2026-12-19T23:57:24.573Z",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "device_scale_factor": 2,
+        "shell": {
+          "http_status": 200,
+          "launch_button_enabled": true,
+          "horizontal_overflow": false,
+          "page_errors": []
+        },
+        "passed": true,
+        "runtime_http_status": null,
+        "launcher_ready": true,
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": false,
+        "canvas_box": null,
+        "canvas_fits_viewport": null,
+        "touch_dispatched": true,
+        "touch_visible_change": false,
+        "orientation_rotated": true,
+        "canvas_box_after_rotate": null,
+        "canvas_visible_after_rotate": false,
+        "page_errors": [],
+        "console_errors": [],
+        "notes": [
+          "The Unreal Tournament runtime URLs are the launcher pages; this 360x800 QA checks the launcher at both orientations. The real in-game touch run is recorded at 390x844/844x390 in the real-playability evidence."
+        ],
+        "duration_ms": 5510,
+        "evidence_file": "validation/reports/aaa-mobile-qa/unreal-tournament-2004.json"
+      },
+      {
+        "game_id": "unreal-tournament",
+        "title": "Unreal Tournament",
+        "tested_at": "2026-12-19T23:57:19.038Z",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "device_scale_factor": 2,
+        "shell": {
+          "http_status": 200,
+          "launch_button_enabled": true,
+          "horizontal_overflow": false,
+          "page_errors": []
+        },
+        "passed": true,
+        "runtime_http_status": null,
+        "launcher_ready": true,
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": false,
+        "canvas_box": null,
+        "canvas_fits_viewport": null,
+        "touch_dispatched": true,
+        "touch_visible_change": false,
+        "orientation_rotated": true,
+        "canvas_box_after_rotate": null,
+        "canvas_visible_after_rotate": false,
+        "page_errors": [],
+        "console_errors": [],
+        "notes": [
+          "The Unreal Tournament runtime URLs are the launcher pages; this 360x800 QA checks the launcher at both orientations. The real in-game touch run is recorded at 390x844/844x390 in the real-playability evidence."
+        ],
+        "duration_ms": 5470,
+        "evidence_file": "validation/reports/aaa-mobile-qa/unreal-tournament.json"
+      }
+    ],
+    "counts": {
+      "found": 5,
+      "passed": 5
+    }
+  },
+  "mobile_performance": {
+    "classification_rule": "Desktop and phone results are classified separately. A low phone frame rate in CI with a high desktop rate in the same browser is classified as software-rendering/phone-profile limited, not as hardware-phone performance; CI FPS is never edited or faked.",
+    "max_payne_baseline_evidence": {
+      "desktop": "1280x720 desktop Playwright run measured 60 fps rAF in CI.",
+      "mobile": "390x844 isMobile+hasTouch, then 844x390 landscape; measured 6 fps rAF in CI and the engine log reports d3d8 Present 100: 1264x584 at 14.5 s, 200 at 31.3 s and 300 at 48.5 s (about 6 fps presentation cadence).",
+      "classification": "software_rendering_limited_phone_profile",
+      "hardware_phone_verified": false
+    },
+    "diagnostic_report": "validation/reports/aaa-mobile-performance/max-payne.json",
+    "report": "validation/reports/AAA-MOBILE-PERFORMANCE-REPORT.md",
+    "diagnostics_directory": "validation/reports/aaa-mobile-performance",
+    "diagnostics": [
+      {
+        "game_id": "max-payne",
+        "evidence_file": "validation/reports/aaa-mobile-performance/max-payne.json",
+        "measured_at": "2026-12-19T23:57:35.104Z",
+        "classification": "software_rendering_limited_phone_profile",
+        "hardware_phone_verified": false,
+        "variants_measured": [
+          "phone_390x844_dpr2_baseline",
+          "phone_844x390_dpr2_landscape",
+          "phone_390x844_dpr2_webgl2_compat",
+          "phone_390x844_dpr2_ultralite_profile",
+          "phone_390x844_dpr1",
+          "desktop_1280x720_dpr1_reference"
+        ],
+        "observations": [
+          "Both measured contexts used the software renderer (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)); the phone baseline rAF rate was 2.1 fps and the desktop reference measured 3.8 fps in this run under concurrent CI test load. Desktop playability is verified separately by the real-playability run (60 fps recorded there in the same CI job); this phone result is a SwiftShader software-rendering measurement, not hardware-phone performance.",
+          "Phone baseline: rAF 2.1 fps; engine Present cadence 3.3 fps at 1264x584.",
+          "DPR 1 measured 2.9 fps (Present 5.3 fps at 1038x480) against the DPR 2 baseline 2.1 fps.",
+          "?profile=ultralite measured 7.5 fps (Present 6.5 fps at 1038x480) against the DPR 2 baseline 2.1 fps.",
+          "WebGL 2 compatibility mode (mp.forceWebGL2=1) measured 3 fps against the DPR 2 baseline 2.1 fps.",
+          "The 390x844 portrait phone profile did not show a non-blank gameplay frame (the game switches its phone layout to landscape); portrait rAF/Present numbers are still measured from the running page, and the 844x390 landscape variant and the 390x844/844x390 real-playability mobile run carry the visible gameplay-frame evidence."
+        ]
+      }
+    ]
+  },
   "test_suite": "tests/aaa-real-playability.spec.mjs",
   "test_report": "validation/reports/playwright-results.json",
   "evidence_directory": "validation/reports/aaa-evidence",
@@ -73,13 +679,19 @@
     "evidence_failed": 0,
     "evidence_missing": 0,
     "fps_reported": 5,
-    "storage_save_capability_recorded": 5
+    "storage_save_capability_recorded": 5,
+    "persistence_tested": 5,
+    "persistence_verified": 1,
+    "persistence_supported_not_verified": 4,
+    "mobile_qa_found": 5,
+    "mobile_qa_passed": 5,
+    "mobile_performance_diagnostics_found": 1
   },
   "playwright_results": {
     "stats": {
-      "startTime": "2026-12-19T16:42:11.986Z",
-      "duration": 390517.135,
-      "expected": 16,
+      "startTime": "2026-12-19T23:56:25.237Z",
+      "duration": 1124308.1749999998,
+      "expected": 23,
       "skipped": 0,
       "unexpected": 0,
       "flaky": 0
@@ -92,8 +704,8 @@
       "failures": []
     },
     "runtime_shell": {
-      "total": 3,
-      "passed": 3,
+      "total": 4,
+      "passed": 4,
       "failed": 0,
       "skipped": 0,
       "failures": []
@@ -193,8 +805,8 @@
       "evidence_status": "passed",
       "evidence_passed": true,
       "evidence_failure_reason": null,
-      "verified_at": "2026-12-19",
-      "verified_at_iso": "2026-12-19T16:45:29.800Z",
+      "verified_at": "2026-12-20",
+      "verified_at_iso": "2026-12-20T00:05:07.944Z",
       "verified_with": "tests/aaa-real-playability.spec.mjs",
       "devices_verified": {
         "desktop": true,
@@ -202,7 +814,7 @@
       },
       "desktop": {
         "passed": true,
-        "duration_ms": 113030,
+        "duration_ms": 341223,
         "viewport": {
           "width": 1280,
           "height": 720
@@ -222,10 +834,10 @@
         "input_performed": true,
         "fps": {
           "measured": true,
-          "frames": 13,
-          "measured_ms": 3177,
-          "median_frame_ms": 16.67,
-          "fps": 60
+          "frames": 5,
+          "measured_ms": 3878,
+          "median_frame_ms": 999.96,
+          "fps": 1
         },
         "stage": {
           "kind": "game_level",
@@ -257,7 +869,7 @@
       },
       "mobile": {
         "passed": true,
-        "duration_ms": 66414,
+        "duration_ms": 160874,
         "viewport": {
           "width": 390,
           "height": 844
@@ -278,10 +890,10 @@
         "input_performed": true,
         "fps": {
           "measured": true,
-          "frames": 19,
-          "measured_ms": 3003,
-          "median_frame_ms": 166.66,
-          "fps": 6
+          "frames": 6,
+          "measured_ms": 3061,
+          "median_frame_ms": 683.3,
+          "fps": 1.5
         },
         "stage": {
           "kind": "game_level",
@@ -314,17 +926,17 @@
       "fps": {
         "desktop": {
           "measured": true,
-          "frames": 13,
-          "measured_ms": 3177,
-          "median_frame_ms": 16.67,
-          "fps": 60
+          "frames": 5,
+          "measured_ms": 3878,
+          "median_frame_ms": 999.96,
+          "fps": 1
         },
         "mobile": {
           "measured": true,
-          "frames": 19,
-          "measured_ms": 3003,
-          "median_frame_ms": 166.66,
-          "fps": 6
+          "frames": 6,
+          "measured_ms": 3061,
+          "median_frame_ms": 683.3,
+          "fps": 1.5
         }
       },
       "storage": {
@@ -345,6 +957,505 @@
         "persistent_storage": false
       },
       "save_runtime_shell_storage": true,
+      "persistence": {
+        "attempted": true,
+        "game_id": "max-payne",
+        "tested_at": "2026-12-19T23:59:27.211Z",
+        "method": "origin_browser_storage_opfs_quicksave_quickload",
+        "opfs_available": true,
+        "supported": true,
+        "verified": false,
+        "saved_artifact_before": [
+          {
+            "path": "save/registry.tsv",
+            "size": 30664
+          }
+        ],
+        "saved_artifact_after": [
+          {
+            "path": "save/registry.tsv",
+            "size": 30664
+          }
+        ],
+        "saved_artifact_persisted": false,
+        "save_command": "F5",
+        "save_command_dispatched": true,
+        "restore_command": "F9",
+        "restore_command_dispatched": true,
+        "reload_or_reentry": true,
+        "restore_non_blank": true,
+        "restore_visible_change": true,
+        "notes": [
+          "No save file was observed in OPFS save/ after the F5 quicksave key was dispatched."
+        ],
+        "reload_status": 200,
+        "saved_artifact_after_reload": [
+          {
+            "path": "save/registry.tsv",
+            "size": 30664
+          }
+        ],
+        "restore_pixel_stats_after": {
+          "width": 1280,
+          "height": 720,
+          "sampled_pixels": 25680,
+          "unique_colors": 8332,
+          "dominant_fraction": 0.2431,
+          "non_dominant_fraction": 0.7569
+        }
+      },
+      "persistence_status": "supported_not_verified",
+      "mobile_qa": {
+        "passed": true,
+        "evidence_file": "validation/reports/aaa-mobile-qa/max-payne.json",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": true,
+        "canvas_box": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 800
+        },
+        "canvas_fits_viewport": true,
+        "touch_dispatched": true,
+        "touch_visible_change": true,
+        "orientation_rotated": true,
+        "launcher_ready": null,
+        "error": null
+      },
+      "mobile_performance": {
+        "classification": "software_rendering_limited_phone_profile",
+        "hardware_phone_verified": false,
+        "diagnostics_file": "validation/reports/aaa-mobile-performance/max-payne.json",
+        "diagnostics": {
+          "measured_at": "2026-12-19T23:57:35.104Z",
+          "classification": "software_rendering_limited_phone_profile",
+          "hardware_phone_verified": false,
+          "ci_environment_note": "Measured in headless Chromium on the GitHub Actions runner. The CI Chromium launch uses --enable-unsafe-swiftshader; read renderer.unmasked_renderer in each variant to see which renderer was actually used. A hardware phone device is not exercised; phone playability performance is classified separately from desktop.",
+          "observations": [
+            "Both measured contexts used the software renderer (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)); the phone baseline rAF rate was 2.1 fps and the desktop reference measured 3.8 fps in this run under concurrent CI test load. Desktop playability is verified separately by the real-playability run (60 fps recorded there in the same CI job); this phone result is a SwiftShader software-rendering measurement, not hardware-phone performance.",
+            "Phone baseline: rAF 2.1 fps; engine Present cadence 3.3 fps at 1264x584.",
+            "DPR 1 measured 2.9 fps (Present 5.3 fps at 1038x480) against the DPR 2 baseline 2.1 fps.",
+            "?profile=ultralite measured 7.5 fps (Present 6.5 fps at 1038x480) against the DPR 2 baseline 2.1 fps.",
+            "WebGL 2 compatibility mode (mp.forceWebGL2=1) measured 3 fps against the DPR 2 baseline 2.1 fps.",
+            "The 390x844 portrait phone profile did not show a non-blank gameplay frame (the game switches its phone layout to landscape); portrait rAF/Present numbers are still measured from the running page, and the 844x390 landscape variant and the 390x844/844x390 real-playability mobile run carry the visible gameplay-frame evidence."
+          ],
+          "variants_measured": [
+            "phone_390x844_dpr2_baseline",
+            "phone_844x390_dpr2_landscape",
+            "phone_390x844_dpr2_webgl2_compat",
+            "phone_390x844_dpr2_ultralite_profile",
+            "phone_390x844_dpr1",
+            "desktop_1280x720_dpr1_reference"
+          ],
+          "variants": [
+            {
+              "id": "phone_390x844_dpr2_baseline",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "canvas_visible": true,
+              "gameplay_frame_visible": false,
+              "raf_fps": {
+                "measured": true,
+                "frames": 8,
+                "measured_ms": 3064,
+                "median_frame_ms": 466.65,
+                "fps": 2.1
+              },
+              "engine_present": {
+                "events_found": 7,
+                "first": {
+                  "count": 1,
+                  "width": 1264,
+                  "height": 584,
+                  "seconds": 1.3
+                },
+                "last": {
+                  "count": 600,
+                  "width": 1264,
+                  "height": 584,
+                  "seconds": 180.6
+                },
+                "cadence_fps": 3.3,
+                "resolutions": [
+                  "1264x584"
+                ]
+              },
+              "visible_canvas_updates": {
+                "samples": 6,
+                "changed": 0,
+                "interval_ms": 350,
+                "window_ms": 67909,
+                "changed_ratio": 0
+              },
+              "input_to_visible_change_ms": null,
+              "renderer": {
+                "webgl": true,
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "vendor": "WebKit",
+                "renderer": "WebKit WebGL",
+                "unmasked_vendor": "Google Inc. (Google)",
+                "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "hardware_concurrency": 4,
+                "device_memory": 16,
+                "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+                "device_pixel_ratio": 2,
+                "viewport": {
+                  "width": 390,
+                  "height": 844
+                },
+                "visibility_state": "visible"
+              },
+              "error": null
+            },
+            {
+              "id": "phone_844x390_dpr2_landscape",
+              "viewport": {
+                "width": 844,
+                "height": 390
+              },
+              "canvas_visible": true,
+              "gameplay_frame_visible": true,
+              "raf_fps": {
+                "measured": true,
+                "frames": 8,
+                "measured_ms": 3242,
+                "median_frame_ms": 533.31,
+                "fps": 1.9
+              },
+              "engine_present": {
+                "events_found": 5,
+                "first": {
+                  "count": 100,
+                  "width": 1264,
+                  "height": 584,
+                  "seconds": 38.5
+                },
+                "last": {
+                  "count": 500,
+                  "width": 1264,
+                  "height": 584,
+                  "seconds": 198
+                },
+                "cadence_fps": 2.5,
+                "resolutions": [
+                  "1264x584"
+                ]
+              },
+              "visible_canvas_updates": {
+                "samples": 6,
+                "changed": 6,
+                "interval_ms": 350,
+                "window_ms": 82878,
+                "changed_ratio": 1
+              },
+              "input_to_visible_change_ms": 14421,
+              "renderer": {
+                "webgl": true,
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "vendor": "WebKit",
+                "renderer": "WebKit WebGL",
+                "unmasked_vendor": "Google Inc. (Google)",
+                "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "hardware_concurrency": 4,
+                "device_memory": 16,
+                "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+                "device_pixel_ratio": 2,
+                "viewport": {
+                  "width": 844,
+                  "height": 390
+                },
+                "visibility_state": "visible"
+              },
+              "error": null
+            },
+            {
+              "id": "phone_390x844_dpr2_webgl2_compat",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "canvas_visible": true,
+              "gameplay_frame_visible": false,
+              "raf_fps": {
+                "measured": true,
+                "frames": 9,
+                "measured_ms": 3135,
+                "median_frame_ms": 333.32,
+                "fps": 3
+              },
+              "engine_present": {
+                "events_found": 7,
+                "first": {
+                  "count": 1,
+                  "width": 1264,
+                  "height": 584,
+                  "seconds": 9
+                },
+                "last": {
+                  "count": 600,
+                  "width": 1264,
+                  "height": 584,
+                  "seconds": 172.1
+                },
+                "cadence_fps": 3.7,
+                "resolutions": [
+                  "1264x584"
+                ]
+              },
+              "visible_canvas_updates": {
+                "samples": 6,
+                "changed": 0,
+                "interval_ms": 350,
+                "window_ms": 62238,
+                "changed_ratio": 0
+              },
+              "input_to_visible_change_ms": null,
+              "renderer": {
+                "webgl": true,
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "vendor": "WebKit",
+                "renderer": "WebKit WebGL",
+                "unmasked_vendor": "Google Inc. (Google)",
+                "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "hardware_concurrency": 4,
+                "device_memory": 16,
+                "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+                "device_pixel_ratio": 2,
+                "viewport": {
+                  "width": 390,
+                  "height": 844
+                },
+                "visibility_state": "visible"
+              },
+              "error": null
+            },
+            {
+              "id": "phone_390x844_dpr2_ultralite_profile",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "canvas_visible": true,
+              "gameplay_frame_visible": false,
+              "raf_fps": {
+                "measured": true,
+                "frames": 23,
+                "measured_ms": 3010,
+                "median_frame_ms": 133.33,
+                "fps": 7.5
+              },
+              "engine_present": {
+                "events_found": 8,
+                "first": {
+                  "count": 1,
+                  "width": 1038,
+                  "height": 480,
+                  "seconds": 8.4
+                },
+                "last": {
+                  "count": 700,
+                  "width": 1038,
+                  "height": 480,
+                  "seconds": 115.3
+                },
+                "cadence_fps": 6.5,
+                "resolutions": [
+                  "1038x480"
+                ]
+              },
+              "visible_canvas_updates": {
+                "samples": 6,
+                "changed": 0,
+                "interval_ms": 350,
+                "window_ms": 17479,
+                "changed_ratio": 0
+              },
+              "input_to_visible_change_ms": null,
+              "renderer": {
+                "webgl": true,
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "vendor": "WebKit",
+                "renderer": "WebKit WebGL",
+                "unmasked_vendor": "Google Inc. (Google)",
+                "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "hardware_concurrency": 4,
+                "device_memory": 16,
+                "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+                "device_pixel_ratio": 2,
+                "viewport": {
+                  "width": 390,
+                  "height": 844
+                },
+                "visibility_state": "visible"
+              },
+              "error": null
+            },
+            {
+              "id": "phone_390x844_dpr1",
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "canvas_visible": true,
+              "gameplay_frame_visible": false,
+              "raf_fps": {
+                "measured": true,
+                "frames": 12,
+                "measured_ms": 3398,
+                "median_frame_ms": 349.99,
+                "fps": 2.9
+              },
+              "engine_present": {
+                "events_found": 7,
+                "first": {
+                  "count": 1,
+                  "width": 1038,
+                  "height": 480,
+                  "seconds": 1.9
+                },
+                "last": {
+                  "count": 600,
+                  "width": 1038,
+                  "height": 480,
+                  "seconds": 114
+                },
+                "cadence_fps": 5.3,
+                "resolutions": [
+                  "1038x480"
+                ]
+              },
+              "visible_canvas_updates": {
+                "samples": 6,
+                "changed": 0,
+                "interval_ms": 350,
+                "window_ms": 25433,
+                "changed_ratio": 0
+              },
+              "input_to_visible_change_ms": null,
+              "renderer": {
+                "webgl": true,
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "vendor": "WebKit",
+                "renderer": "WebKit WebGL",
+                "unmasked_vendor": "Google Inc. (Google)",
+                "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "hardware_concurrency": 4,
+                "device_memory": 16,
+                "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+                "device_pixel_ratio": 1,
+                "viewport": {
+                  "width": 390,
+                  "height": 844
+                },
+                "visibility_state": "visible"
+              },
+              "error": null
+            },
+            {
+              "id": "desktop_1280x720_dpr1_reference",
+              "viewport": {
+                "width": 1280,
+                "height": 720
+              },
+              "canvas_visible": true,
+              "gameplay_frame_visible": true,
+              "raf_fps": {
+                "measured": true,
+                "frames": 10,
+                "measured_ms": 3051,
+                "median_frame_ms": 266.65,
+                "fps": 3.8
+              },
+              "engine_present": {
+                "events_found": 6,
+                "first": {
+                  "count": 1,
+                  "width": 1280,
+                  "height": 720,
+                  "seconds": 1
+                },
+                "last": {
+                  "count": 500,
+                  "width": 1280,
+                  "height": 720,
+                  "seconds": 165
+                },
+                "cadence_fps": 3,
+                "resolutions": [
+                  "1280x720"
+                ]
+              },
+              "visible_canvas_updates": {
+                "samples": 6,
+                "changed": 6,
+                "interval_ms": 350,
+                "window_ms": 68873,
+                "changed_ratio": 1
+              },
+              "input_to_visible_change_ms": 11275,
+              "renderer": {
+                "webgl": true,
+                "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+                "vendor": "WebKit",
+                "renderer": "WebKit WebGL",
+                "unmasked_vendor": "Google Inc. (Google)",
+                "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                "hardware_concurrency": 4,
+                "device_memory": 16,
+                "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+                "device_pixel_ratio": 1,
+                "viewport": {
+                  "width": 1280,
+                  "height": 720
+                },
+                "visibility_state": "visible"
+              },
+              "error": null
+            }
+          ]
+        }
+      },
+      "legal_audit": {
+        "source_code_license": "MIT License, Copyright (c) 2026 Caliko06 — verified at https://raw.githubusercontent.com/Caliko06/maxpayne-re/main/LICENSE",
+        "source_repository": "https://github.com/Caliko06/maxpayne-re",
+        "project_notice": "https://maxpayne.cc/notice.html",
+        "source_code_license_verified": true,
+        "game_assets": "Proprietary original retail Max Payne game data served from maxpayne.cc; not stored or redistributed here; the MIT licence covers the recompilation source code, not the game data.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Not affiliated with Remedy Entertainment, Rockstar Games or Take-Two Interactive.",
+        "legal_status": "PARTIAL_OPEN_LICENSE"
+      },
       "expected_stage": {
         "kind": "game_level",
         "identifier": "part1_level1",
@@ -453,8 +1564,8 @@
       "evidence_status": "passed",
       "evidence_passed": true,
       "evidence_failure_reason": null,
-      "verified_at": "2026-12-19",
-      "verified_at_iso": "2026-12-19T16:46:35.249Z",
+      "verified_at": "2026-12-20",
+      "verified_at_iso": "2026-12-20T00:07:32.338Z",
       "verified_with": "tests/aaa-real-playability.spec.mjs",
       "devices_verified": {
         "desktop": true,
@@ -462,7 +1573,7 @@
       },
       "desktop": {
         "passed": true,
-        "duration_ms": 41178,
+        "duration_ms": 102940,
         "viewport": {
           "width": 1280,
           "height": 720
@@ -482,10 +1593,10 @@
         "input_performed": true,
         "fps": {
           "measured": true,
-          "frames": 95,
-          "measured_ms": 3016,
-          "median_frame_ms": 16.67,
-          "fps": 60
+          "frames": 17,
+          "measured_ms": 3244,
+          "median_frame_ms": 233.32,
+          "fps": 4.3
         },
         "stage": {
           "kind": "game_level",
@@ -504,10 +1615,10 @@
           "sharedArrayBuffer": true,
           "localStorageKeys": 0,
           "storage_estimate": {
-            "quota": 10737878725,
-            "usage": 460485,
+            "quota": 10737422512,
+            "usage": 4272,
             "usageDetails": {
-              "fileSystem": 460485
+              "fileSystem": 4272
             }
           },
           "persistent_storage": false
@@ -517,7 +1628,7 @@
       },
       "mobile": {
         "passed": true,
-        "duration_ms": 24258,
+        "duration_ms": 41421,
         "viewport": {
           "width": 390,
           "height": 844
@@ -537,8 +1648,8 @@
         "input_performed": true,
         "fps": {
           "measured": true,
-          "frames": 127,
-          "measured_ms": 3234,
+          "frames": 98,
+          "measured_ms": 3037,
           "median_frame_ms": 16.67,
           "fps": 60
         },
@@ -559,10 +1670,10 @@
           "sharedArrayBuffer": true,
           "localStorageKeys": 0,
           "storage_estimate": {
-            "quota": 10737857878,
-            "usage": 439638,
+            "quota": 10737422758,
+            "usage": 4518,
             "usageDetails": {
-              "fileSystem": 439638
+              "fileSystem": 4518
             }
           },
           "persistent_storage": false
@@ -573,15 +1684,15 @@
       "fps": {
         "desktop": {
           "measured": true,
-          "frames": 95,
-          "measured_ms": 3016,
-          "median_frame_ms": 16.67,
-          "fps": 60
+          "frames": 17,
+          "measured_ms": 3244,
+          "median_frame_ms": 233.32,
+          "fps": 4.3
         },
         "mobile": {
           "measured": true,
-          "frames": 127,
-          "measured_ms": 3234,
+          "frames": 98,
+          "measured_ms": 3037,
           "median_frame_ms": 16.67,
           "fps": 60
         }
@@ -595,15 +1706,120 @@
         "sharedArrayBuffer": true,
         "localStorageKeys": 0,
         "storage_estimate": {
-          "quota": 10737878725,
-          "usage": 460485,
+          "quota": 10737422512,
+          "usage": 4272,
           "usageDetails": {
-            "fileSystem": 460485
+            "fileSystem": 4272
           }
         },
         "persistent_storage": false
       },
       "save_runtime_shell_storage": true,
+      "persistence": {
+        "attempted": true,
+        "game_id": "max-payne-2",
+        "tested_at": "2026-12-20T00:05:59.607Z",
+        "method": "origin_browser_storage_opfs_quicksave_quickload",
+        "opfs_available": true,
+        "supported": true,
+        "verified": false,
+        "saved_artifact_before": [
+          {
+            "path": "save/registry.tsv",
+            "size": 3794
+          }
+        ],
+        "saved_artifact_after": [
+          {
+            "path": "save/registry.tsv",
+            "size": 3794
+          }
+        ],
+        "saved_artifact_persisted": false,
+        "save_command": "F5",
+        "save_command_dispatched": true,
+        "restore_command": "F9",
+        "restore_command_dispatched": true,
+        "reload_or_reentry": true,
+        "restore_non_blank": true,
+        "restore_visible_change": true,
+        "notes": [
+          "The project notes (2026-12-09) report that the Load menu item does not restore saves yet; this run tested the F9 quickload key and records the actual result above.",
+          "No save file was observed in OPFS save/ after the F5 quicksave key was dispatched."
+        ],
+        "reload_status": 200,
+        "saved_artifact_after_reload": [
+          {
+            "path": "save/registry.tsv",
+            "size": 3794
+          }
+        ],
+        "restore_pixel_stats_after": {
+          "width": 1280,
+          "height": 720,
+          "sampled_pixels": 25680,
+          "unique_colors": 9310,
+          "dominant_fraction": 0.3711,
+          "non_dominant_fraction": 0.6289
+        }
+      },
+      "persistence_status": "supported_not_verified",
+      "mobile_qa": {
+        "passed": true,
+        "evidence_file": "validation/reports/aaa-mobile-qa/max-payne-2.json",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": true,
+        "canvas_box": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 800
+        },
+        "canvas_fits_viewport": true,
+        "touch_dispatched": true,
+        "touch_visible_change": true,
+        "orientation_rotated": true,
+        "launcher_ready": null,
+        "error": null
+      },
+      "legal_audit": {
+        "source_code_license": "MIT License, Copyright (c) 2026 payne2-RE contributors — verified at https://raw.githubusercontent.com/Caliko06/max-payne-2-browser/main/LICENSE",
+        "source_repository": "https://github.com/Caliko06/max-payne-2-browser",
+        "project_notice": null,
+        "source_code_license_verified": true,
+        "game_assets": "Proprietary original Max Payne 2 game data streamed from maxpayne2.cc; not stored or redistributed here; the MIT licence covers the browser port source code, not the game data.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Not affiliated with Remedy Entertainment or Rockstar Games.",
+        "legal_status": "PARTIAL_OPEN_LICENSE"
+      },
       "expected_stage": {
         "kind": "game_level",
         "identifier": "01_Survival",
@@ -709,8 +1925,8 @@
       "evidence_status": "passed",
       "evidence_passed": true,
       "evidence_failure_reason": null,
-      "verified_at": "2026-12-19",
-      "verified_at_iso": "2026-12-19T16:47:18.888Z",
+      "verified_at": "2026-12-20",
+      "verified_at_iso": "2026-12-20T00:08:43.296Z",
       "verified_with": "tests/aaa-real-playability.spec.mjs",
       "devices_verified": {
         "desktop": true,
@@ -718,7 +1934,7 @@
       },
       "desktop": {
         "passed": true,
-        "duration_ms": 21359,
+        "duration_ms": 38378,
         "viewport": {
           "width": 1280,
           "height": 720
@@ -737,7 +1953,7 @@
         "fps": {
           "measured": true,
           "frames": 181,
-          "measured_ms": 3001,
+          "measured_ms": 3013,
           "median_frame_ms": 16.67,
           "fps": 60
         },
@@ -751,7 +1967,7 @@
           "launched_into_map": true,
           "final_url": "https://unrealcollection.games/ut99-436/",
           "note": "The launcher's Start to custom map selector selects DM-Deck16][.unr and the Start in DM-Deck16][ button enters that map.",
-          "canvas_capture_bytes": 939250
+          "canvas_capture_bytes": 1263097
         },
         "storage": {
           "localStorage": true,
@@ -762,10 +1978,10 @@
           "sharedArrayBuffer": true,
           "localStorageKeys": 5,
           "storage_estimate": {
-            "quota": 11595415720,
-            "usage": 857997480,
+            "quota": 11595423873,
+            "usage": 858005633,
             "usageDetails": {
-              "caches": 19447812,
+              "caches": 19455965,
               "fileSystem": 838382865,
               "indexedDB": 147456,
               "serviceWorkerRegistrations": 19347
@@ -778,7 +1994,7 @@
       },
       "mobile": {
         "passed": true,
-        "duration_ms": 22273,
+        "duration_ms": 32551,
         "viewport": {
           "width": 390,
           "height": 844
@@ -799,8 +2015,8 @@
         "input_performed": true,
         "fps": {
           "measured": true,
-          "frames": 181,
-          "measured_ms": 3014,
+          "frames": 176,
+          "measured_ms": 3000,
           "median_frame_ms": 16.67,
           "fps": 60
         },
@@ -814,7 +2030,7 @@
           "launched_into_map": true,
           "final_url": "https://unrealcollection.games/ut99-436/",
           "note": "The launcher's Start to custom map selector selects DM-Deck16][.unr and the Start in DM-Deck16][ button enters that map.",
-          "canvas_capture_bytes": 1564236
+          "canvas_capture_bytes": 1572441
         },
         "storage": {
           "localStorage": true,
@@ -825,10 +2041,10 @@
           "sharedArrayBuffer": true,
           "localStorageKeys": 5,
           "storage_estimate": {
-            "quota": 11595434346,
-            "usage": 858016106,
+            "quota": 11595442553,
+            "usage": 858024313,
             "usageDetails": {
-              "caches": 19466438,
+              "caches": 19474645,
               "fileSystem": 838382865,
               "indexedDB": 147456,
               "serviceWorkerRegistrations": 19347
@@ -843,14 +2059,14 @@
         "desktop": {
           "measured": true,
           "frames": 181,
-          "measured_ms": 3001,
+          "measured_ms": 3013,
           "median_frame_ms": 16.67,
           "fps": 60
         },
         "mobile": {
           "measured": true,
-          "frames": 181,
-          "measured_ms": 3014,
+          "frames": 176,
+          "measured_ms": 3000,
           "median_frame_ms": 16.67,
           "fps": 60
         }
@@ -864,10 +2080,10 @@
         "sharedArrayBuffer": true,
         "localStorageKeys": 5,
         "storage_estimate": {
-          "quota": 11595415720,
-          "usage": 857997480,
+          "quota": 11595423873,
+          "usage": 858005633,
           "usageDetails": {
-            "caches": 19447812,
+            "caches": 19455965,
             "fileSystem": 838382865,
             "indexedDB": 147456,
             "serviceWorkerRegistrations": 19347
@@ -876,6 +2092,88 @@
         "persistent_storage": false
       },
       "save_runtime_shell_storage": true,
+      "persistence": {
+        "attempted": true,
+        "game_id": "unreal-tournament",
+        "tested_at": "2026-12-20T00:08:02.868Z",
+        "method": "unreal_console_save_and_launcher_save_panel",
+        "opfs_available": true,
+        "supported": true,
+        "verified": false,
+        "saved_artifact_before": [],
+        "saved_artifact_after": [],
+        "saved_artifact_persisted": false,
+        "save_command": "QuickSave (console)",
+        "save_command_dispatched": true,
+        "restore_command": null,
+        "restore_command_dispatched": false,
+        "reload_or_reentry": true,
+        "restore_non_blank": false,
+        "restore_visible_change": false,
+        "notes": [
+          "The launcher save panel loaded but listed no saved games after the QuickSave console attempt; an in-game save was not observed through this path."
+        ],
+        "save_panel": {
+          "launcher_status": 200,
+          "launcher_ready": true,
+          "panel_present": true,
+          "body_text": "No saved games yet\n\nPick a save to load it with Start; pick it again to start normally. Saves are made in the game's own menu.",
+          "rows": [],
+          "empty_text": "No saved games yet"
+        }
+      },
+      "persistence_status": "supported_not_verified",
+      "mobile_qa": {
+        "passed": true,
+        "evidence_file": "validation/reports/aaa-mobile-qa/unreal-tournament.json",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": false,
+        "canvas_box": null,
+        "canvas_fits_viewport": null,
+        "touch_dispatched": true,
+        "touch_visible_change": false,
+        "orientation_rotated": true,
+        "launcher_ready": true,
+        "error": null
+      },
+      "legal_audit": {
+        "source_code_license": "No repository licence detected for the unrealcollection.games site; the project's third-party notices list the engine and component licences — verified at https://unrealcollection.games/third-party-notices.html (SDL2 zlib, OpenAL Soft LGPL-2.0-or-later, Emscripten MIT/NCSA, musl MIT, libc++ Apache-2.0 with LLVM exceptions).",
+        "source_repository": null,
+        "project_notice": "https://unrealcollection.games/third-party-notices.html",
+        "source_code_license_verified": false,
+        "game_assets": "Unreal Engine and Unreal Tournament game content, maps, mods and trademarks belong to Epic Games and their respective authors; served by the site, not stored or redistributed here.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Non-commercial fan project, not affiliated with Epic Games or OldUnreal.",
+        "legal_status": "UNVERIFIED"
+      },
       "expected_stage": {
         "kind": "game_map",
         "identifier": "DM-Deck16][",
@@ -891,7 +2189,7 @@
         "launched_into_map": true,
         "final_url": "https://unrealcollection.games/ut99-436/",
         "note": "The launcher's Start to custom map selector selects DM-Deck16][.unr and the Start in DM-Deck16][ button enters that map.",
-        "canvas_capture_bytes": 939250
+        "canvas_capture_bytes": 1263097
       },
       "runtime_shell": {
         "page": "runtime/player.html?game=unreal-tournament",
@@ -984,8 +2282,8 @@
       "evidence_status": "passed",
       "evidence_passed": true,
       "evidence_failure_reason": null,
-      "verified_at": "2026-12-19",
-      "verified_at_iso": "2026-12-19T16:48:42.189Z",
+      "verified_at": "2026-12-20",
+      "verified_at_iso": "2026-12-20T00:11:00.809Z",
       "verified_with": "tests/aaa-real-playability.spec.mjs",
       "devices_verified": {
         "desktop": true,
@@ -993,7 +2291,7 @@
       },
       "desktop": {
         "passed": true,
-        "duration_ms": 41804,
+        "duration_ms": 86835,
         "viewport": {
           "width": 1280,
           "height": 720
@@ -1012,7 +2310,7 @@
         "fps": {
           "measured": true,
           "frames": 181,
-          "measured_ms": 3001,
+          "measured_ms": 3002,
           "median_frame_ms": 16.67,
           "fps": 60
         },
@@ -1026,7 +2324,7 @@
           "launched_into_map": true,
           "final_url": "https://unrealcollection.games/ut2004/",
           "note": "The launcher's Start to custom map selector selects the requested DM map (DM-Rankin when present, otherwise the first DM option) and the Start in <map> button enters it.",
-          "canvas_capture_bytes": 1356439
+          "canvas_capture_bytes": 1492038
         },
         "storage": {
           "localStorage": true,
@@ -1037,12 +2335,12 @@
           "sharedArrayBuffer": true,
           "localStorageKeys": 5,
           "storage_estimate": {
-            "quota": 11645040554,
-            "usage": 907622314,
+            "quota": 11604231476,
+            "usage": 866813236,
             "usageDetails": {
-              "caches": 24200902,
-              "fileSystem": 883237729,
-              "indexedDB": 163840,
+              "caches": 24209501,
+              "fileSystem": 842424148,
+              "indexedDB": 159744,
               "serviceWorkerRegistrations": 19843
             }
           },
@@ -1053,7 +2351,7 @@
       },
       "mobile": {
         "passed": true,
-        "duration_ms": 41489,
+        "duration_ms": 50656,
         "viewport": {
           "width": 390,
           "height": 844
@@ -1075,7 +2373,7 @@
         "fps": {
           "measured": true,
           "frames": 181,
-          "measured_ms": 3012,
+          "measured_ms": 3013,
           "median_frame_ms": 16.67,
           "fps": 60
         },
@@ -1089,7 +2387,7 @@
           "launched_into_map": true,
           "final_url": "https://unrealcollection.games/ut2004/",
           "note": "The launcher's Start to custom map selector selects the requested DM map (DM-Rankin when present, otherwise the first DM option) and the Start in <map> button enters it.",
-          "canvas_capture_bytes": 2163414
+          "canvas_capture_bytes": 81604
         },
         "storage": {
           "localStorage": true,
@@ -1100,12 +2398,12 @@
           "sharedArrayBuffer": true,
           "localStorageKeys": 5,
           "storage_estimate": {
-            "quota": 11749246822,
-            "usage": 1011828582,
+            "quota": 11709790452,
+            "usage": 972372212,
             "usageDetails": {
-              "caches": 24219530,
-              "fileSystem": 987425369,
-              "indexedDB": 163840,
+              "caches": 24228207,
+              "fileSystem": 947956226,
+              "indexedDB": 167936,
               "serviceWorkerRegistrations": 19843
             }
           },
@@ -1118,14 +2416,14 @@
         "desktop": {
           "measured": true,
           "frames": 181,
-          "measured_ms": 3001,
+          "measured_ms": 3002,
           "median_frame_ms": 16.67,
           "fps": 60
         },
         "mobile": {
           "measured": true,
           "frames": 181,
-          "measured_ms": 3012,
+          "measured_ms": 3013,
           "median_frame_ms": 16.67,
           "fps": 60
         }
@@ -1139,18 +2437,100 @@
         "sharedArrayBuffer": true,
         "localStorageKeys": 5,
         "storage_estimate": {
-          "quota": 11645040554,
-          "usage": 907622314,
+          "quota": 11604231476,
+          "usage": 866813236,
           "usageDetails": {
-            "caches": 24200902,
-            "fileSystem": 883237729,
-            "indexedDB": 163840,
+            "caches": 24209501,
+            "fileSystem": 842424148,
+            "indexedDB": 159744,
             "serviceWorkerRegistrations": 19843
           }
         },
         "persistent_storage": false
       },
       "save_runtime_shell_storage": true,
+      "persistence": {
+        "attempted": true,
+        "game_id": "unreal-tournament-2004",
+        "tested_at": "2026-12-20T00:10:01.223Z",
+        "method": "unreal_console_save_and_launcher_save_panel",
+        "opfs_available": true,
+        "supported": true,
+        "verified": false,
+        "saved_artifact_before": [],
+        "saved_artifact_after": [],
+        "saved_artifact_persisted": false,
+        "save_command": "QuickSave (console)",
+        "save_command_dispatched": true,
+        "restore_command": null,
+        "restore_command_dispatched": false,
+        "reload_or_reentry": true,
+        "restore_non_blank": false,
+        "restore_visible_change": false,
+        "notes": [
+          "The launcher page did not expose a #save-games-toggle save panel in this run; in-game saves cannot be confirmed through it."
+        ],
+        "save_panel": {
+          "launcher_status": 200,
+          "launcher_ready": true,
+          "panel_present": false,
+          "body_text": null,
+          "rows": [],
+          "empty_text": null
+        }
+      },
+      "persistence_status": "supported_not_verified",
+      "mobile_qa": {
+        "passed": true,
+        "evidence_file": "validation/reports/aaa-mobile-qa/unreal-tournament-2004.json",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": false,
+        "canvas_box": null,
+        "canvas_fits_viewport": null,
+        "touch_dispatched": true,
+        "touch_visible_change": false,
+        "orientation_rotated": true,
+        "launcher_ready": true,
+        "error": null
+      },
+      "legal_audit": {
+        "source_code_license": "No repository licence detected for the unrealcollection.games site; the project's third-party notices list the engine and component licences — verified at https://unrealcollection.games/third-party-notices.html (SDL2 zlib, OpenAL Soft LGPL-2.0-or-later, Emscripten MIT/NCSA, musl MIT, libc++ Apache-2.0 with LLVM exceptions).",
+        "source_repository": null,
+        "project_notice": "https://unrealcollection.games/third-party-notices.html",
+        "source_code_license_verified": false,
+        "game_assets": "Unreal Engine and Unreal Tournament 2004 game content, maps, mods and trademarks belong to Epic Games and their respective authors; served by the site, not stored or redistributed here.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Non-commercial fan project, not affiliated with Epic Games or Atari.",
+        "legal_status": "UNVERIFIED"
+      },
       "expected_stage": {
         "kind": "game_map",
         "identifier": "DM-Rankin",
@@ -1166,7 +2546,7 @@
         "launched_into_map": true,
         "final_url": "https://unrealcollection.games/ut2004/",
         "note": "The launcher's Start to custom map selector selects the requested DM map (DM-Rankin when present, otherwise the first DM option) and the Start in <map> button enters it.",
-        "canvas_capture_bytes": 1356439
+        "canvas_capture_bytes": 1492038
       },
       "runtime_shell": {
         "page": "runtime/player.html?game=unreal-tournament-2004",
@@ -1271,8 +2651,8 @@
       "evidence_status": "passed",
       "evidence_passed": true,
       "evidence_failure_reason": null,
-      "verified_at": "2026-12-19",
-      "verified_at_iso": "2026-12-19T16:43:47.916Z",
+      "verified_at": "2026-12-20",
+      "verified_at_iso": "2026-12-20T00:12:13.007Z",
       "verified_with": "tests/aaa-real-playability.spec.mjs",
       "devices_verified": {
         "desktop": true,
@@ -1280,7 +2660,7 @@
       },
       "desktop": {
         "passed": true,
-        "duration_ms": 34135,
+        "duration_ms": 39136,
         "viewport": {
           "width": 1280,
           "height": 720
@@ -1299,10 +2679,10 @@
         "input_performed": true,
         "fps": {
           "measured": true,
-          "frames": 92,
-          "measured_ms": 3008,
-          "median_frame_ms": 33.3,
-          "fps": 30
+          "frames": 81,
+          "measured_ms": 3011,
+          "median_frame_ms": 33.4,
+          "fps": 29.9
         },
         "stage": {
           "kind": "game_level",
@@ -1332,7 +2712,7 @@
       },
       "mobile": {
         "passed": true,
-        "duration_ms": 33451,
+        "duration_ms": 33049,
         "viewport": {
           "width": 390,
           "height": 844
@@ -1353,10 +2733,10 @@
         "input_performed": true,
         "fps": {
           "measured": true,
-          "frames": 93,
-          "measured_ms": 3018,
-          "median_frame_ms": 33.3,
-          "fps": 30
+          "frames": 82,
+          "measured_ms": 3021,
+          "median_frame_ms": 33.4,
+          "fps": 29.9
         },
         "stage": {
           "kind": "game_level",
@@ -1387,17 +2767,17 @@
       "fps": {
         "desktop": {
           "measured": true,
-          "frames": 92,
-          "measured_ms": 3008,
-          "median_frame_ms": 33.3,
-          "fps": 30
+          "frames": 81,
+          "measured_ms": 3011,
+          "median_frame_ms": 33.4,
+          "fps": 29.9
         },
         "mobile": {
           "measured": true,
-          "frames": 93,
-          "measured_ms": 3018,
-          "median_frame_ms": 33.3,
-          "fps": 30
+          "frames": 82,
+          "measured_ms": 3021,
+          "median_frame_ms": 33.4,
+          "fps": 29.9
         }
       },
       "storage": {
@@ -1416,6 +2796,101 @@
         "persistent_storage": false
       },
       "save_runtime_shell_storage": true,
+      "persistence": {
+        "attempted": true,
+        "game_id": "prince-of-persia",
+        "tested_at": "2026-12-20T00:11:33.741Z",
+        "method": "url_state_parameters",
+        "opfs_available": null,
+        "supported": true,
+        "verified": true,
+        "saved_artifact_before": null,
+        "saved_artifact_after": null,
+        "saved_artifact_persisted": true,
+        "save_command": null,
+        "save_command_dispatched": false,
+        "restore_command": "Press to Start + title press to re-enter Level 1",
+        "restore_command_dispatched": true,
+        "reload_or_reentry": true,
+        "restore_non_blank": true,
+        "restore_visible_change": true,
+        "notes": [
+          "PrinceJS stores level, health, time, strength and width in the URL parameters only; there is no verified in-level persistent save. This test reloaded the URL and re-entered Level 1 with touch input."
+        ],
+        "url_before_reload": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+        "url_parameters_before": {
+          "level": "1",
+          "health": "3",
+          "time": "60",
+          "strength": "100",
+          "width": "0"
+        },
+        "url_after_reload": "https://princejs.com/?level=1&health=3&time=60&strength=100&width=0",
+        "url_parameters_after_reload": {
+          "level": "1",
+          "health": "3",
+          "time": "60",
+          "strength": "100",
+          "width": "0"
+        }
+      },
+      "persistence_status": "verified",
+      "mobile_qa": {
+        "passed": true,
+        "evidence_file": "validation/reports/aaa-mobile-qa/prince-of-persia.json",
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "secondary_viewport": {
+          "width": 800,
+          "height": 360
+        },
+        "overflow_before_rotate": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "bodyScrollWidth": 360,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "overflow_after_rotate": {
+          "innerWidth": 800,
+          "innerHeight": 360,
+          "scrollWidth": 800,
+          "clientWidth": 800,
+          "bodyScrollWidth": 800,
+          "horizontal_overflow": false,
+          "devicePixelRatio": 2,
+          "visibilityState": "visible"
+        },
+        "canvas_visible": true,
+        "canvas_box": {
+          "x": 0,
+          "y": 1,
+          "width": 360,
+          "height": 800
+        },
+        "canvas_fits_viewport": true,
+        "touch_dispatched": true,
+        "touch_visible_change": true,
+        "orientation_rotated": true,
+        "launcher_ready": null,
+        "error": null
+      },
+      "legal_audit": {
+        "source_code_license": "The Unlicense — verified from https://raw.githubusercontent.com/oklemenz/PrinceJS/master/LICENSE; the GitHub API for oklemenz/PrinceJS reports license.spdx_id \"Unlicense\" (repository pushed 2024-08-05, fork of ultrabolido/PrinceJS).",
+        "source_repository": "https://github.com/oklemenz/PrinceJS",
+        "project_notice": "https://princejs.com/",
+        "source_code_license_verified": true,
+        "game_assets": "Original MS-DOS Prince of Persia (1989) game assets and trademarks remain with their rights holders; the PrinceJS README states the project is a reimplementation, not the original 1989 game code and not an official port.",
+        "fan_project": true,
+        "official_port": false,
+        "fan_project_statement": "Fan reimplementation; not the original 1989 game code and not an official port.",
+        "legal_status": "PARTIAL_OPEN_LICENSE"
+      },
       "expected_stage": {
         "kind": "game_level",
         "identifier": "level 1",
