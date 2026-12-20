@@ -21,14 +21,15 @@
       "browser_track": "browser_candidate",
       "game_count": 12,
       "web_port_count": 16,
-      "browser_playable_games": 1,
-      "browser_playable_web_ports": 1,
+      "browser_playable_games": 2,
+      "browser_playable_web_ports": 2,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0
     }
   },
   "count": 12,
   "browser_playable_games": [
+    "prince-of-persia",
     "quake"
   ],
   "browser_partial_games": [],
@@ -638,50 +639,51 @@
           ]
         },
         {
-          "name": "AAA discovery: js-dos / DOSBox-WASM",
-          "source_url": "https://github.com/js-dos/js-dos",
-          "source_repository": "https://github.com/js-dos/js-dos",
+          "name": "AAA discovery: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)",
+          "source_url": "https://github.com/oklemenz/PrinceJS",
+          "source_repository": "https://github.com/oklemenz/PrinceJS",
           "technology": [
-            "WebAssembly",
-            "DOSBox",
+            "Phaser",
             "HTML5"
           ],
-          "engine": "DOSBox-WASM in browser",
-          "launch_url": null,
+          "engine": "PrinceJS, HTML5/JavaScript reimplementation using Phaser 3",
+          "launch_url": "https://princejs.com/",
           "launch_method": "external",
           "iframe_supported": null,
           "controller_support": [
             "keyboard",
-            "mouse"
+            "mouse",
+            "gamepad",
+            "touch"
           ],
           "keyboard_support": true,
-          "gamepad_support": null,
-          "touch_support": null,
+          "gamepad_support": true,
+          "touch_support": true,
           "fullscreen_supported": null,
-          "mobile_support": null,
+          "mobile_support": true,
           "desktop_support": true,
           "requires_internet": true,
-          "license": "js-dos GPL-2.0 (verify); game data proprietary",
+          "license": "Unlicense (PrinceJS code); original MS-DOS game assets and trademarks remain with their rights holders",
           "legal_status": "PARTIAL_OPEN_LICENSE",
-          "asset_requirements": [
-            "Own Prince of Persia DOS game files",
-            "js-dos/DOSBox-WASM browser runtime"
-          ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-20",
           "known_issues": [
-            "AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.",
-            "Needs user DOS files; not verified here."
+            "Fan reimplementation, not the original 1989 game code and not an official port; original game assets/trademarks remain with their rights holders; saves are URL parameters only (level, health, time, strength, width) with no verified in-level persistent save; mobile is designed for a single tab in landscape.",
+            "AAA real-playability Playwright verification passed on 2026-12-19: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/prince-of-persia.json.",
+            "AAA real-playability Playwright verification passed on 2026-12-20: the AIGAMERIA runtime shell opened the game in a top-level tab and the desktop and mobile runs accepted real input with a visible canvas change; see validation/reports/aaa-evidence/prince-of-persia.json."
           ],
-          "test_report": null,
+          "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
-            "AAA discovery manifest status: BYOG_REQUIRED.",
-            "Project: js-dos / DOSBox-WASM.",
-            "Source: https://github.com/js-dos/js-dos"
+            "AAA discovery manifest status: BROWSER_PORT.",
+            "Project: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version).",
+            "Source: https://github.com/oklemenz/PrinceJS"
           ],
           "aaa_discovery_id": "prince-of-persia",
-          "aaa_discovery_source": "catalog/aaa-discovery.json"
+          "aaa_discovery_source": "catalog/aaa-discovery.json",
+          "aaa_gameplay_tested": true,
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -690,45 +692,48 @@
       "aaa_collection": true,
       "aaa_manifest": "catalog/aaa-discovery.json",
       "aaa_discovery_id": "prince-of-persia",
-      "aaa_status": "BYOG_REQUIRED",
-      "aaa_effective_status": "BYOG_REQUIRED",
+      "aaa_status": "BROWSER_PORT",
+      "aaa_effective_status": "PLAYABLE_VERIFIED",
       "aaa_franchise": "Prince of Persia",
       "aaa_graphics_tier": "2D_CLASSIC",
       "aaa_graphics_3d": "2D cinematic platformer",
-      "aaa_project": "js-dos / DOSBox-WASM",
-      "aaa_engine": "DOSBox-WASM in browser",
-      "aaa_runtime_strategy": "bring_your_own_game_files",
+      "aaa_project": "PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)",
+      "aaa_engine": "PrinceJS, HTML5/JavaScript reimplementation using Phaser 3",
+      "aaa_runtime_strategy": "browser_port",
       "aaa_browser_executable": true,
-      "aaa_needs_user_files": true,
-      "aaa_gameplay_tested": false,
+      "aaa_needs_user_files": false,
+      "aaa_gameplay_tested": true,
       "aaa_controls": {
         "keyboard": true,
         "mouse": true,
-        "gamepad": null,
-        "touch": null,
-        "mobile": null,
+        "gamepad": true,
+        "touch": true,
+        "mobile": true,
         "desktop": true,
         "requires_internet": true,
         "controller_support": [
           "keyboard",
-          "mouse"
+          "mouse",
+          "gamepad",
+          "touch"
         ]
       },
-      "aaa_limitations": "Needs user DOS files; not verified here.",
-      "aaa_source_repository": "https://github.com/js-dos/js-dos",
-      "aaa_source_url": "https://js-dos.com/",
-      "aaa_license": "js-dos GPL-2.0 (verify); game data proprietary",
+      "aaa_limitations": "Fan reimplementation, not the original 1989 game code and not an official port; original game assets/trademarks remain with their rights holders; saves are URL parameters only (level, health, time, strength, width) with no verified in-level persistent save; mobile is designed for a single tab in landscape.",
+      "aaa_source_repository": "https://github.com/oklemenz/PrinceJS",
+      "aaa_source_url": "https://princejs.com/",
+      "aaa_license": "Unlicense (PrinceJS code); original MS-DOS game assets and trademarks remain with their rights holders",
       "aaa_legal": "PARTIAL_OPEN_LICENSE",
       "aaa_requirements": [
-        "Own Prince of Persia DOS game files",
-        "js-dos/DOSBox-WASM browser runtime"
+        "Any modern browser with HTML5 Canvas and JavaScript",
+        "Keyboard, gamepad or touch controls; phone landscape is recommended by the project",
+        "No WebAssembly, WebGPU or user files needed"
       ],
-      "aaa_media_url": "https://js-dos.com/",
+      "aaa_media_url": "https://princejs.com/",
       "aaa_cover_image_url": null,
-      "aaa_maintenance": "Active emulator project (2026)",
-      "aaa_last_activity": "2026-12-19 research",
-      "aaa_verified_at": null,
-      "aaa_evidence_file": null
+      "aaa_maintenance": "Open-source reimplementation (repository pushed 2024; site active)",
+      "aaa_last_activity": "2026-12-19 research and Playwright verification",
+      "aaa_verified_at": "2026-12-20",
+      "aaa_evidence_file": "validation/reports/aaa-evidence/prince-of-persia.json"
     },
     {
       "id": "quake",
@@ -824,10 +829,11 @@
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
           "verification_status": "PLAYABLE",
-          "last_verified": "2026-12-19",
+          "last_verified": "2026-12-20",
           "known_issues": [
             "Shareware Episode 1 is the verified demo target; full game needs user PAK1.PAK; shareware license terms apply.",
-            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json."
+            "AAA Playwright verification passed on 2026-12-19: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json.",
+            "AAA Playwright verification passed on 2026-12-20: real Chromium run loaded the canvas, accepted mouse/keyboard input and observed a canvas change; see validation/reports/aaa-evidence/quake.json."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -839,7 +845,7 @@
           "aaa_discovery_id": "quake",
           "aaa_discovery_source": "catalog/aaa-discovery.json",
           "aaa_gameplay_tested": true,
-          "aaa_verified_at": "2026-12-19"
+          "aaa_verified_at": "2026-12-20"
         }
       ],
       "artwork": [],
@@ -885,7 +891,7 @@
       "aaa_cover_image_url": null,
       "aaa_maintenance": "Active browser port (2026)",
       "aaa_last_activity": "2026-12-19 research",
-      "aaa_verified_at": "2026-12-19",
+      "aaa_verified_at": "2026-12-20",
       "aaa_evidence_file": "validation/reports/aaa-evidence/quake.json"
     },
     {

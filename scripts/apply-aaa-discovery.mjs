@@ -75,14 +75,20 @@ function increment(object, key) {
   object[name] = (object[name] || 0) + 1;
 }
 
+function stripNegatedClauses(value) {
+  return String(value || '').replace(/\b(?:no|without|not|never|does not|doesn't|do not|don't)\b[^.;\n]*/gi, ' ');
+}
+
 function deriveTechnology(spec) {
-  const text = `${spec.project || ''} ${spec.engine || ''} ${spec.requirements.join(' ')} ${spec.description || ''}`;
+  const raw = [spec.project, spec.engine, ...spec.requirements, spec.description].filter(Boolean).join(' ');
+  const text = stripNegatedClauses(raw);
   const technology = new Set();
   if (/webassembly|\bwasm\b/i.test(text)) technology.add('WebAssembly');
   if (/webgpu/i.test(text)) technology.add('WebGPU');
   if (/webgl\s*2|webgl2/i.test(text)) technology.add('WebGL2');
   else if (/webgl/i.test(text)) technology.add('WebGL');
   if (/websockets?/i.test(text)) technology.add('WebSockets');
+  if (/phaser/i.test(text)) technology.add('Phaser');
   if (/emscripten/i.test(text)) technology.add('Emscripten');
   if (/dosbox|js-dos/i.test(text)) technology.add('DOSBox');
   if (/emulatorjs/i.test(text)) technology.add('EmulatorJS');
@@ -97,6 +103,80 @@ function deriveTechnology(spec) {
   if (spec.browser) technology.add('HTML5');
   if (technology.size === 0) technology.add(spec.browser ? 'HTML5' : 'Native engine');
   return [...technology];
+}
+
+function buildDiscoveryPort(spec, legacyStatus, launchUrl, controls, technology) {
+  return {
+    name: `AAA discovery: ${spec.project}`,
+    source_url: spec.repo || spec.url,
+    source_repository: spec.repo || null,
+    technology,
+    engine: spec.engine || null,
+    launch_url: launchUrl,
+    launch_method: 'external',
+    iframe_supported: null,
+    controller_support: controls.controller_support,
+    keyboard_support: controls.keyboard,
+    gamepad_support: controls.gamepad,
+    touch_support: controls.touch,
+    fullscreen_supported: null,
+    mobile_support: controls.mobile,
+    desktop_support: controls.desktop,
+    requires_internet: controls.requires_internet,
+    license: spec.license,
+    legal_status: spec.legal,
+    asset_requirements: mapAssetRequirements(spec, legacyStatus),
+    verification_status: legacyStatus,
+    last_verified: null,
+    known_issues: [
+      'AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.',
+      spec.limitations
+    ],
+    test_report: null,
+    web_port_release_year: null,
+    notes: [
+      `AAA discovery manifest status: ${spec.status}.`,
+      `Project: ${spec.project}.`,
+      `Source: ${spec.repo || spec.url}`
+    ],
+    aaa_discovery_id: spec.id,
+    aaa_discovery_source: 'catalog/aaa-discovery.json'
+  };
+}
+
+function updateDiscoveryPort(port, fresh) {
+  const preservedIssues = (Array.isArray(port.known_issues) ? port.known_issues : []).filter(
+    (issue) =>
+      typeof issue === 'string' &&
+      (issue.startsWith('AAA real-playability Playwright verification') || issue.startsWith('AAA Playwright verification'))
+  );
+  const preserved = {
+    verification_status: port.verification_status,
+    last_verified: port.last_verified,
+    test_report: port.test_report,
+    known_issues: [...fresh.known_issues, ...preservedIssues],
+    aaa_gameplay_tested: port.aaa_gameplay_tested,
+    aaa_verified_at: port.aaa_verified_at
+  };
+  Object.assign(port, fresh, preserved);
+  return port;
+}
+
+function isDiscoveryManagedPort(port, spec) {
+  return Boolean(
+    port &&
+      (port.aaa_discovery_id === spec.id ||
+        port.aaa_discovery_source === 'catalog/aaa-discovery.json')
+  );
+}
+
+function isStaleDiscoveryPort(port, spec) {
+  return Boolean(
+    port &&
+      port.aaa_discovery_id === spec.id &&
+      typeof port.name === 'string' &&
+      port.name.startsWith('AAA discovery:')
+  );
 }
 
 function deriveControls(spec) {
@@ -243,6 +323,9 @@ let newGamesAdded = 0;
 let newWebPortsAdded = 0;
 let matchedExistingGames = 0;
 let matchedWithoutNewPort = 0;
+let updatedExistingPorts = 0;
+let stalePortsRemoved = 0;
+let stalePortsReplaced = 0;
 
 if (errors.length === 0) {
   for (const spec of manifestGames) {
@@ -274,88 +357,36 @@ if (errors.length === 0) {
       matchedExistingGames += 1;
       const routePortIndex = game.web_ports.findIndex((port) => routeMatchesPort(port, spec));
       routePresent = routePortIndex >= 0;
-      if (routePortIndex >= 0) existingPortIndex = routePortIndex;
-      if (!routePresent) {
-        const port = {
-          name: `AAA discovery: ${spec.project}`,
-          source_url: spec.repo || spec.url,
-          source_repository: spec.repo || null,
-          technology,
-          engine: spec.engine || null,
-          launch_url: launchUrl,
-          launch_method: 'external',
-          iframe_supported: null,
-          controller_support: controls.controller_support,
-          keyboard_support: controls.keyboard,
-          gamepad_support: controls.gamepad,
-          touch_support: controls.touch,
-          fullscreen_supported: null,
-          mobile_support: controls.mobile,
-          desktop_support: controls.desktop,
-          requires_internet: controls.requires_internet,
-          license: spec.license,
-          legal_status: spec.legal,
-          asset_requirements: mapAssetRequirements(spec, legacyStatus),
-          verification_status: legacyStatus,
-          last_verified: null,
-          known_issues: [
-            'AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.',
-            spec.limitations
-          ],
-          test_report: null,
-          web_port_release_year: null,
-          notes: [
-            `AAA discovery manifest status: ${spec.status}.`,
-            `Project: ${spec.project}.`,
-            `Source: ${spec.repo || spec.url}`
-          ],
-          aaa_discovery_id: spec.id,
-          aaa_discovery_source: 'catalog/aaa-discovery.json'
-        };
-        game.web_ports.push(port);
+      const stalePortIndex = game.web_ports.findIndex(
+        (port, index) =>
+          index !== routePortIndex && isStaleDiscoveryPort(port, spec)
+      );
+      if (routePresent) {
+        const routePort = game.web_ports[routePortIndex];
+        if (isDiscoveryManagedPort(routePort, spec)) {
+          updateDiscoveryPort(routePort, buildDiscoveryPort(spec, legacyStatus, launchUrl, controls, technology));
+          updatedExistingPorts += 1;
+        } else {
+          matchedWithoutNewPort += 1;
+        }
+        if (stalePortIndex >= 0) {
+          game.web_ports.splice(stalePortIndex, 1);
+          stalePortsRemoved += 1;
+        }
+        existingPortIndex = game.web_ports.indexOf(routePort);
+      } else if (stalePortIndex >= 0) {
+        game.web_ports[stalePortIndex] = buildDiscoveryPort(spec, legacyStatus, launchUrl, controls, technology);
+        newPort = true;
+        stalePortsReplaced += 1;
+        existingPortIndex = stalePortIndex;
+      } else {
+        game.web_ports.push(buildDiscoveryPort(spec, legacyStatus, launchUrl, controls, technology));
         newPort = true;
         newWebPortsAdded += 1;
         existingPortIndex = game.web_ports.length - 1;
-      } else {
-        matchedWithoutNewPort += 1;
       }
     } else {
-      const port = {
-        name: `AAA discovery: ${spec.project}`,
-        source_url: spec.repo || spec.url,
-        source_repository: spec.repo || null,
-        technology,
-        engine: spec.engine || null,
-        launch_url: launchUrl,
-        launch_method: 'external',
-        iframe_supported: null,
-        controller_support: controls.controller_support,
-        keyboard_support: controls.keyboard,
-        gamepad_support: controls.gamepad,
-        touch_support: controls.touch,
-        fullscreen_supported: null,
-        mobile_support: controls.mobile,
-        desktop_support: controls.desktop,
-        requires_internet: controls.requires_internet,
-        license: spec.license,
-        legal_status: spec.legal,
-        asset_requirements: mapAssetRequirements(spec, legacyStatus),
-        verification_status: legacyStatus,
-        last_verified: null,
-        known_issues: [
-          'AAA discovery merge: not Playwright-verified yet; verification is tracked in validation/aaa-verification.json.',
-          spec.limitations
-        ],
-        test_report: null,
-        web_port_release_year: null,
-        notes: [
-          `AAA discovery manifest status: ${spec.status}.`,
-          `Project: ${spec.project}.`,
-          `Source: ${spec.repo || spec.url}`
-        ],
-        aaa_discovery_id: spec.id,
-        aaa_discovery_source: 'catalog/aaa-discovery.json'
-      };
+      const port = buildDiscoveryPort(spec, legacyStatus, launchUrl, controls, technology);
       const platforms = uniqueStrings(spec.platforms);
       game = {
         id: spec.id,
@@ -477,6 +508,9 @@ const report = {
     new_games_added: newGamesAdded,
     new_web_ports_added: newWebPortsAdded,
     matched_without_new_port: matchedWithoutNewPort,
+    updated_existing_web_ports: updatedExistingPorts,
+    stale_web_ports_removed: stalePortsRemoved,
+    stale_web_ports_replaced: stalePortsReplaced,
     existing_catalog_games_before: gamesBefore,
     existing_catalog_games_after: games.length
   },
@@ -489,7 +523,8 @@ const report = {
   entries,
   notes: [
     'This file is generated by scripts/apply-aaa-discovery.mjs from catalog/aaa-discovery.json.',
-    'Matched existing games keep their existing core fields and existing web ports; a new browser port is appended only when the manifest route is not already linked.',
+    'Matched existing games keep their existing core fields; a discovery-managed web port is updated in place (technology, engine, controls, licence, asset requirements) while its verification fields and Playwright result notes are preserved.',
+    'A duplicate earlier discovery port with the same aaa_discovery_id is removed when the verified route is already linked, or replaced in place when no route is linked yet; a new discovery port is appended only when neither exists.',
     'Declared discovery status is not a playable claim. A real Playwright pass is required before any web port becomes PLAYABLE or any entry becomes PLAYABLE_VERIFIED.',
     'status PLAYABLE_VERIFIED in the manifest is only effective after validation/aaa-verification.json records passed evidence.'
   ]
@@ -503,6 +538,9 @@ console.log(JSON.stringify({
   new_games_added: newGamesAdded,
   new_web_ports_added: newWebPortsAdded,
   matched_without_new_port: matchedWithoutNewPort,
+  updated_existing_web_ports: updatedExistingPorts,
+  stale_web_ports_removed: stalePortsRemoved,
+  stale_web_ports_replaced: stalePortsReplaced,
   catalog_games_before: gamesBefore,
   catalog_games_after: games.length,
   by_status: byStatus

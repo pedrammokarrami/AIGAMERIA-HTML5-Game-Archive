@@ -1,33 +1,33 @@
 # AAA & High-Graphics Gaming Discovery Report
 
-- Generated at: 2026-12-19 (2026-12-19T14:37:47.166Z)
+- Generated at: 2026-12-20 (2026-12-20T07:03:13.075Z)
 - Source manifest: `catalog/aaa-discovery.json`
 - Game catalog: `catalog/games.json`
 - Machine-readable API: `api/v1/aaa-games.json`
 - Verification overlay: `validation/aaa-verification.json`
 - Real Playwright evidence: `validation/reports/aaa-evidence/<id>.json`
 - Playwright results: `validation/reports/playwright-results.json`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50499663016
-- Commit SHA: `28b7cc85fe4a4edd4fe45cbbdd26b4f0a1a1b784`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50592518600
+- Commit SHA: `50486b729d5d42ad4d75b97194e7efc5f3b6f3e9`
 
 ## Summary
 
 | Metric | Count |
 |---|---:|
 | Discovered famous AAA / high-graphics games | 123 |
-| Actual PLAYABLE_VERIFIED (passing real Playwright evidence) | 2 |
-| BROWSER_PORT (browser route found, not verified by this mission) | 17 |
+| Actual PLAYABLE_VERIFIED (passing real Playwright evidence) | 6 |
+| BROWSER_PORT (browser route found, not verified by this mission) | 16 |
 | ENGINE_AVAILABLE (open/source engine exists, no verified browser build) | 5 |
-| BYOG_REQUIRED (needs the user's legally owned files) | 63 |
+| BYOG_REQUIRED (needs the user's legally owned files) | 60 |
 | CLOUD_ONLY (remote/cloud streaming only) | 24 |
 | RESEARCH_REQUIRED (no verified browser execution route yet) | 12 |
 | BLOCKED | 0 |
 | Browser-executable routes recorded | 106 |
-| Entries needing user-owned files | 81 |
-| Entries with passing or recorded gameplay tests | 2 |
+| Entries needing user-owned files | 78 |
+| Entries with passing or recorded gameplay tests | 6 |
 | High-graphics 3D entries (AAA_3D or 3D_HIGH) | 62 |
-| Real Playwright evidence files present | 2 |
-| Promoted from declared status by passing evidence | 2 |
+| Real Playwright evidence files present | 7 |
+| Promoted from declared status by passing evidence | 6 |
 
 The actual playable count is the number of entries whose `status` is `PLAYABLE_VERIFIED`, not the number of entries that mention a browser port or have a project link.
 
@@ -47,10 +47,10 @@ The actual playable count is the number of entries whose `status` is `PLAYABLE_V
 
 | Status | Declared in manifest | Effective after evidence |
 |---|---:|---:|
-| `PLAYABLE_VERIFIED` | 0 | 2 |
-| `BROWSER_PORT` | 19 | 17 |
+| `PLAYABLE_VERIFIED` | 0 | 6 |
+| `BROWSER_PORT` | 22 | 16 |
 | `ENGINE_AVAILABLE` | 5 | 5 |
-| `BYOG_REQUIRED` | 63 | 63 |
+| `BYOG_REQUIRED` | 60 | 60 |
 | `CLOUD_ONLY` | 24 | 24 |
 | `RESEARCH_REQUIRED` | 12 | 12 |
 | `BLOCKED` | 0 | 0 |
@@ -72,25 +72,36 @@ Franchises represented: Age of Empires (3), Age of Mythology (1), Assassin's Cre
 
 Platforms referenced: `arcade` (12), `cps1` (1), `dreamcast` (8), `game-boy` (6), `game-boy-advance` (7), `game-boy-color` (1), `game-gear` (4), `gamecube` (17), `mega-drive` (7), `ms-dos` (7), `nintendo-3ds` (2), `nintendo-64` (6), `nintendo-ds` (9), `nintendo-switch` (2), `pc-engine` (1), `playstation` (24), `playstation-2` (43), `playstation-3` (23), `playstation-4` (9), `playstation-vita` (2), `psp` (11), `sega-saturn` (5), `snes` (7), `wii` (9), `wii-u` (3), `windows-classic` (95), `xbox-360` (33), `xbox-classic` (29), `xbox-one` (9).
 
-Runtime strategies: `bring_your_own_game_files` (63), `browser_port` (17), `cloud_streaming` (24), `engine_or_source_build` (5), `research` (12), `verified_browser_play` (2).
+Runtime strategies: `bring_your_own_game_files` (60), `browser_port` (16), `cloud_streaming` (24), `engine_or_source_build` (5), `research` (12), `verified_browser_play` (6).
 
-Legal statuses: `PARTIAL_OPEN_LICENSE` (68), `UNVERIFIED` (55).
+Legal statuses: `PARTIAL_OPEN_LICENSE` (70), `UNVERIFIED` (53).
 
 ## Actually verified playable games
 
 | Game | Declared | Verified at | Evidence | Legacy web port | Official source |
 |---|---|---|---|---|---|
-| Quake | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/quake.json` | `PLAYABLE` (AAA discovery: Qwasm (GMH-Code)) | https://github.com/GMH-Code/Qwasm |
-| Quake II | `BROWSER_PORT` | 2026-12-19 | `validation/reports/aaa-evidence/quake-ii.json` | `PLAYABLE` (AAA discovery: Qwasm2 (GMH-Code)) | https://github.com/GMH-Code/Qwasm2 |
+| Max Payne | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/max-payne.json` | `PLAYABLE` (AAA discovery: MaxPayne.cc (Max Payne static recompilation)) | https://github.com/Caliko06/maxpayne-re |
+| Prince of Persia | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/prince-of-persia.json` | `PLAYABLE` (AAA discovery: PrinceJS (HTML5/JavaScript reimplementation of the MS-DOS version)) | https://github.com/oklemenz/PrinceJS |
+| Quake | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/quake.json` | `PLAYABLE` (AAA discovery: Qwasm (GMH-Code)) | https://github.com/GMH-Code/Qwasm |
+| Quake II | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/quake-ii.json` | `PLAYABLE` (AAA discovery: Qwasm2 (GMH-Code)) | https://github.com/GMH-Code/Qwasm2 |
+| Unreal Tournament | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/unreal-tournament.json` | `PLAYABLE` (AAA discovery: Unreal Engine Web Ports — Unreal Tournament v436) | https://unrealcollection.games/ut99-436/ |
+| Unreal Tournament 2004 | `BROWSER_PORT` | 2026-12-20 | `validation/reports/aaa-evidence/unreal-tournament-2004.json` | `PLAYABLE` (AAA discovery: Unreal Engine Web Ports — Unreal Tournament 2004 v3369) | https://unrealcollection.games/ut2004/ |
 
 ## Real Playwright verification targets
 
 | Game | Test entry | Evidence status | Passed | Effective status | Failure |
 |---|---|---|---|---|---|
+| Max Payne | `max-payne::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
+| Max Payne 2: The Fall of Max Payne | `max-payne-2::aaa` | failed | no | `BROWSER_PORT` | desktop: No non-blank gameplay frame (at least 500 unique colours) appeared at https://maxpayne2.cc/?level=01_Survival |
+| Prince of Persia | `prince-of-persia::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
 | Quake | `quake::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
 | Quake II | `quake-ii::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
+| Unreal Tournament | `unreal-tournament::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
+| Unreal Tournament 2004 | `unreal-tournament-2004::aaa` | passed | yes | `PLAYABLE_VERIFIED` | — |
 
 A target passes only when the real Chromium test loads the page, clicks the age/start controls, waits for a visible canvas, observes a non-blank canvas, sends real mouse/keyboard input and observes a visible canvas change with no fatal page errors. A screenshot or page load alone never promotes a status.
+
+Failed evidence in this run: max-payne-2 (`BROWSER_PORT`). Failed evidence is never hidden or counted as playable.
 
 ## Games worth implementing in AIGAMERIA next
 
@@ -107,8 +118,7 @@ These are the discovered entries with an existing browser port, an open/source e
 | Grand Theft Auto: Vice City | `BROWSER_PORT` | WASM Arcade reVC browser port | reVC compiled to WebAssembly + WebGL2; streamed assets | Chrome/Edge desktop with WebGL 2 and hardware acceleration; About 2 GB browser heap; iPhone/iPad Safari not supported | https://github.com/GTAmodding/reVC |
 | Half-Life 2 | `BROWSER_PORT` | Half-Life 2 browser port (lucasigel.com) | Source engine compiled to WebAssembly + WebGL2 (Emscripten) | Desktop browser with WebAssembly and WebGL2; Stable connection for asset load | https://lucasigel.com/hl2 |
 | Mafia: The City of Lost Heaven | `BROWSER_PORT` | Mafia browser build (streamed PC game) | WebAssembly streamed PC build (engine not stated) | Desktop browser with hardware acceleration; Keyboard and mouse; stable connection and browser storage; No touch layout | https://old-school-games.win/mafia |
-| Max Payne | `BROWSER_PORT` | Max Payne browser recompilation (maxpayne.cc) | x86 -> WebAssembly static recompilation; WebGL | Desktop/phone modern browser with WebAssembly; Keyboard/mouse or touch controls | https://maxpayne.cc/ |
-| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | Max Payne 2 browser (maxpayne2.cc) | x86 -> WebAssembly static recompilation; WebGL 2 / WebGPU | Chrome or Safari with WebAssembly threads; WebGPU or WebGL 2; keyboard/mouse or gamepad | https://github.com/Caliko06/max-payne-2-browser |
+| Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | MaxPayne2.cc (Max Payne 2 browser port) | Max Payne 2 PC v1.01 x86 -> WebAssembly static recompilation; browser layer for Windows and DirectX 8 | WebAssembly threads, SharedArrayBuffer and WebGPU or WebGL 2; Chrome or Safari; Firefox is not supported yet; Keyboard/mouse or gamepad; touch controls on phones/tablets; landscape on phones | https://github.com/Caliko06/max-payne-2-browser |
 | Minecraft 1.8.8 | `BROWSER_PORT` | WASM Arcade EaglercraftX browser build | EaglercraftX WebAssembly Java runtime | Desktop browser with WebGL/WebAssembly; Streamed/cached assets | https://wasmarcade.com/minecraft |
 | Need for Speed: Most Wanted | `BROWSER_PORT` | NFSMW Online / dezm0n web port | WebAssembly + WebGPU browser port/recompilation | Desktop browser with WebGPU and hardware acceleration; Stable connection and several GB of cache for streamed data | https://github.com/austynoconnor/most-wanted-web |
 | Pro Evolution Soccer 2011 | `BROWSER_PORT` | WASM Arcade PSP recomp port | PSP recompiled to WebAssembly; streamed assets | Desktop browser with WebAssembly/WebGL and gamepad or keyboard; Streamed assets cached in browser | https://wasmarcade.com/pes-2011 |
@@ -147,7 +157,6 @@ These are the discovered entries with an existing browser port, an open/source e
 | Need for Speed: Carbon | `BYOG_REQUIRED` | TabStationToo (PCSX2 WASM) | PCSX2 compiled to WebAssembly, WebGPU frontend | Own PS2 BIOS; Own Need for Speed: Carbon PS2 disc image; WebGPU-capable browser | https://github.com/TabStationToo/TabStationToo |
 | Need for Speed: Underground | `BYOG_REQUIRED` | nfsu1web (static recompilation) | x86 -> WebAssembly static recompilation, WebGPU | Own Need for Speed: Underground PC game files; WebGPU-capable desktop browser | https://github.com/yurasmetanka/nfsu1web |
 | Need for Speed: Underground 2 | `BYOG_REQUIRED` | Underground 2 Revived / nfsu2-web | x86 -> C -> WebAssembly static recompilation, WebGPU | Own Need for Speed: Underground 2 PC game files; WebGPU and WebAssembly threads | https://github.com/th0mk/nfsu2-web |
-| Prince of Persia | `BYOG_REQUIRED` | js-dos / DOSBox-WASM | DOSBox-WASM in browser | Own Prince of Persia DOS game files; js-dos/DOSBox-WASM browser runtime | https://github.com/js-dos/js-dos |
 | Prince of Persia: The Sands of Time | `BYOG_REQUIRED` | TabStationToo (PCSX2 WASM) | PCSX2 WebAssembly | Own PS2 BIOS; Own Sands of Time disc image | https://github.com/TabStationToo/TabStationToo |
 | Prince of Persia: The Two Thrones | `BYOG_REQUIRED` | TabStationToo (PCSX2 WASM) | PCSX2 WebAssembly | Own PS2 BIOS; Own Two Thrones disc image | https://github.com/TabStationToo/TabStationToo |
 | Prince of Persia: Warrior Within | `BYOG_REQUIRED` | TabStationToo (PCSX2 WASM) | PCSX2 WebAssembly | Own PS2 BIOS; Own Warrior Within disc image | https://github.com/TabStationToo/TabStationToo |
@@ -177,8 +186,6 @@ These are the discovered entries with an existing browser port, an open/source e
 | Tomb Raider: Legend | `BYOG_REQUIRED` | TabStationToo (PCSX2 WASM) | PCSX2 WebAssembly | Own PS2 BIOS; Own Legend PS2 disc image | https://github.com/TabStationToo/TabStationToo |
 | Tomb Raider: The Last Revelation | `BYOG_REQUIRED` | OpenLara with user data | OpenLara WebGL/WebAssembly | Own Tomb Raider IV data files | https://github.com/XProger/OpenLara |
 | Ultimate Mortal Kombat 3 | `BYOG_REQUIRED` | EmulatorJS (arcade/core) | Arcade/console core in WebAssembly (EmulatorJS) | Own UMK3 arcade ROM/console file | https://github.com/EmulatorJS/EmulatorJS |
-| Unreal Tournament | `BYOG_REQUIRED` | Unreal Engine Web Ports | Unreal Engine compiled to WebAssembly | Desktop browser with WebAssembly and WebGL; User-supplied Unreal/UT game data where the build does not include it | https://unrealcollection.games/ |
-| Unreal Tournament 2004 | `BYOG_REQUIRED` | UT2004-WASM (rgnv) | Emscripten/WebAssembly engine port; WebSocket multiplayer | Own Unreal Tournament 2004 game data (about 2 GB); Desktop browser with WebAssembly and WebGL | https://github.com/rgnv/ut2004-wasm |
 | Warcraft II: Tides of Darkness | `BYOG_REQUIRED` | js-dos / DOSBox-WASM | DOSBox-WASM in browser | Own Warcraft II DOS game files | https://github.com/js-dos/js-dos |
 | Warcraft: Orcs & Humans | `BYOG_REQUIRED` | js-dos / DOSBox-WASM | DOSBox-WASM in browser | Own Warcraft: Orcs & Humans DOS game files | https://github.com/js-dos/js-dos |
 | WWE SmackDown vs. Raw 2006 | `BYOG_REQUIRED` | TabStationToo (PCSX2 WASM) | PCSX2 WebAssembly | Own PS2 BIOS; Own SVR 2006 PS2 disc image | https://github.com/TabStationToo/TabStationToo |
@@ -186,7 +193,7 @@ These are the discovered entries with an existing browser port, an open/source e
 
 ## Not yet runnable / not yet verified (by status)
 
-### BROWSER_PORT (17)
+### BROWSER_PORT (16)
 
 - Need for Speed: Most Wanted — https://github.com/austynoconnor/most-wanted-web
 - Grand Theft Auto III — https://github.com/Antriksh1984/GTA3-WASM
@@ -195,7 +202,6 @@ These are the discovered entries with an existing browser port, an open/source e
 - Grand Theft Auto IV — https://wasmarcade.com/gta4
 - Grand Theft Auto V — https://wasmarcade.com/gta-5
 - Mafia: The City of Lost Heaven — https://old-school-games.win/mafia
-- Max Payne — https://maxpayne.cc/
 - Max Payne 2: The Fall of Max Payne — https://github.com/Caliko06/max-payne-2-browser
 - Tomb Raider — https://github.com/XProger/OpenLara
 - Counter-Strike: Source — https://playcs.cc/
@@ -214,7 +220,7 @@ These are the discovered entries with an existing browser port, an open/source e
 - The Legend of Zelda: Ocarina of Time — https://github.com/HarbourMasters/Shipwright
 - The Legend of Zelda: Majora's Mask — https://github.com/Zelda64Recomp/Zelda64Recomp
 
-### BYOG_REQUIRED (63)
+### BYOG_REQUIRED (60)
 
 - Need for Speed: Underground — https://github.com/yurasmetanka/nfsu1web
 - Need for Speed: Underground 2 — https://github.com/th0mk/nfsu2-web
@@ -228,7 +234,6 @@ These are the discovered entries with an existing browser port, an open/source e
 - Tomb Raider: Chronicles — https://github.com/XProger/OpenLara
 - Tomb Raider: Legend — https://github.com/TabStationToo/TabStationToo
 - Tomb Raider: Anniversary — https://github.com/TabStationToo/TabStationToo
-- Prince of Persia — https://github.com/js-dos/js-dos
 - Prince of Persia: The Sands of Time — https://github.com/TabStationToo/TabStationToo
 - Prince of Persia: Warrior Within — https://github.com/TabStationToo/TabStationToo
 - Prince of Persia: The Two Thrones — https://github.com/TabStationToo/TabStationToo
@@ -246,8 +251,6 @@ These are the discovered entries with an existing browser port, an open/source e
 - Tom Clancy's Splinter Cell: Chaos Theory — https://github.com/TabStationToo/TabStationToo
 - Tom Clancy's Splinter Cell: Double Agent — https://github.com/TabStationToo/TabStationToo
 - Counter-Strike 1.6 — https://github.com/FWGS/xash3d-fwgs
-- Unreal Tournament — https://unrealcollection.games/
-- Unreal Tournament 2004 — https://github.com/rgnv/ut2004-wasm
 - Half-Life — https://github.com/FWGS/xash3d-fwgs
 - Halo: Combat Evolved — https://github.com/andrewnakas/halo-cleanroom
 - FIFA 98: Road to World Cup — https://github.com/EmulatorJS/EmulatorJS
@@ -341,8 +344,8 @@ These are the discovered entries with an existing browser port, an open/source e
 | Grand Theft Auto IV | 2008 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse | https://wasmarcade.com/gta4 |
 | Grand Theft Auto V | 2013 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse | https://wasmarcade.com/gta-5 |
 | Mafia: The City of Lost Heaven | 2002 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse | https://old-school-games.win/mafia |
-| Max Payne | 2001 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse, touch | https://maxpayne.cc/ |
-| Max Payne 2: The Fall of Max Payne | 2003 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse, gamepad | https://github.com/Caliko06/max-payne-2-browser |
+| Max Payne | 2001 | AAA_3D | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | yes | no | keyboard, mouse, gamepad, touch | https://github.com/Caliko06/maxpayne-re |
+| Max Payne 2: The Fall of Max Payne | 2003 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse, gamepad, touch | https://github.com/Caliko06/max-payne-2-browser |
 | Driver | 1999 | 3D_CLASSIC | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/EmulatorJS/EmulatorJS |
 | Bully | 2006 | AAA_3D | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/TabStationToo/TabStationToo |
 | Tomb Raider | 1996 | 3D_CLASSIC | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse | https://github.com/XProger/OpenLara |
@@ -353,7 +356,7 @@ These are the discovered entries with an existing browser port, an open/source e
 | Tomb Raider: Legend | 2006 | AAA_3D | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/TabStationToo/TabStationToo |
 | Tomb Raider: Anniversary | 2007 | AAA_3D | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/TabStationToo/TabStationToo |
 | Tomb Raider: Underworld | 2008 | AAA_3D | `CLOUD_ONLY` | `CLOUD_ONLY` | yes | no | keyboard, mouse | https://www.playstation.com/en-US/ps-plus/ |
-| Prince of Persia | 1989 | 2D_CLASSIC | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/js-dos/js-dos |
+| Prince of Persia | 1989 | 2D_CLASSIC | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | yes | no | keyboard, mouse, gamepad, touch | https://github.com/oklemenz/PrinceJS |
 | Prince of Persia: The Sands of Time | 2003 | AAA_3D | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/TabStationToo/TabStationToo |
 | Prince of Persia: Warrior Within | 2004 | AAA_3D | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/TabStationToo/TabStationToo |
 | Prince of Persia: The Two Thrones | 2005 | AAA_3D | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/TabStationToo/TabStationToo |
@@ -383,8 +386,8 @@ These are the discovered entries with an existing browser port, an open/source e
 | Quake | 1996 | 3D_CLASSIC | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | yes | no | keyboard, mouse | https://github.com/GMH-Code/Qwasm |
 | Quake II | 1997 | 3D_CLASSIC | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | yes | no | keyboard, mouse | https://github.com/GMH-Code/Qwasm2 |
 | Quake III Arena | 1999 | 3D_CLASSIC | `BROWSER_PORT` | `BROWSER_PORT` | yes | yes | keyboard, mouse | https://github.com/ioquake/ioq3 |
-| Unreal Tournament | 1999 | 3D_CLASSIC | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://unrealcollection.games/ |
-| Unreal Tournament 2004 | 2004 | AAA_3D | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/rgnv/ut2004-wasm |
+| Unreal Tournament | 1999 | 3D_CLASSIC | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | yes | no | keyboard, mouse, gamepad, touch | https://unrealcollection.games/ut99-436/ |
+| Unreal Tournament 2004 | 2004 | AAA_3D | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | yes | no | keyboard, mouse, gamepad, touch | https://unrealcollection.games/ut2004/ |
 | Half-Life | 1998 | 3D_CLASSIC | `BYOG_REQUIRED` | `BYOG_REQUIRED` | yes | yes | keyboard, mouse | https://github.com/FWGS/xash3d-fwgs |
 | Half-Life 2 | 2004 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse | https://lucasigel.com/hl2 |
 | Doom 3 | 2004 | AAA_3D | `BROWSER_PORT` | `BROWSER_PORT` | yes | no | keyboard, mouse | https://github.com/gabrielcuvillier/d3wasm |
@@ -460,10 +463,11 @@ These are the discovered entries with an existing browser port, an open/source e
 
 ## Verification evidence and limitations
 
-- Real tests: `tests/games.spec.mjs` (existing catalog probes) and `tests/aaa-playwright.spec.mjs` (AAA discovery verification targets).
-- Evidence files: `validation/reports/aaa-evidence/quake-ii.json`, `validation/reports/aaa-evidence/quake.json`.
+- Real tests: `tests/games.spec.mjs` (existing catalog probes), `tests/aaa-playwright.spec.mjs` (AAA discovery verification targets) and `tests/aaa-real-playability.spec.mjs` (top-level runtime shell, desktop + mobile real-playability runs).
+- Real-playability runtime layer: `catalog/aaa-runtime.json`, `runtime/index.html`, `runtime/player.html`, `api/v1/aaa-runtime.json` and `validation/reports/AAA-REAL-PLAYABILITY-REPORT.md`.
+- Evidence files: `validation/reports/aaa-evidence/max-payne-2.json`, `validation/reports/aaa-evidence/max-payne.json`, `validation/reports/aaa-evidence/prince-of-persia.json`, `validation/reports/aaa-evidence/quake-ii.json`, `validation/reports/aaa-evidence/quake.json`, `validation/reports/aaa-evidence/unreal-tournament-2004.json`, `validation/reports/aaa-evidence/unreal-tournament.json`.
 - Machine-readable counts: `api/v1/aaa-games.json` and `api/v1/stats.json`.
-- Verification overlay totals: verify targets 2, evidence found 2, passed 2, failed 0, missing 121, promoted 2.
+- Verification overlay totals: verify targets 7, evidence found 7, passed 6, failed 1, missing 116, promoted 6.
 - Quake verification target: Qwasm auto-downloads the shareware `quake106.zip` and verifies shareware Episode 1; the full game still needs a user-supplied `PAK1.PAK`. Quake II verification target: Qwasm2 auto-downloads the `q2-314-demo-x86.exe` demo and verifies the first three demo levels; the full game still needs user-supplied PAK files.
 - Existing `catalog/games.json` web-port statuses are preserved separately. A prior probe can still be `BROKEN` (for example an old Q3JS or OpenLara probe); this mission does not claim it was re-verified. `catalog_web_ports` in the API shows the underlying catalog status next to each discovery entry.
 - This report is generated from the manifest, the built API and the real evidence overlay; it does not test anything by itself. `PLAYABLE_VERIFIED` is a claim only when `validation/aaa-verification.json` records passed evidence for that entry.

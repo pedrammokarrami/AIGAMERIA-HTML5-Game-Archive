@@ -251,7 +251,8 @@ lines.push('- The existing archive never copies game data; `asset_requirements` 
 lines.push('');
 lines.push('## Verification evidence and limitations');
 lines.push('');
-lines.push('- Real tests: `tests/games.spec.mjs` (existing catalog probes) and `tests/aaa-playwright.spec.mjs` (AAA discovery verification targets).');
+lines.push('- Real tests: `tests/games.spec.mjs` (existing catalog probes), `tests/aaa-playwright.spec.mjs` (AAA discovery verification targets) and `tests/aaa-real-playability.spec.mjs` (top-level runtime shell, desktop + mobile real-playability runs).');
+lines.push('- Real-playability runtime layer: `catalog/aaa-runtime.json`, `runtime/index.html`, `runtime/player.html`, `api/v1/aaa-runtime.json` and `validation/reports/AAA-REAL-PLAYABILITY-REPORT.md`.');
 lines.push('- Evidence files: `' + (evidenceDirectoryFiles.length ? evidenceDirectoryFiles.sort().map((name) => `validation/reports/aaa-evidence/${name}`).join('`, `') : 'none recorded') + '`.');
 lines.push('- Machine-readable counts: `api/v1/aaa-games.json` and `api/v1/stats.json`.');
 lines.push('- Verification overlay totals: ' + (verification?.totals ? `verify targets ${verification.totals.verify_entries}, evidence found ${verification.totals.evidence_found}, passed ${verification.totals.evidence_passed}, failed ${verification.totals.evidence_failed}, missing ${verification.totals.evidence_missing}, promoted ${verification.totals.promoted_to_playable_verified}` : 'no verification overlay was available at report time') + '.');

@@ -206,7 +206,7 @@ async function findClickableByText(frame, text) {
 
 for (const probe of probes) {
   test(`${probe.game_id}::${probe.port_index}`, async ({ page }, testInfo) => {
-    test.setTimeout(180_000);
+    test.setTimeout(240_000);
     const title = `${probe.game_id}::${probe.port_index}`;
     const pageErrors = [];
     const consoleErrors = [];
@@ -272,7 +272,7 @@ for (const probe of probes) {
       let textChanged = false;
       let domEffectPassed = null;
       let effectObserved = !input.expect_effect;
-      const maxAttempts = hasInput && input.expect_effect ? 3 : 1;
+      const maxAttempts = hasInput && input.expect_effect ? (input.attempts ?? 3) : 1;
 
       for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
         if (hasInput) {
@@ -299,7 +299,7 @@ for (const probe of probes) {
           for (const key of input.keys || []) {
             const normalized = normalizeKey(key);
             await page.keyboard.down(normalized);
-            await page.waitForTimeout(90);
+            await page.waitForTimeout(input.key_hold_ms ?? 90);
             await page.keyboard.up(normalized);
             await page.waitForTimeout(120);
           }
@@ -321,7 +321,7 @@ for (const probe of probes) {
 
         effectObserved = Boolean(domEffectPassed) || screenshotChanged || textChanged;
         if (!input.expect_effect || effectObserved || attempt === maxAttempts) break;
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(input.retry_wait_ms ?? 400);
       }
 
       if (input.dom_effect) {

@@ -35,3 +35,7 @@ Counts are exposed in `counts.by_status`, `by_declared_status`, `by_graphics_tie
 ## Legal and asset boundary
 
 No ROMs, ISOs, BIOS files, game assets, covers or copyrighted screenshots are stored in this repository. `media_url` and `screenshot_sources` link to the official project or official game page. BYOG entries list the files a user must provide; any future AIGAMERIA import must process those files locally without uploading them to a server. Cloud-only routes are streaming services, not local browser builds.
+
+## Real-playability runtime layer
+
+`catalog/aaa-runtime.json`, `runtime/index.html`, `runtime/player.html` and `tests/aaa-real-playability.spec.mjs` add a separate top-level runtime shell for titles whose real browser runtime is opened in a new tab. The runtime layer computes `PLAYABLE_VERIFIED` only when desktop and mobile Playwright evidence passes for both the runtime shell launch and the game's real input/canvas change. See [AAA-REAL-PLAYABILITY.md](AAA-REAL-PLAYABILITY.md).

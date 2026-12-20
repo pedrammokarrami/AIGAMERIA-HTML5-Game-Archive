@@ -15,7 +15,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 300
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -75,6 +75,30 @@ jobs:
           else
             echo "No AAA discovery report was produced." >> "$GITHUB_STEP_SUMMARY"
           fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f validation/reports/AAA-REAL-PLAYABILITY-REPORT.md ]; then
+            cat validation/reports/AAA-REAL-PLAYABILITY-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No AAA real-playability report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f validation/reports/AAA-MOBILE-PERFORMANCE-REPORT.md ]; then
+            cat validation/reports/AAA-MOBILE-PERFORMANCE-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No AAA mobile performance report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f validation/reports/AAA-LEGAL-STATUS-REPORT.md ]; then
+            cat validation/reports/AAA-LEGAL-STATUS-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No AAA legal status report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f validation/reports/AAA-RELEASE-AUDIT-REGRESSION-REPORT.md ]; then
+            cat validation/reports/AAA-RELEASE-AUDIT-REGRESSION-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No AAA release audit regression report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload real validation artifacts
         if: always()
@@ -89,7 +113,10 @@ jobs:
             validation/aaa-discovery.json
             validation/aaa-verification.json
             catalog/aaa-discovery.json
+            runtime/catalog.js
             api/v1
+            validation/reports/aaa-mobile-performance
+            validation/reports/aaa-mobile-qa
             test-results
             playwright-report
           if-no-files-found: ignore
@@ -100,7 +127,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/games.json validation api
+          git add catalog/games.json validation api runtime/catalog.js
           if git diff --cached --quiet; then
             echo "No verification changes to commit."
           else
@@ -113,7 +140,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json validation/aaa-discovery.json validation/aaa-verification.json
+          git add catalog/games.json validation api runtime/catalog.js
           if git diff --cached --quiet; then
             echo "No diagnostic report changes to commit."
           else

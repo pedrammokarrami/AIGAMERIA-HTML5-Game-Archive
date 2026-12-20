@@ -6,7 +6,9 @@
     "catalog/genres.json",
     "catalog/sources.json",
     "catalog/aaa-discovery.json",
-    "validation/aaa-verification.json"
+    "validation/aaa-verification.json",
+    "catalog/aaa-runtime.json",
+    "validation/reports/aaa-evidence/<game_id>.json"
   ],
   "endpoints": {
     "all_games": "api/v1/games.json",
@@ -17,7 +19,8 @@
     "sources": "api/v1/sources.json",
     "search_index": "api/v1/search-index.json",
     "stats": "api/v1/stats.json",
-    "aaa_games": "api/v1/aaa-games.json"
+    "aaa_games": "api/v1/aaa-games.json",
+    "aaa_runtime": "api/v1/aaa-runtime.json"
   },
   "filters": {
     "name": "title, aliases",
@@ -29,11 +32,14 @@
     "platform": "original_platform, platform_releases[].platform",
     "aaa_status": "api/v1/aaa-games.json games[].status",
     "aaa_graphics_tier": "api/v1/aaa-games.json games[].graphics_tier",
-    "aaa_runtime_strategy": "api/v1/aaa-games.json games[].runtime_strategy"
+    "aaa_runtime_strategy": "api/v1/aaa-games.json games[].runtime_strategy",
+    "aaa_runtime_status": "api/v1/aaa-runtime.json runtimes[].effective_status",
+    "aaa_runtime_kind": "api/v1/aaa-runtime.json runtimes[].runtime_kind"
   },
   "notes": [
     "The static API is independent of any emulator. AIGAMERIA may fetch these files directly from GitHub or GitHub Pages.",
     "Only web ports with verification_status PLAYABLE have passed an automated Playwright probe. UNVERIFIED entries are explicitly not playable claims.",
-    "api/v1/aaa-games.json is the separate AAA and high-graphics discovery layer. Its status is PLAYABLE_VERIFIED only when validation/aaa-verification.json records passing real Playwright evidence; other entries keep their declared discovery status."
+    "api/v1/aaa-games.json is the separate AAA and high-graphics discovery layer. Its status is PLAYABLE_VERIFIED only when validation/aaa-verification.json records passing real Playwright evidence; other entries keep their declared discovery status.",
+    "api/v1/aaa-runtime.json is the real-playability runtime layer: each entry launches a legal top-level browser runtime and is PLAYABLE_VERIFIED only when desktop and mobile Playwright evidence passed."
   ]
 }

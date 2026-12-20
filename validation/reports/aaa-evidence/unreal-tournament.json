@@ -1,0 +1,465 @@
+{
+  "game_id": "unreal-tournament",
+  "title": "Unreal Tournament",
+  "manifest_status": "BROWSER_PORT",
+  "runtime_kind": "top_level_browser_webassembly",
+  "runtime_url": "https://unrealcollection.games/ut99-436/",
+  "url": "https://unrealcollection.games/ut99-436/",
+  "final_url": "https://unrealcollection.games/ut99-436/",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "tested_at": "2026-12-20T07:00:42.432Z",
+  "canvas_selector": "#canvas",
+  "canvas_visible": true,
+  "canvas_visible_after": true,
+  "canvas_box": {
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 720
+  },
+  "non_blank": true,
+  "pixel_stats_before": {
+    "width": 1280,
+    "height": 720,
+    "sampled_pixels": 25680,
+    "unique_colors": 16600,
+    "dominant_fraction": 0.056,
+    "non_dominant_fraction": 0.944
+  },
+  "pixel_stats_after": {
+    "width": 1280,
+    "height": 720,
+    "sampled_pixels": 25680,
+    "unique_colors": 9711,
+    "dominant_fraction": 0.021,
+    "non_dominant_fraction": 0.979
+  },
+  "screenshot_changed": true,
+  "input_performed": true,
+  "input_clicks": 6,
+  "keys_pressed": [
+    "KeyW",
+    "ArrowUp",
+    "Space",
+    "touch:data-control=dpad-up",
+    "touch:data-control=a",
+    "touch:data-control=rt",
+    "touch:data-zone=move",
+    "touch:data-zone=look"
+  ],
+  "engine_log_excerpt": "(10/10) Prepared Maps/DM-Deck16][.unr",
+  "http_status": null,
+  "page_errors": [],
+  "console_errors": [],
+  "console_error_count": 0,
+  "failed_requests": [],
+  "failed_request_count": 0,
+  "fps": {
+    "measured": true,
+    "frames": 181,
+    "measured_ms": 3010,
+    "median_frame_ms": 16.67,
+    "fps": 60
+  },
+  "storage": {
+    "localStorage": true,
+    "sessionStorage": true,
+    "indexedDB": true,
+    "cacheStorage": true,
+    "opfs": true,
+    "sharedArrayBuffer": true,
+    "localStorageKeys": 5,
+    "storage_estimate": {
+      "quota": 11595423855,
+      "usage": 858005615,
+      "usageDetails": {
+        "caches": 19455947,
+        "fileSystem": 838382865,
+        "indexedDB": 147456,
+        "serviceWorkerRegistrations": 19347
+      }
+    },
+    "persistent_storage": false
+  },
+  "stage": {
+    "kind": "game_map",
+    "identifier": "DM-Deck16][",
+    "requested_query": "DM-Deck16][",
+    "selected_map": "DM-Deck16][.unr",
+    "start_button_text": "Start in DM-Deck16][.unr",
+    "source": "launcher_custom_map_selection",
+    "launched_into_map": true,
+    "final_url": "https://unrealcollection.games/ut99-436/",
+    "note": "The launcher's Start to custom map selector selects DM-Deck16][.unr and the Start in DM-Deck16][ button enters that map.",
+    "canvas_capture_bytes": 956088
+  },
+  "save": {
+    "strategy": "origin_browser_storage",
+    "browser_storage_available": true,
+    "opfs_available": true,
+    "indexed_db_available": true,
+    "storage_estimate": {
+      "quota": 11595423855,
+      "usage": 858005615,
+      "usageDetails": {
+        "caches": 19455947,
+        "fileSystem": 838382865,
+        "indexedDB": 147456,
+        "serviceWorkerRegistrations": 19347
+      }
+    },
+    "localStorage_keys": 5,
+    "note": "The launcher stores downloaded game data, settings and saves in browser storage; this test records the browser storage estimate and capability, not a save-file round trip."
+  },
+  "persistence": {
+    "attempted": true,
+    "game_id": "unreal-tournament",
+    "tested_at": "2026-12-20T07:00:12.361Z",
+    "method": "unreal_console_save_and_launcher_save_panel",
+    "opfs_available": true,
+    "supported": true,
+    "verified": false,
+    "saved_artifact_before": [],
+    "saved_artifact_after": [],
+    "saved_artifact_persisted": false,
+    "save_command": "QuickSave (console)",
+    "save_command_dispatched": true,
+    "restore_command": null,
+    "restore_command_dispatched": false,
+    "reload_or_reentry": true,
+    "restore_non_blank": false,
+    "restore_visible_change": false,
+    "notes": [
+      "The launcher save panel loaded but listed no saved games after the QuickSave console attempt; an in-game save was not observed through this path."
+    ],
+    "save_panel": {
+      "launcher_status": 200,
+      "launcher_ready": true,
+      "panel_present": true,
+      "body_text": "No saved games yet\n\nPick a save to load it with Start; pick it again to start normally. Saves are made in the game's own menu.",
+      "rows": [],
+      "empty_text": "No saved games yet"
+    }
+  },
+  "persistence_status": "supported_not_verified",
+  "passed": true,
+  "failure_reason": null,
+  "duration_ms": 53696,
+  "verified_at": "2026-12-20T07:00:42.432Z",
+  "verified_with": "tests/aaa-real-playability.spec.mjs",
+  "runtime_shell": {
+    "mode": "top_level_new_tab",
+    "page": "runtime/player.html?game=unreal-tournament",
+    "desktop_launch_button_enabled": true,
+    "mobile_launch_button_enabled": true,
+    "shell_page_errors": []
+  },
+  "device_policy": {
+    "desktop": "Playwright desktop context at 1280x720, keyboard and mouse only.",
+    "mobile": "Playwright phone context at 390x844 with isMobile and hasTouch enabled; landscape-only games are switched to a 844x390 phone viewport after load and the real touch controls are used.",
+    "no_claim": "A responsive layout alone is not a PLAYABLE claim. Desktop and mobile runs are recorded separately in each evidence file."
+  },
+  "desktop": {
+    "device": "desktop",
+    "passed": true,
+    "failure_reason": null,
+    "duration_ms": 30813,
+    "http_status": null,
+    "url": "https://unrealcollection.games/ut99-436/",
+    "runtime_url": "https://unrealcollection.games/ut99-436/",
+    "final_url": "https://unrealcollection.games/ut99-436/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "landscape_viewport": null,
+    "canvas_selector": "#canvas",
+    "canvas_visible": true,
+    "canvas_visible_after": true,
+    "canvas_box": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "non_blank": true,
+    "pixel_stats_before": {
+      "width": 1280,
+      "height": 720,
+      "sampled_pixels": 25680,
+      "unique_colors": 16600,
+      "dominant_fraction": 0.056,
+      "non_dominant_fraction": 0.944
+    },
+    "pixel_stats_after": {
+      "width": 1280,
+      "height": 720,
+      "sampled_pixels": 25680,
+      "unique_colors": 9711,
+      "dominant_fraction": 0.021,
+      "non_dominant_fraction": 0.979
+    },
+    "screenshot_changed": true,
+    "input_performed": true,
+    "input_method": "keyboard_mouse",
+    "input_clicks": 1,
+    "keys_pressed": [
+      "KeyW",
+      "ArrowUp",
+      "Space"
+    ],
+    "engine_log_excerpt": "(10/10) Prepared Maps/DM-Deck16][.unr",
+    "page_errors": [],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_requests": [],
+    "failed_request_count": 0,
+    "fps": {
+      "measured": true,
+      "frames": 181,
+      "measured_ms": 3010,
+      "median_frame_ms": 16.67,
+      "fps": 60
+    },
+    "storage": {
+      "localStorage": true,
+      "sessionStorage": true,
+      "indexedDB": true,
+      "cacheStorage": true,
+      "opfs": true,
+      "sharedArrayBuffer": true,
+      "localStorageKeys": 5,
+      "storage_estimate": {
+        "quota": 11595423855,
+        "usage": 858005615,
+        "usageDetails": {
+          "caches": 19455947,
+          "fileSystem": 838382865,
+          "indexedDB": 147456,
+          "serviceWorkerRegistrations": 19347
+        }
+      },
+      "persistent_storage": false
+    },
+    "stage": {
+      "kind": "game_map",
+      "identifier": "DM-Deck16][",
+      "requested_query": "DM-Deck16][",
+      "selected_map": "DM-Deck16][.unr",
+      "start_button_text": "Start in DM-Deck16][.unr",
+      "source": "launcher_custom_map_selection",
+      "launched_into_map": true,
+      "final_url": "https://unrealcollection.games/ut99-436/",
+      "note": "The launcher's Start to custom map selector selects DM-Deck16][.unr and the Start in DM-Deck16][ button enters that map.",
+      "canvas_capture_bytes": 956088
+    },
+    "save": {
+      "strategy": "origin_browser_storage",
+      "browser_storage_available": true,
+      "opfs_available": true,
+      "indexed_db_available": true,
+      "storage_estimate": {
+        "quota": 11595423855,
+        "usage": 858005615,
+        "usageDetails": {
+          "caches": 19455947,
+          "fileSystem": 838382865,
+          "indexedDB": 147456,
+          "serviceWorkerRegistrations": 19347
+        }
+      },
+      "localStorage_keys": 5,
+      "note": "The launcher stores downloaded game data, settings and saves in browser storage; this test records the browser storage estimate and capability, not a save-file round trip."
+    },
+    "persistence": {
+      "attempted": true,
+      "game_id": "unreal-tournament",
+      "tested_at": "2026-12-20T07:00:12.361Z",
+      "method": "unreal_console_save_and_launcher_save_panel",
+      "opfs_available": true,
+      "supported": true,
+      "verified": false,
+      "saved_artifact_before": [],
+      "saved_artifact_after": [],
+      "saved_artifact_persisted": false,
+      "save_command": "QuickSave (console)",
+      "save_command_dispatched": true,
+      "restore_command": null,
+      "restore_command_dispatched": false,
+      "reload_or_reentry": true,
+      "restore_non_blank": false,
+      "restore_visible_change": false,
+      "notes": [
+        "The launcher save panel loaded but listed no saved games after the QuickSave console attempt; an in-game save was not observed through this path."
+      ],
+      "save_panel": {
+        "launcher_status": 200,
+        "launcher_ready": true,
+        "panel_present": true,
+        "body_text": "No saved games yet\n\nPick a save to load it with Start; pick it again to start normally. Saves are made in the game's own menu.",
+        "rows": [],
+        "empty_text": "No saved games yet"
+      }
+    },
+    "notes": [],
+    "launcher_ready": true,
+    "launcher_status_text": "(155/386) Precached System/BotPack.u",
+    "map_selection": {
+      "query": "DM-Deck16][",
+      "attempted": "DM-Deck16][",
+      "selected": "DM-Deck16][.unr"
+    },
+    "start_button_text": "Start in DM-Deck16][.unr",
+    "start_clicked": true,
+    "start_pointer": "click",
+    "shell": {
+      "url": "http://127.0.0.1:44697/runtime/player.html?game=unreal-tournament",
+      "http_status": 200,
+      "title": "Unreal Tournament",
+      "effective_status": "Playable verified",
+      "runtime_url": "https://unrealcollection.games/ut99-436/",
+      "launch_button_enabled": true,
+      "page_errors": []
+    }
+  },
+  "mobile": {
+    "device": "mobile",
+    "passed": true,
+    "failure_reason": null,
+    "duration_ms": 22883,
+    "http_status": null,
+    "url": "https://unrealcollection.games/ut99-436/",
+    "runtime_url": "https://unrealcollection.games/ut99-436/",
+    "final_url": "https://unrealcollection.games/ut99-436/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "landscape_viewport": null,
+    "canvas_selector": "#canvas",
+    "canvas_visible": true,
+    "canvas_visible_after": true,
+    "canvas_box": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "non_blank": true,
+    "pixel_stats_before": {
+      "width": 780,
+      "height": 1688,
+      "sampled_pixels": 20678,
+      "unique_colors": 7361,
+      "dominant_fraction": 0.005,
+      "non_dominant_fraction": 0.995
+    },
+    "pixel_stats_after": {
+      "width": 780,
+      "height": 1688,
+      "sampled_pixels": 20678,
+      "unique_colors": 7361,
+      "dominant_fraction": 0.005,
+      "non_dominant_fraction": 0.995
+    },
+    "screenshot_changed": true,
+    "input_performed": true,
+    "input_method": "touch",
+    "input_clicks": 5,
+    "keys_pressed": [
+      "touch:data-control=dpad-up",
+      "touch:data-control=a",
+      "touch:data-control=rt",
+      "touch:data-zone=move",
+      "touch:data-zone=look"
+    ],
+    "engine_log_excerpt": "(10/10) Prepared Sounds/Male2Voice.est_uax",
+    "page_errors": [],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_requests": [],
+    "failed_request_count": 0,
+    "fps": {
+      "measured": true,
+      "frames": 182,
+      "measured_ms": 3016,
+      "median_frame_ms": 16.67,
+      "fps": 60
+    },
+    "storage": {
+      "localStorage": true,
+      "sessionStorage": true,
+      "indexedDB": true,
+      "cacheStorage": true,
+      "opfs": true,
+      "sharedArrayBuffer": true,
+      "localStorageKeys": 5,
+      "storage_estimate": {
+        "quota": 11595442507,
+        "usage": 858024267,
+        "usageDetails": {
+          "caches": 19474599,
+          "fileSystem": 838382865,
+          "indexedDB": 147456,
+          "serviceWorkerRegistrations": 19347
+        }
+      },
+      "persistent_storage": false
+    },
+    "stage": {
+      "kind": "game_map",
+      "identifier": "DM-Deck16][",
+      "requested_query": "DM-Deck16][",
+      "selected_map": "DM-Deck16][.unr",
+      "start_button_text": "Start in DM-Deck16][.unr",
+      "source": "launcher_custom_map_selection",
+      "launched_into_map": true,
+      "final_url": "https://unrealcollection.games/ut99-436/",
+      "note": "The launcher's Start to custom map selector selects DM-Deck16][.unr and the Start in DM-Deck16][ button enters that map.",
+      "canvas_capture_bytes": 1569484
+    },
+    "save": {
+      "strategy": "origin_browser_storage",
+      "browser_storage_available": true,
+      "opfs_available": true,
+      "indexed_db_available": true,
+      "storage_estimate": {
+        "quota": 11595442507,
+        "usage": 858024267,
+        "usageDetails": {
+          "caches": 19474599,
+          "fileSystem": 838382865,
+          "indexedDB": 147456,
+          "serviceWorkerRegistrations": 19347
+        }
+      },
+      "localStorage_keys": 5,
+      "note": "The launcher stores downloaded game data, settings and saves in browser storage; this test records the browser storage estimate and capability, not a save-file round trip."
+    },
+    "persistence": null,
+    "notes": [],
+    "launcher_ready": true,
+    "launcher_status_text": "(196/386) Precached System/Titans.u",
+    "map_selection": {
+      "query": "DM-Deck16][",
+      "attempted": "DM-Deck16][",
+      "selected": "DM-Deck16][.unr"
+    },
+    "start_button_text": "Start in DM-Deck16][.unr",
+    "start_clicked": true,
+    "start_pointer": "tap",
+    "touch_hint_dismissed": true,
+    "shell": {
+      "url": "http://127.0.0.1:44697/runtime/player.html?game=unreal-tournament",
+      "http_status": 200,
+      "title": "Unreal Tournament",
+      "effective_status": "Playable verified",
+      "runtime_url": "https://unrealcollection.games/ut99-436/",
+      "launch_button_enabled": true,
+      "page_errors": []
+    }
+  }
+}
