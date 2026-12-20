@@ -1,12 +1,12 @@
 # AAA Release Audit & Regression Report — PR #11
 
-- Generated at: 2026-12-20 (2026-12-20T06:30:38.505Z)
+- Generated at: 2026-12-20 (2026-12-20T07:03:12.898Z)
 - Repository: `pedrammokarrami/AIGAMERIA-HTML5-Game-Archive`
 - PR: #11 (`mission/aaa-real-playability-2026-12-19` → `mission/aaa-graphics-discovery-2026-12-19`), head commit branch `mission/aaa-real-playability-2026-12-19`
-- Tested code commit SHA (run): `6bff9fae057795dabfd37f89b65e55b1b492a0e4`
-- HEAD commit at report generation: `6bff9fae057795dabfd37f89b65e55b1b492a0e4`
+- Tested code commit SHA (run): `50486b729d5d42ad4d75b97194e7efc5f3b6f3e9`
+- HEAD commit at report generation: `50486b729d5d42ad4d75b97194e7efc5f3b6f3e9`
 - Base reference used for scope diff: `origin/mission/aaa-graphics-discovery-2026-12-19` at `7ce39762a90cba486b694e93ff82ea1144220412`; merge base: `7ce39762a90cba486b694e93ff82ea1144220412`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50589796374
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50592518600
 - Runtime API: `api/v1/aaa-runtime.json`
 - Machine-readable runtime catalogue: `catalog/aaa-runtime.json`
 - Playwright results: `validation/reports/playwright-results.json`
@@ -80,9 +80,9 @@ The mobile QA and mobile performance diagnostics are separate Playwright tests (
 
 ## Exact commit and run references
 
-- Tested code commit SHA: `6bff9fae057795dabfd37f89b65e55b1b492a0e4`
-- HEAD commit at report generation: `6bff9fae057795dabfd37f89b65e55b1b492a0e4`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50589796374
+- Tested code commit SHA: `50486b729d5d42ad4d75b97194e7efc5f3b6f3e9`
+- HEAD commit at report generation: `50486b729d5d42ad4d75b97194e7efc5f3b6f3e9`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50592518600
 - PR: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/pull/11
 
 ## Deliverables

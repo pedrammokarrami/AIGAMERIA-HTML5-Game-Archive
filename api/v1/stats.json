@@ -13,14 +13,14 @@
     "games": {
       "total": 152,
       "with_web_ports": 152,
-      "with_playable_web_port": 13,
+      "with_playable_web_port": 12,
       "with_partial_web_port_only": 0,
       "by_best_status": {
-        "PLAYABLE": 13,
+        "PLAYABLE": 12,
         "PARTIALLY_PLAYABLE": 0,
         "EXTERNAL_ONLY": 39,
         "NEEDS_ASSETS": 67,
-        "BROKEN": 2,
+        "BROKEN": 3,
         "UNVERIFIED": 30,
         "UNAVAILABLE": 1
       },
@@ -236,19 +236,19 @@
     },
     "web_ports": {
       "total": 166,
-      "playable": 13,
+      "playable": 12,
       "partially_playable": 0,
       "external_only": 45,
       "needs_assets": 68,
       "unverified": 36,
-      "broken": 3,
+      "broken": 4,
       "unavailable": 1,
       "by_status": {
-        "PLAYABLE": 13,
+        "PLAYABLE": 12,
         "PARTIALLY_PLAYABLE": 0,
         "EXTERNAL_ONLY": 45,
         "NEEDS_ASSETS": 68,
-        "BROKEN": 3,
+        "BROKEN": 4,
         "UNVERIFIED": 36,
         "UNAVAILABLE": 1
       }
@@ -407,8 +407,8 @@
           "browser_track": "browser_candidate",
           "game_count": 42,
           "web_port_count": 45,
-          "browser_playable_games": 2,
-          "browser_playable_web_ports": 2,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
         },
@@ -628,8 +628,8 @@
           "browser_track": "browser_candidate",
           "game_count": 97,
           "web_port_count": 104,
-          "browser_playable_games": 6,
-          "browser_playable_web_ports": 6,
+          "browser_playable_games": 5,
+          "browser_playable_web_ports": 5,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
         },
@@ -641,8 +641,8 @@
           "browser_track": "browser_candidate",
           "game_count": 27,
           "web_port_count": 29,
-          "browser_playable_games": 2,
-          "browser_playable_web_ports": 2,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
           "browser_partial_games": 0,
           "browser_partial_web_ports": 0
         },
@@ -945,8 +945,8 @@
     "counts": {
       "total": 123,
       "by_status": {
-        "PLAYABLE_VERIFIED": 7,
-        "BROWSER_PORT": 15,
+        "PLAYABLE_VERIFIED": 6,
+        "BROWSER_PORT": 16,
         "ENGINE_AVAILABLE": 5,
         "BYOG_REQUIRED": 60,
         "CLOUD_ONLY": 24,
@@ -1052,10 +1052,10 @@
       },
       "by_runtime_strategy": {
         "bring_your_own_game_files": 60,
-        "browser_port": 15,
+        "browser_port": 16,
         "cloud_streaming": 24,
         "research": 12,
-        "verified_browser_play": 7,
+        "verified_browser_play": 6,
         "engine_or_source_build": 5
       },
       "by_legal_status": {
@@ -1064,7 +1064,7 @@
       },
       "browser_executable": 106,
       "needs_user_files": 78,
-      "gameplay_tested": 7,
+      "gameplay_tested": 6,
       "high_graphics_3d": 62
     }
   },
@@ -1077,42 +1077,48 @@
     "counts": {
       "total": 5,
       "by_status": {
-        "PLAYABLE_VERIFIED": 5
+        "PLAYABLE_VERIFIED": 4,
+        "BROWSER_PORT": 1
       },
       "by_declared_status": {
         "BROWSER_PORT": 5
       },
-      "verified_playable": 5,
-      "verified_desktop": 5,
-      "verified_mobile": 5,
+      "verified_playable": 4,
+      "verified_desktop": 4,
+      "verified_mobile": 4,
       "evidence_found": 5,
-      "evidence_passed": 5,
-      "evidence_failed": 0,
+      "evidence_passed": 4,
+      "evidence_failed": 1,
       "evidence_missing": 0,
-      "fps_reported": 5,
-      "storage_save_capability_recorded": 5,
-      "persistence_tested": 5,
+      "fps_reported": 4,
+      "storage_save_capability_recorded": 4,
+      "persistence_tested": 4,
       "persistence_verified": 1,
-      "persistence_supported_not_verified": 4,
+      "persistence_supported_not_verified": 3,
       "mobile_qa_found": 5,
       "mobile_qa_passed": 5,
       "mobile_performance_diagnostics_found": 1
     },
     "playwright_results": {
       "stats": {
-        "startTime": "2026-12-19T23:56:25.237Z",
-        "duration": 1124308.1749999998,
-        "expected": 23,
+        "startTime": "2026-12-20T06:43:43.339Z",
+        "duration": 1168911.599,
+        "expected": 22,
         "skipped": 0,
-        "unexpected": 0,
+        "unexpected": 1,
         "flaky": 0
       },
       "real_playability": {
         "total": 5,
-        "passed": 5,
-        "failed": 0,
+        "passed": 4,
+        "failed": 1,
         "skipped": 0,
-        "failures": []
+        "failures": [
+          {
+            "title": "max-payne-2::real-playability",
+            "status": "failed"
+          }
+        ]
       },
       "runtime_shell": {
         "total": 4,

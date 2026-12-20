@@ -1,14 +1,14 @@
 # AAA Real-Playability Expansion Report
 
-- Generated at: 2026-12-20 (2026-12-20T06:30:38.505Z)
+- Generated at: 2026-12-20 (2026-12-20T07:03:12.898Z)
 - Runtime catalog: `catalog/aaa-runtime.json`
 - Machine-readable runtime API: `api/v1/aaa-runtime.json`
 - Runtime shell: `runtime/index.html` and `runtime/player.html` (top-level new tab launcher)
 - Verification overlay: `validation/aaa-verification.json`
 - Real Playwright evidence: `validation/reports/aaa-evidence/<game_id>.json`
 - Playwright test suite: `tests/aaa-real-playability.spec.mjs` and `tests/aaa-playwright.spec.mjs`
-- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50589796374
-- Commit SHA: `6bff9fae057795dabfd37f89b65e55b1b492a0e4`
+- CI run: https://github.com/pedrammokarrami/AIGAMERIA-HTML5-Game-Archive/actions/runs/50592518600
+- Commit SHA: `50486b729d5d42ad4d75b97194e7efc5f3b6f3e9`
 
 ## Summary
 
@@ -31,10 +31,10 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 
 | Game | Declared | Effective | Runtime | Stage | Desktop | Mobile | FPS desktop | FPS mobile | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
-| Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: part1_level1 | passed | passed | 2.1 fps (7 frames) | 4.6 fps (14 frames) | validation/reports/aaa-evidence/max-payne.json |
+| Max Payne | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_level: part1_level1 | passed | passed | 1.5 fps (5 frames) | 1.9 fps (8 frames) | validation/reports/aaa-evidence/max-payne.json |
 | Max Payne 2: The Fall of Max Payne | `BROWSER_PORT` | `BROWSER_PORT` | top_level_browser_webassembly | game_level (expected): 01_Survival | failed | failed | — | — | validation/reports/aaa-evidence/max-payne-2.json |
-| Unreal Tournament | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Deck16][ | passed | passed | 60 fps (181 frames) | 60 fps (181 frames) | validation/reports/aaa-evidence/unreal-tournament.json |
-| Unreal Tournament 2004 | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Rankin | passed | passed | 60 fps (181 frames) | 60 fps (182 frames) | validation/reports/aaa-evidence/unreal-tournament-2004.json |
+| Unreal Tournament | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Deck16][ | passed | passed | 60 fps (181 frames) | 60 fps (182 frames) | validation/reports/aaa-evidence/unreal-tournament.json |
+| Unreal Tournament 2004 | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_webassembly | game_map: DM-Rankin | passed | passed | 60 fps (181 frames) | 60 fps (181 frames) | validation/reports/aaa-evidence/unreal-tournament-2004.json |
 | Prince of Persia | `BROWSER_PORT` | `PLAYABLE_VERIFIED` | top_level_browser_html5 | game_level: level 1 | passed | passed | 59.9 fps (182 frames) | 59.9 fps (182 frames) | validation/reports/aaa-evidence/prince-of-persia.json |
 
 ## What was verified
@@ -47,8 +47,8 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Licence: MIT (recompilation source code); original retail game data remains proprietary and is served from maxpayne.cc
 - Legal classification: PARTIAL_OPEN_LICENSE
 - Entered stage: game_level — part1_level1
-- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 2.1).
-- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 3 touches, input: touch:button[aria-label="Fire"], touch:drag-look-right-half, FPS 4.6).
+- Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, KeyA, KeyS, KeyD, Space, FPS 1.5).
+- Mobile run: passed (390x844 isMobile+hasTouch, landscape 844x390, touch, 3 touches, input: touch:button[aria-label="Fire"], touch:drag-look-right-half, FPS 1.9).
 - Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 30988 bytes of 10737449228.
 - Save notes: The game's own save system writes saves and settings to this browser's storage; they survive a reload and stay on the user's device.
 - Save/restore test: supported_not_verified — method: origin_browser_storage_opfs_quicksave_quickload, save command: F5, restore command: F9, saved artefact persisted: false, restore visible change: true, notes: No save file was observed in OPFS save/ after the F5 quicksave key was dispatched..
@@ -64,7 +64,7 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Entered stage: game_map — DM-Deck16][
 - Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, ArrowUp, Space, FPS 60).
 - Mobile run: passed (390x844 isMobile+hasTouch, touch, 5 touches, input: touch:data-control=dpad-up, touch:data-control=a, touch:data-control=rt, touch:data-zone=move, touch:data-zone=look, FPS 60).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 858005695 bytes of 11595423935.
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 858005615 bytes of 11595423855.
 - Save notes: The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.
 - Save/restore test: supported_not_verified — method: unreal_console_save_and_launcher_save_panel, save command: QuickSave (console), restore command: —, saved artefact persisted: false, restore visible change: false, notes: The launcher save panel loaded but listed no saved games after the QuickSave console attempt; an in-game save was not observed through this path..
 - Evidence file: `validation/reports/aaa-evidence/unreal-tournament.json`
@@ -79,7 +79,7 @@ The actual playable count is the number of runtimes whose `effective_status` is 
 - Entered stage: game_map — DM-Rankin
 - Desktop run: passed (1280x720, keyboard_mouse, 1 clicks, keys: KeyW, ArrowUp, Space, FPS 60).
 - Mobile run: passed (390x844 isMobile+hasTouch, touch, 5 touches, input: touch:data-control=dpad-up, touch:data-control=a, touch:data-control=rt, touch:data-zone=move, touch:data-zone=look, FPS 60).
-- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 1095060046 bytes of 11832478286.
+- Browser storage capability: localStorage=true, IndexedDB=true, OPFS=true, CacheStorage=true, used 949015429 bytes of 11686433669.
 - Save notes: The launcher has Start to save game; the game stores saves, settings and downloaded game data in browser storage so later launches reuse them.
 - Save/restore test: supported_not_verified — method: unreal_console_save_and_launcher_save_panel, save command: QuickSave (console), restore command: —, saved artefact persisted: false, restore visible change: false, notes: The launcher page did not expose a #save-games-toggle save panel in this run; in-game saves cannot be confirmed through it..
 - Evidence file: `validation/reports/aaa-evidence/unreal-tournament-2004.json`
