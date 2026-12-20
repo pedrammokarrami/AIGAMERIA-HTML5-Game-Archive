@@ -1,6 +1,6 @@
 # AAA Legal Status Report
 
-- Generated at: 2026-12-20 (2026-12-20T00:15:10.193Z)
+- Generated at: 2026-12-20 (2026-12-20T06:30:38.505Z)
 - Legal audit source: `catalog/aaa-runtime.json` (`legal_audit`)
 - Runtime catalogue: `catalog/aaa-runtime.json`
 
