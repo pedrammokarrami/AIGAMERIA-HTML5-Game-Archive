@@ -140,7 +140,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add validation/reports validation/catalog-validation.json validation/duplicate-report.json validation/broken-links.json validation/aaa-discovery.json validation/aaa-verification.json
+          git add catalog/games.json validation api runtime/catalog.js
           if git diff --cached --quiet; then
             echo "No diagnostic report changes to commit."
           else
