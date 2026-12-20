@@ -696,6 +696,7 @@ if (mobilePerformanceFiles.length === 0) {
     const baselineEvidence = runtimeCatalog.mobile_performance?.max_payne_baseline_evidence || {};
     mobilePerfLines.push(`- Desktop baseline: ${mdCell(baselineEvidence.desktop || '—')}`);
     mobilePerfLines.push(`- Mobile baseline: ${mdCell(baselineEvidence.mobile || '—')}`);
+    if (baselineEvidence.latest_run) mobilePerfLines.push(`- Latest run evidence: ${mdCell(baselineEvidence.latest_run)}`);
     mobilePerfLines.push(`- Classification: \`${mdCell(baselineEvidence.classification || '—')}\``);
     mobilePerfLines.push('');
   }

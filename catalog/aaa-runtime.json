@@ -145,10 +145,11 @@
     "note": "Console errors on external game pages are recorded but only fatal page errors fail a runtime; scroll overflow is hard-checked on the runtime shell and game pages. Unreal Tournament launcher QA at 360x800 checks the launcher at both orientations while the real in-game touch run is the 390x844/844x390 evidence."
   },
   "mobile_performance": {
-    "classification_rule": "Desktop and phone results are classified separately. A low phone frame rate in CI with a high desktop rate in the same browser is classified as software-rendering/phone-profile limited, not as hardware-phone performance; CI FPS is never edited or faked.",
+    "classification_rule": "Desktop and phone results are classified separately. A phone frame rate measured on a software renderer (SwiftShader) in CI, or a low phone frame rate with a high desktop rAF rate in the same browser, is classified as software-rendering/phone-profile limited, not as hardware-phone performance; CI FPS is never edited or faked and varies with concurrent load.",
     "max_payne_baseline_evidence": {
-      "desktop": "1280x720 desktop Playwright run measured 60 fps rAF in CI.",
-      "mobile": "390x844 isMobile+hasTouch, then 844x390 landscape; measured 6 fps rAF in CI and the engine log reports d3d8 Present 100: 1264x584 at 14.5 s, 200 at 31.3 s and 300 at 48.5 s (about 6 fps presentation cadence).",
+      "desktop": "Baseline evidence run 50512448014 (tested commit 3372aa7, 2026-12-19): 1280x720 desktop measured 60 fps rAF in CI.",
+      "mobile": "Baseline evidence run 50512448014 (2026-12-19): 390x844 isMobile+hasTouch then 844x390 landscape measured 6 fps rAF and the engine log reports d3d8 Present 100: 1264x584 at 14.5 s, 200 at 31.3 s and 300 at 48.5 s (about 6 fps presentation cadence).",
+      "latest_run": "Run 50556328571 (tested commit 98067f1, 2026-12-20): the real-playability evidence recorded 1 fps desktop / 1.5 fps mobile under concurrent SwiftShader test load; the diagnostic variants measured 2.1 fps phone baseline (Present 3.3 fps), 7.5 fps with ?profile=ultralite, 2.9 fps at DPR 1, 3 fps in WebGL 2 compatibility mode, 1.9 fps in 844x390 landscape and 3.8 fps desktop reference. CI FPS varies with load and is not hardware performance.",
       "classification": "software_rendering_limited_phone_profile",
       "hardware_phone_verified": false
     },

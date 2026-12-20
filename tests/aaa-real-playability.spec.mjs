@@ -2658,7 +2658,7 @@ test('max-payne::mobile-performance-diagnostics', async ({ browser }) => {
     if (softwareRenderer) {
       classification = 'software_rendering_limited_phone_profile';
       observations.push(
-        `Both measured contexts used the software renderer (${rendererText}); the phone baseline rAF rate was ${baselineFps} fps and the desktop reference measured ${desktopFps ?? 'not measured'} fps in this run under concurrent CI test load. Desktop playability is verified separately by the real-playability run (60 fps recorded there in the same CI job); this phone result is a SwiftShader software-rendering measurement, not hardware-phone performance.`
+        `Both measured contexts used the software renderer (${rendererText}); the phone baseline rAF rate was ${baselineFps} fps and the desktop reference measured ${desktopFps ?? 'not measured'} fps in this run under concurrent CI test load. Desktop playability is verified separately by the real-playability run in this CI job; see validation/reports/aaa-evidence/max-payne.json for that run's recorded FPS (FPS varies with SwiftShader load). This phone result is a SwiftShader software-rendering measurement, not hardware-phone performance.`
       );
     } else if (desktopFps !== null && desktopFps >= 45 && baselineFps <= 15) {
       classification = 'software_rendering_limited_phone_profile';
