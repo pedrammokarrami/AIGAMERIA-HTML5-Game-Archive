@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "pedrammokarrami/AIGAMERIA-HTML5-Game-Archive",
+  "principle": "AIGAMERIA integrates existing runtimes; it does not build engines. A runtime is only marked verified where a real probe or build log exists.",
+  "updated": "2026-12-21",
+  "phase_gates": {
+    "A_source_discovered": "the runtime's source repository was read and identified",
+    "B_source_built": "its own build ran and produced output",
+    "C_runtime_booted": "the runtime booted in a real browser",
+    "D_real_game_loaded": "a real game was loaded in it",
+    "E_gameplay_verified": "actual gameplay was verified; only E counts as playable"
+  },
+  "runtimes": [
+    {
+      "id": "browser-html5-native",
+      "name": "Browser HTML5 / WebGL / WebAssembly (the game's own build)",
+      "kind": "browser-native",
+      "platforms": ["browser-html5"],
+      "license": "the game's own code (per game; see catalog web_ports)",
+      "requires_user_files": false,
+      "gates": { "A": "PASS", "B": "PASS (the game's own build)", "C": "PASS", "D": "PASS", "E": "PASS" },
+      "verified_games": ["a-dark-room", "hextris", "astray", "chrome-dino"],
+      "evidence": "validation/reports/latest-summary.json, run 50051604149 (2026-12-17): 6 of 6 Chromium probes passed, game surface visible, non-blank, input effect observed",
+      "integration": "open the game's page in a same-origin iframe or its own probe window; no code copy"
+    },
+    {
+      "id": "nes-browser-port",
+      "name": "NES browser port (battle-city.berrry.app)",
+      "kind": "browser-port",
+      "platforms": ["nes"],
+      "license": "per port, see catalog",
+      "requires_user_files": false,
+      "gates": { "A": "PASS", "B": "PASS (the port's own build)", "C": "PASS", "D": "PASS", "E": "PASS" },
+      "verified_games": ["battle-city"],
+      "evidence": "validation/reports/latest-summary.json, run 50051604149 (2026-12-17), probe passed 4.8 s",
+      "integration": "open the port page in a same-origin iframe"
+    },
+    {
+      "id": "atari-2600-browser-port",
+      "name": "Atari 2600 browser port (plicerin river-raid-rom-port)",
+      "kind": "browser-port",
+      "platforms": ["atari-2600"],
+      "license": "per port, see catalog",
+      "requires_user_files": false,
+      "gates": { "A": "PASS", "B": "PASS (the port's own build)", "C": "PASS", "D": "PASS", "E": "PASS" },
+      "verified_games": ["river-raid"],
+      "evidence": "validation/reports/latest-summary.json, run 50051604149 (2026-12-17), probe passed 4.7 s",
+      "integration": "open the port page in a same-origin iframe"
+    },
+    {
+      "id": "opensa",
+      "name": "OpenSA (Avatarchik/opensa) — RenderWare-compatible browser engine",
+      "kind": "browser-engine",
+      "platforms": ["grand-theft-auto-san-andreas", "gta-sa"],
+      "source": "https://github.com/Avatarchik/opensa",
+      "license": "AGPL-3.0 (Copyright (c) 2026 Aleksandrov Sergey); GTA assets are the user's own and not distributed",
+      "requires_user_files": true,
+      "bring_your_own_files": "local raw-install loader via the File System Access API; nothing is uploaded",
+      "gates": { "A": "PASS", "B": "NOT_RUN", "C": "NOT_RUN", "D": "NOT_RUN (public demo at opensa.cc only, not our verification)", "E": "NOT_RUN" },
+      "evidence": "repository API 2026-12-21: TS/Nx, three.js + Rapier, packages/, docs/, CHANGELOG 0.2.0 (2026-06-23); last push 2026-06-25",
+      "integration": "vendor the OpenSA source, build its vite app, expose it as the GTA SA runtime adapter; the visitor picks their own GTA SA folder"
+    },
+    {
+      "id": "sanandreasunity",
+      "name": "SanAndreasUnity (in0finite/SanAndreasUnity)",
+      "kind": "unity-build",
+      "platforms": ["grand-theft-auto-san-andreas"],
+      "source": "https://github.com/in0finite/SanAndreasUnity",
+      "license": "MIT (LICENSE, Copyright 2015 James King); submodules MirrorLite, UnityStandardAssets, NavMeshes and UGameCoreUtilities carry no licence file",
+      "requires_user_files": true,
+      "gates": { "A": "PASS", "B": "BLOCKED (no UNITY_LICENSE)", "C": "BLOCKED", "D": "BLOCKED", "E": "BLOCKED" },
+      "evidence": "unity-webgl-build.json written by unity-build job on every run: BLOCKED, 0 bytes, no Unity licence",
+      "integration": "keep only if a Unity licence is supplied; otherwise superseded by OpenSA"
+    },
+    {
+      "id": "emulatorjs",
+      "name": "EmulatorJS (libretro cores in the browser)",
+      "kind": "browser-emulator",
+      "platforms": ["nes", "snes", "nintendo-64", "game-boy", "game-boy-color", "game-boy-advance", "playstation", "sega-saturn", "arcade", "atari-2600"],
+      "source": "https://github.com/EmulatorJS/EmulatorJS",
+      "license": "GPL-3.0 (verify the exact version before shipping); libretro cores each carry their own licence",
+      "requires_user_files": true,
+      "gates": { "A": "NOT_RUN_IN_THIS_PHASE", "B": "NOT_RUN", "C": "NOT_RUN", "D": "NOT_RUN", "E": "NOT_RUN" },
+      "integration": "iframe adapter with its own save state and input; ROMs supplied by the visitor"
+    },
+    {
+      "id": "js-dos",
+      "name": "js-dos (DOSBox in the browser)",
+      "kind": "browser-emulator",
+      "platforms": ["ms-dos"],
+      "source": "https://github.com/caiiiycuk/js-dos",
+      "license": "check the exact js-dos API version licence before shipping",
+      "requires_user_files": true,
+      "gates": { "A": "NOT_RUN_IN_THIS_PHASE", "B": "NOT_RUN", "C": "NOT_RUN", "D": "NOT_RUN", "E": "NOT_RUN" },
+      "integration": "js-dos adapter; the visitor supplies the DOS files"
+    },
+    {
+      "id": "ruffle",
+      "name": "Ruffle (Flash Player in the browser)",
+      "kind": "browser-emulator",
+      "platforms": ["flash"],
+      "source": "https://github.com/ruffle-rs/ruffle",
+      "license": "MIT / Apache-2.0",
+      "requires_user_files": true,
+      "gates": { "A": "NOT_RUN_IN_THIS_PHASE", "B": "NOT_RUN", "C": "NOT_RUN", "D": "NOT_RUN", "E": "NOT_RUN" },
+      "integration": "SWF adapter; the visitor supplies the SWF"
+    },
+    {
+      "id": "webycade",
+      "name": "webЯcade",
+      "kind": "browser-emulator",
+      "platforms": ["nes", "snes", "arcade", "playstation"],
+      "source": "https://github.com/webrcade/webrcade",
+      "license": "GPL-3.0",
+      "requires_user_files": true,
+      "gates": { "A": "NOT_RUN_IN_THIS_PHASE", "B": "NOT_RUN", "C": "NOT_RUN", "D": "NOT_RUN", "E": "NOT_RUN" },
+      "integration": "alternative retro adapter; only if EmulatorJS does not fit"
+    },
+    {
+      "id": "re3-sa",
+      "name": "re3:San Andreas (GTAmodding/re3)",
+      "kind": "desktop-engine",
+      "platforms": ["grand-theft-auto-san-andreas"],
+      "source": "https://github.com/GTAmodding/re3",
+      "license": "MIT code; re3:SA DMCA-blocked on GitHub (2021-09-29) and carries a PoU/no-licence note for SA",
+      "requires_user_files": true,
+      "gates": { "A": "PASS", "B": "NOT_RUN", "C": "NOT_RUN", "D": "NOT_RUN", "E": "NOT_RUN" },
+      "integration": "abandoned for the browser (desktop C++ engine, no browser build)"
+    },
+    {
+      "id": "openrw",
+      "name": "OpenRW",
+      "kind": "desktop-engine",
+      "platforms": ["grand-theft-auto-iii"],
+      "source": "https://github.com/rwengine/openrw",
+      "license": "GPL-3.0",
+      "requires_user_files": true,
+      "gates": { "A": "PASS", "B": "NOT_RUN", "C": "NOT_RUN", "D": "NOT_RUN", "E": "NOT_RUN" },
+      "integration": "abandoned for the browser (desktop only, GTA III only)"
+    },
+    {
+      "id": "gta-reversed",
+      "name": "gta-reversed",
+      "kind": "desktop-engine",
+      "platforms": ["grand-theft-auto-vice-city"],
+      "source": "https://github.com/gta-reversed/gta-reversed-modern",
+      "license": "no licence recorded",
+      "requires_user_files": true,
+      "gates": { "A": "PASS", "B": "NOT_RUN", "C": "NOT_RUN", "D": "NOT_RUN", "E": "NOT_RUN" },
+      "integration": "abandoned (no licence file, desktop C++ only)"
+    },
+    {
+      "id": "custom-rw-runtime",
+      "name": "AIGAMERIA clean-room gta-sa-rw-formats.js + gta-sa-runtime.js (Phases 1-3)",
+      "kind": "custom-parser",
+      "platforms": ["grand-theft-auto-san-andreas"],
+      "license": "this repository's own code, written from the public GTMods documentation",
+      "requires_user_files": true,
+      "gates": { "A": "PASS", "B": "PASS (a part the visitor owns)", "C": "PASS (synthetic fixture only)", "D": "BLOCKED (no real folder supplied)", "E": "BLOCKED" },
+      "integration": "abandoned as the engine; superseded by OpenSA per the universal mission. Keep only as a documented fallback."
+    },
+    {
+      "id": "wasmarcade-san-andreas",
+      "name": "wasmarcade.com/san-andreas",
+      "kind": "closed-recomp",
+      "platforms": ["grand-theft-auto-san-andreas"],
+      "license": "closed, streams its own ~5 GB",
+      "requires_user_files": false,
+      "gates": { "A": "PASS (page only)", "B": "N/A", "C": "NOT_RUN", "D": "NOT_RUN", "E": "NOT_RUN" },
+      "integration": "abandoned (closed recomp streaming its own content; cannot be embedded or audited)"
+    }
+  ],
+  "adapter_contract": {
+    "id": "aigameria-runtime-adapter/1",
+    "methods": ["mount(host)", "boot()", "sendInput(event)", "setFullscreen(bool)", "saveSlot(slot)", "loadSlot(slot)", "destroy()"],
+    "events": ["ready", "error", "exit", "save", "input"],
+    "host_provides": ["game record", "user files (local only)", "input mapping", "fullscreen", "save storage (IndexedDB)", "error bar", "responsive frame"],
+    "runtime_keeps": ["its own architecture, renderer, physics, audio and loader"],
+    "file_access": "File System Access API or folder input in the page; never uploaded"
+  }
+}
