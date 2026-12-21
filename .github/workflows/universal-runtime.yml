@@ -1,0 +1,176 @@
+name: universal runtime
+
+# AIGAMERIA universal runtime layer — real browser run.
+#
+#   runtime  opens runtimes/index.html (served from this branch by
+#            python3 http.server), loads the official runtime libraries
+#            downloaded into runtimes/ and mounts, boots, inputs, fullscreens,
+#            saves, loads, destroys and recovers the six archive-verified
+#            games through the adapter, in desktop Chrome, the Pixel 7 profile
+#            (Android Chrome emulation) and the iPhone 13 profile (WebKit,
+#            iOS Safari emulation). A browser that cannot start is BLOCKED.
+#   report   reads the real evidence the run wrote and commits the report to
+#            this branch. Never merges into main, never deploys.
+
+on:
+  push:
+    branches:
+      - 'feat/universal-runtime-integration'
+    paths:
+      - 'runtimes/**'
+      - 'tests/universal-runtime.mjs'
+      - 'tests/package.json'
+      - '.github/workflows/universal-runtime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: universal-runtime
+  cancel-in-progress: false
+
+env:
+  RUNTIME_BASE_URL: http://127.0.0.1:4180
+
+jobs:
+  runtime:
+    name: universal runtime layer, real browsers
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/universal-runtime-integration
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Everything parses
+        run: |
+          set -euo pipefail
+          cp runtimes/aigameria-runtime-layer.js /tmp/aigameria-runtime-layer.mjs
+          node --check /tmp/aigameria-runtime-layer.mjs
+          node --check tests/universal-runtime.mjs
+          echo 'the runtime layer and the browser test parse'
+
+      - name: Install Playwright, Chromium and WebKit
+        working-directory: tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium webkit || npx playwright install chromium webkit || npx playwright install chromium
+
+      - name: The universal runtime layer in real browsers
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4180 --bind 127.0.0.1 &
+          SERVER=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4180/runtimes/index.html > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          if command -v xvfb-run > /dev/null 2>&1; then
+            RUNTIME_BASE_URL=http://127.0.0.1:4180 xvfb-run -a node tests/universal-runtime.mjs
+          else
+            RUNTIME_BASE_URL=http://127.0.0.1:4180 node tests/universal-runtime.mjs
+          fi
+          kill "$SERVER" || true
+
+      - name: Keep the real execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: universal-runtime-evidence
+          path: runtimes/evidence
+          if-no-files-found: warn
+          retention-days: 14
+
+  report:
+    name: Universal runtime report
+    needs: runtime
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/universal-runtime-integration
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Take the evidence artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: universal-runtime-evidence
+          path: runtimes/evidence
+
+      - name: Write the per-runtime execution report
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const file = "runtimes/evidence/universal-runtime-evidence.json";
+            if (!fs.existsSync(file)) {
+              fs.writeFileSync("RUNTIMES-REAL-EXECUTION-REPORT.md", "# Universal runtime — real execution\n\nNo evidence was written in this run.\n");
+              console.log("no runtime evidence was written");
+              process.exit(0);
+            }
+            const data = JSON.parse(fs.readFileSync(file, "utf8"));
+            const lines = [
+              "# AIGAMERIA — Universal Runtime Layer: real execution report",
+              "",
+              `Written ${data.at}. Branch \`feat/universal-runtime-integration\`. \`main\` untouched, never merged, never deployed.`,
+              "",
+              "Every status below comes from the evidence this run wrote (`runtimes/evidence/universal-runtime-evidence.json`) and the screenshots next to it.",
+              "",
+              "| profile | device | browser | status | PASS | PARTIAL | BLOCKED | FAIL | why |",
+              "|---|---|---|---|---|---|---|---|---|",
+            ];
+            for (const one of data.profiles || []) {
+              const count = (status) => (one.games || []).filter((g) => g.status === status).length;
+              lines.push(`| ${one.profile} | ${one.realDevice ? "real desktop browser" : "emulated device profile, not a physical device"} | ${one.browserVersion || ""} | **${one.status}** | ${count("PASS")} | ${count("PARTIAL")} | ${count("BLOCKED")} | ${count("FAIL")} | ${(one.reasons || []).join("; ")} |`);
+            }
+            lines.push("", "## Runtime libraries loaded from this repository", "", "| profile | library | ready | global | version | licence | error |", "|---|---|---|---|---|---|---|");
+            for (const [profile, libs] of Object.entries(data.libraries || {})) {
+              for (const [id, one] of Object.entries(libs || {})) {
+                lines.push(`| ${profile} | ${id} | ${one.ready ? "yes" : "no"} | ${one.global || "none"} | ${one.version || ""} | ${one.license || ""} | ${one.error || ""} |`);
+              }
+            }
+            lines.push("", "## Per-game adapter contract", "", "| profile | game | status | boot ms | frame | input changed | fullscreen | slot saved → loaded | reasons |", "|---|---|---|---|---|---|---|---|---|");
+            for (const one of data.profiles || []) {
+              for (const game of one.games || []) {
+                lines.push(`| ${one.profile} | ${game.id} | **${game.status}** | ${game.bootMs || 0} | ${game.frameUrl || ""} | ${game.inputChanged === null ? "not run" : game.inputChanged ? "observed" : "unchanged"} | ${game.fullscreen === null ? "not run" : game.fullscreen ? "entered" : "refused"} | ${game.slot && game.slot.saved ? "yes" : "no"} → ${game.slot && game.slot.loaded ? "yes" : "no"} (${game.slot && game.slot.current || ""}) | ${(game.reasons || []).join("; ")} |`);
+              }
+            }
+            lines.push("", "## Error recovery", "");
+            for (const one of data.profiles || []) {
+              const rec = one.checks && one.checks.recovery;
+              lines.push(`- ${one.profile}: missing runtime ${rec && rec.missingBooted ? "booted an error page" : "reported an error"}; remount recovered: ${rec && rec.recovered ? "yes" : "no"}`);
+            }
+            lines.push("", "## Limitations", "",
+              "- The Pixel 7 and iPhone 13 profiles are Playwright device profiles, not physical phones.",
+              "- The six games are the archive'\''s own verified external pages (Chromium probes, run 50051604149, 2026-12-17); the layer mounts and boots them, it does not copy them.",
+              "- EmulatorJS is stored as its loader only (its data/ folder and the visitor'\''s ROM are not included); Nostalgist, Ruffle and js-dos are official downloaded builds with their own licences.",
+              "- OpenSA is a separate build (see opensa repo); this layer lists it and does not claim it playable until its own boot and a legal GTA SA folder are verified.",
+              "");
+            fs.writeFileSync("RUNTIMES-REAL-EXECUTION-REPORT.md", lines.join("\n"));
+            fs.writeFileSync("runtimes/evidence/execution-status.json", JSON.stringify((data.profiles || []).map((one) => ({ profile: one.profile, status: one.status })), null, 2));
+            console.log("RUNTIME REPORT " + JSON.stringify((data.profiles || []).map((one) => one.profile + ":" + one.status)));
+          '
+
+      - name: Commit the report and the evidence to this branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RUNTIMES-REAL-EXECUTION-REPORT.md runtimes/evidence
+          if git diff --cached --quiet; then
+            echo 'the universal runtime report wrote no change'
+          else
+            git commit -m "docs: the universal runtime layer real execution report and its browser evidence"
+            git push origin HEAD:feat/universal-runtime-integration
+            echo 'pushed the universal runtime report to feat/universal-runtime-integration'
+          fi

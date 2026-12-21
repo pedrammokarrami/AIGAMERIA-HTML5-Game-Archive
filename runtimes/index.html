@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIGAMERIA — Universal Game Runtime Layer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d12'/%3E%3Crect x='6' y='7' width='20' height='5' fill='none' stroke='%235be49b' stroke-width='2'/%3E%3Crect x='6' y='15' width='20' height='4' fill='%231d2230'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%231d2230'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #05070b; color: #e8eaf0; font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; min-height: 100vh; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #1a2232; }
+  header h1 { font-size: 14px; margin: 0; letter-spacing: .1em; text-transform: uppercase; }
+  header .grow { flex: 1; }
+  #status { color: #9aa0ab; font-size: 12px; }
+  main { padding: 16px; display: grid; gap: 16px; grid-template-columns: 320px 1fr; }
+  section { background: #0b0f18; border: 1px solid #1a2232; border-radius: 12px; padding: 12px; }
+  section h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #7d8595; margin: 0 0 10px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid #121a28; font-size: 12.5px; }
+  .row:first-of-type { border-top: 0; }
+  .row small { color: #7d8595; display: block; }
+  button { font: inherit; font-size: 12px; padding: 7px 10px; border-radius: 8px; border: 1px solid #2c374c; background: #162032; color: #e8eaf0; cursor: pointer; }
+  button.primary { background: #1f6feb; border-color: #3b8bff; }
+  button:disabled { opacity: .45; cursor: default; }
+  #stage { position: relative; min-height: 420px; background: #070b12; border: 1px solid #1a2232; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  #stage-hud { display: flex; gap: 12px; padding: 8px 10px; font-size: 11.5px; color: #9aa0ab; border-bottom: 1px solid #1a2232; flex-wrap: wrap; }
+  #host { flex: 1; position: relative; min-height: 380px; }
+  .runtime-frame { width: 100%; height: 100%; min-height: 380px; border: 0; background: #000; display: block; }
+  #log { font-size: 11.5px; color: #7d8595; white-space: pre-wrap; max-height: 110px; overflow: auto; margin-top: 8px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .card { text-align: left; padding: 10px; border-radius: 10px; border: 1px solid #1c2638; background: #0e1524; cursor: pointer; }
+  .card[aria-pressed="true"] { border-color: #3b8bff; box-shadow: 0 0 0 1px #3b8bff inset; }
+  a { color: #8bb4ff; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AIGAMERIA · Universal Game Runtime Layer</h1>
+  <span class="grow"></span>
+  <span id="status">idle</span>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Runtime libraries (downloaded builds)</h2>
+      <div id="libraries"></div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Verified games (archive probes, 2026-12-17)</h2>
+      <div id="games" class="cards"></div>
+    </section>
+  </div>
+  <section>
+    <h2 id="stage-title">Stage</h2>
+    <div id="stage">
+      <div id="stage-hud">
+        <span id="hud-game">—</span>
+        <span id="hud-boot">—</span>
+        <span id="hud-mem">—</span>
+      </div>
+      <div id="host"></div>
+    </div>
+    <div class="row" style="border-top:0; padding-top:10px; flex-wrap:wrap">
+      <span>
+        <button id="btn-boot" class="primary" type="button" disabled>Boot</button>
+        <button id="btn-fullscreen" type="button" disabled>Fullscreen</button>
+        <button id="btn-save" type="button" disabled>Save slot 1</button>
+        <button id="btn-load" type="button">Load slot 1</button>
+        <button id="btn-destroy" type="button" disabled>Destroy</button>
+      </span>
+    </div>
+    <div id="log">ready — pick a runtime library or a verified game.</div>
+  </section>
+</main>
+<script type="module">
+  import { RuntimeLayer, VERIFIED_GAMES, LIBRARIES } from './aigameria-runtime-layer.js';
+
+  const log = document.getElementById('log');
+  const status = document.getElementById('status');
+  const host = document.getElementById('host');
+  const hudGame = document.getElementById('hud-game');
+  const hudBoot = document.getElementById('hud-boot');
+  const hudMem = document.getElementById('hud-mem');
+  const buttons = {
+    boot: document.getElementById('btn-boot'), fullscreen: document.getElementById('btn-fullscreen'),
+    save: document.getElementById('btn-save'), load: document.getElementById('btn-load'), destroy: document.getElementById('btn-destroy'),
+  };
+  const lines = [];
+  window.__runtimeLog = lines;
+  function say(message) {
+    lines.push(message);
+    log.textContent = lines.slice(-8).join('\n');
+    if (window.__runtimeLog.length > 200) window.__runtimeLog.shift();
+  }
+  const layer = new RuntimeLayer({
+    host,
+    onEvent(event) {
+      if (event.type === 'error') say('error: ' + (event.detail && event.detail.message || event.detail));
+      if (event.type === 'exit') say('destroyed ' + (event.detail && event.detail.game || ''));
+    },
+  });
+  window.__runtimeLayer = layer;
+
+  function refresh() {
+    const s = layer.stats;
+    status.textContent = layer.status + (layer.game ? ' · ' + layer.game.id : '');
+    hudGame.textContent = layer.game ? layer.game.title : '—';
+    hudBoot.textContent = s.boots ? s.bootMs + ' ms' : '—';
+    const m = layer.memory();
+    hudMem.textContent = m ? (m.usedJsHeapSize / 1048576).toFixed(1) + ' MiB heap' : 'memory n/a';
+    const mounted = Boolean(layer.frame);
+    buttons.boot.disabled = !mounted || layer.status === 'BOOTED';
+    buttons.fullscreen.disabled = !mounted;
+    buttons.save.disabled = !mounted;
+    buttons.destroy.disabled = !mounted;
+    document.getElementById('stage-title').textContent = layer.game ? 'Stage · ' + layer.game.title + ' (' + layer.game.runtime + ')' : 'Stage';
+    for (const card of document.querySelectorAll('.card')) {
+      card.setAttribute('aria-pressed', String(Boolean(layer.game && layer.game.id === card.dataset.game)));
+    }
+  }
+  setInterval(refresh, 250);
+
+  const libraries = document.getElementById('libraries');
+  for (const [id, library] of Object.entries(LIBRARIES)) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const info = document.createElement('div');
+    info.innerHTML = `<strong>${library.name}</strong><small>${library.license} · ${library.platforms.join(', ')}</small>`;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Load';
+    button.dataset.library = id;
+    const state = document.createElement('small');
+    state.dataset.libraryState = id;
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      const record = await layer.loadLibrary(id);
+      state.textContent = record.ready ? 'loaded' + (record.global ? ' · ' + record.global : ' · no global') : (record.error || 'not loaded');
+      say(record.ready ? `library ${id} ${record.version} loaded` + (record.global ? ' (' + record.global + ')' : '') : 'library ' + id + ': ' + record.error);
+      refresh();
+    });
+    row.append(info, button, state);
+    libraries.append(row);
+  }
+
+  const games = document.getElementById('games');
+  for (const game of VERIFIED_GAMES) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card';
+    card.dataset.game = game.id;
+    card.innerHTML = `<strong>${game.title}</strong><small>${game.runtime}</small>`;
+    card.addEventListener('click', () => {
+      layer.mount({ game });
+      say('mounted ' + game.title + ' (' + game.runtime + ')');
+      refresh();
+    });
+    games.append(card);
+  }
+
+  buttons.boot.addEventListener('click', async () => {
+    say('booting…');
+    const result = await layer.boot();
+    say(result.booted ? `booted in ${result.bootMs} ms` : 'boot failed: ' + result.error);
+    refresh();
+  });
+  buttons.fullscreen.addEventListener('click', async () => {
+    const on = !document.fullscreenElement;
+    const result = await layer.setFullscreen(on);
+    say(result.error ? 'fullscreen: ' + result.error : 'fullscreen ' + (result.fullscreen ? 'on' : 'off'));
+    refresh();
+  });
+  buttons.save.addEventListener('click', () => { const r = layer.saveSlot(1); say(r.saved ? 'slot 1 saved: ' + r.record.game : 'save: ' + r.error); refresh(); });
+  buttons.load.addEventListener('click', async () => { const r = await layer.loadSlot(1); say(r.loaded ? 'slot 1 restored: ' + r.game + (r.booted.booted ? ' (booted ' + r.booted.bootMs + ' ms)' : '') : 'load: ' + r.error); refresh(); });
+  buttons.destroy.addEventListener('click', () => { layer.destroy(); say('destroyed'); refresh(); });
+  refresh();
+</script>
+</body>
+</html>
