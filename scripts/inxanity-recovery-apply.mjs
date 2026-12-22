@@ -296,6 +296,7 @@ lines.push(`- Not recovered: **${report.summary.not_recovered}**`);
 lines.push(`- No candidate URL: **${report.summary.no_candidate_url}**`);
 lines.push(`- Still unresolved titles: **${report.summary.still_unresolved}** of ${rows.length} INXANITY non-playable titles ${JSON.stringify(inxanityCounts)}`);
 lines.push(`- Canonical probes added to \`${PROBES_FILE}\`: ${addedProbes.length}`);
+lines.push(`- Canonical limits kept at PARTIALLY_PLAYABLE: ${Object.keys(CANONICAL_LIMITS).length} (${Object.keys(CANONICAL_LIMITS).join(', ')})`);
 lines.push('');
 lines.push('Each title keeps its INXANITY verdict and reason and its measured recovery result. An HTTP answer alone is never playable: a port is recovered only when a real Chromium probe found a rendered game surface, real input changed it, the loading marker cleared and no page error was thrown. A game that only loads is not PLAYABLE.');
 lines.push('');
