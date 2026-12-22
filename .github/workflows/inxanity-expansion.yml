@@ -91,7 +91,7 @@ jobs:
             echo "No expansion registration changes to commit."
             exit 0
           fi
-          git commit -m "feat: register the probe-verified expansion games in the archive catalog [skip ci]"
+          git commit -m "feat: register the probe-verified expansion games in the archive catalog"
           for attempt in 1 2 3 4 5; do
             if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
               exit 0
