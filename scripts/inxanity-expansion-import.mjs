@@ -74,9 +74,13 @@ const COLLECTION_GENRES = {
   'tacit': 'party',
   'tank': 'action'
 };
-// "2048" already exists in the Archive catalog as the original game, so this
-// collection game keeps its own distinct title and id.
-const COLLECTION_TITLES = { '2048': '2048 (channingbreeze/games)' };
+// "2048" already exists in the Archive catalog as the original game, and the
+// README lists two games both titled "Flappybird" (flappybird and the Phaser 3
+// folder flappybird3), so they keep their own distinct titles.
+const COLLECTION_TITLES = {
+  '2048': '2048 (channingbreeze/games)',
+  'flappybird3': 'Flappybird (Phaser 3)'
+};
 
 const SOURCES_ADDED = [
   {
