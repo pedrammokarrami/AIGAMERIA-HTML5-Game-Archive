@@ -20,18 +20,103 @@
       "family": "Microsoft",
       "release_year": 2001,
       "browser_track": "browser_candidate",
-      "game_count": 2,
-      "web_port_count": 3,
-      "browser_playable_games": 0,
-      "browser_playable_web_ports": 0,
-      "browser_partial_games": 0,
-      "browser_partial_web_ports": 0
+      "game_count": 3,
+      "web_port_count": 6,
+      "browser_playable_games": 1,
+      "browser_playable_web_ports": 1,
+      "browser_partial_games": 2,
+      "browser_partial_web_ports": 2
     }
   },
-  "count": 2,
-  "browser_playable_games": [],
-  "browser_partial_games": [],
+  "count": 3,
+  "browser_playable_games": [
+    "the-simpsons-hit-and-run"
+  ],
+  "browser_partial_games": [
+    "halo-ce-mobile",
+    "halo-combat-evolved"
+  ],
   "games": [
+    {
+      "id": "halo-ce-mobile",
+      "title": "Halo CE Mobile",
+      "aliases": [],
+      "developer": null,
+      "publisher": null,
+      "original_release_year": 2001,
+      "genre": [
+        "first-person-shooter",
+        "multiplayer"
+      ],
+      "original_platform": "xbox-classic",
+      "platform_releases": [
+        {
+          "platform": "windows-classic",
+          "release_year": null,
+          "is_original": false,
+          "region": null,
+          "notes": null
+        },
+        {
+          "platform": "xbox-classic",
+          "release_year": null,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "BanTrev, exenu",
+          "source_url": "https://www.hcemobile.com/",
+          "source_repository": null,
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "WebAssembly"
+          ],
+          "engine": "its engine",
+          "launch_url": "https://www.hcemobile.com/",
+          "launch_method": "external",
+          "iframe_supported": true,
+          "controller_support": [
+            "touch"
+          ],
+          "keyboard_support": null,
+          "gamepad_support": null,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": true,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [
+            "The game disc and files from the copy you own (INXANITY marks this port \"Needs your disc\")."
+          ],
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-21",
+          "known_issues": [
+            "INXANITY says this port needs a free account on the game's own site.",
+            "INXANITY marks this port \"Needs your disc\": the game files from the copy you own are required.",
+            "Probe note: it rendered a DOM page, not a canvas/video game surface.",
+            "it rendered a DOM page, not a canvas/video game surface"
+          ],
+          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "web_port_release_year": null,
+          "notes": [
+            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/halo-ce-mobile)."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Imported from INXANITY Games: https://www.inxanitylabs.com/games/halo-ce-mobile",
+        "Fan project by BanTrev, not affiliated with Microsoft, Xbox Game Studios or Bungie. Bring your own copy of the game.",
+        "Halo: Combat Evolved on any phone or PC, with matchmaking, custom games and online co-op."
+      ]
+    },
     {
       "id": "halo-combat-evolved",
       "title": "Halo: Combat Evolved",
@@ -94,11 +179,51 @@
           "notes": [
             "Only a web build with the user's original game files is documented; no game data is copied."
           ]
+        },
+        {
+          "name": "exenu",
+          "source_url": "https://halo.exenu.co.uk/",
+          "source_repository": null,
+          "technology": [
+            "HTML5",
+            "JavaScript"
+          ],
+          "engine": null,
+          "launch_url": "https://halo.exenu.co.uk/",
+          "launch_method": "external",
+          "iframe_supported": true,
+          "controller_support": [
+            "keyboard",
+            "mouse"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-21",
+          "known_issues": [
+            "Probe note: real input did not change the picture in the probe.",
+            "real input did not change the picture in the probe"
+          ],
+          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "web_port_release_year": null,
+          "notes": [
+            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/halo-ce)."
+          ]
         }
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [
+        "INXANITY Games: https://www.inxanitylabs.com/games/halo-ce (Halo: Combat Evolved) adds this source port to the existing archive game."
+      ]
     },
     {
       "id": "the-simpsons-hit-and-run",
@@ -149,7 +274,7 @@
           "engine": "recompiled RenderWare game build (details in source)",
           "launch_url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie",
           "launch_method": "external",
-          "iframe_supported": null,
+          "iframe_supported": true,
           "controller_support": [
             "keyboard",
             "mouse"
@@ -166,12 +291,12 @@
           "asset_requirements": [
             "Not stated by the curated listing; original game assets may be required."
           ],
-          "verification_status": "UNVERIFIED",
-          "last_verified": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-21",
           "known_issues": [
             "Curated source calls it a WebAssembly version for desktop browsers; asset requirements are not stated."
           ],
-          "test_report": null,
+          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
           "web_port_release_year": null,
           "notes": []
         },
@@ -214,11 +339,46 @@
           "notes": [
             "A second web approach to the same game; deduplicated into one game record."
           ]
+        },
+        {
+          "name": "WASM Arcade",
+          "source_url": "https://wasmarcade.com/simpsons",
+          "source_repository": null,
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "WebAssembly"
+          ],
+          "engine": null,
+          "launch_url": "https://wasmarcade.com/simpsons",
+          "launch_method": "external",
+          "iframe_supported": null,
+          "controller_support": [],
+          "keyboard_support": null,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": null,
+          "known_issues": [],
+          "test_report": null,
+          "web_port_release_year": null,
+          "notes": [
+            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/simpsons-hit-and-run)."
+          ]
         }
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [
+        "INXANITY Games: https://www.inxanitylabs.com/games/simpsons-hit-and-run (The Simpsons: Hit & Run) adds this source port to the existing archive game."
+      ]
     }
   ]
 }

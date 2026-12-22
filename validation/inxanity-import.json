@@ -1,0 +1,4590 @@
+{
+  "schema_version": "aigameria.archive-inxanity-import/1",
+  "generated_at": "2026-12-22T08:26:47.228Z",
+  "checked_at": "2026-12-22",
+  "status": "PASS",
+  "payload_file": "incoming/inxanity-payload.json",
+  "payload_generated_at": "2026-12-21",
+  "evidence_url": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+  "counts": {
+    "archive_before": {
+      "games": 48,
+      "platforms": 38,
+      "genres": 25,
+      "sources": 15
+    },
+    "payload": {
+      "inxanity_titles": 306,
+      "game_additions": 284,
+      "game_merges": 22,
+      "platform_additions": 2,
+      "genre_additions": 10,
+      "ports_added": 414
+    },
+    "archive_after": {
+      "games": 332,
+      "platforms": 40,
+      "genres": 35,
+      "sources": 16,
+      "web_ports": 466
+    },
+    "inxanity_titles_represented": 306,
+    "inxanity_new_titles": 284,
+    "inxanity_merged_titles": 22,
+    "evidence_playable_or_partial_rows_applied": 214,
+    "evidence_rows_with_url_verified": 290,
+    "existing_archive_ports_updated_by_evidence": 9,
+    "duplicate_game_ids": 0
+  },
+  "after_metrics": {
+    "games": {
+      "total": 332,
+      "with_web_ports": 332,
+      "with_playable_web_port": 75,
+      "with_partial_web_port_only": 145,
+      "by_best_status": {
+        "PLAYABLE": 75,
+        "PARTIALLY_PLAYABLE": 145,
+        "EXTERNAL_ONLY": 82,
+        "NEEDS_ASSETS": 5,
+        "BROKEN": 3,
+        "UNVERIFIED": 5,
+        "UNAVAILABLE": 17
+      },
+      "by_legal_status": {
+        "OPEN_LICENSE": 5,
+        "UNVERIFIED": 322,
+        "PARTIAL_OPEN_LICENSE": 5
+      },
+      "open_license": 5,
+      "partial_open_license": 5,
+      "unverified_legal": 322,
+      "multi_port_games": [
+        {
+          "id": "doom",
+          "title": "Doom",
+          "web_port_count": 3,
+          "web_ports": [
+            {
+              "name": "Silent Space Marine multiplayer build",
+              "verification_status": "UNVERIFIED"
+            },
+            {
+              "name": "wasm-doom source port",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "warcraft-ii",
+          "title": "Warcraft II: Tides of Darkness",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "DOS.Zone js-dos build",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "dos.games",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "half-life",
+          "title": "Half-Life",
+          "web_port_count": 3,
+          "web_ports": [
+            {
+              "name": "WebXash (Xash3D-FWGS browser build)",
+              "verification_status": "PLAYABLE"
+            },
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "pixelsuft",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "counter-strike-1-6",
+          "title": "Counter-Strike 1.6",
+          "web_port_count": 4,
+          "web_ports": [
+            {
+              "name": "CSJS browser port",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "WebXash (browser GoldSrc build)",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "Combat Skirmish, INXANITY Player: Surfd (surf)",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "INXANITY Player: Surfd (surf)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "quake",
+          "title": "Quake",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "NetQuake.io",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Quake-SRP",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "quake-iii-arena",
+          "title": "Quake III Arena",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Q3JS",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "q3.pieter.com",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "grand-theft-auto-iii",
+          "title": "Grand Theft Auto III",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "wasmarcade.com/gta3",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "quenq.com",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "the-simpsons-hit-and-run",
+          "title": "The Simpsons: Hit & Run",
+          "web_port_count": 3,
+          "web_ports": [
+            {
+              "name": "shar-wasm",
+              "verification_status": "PLAYABLE"
+            },
+            {
+              "name": "Vheissu Three.js reconstruction",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "WASM Arcade",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "need-for-speed-most-wanted",
+          "title": "Need for Speed: Most Wanted",
+          "web_port_count": 6,
+          "web_ports": [
+            {
+              "name": "NFSMW Online",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "INXANITY Player, Lauta, Slayoner (gamingretro), Most Wanted Online, Reeyuki (GitHub)",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Lauta",
+              "verification_status": "PLAYABLE"
+            },
+            {
+              "name": "Slayoner (gamingretro)",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Most Wanted Online",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Reeyuki (GitHub)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "diablo",
+          "title": "Diablo",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "DiabloWeb",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "johnimril (DevilutionX web)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "minecraft-1-8-8",
+          "title": "Minecraft 1.8.8",
+          "web_port_count": 8,
+          "web_ports": [
+            {
+              "name": "EaglercraftX 1.8.8",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "INXANITY Player: Minecraft Pocket Edition",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "INXANITY Player: Minecraft 1.5.2",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "INXANITY Player: Minecraft Beta 1.7.3",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "INXANITY Player: Minecraft Beta 1.3",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "INXANITY Player: Minecraft Alpha 1.2.6",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "INXANITY Player: Minecraft Indev",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "lemon-web.net",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "tomb-raider",
+          "title": "Tomb Raider",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "OpenLara",
+              "verification_status": "BROKEN"
+            },
+            {
+              "name": "XProger (OpenLara)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "formula-one-06",
+          "title": "Formula One 06",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "F1 2006 Online",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Slayoner / snuri00",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "tekken-5",
+          "title": "Tekken 5",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Tekken 5 Online",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Slayoner",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "ssx-3",
+          "title": "SSX 3",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "SSX 3 Online",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Slayoner / snuri00",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "god-of-war-chains-of-olympus",
+          "title": "God of War: Chains of Olympus",
+          "web_port_count": 3,
+          "web_ports": [
+            {
+              "name": "PSP Web Recomp",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "halo-combat-evolved",
+          "title": "Halo: Combat Evolved",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Halo: Combat Evolved browser port",
+              "verification_status": "NEEDS_ASSETS"
+            },
+            {
+              "name": "exenu",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "gta-v",
+          "title": "GTA V",
+          "web_port_count": 4,
+          "web_ports": [
+            {
+              "name": "playgta5.com",
+              "verification_status": "PLAYABLE"
+            },
+            {
+              "name": "v2.fiveplay.lol",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "fiveplay.lol",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "gta5-87g.pages.dev",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "gta-vice-city",
+          "title": "GTA Vice City",
+          "web_port_count": 3,
+          "web_ports": [
+            {
+              "name": "WASM Arcade, quenq.com, gta.rabisco.net",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "quenq.com",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "gta.rabisco.net",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "fnaf",
+          "title": "Five Nights at Freddy's",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "fnaffree.io",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "cricket-07",
+          "title": "Cricket 07",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "dhaiwat",
+              "verification_status": "PLAYABLE"
+            },
+            {
+              "name": "cricket07.net",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "burnout-3",
+          "title": "Burnout 3: Takedown",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "hollow-knight",
+          "title": "Hollow Knight",
+          "web_port_count": 4,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "dezm0n (JustPlayWeb)",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "fnaffree.io",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "hollowknight.io",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "guitar-hero-3",
+          "title": "Guitar Hero III",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "lasvegasherogame.com, gh3.thediaryofchris.net",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "gh3.thediaryofchris.net",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "cuphead-wally-warbles",
+          "title": "Cuphead Boss Fight: Wally Warbles (fan game)",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "PizzaGut (Scratch)",
+              "verification_status": "PLAYABLE"
+            },
+            {
+              "name": "hollowknight.io",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "pes-2014",
+          "title": "PES 2014",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Slayoner",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "need-for-speed-underground-2",
+          "title": "Need for Speed: Underground 2",
+          "web_port_count": 7,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Slayoner",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Slayoner (gamingretro)",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "nfsu2.xyz",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "NFSU2 Modded (djsn4ke)",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "PlayTab NFSU2 Online",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "INXANITY Player: Need for Speed: Underground 2 (GBA)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "tekken-5-dark-resurrection",
+          "title": "Tekken 5: Dark Resurrection",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Slayoner",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Lauta",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "cod-waw-zombies",
+          "title": "World at War Zombies",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "waw.fun",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "zombies.concentric.live",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "super-monkey-ball",
+          "title": "Super Monkey Ball",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "TwilightPB",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "dragon-ball-bt3",
+          "title": "Dragon Ball Z: Budokai Tenkaichi 3",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "dragonballbt3.online",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "gta-chinatown-wars",
+          "title": "GTA: Chinatown Wars",
+          "web_port_count": 3,
+          "web_ports": [
+            {
+              "name": "INXANITY Player, gta-chinatown-wars.pages.dev, PlayTab",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "gta-chinatown-wars.pages.dev",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "mario-kart-64",
+          "title": "Mario Kart 64",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "AgentiLoop",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "olivers.tools",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "super-mario-galaxy",
+          "title": "Super Mario Galaxy",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "T4ctica1",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "raw.githack.com (original repo)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "team-fortress-2",
+          "title": "Team Fortress 2",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "tf2.riddy.workers.dev",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "cuphead",
+          "title": "Cuphead",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player, Lauta (Tazita de Merlo)",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Lauta (Tazita de Merlo)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "hotline-miami",
+          "title": "Hotline Miami",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "mdecombax",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "stardew-valley",
+          "title": "Stardew Valley",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "degloved.net",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "lethal-company",
+          "title": "Lethal Company",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "wasm.rip (port by crax)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "inscryption",
+          "title": "Inscryption",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "wasm.rip (port by reeyuki)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "bendy",
+          "title": "Bendy and the Ink Machine",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "funny-school.github.io",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "oneshot",
+          "title": "OneShot: World Machine Edition",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "wasm.rip (port by shayder)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "helltaker",
+          "title": "Helltaker",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "wasm.rip (port by shxyder)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "brotato",
+          "title": "Brotato Paws n' Claws",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "wasm.rip (port by dude)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "plague-inc",
+          "title": "Plague Inc",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "wasm.rip (port by reeyuki)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "lobotomy-corporation",
+          "title": "Lobotomy Corporation",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "wasm.rip (port by reeyuki)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "dice-a-million",
+          "title": "Dice A Million",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "ubghyper.github.io",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "beatblock",
+          "title": "Beatblock",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "wasm.rip (port by sunsuke)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "ages-of-conflict",
+          "title": "Ages of Conflict",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "wasm.rip (port by sexyplankton)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "resident-evil-4",
+          "title": "Resident Evil 4",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Slayoner / snuri00",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "downhill-domination",
+          "title": "Downhill Domination",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "dragon-ball-z-budokai-tenkaichi-2",
+          "title": "Dragon Ball Z Budokai Tenkaichi 2",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Slayoner / snuri00",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "fifa-street",
+          "title": "FIFA Street",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "fifa-11",
+          "title": "FIFA 11",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Slayoner / snuri00",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "fifa-13",
+          "title": "FIFA 13",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Slayoner / snuri00",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "fifa-street-2",
+          "title": "FIFA Street 2",
+          "web_port_count": 3,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Slayoner",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "crisis-core-final-fantasy-vii",
+          "title": "Crisis Core: Final Fantasy VII",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "god-of-war-ghost-of-sparta",
+          "title": "God of War: Ghost of Sparta",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player, PlayTab",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "meat-boy",
+          "title": "Meat Boy",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Jonathan McEntee and Edmund McMillen",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "sonic-mania-plus",
+          "title": "Sonic Mania Plus",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Crunch Arcade (web port)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "unreal-tournament-2004",
+          "title": "Unreal Tournament 2004",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Unreal Engine Web Ports (fan project)",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "ut2004.dev",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "tomb-raider-legend",
+          "title": "Tomb Raider: Legend",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "def-jam-fight-for-ny-the-takeover",
+          "title": "Def Jam: Fight for NY - The Takeover",
+          "web_port_count": 3,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Lauta",
+              "verification_status": "PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "gran-turismo-psp",
+          "title": "Gran Turismo (PSP)",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "devil-may-cry-3",
+          "title": "Devil May Cry 3: Dante's Awakening",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "vexx",
+          "title": "Vexx",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "daxter",
+          "title": "Daxter",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "resident-evil-code-veronica-x",
+          "title": "Resident Evil Code: Veronica X",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "bully-canis-canem-edit",
+          "title": "Bully (Canis Canem Edit)",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "driv3r",
+          "title": "DRIV3R",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "def-jam-fight-for-ny",
+          "title": "Def Jam: Fight for NY",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "pursuit-force",
+          "title": "Pursuit Force",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "kingdom-hearts-birth-by-sleep",
+          "title": "Kingdom Hearts: Birth by Sleep",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "metal-gear-solid-peace-walker",
+          "title": "Metal Gear Solid: Peace Walker",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "metal-gear-solid-portable-ops",
+          "title": "Metal Gear Solid: Portable Ops",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "metal-gear-solid-portable-ops-plus",
+          "title": "Metal Gear Solid: Portable Ops Plus",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "enter-the-matrix",
+          "title": "Enter the Matrix",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "grand-theft-auto-iv",
+          "title": "GTA IV",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "gta-vice-city-stories",
+          "title": "GTA: Vice City Stories",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "assassins-creed-bloodlines",
+          "title": "Assassin's Creed: Bloodlines",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "true-crime-new-york-city",
+          "title": "True Crime: New York City",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "star-wars-battlefront-2",
+          "title": "Star Wars: Battlefront 2",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "killzone",
+          "title": "Killzone",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "metal-gear-acid",
+          "title": "Metal Gear Acid",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "medal-of-honor-heroes",
+          "title": "Medal of Honor: Heroes",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "socom-fireteam-bravo",
+          "title": "SOCOM: U.S. Navy SEALs Fireteam Bravo 3",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "ratchet-clank-size-matters",
+          "title": "Ratchet & Clank: Size Matters",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "shadow-of-the-colossus",
+          "title": "Shadow of the Colossus",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "spyro-enter-the-dragonfly",
+          "title": "Spyro: Enter the Dragonfly",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "hitman-blood-money",
+          "title": "Hitman: Blood Money",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "black",
+          "title": "BLACK",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "tony-hawks-american-wasteland",
+          "title": "Tony Hawk's American Wasteland",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "dantes-inferno",
+          "title": "Dante's Inferno",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "cave-story",
+          "title": "Cave Story",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "midzer (web build), NXEngine-evo contributors",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "sandspiel",
+          "title": "Sandspiel",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Max Bittker (sandspiel.club)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "gta-san-andreas-ps2-version",
+          "title": "GTA San Andreas PS2 Version",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player, pixr.dev (PIXR GTA)",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "pixr.dev (PIXR GTA)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "pes-2013",
+          "title": "PES 2013",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "OptiProjects",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "fifa-10",
+          "title": "FIFA 10",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Slayoner",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "need-for-speed-carbon",
+          "title": "Need for Speed: Carbon",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "unknown (nfscrb.xyz)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "gta-san-andreas",
+          "title": "GTA San Andreas",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Lauta (Galavic), quenq.com",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "quenq.com",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "resident-evil-1996",
+          "title": "Resident Evil (1996)",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "Fliperama 3D, lemon-web.net",
+              "verification_status": "PLAYABLE"
+            },
+            {
+              "name": "lemon-web.net",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "the-getaway-black-monday",
+          "title": "The Getaway: Black Monday",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "PlayTab",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "blasphemous",
+          "title": "Blasphemous",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "Reeyuki (blasphomeus-webport.pages.dev)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        },
+        {
+          "id": "the-baby-in-yellow",
+          "title": "The Baby In Yellow",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "PARTIALLY_PLAYABLE"
+            },
+            {
+              "name": "Zaddy (tbiy.zaddy.space)",
+              "verification_status": "EXTERNAL_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "mr-president",
+          "title": "Mr. President!",
+          "web_port_count": 2,
+          "web_ports": [
+            {
+              "name": "INXANITY Player",
+              "verification_status": "EXTERNAL_ONLY"
+            },
+            {
+              "name": "down1oads (mrport)",
+              "verification_status": "PLAYABLE"
+            }
+          ]
+        }
+      ]
+    },
+    "web_ports": {
+      "total": 466,
+      "playable": 75,
+      "partially_playable": 145,
+      "external_only": 208,
+      "needs_assets": 11,
+      "unverified": 6,
+      "broken": 4,
+      "unavailable": 17,
+      "by_status": {
+        "PLAYABLE": 75,
+        "PARTIALLY_PLAYABLE": 145,
+        "EXTERNAL_ONLY": 208,
+        "NEEDS_ASSETS": 11,
+        "BROKEN": 4,
+        "UNVERIFIED": 6,
+        "UNAVAILABLE": 17
+      }
+    },
+    "platforms": {
+      "total": 40,
+      "with_any_game": 18,
+      "with_playable_browser_game": 13,
+      "with_playable_or_partial_browser_game": 16,
+      "by_family": {
+        "PC & Browser Native": 68,
+        "Microsoft": 153,
+        "Sony": 106,
+        "Nintendo": 12,
+        "Sega": 2,
+        "Arcade": 2,
+        "Atari": 1
+      },
+      "stats": {
+        "nintendo-arcade-classics": {
+          "id": "nintendo-arcade-classics",
+          "name": "Nintendo Arcade / Classics",
+          "family": "Nintendo",
+          "release_year": null,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "nes": {
+          "id": "nes",
+          "name": "Nintendo Entertainment System (NES)",
+          "family": "Nintendo",
+          "release_year": 1983,
+          "browser_track": "browser_candidate",
+          "game_count": 2,
+          "web_port_count": 2,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "snes": {
+          "id": "snes",
+          "name": "Super Nintendo Entertainment System (SNES)",
+          "family": "Nintendo",
+          "release_year": 1990,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "game-boy": {
+          "id": "game-boy",
+          "name": "Game Boy",
+          "family": "Nintendo",
+          "release_year": 1989,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "game-boy-color": {
+          "id": "game-boy-color",
+          "name": "Game Boy Color",
+          "family": "Nintendo",
+          "release_year": 1998,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "game-boy-advance": {
+          "id": "game-boy-advance",
+          "name": "Game Boy Advance",
+          "family": "Nintendo",
+          "release_year": 2001,
+          "browser_track": "research_only",
+          "game_count": 1,
+          "web_port_count": 7,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 1,
+          "browser_partial_web_ports": 1
+        },
+        "nintendo-64": {
+          "id": "nintendo-64",
+          "name": "Nintendo 64",
+          "family": "Nintendo",
+          "release_year": 1996,
+          "browser_track": "browser_candidate",
+          "game_count": 5,
+          "web_port_count": 6,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "nintendo-ds": {
+          "id": "nintendo-ds",
+          "name": "Nintendo DS",
+          "family": "Nintendo",
+          "release_year": 2004,
+          "browser_track": "research_only",
+          "game_count": 2,
+          "web_port_count": 4,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 1,
+          "browser_partial_web_ports": 1
+        },
+        "nintendo-3ds": {
+          "id": "nintendo-3ds",
+          "name": "Nintendo 3DS",
+          "family": "Nintendo",
+          "release_year": 2011,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "playstation": {
+          "id": "playstation",
+          "name": "PlayStation (PS1)",
+          "family": "Sony",
+          "release_year": 1994,
+          "browser_track": "browser_candidate",
+          "game_count": 3,
+          "web_port_count": 5,
+          "browser_playable_games": 2,
+          "browser_playable_web_ports": 2,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "playstation-2": {
+          "id": "playstation-2",
+          "name": "PlayStation 2",
+          "family": "Sony",
+          "release_year": 2000,
+          "browser_track": "browser_candidate",
+          "game_count": 71,
+          "web_port_count": 112,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 37,
+          "browser_partial_web_ports": 37
+        },
+        "psp": {
+          "id": "psp",
+          "name": "PlayStation Portable",
+          "family": "Sony",
+          "release_year": 2004,
+          "browser_track": "browser_candidate",
+          "game_count": 32,
+          "web_port_count": 58,
+          "browser_playable_games": 4,
+          "browser_playable_web_ports": 4,
+          "browser_partial_games": 21,
+          "browser_partial_web_ports": 21
+        },
+        "playstation-vita": {
+          "id": "playstation-vita",
+          "name": "PlayStation Vita",
+          "family": "Sony",
+          "release_year": 2011,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "playstation-3": {
+          "id": "playstation-3",
+          "name": "PlayStation 3",
+          "family": "Sony",
+          "release_year": 2006,
+          "browser_track": "unsupported_research",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "playstation-4": {
+          "id": "playstation-4",
+          "name": "PlayStation 4",
+          "family": "Sony",
+          "release_year": 2013,
+          "browser_track": "unsupported_research",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "sg-1000": {
+          "id": "sg-1000",
+          "name": "SG-1000",
+          "family": "Sega",
+          "release_year": 1983,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "master-system": {
+          "id": "master-system",
+          "name": "Master System",
+          "family": "Sega",
+          "release_year": 1985,
+          "browser_track": "browser_candidate",
+          "game_count": 1,
+          "web_port_count": 1,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "mega-drive": {
+          "id": "mega-drive",
+          "name": "Mega Drive / Genesis",
+          "family": "Sega",
+          "release_year": 1988,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "sega-cd": {
+          "id": "sega-cd",
+          "name": "Sega CD",
+          "family": "Sega",
+          "release_year": 1991,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "game-gear": {
+          "id": "game-gear",
+          "name": "Game Gear",
+          "family": "Sega",
+          "release_year": 1990,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "sega-saturn": {
+          "id": "sega-saturn",
+          "name": "Sega Saturn",
+          "family": "Sega",
+          "release_year": 1994,
+          "browser_track": "research_only",
+          "game_count": 1,
+          "web_port_count": 2,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-2600": {
+          "id": "atari-2600",
+          "name": "Atari 2600",
+          "family": "Atari",
+          "release_year": 1977,
+          "browser_track": "browser_candidate",
+          "game_count": 1,
+          "web_port_count": 1,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-5200": {
+          "id": "atari-5200",
+          "name": "Atari 5200",
+          "family": "Atari",
+          "release_year": 1982,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-7800": {
+          "id": "atari-7800",
+          "name": "Atari 7800",
+          "family": "Atari",
+          "release_year": 1984,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-lynx": {
+          "id": "atari-lynx",
+          "name": "Atari Lynx",
+          "family": "Atari",
+          "release_year": 1989,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "atari-jaguar": {
+          "id": "atari-jaguar",
+          "name": "Atari Jaguar",
+          "family": "Atari",
+          "release_year": 1993,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "ms-dos": {
+          "id": "ms-dos",
+          "name": "MS-DOS",
+          "family": "Microsoft",
+          "release_year": 1981,
+          "browser_track": "browser_candidate",
+          "game_count": 10,
+          "web_port_count": 14,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 2,
+          "browser_partial_web_ports": 2
+        },
+        "windows-classic": {
+          "id": "windows-classic",
+          "name": "Windows Classic Games",
+          "family": "Microsoft",
+          "release_year": 1995,
+          "browser_track": "browser_candidate",
+          "game_count": 139,
+          "web_port_count": 201,
+          "browser_playable_games": 36,
+          "browser_playable_web_ports": 36,
+          "browser_partial_games": 66,
+          "browser_partial_web_ports": 66
+        },
+        "xbox-classic": {
+          "id": "xbox-classic",
+          "name": "Xbox (Classic)",
+          "family": "Microsoft",
+          "release_year": 2001,
+          "browser_track": "browser_candidate",
+          "game_count": 3,
+          "web_port_count": 6,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 2,
+          "browser_partial_web_ports": 2
+        },
+        "xbox-360": {
+          "id": "xbox-360",
+          "name": "Xbox 360",
+          "family": "Microsoft",
+          "release_year": 2005,
+          "browser_track": "research_only",
+          "game_count": 1,
+          "web_port_count": 2,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 1,
+          "browser_partial_web_ports": 1
+        },
+        "arcade": {
+          "id": "arcade",
+          "name": "Arcade (Classic)",
+          "family": "Arcade",
+          "release_year": null,
+          "browser_track": "browser_candidate",
+          "game_count": 2,
+          "web_port_count": 3,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "mame": {
+          "id": "mame",
+          "name": "MAME-Compatible Arcade Systems",
+          "family": "Arcade",
+          "release_year": 1997,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "neo-geo": {
+          "id": "neo-geo",
+          "name": "Neo Geo",
+          "family": "Arcade",
+          "release_year": 1990,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "cps1": {
+          "id": "cps1",
+          "name": "Capcom Play System 1 (CPS1)",
+          "family": "Arcade",
+          "release_year": 1988,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "cps2": {
+          "id": "cps2",
+          "name": "Capcom Play System 2 (CPS2)",
+          "family": "Arcade",
+          "release_year": 1993,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "cps3": {
+          "id": "cps3",
+          "name": "Capcom Play System 3 (CPS3)",
+          "family": "Arcade",
+          "release_year": 1996,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "arcade-other": {
+          "id": "arcade-other",
+          "name": "Other Arcade Systems",
+          "family": "Arcade",
+          "release_year": null,
+          "browser_track": "research_only",
+          "game_count": 0,
+          "web_port_count": 0,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "browser-html5": {
+          "id": "browser-html5",
+          "name": "Browser (HTML5) Native",
+          "family": "PC & Browser Native",
+          "release_year": 2014,
+          "browser_track": "browser_candidate",
+          "game_count": 68,
+          "web_port_count": 73,
+          "browser_playable_games": 28,
+          "browser_playable_web_ports": 28,
+          "browser_partial_games": 19,
+          "browser_partial_web_ports": 19
+        },
+        "nintendo-gamecube": {
+          "id": "nintendo-gamecube",
+          "name": "Nintendo GameCube",
+          "family": "Nintendo",
+          "release_year": 2001,
+          "browser_track": "browser_candidate",
+          "game_count": 1,
+          "web_port_count": 2,
+          "browser_playable_games": 1,
+          "browser_playable_web_ports": 1,
+          "browser_partial_games": 0,
+          "browser_partial_web_ports": 0
+        },
+        "nintendo-wii": {
+          "id": "nintendo-wii",
+          "name": "Nintendo Wii",
+          "family": "Nintendo",
+          "release_year": 2006,
+          "browser_track": "browser_candidate",
+          "game_count": 1,
+          "web_port_count": 2,
+          "browser_playable_games": 0,
+          "browser_playable_web_ports": 0,
+          "browser_partial_games": 1,
+          "browser_partial_web_ports": 1
+        }
+      }
+    },
+    "genres": {
+      "total": 35,
+      "counts": {
+        "puzzle": 21,
+        "adventure": 13,
+        "role-playing": 14,
+        "survival": 12,
+        "text-adventure": 1,
+        "arcade": 12,
+        "racing": 37,
+        "maze": 2,
+        "casual": 14,
+        "endless-runner": 1,
+        "strategy": 15,
+        "turn-based-strategy": 1,
+        "4x": 1,
+        "first-person-shooter": 53,
+        "platformer": 31,
+        "action": 60,
+        "real-time-strategy": 3,
+        "point-and-click": 4,
+        "action-adventure": 21,
+        "roguelike": 6,
+        "sandbox": 12,
+        "party": 3,
+        "sports": 36,
+        "fighting": 22,
+        "shoot-em-up": 1,
+        "open-world": 25,
+        "multiplayer": 94,
+        "simulation": 16,
+        "classic": 74,
+        "horror": 38,
+        "metroidvania": 4,
+        "music": 3,
+        "card-game": 3,
+        "other": 3,
+        "indie": 5
+      }
+    },
+    "years": {
+      "1980": 1,
+      "1982": 1,
+      "1985": 2,
+      "1987": 1,
+      "1989": 2,
+      "1990": 1,
+      "1991": 1,
+      "1992": 3,
+      "1993": 2,
+      "1995": 1,
+      "1996": 8,
+      "1997": 3,
+      "1998": 5,
+      "1999": 5,
+      "2000": 6,
+      "2001": 11,
+      "2002": 6,
+      "2003": 15,
+      "2004": 16,
+      "2005": 14,
+      "2006": 15,
+      "2007": 7,
+      "2008": 6,
+      "2009": 7,
+      "2010": 6,
+      "2011": 4,
+      "2012": 7,
+      "2013": 1,
+      "2014": 5,
+      "2017": 2,
+      "2020": 2,
+      "null": 166
+    },
+    "sources": {
+      "total": 16,
+      "reviewed": 16,
+      "clear_license": 8,
+      "unclear_license": 8
+    }
+  },
+  "platforms_added": [
+    {
+      "id": "nintendo-gamecube",
+      "name": "Nintendo GameCube"
+    },
+    {
+      "id": "nintendo-wii",
+      "name": "Nintendo Wii"
+    }
+  ],
+  "genres_added": [
+    {
+      "id": "card-game",
+      "name": "Card Game"
+    },
+    {
+      "id": "classic",
+      "name": "Classic"
+    },
+    {
+      "id": "horror",
+      "name": "Horror"
+    },
+    {
+      "id": "indie",
+      "name": "Indie"
+    },
+    {
+      "id": "metroidvania",
+      "name": "Metroidvania"
+    },
+    {
+      "id": "multiplayer",
+      "name": "Multiplayer"
+    },
+    {
+      "id": "music",
+      "name": "Music"
+    },
+    {
+      "id": "open-world",
+      "name": "Open World"
+    },
+    {
+      "id": "other",
+      "name": "Other"
+    },
+    {
+      "id": "simulation",
+      "name": "Simulation"
+    }
+  ],
+  "source_added": "inxanity-games",
+  "merges": [
+    {
+      "game_id": "counter-strike-1-6",
+      "slug": "counter-strike",
+      "title": "Counter-Strike 1.6",
+      "added_aliases": 0,
+      "added_ports": 2,
+      "added_port_indexes": [
+        2,
+        3
+      ]
+    },
+    {
+      "game_id": "lego-island",
+      "slug": "lego-island",
+      "title": "LEGO Island",
+      "added_aliases": 0,
+      "added_ports": 0,
+      "added_port_indexes": []
+    },
+    {
+      "game_id": "grand-theft-auto-iii",
+      "slug": "gta-3",
+      "title": "Grand Theft Auto III",
+      "added_aliases": 0,
+      "added_ports": 1,
+      "added_port_indexes": [
+        1
+      ]
+    },
+    {
+      "game_id": "halo-combat-evolved",
+      "slug": "halo-ce",
+      "title": "Halo: Combat Evolved",
+      "added_aliases": 0,
+      "added_ports": 1,
+      "added_port_indexes": [
+        1
+      ]
+    },
+    {
+      "game_id": "need-for-speed-most-wanted",
+      "slug": "nfs-most-wanted",
+      "title": "Need for Speed: Most Wanted",
+      "added_aliases": 2,
+      "added_ports": 5,
+      "added_port_indexes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "game_id": "quake",
+      "slug": "quake",
+      "title": "Quake",
+      "added_aliases": 0,
+      "added_ports": 1,
+      "added_port_indexes": [
+        1
+      ]
+    },
+    {
+      "game_id": "the-binding-of-isaac-repentance-plus",
+      "slug": "binding-of-isaac",
+      "title": "The Binding of Isaac: Repentance+",
+      "added_aliases": 0,
+      "added_ports": 0,
+      "added_port_indexes": []
+    },
+    {
+      "game_id": "quake-iii-arena",
+      "slug": "quake-3",
+      "title": "Quake III Arena",
+      "added_aliases": 2,
+      "added_ports": 0,
+      "added_port_indexes": []
+    },
+    {
+      "game_id": "quake-ii",
+      "slug": "quake-2",
+      "title": "Quake II",
+      "added_aliases": 0,
+      "added_ports": 0,
+      "added_port_indexes": []
+    },
+    {
+      "game_id": "return-to-castle-wolfenstein",
+      "slug": "rtcw",
+      "title": "Return to Castle Wolfenstein",
+      "added_aliases": 1,
+      "added_ports": 0,
+      "added_port_indexes": []
+    },
+    {
+      "game_id": "diablo",
+      "slug": "diablo",
+      "title": "Diablo",
+      "added_aliases": 0,
+      "added_ports": 1,
+      "added_port_indexes": [
+        1
+      ]
+    },
+    {
+      "game_id": "half-life",
+      "slug": "half-life",
+      "title": "Half-Life",
+      "added_aliases": 0,
+      "added_ports": 2,
+      "added_port_indexes": [
+        1,
+        2
+      ]
+    },
+    {
+      "game_id": "the-simpsons-hit-and-run",
+      "slug": "simpsons-hit-and-run",
+      "title": "The Simpsons: Hit & Run",
+      "added_aliases": 0,
+      "added_ports": 1,
+      "added_port_indexes": [
+        2
+      ]
+    },
+    {
+      "game_id": "minecraft-1-8-8",
+      "slug": "minecraft",
+      "title": "Minecraft 1.8.8",
+      "added_aliases": 0,
+      "added_ports": 7,
+      "added_port_indexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "game_id": "crash-bash",
+      "slug": "crash-bash",
+      "title": "Crash Bash",
+      "added_aliases": 0,
+      "added_ports": 0,
+      "added_port_indexes": []
+    },
+    {
+      "game_id": "ssx-3",
+      "slug": "ssx-3",
+      "title": "SSX 3",
+      "added_aliases": 0,
+      "added_ports": 1,
+      "added_port_indexes": [
+        1
+      ]
+    },
+    {
+      "game_id": "formula-one-06",
+      "slug": "f1-06",
+      "title": "Formula One 06",
+      "added_aliases": 0,
+      "added_ports": 1,
+      "added_port_indexes": [
+        1
+      ]
+    },
+    {
+      "game_id": "tomb-raider",
+      "slug": "tomb-raider",
+      "title": "Tomb Raider",
+      "added_aliases": 3,
+      "added_ports": 1,
+      "added_port_indexes": [
+        1
+      ]
+    },
+    {
+      "game_id": "warcraft-ii",
+      "slug": "warcraft-2",
+      "title": "Warcraft II: Tides of Darkness",
+      "added_aliases": 3,
+      "added_ports": 1,
+      "added_port_indexes": [
+        1
+      ]
+    },
+    {
+      "game_id": "god-of-war-chains-of-olympus",
+      "slug": "god-of-war-chains-of-olympus",
+      "title": "God of War: Chains of Olympus",
+      "added_aliases": 0,
+      "added_ports": 2,
+      "added_port_indexes": [
+        1,
+        2
+      ]
+    },
+    {
+      "game_id": "tekken-5",
+      "slug": "tekken-5",
+      "title": "Tekken 5",
+      "added_aliases": 2,
+      "added_ports": 1,
+      "added_port_indexes": [
+        1
+      ]
+    },
+    {
+      "game_id": "doom",
+      "slug": "doom-classic",
+      "title": "Doom",
+      "added_aliases": 5,
+      "added_ports": 1,
+      "added_port_indexes": [
+        2
+      ]
+    }
+  ],
+  "evidence_updates": [
+    {
+      "game_id": "half-life",
+      "port_name": "WebXash (Xash3D-FWGS browser build)",
+      "url": "https://x8bitrain.github.io/webXash/",
+      "before": "NEEDS_ASSETS",
+      "after": "PLAYABLE"
+    },
+    {
+      "game_id": "quake-ii",
+      "port_name": "q2.pieter.com browser edition",
+      "url": "https://q2.pieter.com/",
+      "before": "EXTERNAL_ONLY",
+      "after": "EXTERNAL_ONLY"
+    },
+    {
+      "game_id": "quake-iii-arena",
+      "port_name": "Q3JS",
+      "url": "https://q3js.com/",
+      "before": "BROKEN",
+      "after": "PARTIALLY_PLAYABLE"
+    },
+    {
+      "game_id": "return-to-castle-wolfenstein",
+      "port_name": "rtcw.pieter.com browser port",
+      "url": "https://rtcw.pieter.com/",
+      "before": "EXTERNAL_ONLY",
+      "after": "EXTERNAL_ONLY"
+    },
+    {
+      "game_id": "grand-theft-auto-iii",
+      "port_name": "wasmarcade.com/gta3",
+      "url": "https://wasmarcade.com/gta3",
+      "before": "EXTERNAL_ONLY",
+      "after": "EXTERNAL_ONLY"
+    },
+    {
+      "game_id": "the-simpsons-hit-and-run",
+      "port_name": "shar-wasm",
+      "url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie",
+      "before": "UNVERIFIED",
+      "after": "PLAYABLE"
+    },
+    {
+      "game_id": "lego-island",
+      "port_name": "isle.pizza",
+      "url": "https://isle.pizza/",
+      "before": "NEEDS_ASSETS",
+      "after": "PARTIALLY_PLAYABLE"
+    },
+    {
+      "game_id": "the-binding-of-isaac-repentance-plus",
+      "port_name": "The Browsing of Isaac",
+      "url": "https://tboi.online/",
+      "before": "UNVERIFIED",
+      "after": "PARTIALLY_PLAYABLE"
+    },
+    {
+      "game_id": "crash-bash",
+      "port_name": "Crash Bash Online",
+      "url": "https://crashbash.app/",
+      "before": "EXTERNAL_ONLY",
+      "after": "EXTERNAL_ONLY"
+    }
+  ],
+  "licence_policy": {
+    "new_game_legal_status": "UNVERIFIED",
+    "added_port_license": "UNVERIFIED",
+    "added_port_legal_status": "UNVERIFIED",
+    "existing_archive_games_not_replaced": true,
+    "existing_archive_verification_fields_updated_only_from_exact_url_evidence": true
+  },
+  "checks": {
+    "all_306_inxanity_titles_persisted_on_disk": true,
+    "no_duplicate_game_ids": true,
+    "all_new_games_match_their_payload_title": true,
+    "every_added_port_keeps_unverified_licence": true,
+    "every_evidence_row_matched_an_exact_url_port": true,
+    "exact_evidence_url_status_matches": true,
+    "evidence_playable_rows_applied": 214,
+    "evidence_rows_with_url_verified": 290
+  },
+  "title_index": [
+    {
+      "id": "2014-fifa-world-cup-brazil",
+      "title": "2014 FIFA World Cup Brazil",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "a-bite-at-freddys",
+      "title": "A Bite at Freddy's",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "a-game-about-digging-a-hole",
+      "title": "A Game About Digging A Hole",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "age-of-empires-2-hd-trial",
+      "title": "Age of Empires II HD (Conquerors Trial)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "age-of-empires-trial",
+      "title": "Age of Empires (Trial)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "ages-of-conflict",
+      "title": "Ages of Conflict",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "airtime",
+      "title": "Airtime",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "among-us",
+      "title": "Among Us",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "angry-birds-2",
+      "title": "Angry Birds 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "arcade-classics",
+      "title": "Arcade Classics (227)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "assassins-creed-bloodlines",
+      "title": "Assassin's Creed: Bloodlines",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "baldis-birthday-bash",
+      "title": "Baldi's Basics Birthday Bash",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "baldurs-gate-2",
+      "title": "Baldur's Gate II: Shadows of Amn",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "battle-stadium-don",
+      "title": "Battle Stadium D.O.N",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "battlefield-1942",
+      "title": "Battlefield 1942",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "beatblock",
+      "title": "Beatblock",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "bendy",
+      "title": "Bendy and the Ink Machine",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "black",
+      "title": "BLACK",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "black-ops-2",
+      "title": "Black Ops II (Vibe Slops II)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "blasphemous",
+      "title": "Blasphemous",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "bo1-zombies",
+      "title": "Black Ops Zombies",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "boil-noodles-at-night",
+      "title": "Boil Noodles at Night",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "brotato",
+      "title": "Brotato Paws n' Claws",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "bully-canis-canem-edit",
+      "title": "Bully (Canis Canem Edit)",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "burnout-3",
+      "title": "Burnout 3: Takedown",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "captain-claw",
+      "title": "Captain Claw",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "cave-story",
+      "title": "Cave Story",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "cheese-cube",
+      "title": "Cheese Cube (Zombies)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "cheese-rolling",
+      "title": "Cheese Rolling",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "city-chase",
+      "title": "City Chase: Escape Police",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "clover-pit",
+      "title": "CloverPit",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "cluster-rush",
+      "title": "Cluster Rush",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "clustertruck",
+      "title": "Clustertruck",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "cod-waw-zombies",
+      "title": "World at War Zombies",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "conkers-bad-fur-day-multiplayer",
+      "title": "Conker's Bad Fur Day: Multiplayer",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "counter-strike-1-6",
+      "title": "Counter-Strike 1.6",
+      "kind": "merged",
+      "ports_added": 2
+    },
+    {
+      "id": "crash-bash",
+      "title": "Crash Bash",
+      "kind": "merged",
+      "ports_added": 0
+    },
+    {
+      "id": "crash-nitro-kart",
+      "title": "Crash Nitro Kart",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "crash-team-racing",
+      "title": "Crash Team Racing",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "crashout-crew",
+      "title": "Crashout Crew",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "cricket-07",
+      "title": "Cricket 07",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "crimsonland",
+      "title": "Crimsonland",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "crisis-core-final-fantasy-vii",
+      "title": "Crisis Core: Final Fantasy VII",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "cuphead",
+      "title": "Cuphead",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "cuphead-wally-warbles",
+      "title": "Cuphead Boss Fight: Wally Warbles (fan game)",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "cyberpunk-2077",
+      "title": "Cyberpunk 2077",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "dantes-inferno",
+      "title": "Dante's Inferno",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "darkwood",
+      "title": "Darkwood",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "daxter",
+      "title": "Daxter",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "dead-cells",
+      "title": "Dead Cells",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "def-jam-fight-for-ny",
+      "title": "Def Jam: Fight for NY",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "def-jam-fight-for-ny-the-takeover",
+      "title": "Def Jam: Fight for NY - The Takeover",
+      "kind": "new",
+      "ports": 3
+    },
+    {
+      "id": "devil-may-cry-3",
+      "title": "Devil May Cry 3: Dante's Awakening",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "diablo",
+      "title": "Diablo",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "dice-a-million",
+      "title": "Dice A Million",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "dispatch",
+      "title": "Dispatch",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "doom",
+      "title": "Doom",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "doom-ii",
+      "title": "Doom II",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "doom-ii-multiplayer",
+      "title": "DOOM II Multiplayer",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "downhill-domination",
+      "title": "Downhill Domination",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "dr-driving",
+      "title": "Dr. Driving",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "dragon-ball-bt3",
+      "title": "Dragon Ball Z: Budokai Tenkaichi 3",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "dragon-ball-z-budokai",
+      "title": "Dragon Ball Z Budokai",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "dragon-ball-z-budokai-2",
+      "title": "Dragon Ball Z Budokai 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "dragon-ball-z-budokai-3",
+      "title": "Dragon Ball Z Budokai 3",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "dragon-ball-z-budokai-tenkaichi-2",
+      "title": "Dragon Ball Z Budokai Tenkaichi 2",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "driv3r",
+      "title": "DRIV3R",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "dude-stop",
+      "title": "Dude, Stop",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "enter-the-matrix",
+      "title": "Enter the Matrix",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "f1-2012",
+      "title": "F1 2012",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "f1-championship-edition",
+      "title": "F1 Championship Edition",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fez",
+      "title": "FEZ",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fifa-10",
+      "title": "FIFA 10",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "fifa-11",
+      "title": "FIFA 11",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "fifa-12",
+      "title": "FIFA 12",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fifa-13",
+      "title": "FIFA 13",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "fifa-14",
+      "title": "FIFA 14",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fifa-15",
+      "title": "FIFA 15",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fifa-street",
+      "title": "FIFA Street",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "fifa-street-2",
+      "title": "FIFA Street 2",
+      "kind": "new",
+      "ports": 3
+    },
+    {
+      "id": "fifa-street-2012",
+      "title": "FIFA Street (2012)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "flash-games",
+      "title": "Flash Games (878)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "flatout-2",
+      "title": "FlatOut 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fnaf",
+      "title": "Five Nights at Freddy's",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "fnaf-2",
+      "title": "Five Nights at Freddy's 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fnaf-3",
+      "title": "Five Nights at Freddy's 3",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fnaf-4",
+      "title": "Five Nights at Freddy's 4",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fnaf-4-halloween",
+      "title": "Five Nights at Freddy's 4: Halloween Edition",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fnaf-frickbears-3",
+      "title": "Five Nights at Frickbear's 3",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fnaf-pizza-simulator",
+      "title": "Freddy Fazbear's Pizzeria Simulator (Minigame)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fnaf-sister-location",
+      "title": "Five Nights at Freddy's: Sister Location",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "fnaf-ultimate-custom-night",
+      "title": "Ultimate Custom Night",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "formula-one-06",
+      "title": "Formula One 06",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "fortnite-og",
+      "title": "Fortnite OG",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "forza-horizon-2",
+      "title": "Forza Horizon 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "god-of-war-chains-of-olympus",
+      "title": "God of War: Chains of Olympus",
+      "kind": "merged",
+      "ports_added": 2
+    },
+    {
+      "id": "god-of-war-ghost-of-sparta",
+      "title": "God of War: Ghost of Sparta",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "gran-turismo-4",
+      "title": "Gran Turismo 4",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "gran-turismo-psp",
+      "title": "Gran Turismo (PSP)",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "grand-theft-auto-1997",
+      "title": "Grand Theft Auto (1997)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "grand-theft-auto-iii",
+      "title": "Grand Theft Auto III",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "grand-theft-auto-iv",
+      "title": "GTA IV",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "granny-3",
+      "title": "Granny 3",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "gta-2",
+      "title": "GTA 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "gta-chinatown-wars",
+      "title": "GTA: Chinatown Wars",
+      "kind": "new",
+      "ports": 3
+    },
+    {
+      "id": "gta-paris-online",
+      "title": "GTA Paris Online (beta)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "gta-san-andreas",
+      "title": "GTA San Andreas",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "gta-san-andreas-multiplayer",
+      "title": "GTA San Andreas Multiplayer",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "gta-san-andreas-ps2-version",
+      "title": "GTA San Andreas PS2 Version",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "gta-v",
+      "title": "GTA V",
+      "kind": "new",
+      "ports": 4
+    },
+    {
+      "id": "gta-vice-city",
+      "title": "GTA Vice City",
+      "kind": "new",
+      "ports": 3
+    },
+    {
+      "id": "gta-vice-city-stories",
+      "title": "GTA: Vice City Stories",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "guitar-hero-3",
+      "title": "Guitar Hero III",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "half-life",
+      "title": "Half-Life",
+      "kind": "merged",
+      "ports_added": 2
+    },
+    {
+      "id": "half-life-2",
+      "title": "Half-Life 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "half-life-opposing-force",
+      "title": "Half-Life: Opposing Force",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "halo-ce-mobile",
+      "title": "Halo CE Mobile",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "halo-combat-evolved",
+      "title": "Halo: Combat Evolved",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "happy-room",
+      "title": "Happy Room",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "harvest-massive-encounter",
+      "title": "Harvest: Massive Encounter",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "haste",
+      "title": "Haste",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "hello-neighbor",
+      "title": "Hello Neighbor",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "helltaker",
+      "title": "Helltaker",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "hill-climb-racing",
+      "title": "Hill Climb Racing",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "hitman-blood-money",
+      "title": "Hitman: Blood Money",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "hollow-knight",
+      "title": "Hollow Knight",
+      "kind": "new",
+      "ports": 4
+    },
+    {
+      "id": "hotline-miami",
+      "title": "Hotline Miami",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "how-to-fish",
+      "title": "How to Fish",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "inscryption",
+      "title": "Inscryption",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "jak-and-daxter-the-lost-frontier",
+      "title": "Jak and Daxter: The Lost Frontier",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "jak-and-daxter-the-precursor-legacy",
+      "title": "Jak and Daxter: The Precursor Legacy",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "jak-ii",
+      "title": "Jak II",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "jak-iii",
+      "title": "Jak III",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "killzone",
+      "title": "Killzone",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "kingdom-hearts-birth-by-sleep",
+      "title": "Kingdom Hearts: Birth by Sleep",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "kino-der-toten",
+      "title": "Kino der Toten",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "kkrieger",
+      "title": ".kkrieger",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "lego-island",
+      "title": "LEGO Island",
+      "kind": "merged",
+      "ports_added": 0
+    },
+    {
+      "id": "lego-racers",
+      "title": "LEGO Racers (Step On It)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "lethal-company",
+      "title": "Lethal Company",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "liberty-city-online",
+      "title": "Liberty City Online",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "lobotomy-corporation",
+      "title": "Lobotomy Corporation",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "lord-of-the-rings-return-of-the-king",
+      "title": "The Lord of the Rings: The Return of the King",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "machine-party",
+      "title": "Machine Party",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "madden-nfl-08",
+      "title": "Madden NFL 08",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "majesty-gold-hd",
+      "title": "Majesty Gold HD",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "man-from-the-window-2",
+      "title": "The Man From The Window 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "mario-kart-64",
+      "title": "Mario Kart 64",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "mario-kart-8",
+      "title": "Mario Kart 8 Deluxe",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "marvel-vs-capcom-2",
+      "title": "Marvel vs. Capcom 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "max-payne",
+      "title": "Max Payne",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "meat-boy",
+      "title": "Meat Boy",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "medal-of-honor-heroes",
+      "title": "Medal of Honor: Heroes",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "message-from-deep-space",
+      "title": "The Message From Deep Space",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "metal-gear-acid",
+      "title": "Metal Gear Acid",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "metal-gear-solid-peace-walker",
+      "title": "Metal Gear Solid: Peace Walker",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "metal-gear-solid-portable-ops",
+      "title": "Metal Gear Solid: Portable Ops",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "metal-gear-solid-portable-ops-plus",
+      "title": "Metal Gear Solid: Portable Ops Plus",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "midnight-club-3",
+      "title": "Midnight Club 3: DUB Edition",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "midnight-club-ii",
+      "title": "Midnight Club II",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "midnight-club-los-angeles",
+      "title": "Midnight Club: Los Angeles",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "minecraft-1-8-8",
+      "title": "Minecraft 1.8.8",
+      "kind": "merged",
+      "ports_added": 7
+    },
+    {
+      "id": "minecraft-classic",
+      "title": "Minecraft Classic",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "miside",
+      "title": "MiSide",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "mk-shaolin-monks",
+      "title": "Mortal Kombat: Shaolin Monks",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "modern-warfare-2",
+      "title": "Modern Warfare 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "monster-hunter-freedom-unite",
+      "title": "Monster Hunter Freedom Unite",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "moon-zombies",
+      "title": "Moon (Zombies)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "morrowind",
+      "title": "The Elder Scrolls III: Morrowind",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "mortal-kombat-9",
+      "title": "Mortal Kombat 9 (Mortal Kombardo 9)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "mortal-kombat-armageddon",
+      "title": "Mortal Kombat: Armageddon (Mortal Kombardo)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "mr-president",
+      "title": "Mr. President!",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "naruto-shippuden-ultimate-ninja-5",
+      "title": "Naruto Shippuden: Ultimate Ninja 5",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "naruto-shippuden-ultimate-ninja-impact",
+      "title": "Naruto Shippuden: Ultimate Ninja Impact",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "nazi-zombies-portable",
+      "title": "Nazi Zombies: Portable",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "nba-street-v3",
+      "title": "NBA Street V3",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "need-for-speed-carbon",
+      "title": "Need for Speed: Carbon",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "need-for-speed-hot-pursuit-2",
+      "title": "Need for Speed: Hot Pursuit 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "need-for-speed-iii-hot-pursuit",
+      "title": "Need for Speed III: Hot Pursuit",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "need-for-speed-most-wanted",
+      "title": "Need for Speed: Most Wanted",
+      "kind": "merged",
+      "ports_added": 5
+    },
+    {
+      "id": "need-for-speed-porsche-unleashed",
+      "title": "Need for Speed: Porsche Unleashed",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "need-for-speed-underground",
+      "title": "Need for Speed: Underground",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "need-for-speed-underground-2",
+      "title": "Need for Speed: Underground 2",
+      "kind": "new",
+      "ports": 7
+    },
+    {
+      "id": "nfl-street",
+      "title": "NFL Street",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "nfl-street-2",
+      "title": "NFL Street 2 (NIL Street)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "no-one-lives-forever",
+      "title": "No One Lives Forever",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "octodad-dadliest-catch",
+      "title": "Octodad: Dadliest Catch",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "one-more-lawn",
+      "title": "One More Lawn",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "oneshot",
+      "title": "OneShot: World Machine Edition",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "park-baron",
+      "title": "Park Baron",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "paw-society",
+      "title": "Pet Society (Paw Society fan recreation)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "peak",
+      "title": "PEAK",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "pes-2011",
+      "title": "PES 2011",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "pes-2012",
+      "title": "PES 2012",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "pes-2013",
+      "title": "PES 2013",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "pes-2014",
+      "title": "PES 2014",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "pes-6",
+      "title": "PES 6",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "pinball-dreams",
+      "title": "Pinball Dreams",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "plague-inc",
+      "title": "Plague Inc",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "pokemon-red-blue-online",
+      "title": "Pokémon Red & Blue Online",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "pokemon-red-to-black",
+      "title": "Pokémon (18 games)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "pokemon-redstone",
+      "title": "Pokémon Redstone",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "portal",
+      "title": "Portal",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "postal-2",
+      "title": "POSTAL 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "prince-of-persia-1989",
+      "title": "Prince of Persia (1989)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "prince-of-persia-the-sands-of-time",
+      "title": "Prince of Persia: The Sands of Time",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "project-igi",
+      "title": "Project I.G.I.",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "pursuit-force",
+      "title": "Pursuit Force",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "quake",
+      "title": "Quake",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "quake-ii",
+      "title": "Quake II",
+      "kind": "merged",
+      "ports_added": 0
+    },
+    {
+      "id": "quake-iii-arena",
+      "title": "Quake III Arena",
+      "kind": "merged",
+      "ports_added": 0
+    },
+    {
+      "id": "quakeworld",
+      "title": "QuakeWorld",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "ratchet-clank-size-matters",
+      "title": "Ratchet & Clank: Size Matters",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "ravenfield",
+      "title": "Ravenfield",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "rayman-revolution",
+      "title": "Rayman Revolution",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "redcoats",
+      "title": "Redcoats",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "resident-evil-1996",
+      "title": "Resident Evil (1996)",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "resident-evil-2",
+      "title": "Resident Evil 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "resident-evil-3-nemesis",
+      "title": "Resident Evil 3: Nemesis",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "resident-evil-4",
+      "title": "Resident Evil 4",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "resident-evil-code-veronica-x",
+      "title": "Resident Evil Code: Veronica X",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "resident-evil-outbreak",
+      "title": "Resident Evil Outbreak: File #1 + #2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "return-to-castle-wolfenstein",
+      "title": "Return to Castle Wolfenstein",
+      "kind": "merged",
+      "ports_added": 0
+    },
+    {
+      "id": "rimworld",
+      "title": "RimWorld",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "road-rash",
+      "title": "Road Rash (fan recreation)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "rugby-08",
+      "title": "Rugby 08",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "runescape-classic",
+      "title": "RuneScape Classic",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "salty-seas",
+      "title": "Salty Seas",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "sandspiel",
+      "title": "Sandspiel",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "sandstorm",
+      "title": "SandStorm",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "scp-containment-breach",
+      "title": "SCP: Containment Breach",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "seedbed",
+      "title": "Seedbed",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "sensible-world-of-soccer",
+      "title": "Sensible World of Soccer",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "shadow-of-the-colossus",
+      "title": "Shadow of the Colossus",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "skate-3",
+      "title": "Skate 3",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "skyrim-special-edition",
+      "title": "Skyrim Special Edition",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "snail-mail",
+      "title": "Snail Mail",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "socom-fireteam-bravo",
+      "title": "SOCOM: U.S. Navy SEALs Fireteam Bravo 3",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "sonic-mania-plus",
+      "title": "Sonic Mania Plus",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "spider-man-2",
+      "title": "Spider-Man 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "spider-man-2002",
+      "title": "Spider-Man (2002)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "spider-man-3-xbox",
+      "title": "Spider-Man 3 (Xbox)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "spore",
+      "title": "Spore",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "spore-origins",
+      "title": "Spore Origins (fan remake)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "spyro-enter-the-dragonfly",
+      "title": "Spyro: Enter the Dragonfly",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "ssx-3",
+      "title": "SSX 3",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "star-wars-battlefront-2",
+      "title": "Star Wars: Battlefront 2",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "star-wars-jedi-outcast",
+      "title": "Star Wars Jedi Knight II: Jedi Outcast (demo)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "stardew-valley",
+      "title": "Stardew Valley",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "street-fighter-anniversary-collection",
+      "title": "Street Fighter Anniversary Collection",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "street-fighter-iii-3rd-strike",
+      "title": "Street Fighter III: 3rd Strike",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "super-mario-bros",
+      "title": "Super Mario Bros.",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "super-mario-galaxy",
+      "title": "Super Mario Galaxy",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "super-mario-kart",
+      "title": "Super Mario Kart (fan remake)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "super-mario-zombies",
+      "title": "Super Mario Zombies",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "super-monkey-ball",
+      "title": "Super Monkey Ball",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "super-smash-bros-melee-online",
+      "title": "Super Smash Bros. Melee Online",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "surfd",
+      "title": "Surfd",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "taipei-rush",
+      "title": "Taipei Rush",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "tcg-card-shop-simulator",
+      "title": "TCG Card Shop Simulator",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "team-fortress-2",
+      "title": "Team Fortress 2",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "tekken-4",
+      "title": "Tekken 4",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "tekken-5",
+      "title": "Tekken 5",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "tekken-5-dark-resurrection",
+      "title": "Tekken 5: Dark Resurrection",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "tekken-6",
+      "title": "Tekken 6",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "terraria",
+      "title": "Terraria",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "the-baby-in-yellow",
+      "title": "The Baby In Yellow",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "the-binding-of-isaac-repentance-plus",
+      "title": "The Binding of Isaac: Repentance+",
+      "kind": "merged",
+      "ports_added": 0
+    },
+    {
+      "id": "the-escapists-2",
+      "title": "The Escapists 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "the-getaway-black-monday",
+      "title": "The Getaway: Black Monday",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "the-simpsons-hit-and-run",
+      "title": "The Simpsons: Hit & Run",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "the-warriors",
+      "title": "The Warriors",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "toasterball",
+      "title": "Toasterball",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "tomb-raider",
+      "title": "Tomb Raider",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "tomb-raider-legend",
+      "title": "Tomb Raider: Legend",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "tony-hawks-american-wasteland",
+      "title": "Tony Hawk's American Wasteland",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "tony-hawks-pro-skater-3",
+      "title": "Tony Hawk's Pro Skater 3",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "tony-hawks-underground-2",
+      "title": "Tony Hawk's Underground 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "total-overdose",
+      "title": "Total Overdose",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "trombone-champ",
+      "title": "Trombone Champ",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "true-crime-new-york-city",
+      "title": "True Crime: New York City",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "tsukihime-remake",
+      "title": "Tsukihime: A Piece of Blue Glass Moon",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "tweetcraft",
+      "title": "Tweetcraft",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "ufc-throwdown",
+      "title": "UFC Throwdown",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "unreal",
+      "title": "Unreal",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "unreal-championship-2",
+      "title": "Unreal Championship 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "unreal-tournament",
+      "title": "Unreal Tournament",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "unreal-tournament-2004",
+      "title": "Unreal Tournament 2004",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "urban-terror",
+      "title": "Urban Terror",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "vexx",
+      "title": "Vexx",
+      "kind": "new",
+      "ports": 2
+    },
+    {
+      "id": "vice-city-online",
+      "title": "Vice City Online",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "virtua-cop-2",
+      "title": "Virtua Cop 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "virtua-tennis-2",
+      "title": "Virtua Tennis 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "wangan-midnight-maximum-tune-3dx",
+      "title": "Wangan Midnight Maximum Tune 3DX",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "warcraft-ii",
+      "title": "Warcraft II: Tides of Darkness",
+      "kind": "merged",
+      "ports_added": 1
+    },
+    {
+      "id": "while-true-learn",
+      "title": "while True: learn()",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "wolfenstein-enemy-territory",
+      "title": "Wolfenstein: Enemy Territory",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "worms-open-warfare-2",
+      "title": "Worms: Open Warfare 2",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "wow-classic-keldurn",
+      "title": "World of Warcraft Classic (Keldurn)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "wow-wotlk-menethil",
+      "title": "World of Warcraft: Wrath of the Lich King (Menethil)",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "wwe-2k14",
+      "title": "WWE 2K14",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "wwe-here-comes-the-pain",
+      "title": "WWE SmackDown! Here Comes the Pain",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "wwe-smackdown-vs-raw",
+      "title": "WWE SmackDown! vs. RAW",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "wwe-smackdown-vs-raw-2010",
+      "title": "WWE SmackDown vs. Raw 2010",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "wwe-svr-2011",
+      "title": "WWE SmackDown vs. Raw 2011",
+      "kind": "new",
+      "ports": 1
+    },
+    {
+      "id": "zelda-links-arena",
+      "title": "Zelda: Link's Arena",
+      "kind": "new",
+      "ports": 1
+    }
+  ],
+  "errors": []
+}

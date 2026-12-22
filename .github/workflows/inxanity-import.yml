@@ -1,0 +1,60 @@
+name: INXANITY archive import
+
+on:
+  push:
+    branches:
+      - 'inxanity/game-acquisition-import'
+      - 'mission/**'
+    paths:
+      - 'incoming/inxanity-payload.json'
+      - 'scripts/inxanity-import.mjs'
+      - 'scripts/deduplicate.mjs'
+      - '.github/workflows/inxanity-import.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inxanity-archive-import-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Import the INXANITY payload into the Archive catalog
+        run: node scripts/inxanity-import.mjs
+
+      - name: Validate catalog schema and deduplication
+        run: npm run validate
+
+      - name: Build static catalog API
+        run: npm run build:catalog
+
+      - name: Verify the 306 INXANITY titles are persisted on disk
+        run: node scripts/inxanity-import.mjs --verify-only
+
+      - name: Commit generated catalog, API and reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog api docs/INXANITY-IMPORT.md validation/inxanity-import.json validation/catalog-validation.json validation/duplicate-report.json
+          if git diff --cached --quiet; then
+            echo "No INXANITY import changes to commit."
+          else
+            git commit -m "feat: import all 306 INXANITY games into the archive catalog"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

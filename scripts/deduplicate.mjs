@@ -4,6 +4,10 @@ const sharedLauncherExceptions = new Map([
   [
     'https://x8bitrain.github.io/webxash',
     'WebXash is a shared GoldSrc browser launcher that can start both Half-Life and Counter-Strike 1.6; it is not two duplicate games.'
+  ],
+  [
+    'https://www.lemon-web.net/applications/lemon-web-games',
+    'Lemon Web is a shared browser launcher: it opens the same applications page with a different #hash for each game, so Minecraft 1.8.8, Resident Evil, Resident Evil 2 and Resident Evil 3 are not one game listed four times.'
   ]
 ]);
 
