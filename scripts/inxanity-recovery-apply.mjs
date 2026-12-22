@@ -21,6 +21,32 @@ const CANDIDATES_FILE = 'validation/recovery-candidates.json';
 const PROBES_FILE = 'validation/probes.json';
 const AT = todayUTC();
 
+// Canonical re-verification checks found these three recovered ports cannot yet
+// be called fully PLAYABLE: the loading overlay was still visible, or the game
+// surface was blank after the loading screen. Keep their measured outcome
+// honestly at PARTIALLY_PLAYABLE and do not add a canonical PLAYABLE probe for
+// them until the game itself passes the canonical check.
+const CANONICAL_LIMITS = {
+  'dispatch::0': {
+    status: 'PARTIALLY_PLAYABLE',
+    reason: 'canonical Playwright re-verification still found loading markers visible after the recovery probe had seen the game surface'
+  },
+  'hollow-knight::1': {
+    status: 'PARTIALLY_PLAYABLE',
+    reason: 'canonical Playwright re-verification found a blank game surface after the loading screen; the recovery probe only saw the loading screen'
+  },
+  'need-for-speed-underground-2::4': {
+    status: 'PARTIALLY_PLAYABLE',
+    reason: 'canonical Playwright re-verification still found a loading marker visible after the game surface rendered'
+  }
+};
+
+function effectivePart(part) {
+  const limit = CANONICAL_LIMITS[text(part.key)] || null;
+  if (!limit) return part;
+  return { ...part, status: limit.status, reason: limit.reason, canonical_limit: true };
+}
+
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const text = (value) => (value === null || value === undefined ? '' : String(value).trim());
 const array = (value) => (Array.isArray(value) ? value : []);
@@ -65,7 +91,8 @@ const gameById = new Map(games.map((game) => [text(game.id), game]));
 const partByKey = new Map(parts.map((part) => [text(part.key), part]));
 const applied = [];
 const errors = [];
-for (const part of parts) {
+for (const rawPart of parts) {
+  const part = effectivePart(rawPart);
   if (part.status !== 'PLAYABLE' && part.status !== 'PARTIALLY_PLAYABLE') continue;
   const game = gameById.get(text(part.game_id));
   if (!game) {
@@ -168,7 +195,8 @@ await writeJson(PROBES_FILE, { ...probesData, probes });
 
 // ---------- Reconciled recovery report ----------
 const partByGame = new Map();
-for (const part of parts) {
+for (const rawPart of parts) {
+  const part = effectivePart(rawPart);
   const id = text(part.game_id);
   if (!partByGame.has(id)) partByGame.set(id, []);
   partByGame.get(id).push(part);
