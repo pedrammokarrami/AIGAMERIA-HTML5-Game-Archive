@@ -1,0 +1,102 @@
+name: inxanity expansion registration
+
+# Registers the probe-verified expansion games (Catch The Cat and the
+# channingbreeze/games collection) in the Archive catalog from the real
+# Chromium probe evidence saved under incoming/inxanity-expansion/, records
+# the recovery inventory of the Archive's non-playable INXANITY titles, runs
+# the Archive's own catalog validation and API build, and commits the result.
+# No game is authored and no existing record is replaced.
+
+on:
+  push:
+    branches:
+      - 'agent/inxanity-expansion-register'
+    paths:
+      - 'scripts/inxanity-expansion-import.mjs'
+      - 'scripts/inxanity-import.mjs'
+      - 'incoming/inxanity-expansion/**'
+      - '.github/workflows/inxanity-expansion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inxanity-expansion-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  register:
+    name: Register the probe-verified expansion games
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the scripts and the probe evidence parse
+        run: |
+          set -euo pipefail
+          node --check scripts/inxanity-expansion-import.mjs
+          node --check scripts/inxanity-import.mjs
+          node -e '
+            const fs = require("node:fs");
+            for (const file of [
+              "incoming/inxanity-expansion/catch-the-cat.evidence.json",
+              "incoming/inxanity-expansion/phaser-collection.evidence.json",
+              "catalog/games.json",
+              "catalog/sources.json",
+              "incoming/inxanity-payload.json"
+            ]) {
+              JSON.parse(fs.readFileSync(file, "utf8"));
+              console.log("read " + file);
+            }
+          '
+      - name: Install the Archive validation dependencies
+        run: npm install --no-audit --no-fund
+      - name: Register the verified games and the recovery inventory
+        run: node scripts/inxanity-expansion-import.mjs
+      - name: Validate the catalog schema and deduplication
+        run: npm run validate
+      - name: Verify the INXANITY titles are still persisted
+        run: node scripts/inxanity-import.mjs --verify-only
+      - name: Build the static catalog API
+        run: npm run build:catalog
+      - name: Keep the expansion and recovery reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inxanity-expansion
+          path: |
+            validation/inxanity-expansion.json
+            validation/inxanity-recovery.json
+            validation/catalog-validation.json
+            validation/duplicate-report.json
+            docs/INXANITY-EXPANSION.md
+            docs/INXANITY-RECOVERY.md
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit the registered catalog, API and reports to this branch
+        if: success() && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog api validation docs/INXANITY-EXPANSION.md docs/INXANITY-RECOVERY.md
+          if git diff --cached --quiet; then
+            echo "No expansion registration changes to commit."
+            exit 0
+          fi
+          git commit -m "feat: register the probe-verified expansion games in the archive catalog [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "The expansion registration could not be pushed after retries." >&2
+          exit 1

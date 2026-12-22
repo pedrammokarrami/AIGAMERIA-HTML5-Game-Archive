@@ -35,6 +35,10 @@ const EXPECTED = {
   evidence_playable_rows: 214
 };
 const verifyOnly = process.argv.includes('--verify-only');
+// The probe-verified expansion games (Catch The Cat and the channingbreeze/games
+// collection) are registered in the same catalog by scripts/inxanity-expansion-import.mjs;
+// see validation/inxanity-expansion.json.
+const EXPANSION_GAMES = 35;
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const text = (value) => (value === null || value === undefined ? '' : String(value).trim());
@@ -231,8 +235,8 @@ async function persistedCatalogProblems(payload) {
     gameById.set(id, game);
   }
   if (duplicates.length) problems.push(`duplicate game ids on disk: ${duplicates.join(', ')}`);
-  if (games.length !== 48 + EXPECTED.game_additions) {
-    problems.push(`catalog/games.json has ${games.length} games on disk; expected ${48 + EXPECTED.game_additions}`);
+  if (games.length !== 48 + EXPECTED.game_additions + EXPANSION_GAMES) {
+    problems.push(`catalog/games.json has ${games.length} games on disk; expected ${48 + EXPECTED.game_additions + EXPANSION_GAMES}`);
   }
   if (platforms.length !== 38 + EXPECTED.platform_additions) {
     problems.push(`catalog/platforms.json has ${platforms.length} platforms on disk; expected ${38 + EXPECTED.platform_additions}`);
@@ -362,7 +366,7 @@ if (verifyOnly) {
 
 // A later workflow run on the same branch must not apply the payload twice:
 // when all 306 titles are already persisted and clean on disk, nothing changes.
-if (precheck.problems.length === 0 && precheck.games.length === 48 + EXPECTED.game_additions) {
+if (precheck.problems.length === 0 && precheck.games.length === 48 + EXPECTED.game_additions + EXPANSION_GAMES) {
   console.log(
     JSON.stringify(
       {
