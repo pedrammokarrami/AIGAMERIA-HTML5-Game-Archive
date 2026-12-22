@@ -1,0 +1,83 @@
+name: inxanity recovery inspect
+
+# Prints the failed canonical probe details from a completed recovery run's
+# uploaded artifact, so the exact failure reasons are readable in the job log.
+on:
+  push:
+    branches:
+      - 'agent/inxanity-recovery-v2'
+    paths:
+      - '.github/workflows/inxanity-recovery-inspect.yml'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the recovery run artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: inxanity-recovery
+          path: artifact
+          run-id: 51131707191
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Print the failed canonical probes
+        run: |
+          set -euo pipefail
+          find artifact -maxdepth 4 -type f | head -20
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const root = "artifact";
+            function findFile(dir, name) {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) {
+                  const found = findFile(full, name);
+                  if (found) return found;
+                } else if (entry.name === name) return full;
+              }
+              return null;
+            }
+            const reportFile = findFile(root, "playwright-results.json");
+            if (!reportFile) throw new Error("playwright-results.json not found in artifact");
+            const report = JSON.parse(fs.readFileSync(reportFile, "utf8"));
+            const failures = [];
+            let passed = 0;
+            function walk(suites, trail) {
+              for (const suite of suites || []) {
+                const nextTrail = suite.title ? [...trail, suite.title] : trail;
+                for (const spec of suite.specs || []) {
+                  const title = [...nextTrail, spec.title].filter(Boolean).join(" › ");
+                  if (spec.ok) {
+                    passed += 1;
+                    continue;
+                  }
+                  const errors = [];
+                  for (const test of spec.tests || []) {
+                    for (const result of test.results || []) {
+                      if (result.status !== "passed") {
+                        const message = result.error && (result.error.message || result.error.stack);
+                        errors.push(`${result.status}: ${String(message || "(no message)").split("\n").slice(0, 8).join(" | ")}`);
+                      }
+                    }
+                  }
+                  failures.push({ title, errors });
+                }
+                walk(suite.suites, nextTrail);
+              }
+            }
+            for (const suite of report.suites || []) walk([suite], []);
+            console.log(`CANONICAL_PROBE_PASSED=${passed}`);
+            console.log(`CANONICAL_PROBE_FAILED=${failures.length}`);
+            for (const failure of failures) {
+              console.log(`FAILED_CANONICAL_PROBE ${failure.title}`);
+              for (const error of failure.errors) console.log(`  ERROR ${error.slice(0, 2000)}`);
+            }
+          '
