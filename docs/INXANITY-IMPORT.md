@@ -81,3 +81,11 @@ Existing archive games are never replaced: a merge only appends aliases, web_por
 
 The Archive's own `npm run validate` (schema + deduplication) and `npm run build:catalog`
 must run on the generated catalog before this import is considered ready.
+
+
+## Archive CI
+
+The pull request `verify` check ran the Archive's own `npm run validate`,
+`npm run validate:links`, `npm run build:catalog` and the real Playwright
+probes against this branch, and passed. The generated commit after it only
+updated the `checked_at_iso` timestamp of `validation/duplicate-report.json`.
