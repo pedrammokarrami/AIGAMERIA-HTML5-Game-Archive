@@ -1,0 +1,164 @@
+name: inxanity recovery probe
+
+# Builds one recovery candidate per non-PLAYABLE INXANITY port from the real
+# URLs already recorded in this repository, opens every candidate directly in
+# real Chromium, and applies only the PLAYABLE / PARTIALLY_PLAYABLE outcomes to
+# the catalog. It then adds canonical probes for the recovered PLAYABLE ports,
+# rebuilds the reconciled recovery report, validates the catalog and commits the
+# result. No game is authored and no existing record is replaced.
+
+on:
+  push:
+    branches:
+      - 'agent/inxanity-recovery'
+    paths:
+      - 'scripts/inxanity-recovery-candidates.mjs'
+      - 'scripts/inxanity-recovery-apply.mjs'
+      - 'recovery/**'
+      - 'playwright.recovery.config.mjs'
+      - '.github/workflows/inxanity-recovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inxanity-recovery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    name: Probe the non-playable INXANITY ports in real Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Check out the recovery branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the recovery scripts and their input JSON parse
+        run: |
+          set -euo pipefail
+          node --check scripts/inxanity-recovery-candidates.mjs
+          node --check scripts/inxanity-recovery-apply.mjs
+          node --check recovery/inxanity-recovery.spec.mjs
+          node --check playwright.recovery.config.mjs
+          node -e '
+            const fs = require("node:fs");
+            for (const file of [
+              "incoming/inxanity-payload.json",
+              "catalog/games.json",
+              "validation/probes.json",
+              "validation/url-reprobe.json"
+            ]) {
+              JSON.parse(fs.readFileSync(file, "utf8"));
+              console.log("read " + file);
+            }
+          '
+
+      - name: Install validation dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium for the real recovery probe
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the recovery candidates from the recorded real URLs
+        run: node scripts/inxanity-recovery-candidates.mjs
+
+      - name: Clear stale recovery results
+        run: rm -rf validation/recovery-results
+
+      - name: Probe every candidate directly in real Chromium
+        run: |
+          set +e
+          npx playwright test --config playwright.recovery.config.mjs --workers=4
+          code=$?
+          set -e
+          echo "Playwright recovery probe exit status: ${code}"
+          node -e '
+            const fs = require("node:fs");
+            const candidates = JSON.parse(
+              fs.readFileSync("validation/recovery-candidates.json", "utf8")
+            );
+            const expected = candidates.summary.candidates;
+            const dir = "validation/recovery-results/parts";
+            const actual = fs.existsSync(dir)
+              ? fs.readdirSync(dir).filter((name) => name.endsWith(".json")).length
+              : 0;
+            console.log(`Recovery probe wrote ${actual} measured results for ${expected} candidates.`);
+            if (actual !== expected) {
+              console.error("Not every candidate produced a measured result.");
+              process.exit(1);
+            }
+          '
+
+      - name: Apply only the measured outcomes to the catalog and probes
+        run: node scripts/inxanity-recovery-apply.mjs
+
+      - name: Validate the catalog schema and deduplication
+        run: npm run validate
+
+      - name: Verify the 306 INXANITY titles are still persisted
+        run: node scripts/inxanity-import.mjs --verify-only
+
+      - name: Build the static catalog API
+        run: npm run build:catalog
+
+      - name: Keep the measured recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inxanity-recovery
+          path: |
+            validation/recovery-candidates.json
+            validation/recovery-results/
+            validation/inxanity-recovery.json
+            docs/INXANITY-RECOVERY.md
+            validation/probes.json
+            validation/catalog-validation.json
+            validation/duplicate-report.json
+            validation/reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit the reconciled catalog and recovery evidence
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in \
+            catalog \
+            api \
+            docs/INXANITY-RECOVERY.md \
+            validation/probes.json \
+            validation/inxanity-recovery.json \
+            validation/recovery-candidates.json \
+            validation/recovery-results/playwright-results.json \
+            validation/recovery-results/parts \
+            validation/catalog-validation.json \
+            validation/duplicate-report.json; do
+            if [ -e "$path" ]; then
+              git add "$path"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo "No recovery changes to commit."
+            exit 0
+          fi
+          git commit -m "feat: apply the measured Playwright recovery results [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "The recovery results could not be pushed after retries." >&2
+          exit 1

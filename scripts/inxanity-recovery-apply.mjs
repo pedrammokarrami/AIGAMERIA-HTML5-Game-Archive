@@ -1,0 +1,297 @@
+// Applies the measured recovery probe results to the Archive catalog, adds the
+// canonical regression probes for the recovered PLAYABLE ports to
+// validation/probes.json, and rebuilds the recovery report.
+//
+// Only a candidate whose own direct-page Playwright probe passed (PLAYABLE or
+// PARTIALLY_PLAYABLE) changes its port. A NOT_RECOVERED result leaves the
+// port as it was. Nothing is invented and no existing record is replaced.
+//
+// Run with: node scripts/inxanity-recovery-apply.mjs
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { readJson, writeJson, writeText, todayUTC, nowISO, ROOT } from './lib.mjs';
+
+const PAYLOAD_FILE = 'incoming/inxanity-payload.json';
+const RECOVERY_FILE = 'validation/inxanity-recovery.json';
+const RECOVERY_DOC = 'docs/INXANITY-RECOVERY.md';
+const RESULTS_DIR = 'validation/recovery-results/parts';
+const RESULTS_REPORT = 'validation/recovery-results/playwright-results.json';
+const CANDIDATES_FILE = 'validation/recovery-candidates.json';
+const PROBES_FILE = 'validation/probes.json';
+const AT = todayUTC();
+
+const clone = (value) => JSON.parse(JSON.stringify(value));
+const text = (value) => (value === null || value === undefined ? '' : String(value).trim());
+const array = (value) => (Array.isArray(value) ? value : []);
+const unique = (values) => [...new Set(values.filter((one) => one !== null && one !== undefined && one !== ''))];
+
+async function readParts() {
+  const dir = path.join(ROOT, RESULTS_DIR);
+  let names = [];
+  try {
+    names = await fs.readdir(dir);
+  } catch {
+    return [];
+  }
+  const parts = [];
+  for (const name of names.filter((one) => one.endsWith('.json')).sort()) {
+    try {
+      parts.push(JSON.parse(await fs.readFile(path.join(dir, name), 'utf8')));
+    } catch {
+      // A part that is not valid JSON is not a measured result.
+    }
+  }
+  return parts;
+}
+
+const [payload, gamesData, probesData, candidates, parts] = await Promise.all([
+  readJson(PAYLOAD_FILE),
+  readJson('catalog/games.json'),
+  readJson(PROBES_FILE),
+  readJson(CANDIDATES_FILE),
+  readParts()
+]);
+
+const evidenceGames =
+  payload && payload.evidence && payload.evidence.games && typeof payload.evidence.games === 'object'
+    ? payload.evidence.games
+    : {};
+const mergeTarget = new Map();
+for (const merge of array(payload && payload.game_merges)) mergeTarget.set(text(merge.slug), text(merge.game_id));
+const games = array(gamesData.games).map(clone);
+const gameById = new Map(games.map((game) => [text(game.id), game]));
+
+const partByKey = new Map(parts.map((part) => [text(part.key), part]));
+const applied = [];
+const errors = [];
+for (const part of parts) {
+  if (part.status !== 'PLAYABLE' && part.status !== 'PARTIALLY_PLAYABLE') continue;
+  const game = gameById.get(text(part.game_id));
+  if (!game) {
+    errors.push(`${part.key}: the archive catalog has no record of this game`);
+    continue;
+  }
+  const port = array(game.web_ports)[Number(part.port_index)];
+  if (!port) {
+    errors.push(`${part.key}: the archive game has no port ${part.port_index}`);
+    continue;
+  }
+  const tested = text(part.url);
+  const matched =
+    tested === text(port.launch_url) || tested === text(port.source_url) || text(part.url_source) === 'inxanity-evidence-url';
+  if (!matched) {
+    errors.push(`${part.key}: the probed URL ${tested} is not this port's URL`);
+    continue;
+  }
+  const row = evidenceGames[text(part.game_id)] || evidenceGames[text(part.inxanity_slug)] || null;
+  const oldReasons = unique([text(row && row.reason), ...array(row && row.limitations).map(text)]);
+  const priorIssues = array(port.known_issues).filter((issue) => {
+    const one = text(issue);
+    if (!one) return false;
+    return !oldReasons.some((reason) => reason && (one === reason || one === `Probe note: ${reason}.` || one.includes(reason)));
+  });
+  const note = `Recovered by the direct-page Playwright probe on ${AT}: ${text(part.reason)}.`;
+  const before = text(port.verification_status);
+  const launchBefore = text(port.launch_url);
+  port.verification_status = text(part.status);
+  port.last_verified = AT;
+  port.test_report = RESULTS_REPORT;
+  // The recovery probe measured this exact URL. When the old launch_url was
+  // only the INXANITY Games information page (or empty), the playable port must
+  // launch the recovered game itself, not the information page.
+  if (launchBefore !== tested) {
+    port.launch_url = tested;
+    port.launch_method = 'external';
+  } else if (!text(port.launch_method)) {
+    port.launch_method = 'external';
+  }
+  if (!array(port.known_issues).some((issue) => text(issue) === note)) {
+    port.known_issues = unique([...priorIssues, note]);
+  }
+  applied.push({
+    game_id: text(part.game_id),
+    port_index: Number(part.port_index),
+    url: tested,
+    before,
+    after: port.verification_status,
+    launch_url_before: launchBefore || null,
+    launch_url_after: text(port.launch_url) || null,
+    reason: text(part.reason)
+  });
+}
+
+await writeJson('catalog/games.json', { ...gamesData, games });
+
+// The recovered PLAYABLE ports become canonical probes, so the Archive's own
+// CI keeps re-verifying them with the same real Chromium rules.
+const probes = array(probesData.probes).map(clone);
+const probeKeys = new Set(probes.map((probe) => `${text(probe.game_id)}::${probe.port_index}`));
+const addedProbes = [];
+for (const entry of applied) {
+  if (entry.after !== 'PLAYABLE') continue;
+  const key = `${entry.game_id}::${entry.port_index}`;
+  if (probeKeys.has(key)) continue;
+  probes.push({
+    game_id: entry.game_id,
+    port_index: entry.port_index,
+    url: entry.url,
+    classification_on_pass: 'PLAYABLE',
+    surface_selectors: ['canvas', 'video', 'iframe', '#game', '#canvas', 'main', '.game', 'body'],
+    surface_min: { width: 120, height: 100 },
+    allow_loading_overlay: false,
+    input: {
+      click_surface_first: true,
+      keys: ['Space', 'Enter', 'ArrowUp', 'ArrowLeft', 'ArrowRight'],
+      expect_effect: true,
+      post_click_wait_ms: 700,
+      post_input_wait_ms: 900
+    },
+    partial_note: null,
+    notes: [
+      `Recovered by the direct-page Playwright recovery probe on ${AT}: ${entry.reason}.`,
+      'The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it.'
+    ]
+  });
+  probeKeys.add(key);
+  addedProbes.push(key);
+}
+await writeJson(PROBES_FILE, { ...probesData, probes });
+
+// ---------- Reconciled recovery report ----------
+const partByGame = new Map();
+for (const part of parts) {
+  const id = text(part.game_id);
+  if (!partByGame.has(id)) partByGame.set(id, []);
+  partByGame.get(id).push(part);
+}
+const rows = [];
+const inxanityCounts = {};
+const recoveredCounts = { PLAYABLE: 0, PARTIALLY_PLAYABLE: 0, NOT_RECOVERED: 0, NO_CANDIDATE: 0 };
+for (const row of Object.values(evidenceGames)) {
+  const verdict = text(row.verdict).toUpperCase();
+  if (verdict === 'PLAYABLE') continue;
+  inxanityCounts[verdict || 'UNKNOWN'] = (inxanityCounts[verdict || 'UNKNOWN'] || 0) + 1;
+  const slug = text(row.game_id);
+  const archiveId = mergeTarget.get(slug) || slug;
+  const game = gameById.get(archiveId) || null;
+  const measured = partByGame.get(archiveId) || [];
+  const best = measured.slice().sort((a, b) => {
+    const order = { PLAYABLE: 0, PARTIALLY_PLAYABLE: 1, NOT_RECOVERED: 2 };
+    return (order[a.status] ?? 9) - (order[b.status] ?? 9);
+  })[0] || null;
+  const outcome = best ? best.status : 'NO_CANDIDATE';
+  recoveredCounts[outcome] = (recoveredCounts[outcome] || 0) + 1;
+  rows.push({
+    game_id: archiveId,
+    inxanity_slug: slug,
+    title: text(row.title) || text(game && game.title) || archiveId,
+    inxanity_verdict: verdict || 'UNKNOWN',
+    inxanity_reason: text(row.reason) || text(row.evidence) || '',
+    inxanity_url: text(row.url) || null,
+    in_archive: Boolean(game),
+    outcome,
+    recovered_port: best
+      ? {
+          port_index: Number(best.port_index),
+          url: text(best.url),
+          status: text(best.status),
+          reason: text(best.reason),
+          http_status: best.http_status ?? null,
+          final_url: text(best.final_url) || null,
+          redirect: Boolean(best.redirect),
+          scheme: text(best.scheme) || null,
+          surface: best.surface || null,
+          page_errors: array(best.page_errors),
+          mixed_content: Boolean(best.mixed_content),
+          tls_error: best.tls_error || null
+        }
+      : null,
+    candidates: measured.map((part) => ({
+      port_index: Number(part.port_index),
+      url: text(part.url),
+      status: text(part.status),
+      reason: text(part.reason)
+    }))
+  });
+}
+rows.sort((a, b) => a.game_id.localeCompare(b.game_id));
+const stillUnresolved = rows.filter((one) => one.outcome !== 'PLAYABLE' && one.outcome !== 'PARTIALLY_PLAYABLE');
+const report = {
+  schema_version: 'aigameria.archive-inxanity-recovery/2',
+  generated_at: nowISO(),
+  checked_at: AT,
+  source: {
+    payload: PAYLOAD_FILE,
+    candidates: CANDIDATES_FILE,
+    results: RESULTS_REPORT,
+    parts: RESULTS_DIR,
+    archive_catalog: 'catalog/games.json',
+    probes: PROBES_FILE,
+    note: 'Every INXANITY title whose INXANITY verdict was not PLAYABLE is listed with its INXANITY verdict and reason, its measured direct-page Playwright recovery result, and its exact failure reason. An HTTP answer alone is never playable: only a real Chromium probe that found a rendered surface and an input effect marks a port recovered.'
+  },
+  summary: {
+    non_playable_inxanity_titles: rows.length,
+    by_inxanity_verdict: inxanityCounts,
+    candidates_probed: parts.length,
+    candidates_total: candidates && candidates.summary ? candidates.summary.candidates : null,
+    recovered_playable: recoveredCounts.PLAYABLE || 0,
+    recovered_partially_playable: recoveredCounts.PARTIALLY_PLAYABLE || 0,
+    not_recovered: recoveredCounts.NOT_RECOVERED || 0,
+    no_candidate_url: recoveredCounts.NO_CANDIDATE || 0,
+    still_unresolved: stillUnresolved.length,
+    applied_ports: applied.length,
+    added_canonical_probes: addedProbes.length
+  },
+  unresolved_games: stillUnresolved.map((one) => one.game_id),
+  games: rows
+};
+await writeJson(RECOVERY_FILE, report);
+
+const lines = [];
+lines.push('# INXANITY recovery — the non-playable titles');
+lines.push('');
+lines.push(`- Checked at: ${AT}`);
+lines.push(`- Report: \`${RECOVERY_FILE}\``);
+lines.push(`- Real Chromium recovery probes run: **${parts.length}** of ${report.summary.candidates_total ?? 'recorded'} candidates`);
+lines.push(`- Recovered PLAYABLE: **${report.summary.recovered_playable}**`);
+lines.push(`- Recovered PARTIALLY_PLAYABLE: **${report.summary.recovered_partially_playable}**`);
+lines.push(`- Not recovered: **${report.summary.not_recovered}**`);
+lines.push(`- No candidate URL: **${report.summary.no_candidate_url}**`);
+lines.push(`- Still unresolved titles: **${report.summary.still_unresolved}** of ${rows.length} INXANITY non-playable titles ${JSON.stringify(inxanityCounts)}`);
+lines.push(`- Canonical probes added to \`${PROBES_FILE}\`: ${addedProbes.length}`);
+lines.push('');
+lines.push('Each title keeps its INXANITY verdict and reason and its measured recovery result. An HTTP answer alone is never playable: a port is recovered only when a real Chromium probe found a rendered game surface, real input changed it, the loading marker cleared and no page error was thrown. A game that only loads is not PLAYABLE.');
+lines.push('');
+lines.push('## Recovered PLAYABLE');
+lines.push('');
+const playableRows = rows.filter((one) => one.outcome === 'PLAYABLE');
+if (!playableRows.length) lines.push('None.');
+for (const row of playableRows) {
+  lines.push(`- ${row.game_id} (${row.title}) — INXANITY ${row.inxanity_verdict}; recovered at ${row.recovered_port.url}`);
+}
+lines.push('');
+lines.push('## Recovered PARTIALLY_PLAYABLE');
+lines.push('');
+const partialRows = rows.filter((one) => one.outcome === 'PARTIALLY_PLAYABLE');
+if (!partialRows.length) lines.push('None.');
+for (const row of partialRows) {
+  lines.push(`- ${row.game_id} (${row.title}) — ${row.recovered_port.reason}`);
+}
+lines.push('');
+lines.push('## Still unresolved (exact failure reason)');
+lines.push('');
+for (const row of stillUnresolved) {
+  const part = row.recovered_port;
+  lines.push(
+    `- ${row.game_id} (${row.title}) — ${row.outcome === 'NO_CANDIDATE' ? 'no candidate URL' : part.reason}${part && part.http_status ? ` (HTTP ${part.http_status}${part.redirect ? `, redirect to ${part.final_url}` : ''})` : ''}`
+  );
+}
+lines.push('');
+await writeText(RECOVERY_DOC, `${lines.join('\n')}\n`);
+
+console.log(JSON.stringify({ applied: applied.length, added_probes: addedProbes.length, summary: report.summary }, null, 2));
+if (errors.length) {
+  for (const error of errors) console.error(`ERROR: ${error}`);
+  process.exit(1);
+}
