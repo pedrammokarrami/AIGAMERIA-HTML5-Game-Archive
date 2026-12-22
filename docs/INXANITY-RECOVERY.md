@@ -1,0 +1,234 @@
+# INXANITY recovery — the non-playable titles
+
+- Checked at: 2026-12-22
+- Report: `validation/inxanity-recovery.json`
+- Non-playable INXANITY titles: **237** {"PARTIALLY_PLAYABLE":145,"EXTERNAL_ONLY":74,"UNAVAILABLE":16,"BROKEN":2}
+- Alternative port already in the Archive: **0**
+- URL answers over HTTP (runtime probe pending): **17**
+- Unresolved: **220**
+
+Each row records the INXANITY verdict and reason, the tested URL, any alternative port already in the Archive with its own measured status, and the HTTP URL re-probe result when one was recorded. An HTTP answer is never a playable claim.
+
+## Unresolved titles
+
+- a-bite-at-freddys (A Bite at Freddy's) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- a-game-about-digging-a-hole (A Game About Digging A Hole) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- age-of-empires-2-hd-trial (Age of Empires II HD (Conquerors Trial)) — PARTIALLY_PLAYABLE: a loading overlay stayed visible.
+- ages-of-conflict (Ages of Conflict) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- among-us (Among Us) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- arcade-classics (Arcade Classics (227)) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- assassins-creed-bloodlines (Assassin's Creed: Bloodlines) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- baldis-birthday-bash (Baldi's Basics Birthday Bash) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Unable to decode audio data.
+- battle-stadium-don (Battle Stadium D.O.N) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- battlefield-1942 (Battlefield 1942) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- black (BLACK) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- bo1-zombies (Black Ops Zombies) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- boil-noodles-at-night (Boil Noodles at Night) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Unable to decode audio data.
+- bully-canis-canem-edit (Bully (Canis Canem Edit)) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- burnout-3 (Burnout 3: Takedown) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- cave-story (Cave Story) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- cheese-rolling (Cheese Rolling) — EXTERNAL_ONLY: the frame loaded but rendered no game surface (canvas, video or nested game frame).
+- city-chase (City Chase: Escape Police) — PARTIALLY_PLAYABLE: the game surface was visible but it disappeared or stopped changing after input.
+- clover-pit (CloverPit) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Unable to decode audio data.
+- cluster-rush (Cluster Rush) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- cod-waw-zombies (World at War Zombies) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- conkers-bad-fur-day-multiplayer (Conker's Bad Fur Day: Multiplayer) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- counter-strike-1-6 (Counter-Strike 1.6) — PARTIALLY_PLAYABLE: the frame rendered a game surface but the picture looked blank in the probe.
+- crash-bash (Crash Bash Online) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- crash-nitro-kart (Crash Nitro Kart) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- crash-team-racing (Crash Team Racing) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; a loading overlay stayed visible.
+- crashout-crew (Crashout Crew) — PARTIALLY_PLAYABLE: the frame rendered a game surface but the picture looked blank in the probe.
+- crisis-core-final-fantasy-vii (Crisis Core: Final Fantasy VII) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- dantes-inferno (Dante's Inferno) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- darkwood (Darkwood) — BROKEN: the page answered HTTP 404.
+- daxter (Daxter) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- dead-cells (Dead Cells) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; real input did not change the picture in the probe; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.
+- def-jam-fight-for-ny (Def Jam: Fight for NY) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- devil-may-cry-3 (Devil May Cry 3: Dante's Awakening) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- dice-a-million (Dice A Million) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- dispatch (Dispatch) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.
+- doom (Doom) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- doom-ii (Doom II) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- doom-ii-multiplayer (DOOM II Multiplayer) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- downhill-domination (Downhill Domination) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- dr-driving (Dr. Driving) — PARTIALLY_PLAYABLE: the page threw an uncaught error: register_plugin is not defined.
+- dragon-ball-bt3 (Dragon Ball Z: Budokai Tenkaichi 3) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- dragon-ball-z-budokai (Dragon Ball Z Budokai) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.
+- dragon-ball-z-budokai-2 (Dragon Ball Z Budokai 2) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.
+- dragon-ball-z-budokai-3 (Dragon Ball Z Budokai 3) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- dragon-ball-z-budokai-tenkaichi-2 (Dragon Ball Z Budokai Tenkaichi 2) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- driv3r (DRIV3R) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- enter-the-matrix (Enter the Matrix) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- f1-championship-edition (F1 Championship Edition) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- fifa-10 (FIFA 10) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fifa-11 (FIFA 11) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fifa-13 (FIFA 13) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fifa-14 (FIFA 14) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- fifa-street (FIFA Street) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fifa-street-2 (FIFA Street 2) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- flash-games (Flash Games (878)) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- flatout-2 (FlatOut 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- fnaf-2 (Five Nights at Freddy's 2) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fnaf-3 (Five Nights at Freddy's 3) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fnaf-4 (Five Nights at Freddy's 4) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fnaf-4-halloween (Five Nights at Freddy's 4: Halloween Edition) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fnaf-frickbears-3 (Five Nights at Frickbear's 3) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fnaf-pizza-simulator (Freddy Fazbear's Pizzeria Simulator (Minigame)) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fnaf-sister-location (Five Nights at Freddy's: Sister Location) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- fnaf-ultimate-custom-night (Ultimate Custom Night) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- formula-one-06 (F1 06) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- forza-horizon-2 (Forza Horizon 2) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- god-of-war-chains-of-olympus (God of War: Chains of Olympus) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- god-of-war-ghost-of-sparta (God of War: Ghost of Sparta) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- gran-turismo-4 (Gran Turismo 4) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- gran-turismo-psp (Gran Turismo (PSP)) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- grand-theft-auto-1997 (Grand Theft Auto (1997)) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- grand-theft-auto-iii (GTA III) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- grand-theft-auto-iv (GTA IV) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- granny-3 (Granny 3) — PARTIALLY_PLAYABLE: the frame rendered a game surface but the picture looked blank in the probe.
+- gta-2 (GTA 2) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- gta-chinatown-wars (GTA: Chinatown Wars) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- gta-san-andreas (GTA San Andreas) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- gta-san-andreas-multiplayer (GTA San Andreas Multiplayer) — PARTIALLY_PLAYABLE: a loading overlay stayed visible.
+- gta-san-andreas-ps2-version (GTA San Andreas PS2 Version) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- gta-vice-city-stories (GTA: Vice City Stories) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- guitar-hero-3 (Guitar Hero III) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- half-life-2 (Half-Life 2) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- half-life-opposing-force (Half-Life: Opposing Force) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- halo-ce-mobile (Halo CE Mobile) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- halo-combat-evolved (Halo: Combat Evolved) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- haste (Haste) — PARTIALLY_PLAYABLE: a loading overlay stayed visible.
+- hello-neighbor (Hello Neighbor) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- helltaker (Helltaker) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- hill-climb-racing (Hill Climb Racing) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; real input did not change the picture in the probe.
+- hitman-blood-money (Hitman: Blood Money) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- hollow-knight (Hollow Knight) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- hotline-miami (Hotline Miami) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- inscryption (Inscryption) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- jak-and-daxter-the-lost-frontier (Jak and Daxter: The Lost Frontier) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- jak-and-daxter-the-precursor-legacy (Jak and Daxter: The Precursor Legacy) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- jak-ii (Jak II) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- jak-iii (Jak III) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- killzone (Killzone) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- kingdom-hearts-birth-by-sleep (Kingdom Hearts: Birth by Sleep) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- lego-island (LEGO Island) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- lego-racers (LEGO Racers (Step On It)) — PARTIALLY_PLAYABLE: a loading overlay stayed visible.
+- lethal-company (Lethal Company) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- lobotomy-corporation (Lobotomy Corporation) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- lord-of-the-rings-return-of-the-king (The Lord of the Rings: The Return of the King) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- machine-party (Machine Party) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- madden-nfl-08 (Madden NFL 08) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- majesty-gold-hd (Majesty Gold HD) — EXTERNAL_ONLY: the frame loaded but rendered no game surface (canvas, video or nested game frame).
+- man-from-the-window-2 (The Man From The Window 2) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- marvel-vs-capcom-2 (Marvel vs. Capcom 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- max-payne (Max Payne) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- meat-boy (Meat Boy) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- medal-of-honor-heroes (Medal of Honor: Heroes) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- message-from-deep-space (The Message From Deep Space) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; real input did not change the picture in the probe.
+- metal-gear-acid (Metal Gear Acid) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- metal-gear-solid-peace-walker (Metal Gear Solid: Peace Walker) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- metal-gear-solid-portable-ops (Metal Gear Solid: Portable Ops) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- metal-gear-solid-portable-ops-plus (Metal Gear Solid: Portable Ops Plus) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- midnight-club-3 (Midnight Club 3: DUB Edition) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- midnight-club-ii (Midnight Club II) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- midnight-club-los-angeles (Midnight Club: Los Angeles) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- minecraft-1-8-8 (Minecraft 1.8.8) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- miside (MiSide) — PARTIALLY_PLAYABLE: the frame rendered a game surface but the picture looked blank in the probe.
+- mk-shaolin-monks (Mortal Kombat: Shaolin Monks) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- modern-warfare-2 (Modern Warfare 2) — PARTIALLY_PLAYABLE: the game surface was visible but it disappeared or stopped changing after input.
+- monster-hunter-freedom-unite (Monster Hunter Freedom Unite) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- morrowind (The Elder Scrolls III: Morrowind) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- naruto-shippuden-ultimate-ninja-5 (Naruto Shippuden: Ultimate Ninja 5) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- naruto-shippuden-ultimate-ninja-impact (Naruto Shippuden: Ultimate Ninja Impact) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- nazi-zombies-portable (Nazi Zombies: Portable) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; a loading overlay stayed visible.
+- nba-street-v3 (NBA Street V3) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- need-for-speed-hot-pursuit-2 (Need for Speed: Hot Pursuit 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- need-for-speed-porsche-unleashed (Need for Speed: Porsche Unleashed) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- need-for-speed-underground (Need for Speed: Underground) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- need-for-speed-underground-2 (Need for Speed: Underground 2) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- nfl-street (NFL Street) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- nfl-street-2 (NFL Street 2 (NIL Street)) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- octodad-dadliest-catch (Octodad: Dadliest Catch) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; real input did not change the picture in the probe; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.
+- park-baron (Park Baron) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- peak (PEAK) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- pes-2012 (PES 2012) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- pes-2013 (PES 2013) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- pes-2014 (PES 2014) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- pokemon-red-blue-online (Pokémon Red & Blue Online) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- pokemon-red-to-black (Pokémon (18 games)) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- postal-2 (POSTAL 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- prince-of-persia-1989 (Prince of Persia (1989)) — PARTIALLY_PLAYABLE: the frame rendered a game surface but the picture looked blank in the probe.
+- prince-of-persia-the-sands-of-time (Prince of Persia: The Sands of Time) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- project-igi (Project I.G.I.) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- pursuit-force (Pursuit Force) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- quake-ii (Quake II) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- quake-iii-arena (Quake III Arena) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- quakeworld (QuakeWorld) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- ratchet-clank-size-matters (Ratchet & Clank: Size Matters) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- ravenfield (Ravenfield) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- rayman-revolution (Rayman Revolution) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- redcoats (Redcoats) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- resident-evil-2 (Resident Evil 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- resident-evil-3-nemesis (Resident Evil 3: Nemesis) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- resident-evil-4 (Resident Evil 4) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- resident-evil-code-veronica-x (Resident Evil Code: Veronica X) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- resident-evil-outbreak (Resident Evil Outbreak: File #1 + #2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- return-to-castle-wolfenstein (Return to Castle Wolfenstein) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- rimworld (RimWorld) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to register a ServiceWorker: The origin of the provided scriptURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://wasm.rip')..
+- road-rash (Road Rash (fan recreation)) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface.
+- rugby-08 (Rugby 08) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- runescape-classic (RuneScape Classic) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- scp-containment-breach (SCP: Containment Breach) — PARTIALLY_PLAYABLE: the frame rendered a game surface but the picture looked blank in the probe.
+- seedbed (Seedbed) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- shadow-of-the-colossus (Shadow of the Colossus) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- skyrim-special-edition (Skyrim Special Edition) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- socom-fireteam-bravo (SOCOM: U.S. Navy SEALs Fireteam Bravo 3) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- sonic-mania-plus (Sonic Mania Plus) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- spider-man-2 (Spider-Man 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- spider-man-2002 (Spider-Man (2002)) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- spider-man-3-xbox (Spider-Man 3 (Xbox)) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- spore (Spore) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- spyro-enter-the-dragonfly (Spyro: Enter the Dragonfly) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- ssx-3 (SSX 3) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- star-wars-battlefront-2 (Star Wars: Battlefront 2) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- star-wars-jedi-outcast (Star Wars Jedi Knight II: Jedi Outcast (demo)) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- stardew-valley (Stardew Valley) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- street-fighter-anniversary-collection (Street Fighter Anniversary Collection) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- street-fighter-iii-3rd-strike (Street Fighter III: 3rd Strike) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- super-mario-bros (Super Mario Bros.) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- super-mario-galaxy (Super Mario Galaxy) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- super-mario-kart (Super Mario Kart (fan remake)) — PARTIALLY_PLAYABLE: the frame rendered a game surface but the picture looked blank in the probe.
+- super-mario-zombies (Super Mario Zombies) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- super-smash-bros-melee-online (Super Smash Bros. Melee Online) — PARTIALLY_PLAYABLE: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.
+- taipei-rush (Taipei Rush) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- team-fortress-2 (Team Fortress 2) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- tekken-4 (Tekken 4) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- tekken-5 (Tekken 5) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- the-baby-in-yellow (The Baby In Yellow) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- the-binding-of-isaac-repentance-plus (The Binding of Isaac: Repentance+) — PARTIALLY_PLAYABLE: real input did not change the picture in the probe.
+- the-getaway-black-monday (The Getaway: Black Monday) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- the-warriors (The Warriors) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- toasterball (Toasterball) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; real input did not change the picture in the probe.
+- tomb-raider-legend (Tomb Raider: Legend) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- tony-hawks-american-wasteland (Tony Hawk's American Wasteland) — PARTIALLY_PLAYABLE: a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- tony-hawks-pro-skater-3 (Tony Hawk's Pro Skater 3) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- tony-hawks-underground-2 (Tony Hawk's Underground 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- total-overdose (Total Overdose) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- true-crime-new-york-city (True Crime: New York City) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- ufc-throwdown (UFC Throwdown) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- unreal (Unreal) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- unreal-championship-2 (Unreal Championship 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- unreal-tournament (Unreal Tournament) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- urban-terror (Urban Terror) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- vexx (Vexx) — PARTIALLY_PLAYABLE: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature "gamepad" is disallowed by permissions policy..
+- virtua-tennis-2 (Virtua Tennis 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- warcraft-ii (Warcraft II: Tides of Darkness) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- wolfenstein-enemy-territory (Wolfenstein: Enemy Territory) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- worms-open-warfare-2 (Worms: Open Warfare 2) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- wow-classic-keldurn (World of Warcraft Classic (Keldurn)) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- wow-wotlk-menethil (World of Warcraft: Wrath of the Lich King (Menethil)) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- wwe-here-comes-the-pain (WWE SmackDown! Here Comes the Pain) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- wwe-smackdown-vs-raw (WWE SmackDown! vs. RAW) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- wwe-smackdown-vs-raw-2010 (WWE SmackDown vs. Raw 2010) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+- wwe-svr-2011 (WWE SmackDown vs. Raw 2011) — EXTERNAL_ONLY: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.
+
