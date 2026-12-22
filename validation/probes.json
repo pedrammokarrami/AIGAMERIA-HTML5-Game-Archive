@@ -3,41 +3,4543 @@
   "description": "Playwright probes. A probe only changes a web port from UNVERIFIED to classification_on_pass when the real Chromium test passes. Failed probes are never marked PLAYABLE.",
   "probes": [
     {
-      "game_id": "a-dark-room", "port_index": 0, "url": "https://adarkroom.doublespeakgames.com/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas", "#game", "#main", "main", ".game", ".game-container"], "surface_min": {"width": 120, "height": 100},
+      "game_id": "a-dark-room",
+      "port_index": 0,
+      "url": "https://adarkroom.doublespeakgames.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "#game",
+        "#main",
+        "main",
+        ".game",
+        ".game-container"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
       "allow_loading_overlay": false,
-      "input": {"click_surface_first": false, "click_text": "light fire", "keys": [], "expect_effect": true},
-      "partial_note": null, "notes": ["The desktop game starts with a dark screen and a light fire action; the probe clicks it and requires a visible state/text change."]
+      "input": {
+        "click_surface_first": false,
+        "click_text": "light fire",
+        "keys": [],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "The desktop game starts with a dark screen and a light fire action; the probe clicks it and requires a visible state/text change."
+      ]
     },
     {
-      "game_id": "hextris", "port_index": 0, "url": "https://hextris.io/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"], "expect_effect": true},
-      "partial_note": null, "notes": ["Canvas game; probe checks live surface, fatal errors, loading overlay and response to key input."]
+      "game_id": "hextris",
+      "port_index": 0,
+      "url": "https://hextris.io/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "Canvas game; probe checks live surface, fatal errors, loading overlay and response to key input."
+      ]
     },
     {
-      "game_id": "astray", "port_index": 0, "url": "https://wwwtyro.github.io/Astray/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["ArrowUp", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyD"], "expect_effect": true},
-      "partial_note": null, "notes": ["WebGL maze game; the click focuses/enters the canvas for the keyboard probe."]
+      "game_id": "astray",
+      "port_index": 0,
+      "url": "https://wwwtyro.github.io/Astray/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight",
+          "KeyW",
+          "KeyA",
+          "KeyD"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "WebGL maze game; the click focuses/enters the canvas for the keyboard probe."
+      ]
     },
     {
-      "game_id": "chrome-dino", "port_index": 0, "url": "https://chromedino.com/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["Space", "ArrowUp"], "expect_effect": true},
-      "partial_note": null, "notes": ["Extracted T-Rex Runner port; keyboard input starts/advances the run. The visual check retries while the first frame renders."]
+      "game_id": "chrome-dino",
+      "port_index": 0,
+      "url": "https://chromedino.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "ArrowUp"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "Extracted T-Rex Runner port; keyboard input starts/advances the run. The visual check retries while the first frame renders."
+      ]
     },
     {
-      "game_id": "battle-city", "port_index": 0, "url": "https://battle-city.berrry.app/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["Enter", "ArrowUp", "ArrowLeft", "ArrowRight", "Space"], "expect_effect": true},
-      "partial_note": null, "notes": ["Browser reimplementation; the probe dispatches real keyboard input and requires a changing game surface."]
+      "game_id": "battle-city",
+      "port_index": 0,
+      "url": "https://battle-city.berrry.app/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight",
+          "Space"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "Browser reimplementation; the probe dispatches real keyboard input and requires a changing game surface."
+      ]
     },
     {
-      "game_id": "river-raid", "port_index": 0, "url": "https://plicerin.github.io/riverraid-rom-port/", "classification_on_pass": "PLAYABLE",
-      "surface_selectors": ["canvas"], "surface_min": {"width": 120, "height": 100}, "allow_loading_overlay": false,
-      "input": {"click_surface_first": true, "keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"], "expect_effect": true},
-      "partial_note": null, "notes": ["Atari 2600 browser port; the probe checks the canvas and real keyboard input."]
+      "game_id": "river-raid",
+      "port_index": 0,
+      "url": "https://plicerin.github.io/riverraid-rom-port/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "Space"
+        ],
+        "expect_effect": true
+      },
+      "partial_note": null,
+      "notes": [
+        "Atari 2600 browser port; the probe checks the canvas and real keyboard input."
+      ]
+    },
+    {
+      "game_id": "a-game-about-digging-a-hole",
+      "port_index": 0,
+      "url": "https://gameaboutdigging.pages.dev/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "ages-of-conflict",
+      "port_index": 1,
+      "url": "https://wasm.rip/files/aoc/index.html",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "among-us",
+      "port_index": 0,
+      "url": "https://wasm.rip/files/amongus/index.html",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "arcade-classics",
+      "port_index": 0,
+      "url": "https://wasmarcade.com/retro-games",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "assassins-creed-bloodlines",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/acbp/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "baldis-birthday-bash",
+      "port_index": 0,
+      "url": "https://wasm.rip/files/birthdaybash/index.html",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "battlefield-1942",
+      "port_index": 0,
+      "url": "https://bf1942.pieter.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "black",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/noir/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "bo1-zombies",
+      "port_index": 0,
+      "url": "https://vel.gg/bsz",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "boil-noodles-at-night",
+      "port_index": 0,
+      "url": "https://wasm.rip/files/boilnoodles/index.html",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "burnout-3",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/b3td/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "cheese-rolling",
+      "port_index": 0,
+      "url": "https://wasm.rip/files/cheese-rolling/index.html",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "city-chase",
+      "port_index": 0,
+      "url": "https://playgama.com/export/game/city-chase-escape-police?clid=p_a1e62e06-8452-4b40-8f90-5af6adddadc6",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "conkers-bad-fur-day-multiplayer",
+      "port_index": 0,
+      "url": "https://conker.wtf/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "crash-bash",
+      "port_index": 0,
+      "url": "https://crashbash.app/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "crashout-crew",
+      "port_index": 0,
+      "url": "https://wasm.rip/files/cc/index.html",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "crisis-core-final-fantasy-vii",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/cc7/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "dantes-inferno",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/dinfern/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "daxter",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/daxte/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "dead-cells",
+      "port_index": 0,
+      "url": "https://dead-cells-webport.pages.dev/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "def-jam-fight-for-ny",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/djffny/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "devil-may-cry-3",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/dmc3da/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "dispatch",
+      "port_index": 0,
+      "url": "https://dispatch.zaddy.space/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "doom-ii-multiplayer",
+      "port_index": 0,
+      "url": "https://doom.pieter.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "doom",
+      "port_index": 0,
+      "url": "https://silentspacemarine.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "doom",
+      "port_index": 1,
+      "url": "https://github.com/lazarv/wasm-doom",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "downhill-domination",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/dhd/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "dragon-ball-z-budokai-2",
+      "port_index": 0,
+      "url": "https://budokai2onlline.cc/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "dragon-ball-z-budokai",
+      "port_index": 0,
+      "url": "https://budokai1online.win/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "driv3r",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/dvr3/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "enter-the-matrix",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/etm/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "f1-championship-edition",
+      "port_index": 0,
+      "url": "https://f1champs.cc/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "fifa-street-2",
+      "port_index": 2,
+      "url": "https://ps2.playtab.fun/ffstreet2/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "fifa-street",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/ffstreet/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "flash-games",
+      "port_index": 0,
+      "url": "https://wasmarcade.com/flash-games",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "flatout-2",
+      "port_index": 0,
+      "url": "https://justplayweb.com/play/flatout-2/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "formula-one-06",
+      "port_index": 0,
+      "url": "https://f12006.online/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "forza-horizon-2",
+      "port_index": 0,
+      "url": "https://forzahorizon2.gamingretro.online/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "god-of-war-chains-of-olympus",
+      "port_index": 0,
+      "url": "https://github.com/snuri00/psp-web-recomp",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "god-of-war-chains-of-olympus",
+      "port_index": 2,
+      "url": "https://ps2.playtab.fun/gowpsp1/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "god-of-war-ghost-of-sparta",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/gowpsp2/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "gran-turismo-psp",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/gtpsp/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "grand-theft-auto-iv",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/gtfor/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "gta-2",
+      "port_index": 0,
+      "url": "https://m1stermo.github.io/gta2/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "gta-chinatown-wars",
+      "port_index": 2,
+      "url": "https://ps2.playtab.fun/cnw/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "gta-san-andreas-ps2-version",
+      "port_index": 1,
+      "url": "https://pixr.dev/gta/gtasa/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "gta-vice-city-stories",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/vcs/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "guitar-hero-3",
+      "port_index": 0,
+      "url": "https://lasvegasherogame.com/gh3/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "guitar-hero-3",
+      "port_index": 1,
+      "url": "https://gh3.thediaryofchris.net/index.html",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "half-life-2",
+      "port_index": 0,
+      "url": "https://lucasigel.com/hl2",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "halo-ce-mobile",
+      "port_index": 0,
+      "url": "https://www.hcemobile.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "halo-combat-evolved",
+      "port_index": 1,
+      "url": "https://halo.exenu.co.uk/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "hill-climb-racing",
+      "port_index": 0,
+      "url": "https://wasm.rip/files/hcr/index.html",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "hitman-blood-money",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/hitbm/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "hollow-knight",
+      "port_index": 1,
+      "url": "https://justplayweb.com/play/hollow-knight/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "hotline-miami",
+      "port_index": 1,
+      "url": "https://mdecombax.github.io/hotline-miami/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "jak-and-daxter-the-precursor-legacy",
+      "port_index": 0,
+      "url": "https://ps2.playtab.fun/R_JAD/index.html?game=jak1/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "jak-ii",
+      "port_index": 0,
+      "url": "https://ps2.playtab.fun/R_JAD/index.html?game=jak2",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "jak-iii",
+      "port_index": 0,
+      "url": "https://ps2.playtab.fun/R_JAD/index.html?game=jak3/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "killzone",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/kz/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "kingdom-hearts-birth-by-sleep",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/bbs/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "lego-island",
+      "port_index": 0,
+      "url": "https://isle.pizza/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "lord-of-the-rings-return-of-the-king",
+      "port_index": 0,
+      "url": "https://bigpicture.playtab.fun/game/the-lord-of-the-ring-trotk",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "machine-party",
+      "port_index": 0,
+      "url": "https://ps2.playtab.fun/mparty/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "medal-of-honor-heroes",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/mohhP/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "metal-gear-acid",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/mgacid/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "metal-gear-solid-peace-walker",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/mgpw/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "metal-gear-solid-portable-ops-plus",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/mpo2/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "metal-gear-solid-portable-ops",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/mpo1/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "midnight-club-los-angeles",
+      "port_index": 0,
+      "url": "https://midnightclub.gamingretro.online/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "minecraft-1-8-8",
+      "port_index": 0,
+      "url": "https://wasmarcade.com/minecraft",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "morrowind",
+      "port_index": 0,
+      "url": "https://morrowind.app/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "naruto-shippuden-ultimate-ninja-impact",
+      "port_index": 0,
+      "url": "https://narutoimpact.online/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "nazi-zombies-portable",
+      "port_index": 0,
+      "url": "https://nzp.gay/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "need-for-speed-underground-2",
+      "port_index": 4,
+      "url": "https://nfsu2mod.xyz/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "need-for-speed-underground",
+      "port_index": 0,
+      "url": "https://nfsu.cc/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "pes-2013",
+      "port_index": 1,
+      "url": "https://pes13.optijuegos.net/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "pokemon-red-to-black",
+      "port_index": 0,
+      "url": "https://pokeweb.morisoba.moe/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "prince-of-persia-the-sands-of-time",
+      "port_index": 0,
+      "url": "https://ps2.playtab.fun/pop1/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "pursuit-force",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/pfp/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "quake-ii",
+      "port_index": 0,
+      "url": "https://q2.pieter.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "quake-iii-arena",
+      "port_index": 0,
+      "url": "https://q3js.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "quake-iii-arena",
+      "port_index": 1,
+      "url": "https://q3.pieter.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "quakeworld",
+      "port_index": 0,
+      "url": "https://q1.pieter.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "ratchet-clank-size-matters",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/racsm/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "rayman-revolution",
+      "port_index": 0,
+      "url": "https://ps2.playtab.fun/R_RR/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "resident-evil-code-veronica-x",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/recv/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "resident-evil-outbreak",
+      "port_index": 0,
+      "url": "https://outbreakweb.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "return-to-castle-wolfenstein",
+      "port_index": 0,
+      "url": "https://rtcw.pieter.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "shadow-of-the-colossus",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/sotc/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "skyrim-special-edition",
+      "port_index": 0,
+      "url": "https://ps2.playtab.fun/R_SKR/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "socom-fireteam-bravo",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/sftb/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "sonic-mania-plus",
+      "port_index": 1,
+      "url": "https://ugbontop.github.io/Sonic-Mania-InYourBrowser/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "spider-man-3-xbox",
+      "port_index": 0,
+      "url": "https://ps2.playtab.fun/R_SM3/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "spore",
+      "port_index": 0,
+      "url": "https://sp0re.site/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "spyro-enter-the-dragonfly",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/spyr1/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "ssx-3",
+      "port_index": 0,
+      "url": "https://ssx3.online/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "star-wars-battlefront-2",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/swbf2/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "star-wars-jedi-outcast",
+      "port_index": 0,
+      "url": "https://jk2.virtastic.app/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "super-smash-bros-melee-online",
+      "port_index": 0,
+      "url": "https://ps2.playtab.fun/R_MELEE/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "taipei-rush",
+      "port_index": 0,
+      "url": "https://www.taipei-rush.app/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "tekken-5",
+      "port_index": 0,
+      "url": "https://tekken5.online/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "the-binding-of-isaac-repentance-plus",
+      "port_index": 0,
+      "url": "https://tboi.online/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "the-getaway-black-monday",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/gbm/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "tomb-raider-legend",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/trl/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "total-overdose",
+      "port_index": 0,
+      "url": "https://tod-game.pages.dev/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "true-crime-new-york-city",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/tcnyc/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "urban-terror",
+      "port_index": 0,
+      "url": "https://ut.pieter.com/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "vexx",
+      "port_index": 1,
+      "url": "https://ps2.playtab.fun/vxx/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "warcraft-ii",
+      "port_index": 0,
+      "url": "https://dos.zone/warcraft-ii-tides-of-darkness/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "warcraft-ii",
+      "port_index": 1,
+      "url": "https://dos.games/warcraft-ii-tides-of-darkness",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
+    },
+    {
+      "game_id": "worms-open-warfare-2",
+      "port_index": 0,
+      "url": "https://justplayweb.com/play/worms-ow2/",
+      "classification_on_pass": "PLAYABLE",
+      "surface_selectors": [
+        "canvas",
+        "video",
+        "iframe",
+        "#game",
+        "#canvas",
+        "main",
+        ".game",
+        "body"
+      ],
+      "surface_min": {
+        "width": 120,
+        "height": 100
+      },
+      "allow_loading_overlay": false,
+      "input": {
+        "click_surface_first": true,
+        "keys": [
+          "Space",
+          "Enter",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "expect_effect": true,
+        "post_click_wait_ms": 700,
+        "post_input_wait_ms": 900
+      },
+      "partial_note": null,
+      "notes": [
+        "Recovered by the direct-page Playwright recovery probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+        "The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it."
+      ]
     }
   ]
 }
