@@ -395,7 +395,9 @@ const report = {
     'channingbreeze-games': {
       file: COLLECTION_EVIDENCE,
       url: COLLECTION_EVIDENCE_URL,
-      status: text(collectionEvidence && collectionEvidence.status)
+      status: collectionEvidence && collectionEvidence.summary
+        ? `PROBED (${collectionEvidence.summary.playable} PLAYABLE, ${collectionEvidence.summary.partial} PARTIAL, ${collectionEvidence.summary.not_playable} NOT_PLAYABLE, ${collectionEvidence.summary.blocked} BLOCKED)`
+        : text(collectionEvidence && collectionEvidence.status)
     }
   },
   counts: {
