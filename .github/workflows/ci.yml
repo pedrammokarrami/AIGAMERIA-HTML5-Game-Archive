@@ -88,7 +88,7 @@ jobs:
           else
             git commit -m "chore: record Playwright verification [skip ci]"
             for attempt in 1 2 3 4 5; do
-              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
                 break
               fi
               sleep 5
@@ -106,7 +106,7 @@ jobs:
           else
             git commit -m "chore: record failed verification report [skip ci]"
             for attempt in 1 2 3 4 5; do
-              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
                 break
               fi
               sleep 5

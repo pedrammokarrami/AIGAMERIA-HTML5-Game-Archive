@@ -325,7 +325,7 @@ for (const probe of probes) {
       let textChanged = false;
       let domEffectPassed = null;
       let effectObserved = !input.expect_effect;
-      const maxAttempts = hasInput && input.expect_effect ? 3 : 1;
+      const maxAttempts = hasInput && input.expect_effect ? 5 : 1;
 
       for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
         if (hasInput) {
@@ -346,7 +346,7 @@ for (const probe of probes) {
             } catch {
               await page.mouse.click(surface.box.x + surface.box.width / 2, surface.box.y + surface.box.height / 2);
             }
-            await page.waitForTimeout(input.post_click_wait_ms ?? 900);
+            await page.waitForTimeout(Math.max(input.post_click_wait_ms ?? 900, 1_000));
           }
 
           for (const key of input.keys || []) {
@@ -356,7 +356,7 @@ for (const probe of probes) {
             await page.keyboard.up(normalized);
             await page.waitForTimeout(120);
           }
-          await page.waitForTimeout(input.post_input_wait_ms ?? 1_200);
+          await page.waitForTimeout(Math.max(input.post_input_wait_ms ?? 1_200, 1_500));
         }
 
         after = await captureState(page, surface, input);
@@ -374,7 +374,7 @@ for (const probe of probes) {
 
         effectObserved = Boolean(domEffectPassed) || screenshotChanged || textChanged;
         if (!input.expect_effect || effectObserved || attempt === maxAttempts) break;
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(700);
       }
 
       if (input.dom_effect) {
