@@ -82,11 +82,14 @@
           "KeyA",
           "KeyD"
         ],
-        "expect_effect": true
+        "expect_effect": true,
+        "pre_input_wait_ms": 5000,
+        "post_click_wait_ms": 1500,
+        "post_input_wait_ms": 2000
       },
       "partial_note": null,
       "notes": [
-        "WebGL maze game; the click focuses/enters the canvas for the keyboard probe."
+        "WebGL maze game; the click focuses/enters the canvas for the keyboard probe. The probe waits for the WebGL scene to finish starting before sending input."
       ]
     },
     {
