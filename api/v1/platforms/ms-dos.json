@@ -19,17 +19,22 @@
       "family": "Microsoft",
       "release_year": 1981,
       "browser_track": "browser_candidate",
-      "game_count": 9,
-      "web_port_count": 10,
-      "browser_playable_games": 0,
-      "browser_playable_web_ports": 0,
-      "browser_partial_games": 0,
-      "browser_partial_web_ports": 0
+      "game_count": 10,
+      "web_port_count": 14,
+      "browser_playable_games": 1,
+      "browser_playable_web_ports": 1,
+      "browser_partial_games": 2,
+      "browser_partial_web_ports": 2
     }
   },
-  "count": 9,
-  "browser_playable_games": [],
-  "browser_partial_games": [],
+  "count": 10,
+  "browser_playable_games": [
+    "quake"
+  ],
+  "browser_partial_games": [
+    "doom",
+    "doom-ii"
+  ],
   "games": [
     {
       "id": "day-of-the-tentacle",
@@ -98,7 +103,13 @@
     {
       "id": "doom",
       "title": "Doom",
-      "aliases": [],
+      "aliases": [
+        "The Ultimate Doom",
+        "Ultimate Doom",
+        "Doom 1",
+        "DOOM 1993",
+        "Doom Classic"
+      ],
       "developer": "id Software",
       "publisher": "id Software (shareware); GT Interactive (retail)",
       "original_release_year": 1993,
@@ -192,11 +203,123 @@
           "notes": [
             "Recorded as an alternative web port of the same game, not as a separate game."
           ]
+        },
+        {
+          "name": "INXANITY Player",
+          "source_url": "https://play.gamesportedtobrowser.com/p/doom-classic",
+          "source_repository": null,
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "WebAssembly"
+          ],
+          "engine": "DOSBox (WebAssembly)",
+          "launch_url": "https://play.gamesportedtobrowser.com/p/doom-classic",
+          "launch_method": "external",
+          "iframe_supported": true,
+          "controller_support": [
+            "touch"
+          ],
+          "keyboard_support": null,
+          "gamepad_support": null,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": true,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-21",
+          "known_issues": [
+            "Probe note: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+            "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy."
+          ],
+          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "web_port_release_year": null,
+          "notes": [
+            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/doom-classic)."
+          ]
         }
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [
+        "INXANITY Games: https://www.inxanitylabs.com/games/doom-classic (Doom) adds this source port to the existing archive game."
+      ]
+    },
+    {
+      "id": "doom-ii",
+      "title": "Doom II",
+      "aliases": [
+        "Doom II: Hell on Earth",
+        "Doom 2"
+      ],
+      "developer": null,
+      "publisher": null,
+      "original_release_year": null,
+      "genre": [
+        "first-person-shooter",
+        "action",
+        "classic"
+      ],
+      "original_platform": "ms-dos",
+      "platform_releases": [
+        {
+          "platform": "ms-dos",
+          "release_year": null,
+          "is_original": true,
+          "region": null,
+          "notes": null
+        }
+      ],
+      "web_ports": [
+        {
+          "name": "INXANITY Player",
+          "source_url": "https://play.gamesportedtobrowser.com/p/doom-ii",
+          "source_repository": null,
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "WebAssembly"
+          ],
+          "engine": "DOSBox (WebAssembly)",
+          "launch_url": "https://play.gamesportedtobrowser.com/p/doom-ii",
+          "launch_method": "external",
+          "iframe_supported": true,
+          "controller_support": [
+            "touch"
+          ],
+          "keyboard_support": null,
+          "gamepad_support": null,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": true,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-21",
+          "known_issues": [
+            "Probe note: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
+            "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy."
+          ],
+          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "web_port_release_year": null,
+          "notes": [
+            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/doom-ii)."
+          ]
+        }
+      ],
+      "artwork": [],
+      "legal_status": "UNVERIFIED",
+      "notes": [
+        "Imported from INXANITY Games: https://www.inxanitylabs.com/games/doom-ii",
+        "The 1994 sequel with the super shotgun and 32 maps"
+      ]
     },
     {
       "id": "duke-nukem-3d",
@@ -450,11 +573,50 @@
           "notes": [
             "Quake engine source has a GPL lineage; this review did not independently verify the site's build license."
           ]
+        },
+        {
+          "name": "Quake-SRP",
+          "source_url": "https://quake-srp.pages.dev/",
+          "source_repository": null,
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "WebAssembly"
+          ],
+          "engine": null,
+          "launch_url": "https://quake-srp.pages.dev/",
+          "launch_method": "external",
+          "iframe_supported": true,
+          "controller_support": [
+            "keyboard",
+            "gamepad",
+            "touch"
+          ],
+          "keyboard_support": true,
+          "gamepad_support": true,
+          "touch_support": true,
+          "fullscreen_supported": null,
+          "mobile_support": true,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-21",
+          "known_issues": [],
+          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "web_port_release_year": null,
+          "notes": [
+            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/quake)."
+          ]
         }
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [
+        "INXANITY Games: https://www.inxanitylabs.com/games/quake (Quake (Episode 1)) adds this source port to the existing archive game."
+      ]
     },
     {
       "id": "the-secret-of-monkey-island",
@@ -524,7 +686,10 @@
       "id": "warcraft-ii",
       "title": "Warcraft II: Tides of Darkness",
       "aliases": [
-        "Warcraft II"
+        "Warcraft II",
+        "Warcraft 2",
+        "WC2",
+        "Warcraft II Battle Chest"
       ],
       "developer": "Blizzard Entertainment",
       "publisher": "Davidson & Associates",
@@ -577,11 +742,48 @@
           "test_report": null,
           "web_port_release_year": null,
           "notes": []
+        },
+        {
+          "name": "dos.games",
+          "source_url": "https://dos.games/warcraft-ii-tides-of-darkness",
+          "source_repository": null,
+          "technology": [
+            "HTML5",
+            "JavaScript",
+            "WebAssembly"
+          ],
+          "engine": "browser emulator",
+          "launch_url": "https://dos.games/warcraft-ii-tides-of-darkness",
+          "launch_method": "external",
+          "iframe_supported": false,
+          "controller_support": [],
+          "keyboard_support": null,
+          "gamepad_support": null,
+          "touch_support": null,
+          "fullscreen_supported": null,
+          "mobile_support": null,
+          "desktop_support": true,
+          "requires_internet": true,
+          "license": "UNVERIFIED",
+          "legal_status": "UNVERIFIED",
+          "asset_requirements": [],
+          "verification_status": "EXTERNAL_ONLY",
+          "last_verified": "2026-12-21",
+          "known_issues": [
+            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+          ],
+          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "web_port_release_year": null,
+          "notes": [
+            "Imported from INXANITY Games (https://www.inxanitylabs.com/games/warcraft-2)."
+          ]
         }
       ],
       "artwork": [],
       "legal_status": "UNVERIFIED",
-      "notes": []
+      "notes": [
+        "INXANITY Games: https://www.inxanitylabs.com/games/warcraft-2 (Warcraft II: Tides of Darkness) adds this source port to the existing archive game."
+      ]
     },
     {
       "id": "wolfenstein-3d",

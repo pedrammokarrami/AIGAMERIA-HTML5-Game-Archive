@@ -1,18 +1,136 @@
 {
-  "checked_at": "2026-12-17",
-  "checked_at_iso": "2026-12-17T12:21:55.465Z",
-  "games_checked": 48,
+  "checked_at": "2026-12-22",
+  "checked_at_iso": "2026-12-22T08:26:47.513Z",
+  "games_checked": 332,
   "summary": {
     "duplicate_game_candidates": 0,
-    "near_duplicate_game_candidates": 0,
+    "near_duplicate_game_candidates": 9,
     "duplicate_web_port_candidates": 0,
-    "shared_launcher_exceptions": 1,
+    "shared_launcher_exceptions": 2,
     "duplicate_game_records_removed": 0,
-    "duplicate_web_port_records_consolidated_under_one_game": 4,
-    "multi_port_games": 4
+    "duplicate_web_port_records_consolidated_under_one_game": 134,
+    "multi_port_games": 105
   },
   "duplicate_game_candidates": [],
-  "near_duplicate_candidates": [],
+  "near_duplicate_candidates": [
+    {
+      "games": [
+        "fnaf",
+        "fnaf-2"
+      ],
+      "titles": [
+        "Five Nights at Freddy's",
+        "Five Nights at Freddy's 2"
+      ],
+      "platform": "windows-classic",
+      "token_jaccard": 0.833,
+      "reason": "High title-token similarity on the same original platform."
+    },
+    {
+      "games": [
+        "fnaf",
+        "fnaf-3"
+      ],
+      "titles": [
+        "Five Nights at Freddy's",
+        "Five Nights at Freddy's 3"
+      ],
+      "platform": "windows-classic",
+      "token_jaccard": 0.833,
+      "reason": "High title-token similarity on the same original platform."
+    },
+    {
+      "games": [
+        "fnaf",
+        "fnaf-4"
+      ],
+      "titles": [
+        "Five Nights at Freddy's",
+        "Five Nights at Freddy's 4"
+      ],
+      "platform": "windows-classic",
+      "token_jaccard": 0.833,
+      "reason": "High title-token similarity on the same original platform."
+    },
+    {
+      "games": [
+        "dragon-ball-bt3",
+        "dragon-ball-z-budokai-3"
+      ],
+      "titles": [
+        "Dragon Ball Z: Budokai Tenkaichi 3",
+        "Dragon Ball Z Budokai 3"
+      ],
+      "platform": "playstation-2",
+      "token_jaccard": 0.833,
+      "reason": "High title-token similarity on the same original platform."
+    },
+    {
+      "games": [
+        "wwe-smackdown-vs-raw-2010",
+        "wwe-smackdown-vs-raw"
+      ],
+      "titles": [
+        "WWE SmackDown vs. Raw 2010",
+        "WWE SmackDown! vs. RAW"
+      ],
+      "platform": "playstation-2",
+      "token_jaccard": 0.8,
+      "reason": "High title-token similarity on the same original platform."
+    },
+    {
+      "games": [
+        "dragon-ball-z-budokai-tenkaichi-2",
+        "dragon-ball-z-budokai-2"
+      ],
+      "titles": [
+        "Dragon Ball Z Budokai Tenkaichi 2",
+        "Dragon Ball Z Budokai 2"
+      ],
+      "platform": "playstation-2",
+      "token_jaccard": 0.833,
+      "reason": "High title-token similarity on the same original platform."
+    },
+    {
+      "games": [
+        "dragon-ball-z-budokai-3",
+        "dragon-ball-z-budokai"
+      ],
+      "titles": [
+        "Dragon Ball Z Budokai 3",
+        "Dragon Ball Z Budokai"
+      ],
+      "platform": "playstation-2",
+      "token_jaccard": 0.8,
+      "reason": "High title-token similarity on the same original platform."
+    },
+    {
+      "games": [
+        "dragon-ball-z-budokai",
+        "dragon-ball-z-budokai-2"
+      ],
+      "titles": [
+        "Dragon Ball Z Budokai",
+        "Dragon Ball Z Budokai 2"
+      ],
+      "platform": "playstation-2",
+      "token_jaccard": 0.8,
+      "reason": "High title-token similarity on the same original platform."
+    },
+    {
+      "games": [
+        "metal-gear-solid-portable-ops",
+        "metal-gear-solid-portable-ops-plus"
+      ],
+      "titles": [
+        "Metal Gear Solid: Portable Ops",
+        "Metal Gear Solid: Portable Ops Plus"
+      ],
+      "platform": "psp",
+      "token_jaccard": 0.833,
+      "reason": "High title-token similarity on the same original platform."
+    }
+  ],
   "duplicate_web_port_candidates": [],
   "shared_launcher_exceptions": [
     {
@@ -36,13 +154,49 @@
         }
       ],
       "exception": "WebXash is a shared GoldSrc browser launcher that can start both Half-Life and Counter-Strike 1.6; it is not two duplicate games."
+    },
+    {
+      "normalized_url": "https://www.lemon-web.net/applications/lemon-web-games",
+      "games": [
+        "minecraft-1-8-8",
+        "resident-evil-1996",
+        "resident-evil-2",
+        "resident-evil-3-nemesis"
+      ],
+      "entries": [
+        {
+          "game_id": "minecraft-1-8-8",
+          "port_index": 7,
+          "name": "lemon-web.net",
+          "url": "https://www.lemon-web.net/applications/lemon-web-games#minecraft"
+        },
+        {
+          "game_id": "resident-evil-1996",
+          "port_index": 1,
+          "name": "lemon-web.net",
+          "url": "https://www.lemon-web.net/applications/lemon-web-games#residentevil1"
+        },
+        {
+          "game_id": "resident-evil-2",
+          "port_index": 0,
+          "name": "lemon-web.net",
+          "url": "https://www.lemon-web.net/applications/lemon-web-games#residentevil2"
+        },
+        {
+          "game_id": "resident-evil-3-nemesis",
+          "port_index": 0,
+          "name": "lemon-web.net",
+          "url": "https://www.lemon-web.net/applications/lemon-web-games#residentevil3"
+        }
+      ],
+      "exception": "Lemon Web is a shared browser launcher: it opens the same applications page with a different #hash for each game, so Minecraft 1.8.8, Resident Evil, Resident Evil 2 and Resident Evil 3 are not one game listed four times."
     }
   ],
   "multi_port_games": [
     {
       "id": "doom",
       "title": "Doom",
-      "web_port_count": 2,
+      "web_port_count": 3,
       "web_ports": [
         {
           "port_index": 0,
@@ -55,13 +209,63 @@
           "name": "wasm-doom source port",
           "url": null,
           "verification_status": "NEEDS_ASSETS"
+        },
+        {
+          "port_index": 2,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/doom-classic",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "warcraft-ii",
+      "title": "Warcraft II: Tides of Darkness",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "DOS.Zone js-dos build",
+          "url": "https://dos.zone/warcraft-ii-tides-of-darkness/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "dos.games",
+          "url": "https://dos.games/warcraft-ii-tides-of-darkness",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "half-life",
+      "title": "Half-Life",
+      "web_port_count": 3,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "WebXash (Xash3D-FWGS browser build)",
+          "url": "https://x8bitrain.github.io/webXash/",
+          "verification_status": "PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/half-life",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 2,
+          "name": "pixelsuft",
+          "url": "https://pixelsuft.github.io/hl/",
+          "verification_status": "EXTERNAL_ONLY"
         }
       ]
     },
     {
       "id": "counter-strike-1-6",
       "title": "Counter-Strike 1.6",
-      "web_port_count": 2,
+      "web_port_count": 4,
       "web_ports": [
         {
           "port_index": 0,
@@ -74,6 +278,37 @@
           "name": "WebXash (browser GoldSrc build)",
           "url": "https://x8bitrain.github.io/webXash/",
           "verification_status": "NEEDS_ASSETS"
+        },
+        {
+          "port_index": 2,
+          "name": "Combat Skirmish, INXANITY Player: Surfd (surf)",
+          "url": "https://combatskirmish.net/quickjoin",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 3,
+          "name": "INXANITY Player: Surfd (surf)",
+          "url": "https://play.gamesportedtobrowser.com/p/counter-strike-surf",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "title": "Quake",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "NetQuake.io",
+          "url": "https://www.netquake.io/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Quake-SRP",
+          "url": "https://quake-srp.pages.dev/",
+          "verification_status": "PLAYABLE"
         }
       ]
     },
@@ -86,7 +321,7 @@
           "port_index": 0,
           "name": "Q3JS",
           "url": "https://q3js.com/",
-          "verification_status": "BROKEN"
+          "verification_status": "PARTIALLY_PLAYABLE"
         },
         {
           "port_index": 1,
@@ -97,21 +332,2033 @@
       ]
     },
     {
+      "id": "grand-theft-auto-iii",
+      "title": "Grand Theft Auto III",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "wasmarcade.com/gta3",
+          "url": "https://wasmarcade.com/gta3",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "quenq.com",
+          "url": "https://quenq.com/apps/iii-online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
       "id": "the-simpsons-hit-and-run",
       "title": "The Simpsons: Hit & Run",
-      "web_port_count": 2,
+      "web_port_count": 3,
       "web_ports": [
         {
           "port_index": 0,
           "name": "shar-wasm",
           "url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie",
-          "verification_status": "UNVERIFIED"
+          "verification_status": "PLAYABLE"
         },
         {
           "port_index": 1,
           "name": "Vheissu Three.js reconstruction",
           "url": "https://vheissu.github.io/hit-and-run-web/",
           "verification_status": "NEEDS_ASSETS"
+        },
+        {
+          "port_index": 2,
+          "name": "WASM Arcade",
+          "url": "https://wasmarcade.com/simpsons",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-most-wanted",
+      "title": "Need for Speed: Most Wanted",
+      "web_port_count": 6,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "NFSMW Online",
+          "url": "https://nfsmwonline.com/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "INXANITY Player, Lauta, Slayoner (gamingretro), Most Wanted Online, Reeyuki (GitHub)",
+          "url": "https://play.gamesportedtobrowser.com/p/nfs-most-wanted",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 2,
+          "name": "Lauta",
+          "url": "https://nfsmwested.lauta.site/",
+          "verification_status": "PLAYABLE"
+        },
+        {
+          "port_index": 3,
+          "name": "Slayoner (gamingretro)",
+          "url": "https://nfsmostwanted.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 4,
+          "name": "Most Wanted Online",
+          "url": "https://web.nfsmwo.com/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 5,
+          "name": "Reeyuki (GitHub)",
+          "url": "https://iker3329.github.io/nfsmw-webport/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "diablo",
+      "title": "Diablo",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "DiabloWeb",
+          "url": "https://d07riv.github.io/diabloweb/",
+          "verification_status": "NEEDS_ASSETS"
+        },
+        {
+          "port_index": 1,
+          "name": "johnimril (DevilutionX web)",
+          "url": "https://johnimril.github.io/diablo_web/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "minecraft-1-8-8",
+      "title": "Minecraft 1.8.8",
+      "web_port_count": 8,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "EaglercraftX 1.8.8",
+          "url": "https://wasmarcade.com/minecraft",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "INXANITY Player: Minecraft Pocket Edition",
+          "url": "https://play.gamesportedtobrowser.com/p/minecraft-pocket-edition",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 2,
+          "name": "INXANITY Player: Minecraft 1.5.2",
+          "url": "https://play.gamesportedtobrowser.com/p/minecraft-1-5-2",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 3,
+          "name": "INXANITY Player: Minecraft Beta 1.7.3",
+          "url": "https://play.gamesportedtobrowser.com/p/minecraft-beta-1-7-3",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 4,
+          "name": "INXANITY Player: Minecraft Beta 1.3",
+          "url": "https://play.gamesportedtobrowser.com/p/minecraft-beta-1-3",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 5,
+          "name": "INXANITY Player: Minecraft Alpha 1.2.6",
+          "url": "https://play.gamesportedtobrowser.com/p/minecraft-alpha-1-2-6",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 6,
+          "name": "INXANITY Player: Minecraft Indev",
+          "url": "https://play.gamesportedtobrowser.com/p/minecraft-indev",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 7,
+          "name": "lemon-web.net",
+          "url": "https://www.lemon-web.net/applications/lemon-web-games#minecraft",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "tomb-raider",
+      "title": "Tomb Raider",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "OpenLara",
+          "url": "http://xproger.info/projects/OpenLara/",
+          "verification_status": "BROKEN"
+        },
+        {
+          "port_index": 1,
+          "name": "XProger (OpenLara)",
+          "url": "https://xproger.github.io/OpenLara/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "formula-one-06",
+      "title": "Formula One 06",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "F1 2006 Online",
+          "url": "https://f12006.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner / snuri00",
+          "url": "https://f12006.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "tekken-5",
+      "title": "Tekken 5",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Tekken 5 Online",
+          "url": "https://tekken5.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner",
+          "url": "https://tekken5.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "ssx-3",
+      "title": "SSX 3",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "SSX 3 Online",
+          "url": "https://ssx3.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner / snuri00",
+          "url": "https://ssx3.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "god-of-war-chains-of-olympus",
+      "title": "God of War: Chains of Olympus",
+      "web_port_count": 3,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "PSP Web Recomp",
+          "url": null,
+          "verification_status": "NEEDS_ASSETS"
+        },
+        {
+          "port_index": 1,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/god-of-war-chains-of-olympus",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 2,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/gowpsp1/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "halo-combat-evolved",
+      "title": "Halo: Combat Evolved",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Halo: Combat Evolved browser port",
+          "url": "https://mitchellhynes.com/halo/halo.html",
+          "verification_status": "NEEDS_ASSETS"
+        },
+        {
+          "port_index": 1,
+          "name": "exenu",
+          "url": "https://halo.exenu.co.uk/",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "gta-v",
+      "title": "GTA V",
+      "web_port_count": 4,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "playgta5.com",
+          "url": "https://playgta5.com/",
+          "verification_status": "PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "v2.fiveplay.lol",
+          "url": "https://v2.fiveplay.lol/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 2,
+          "name": "fiveplay.lol",
+          "url": "https://fiveplay.lol/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 3,
+          "name": "gta5-87g.pages.dev",
+          "url": "https://gta5-87g.pages.dev/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "gta-vice-city",
+      "title": "GTA Vice City",
+      "web_port_count": 3,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "WASM Arcade, quenq.com, gta.rabisco.net",
+          "url": "https://wasmarcade.com/vice-city",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "quenq.com",
+          "url": "https://quenq.com/apps/vice-city/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 2,
+          "name": "gta.rabisco.net",
+          "url": "https://gta.rabisco.net/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "fnaf",
+      "title": "Five Nights at Freddy's",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/fnaf",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "fnaffree.io",
+          "url": "https://fnaffree.io/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "cricket-07",
+      "title": "Cricket 07",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "dhaiwat",
+          "url": "https://cricket07.dhaiwat.com/",
+          "verification_status": "PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "cricket07.net",
+          "url": "https://cricket07.net/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "burnout-3",
+      "title": "Burnout 3: Takedown",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/burnout-3",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/b3td/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "hollow-knight",
+      "title": "Hollow Knight",
+      "web_port_count": 4,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/hollow-knight",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "dezm0n (JustPlayWeb)",
+          "url": "https://justplayweb.com/play/hollow-knight/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 2,
+          "name": "fnaffree.io",
+          "url": "https://fnaffree.io/hollow-knight",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 3,
+          "name": "hollowknight.io",
+          "url": "https://hollowknight.io/hollow-knight-unblocked",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "guitar-hero-3",
+      "title": "Guitar Hero III",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "lasvegasherogame.com, gh3.thediaryofchris.net",
+          "url": "https://lasvegasherogame.com/gh3/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "gh3.thediaryofchris.net",
+          "url": "https://gh3.thediaryofchris.net/index.html",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "cuphead-wally-warbles",
+      "title": "Cuphead Boss Fight: Wally Warbles (fan game)",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "PizzaGut (Scratch)",
+          "url": "https://turbowarp.org/178944041/embed",
+          "verification_status": "PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "hollowknight.io",
+          "url": "https://hollowknight.io/cuphead",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "pes-2014",
+      "title": "PES 2014",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/pes-2014",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner",
+          "url": "https://pes14.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-underground-2",
+      "title": "Need for Speed: Underground 2",
+      "web_port_count": 7,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/need-for-speed-underground-2",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner",
+          "url": "https://nfsunderground2.site/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 2,
+          "name": "Slayoner (gamingretro)",
+          "url": "https://nfsunderground2.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 3,
+          "name": "nfsu2.xyz",
+          "url": "https://nfsu2.xyz/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 4,
+          "name": "NFSU2 Modded (djsn4ke)",
+          "url": "https://nfsu2mod.xyz/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 5,
+          "name": "PlayTab NFSU2 Online",
+          "url": "https://ps2.playtab.fun/nfsu2online/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 6,
+          "name": "INXANITY Player: Need for Speed: Underground 2 (GBA)",
+          "url": "https://play.gamesportedtobrowser.com/p/need-for-speed-underground-2-gba",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "tekken-5-dark-resurrection",
+      "title": "Tekken 5: Dark Resurrection",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Slayoner",
+          "url": "https://tekkendr.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Lauta",
+          "url": "https://tekken.lauta.site/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "cod-waw-zombies",
+      "title": "World at War Zombies",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "waw.fun",
+          "url": "https://opengame.io/g/wi7irsfm6k",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "zombies.concentric.live",
+          "url": "https://zombies.concentric.live/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "super-monkey-ball",
+      "title": "Super Monkey Ball",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/super-monkey-ball",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "TwilightPB",
+          "url": "https://monkeyball-online.pages.dev/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "dragon-ball-bt3",
+      "title": "Dragon Ball Z: Budokai Tenkaichi 3",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/dragon-ball-bt3",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "dragonballbt3.online",
+          "url": "https://dragonballbt3.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "gta-chinatown-wars",
+      "title": "GTA: Chinatown Wars",
+      "web_port_count": 3,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player, gta-chinatown-wars.pages.dev, PlayTab",
+          "url": "https://play.gamesportedtobrowser.com/p/gta-chinatown-wars",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "gta-chinatown-wars.pages.dev",
+          "url": "https://gta-chinatown-wars.pages.dev/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 2,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/cnw/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "mario-kart-64",
+      "title": "Mario Kart 64",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "AgentiLoop",
+          "url": "https://mk64js.gokart.games/play",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "olivers.tools",
+          "url": "https://olivers.tools/kart/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "super-mario-galaxy",
+      "title": "Super Mario Galaxy",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "T4ctica1",
+          "url": "https://hedgeplays2.github.io/SMGwebport/",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "raw.githack.com (original repo)",
+          "url": "https://raw.githack.com/T4ctica1YT/SMGwebport/main/index.html",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "team-fortress-2",
+      "title": "Team Fortress 2",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/team-fortress-2",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "tf2.riddy.workers.dev",
+          "url": "https://tf2.riddy.workers.dev/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "cuphead",
+      "title": "Cuphead",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player, Lauta (Tazita de Merlo)",
+          "url": "https://play.gamesportedtobrowser.com/p/cuphead",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Lauta (Tazita de Merlo)",
+          "url": "https://cup.lauta.site/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "hotline-miami",
+      "title": "Hotline Miami",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/hotline-miami",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "mdecombax",
+          "url": "https://mdecombax.github.io/hotline-miami/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "stardew-valley",
+      "title": "Stardew Valley",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/stardew-valley",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "degloved.net",
+          "url": "https://degloved.net/games/public/gms/stardew-valley/index.html",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "lethal-company",
+      "title": "Lethal Company",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/lethal-company",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm.rip (port by crax)",
+          "url": "https://wasm.rip/files/lethal/index.html",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "inscryption",
+      "title": "Inscryption",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/inscryption",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm.rip (port by reeyuki)",
+          "url": "https://wasm.rip/files/inscryption/index.html",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "bendy",
+      "title": "Bendy and the Ink Machine",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/bendy",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "funny-school.github.io",
+          "url": "https://funny-school.github.io/game/bendyandtheinkmachine/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "oneshot",
+      "title": "OneShot: World Machine Edition",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/oneshot",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm.rip (port by shayder)",
+          "url": "https://wasm.rip/files/oneshot-wme/index.html",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "helltaker",
+      "title": "Helltaker",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/helltaker",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm.rip (port by shxyder)",
+          "url": "https://wasm.rip/files/Helltaker/helltaker.html",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "brotato",
+      "title": "Brotato Paws n' Claws",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/brotato",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm.rip (port by dude)",
+          "url": "https://wasm.rip/files/bpac/index.html",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "plague-inc",
+      "title": "Plague Inc",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/plague-inc",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm.rip (port by reeyuki)",
+          "url": "https://wasm.rip/files/plauge/index.html",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "lobotomy-corporation",
+      "title": "Lobotomy Corporation",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/lobotomy-corporation",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm.rip (port by reeyuki)",
+          "url": "https://wasm.rip/files/lob-corp/index.html",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "dice-a-million",
+      "title": "Dice A Million",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/dice-a-million",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "ubghyper.github.io",
+          "url": "https://ubghyper.github.io/games/Dice-a-Million.html",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "beatblock",
+      "title": "Beatblock",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/beatblock",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm.rip (port by sunsuke)",
+          "url": "https://wasm.rip/files/beatblock/index.html",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "ages-of-conflict",
+      "title": "Ages of Conflict",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/ages-of-conflict",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "wasm.rip (port by sexyplankton)",
+          "url": "https://wasm.rip/files/aoc/index.html",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "resident-evil-4",
+      "title": "Resident Evil 4",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/resident-evil-4",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner / snuri00",
+          "url": "https://residentevil4.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "downhill-domination",
+      "title": "Downhill Domination",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/downhill-domination",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/dhd/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "dragon-ball-z-budokai-tenkaichi-2",
+      "title": "Dragon Ball Z Budokai Tenkaichi 2",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/dragon-ball-z-budokai-tenkaichi-2",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner / snuri00",
+          "url": "https://dragonballbt2.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "fifa-street",
+      "title": "FIFA Street",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/fifa-street",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/ffstreet/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "fifa-11",
+      "title": "FIFA 11",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/fifa-11",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner / snuri00",
+          "url": "https://fifa11.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "fifa-13",
+      "title": "FIFA 13",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/fifa-13",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner / snuri00",
+          "url": "https://fifa13.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "fifa-street-2",
+      "title": "FIFA Street 2",
+      "web_port_count": 3,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/fifa-street-2",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner",
+          "url": "https://fifastreet2.fun/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 2,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/ffstreet2/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "crisis-core-final-fantasy-vii",
+      "title": "Crisis Core: Final Fantasy VII",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/crisis-core-final-fantasy-vii",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/cc7/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "god-of-war-ghost-of-sparta",
+      "title": "God of War: Ghost of Sparta",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player, PlayTab",
+          "url": "https://play.gamesportedtobrowser.com/p/god-of-war-ghost-of-sparta",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/gowpsp2/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "meat-boy",
+      "title": "Meat Boy",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/meat-boy",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Jonathan McEntee and Edmund McMillen",
+          "url": "https://justplayweb.com/play/flash/?game=meat-boy",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "sonic-mania-plus",
+      "title": "Sonic Mania Plus",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/sonic-mania-plus",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Crunch Arcade (web port)",
+          "url": "https://ugbontop.github.io/Sonic-Mania-InYourBrowser/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "unreal-tournament-2004",
+      "title": "Unreal Tournament 2004",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Unreal Engine Web Ports (fan project)",
+          "url": "https://unrealcollection.games/ut2004/",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "ut2004.dev",
+          "url": "https://ut2004.dev/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "tomb-raider-legend",
+      "title": "Tomb Raider: Legend",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/tomb-raider-legend",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/trl/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "def-jam-fight-for-ny-the-takeover",
+      "title": "Def Jam: Fight for NY - The Takeover",
+      "web_port_count": 3,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/def-jam-fight-for-ny-the-takeover",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Lauta",
+          "url": "https://defjam.lauta.site/",
+          "verification_status": "PLAYABLE"
+        },
+        {
+          "port_index": 2,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/defjp/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "gran-turismo-psp",
+      "title": "Gran Turismo (PSP)",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/gran-turismo-psp",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/gtpsp/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "devil-may-cry-3",
+      "title": "Devil May Cry 3: Dante's Awakening",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/devil-may-cry-3",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/dmc3da/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "vexx",
+      "title": "Vexx",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/vexx",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/vxx/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "daxter",
+      "title": "Daxter",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/daxter",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/daxte/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "resident-evil-code-veronica-x",
+      "title": "Resident Evil Code: Veronica X",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/resident-evil-code-veronica-x",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/recv/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "bully-canis-canem-edit",
+      "title": "Bully (Canis Canem Edit)",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/bully-canis-canem-edit",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/cne/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "driv3r",
+      "title": "DRIV3R",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/driv3r",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/dvr3/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "def-jam-fight-for-ny",
+      "title": "Def Jam: Fight for NY",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/def-jam-fight-for-ny",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/djffny/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "pursuit-force",
+      "title": "Pursuit Force",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/pursuit-force",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/pfp/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "kingdom-hearts-birth-by-sleep",
+      "title": "Kingdom Hearts: Birth by Sleep",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/kingdom-hearts-birth-by-sleep",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/bbs/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "metal-gear-solid-peace-walker",
+      "title": "Metal Gear Solid: Peace Walker",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/metal-gear-solid-peace-walker",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/mgpw/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "metal-gear-solid-portable-ops",
+      "title": "Metal Gear Solid: Portable Ops",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/metal-gear-solid-portable-ops",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/mpo1/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "metal-gear-solid-portable-ops-plus",
+      "title": "Metal Gear Solid: Portable Ops Plus",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/metal-gear-solid-portable-ops-plus",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/mpo2/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "enter-the-matrix",
+      "title": "Enter the Matrix",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/enter-the-matrix",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/etm/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "grand-theft-auto-iv",
+      "title": "GTA IV",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/grand-theft-auto-iv",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/gtfor/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "gta-vice-city-stories",
+      "title": "GTA: Vice City Stories",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/gta-vice-city-stories",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/vcs/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "assassins-creed-bloodlines",
+      "title": "Assassin's Creed: Bloodlines",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/assassins-creed-bloodlines",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/acbp/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "true-crime-new-york-city",
+      "title": "True Crime: New York City",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/true-crime-new-york-city",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/tcnyc/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "star-wars-battlefront-2",
+      "title": "Star Wars: Battlefront 2",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/star-wars-battlefront-2",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/swbf2/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "killzone",
+      "title": "Killzone",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/killzone",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/kz/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "metal-gear-acid",
+      "title": "Metal Gear Acid",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/metal-gear-acid",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/mgacid/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "medal-of-honor-heroes",
+      "title": "Medal of Honor: Heroes",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/medal-of-honor-heroes",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/mohhP/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "socom-fireteam-bravo",
+      "title": "SOCOM: U.S. Navy SEALs Fireteam Bravo 3",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/socom-fireteam-bravo",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/sftb/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "ratchet-clank-size-matters",
+      "title": "Ratchet & Clank: Size Matters",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/ratchet-clank-size-matters",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/racsm/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "shadow-of-the-colossus",
+      "title": "Shadow of the Colossus",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/shadow-of-the-colossus",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/sotc/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "spyro-enter-the-dragonfly",
+      "title": "Spyro: Enter the Dragonfly",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/spyro-enter-the-dragonfly",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/spyr1/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "hitman-blood-money",
+      "title": "Hitman: Blood Money",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/hitman-blood-money",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/hitbm/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "title": "BLACK",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/black",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/noir/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "tony-hawks-american-wasteland",
+      "title": "Tony Hawk's American Wasteland",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/tony-hawks-american-wasteland",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/thaw/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "dantes-inferno",
+      "title": "Dante's Inferno",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/dantes-inferno",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/dinfern/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "cave-story",
+      "title": "Cave Story",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/cave-story",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "midzer (web build), NXEngine-evo contributors",
+          "url": "https://midzer.de/wasm/cavestory/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "sandspiel",
+      "title": "Sandspiel",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/sandspiel",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Max Bittker (sandspiel.club)",
+          "url": "https://sandspiel.club/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "gta-san-andreas-ps2-version",
+      "title": "GTA San Andreas PS2 Version",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player, pixr.dev (PIXR GTA)",
+          "url": "https://play.gamesportedtobrowser.com/p/gta-san-andreas-ps2-version",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "pixr.dev (PIXR GTA)",
+          "url": "https://pixr.dev/gta/gtasa/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "pes-2013",
+      "title": "PES 2013",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/pes-2013",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "OptiProjects",
+          "url": "https://pes13.optijuegos.net/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "fifa-10",
+      "title": "FIFA 10",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/fifa-10",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Slayoner",
+          "url": "https://fifa10.gamingretro.online/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "need-for-speed-carbon",
+      "title": "Need for Speed: Carbon",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/need-for-speed-carbon",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "unknown (nfscrb.xyz)",
+          "url": "https://nfscrb.xyz/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "gta-san-andreas",
+      "title": "GTA San Andreas",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Lauta (Galavic), quenq.com",
+          "url": "https://gta.galavic.world/",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "quenq.com",
+          "url": "https://quenq.com/apps/san-andreas/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "resident-evil-1996",
+      "title": "Resident Evil (1996)",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "Fliperama 3D, lemon-web.net",
+          "url": "https://fliperama3d.com.br/outros/residentevil/",
+          "verification_status": "PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "lemon-web.net",
+          "url": "https://www.lemon-web.net/applications/lemon-web-games#residentevil1",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "the-getaway-black-monday",
+      "title": "The Getaway: Black Monday",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/the-getaway-black-monday",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "PlayTab",
+          "url": "https://ps2.playtab.fun/gbm/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "blasphemous",
+      "title": "Blasphemous",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/blasphemous",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "Reeyuki (blasphomeus-webport.pages.dev)",
+          "url": "https://blasphomeus-webport.pages.dev/",
+          "verification_status": "PLAYABLE"
+        }
+      ]
+    },
+    {
+      "id": "the-baby-in-yellow",
+      "title": "The Baby In Yellow",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/the-baby-in-yellow",
+          "verification_status": "PARTIALLY_PLAYABLE"
+        },
+        {
+          "port_index": 1,
+          "name": "Zaddy (tbiy.zaddy.space)",
+          "url": "https://tbiy.zaddy.space/",
+          "verification_status": "EXTERNAL_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "mr-president",
+      "title": "Mr. President!",
+      "web_port_count": 2,
+      "web_ports": [
+        {
+          "port_index": 0,
+          "name": "INXANITY Player",
+          "url": "https://play.gamesportedtobrowser.com/p/mr-president",
+          "verification_status": "EXTERNAL_ONLY"
+        },
+        {
+          "port_index": 1,
+          "name": "down1oads (mrport)",
+          "url": "https://down1oads.github.io/mrport/",
+          "verification_status": "PLAYABLE"
         }
       ]
     }
