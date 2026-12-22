@@ -48,7 +48,6 @@ jobs:
         run: |
           set -euo pipefail
           cp artifact/validation/probes.json validation/probes.json
-          cp artifact/catalog/games.json catalog/games.json
           node -e 'const p=require("./validation/probes.json"); console.log("canonical probes: " + p.probes.length);'
 
       - name: Run the canonical probes against the measured probe set
