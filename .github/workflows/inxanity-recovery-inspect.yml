@@ -45,8 +45,14 @@ jobs:
               }
               return null;
             }
-            const reportFile = findFile(root, "playwright-results.json");
-            if (!reportFile) throw new Error("playwright-results.json not found in artifact");
+            const reportFile = path.join(root, "validation", "reports", "playwright-results.json");
+            if (!fs.existsSync(reportFile)) {
+              console.log("No canonical report at " + reportFile + "; listing reports:");
+              const reports = findFile(root, "reports");
+              console.log(reports || "(none)");
+              throw new Error("canonical validation/reports/playwright-results.json not found in artifact");
+            }
+            console.log("READING " + reportFile);
             const report = JSON.parse(fs.readFileSync(reportFile, "utf8"));
             const failures = [];
             let passed = 0;
