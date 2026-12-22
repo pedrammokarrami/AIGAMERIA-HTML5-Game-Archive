@@ -1,12 +1,12 @@
 // Real Chromium recovery probe for the INXANITY titles whose Archive ports are
 // not PLAYABLE. It opens each candidate's real game URL directly in Chromium
-// (not in an iframe of another site), records the measured outcome and writes
-// one result file per candidate under validation/recovery-results/parts/.
+// (not in an iframe of another site), clicks an obvious Play/Start control when
+// the URL is a launcher page, and measures the game surface it actually finds.
 //
-// Every test records its measured result and does not fail the run: the
-// result files are the measurement, and scripts/inxanity-recovery-apply.mjs
-// only upgrades a port whose own candidate passed. A game is never called
-// playable from an HTTP response alone.
+// Every test records its measured result and does not fail the run: the result
+// files are the measurement, and scripts/inxanity-recovery-apply.mjs only
+// upgrades a port whose own candidate passed. A game is never called playable
+// from an HTTP response, a blank iframe, a video trailer or page text alone.
 
 import { test } from '@playwright/test';
 import fs from 'node:fs';
@@ -20,8 +20,29 @@ const shotsDir = path.join(process.cwd(), 'validation', 'recovery-results', 'scr
 fs.mkdirSync(partsDir, { recursive: true });
 fs.mkdirSync(shotsDir, { recursive: true });
 
-const SELECTORS = ['canvas', 'video', 'iframe', '#game', '#canvas', 'main', '.game', 'body'];
+const SURFACES = [
+  { selector: 'canvas', minWidth: 200, minHeight: 150 },
+  { selector: 'iframe', minWidth: 400, minHeight: 300 },
+  { selector: '#game', minWidth: 200, minHeight: 150 },
+  { selector: '#canvas', minWidth: 200, minHeight: 150 },
+  { selector: '.game', minWidth: 200, minHeight: 150 },
+  { selector: 'video', minWidth: 400, minHeight: 225 }
+];
 const LOADING = 'loading|initializing|starting';
+const PRIMARY_START = /^\s*(play(\s|$)|start(\s|$)|launch(\s|$)|run(\s|$)|tap to play|click to play)/i;
+const FOLLOW_UP = /^\s*(play anyway|continue(?!\s+with\s+(google|email|apple|discord))|got it|ok|okay|accept|close|dismiss|no thanks|not now|maybe later)\b/i;
+
+const text = (value) => (value === null || value === undefined ? '' : String(value));
+const normalize = (value) => text(value).replace(/\s+/g, ' ').trim();
+const escapeRegExp = (value) => text(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function titlePattern(candidate) {
+  const words = text(candidate.game_id)
+    .split(/[-_]+/)
+    .filter((word) => word.length > 2 && !['the', 'and', 'for', 'with', 'from', 'game'].includes(word));
+  if (!words.length) return null;
+  return new RegExp(words.map(escapeRegExp).join('\\s+'), 'i');
+}
 
 function analyzePng(buffer) {
   const png = PNG.sync.read(buffer);
@@ -48,41 +69,158 @@ function analyzePng(buffer) {
   };
 }
 
-async function findSurface(page) {
-  const deadline = Date.now() + 25000;
-  while (Date.now() < deadline) {
+async function scanSurface(page, selectors) {
+  for (const selector of selectors) {
+    const config = SURFACES.find((surface) => surface.selector === selector);
+    if (!config) continue;
     let best = null;
     for (const frame of page.frames()) {
       if (frame.isDetached()) continue;
-      for (const selector of SELECTORS) {
-        const locator = frame.locator(selector);
-        let count = 0;
+      let count = 0;
+      try {
+        count = await frame.locator(selector).count();
+      } catch {
+        continue;
+      }
+      for (let index = 0; index < Math.min(count, 8); index += 1) {
+        const locator = frame.locator(selector).nth(index);
+        let visible = false;
         try {
-          count = await locator.count();
+          visible = await locator.isVisible();
         } catch {
-          continue;
+          visible = false;
         }
-        for (let index = 0; index < Math.min(count, 4); index += 1) {
-          const element = locator.nth(index);
-          let box = null;
-          try {
-            box = await element.boundingBox();
-          } catch {
-            box = null;
-          }
-          if (!box) continue;
-          const minWidth = selector === 'body' ? 240 : 120;
-          const minHeight = selector === 'body' ? 180 : 90;
-          if (box.width < minWidth || box.height < minHeight) continue;
-          const area = box.width * box.height;
-          if (!best || area > best.area) best = { frame, locator: element, box, selector, area };
+        if (!visible) continue;
+        let box = null;
+        try {
+          box = await locator.boundingBox();
+        } catch {
+          box = null;
         }
-        if (best) return best;
+        if (!box || box.width < config.minWidth || box.height < config.minHeight) continue;
+        const area = box.width * box.height;
+        if (!best || area > best.area) best = { frame, locator, box, selector, area };
       }
     }
-    await page.waitForTimeout(600);
+    if (best) return best;
   }
   return null;
+}
+
+async function findStrongSurface(page, timeoutMs) {
+  const started = Date.now();
+  let fallback = null;
+  while (Date.now() - started < timeoutMs) {
+    const canvas = await scanSurface(page, ['canvas']);
+    if (canvas) return canvas;
+    if (!fallback) fallback = await scanSurface(page, ['iframe', '#game', '#canvas', '.game', 'video']);
+    if (fallback && ['#game', '#canvas', '.game'].includes(fallback.selector)) return fallback;
+    // Give a slow game canvas a short head start over a background video or ad frame.
+    if (fallback && Date.now() - started >= 3000) return fallback;
+    await page.waitForTimeout(500);
+  }
+  return fallback;
+}
+
+async function findControl(page, regex, minArea) {
+  const mainFrame = page.mainFrame();
+  const frames = [mainFrame, ...page.frames().filter((frame) => frame !== mainFrame)];
+  for (const frame of frames) {
+    if (frame.isDetached()) continue;
+    let matches = null;
+    try {
+      matches = frame.locator('button, [role="button"], a, input[type="button"], input[type="submit"]').filter({ hasText: regex });
+    } catch {
+      continue;
+    }
+    let count = 0;
+    try {
+      count = await matches.count();
+    } catch {
+      continue;
+    }
+    let best = null;
+    for (let index = 0; index < Math.min(count, 16); index += 1) {
+      const locator = matches.nth(index);
+      let visible = false;
+      try {
+        visible = await locator.isVisible();
+      } catch {
+        visible = false;
+      }
+      if (!visible) continue;
+      let box = null;
+      try {
+        box = await locator.boundingBox();
+      } catch {
+        box = null;
+      }
+      if (!box || box.width < 60 || box.height < 28 || box.width * box.height < minArea) continue;
+      let label = '';
+      try {
+        label = normalize(await locator.innerText({ timeout: 1500 }));
+      } catch {
+        label = '';
+      }
+      if (!label) {
+        try {
+          label = normalize(await locator.getAttribute('value'));
+        } catch {
+          label = '';
+        }
+      }
+      if (!label || label.length > 160) continue;
+      const area = box.width * box.height;
+      if (!best || area > best.area) best = { frame, locator, box, text: label, area };
+    }
+    if (best) return best;
+  }
+  return null;
+}
+
+async function clickControl(page, target) {
+  try {
+    await target.locator.click({ force: true, timeout: 8000 });
+  } catch {
+    try {
+      await page.mouse.click(target.box.x + target.box.width / 2, target.box.y + target.box.height / 2);
+    } catch {
+      // A click that cannot be delivered is not a reason to stop the probe.
+    }
+  }
+}
+
+async function clickStartFlow(page, candidate) {
+  const startTexts = [];
+  // If a real canvas is already on screen, the game is already running and a
+  // header "Play" link should not be clicked.
+  const initialCanvas = await scanSurface(page, ['canvas']);
+  const canvasReady = Boolean(initialCanvas && initialCanvas.box.width >= 300 && initialCanvas.box.height >= 200);
+  if (canvasReady) return { startTexts, startClicks: 0 };
+  // A large iframe already on the page is normally the game embed itself; an
+  // ad frame is smaller than the 400x300 minimum.
+  const initialFrame = await scanSurface(page, ['iframe']);
+  if (initialFrame && initialFrame.box.width >= 400 && initialFrame.box.height >= 300) {
+    return { startTexts, startClicks: 0 };
+  }
+  for (let round = 0; round < 4; round += 1) {
+    let target = null;
+    if (round === 0) {
+      target = await findControl(page, PRIMARY_START, 1200);
+      if (!target) {
+        const pattern = titlePattern(candidate);
+        if (pattern) target = await findControl(page, pattern, 2500);
+      }
+    } else {
+      target = await findControl(page, FOLLOW_UP, 800);
+    }
+    if (!target) break;
+    const label = target.text;
+    await clickControl(page, target);
+    startTexts.push(label);
+    await page.waitForTimeout(1800);
+  }
+  return { startTexts, startClicks: startTexts.length };
 }
 
 async function countLoading(page) {
@@ -146,12 +284,16 @@ for (const candidate of candidates) {
       final_url: null,
       scheme: candidate.scheme,
       redirect: false,
+      start_texts: [],
+      start_clicks: 0,
       surface: null,
       pixel_stats: null,
       non_blank: false,
       loading_cleared: false,
       loading_allowed: false,
       input_effect: false,
+      shot_changed: false,
+      text_changed: false,
       page_errors: [],
       console_errors: [],
       failed_requests: [],
@@ -198,9 +340,20 @@ for (const candidate of candidates) {
         return;
       }
       await page.waitForTimeout(1200);
-      const surface = await findSurface(page);
+      const start = await clickStartFlow(page, candidate);
+      result.start_texts = start.startTexts;
+      result.start_clicks = start.startClicks;
+      result.final_url = page.url();
+      try {
+        const first = new URL(candidate.url);
+        const last = new URL(page.url());
+        result.redirect = first.hostname !== last.hostname || first.pathname !== last.pathname;
+      } catch {
+        result.redirect = false;
+      }
+      const surface = await findStrongSurface(page, 20000);
       if (!surface) {
-        result.reason = `no game surface matched ${JSON.stringify(SELECTORS)} at ${candidate.url}`;
+        result.reason = 'no canvas, video or game iframe matched the minimum game-surface size at the recorded URL';
         writeResult(result);
         return;
       }
@@ -221,12 +374,15 @@ for (const candidate of candidates) {
       if (before.shot) {
         try {
           result.pixel_stats = analyzePng(before.shot);
-          result.non_blank = result.pixel_stats.non_blank || before.bodyText.trim().length >= 20;
+          result.non_blank = Boolean(result.pixel_stats.non_blank);
         } catch {
-          result.non_blank = before.bodyText.trim().length >= 20;
+          result.non_blank = false;
         }
-      } else {
-        result.non_blank = before.bodyText.trim().length >= 20;
+      }
+      if (!result.non_blank) {
+        result.reason = `the ${surface.selector} game surface rendered a blank or flat picture`;
+        writeResult(result);
+        return;
       }
       try {
         await surface.locator.click({ force: true, timeout: 10000 });
@@ -250,6 +406,8 @@ for (const candidate of candidates) {
       const after = await capture(page, surface);
       const shotChanged = Boolean(before.shot && after.shot && !before.shot.equals(after.shot));
       const textChanged = before.bodyText.trim() !== after.bodyText.trim();
+      result.shot_changed = shotChanged;
+      result.text_changed = textChanged;
       result.input_effect = shotChanged || textChanged;
       result.shot_after = Boolean(after.shot);
       result.text_length_before = before.bodyText.trim().length;
@@ -260,12 +418,9 @@ for (const candidate of candidates) {
       result.mixed_content = consoleErrors.some((one) => /mixed content/i.test(one)) || failedRequests.some((one) => /mixed content/i.test(one));
       result.tls_error = failedRequests.find((one) => /ERR_CERT|SSL|TLS/i.test(one)) || null;
       result.still_visible = await surface.locator.isVisible().catch(() => false);
-      if (!result.non_blank) {
-        result.status = 'NOT_RECOVERED';
-        result.reason = 'the game surface rendered a blank or flat picture';
-      } else if (!result.input_effect) {
+      if (!result.input_effect) {
         result.status = 'PARTIALLY_PLAYABLE';
-        result.reason = 'the game surface rendered, but real input did not change the picture or the page text in the probe';
+        result.reason = `the ${surface.selector} game surface rendered, but real input did not change the picture or the page text in the probe`;
       } else if (pageErrors.length > 0 || !result.loading_cleared || !result.still_visible) {
         result.status = 'PARTIALLY_PLAYABLE';
         const notes = [];
@@ -273,9 +428,15 @@ for (const candidate of candidates) {
         if (!result.loading_cleared) notes.push('a loading marker stayed visible');
         if (!result.still_visible) notes.push('the surface was not visible after input');
         result.reason = notes.join('; ');
+      } else if (surface.selector === 'video') {
+        result.status = 'PARTIALLY_PLAYABLE';
+        result.reason = 'a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe';
+      } else if (['#game', '#canvas', '.game'].includes(surface.selector)) {
+        result.status = 'PARTIALLY_PLAYABLE';
+        result.reason = 'a DOM game container rendered, but no canvas, video or iframe game surface was found; only the container changed in the probe';
       } else {
         result.status = 'PLAYABLE';
-        result.reason = 'the real Chromium probe opened the recorded game URL, found a rendered game surface, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown';
+        result.reason = 'the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown';
       }
       if (result.status !== 'NOT_RECOVERED' && after.shot) {
         fs.writeFileSync(path.join(shotsDir, `${candidate.game_id}--${candidate.port_index}.png`), after.shot);

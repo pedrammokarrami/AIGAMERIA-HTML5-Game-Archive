@@ -18,6 +18,7 @@ const text = (value) => (value === null || value === undefined ? '' : String(val
 const array = (value) => (Array.isArray(value) ? value : []);
 const isUrl = (value) => /^https?:\/\//i.test(text(value));
 const INXANITY_PAGE = /^https?:\/\/(www\.)?inxanitylabs\.com\//i;
+const REPO_ROOT = /^https?:\/\/github\.com\/[^/]+\/[^/]+\/?$/i;
 
 const [payload, reprobe, gamesData] = await Promise.all([
   readJson(PAYLOAD_FILE),
@@ -50,6 +51,7 @@ function realUrl(...values) {
     const url = text(value);
     if (!isUrl(url)) continue;
     if (INXANITY_PAGE.test(url)) continue;
+    if (REPO_ROOT.test(url)) continue;
     return url;
   }
   return '';
@@ -76,7 +78,7 @@ for (const row of Object.values(evidenceGames)) {
       skipped.push({
         game_id: archiveId,
         port_index: index,
-        reason: 'no real game URL is recorded: only the INXANITY Games page exists and the INXANITY evidence records no URL'
+        reason: 'no direct game URL is recorded: only the INXANITY Games page or a source repository page exists and the INXANITY evidence records no hosted game URL'
       });
       continue;
     }

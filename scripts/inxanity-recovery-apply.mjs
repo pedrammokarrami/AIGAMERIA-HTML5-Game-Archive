@@ -117,6 +117,7 @@ for (const part of parts) {
     after: port.verification_status,
     launch_url_before: launchBefore || null,
     launch_url_after: text(port.launch_url) || null,
+    start_texts: array(part.start_texts).map(text).filter(Boolean),
     reason: text(part.reason)
   });
 }
@@ -130,31 +131,36 @@ const probeKeys = new Set(probes.map((probe) => `${text(probe.game_id)}::${probe
 const addedProbes = [];
 for (const entry of applied) {
   if (entry.after !== 'PLAYABLE') continue;
-  const key = `${entry.game_id}::${entry.port_index}`;
-  if (probeKeys.has(key)) continue;
+  const probeKey = `${entry.game_id}::${entry.port_index}`;
+  if (probeKeys.has(probeKey)) continue;
+  const startTexts = array(entry.start_texts).map(text).filter(Boolean);
+  const input = {
+    click_surface_first: true,
+    keys: ['Space', 'Enter', 'ArrowUp', 'ArrowLeft', 'ArrowRight'],
+    expect_effect: true,
+    post_click_wait_ms: 700,
+    post_input_wait_ms: 900
+  };
+  if (startTexts.length) input.click_text_sequence = startTexts;
   probes.push({
     game_id: entry.game_id,
     port_index: entry.port_index,
     url: entry.url,
     classification_on_pass: 'PLAYABLE',
-    surface_selectors: ['canvas', 'video', 'iframe', '#game', '#canvas', 'main', '.game', 'body'],
+    surface_selectors: ['canvas', '#game', '#canvas', '.game', 'iframe', 'video', 'main', 'body'],
     surface_min: { width: 120, height: 100 },
     allow_loading_overlay: false,
-    input: {
-      click_surface_first: true,
-      keys: ['Space', 'Enter', 'ArrowUp', 'ArrowLeft', 'ArrowRight'],
-      expect_effect: true,
-      post_click_wait_ms: 700,
-      post_input_wait_ms: 900
-    },
+    input,
     partial_note: null,
     notes: [
       `Recovered by the direct-page Playwright recovery probe on ${AT}: ${entry.reason}.`,
-      'The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it.'
+      startTexts.length
+        ? `The recovery probe had to click the launcher control(s) ${JSON.stringify(startTexts)} before the game surface responded; this canonical probe repeats that click sequence.`
+        : 'The recovery spec (recovery/inxanity-recovery.spec.mjs) measured this URL; this canonical probe keeps re-verifying it.'
     ]
   });
-  probeKeys.add(key);
-  addedProbes.push(key);
+  probeKeys.add(probeKey);
+  addedProbes.push(probeKey);
 }
 await writeJson(PROBES_FILE, { ...probesData, probes });
 

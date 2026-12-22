@@ -11,6 +11,7 @@ on:
   push:
     branches:
       - 'agent/inxanity-recovery'
+      - 'agent/inxanity-recovery-v2'
     paths:
       - 'scripts/inxanity-recovery-candidates.mjs'
       - 'scripts/inxanity-recovery-apply.mjs'
@@ -50,6 +51,7 @@ jobs:
           node --check scripts/inxanity-recovery-apply.mjs
           node --check recovery/inxanity-recovery.spec.mjs
           node --check playwright.recovery.config.mjs
+          node --check tests/games.spec.mjs
           node -e '
             const fs = require("node:fs");
             for (const file of [
@@ -111,6 +113,9 @@ jobs:
       - name: Build the static catalog API
         run: npm run build:catalog
 
+      - name: Re-verify the recovered ports with the canonical Playwright probes
+        run: npm test
+
       - name: Keep the measured recovery evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -144,7 +149,8 @@ jobs:
             validation/recovery-results/playwright-results.json \
             validation/recovery-results/parts \
             validation/catalog-validation.json \
-            validation/duplicate-report.json; do
+            validation/duplicate-report.json \
+            validation/reports/playwright-results.json; do
             if [ -e "$path" ]; then
               git add "$path"
             fi

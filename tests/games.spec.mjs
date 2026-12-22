@@ -152,7 +152,7 @@ async function surfaceVisual(surface) {
 
   if (!info) return { info: null, non_blank: false, mode: 'unavailable' };
 
-  if (info.tag_name === 'CANVAS') {
+  if (info.tag_name === 'CANVAS' || info.tag_name === 'IFRAME' || info.tag_name === 'VIDEO') {
     let pixelStats = null;
     let screenshot = null;
     try {
@@ -166,7 +166,8 @@ async function surfaceVisual(surface) {
       pixelStats.unique_colors >= 15 ||
       pixelStats.non_dominant_fraction >= 0.02
     ));
-    return { info, non_blank: nonBlank, mode: 'canvas', pixel_stats: pixelStats, screenshot };
+    const mode = info.tag_name === 'CANVAS' ? 'canvas' : 'frame';
+    return { info, non_blank: nonBlank, mode, pixel_stats: pixelStats, screenshot };
   }
 
   const nonBlank = info.text_length >= 20 || info.child_count >= 5;
@@ -204,6 +205,34 @@ async function findClickableByText(frame, text) {
   return frame.getByText(regex).first();
 }
 
+async function findClickableInPage(page, text) {
+  const regex = new RegExp(escapeRegExp(text), 'i');
+  const mainFrame = page.mainFrame();
+  const frames = [mainFrame, ...page.frames().filter((frame) => frame !== mainFrame)];
+  for (const frame of frames) {
+    if (frame.isDetached()) continue;
+    const clickable = frame.locator('button, [role="button"], a, input[type="button"], input[type="submit"]').filter({ hasText: regex });
+    const count = await clickable.count().catch(() => 0);
+    let best = null;
+    for (let index = 0; index < Math.min(count, 16); index += 1) {
+      const locator = clickable.nth(index);
+      if (!(await locator.isVisible().catch(() => false))) continue;
+      const box = await locator.boundingBox().catch(() => null);
+      if (!box || box.width < 20 || box.height < 16) continue;
+      const area = box.width * box.height;
+      if (!best || area > best.area) best = { locator, area };
+    }
+    if (best) return best.locator;
+    const byText = frame.getByText(regex);
+    const textCount = await byText.count().catch(() => 0);
+    for (let index = 0; index < Math.min(textCount, 8); index += 1) {
+      const locator = byText.nth(index);
+      if (await locator.isVisible().catch(() => false)) return locator;
+    }
+  }
+  throw new Error(`No clickable launcher control matching "${text}" was found`);
+}
+
 for (const probe of probes) {
   test(`${probe.game_id}::${probe.port_index}`, async ({ page }, testInfo) => {
     test.setTimeout(180_000);
@@ -231,7 +260,26 @@ for (const probe of probes) {
         throw new Error(`HTTP ${httpStatus} from ${probe.url}`);
       }
 
-      await page.waitForTimeout(1_200);
+      const input = probe.input || {};
+      const preClicks = Array.isArray(input.click_text_sequence)
+        ? input.click_text_sequence.map((one) => String(one || '').trim()).filter(Boolean)
+        : [];
+      if (preClicks.length) {
+        for (const [index, clickText] of preClicks.entries()) {
+          const target = await findClickableInPage(page, clickText);
+          await target.waitFor({ state: 'visible', timeout: 25_000 });
+          try {
+            await target.click({ timeout: 6_000 });
+          } catch {
+            const targetBox = await target.boundingBox();
+            if (!targetBox) throw new Error(`Launcher control "${clickText}" has no bounding box`);
+            await page.mouse.click(targetBox.x + targetBox.width / 2, targetBox.y + targetBox.height / 2);
+          }
+          await page.waitForTimeout(index < preClicks.length - 1 ? 1_200 : 1_800);
+        }
+        await page.waitForTimeout(800);
+      }
+      await page.waitForTimeout(preClicks.length ? 400 : 1_200);
       const surface = await detectSurface(page, probe);
       expect(surface, `No visible game surface matched ${JSON.stringify(probe.surface_selectors)} at ${probe.url}`).toBeTruthy();
       expect(pageErrors, `Fatal page errors while loading ${probe.url}`).toEqual([]);
@@ -253,7 +301,6 @@ for (const probe of probes) {
       }
       expect(visual.non_blank, `Game surface looks blank at ${probe.url}`).toBe(true);
 
-      const input = probe.input || {};
       const hasInput = Boolean((input.keys && input.keys.length > 0) || input.click_text || input.click_surface_first);
       let before = await captureState(page, surface, input);
 
@@ -266,7 +313,7 @@ for (const probe of probes) {
         expect(before.domCount ?? 0, `DOM effect selector ${input.dom_effect.selector} did not reach ${input.dom_effect.min_initial} items`).toBeGreaterThanOrEqual(input.dom_effect.min_initial);
       }
 
-      let clickTextPerformed = false;
+      let clickTextPerformed = preClicks.length > 0;
       let after = before;
       let screenshotChanged = false;
       let textChanged = false;
