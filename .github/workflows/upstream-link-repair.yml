@@ -1,0 +1,84 @@
+name: Archive upstream link repair
+
+# Verifies a renamed upstream repository/homepage through the GitHub API and
+# its real homepage HTTP answer, applies only that verified replacement to the
+# Archive catalog, then classifies the remaining UNAVAILABLE source pages.
+# HTTP 200 never makes a game PLAYABLE. Existing aliases, licences and legal
+# statuses are preserved.
+
+on:
+  push:
+    branches:
+      - 'mission/archive-upstream-repair'
+    paths:
+      - 'scripts/upstream-link-repair.mjs'
+      - 'scripts/url-reprobe.mjs'
+      - '.github/workflows/upstream-link-repair.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-upstream-repair-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    name: Verify upstream renames and classify UNAVAILABLE ports
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: The upstream repair script parses
+        run: |
+          set -euo pipefail
+          node --check scripts/upstream-link-repair.mjs
+          node --check scripts/url-reprobe.mjs
+          echo 'the upstream link repair modules parse'
+
+      - name: Verify the renamed upstream and classify UNAVAILABLE source pages
+        run: node scripts/upstream-link-repair.mjs
+
+      - name: Re-probe the remaining UNAVAILABLE and BROKEN URLs
+        run: node scripts/url-reprobe.mjs
+
+      - name: Validate catalog schema and deduplication
+        run: npm run validate
+
+      - name: Build static catalog API
+        run: npm run build:catalog
+
+      - name: Commit the verified repair, catalog and evidence
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog api docs/URL-REPROBE-REPORT.md docs/UPSTREAM-REPAIR-REPORT.md validation/url-reprobe.json validation/upstream-link-repair.json validation/catalog-validation.json validation/duplicate-report.json
+          if git diff --cached --quiet; then
+            echo 'No upstream repair changes to commit.'
+            exit 0
+          fi
+          git commit -m "chore: repair the verified Darkwood upstream link and record UNAVAILABLE source pages"
+
+      - name: Push with a rebase retry
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'the upstream repair commit could not be pushed after retries' >&2
+          exit 1

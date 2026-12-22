@@ -1,0 +1,470 @@
+{
+  "schema_version": "aigameria.archive-upstream-repair/1",
+  "checked_at": "2026-12-22",
+  "checked_at_iso": "2026-12-22T15:33:07.844Z",
+  "report_file": "validation/upstream-link-repair.json",
+  "note": "Only verified upstream renames are applied. HTTP 200 never makes a game PLAYABLE. Remaining UNAVAILABLE ports keep status UNAVAILABLE and their source pages are classified from the real HTTP answer.",
+  "summary": {
+    "replacements_checked": 1,
+    "replacements_verified": 1,
+    "ports_repaired": 1,
+    "unavailable_before": 17,
+    "taken_down_source_pages": 9,
+    "playable_claims_added": 0
+  },
+  "repairs": [
+    {
+      "game_id": "darkwood",
+      "old_url": "https://prismarinecomplexity.github.io/Darkwood-Port/",
+      "repository": "prismarinecomplexity/Darkwood-Web-Port",
+      "reason": "The same author renamed the public repository from Darkwood-Port to Darkwood-Web-Port; GitHub API reports the new homepage.",
+      "verified": true,
+      "error": null,
+      "homepage": "https://prismarinecomplexity.github.io/Darkwood-Web-Port/",
+      "repo_url": "https://github.com/prismarinecomplexity/Darkwood-Web-Port",
+      "default_branch": "main",
+      "has_pages": true,
+      "license": null,
+      "archived": false,
+      "description": "Port made by me !",
+      "page_title": "Darkwood",
+      "http_status": 200,
+      "final_url": "https://prismarinecomplexity.github.io/Darkwood-Web-Port/",
+      "body_bytes": 4548,
+      "applied": true,
+      "changed_ports": 1,
+      "changes": [
+        {
+          "before": {
+            "name": "prismarine (Darkwood-Port)",
+            "source_url": "https://prismarinecomplexity.github.io/Darkwood-Port/",
+            "source_repository": null,
+            "launch_url": "https://prismarinecomplexity.github.io/Darkwood-Port/",
+            "verification_status": "BROKEN",
+            "known_issues": [
+              "Playwright probe failed: the page answered HTTP 404.",
+              "Automated URL re-probe on 2026-12-22: HTTP 404: HTTP 404; runtime Playwright verification not yet re-run."
+            ]
+          },
+          "after": {
+            "name": "prismarine (Darkwood-Web-Port)",
+            "source_url": "https://prismarinecomplexity.github.io/Darkwood-Web-Port/",
+            "source_repository": "https://github.com/prismarinecomplexity/Darkwood-Web-Port",
+            "launch_url": "https://prismarinecomplexity.github.io/Darkwood-Web-Port/",
+            "verification_status": "UNVERIFIED",
+            "known_issues": [
+              "Upstream repository and GitHub Pages moved from Darkwood-Port to Darkwood-Web-Port; GitHub API homepage and HTTP 200 verified on 2026-12-22; runtime Playwright verification is still required before any PLAYABLE claim."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "unavailable_availability": [
+    {
+      "game_id": "floppy-bird",
+      "game_title": "Floppy Bird",
+      "port_index": 0,
+      "port_name": "Project web build",
+      "source_url": "https://nebezb.com/floppybird/",
+      "source_repository": "https://github.com/nebez/floppybird",
+      "launch_url": "https://nebezb.com/floppybird/",
+      "license": "Apache-2.0",
+      "legal_status": "OPEN_LICENSE",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://nebezb.com/floppybird/",
+        "title": "Floppy Bird",
+        "taken_down": false,
+        "matched_phrases": [],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "cyberpunk-2077",
+      "game_title": "Cyberpunk 2077",
+      "port_index": 0,
+      "port_name": "omonkeyzz",
+      "source_url": "https://www.inxanitylabs.com/games/cyberpunk-2077",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/cyberpunk-2077",
+        "title": "Cyberpunk 2077 in Your Browser: Play Free, No Download",
+        "taken_down": true,
+        "matched_phrases": [
+          "offline"
+        ],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "mario-kart-8",
+      "game_title": "Mario Kart 8 Deluxe",
+      "port_index": 0,
+      "port_name": "mariokart8.online",
+      "source_url": "https://www.inxanitylabs.com/games/mario-kart-8",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/mario-kart-8",
+        "title": "Mario Kart 8 Online: Browser Version Status and Racing Games to Play Now · INXANITY Games",
+        "taken_down": true,
+        "matched_phrases": [
+          "taken down",
+          "offline",
+          "removed the link"
+        ],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "fortnite-og",
+      "game_title": "Fortnite OG",
+      "port_index": 0,
+      "port_name": "omonkeyzz",
+      "source_url": "https://www.inxanitylabs.com/games/fortnite-og",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/fortnite-og",
+        "title": "Fortnite OG in Your Browser: Play the 2017 Map, Free Test",
+        "taken_down": true,
+        "matched_phrases": [
+          "taken down",
+          "offline"
+        ],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "moon-zombies",
+      "game_title": "Moon (Zombies)",
+      "port_index": 0,
+      "port_name": "a fan remake",
+      "source_url": "https://www.inxanitylabs.com/games/moon-zombies",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/moon-zombies",
+        "title": "Play Moon Zombies in Your Browser: Black Ops Moon Map, Free",
+        "taken_down": true,
+        "matched_phrases": [
+          "taken down",
+          "offline",
+          "removed the link"
+        ],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "kino-der-toten",
+      "game_title": "Kino der Toten",
+      "port_index": 0,
+      "port_name": "a fan remake",
+      "source_url": "https://www.inxanitylabs.com/games/kino-der-toten",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/kino-der-toten",
+        "title": "Play Kino der Toten in Your Browser: Black Ops Zombies Online",
+        "taken_down": true,
+        "matched_phrases": [
+          "taken down",
+          "offline",
+          "removed the link"
+        ],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "cheese-cube",
+      "game_title": "Cheese Cube (Zombies)",
+      "port_index": 0,
+      "port_name": "a fan remake",
+      "source_url": "https://www.inxanitylabs.com/games/cheese-cube",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/cheese-cube",
+        "title": "Play BO3 Cheese Cube Zombies in Your Browser, Free · INXANITY Games",
+        "taken_down": true,
+        "matched_phrases": [
+          "taken down",
+          "offline",
+          "removed the link"
+        ],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "black-ops-2",
+      "game_title": "Black Ops II (Vibe Slops II)",
+      "port_index": 0,
+      "port_name": "luckeysystems.com",
+      "source_url": "https://www.inxanitylabs.com/games/black-ops-2",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/black-ops-2",
+        "title": "Black Ops 2 in Your Browser: Play BO2 (Vibe Slops II) Free",
+        "taken_down": true,
+        "matched_phrases": [
+          "taken down",
+          "offline",
+          "currently no",
+          "site (?:went|is) offline"
+        ],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "clustertruck",
+      "game_title": "Clustertruck",
+      "port_index": 0,
+      "port_name": "wasm.rip (port by NotRexed)",
+      "source_url": "https://www.inxanitylabs.com/games/clustertruck",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/clustertruck",
+        "title": "Play Clustertruck Online in Your Browser, Free · INXANITY Games",
+        "taken_down": false,
+        "matched_phrases": [],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "trombone-champ",
+      "game_title": "Trombone Champ",
+      "port_index": 0,
+      "port_name": "wasm.rip (port by gurtmuncher)",
+      "source_url": "https://www.inxanitylabs.com/games/trombone-champ",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/trombone-champ",
+        "title": "Play Trombone Champ Online in Your Browser, Free · INXANITY Games",
+        "taken_down": false,
+        "matched_phrases": [],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "how-to-fish",
+      "game_title": "How to Fish",
+      "port_index": 0,
+      "port_name": "wasm.rip (port by NotRexed)",
+      "source_url": "https://www.inxanitylabs.com/games/how-to-fish",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/how-to-fish",
+        "title": "Play How to Fish Online in Your Browser, Free · INXANITY Games",
+        "taken_down": false,
+        "matched_phrases": [],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "fifa-12",
+      "game_title": "FIFA 12",
+      "port_index": 0,
+      "port_name": "Slayoner / snuri00",
+      "source_url": "https://www.inxanitylabs.com/games/fifa-12",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/fifa-12",
+        "title": "FIFA 12 in Your Browser: Play Online · INXANITY Games",
+        "taken_down": false,
+        "matched_phrases": [],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "terraria",
+      "game_title": "Terraria",
+      "port_index": 0,
+      "port_name": "omonkeyzz and TAN0RR",
+      "source_url": "https://www.inxanitylabs.com/games/terraria",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/terraria",
+        "title": "Terraria in Your Browser: Play Free Online · INXANITY Games",
+        "taken_down": false,
+        "matched_phrases": [],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "mortal-kombat-armageddon",
+      "game_title": "Mortal Kombat: Armageddon (Mortal Kombardo)",
+      "port_index": 0,
+      "port_name": "Lauta (@LautaTWT)",
+      "source_url": "https://www.inxanitylabs.com/games/mortal-kombat-armageddon",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/mortal-kombat-armageddon",
+        "title": "Play Mortal Kombat Armageddon in Your Browser: Mortal Kombardo",
+        "taken_down": true,
+        "matched_phrases": [
+          "offline"
+        ],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "gta-paris-online",
+      "game_title": "GTA Paris Online (beta)",
+      "port_index": 0,
+      "port_name": "nobunaxbt / GTA on X",
+      "source_url": "https://www.inxanitylabs.com/games/gta-paris-online",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/gta-paris-online",
+        "title": "GTA Paris Online (beta) in Your Browser: Play Free Online · INXANITY Games",
+        "taken_down": false,
+        "matched_phrases": [],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "mortal-kombat-9",
+      "game_title": "Mortal Kombat 9 (Mortal Kombardo 9)",
+      "port_index": 0,
+      "port_name": "Lauta (@LautaTWT)",
+      "source_url": "https://www.inxanitylabs.com/games/mortal-kombat-9",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/mortal-kombat-9",
+        "title": "Play Mortal Kombat 9 in Your Browser: Mortal Kombardo 9, Free",
+        "taken_down": true,
+        "matched_phrases": [
+          "taken down",
+          "offline"
+        ],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    },
+    {
+      "game_id": "wangan-midnight-maximum-tune-3dx",
+      "game_title": "Wangan Midnight Maximum Tune 3DX",
+      "port_index": 0,
+      "port_name": "Wangan Minimum Tune",
+      "source_url": "https://www.inxanitylabs.com/games/wangan-midnight-maximum-tune-3dx",
+      "source_repository": null,
+      "launch_url": null,
+      "license": "UNVERIFIED",
+      "legal_status": "UNVERIFIED",
+      "source_page": {
+        "http_status": 200,
+        "final_url": "https://www.inxanitylabs.com/games/wangan-midnight-maximum-tune-3dx",
+        "title": "Play Wangan Midnight Maximum Tune 3DX in Your Browser: WMMT 3DX · INXANITY Games",
+        "taken_down": false,
+        "matched_phrases": [],
+        "play_links_found": [],
+        "error": null
+      },
+      "launch_url_invented": false,
+      "status_after": "UNAVAILABLE"
+    }
+  ]
+}
