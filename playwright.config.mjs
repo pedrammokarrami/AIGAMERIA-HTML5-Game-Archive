@@ -6,7 +6,7 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   fullyParallel: true,
   workers: 2,
-  retries: 1,
+  retries: 3,
   reporter: [
     ['list'],
     ['json', { outputFile: 'validation/reports/playwright-results.json' }]

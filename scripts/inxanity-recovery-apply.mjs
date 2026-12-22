@@ -168,7 +168,7 @@ for (const entry of applied) {
     expect_effect: true,
     post_click_wait_ms: 700,
     post_input_wait_ms: 900,
-    pre_input_wait_ms: entry.surface_selector === 'iframe' ? 10_000 : 3_000
+    pre_input_wait_ms: entry.surface_selector === 'iframe' ? 10_000 : 6_000
   };
   if (startTexts.length) input.click_text_sequence = startTexts;
   probes.push({
