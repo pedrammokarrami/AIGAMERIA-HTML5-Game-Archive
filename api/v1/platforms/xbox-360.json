@@ -21,14 +21,16 @@
       "browser_track": "research_only",
       "game_count": 1,
       "web_port_count": 2,
-      "browser_playable_games": 0,
-      "browser_playable_web_ports": 0,
+      "browser_playable_games": 1,
+      "browser_playable_web_ports": 1,
       "browser_partial_games": 1,
       "browser_partial_web_ports": 1
     }
   },
   "count": 1,
-  "browser_playable_games": [],
+  "browser_playable_games": [
+    "grand-theft-auto-iv"
+  ],
   "browser_partial_games": [
     "grand-theft-auto-iv"
   ],
@@ -124,12 +126,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "INXANITY marks this port as needing WebGPU in the browser."
+            "INXANITY marks this port as needing WebGPU in the browser.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/grand-theft-auto-iv)."

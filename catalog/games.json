@@ -736,7 +736,7 @@
             "WebGL"
           ],
           "engine": "Chocolate/Crispy Doom in WebAssembly",
-          "launch_url": null,
+          "launch_url": "https://play.gamesportedtobrowser.com/p/doom-classic",
           "launch_method": "external",
           "iframe_supported": null,
           "controller_support": [
@@ -755,12 +755,13 @@
           "asset_requirements": [
             "DOOM.WAD (shareware or a legally owned copy)"
           ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "No hosted launch URL was verified; the repository must be built or served with a legal WAD."
+            "No hosted launch URL was verified; the repository must be built or served with a legal WAD.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Recorded as an alternative web port of the same game, not as a separate game."
@@ -793,12 +794,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
-            "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/doom-classic)."
@@ -1178,12 +1178,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Curated source lists it as playable in the browser with multiplayer; the archive did not copy game data."
+            "Curated source lists it as playable in the browser with multiplayer; the archive did not copy game data.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": []
         },
@@ -1211,12 +1212,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/warcraft-2)."
@@ -1451,12 +1452,13 @@
           "asset_requirements": [
             "Curated listings conflict: one says original assets are supported; another says a free demo needs no game files"
           ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Asset-free demo status is contradictory across curated sources and was not tested."
+            "Asset-free demo status is contradictory across curated sources and was not tested.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "A second web port of the same game, not a second game record."
@@ -2015,13 +2017,13 @@
           "asset_requirements": [
             "Not stated by the curated listing; re3-based builds normally need original game files supplied legally."
           ],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "Curated listing does not state whether files are bundled; not Playwright-tested in this first pass.",
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": []
         },
@@ -2051,10 +2053,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/gta-3)."
@@ -2701,12 +2705,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Curated source lists it as plays instantly; EaglercraftX and Minecraft assets have separate terms, not resolved here."
+            "Curated source lists it as plays instantly; EaglercraftX and Minecraft assets have separate terms, not resolved here.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Third-party browser client build, not an official Mojang web release."
@@ -3074,14 +3079,13 @@
           "license": "GPL-3.0",
           "legal_status": "PARTIAL_OPEN_LICENSE",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "Repository is GPL-3.0; the original game's assets and trademarks remain with their owners.",
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "GitHub API on 2026-12-17 reports GPL-3.0 and homepage https://tboi.online."
@@ -3664,13 +3668,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "Curated source lists it as plays instantly and multiplayer; not tested in this archive.",
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": []
         }
@@ -3770,12 +3774,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/f1-06)."
@@ -3883,13 +3887,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY marks this port as needing WebGPU in the browser.",
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/tekken-5)."
@@ -3988,12 +3992,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/ssx-3)."
@@ -4132,10 +4136,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/god-of-war-chains-of-olympus)."
@@ -4399,12 +4405,13 @@
           "asset_requirements": [
             "Original Halo: Combat Evolved Xbox game files (curated source says needs your game files)"
           ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Curated source lists multiplayer support; not tested in this archive."
+            "Curated source lists multiplayer support; not tested in this archive.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Only a web build with the user's original game files is documented; no game data is copied."
@@ -4436,13 +4443,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/halo-ce)."
@@ -4728,12 +4734,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/taipei-rush)."
@@ -4793,12 +4799,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/redcoats)."
@@ -5534,12 +5539,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/wwe-here-comes-the-pain)."
@@ -5610,12 +5615,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/mk-shaolin-monks)."
@@ -5720,10 +5725,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/burnout-3)."
@@ -5829,10 +5836,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: canonical Playwright re-verification found a blank game surface after the loading screen; the recovery probe only saw the loading screen."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/hollow-knight)."
@@ -5864,10 +5873,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/hollow-knight)."
@@ -5899,10 +5910,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/hollow-knight)."
@@ -5965,12 +5978,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a DOM game container rendered, but no canvas, video or iframe game surface was found; only the container changed in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/worms-open-warfare-2)."
@@ -6242,12 +6255,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/midnight-club-3)."
@@ -6316,12 +6329,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/wwe-svr-2011)."
@@ -6435,10 +6448,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/pes-2014)."
@@ -6503,12 +6518,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/fifa-14)."
@@ -6638,10 +6653,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/need-for-speed-underground-2)."
@@ -6676,10 +6693,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/need-for-speed-underground-2)."
@@ -6752,10 +6771,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: canonical Playwright re-verification still found a loading marker visible after the game surface rendered."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/need-for-speed-underground-2)."
@@ -6790,10 +6811,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/need-for-speed-underground-2)."
@@ -7071,12 +7094,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/cod-waw-zombies)."
@@ -7105,10 +7128,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/cod-waw-zombies)."
@@ -7169,12 +7194,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/pokemon-red-to-black)."
@@ -7433,12 +7458,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/morrowind)."
@@ -7941,10 +7966,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/gta-chinatown-wars)."
@@ -7975,10 +8002,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/gta-chinatown-wars)."
@@ -8290,12 +8319,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/super-mario-galaxy)."
@@ -8703,12 +8731,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/super-mario-zombies)."
@@ -8840,12 +8868,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/quakeworld)."
@@ -8905,12 +8933,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/urban-terror)."
@@ -9784,10 +9812,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/hotline-miami)."
@@ -10048,10 +10078,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/lethal-company)."
@@ -10178,12 +10210,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: the page threw an uncaught error: Failed to register a ServiceWorker: The origin of the provided scriptURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://wasm.rip')..",
-            "the page threw an uncaught error: Failed to register a ServiceWorker: The origin of the provided scriptURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://wasm.rip')."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: 1 page error(s): Failed to register a ServiceWorker: The origin of the provided scriptURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://wasm.rip').."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/rimworld)."
@@ -10280,10 +10311,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/inscryption)."
@@ -10439,13 +10472,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: the frame rendered a game surface but the picture looked blank in the probe.",
-            "the game surface looked blank"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/miside)."
@@ -10644,10 +10676,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/helltaker)."
@@ -11140,10 +11174,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/lobotomy-corporation)."
@@ -11472,13 +11508,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: the page threw an uncaught error: Unable to decode audio data.",
-            "the page threw an uncaught error: Unable to decode audio data"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/baldis-birthday-bash)."
@@ -11538,13 +11573,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: the page threw an uncaught error: Unable to decode audio data.",
-            "the page threw an uncaught error: Unable to decode audio data"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/boil-noodles-at-night)."
@@ -11605,12 +11639,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: the frame loaded but rendered no game surface (canvas, video or nested game frame)."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/cheese-rolling)."
@@ -11710,10 +11744,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: 1 page error(s): Failed to execute 'exitFullscreen' on 'Document': Document not active; a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/dice-a-million)."
@@ -11774,12 +11810,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/man-from-the-window-2)."
@@ -12039,10 +12074,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/ages-of-conflict)."
@@ -12166,12 +12203,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: the frame rendered a game surface but the picture looked blank in the probe.",
-            "the game surface looked blank"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/crashout-crew)."
@@ -12362,14 +12398,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: a loading overlay stayed visible; real input did not change the picture in the probe.",
-            "a loading overlay stayed visible",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/hill-climb-racing)."
@@ -12430,14 +12464,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: a loading overlay stayed visible; real input did not change the picture in the probe.",
-            "a loading overlay stayed visible",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/toasterball)."
@@ -12633,12 +12665,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/tony-hawks-pro-skater-3)."
@@ -12708,12 +12740,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/spider-man-2)."
@@ -12779,12 +12811,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/pes-2012)."
@@ -12849,12 +12881,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/crash-nitro-kart)."
@@ -12919,12 +12951,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/ufc-throwdown)."
@@ -12989,12 +13021,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/naruto-shippuden-ultimate-ninja-5)."
@@ -13058,12 +13090,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/wwe-smackdown-vs-raw-2010)."
@@ -13129,12 +13161,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/wwe-smackdown-vs-raw)."
@@ -13199,12 +13231,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/nba-street-v3)."
@@ -13387,10 +13419,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/resident-evil-4)."
@@ -13457,12 +13491,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/tekken-4)."
@@ -13527,12 +13561,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/street-fighter-iii-3rd-strike)."
@@ -13776,10 +13810,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/downhill-domination)."
@@ -13886,10 +13922,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/dragon-ball-z-budokai-tenkaichi-2)."
@@ -13955,12 +13993,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/dragon-ball-z-budokai-3)."
@@ -14026,12 +14064,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/marvel-vs-capcom-2)."
@@ -14097,12 +14135,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/street-fighter-anniversary-collection)."
@@ -14201,10 +14239,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/fifa-street)."
@@ -14494,10 +14534,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/fifa-13)."
@@ -14563,12 +14605,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/battle-stadium-don)."
@@ -14635,12 +14677,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/gran-turismo-4)."
@@ -14745,10 +14787,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/fifa-street-2)."
@@ -14782,10 +14826,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/fifa-street-2)."
@@ -14884,10 +14930,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/crisis-core-final-fantasy-vii)."
@@ -14988,10 +15036,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/god-of-war-ghost-of-sparta)."
@@ -15627,10 +15677,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/meat-boy)."
@@ -15697,13 +15749,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: the frame rendered a game surface but the picture looked blank in the probe.",
-            "the game surface looked blank"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/super-mario-kart)."
@@ -15919,14 +15970,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: a loading overlay stayed visible; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
-            "a loading overlay stayed visible",
-            "the page threw an uncaught error: WebAssembly.Suspending is not a constructor"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/dragon-ball-z-budokai)."
@@ -15994,14 +16043,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: a loading overlay stayed visible; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
-            "a loading overlay stayed visible",
-            "the page threw an uncaught error: WebAssembly.Suspending is not a constructor"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/dragon-ball-z-budokai-2)."
@@ -16070,12 +16117,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/nfl-street-2)."
@@ -16179,10 +16226,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/sonic-mania-plus)."
@@ -16245,13 +16294,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "UNVERIFIED",
+          "verification_status": "PLAYABLE",
           "last_verified": "2026-12-22",
           "known_issues": [
-            "Playwright probe failed: the page answered HTTP 429; no game surface rendered in the frame.",
-            "Automated URL re-probe on 2026-12-22: HTTP 200; runtime Playwright verification not yet re-run."
+            "Automated URL re-probe on 2026-12-22: HTTP 200; runtime Playwright verification not yet re-run.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/spore-origins)."
@@ -16315,12 +16364,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: 1 page error(s): gravity is not defined."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/super-mario-bros)."
@@ -16767,13 +16816,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: a loading overlay stayed visible; the page threw an uncaught error: Unable to decode audio data.",
-            "a loading overlay stayed visible",
-            "the page threw an uncaught error: Unable to decode audio data"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/clover-pit)."
@@ -16838,12 +16885,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/flatout-2)."
@@ -16910,13 +16957,13 @@
           "asset_requirements": [
             "The game files from the copy you own; AIGAMERIA bundles none of them."
           ],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY says this port needs the game files from the copy you own.",
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/star-wars-jedi-outcast)."
@@ -16983,13 +17030,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY says this port needs a free account on the game's own site.",
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/pokemon-red-blue-online)."
@@ -17057,13 +17104,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY says this port needs a free account on the game's own site.",
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/wow-classic-keldurn)."
@@ -17132,12 +17179,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/naruto-shippuden-ultimate-ninja-impact)."
@@ -17239,10 +17286,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/tomb-raider-legend)."
@@ -17472,10 +17521,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/gran-turismo-psp)."
@@ -17578,12 +17629,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "INXANITY marks this port as needing WebGPU in the browser."
+            "INXANITY marks this port as needing WebGPU in the browser.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/devil-may-cry-3)."
@@ -17676,10 +17728,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/vexx)."
@@ -17772,10 +17826,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/daxter)."
@@ -17868,10 +17924,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/resident-evil-code-veronica-x)."
@@ -17969,10 +18027,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/bully-canis-canem-edit)."
@@ -18068,10 +18128,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/driv3r)."
@@ -18164,10 +18226,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/def-jam-fight-for-ny)."
@@ -18230,12 +18294,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/lord-of-the-rings-return-of-the-king)."
@@ -18329,10 +18393,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/pursuit-force)."
@@ -18435,10 +18501,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/kingdom-hearts-birth-by-sleep)."
@@ -18540,10 +18608,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/metal-gear-solid-peace-walker)."
@@ -18647,10 +18717,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/metal-gear-solid-portable-ops)."
@@ -18752,10 +18824,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/metal-gear-solid-portable-ops-plus)."
@@ -18858,10 +18932,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/enter-the-matrix)."
@@ -18966,12 +19042,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "INXANITY marks this port as needing WebGPU in the browser."
+            "INXANITY marks this port as needing WebGPU in the browser.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/grand-theft-auto-iv)."
@@ -19066,10 +19143,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/gta-vice-city-stories)."
@@ -19171,10 +19250,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/assassins-creed-bloodlines)."
@@ -19276,10 +19357,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/true-crime-new-york-city)."
@@ -19384,10 +19467,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/star-wars-battlefront-2)."
@@ -19454,13 +19539,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/prince-of-persia-the-sands-of-time)."
@@ -19562,10 +19645,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/killzone)."
@@ -19659,10 +19744,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/metal-gear-acid)."
@@ -19756,10 +19843,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/medal-of-honor-heroes)."
@@ -19861,10 +19950,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/socom-fireteam-bravo)."
@@ -19958,10 +20049,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/ratchet-clank-size-matters)."
@@ -20059,10 +20152,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/shadow-of-the-colossus)."
@@ -20159,10 +20254,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/spyro-enter-the-dragonfly)."
@@ -20255,10 +20352,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/hitman-blood-money)."
@@ -20352,10 +20451,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/black)."
@@ -20449,10 +20550,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/tony-hawks-american-wasteland)."
@@ -20549,10 +20652,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/dantes-inferno)."
@@ -20734,10 +20839,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/cave-story)."
@@ -21092,10 +21199,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/gta-san-andreas-ps2-version)."
@@ -21457,13 +21566,12 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY marks this port as needing WebGPU in the browser.",
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/forza-horizon-2)."
@@ -22022,12 +22130,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: the page threw an uncaught error: register_plugin is not defined.",
-            "the page threw an uncaught error: register_plugin is not defined"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: 1 page error(s): register_plugin is not defined."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/dr-driving)."
@@ -22237,12 +22344,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/battlefield-1942)."
@@ -22310,12 +22417,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: 1 page error(s): Failed to fetch; a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/rugby-08)."
@@ -22650,13 +22756,12 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY marks this port as needing WebGPU in the browser.",
-            "Probe note: it rendered a DOM page, not a canvas/video game surface.",
-            "it rendered a DOM page, not a canvas/video game surface"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the .game game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/midnight-club-ii)."
@@ -22727,13 +22832,12 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY marks this port as needing WebGPU in the browser.",
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/midnight-club-los-angeles)."
@@ -22802,13 +22906,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY marks this port as needing WebGPU in the browser.",
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/the-warriors)."
@@ -23211,10 +23315,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/fifa-10)."
@@ -23750,13 +23856,12 @@
             "The game files from the copy you own; AIGAMERIA bundles none of them."
           ],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY says this port needs the game files from the copy you own.",
-            "Probe note: a loading overlay stayed visible.",
-            "a loading overlay stayed visible"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/age-of-empires-2-hd-trial)."
@@ -23865,12 +23970,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "INXANITY marks this port as needing WebGPU in the browser."
+            "INXANITY marks this port as needing WebGPU in the browser.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the iframe game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/gta-san-andreas)."
@@ -24044,15 +24150,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY marks this port as needing WebGPU in the browser.",
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/skyrim-special-edition)."
@@ -24122,14 +24226,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/super-smash-bros-melee-online)."
@@ -24197,13 +24299,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/rayman-revolution)."
@@ -24269,14 +24369,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/jak-and-daxter-the-precursor-legacy)."
@@ -24342,14 +24440,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/jak-ii)."
@@ -24414,14 +24510,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/jak-iii)."
@@ -24488,13 +24582,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/spider-man-2002)."
@@ -24561,14 +24653,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/spider-man-3-xbox)."
@@ -24672,10 +24762,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/the-getaway-black-monday)."
@@ -24739,14 +24831,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/spore)."
@@ -24811,14 +24901,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: a loading overlay stayed visible; real input did not change the picture in the probe; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
-            "a loading overlay stayed visible",
-            "real input did not change the picture in the probe",
-            "the page threw an uncaught error: WebAssembly.Suspending is not a constructor"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/dead-cells)."
@@ -24986,12 +25073,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/hello-neighbor)."
@@ -25266,12 +25352,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: a loading overlay stayed visible.",
-            "a loading overlay stayed visible"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/haste)."
@@ -25335,13 +25420,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: a loading overlay stayed visible; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
-            "a loading overlay stayed visible",
-            "the page threw an uncaught error: WebAssembly.Suspending is not a constructor"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: canonical Playwright re-verification still found loading markers visible after the recovery probe had seen the game surface."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/dispatch)."
@@ -25440,10 +25523,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
-          "known_issues": [],
-          "test_report": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
+          "known_issues": [
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+          ],
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/the-baby-in-yellow)."
@@ -25672,13 +25757,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/a-game-about-digging-a-hole)."
@@ -25811,13 +25895,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; real input did not change the picture in the probe.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/machine-party)."
@@ -25884,12 +25966,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: 2 page error(s): Vl."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/project-igi)."
@@ -25956,13 +26038,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: it rendered a DOM page, not a canvas/video game surface; a loading overlay stayed visible.",
-            "it rendered a DOM page, not a canvas/video game surface",
-            "a loading overlay stayed visible"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/crash-team-racing)."
@@ -27407,13 +27487,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/max-payne)."
@@ -27482,13 +27561,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/f1-championship-edition)."
@@ -27633,13 +27711,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY says this port needs a free account on the game's own site.",
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/wow-wotlk-menethil)."
@@ -27710,13 +27788,12 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "INXANITY marks this port as needing WebGPU in the browser.",
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/need-for-speed-porsche-unleashed)."

@@ -21,15 +21,16 @@
       "browser_track": "browser_candidate",
       "game_count": 10,
       "web_port_count": 14,
-      "browser_playable_games": 1,
-      "browser_playable_web_ports": 1,
+      "browser_playable_games": 2,
+      "browser_playable_web_ports": 3,
       "browser_partial_games": 2,
-      "browser_partial_web_ports": 2
+      "browser_partial_web_ports": 3
     }
   },
   "count": 10,
   "browser_playable_games": [
-    "quake"
+    "quake",
+    "warcraft-ii"
   ],
   "browser_partial_games": [
     "doom",
@@ -174,7 +175,7 @@
             "WebGL"
           ],
           "engine": "Chocolate/Crispy Doom in WebAssembly",
-          "launch_url": null,
+          "launch_url": "https://play.gamesportedtobrowser.com/p/doom-classic",
           "launch_method": "external",
           "iframe_supported": null,
           "controller_support": [
@@ -193,12 +194,13 @@
           "asset_requirements": [
             "DOOM.WAD (shareware or a legally owned copy)"
           ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "No hosted launch URL was verified; the repository must be built or served with a legal WAD."
+            "No hosted launch URL was verified; the repository must be built or served with a legal WAD.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Recorded as an alternative web port of the same game, not as a separate game."
@@ -231,12 +233,11 @@
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
-            "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/doom-classic)."
@@ -734,12 +735,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": null,
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Curated source lists it as playable in the browser with multiplayer; the archive did not copy game data."
+            "Curated source lists it as playable in the browser with multiplayer; the archive did not copy game data.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": []
         },
@@ -767,12 +769,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/warcraft-2)."

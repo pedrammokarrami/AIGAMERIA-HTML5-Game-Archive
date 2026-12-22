@@ -22,14 +22,15 @@
       "browser_track": "browser_candidate",
       "game_count": 3,
       "web_port_count": 5,
-      "browser_playable_games": 2,
-      "browser_playable_web_ports": 2,
+      "browser_playable_games": 3,
+      "browser_playable_web_ports": 3,
       "browser_partial_games": 0,
       "browser_partial_web_ports": 0
     }
   },
   "count": 3,
   "browser_playable_games": [
+    "crash-bash",
     "resident-evil-1996",
     "tomb-raider"
   ],
@@ -84,13 +85,13 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "EXTERNAL_ONLY",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
             "Curated source lists it as plays instantly and multiplayer; not tested in this archive.",
-            "Frame probe: its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": []
         }

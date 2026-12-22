@@ -22,14 +22,15 @@
       "browser_track": "browser_candidate",
       "game_count": 3,
       "web_port_count": 6,
-      "browser_playable_games": 1,
-      "browser_playable_web_ports": 1,
+      "browser_playable_games": 2,
+      "browser_playable_web_ports": 2,
       "browser_partial_games": 2,
       "browser_partial_web_ports": 2
     }
   },
   "count": 3,
   "browser_playable_games": [
+    "halo-combat-evolved",
     "the-simpsons-hit-and-run"
   ],
   "browser_partial_games": [
@@ -169,12 +170,13 @@
           "asset_requirements": [
             "Original Halo: Combat Evolved Xbox game files (curated source says needs your game files)"
           ],
-          "verification_status": "NEEDS_ASSETS",
-          "last_verified": null,
+          "verification_status": "PARTIALLY_PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Curated source lists multiplayer support; not tested in this archive."
+            "Curated source lists multiplayer support; not tested in this archive.",
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
-          "test_report": null,
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Only a web build with the user's original game files is documented; no game data is copied."
@@ -206,13 +208,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-22",
           "known_issues": [
-            "Probe note: real input did not change the picture in the probe.",
-            "real input did not change the picture in the probe"
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/halo-ce)."
