@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "run": {
-    "run_at": "2026-12-22T20:21:59.629Z",
-    "github_sha": "031263deddd64fd4d3e9d00946258c661630cc5d",
-    "github_run_id": "51158333579",
-    "github_run_number": "68",
+    "run_at": "2026-12-22T21:49:56.633Z",
+    "github_sha": "6ea6a303295eb3aec0be6d0fa8a476ce7979493c",
+    "github_run_id": "51176349401",
+    "github_run_number": "70",
     "github_workflow": "Catalog validation and Playwright probes",
     "github_ref": "refs/heads/mission/inxanity-archive-finalization",
     "github_ref_name": "mission/inxanity-archive-finalization",
@@ -16,8 +16,8 @@
   "results_error": null,
   "test_totals": {
     "probes": 54,
-    "passed": 54,
-    "failed": 0,
+    "passed": 53,
+    "failed": 1,
     "missing": 0
   },
   "status_updates": [
@@ -39,8 +39,8 @@
       "game_id": "astray",
       "port_index": 0,
       "before": "PLAYABLE",
-      "after": "PLAYABLE",
-      "test_status": "passed"
+      "after": "BROKEN",
+      "test_status": "unexpected"
     },
     {
       "game_id": "chrome-dino",
@@ -402,15 +402,15 @@
   ],
   "catalog_after_run": {
     "games_total": 367,
-    "games_with_playable_web_port": 147,
+    "games_with_playable_web_port": 146,
     "games_with_partial_web_port_only": 157,
     "web_ports_total": 501,
     "web_ports_by_status": {
-      "PLAYABLE": 148,
+      "PLAYABLE": 147,
       "PARTIALLY_PLAYABLE": 230,
       "EXTERNAL_ONLY": 89,
       "NEEDS_ASSETS": 8,
-      "BROKEN": 1,
+      "BROKEN": 2,
       "UNVERIFIED": 8,
       "UNAVAILABLE": 17
     },
@@ -446,7 +446,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 3130,
+      "duration_ms": 3468,
       "error": null
     },
     {
@@ -458,7 +458,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 5414,
+      "duration_ms": 5753,
       "error": null
     },
     {
@@ -466,12 +466,12 @@
       "port_index": 0,
       "title": "astray::0",
       "url": "https://wwwtyro.github.io/Astray/",
-      "test_status": "passed",
+      "test_status": "unexpected",
       "verification_status_before": "PLAYABLE",
-      "verification_status_after": "PLAYABLE",
+      "verification_status_after": "BROKEN",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 14142,
-      "error": null
+      "duration_ms": 115488,
+      "error": "Error: Input was dispatched but no visible effect was detected at https://wwwtyro.github.io/Astray/ Error: Input was dispatched but no visible effect was detected at https://wwwtyro.github.io/Astray/"
     },
     {
       "game_id": "chrome-dino",
@@ -482,7 +482,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 6002,
+      "duration_ms": 6819,
       "error": null
     },
     {
@@ -494,7 +494,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 5637,
+      "duration_ms": 5911,
       "error": null
     },
     {
@@ -506,7 +506,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 5438,
+      "duration_ms": 6057,
       "error": null
     },
     {
@@ -518,7 +518,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 22278,
+      "duration_ms": 34328,
       "error": null
     },
     {
@@ -530,7 +530,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 14809,
+      "duration_ms": 18880,
       "error": null
     },
     {
@@ -542,7 +542,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 22972,
+      "duration_ms": 24440,
       "error": null
     },
     {
@@ -554,7 +554,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 11473,
+      "duration_ms": 14136,
       "error": null
     },
     {
@@ -566,7 +566,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 16117,
+      "duration_ms": 16990,
       "error": null
     },
     {
@@ -578,7 +578,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 10698,
+      "duration_ms": 13328,
       "error": null
     },
     {
@@ -590,7 +590,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 32779,
+      "duration_ms": 48232,
       "error": null
     },
     {
@@ -602,7 +602,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 17436,
+      "duration_ms": 14781,
       "error": null
     },
     {
@@ -614,7 +614,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 8800,
+      "duration_ms": 10286,
       "error": null
     },
     {
@@ -626,7 +626,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 8961,
+      "duration_ms": 10109,
       "error": null
     },
     {
@@ -638,7 +638,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9491,
+      "duration_ms": 11381,
       "error": null
     },
     {
@@ -650,7 +650,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 47427,
+      "duration_ms": 33713,
       "error": null
     },
     {
@@ -662,7 +662,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 21665,
+      "duration_ms": 21068,
       "error": null
     },
     {
@@ -674,7 +674,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 25424,
+      "duration_ms": 20714,
       "error": null
     },
     {
@@ -686,7 +686,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 16178,
+      "duration_ms": 17090,
       "error": null
     },
     {
@@ -698,7 +698,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 7916,
+      "duration_ms": 9141,
       "error": null
     },
     {
@@ -710,7 +710,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 11519,
+      "duration_ms": 12199,
       "error": null
     },
     {
@@ -722,7 +722,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 10104,
+      "duration_ms": 11405,
       "error": null
     },
     {
@@ -734,7 +734,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 17658,
+      "duration_ms": 21108,
       "error": null
     },
     {
@@ -746,7 +746,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 20973,
+      "duration_ms": 21341,
       "error": null
     },
     {
@@ -758,7 +758,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 23207,
+      "duration_ms": 20861,
       "error": null
     },
     {
@@ -770,7 +770,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 21625,
+      "duration_ms": 20925,
       "error": null
     },
     {
@@ -782,7 +782,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 22677,
+      "duration_ms": 19872,
       "error": null
     },
     {
@@ -794,7 +794,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 18200,
+      "duration_ms": 20041,
       "error": null
     },
     {
@@ -806,7 +806,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 17412,
+      "duration_ms": 20252,
       "error": null
     },
     {
@@ -818,7 +818,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 17285,
+      "duration_ms": 17616,
       "error": null
     },
     {
@@ -830,7 +830,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 18479,
+      "duration_ms": 27777,
       "error": null
     },
     {
@@ -842,7 +842,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 15334,
+      "duration_ms": 17585,
       "error": null
     },
     {
@@ -854,7 +854,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 8400,
+      "duration_ms": 9547,
       "error": null
     },
     {
@@ -866,7 +866,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 15761,
+      "duration_ms": 16691,
       "error": null
     },
     {
@@ -878,7 +878,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9667,
+      "duration_ms": 10663,
       "error": null
     },
     {
@@ -890,7 +890,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 15859,
+      "duration_ms": 16746,
       "error": null
     },
     {
@@ -902,7 +902,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 23036,
+      "duration_ms": 20713,
       "error": null
     },
     {
@@ -914,7 +914,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 21229,
+      "duration_ms": 20589,
       "error": null
     },
     {
@@ -926,7 +926,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 10758,
+      "duration_ms": 12847,
       "error": null
     },
     {
@@ -938,7 +938,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 24429,
+      "duration_ms": 21421,
       "error": null
     },
     {
@@ -950,7 +950,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 45605,
+      "duration_ms": 62392,
       "error": null
     },
     {
@@ -962,7 +962,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 7655,
+      "duration_ms": 8724,
       "error": null
     },
     {
@@ -974,7 +974,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 8594,
+      "duration_ms": 9342,
       "error": null
     },
     {
@@ -986,7 +986,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 9673,
+      "duration_ms": 12045,
       "error": null
     },
     {
@@ -998,7 +998,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 24086,
+      "duration_ms": 21950,
       "error": null
     },
     {
@@ -1010,7 +1010,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 13240,
+      "duration_ms": 14332,
       "error": null
     },
     {
@@ -1022,7 +1022,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 24298,
+      "duration_ms": 34128,
       "error": null
     },
     {
@@ -1034,7 +1034,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 23254,
+      "duration_ms": 21337,
       "error": null
     },
     {
@@ -1046,7 +1046,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 37437,
+      "duration_ms": 55352,
       "error": null
     },
     {
@@ -1058,7 +1058,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 24009,
+      "duration_ms": 20248,
       "error": null
     },
     {
@@ -1070,7 +1070,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 11895,
+      "duration_ms": 13107,
       "error": null
     },
     {
@@ -1082,7 +1082,7 @@
       "verification_status_before": "PLAYABLE",
       "verification_status_after": "PLAYABLE",
       "classification_on_pass": "PLAYABLE",
-      "duration_ms": 14950,
+      "duration_ms": 18006,
       "error": null
     }
   ]
