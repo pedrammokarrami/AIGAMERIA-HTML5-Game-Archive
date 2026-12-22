@@ -104,7 +104,7 @@ function addedPortProblems(prefix, port) {
   if (!VERIFICATION_STATUSES.includes(port.verification_status)) {
     problems.push(`${prefix}: invalid verification_status`);
   }
-  if (text(port.test_report) && !isPublicUrl(port.test_report)) {
+  if (text(port.test_report) && !isPublicUrl(port.test_report) && !/^validation\//.test(text(port.test_report))) {
     problems.push(`${prefix}: test_report is not a public URL`);
   }
   if (['PLAYABLE', 'PARTIALLY_PLAYABLE'].includes(port.verification_status)) {
