@@ -117,6 +117,7 @@ for (const part of parts) {
     after: port.verification_status,
     launch_url_before: launchBefore || null,
     launch_url_after: text(port.launch_url) || null,
+    surface_selector: text(part.surface && part.surface.selector),
     start_texts: array(part.start_texts).map(text).filter(Boolean),
     reason: text(part.reason)
   });
@@ -139,7 +140,8 @@ for (const entry of applied) {
     keys: ['Space', 'Enter', 'ArrowUp', 'ArrowLeft', 'ArrowRight'],
     expect_effect: true,
     post_click_wait_ms: 700,
-    post_input_wait_ms: 900
+    post_input_wait_ms: 900,
+    pre_input_wait_ms: entry.surface_selector === 'iframe' ? 10_000 : 3_000
   };
   if (startTexts.length) input.click_text_sequence = startTexts;
   probes.push({

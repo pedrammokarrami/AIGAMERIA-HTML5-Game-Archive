@@ -28,7 +28,7 @@ const SURFACES = [
   { selector: '.game', minWidth: 200, minHeight: 150 },
   { selector: 'video', minWidth: 400, minHeight: 225 }
 ];
-const LOADING = 'loading|initializing|starting';
+const LOADING = 'loading|initializing|starting|загрузка|chargement|cargando|caricamento|geladen|wird geladen|lädt|加载|読み込み|로드';
 const PRIMARY_START = /^\s*(play(\s|$)|start(\s|$)|launch(\s|$)|run(\s|$)|tap to play|click to play)/i;
 const FOLLOW_UP = /^\s*(play anyway|continue(?!\s+with\s+(google|email|apple|discord))|got it|ok|okay|accept|close|dismiss|no thanks|not now|maybe later)\b/i;
 
@@ -235,6 +235,7 @@ async function countLoading(page) {
           if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'].includes(element.tagName)) continue;
           const style = getComputedStyle(element);
           if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) continue;
+          if (element.checkVisibility && !element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
           const rect = element.getBoundingClientRect();
           if (rect.width < 2 || rect.height < 2) continue;
           const text = (element.textContent || '').trim().slice(0, 120);
@@ -370,6 +371,7 @@ for (const candidate of candidates) {
         remaining = await countLoading(page);
       }
       result.loading_cleared = remaining === 0;
+      await page.waitForTimeout(surface.selector === 'iframe' ? 8000 : 2000);
       const before = await capture(page, surface);
       if (before.shot) {
         try {

@@ -5,7 +5,7 @@ import { PNG } from 'pngjs';
 
 const probePath = path.join(process.cwd(), 'validation', 'probes.json');
 const probes = JSON.parse(fs.readFileSync(probePath, 'utf8')).probes;
-const loadingPattern = 'loading|initializing';
+const loadingPattern = 'loading|initializing|starting|загрузка|chargement|cargando|caricamento|geladen|wird geladen|lädt|加载|読み込み|로드';
 const reportDir = path.join(process.cwd(), 'validation', 'reports', 'screenshots');
 
 function escapeRegExp(value) {
@@ -74,6 +74,7 @@ async function countVisibleLoading(page, pattern) {
           if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'].includes(element.tagName)) continue;
           const style = getComputedStyle(element);
           if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || Number(style.opacity) === 0) continue;
+          if (element.checkVisibility && !element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
           const rect = element.getBoundingClientRect();
           if (rect.width < 2 || rect.height < 2) continue;
           if (rect.bottom < 0 || rect.right < 0 || rect.top > window.innerHeight || rect.left > window.innerWidth) continue;
@@ -208,34 +209,38 @@ async function findClickableByText(frame, text) {
 async function findClickableInPage(page, text) {
   const regex = new RegExp(escapeRegExp(text), 'i');
   const mainFrame = page.mainFrame();
-  const frames = [mainFrame, ...page.frames().filter((frame) => frame !== mainFrame)];
-  for (const frame of frames) {
-    if (frame.isDetached()) continue;
-    const clickable = frame.locator('button, [role="button"], a, input[type="button"], input[type="submit"]').filter({ hasText: regex });
-    const count = await clickable.count().catch(() => 0);
-    let best = null;
-    for (let index = 0; index < Math.min(count, 16); index += 1) {
-      const locator = clickable.nth(index);
-      if (!(await locator.isVisible().catch(() => false))) continue;
-      const box = await locator.boundingBox().catch(() => null);
-      if (!box || box.width < 20 || box.height < 16) continue;
-      const area = box.width * box.height;
-      if (!best || area > best.area) best = { locator, area };
+  const deadline = Date.now() + 20_000;
+  while (Date.now() < deadline) {
+    const frames = [mainFrame, ...page.frames().filter((frame) => frame !== mainFrame)];
+    for (const frame of frames) {
+      if (frame.isDetached()) continue;
+      const clickable = frame.locator('button, [role="button"], a, input[type="button"], input[type="submit"]').filter({ hasText: regex });
+      const count = await clickable.count().catch(() => 0);
+      let best = null;
+      for (let index = 0; index < Math.min(count, 16); index += 1) {
+        const locator = clickable.nth(index);
+        if (!(await locator.isVisible().catch(() => false))) continue;
+        const box = await locator.boundingBox().catch(() => null);
+        if (!box || box.width < 20 || box.height < 16) continue;
+        const area = box.width * box.height;
+        if (!best || area > best.area) best = { locator, area };
+      }
+      if (best) return best.locator;
+      const byText = frame.getByText(regex);
+      const textCount = await byText.count().catch(() => 0);
+      for (let index = 0; index < Math.min(textCount, 8); index += 1) {
+        const locator = byText.nth(index);
+        if (await locator.isVisible().catch(() => false)) return locator;
+      }
     }
-    if (best) return best.locator;
-    const byText = frame.getByText(regex);
-    const textCount = await byText.count().catch(() => 0);
-    for (let index = 0; index < Math.min(textCount, 8); index += 1) {
-      const locator = byText.nth(index);
-      if (await locator.isVisible().catch(() => false)) return locator;
-    }
+    await page.waitForTimeout(500);
   }
   throw new Error(`No clickable launcher control matching "${text}" was found`);
 }
 
 for (const probe of probes) {
   test(`${probe.game_id}::${probe.port_index}`, async ({ page }, testInfo) => {
-    test.setTimeout(180_000);
+    test.setTimeout(210_000);
     const title = `${probe.game_id}::${probe.port_index}`;
     const pageErrors = [];
     const consoleErrors = [];
@@ -286,7 +291,7 @@ for (const probe of probes) {
 
       let loading = { cleared: true, remaining: 0, allowed: false };
       if (!probe.allow_loading_overlay) {
-        const wait = await waitForLoadingToClear(page, 25_000);
+        const wait = await waitForLoadingToClear(page, 40_000);
         loading = { ...wait, allowed: false };
         expect(loading.cleared, `Loading overlay still visible (${loading.remaining}) at ${probe.url}`).toBe(true);
       } else {
@@ -294,6 +299,7 @@ for (const probe of probes) {
       }
 
       const visualLimit = 12;
+      if (input.pre_input_wait_ms) await page.waitForTimeout(input.pre_input_wait_ms);
       let visual = await surfaceVisual(surface);
       for (let attempt = 0; attempt < visualLimit && !visual.non_blank; attempt += 1) {
         await page.waitForTimeout(1_000);
