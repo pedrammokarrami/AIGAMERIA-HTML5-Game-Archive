@@ -87,7 +87,12 @@ jobs:
             echo "No verification changes to commit."
           else
             git commit -m "chore: record Playwright verification [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            for attempt in 1 2 3 4 5; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              sleep 5
+            done
           fi
 
       - name: Commit diagnostic report after a failed run
@@ -100,5 +105,10 @@ jobs:
             echo "No diagnostic report changes to commit."
           else
             git commit -m "chore: record failed verification report [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            for attempt in 1 2 3 4 5; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                break
+              fi
+              sleep 5
+            done
           fi
