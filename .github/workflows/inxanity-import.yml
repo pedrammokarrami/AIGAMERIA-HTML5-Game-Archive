@@ -55,6 +55,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No INXANITY import changes to commit."
           else
-            git commit -m "feat: import all 306 INXANITY games into the archive catalog [skip ci]"
+            git commit -m "feat: import all 306 INXANITY games into the archive catalog"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

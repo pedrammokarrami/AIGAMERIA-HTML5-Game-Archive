@@ -335,8 +335,9 @@ if (payloadProblems.length) {
   throw new Error(`INXANITY payload is not the expected acquisition (${payloadProblems.length} problem(s))`);
 }
 
+const precheck = await persistedCatalogProblems(payload);
 if (verifyOnly) {
-  const result = await persistedCatalogProblems(payload);
+  const result = precheck;
   if (result.problems.length) {
     for (const problem of result.problems) console.error(`PROBLEM: ${problem}`);
     throw new Error(`persisted INXANITY import check FAILED (${result.problems.length} problem(s))`);
@@ -351,6 +352,27 @@ if (verifyOnly) {
         archive_platforms: result.platforms.length,
         archive_genres: result.genres.length,
         archive_sources: result.sources.length
+      },
+      null,
+      2
+    )
+  );
+  process.exit(0);
+}
+
+// A later workflow run on the same branch must not apply the payload twice:
+// when all 306 titles are already persisted and clean on disk, nothing changes.
+if (precheck.problems.length === 0 && precheck.games.length === 48 + EXPECTED.game_additions) {
+  console.log(
+    JSON.stringify(
+      {
+        status: 'PASS',
+        already_imported: true,
+        inxanity_titles: precheck.titles.length,
+        archive_games: precheck.games.length,
+        archive_platforms: precheck.platforms.length,
+        archive_genres: precheck.genres.length,
+        archive_sources: precheck.sources.length
       },
       null,
       2
