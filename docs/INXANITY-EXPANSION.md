@@ -1,13 +1,13 @@
 # INXANITY expansion — probe-verified games in the Archive catalog
 
-- Generated at: 2026-12-22T16:05:11.079Z
+- Generated at: 2026-12-22T16:25:06.456Z
 - Status: **PASS** (0 error(s))
 - Evidence: `incoming/inxanity-expansion/` (the two real Chromium probe evidence files, copied from the INXANITY mission at commit `00bb289`)
 - Reports: `validation/inxanity-expansion.json` and `validation/inxanity-recovery.json`
 
 ## What was registered
 
-- Games before: 332; registered: **35** (25 PLAYABLE, 10 PARTIALLY_PLAYABLE); games after: **367**
+- Games before: 367; registered: **35** (25 PLAYABLE, 10 PARTIALLY_PLAYABLE); games after: **367**
 - New sources: `channingbreeze-games` (MIT, CLEAR), `ganlvtech-phaser-catch-the-cat` (MIT, CLEAR)
 - Each game keeps its own web port with the exact measured status, its MIT repository licence and its real probe evidence as `test_report`; no existing game is replaced and no game is authored.
 
