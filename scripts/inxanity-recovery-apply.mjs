@@ -123,7 +123,7 @@ for (const rawPart of parts) {
   const launchBefore = text(port.launch_url);
   port.verification_status = text(part.status);
   port.last_verified = AT;
-  port.test_report = RESULTS_REPORT;
+  port.test_report = part.status === 'PLAYABLE' ? 'validation/reports/playwright-results.json' : RESULTS_REPORT;
   // The recovery probe measured this exact URL. When the old launch_url was
   // only the INXANITY Games information page (or empty), the playable port must
   // launch the recovered game itself, not the information page.
