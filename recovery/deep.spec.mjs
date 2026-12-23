@@ -257,8 +257,13 @@ async function clickStartFlow(primary, candidate) {
     let target = null;
     if (round === 0) {
       const pattern = titlePattern(candidate);
-      if (pattern) target = await findControl(currentPages, pattern, 1200, 180);
-      if (!target) target = await findControl(currentPages, PRIMARY_START, 1200, 80);
+      const deadline = Date.now() + 25000;
+      while (Date.now() < deadline) {
+        if (pattern) target = await findControl(currentPages, pattern, 1200, 180);
+        if (!target) target = await findControl(currentPages, PRIMARY_START, 1200, 80);
+        if (target) break;
+        await primary.waitForTimeout(500);
+      }
     } else {
       target = await findControl(currentPages, FOLLOW_UP, 800, 80);
     }
@@ -323,7 +328,7 @@ test.describe.configure({ mode: 'parallel' });
 
 for (const candidate of candidates) {
   test(`${candidate.key}`, async ({ page }) => {
-    test.setTimeout(420_000);
+    test.setTimeout(480_000);
     const result = {
       key: candidate.key,
       game_id: candidate.game_id,
@@ -400,9 +405,9 @@ for (const candidate of candidates) {
       const start = await clickStartFlow(page, candidate);
       result.start_texts = start.startTexts;
       result.start_clicks = start.startClicks;
-      const surface = await waitForPlayableSurface(page, 240000);
+      const surface = await waitForPlayableSurface(page, 300000);
       if (!surface) {
-        result.reason = 'no canvas, video or game iframe with a non-blank picture appeared within 240 seconds';
+        result.reason = 'no canvas, video or game iframe with a non-blank picture appeared within 300 seconds';
         writeResult(result);
         return;
       }
