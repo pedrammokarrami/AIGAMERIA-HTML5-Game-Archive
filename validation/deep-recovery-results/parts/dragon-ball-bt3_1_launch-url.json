@@ -1,9 +1,13 @@
 {
   "key": "dragon-ball-bt3::1::launch-url",
   "game_id": "dragon-ball-bt3",
+  "title": "Dragon Ball Z: Budokai Tenkaichi 3",
+  "port_name": "dragonballbt3.online",
+  "recorded_url": "https://dragonballbt3.online/",
   "port_index": 1,
   "url": "https://dragonballbt3.online/",
   "url_source": "deep-recovery-launch-url",
+  "candidate_source": "Recorded Archive port URL from catalog/games.json (launch-url)",
   "category": "deep_recovery",
   "http_status": 200,
   "final_url": "https://dragonballbt3.online/",
@@ -13,19 +17,47 @@
     "Play"
   ],
   "start_clicks": 1,
-  "surface": null,
-  "pixel_stats": null,
-  "non_blank": false,
+  "surface": {
+    "selector": "canvas",
+    "width": 809,
+    "height": 454,
+    "frame_url": "https://dragonballbt3.online/runtime.html?hud=1&embedded=1&lang=en&env=BT3_SCALE%3D1%2CBT3_INTERP%3D0",
+    "page_url": "https://dragonballbt3.online/"
+  },
+  "pixel_stats": {
+    "width": 810,
+    "height": 454,
+    "unique_colors": 6160,
+    "dominant_fraction": 0.2527,
+    "non_blank": true
+  },
+  "non_blank": true,
   "loading_cleared": false,
   "loading_allowed": false,
-  "input_effect": false,
-  "shot_changed": false,
-  "text_changed": false,
+  "input_effect": true,
+  "shot_changed": true,
+  "text_changed": true,
   "page_errors": [],
-  "console_errors": [],
-  "failed_requests": [],
+  "console_errors": [
+    "Access to fetch at 'https://ukankingwithea.com/' from origin 'https://dragonballbt3.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://ukankingwithea.com/' from origin 'https://dragonballbt3.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://ukankingwithea.com/' from origin 'https://dragonballbt3.online' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+  ],
+  "failed_requests": [
+    "https://accounts.google.com/ServiceLogin?passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Ffavicon.ico&uilel=3&hl=en&service=youtube — net::ERR_BLOCKED_BY_ORB",
+    "https://accounts.google.com/ServiceLogin?passive=true&continue=https%3A%2F%2Fwww.google.com%2Ffavicon.ico&uilel=3&hl=en&service=mail — net::ERR_BLOCKED_BY_ORB",
+    "https://www.facebook.com/login.php?next=https%3A%2F%2Fwww.facebook.com%2Ffavicon.ico%3F_rdr%3Dp — net::ERR_BLOCKED_BY_ORB",
+    "https://ukankingwithea.com/ — net::ERR_FAILED",
+    "https://undefined/MG92TFpRDRUhZVFSFGovQgNLaWh2SkQKPgMeDHluRRhFOjMEAgZiOVwAAyg8QgAYOHReCgJpaHY/FyIxBT4iGRB2AxUiGVhbJxQCRyouGWp6DBEWDmhfHTYPcRczFA5+OjIeAGgmRx0ddjkFfRhbPiEaIwEMNA4tVi — net::ERR_NAME_NOT_RESOLVED"
+  ],
   "mixed_content": false,
   "tls_error": null,
-  "status": "NOT_RECOVERED",
-  "reason": "no canvas, video or game iframe with a non-blank picture appeared within 300 seconds"
+  "status": "PARTIALLY_PLAYABLE",
+  "reason": "a loading marker stayed visible",
+  "shot_after": true,
+  "text_length_before": 2128,
+  "text_length_after": 2128,
+  "still_visible": true
 }
