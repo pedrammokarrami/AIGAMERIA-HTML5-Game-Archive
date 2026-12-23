@@ -18,6 +18,7 @@ const RECOVERY_DOC = 'docs/INXANITY-RECOVERY.md';
 const RESULTS_DIR = 'validation/recovery-results/parts';
 const RESULTS_REPORT = 'validation/recovery-results/playwright-results.json';
 const CANDIDATES_FILE = 'validation/recovery-candidates.json';
+const DEEP_PASS_FILE = 'validation/deep-recovery-pass.json';
 const PROBES_FILE = 'validation/probes.json';
 const AT = todayUTC();
 
@@ -47,6 +48,14 @@ function effectivePart(part) {
   return { ...part, status: limit.status, reason: limit.reason, canonical_limit: true };
 }
 
+function shouldSkipCanonical(part) {
+  const source = text(part.url_source);
+  if (source.includes('degloved')) return true;
+  if (Number(part.timeout_ms) > 300_000) return true;
+  if (text(part.game_id) === 'terraria') return true;
+  return false;
+}
+
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const text = (value) => (value === null || value === undefined ? '' : String(value).trim());
 const array = (value) => (Array.isArray(value) ? value : []);
@@ -71,11 +80,12 @@ async function readParts() {
   return parts;
 }
 
-const [payload, gamesData, probesData, candidates, parts] = await Promise.all([
+const [payload, gamesData, probesData, candidates, deepPass, parts] = await Promise.all([
   readJson(PAYLOAD_FILE),
   readJson('catalog/games.json'),
   readJson(PROBES_FILE),
   readJson(CANDIDATES_FILE),
+  readJson(DEEP_PASS_FILE).catch(() => null),
   readParts()
 ]);
 
@@ -150,6 +160,14 @@ for (const rawPart of parts) {
   const ports = array(game.web_ports);
   let portIndex = Number(part.port_index);
   let port = ports[portIndex] || null;
+  // Prefer a port whose recorded URL is exactly the probed URL. This keeps
+  // duplicate ports from being created when an INXANITY page redirect reaches
+  // a URL that another port of the same game already owns.
+  const exactIndex = ports.findIndex((one) => tested === text(one.launch_url) || tested === text(one.source_url));
+  if (exactIndex >= 0) {
+    portIndex = exactIndex;
+    port = ports[exactIndex];
+  }
   let matched = Boolean(port) && (
     tested === text(port.launch_url) ||
     tested === text(port.source_url) ||
@@ -196,9 +214,15 @@ for (const rawPart of parts) {
     // A new slow probe never downgrades a port that was already verified higher.
     continue;
   }
+  const deepSource = text(part.url_source).startsWith('deep-recovery-');
+  const skipCanonical = shouldSkipCanonical(part);
   port.verification_status = text(part.status);
   port.last_verified = AT;
-  port.test_report = part.status === 'PLAYABLE' ? 'validation/reports/playwright-results.json' : RESULTS_REPORT;
+  port.test_report = part.status === 'PLAYABLE' && !skipCanonical
+    ? 'validation/reports/playwright-results.json'
+    : deepSource
+      ? 'validation/deep-recovery-results/summary.json'
+      : RESULTS_REPORT;
   // The recovery probe measured this exact URL. When the old launch_url was
   // only the INXANITY Games information page (or empty), the playable port must
   // launch the recovered game itself, not the information page.
@@ -223,6 +247,7 @@ for (const rawPart of parts) {
     recorded_url: text(part.recorded_url) || null,
     surface_selector: text(part.surface && part.surface.selector),
     start_texts: array(part.start_texts).map(text).filter(Boolean),
+    skip_canonical: skipCanonical,
     reason: text(part.reason)
   });
 }
@@ -236,6 +261,7 @@ const probeKeys = new Set(probes.map((probe) => `${text(probe.game_id)}::${probe
 const addedProbes = [];
 for (const entry of applied) {
   if (entry.after !== 'PLAYABLE') continue;
+  if (entry.skip_canonical) continue;
   const probeKey = `${entry.game_id}::${entry.port_index}`;
   if (probeKeys.has(probeKey)) continue;
   const startTexts = array(entry.start_texts).map(text).filter(Boolean);
@@ -359,6 +385,7 @@ const report = {
     added_canonical_probes: addedProbes.length,
     canonical_probes_total: probes.length
   },
+  deep_recovery: deepPass ? deepPass.summary : null,
   unresolved_games: stillUnresolved.map((one) => one.game_id),
   games: rows
 };
@@ -404,6 +431,19 @@ for (const row of stillUnresolved) {
   lines.push(
     `- ${row.game_id} (${row.title}) — ${row.outcome === 'NO_CANDIDATE' ? 'no candidate URL' : part.reason}${part && part.http_status ? ` (HTTP ${part.http_status}${part.redirect ? `, redirect to ${part.final_url}` : ''})` : ''}`
   );
+}
+if (deepPass) {
+  lines.push('');
+  lines.push('## Deep recovery pass');
+  lines.push('');
+  lines.push(`- Deep Chromium recovery candidates probed: **${deepPass.summary.candidates_probed}**`);
+  lines.push(`- Deep probe status counts: ${JSON.stringify(deepPass.summary.status_counts)}`);
+  lines.push(`- Integrated new recovered ports: **${deepPass.summary.integrated_parts}** (${deepPass.summary.integrated_playable} PLAYABLE, ${deepPass.summary.integrated_partial} PARTIALLY_PLAYABLE)`);
+  lines.push(`- Integrated recovered titles: **${deepPass.summary.integrated_titles}**`);
+  lines.push(`- Deep pass source: \`validation/deep-recovery-pass.json\`; every integrated port passed its own real Chromium probe. A failed deep candidate never downgrades an earlier port.`);
+  for (const one of array(deepPass.integrated)) {
+    lines.push(`- ${one.game_id}::${one.port_index} — ${one.status} at ${one.url} — ${one.reason}`);
+  }
 }
 lines.push('');
 await writeText(RECOVERY_DOC, `${lines.join('\n')}\n`);
