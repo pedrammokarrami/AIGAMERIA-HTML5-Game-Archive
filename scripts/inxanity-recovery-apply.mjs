@@ -287,13 +287,15 @@ for (const entry of applied) {
   const probeKey = `${entry.game_id}::${entry.port_index}`;
   if (probeKeys.has(probeKey)) continue;
   const startTexts = array(entry.start_texts).map(text).filter(Boolean);
+  const slowInput = entry.game_id === 'granny-3' || entry.game_id === 'octodad-dadliest-catch';
+  const octodad = entry.game_id === 'octodad-dadliest-catch';
   const input = {
     click_surface_first: true,
     keys: ['Space', 'Enter', 'ArrowUp', 'ArrowLeft', 'ArrowRight'],
     expect_effect: true,
-    post_click_wait_ms: 700,
-    post_input_wait_ms: 900,
-    pre_input_wait_ms: entry.surface_selector === 'iframe' ? 10_000 : 6_000
+    post_click_wait_ms: octodad ? 1_500 : 700,
+    post_input_wait_ms: octodad ? 1_500 : 900,
+    pre_input_wait_ms: slowInput ? 30_000 : entry.surface_selector === 'iframe' ? 10_000 : 6_000
   };
   if (startTexts.length) input.click_text_sequence = startTexts;
   probes.push({
