@@ -1,0 +1,64 @@
+name: inxanity deep recovery
+
+on:
+  push:
+    branches:
+      - 'agent/inxanity-deep-recovery'
+    paths:
+      - 'validation/deep-recovery-candidates.json'
+      - 'recovery/deep.spec.mjs'
+      - 'playwright.deep.config.mjs'
+      - '.github/workflows/inxanity-deep-recovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inxanity-deep-recovery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check scripts parse
+        run: |
+          set -euo pipefail
+          node --check recovery/deep.spec.mjs
+          node --check playwright.deep.config.mjs
+          node -e 'JSON.parse(require("node:fs").readFileSync("validation/deep-recovery-candidates.json", "utf8"))'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Probe the deep recovery candidates in real Chromium
+        run: |
+          set +e
+          npx playwright test --config playwright.deep.config.mjs
+          code=$?
+          set -e
+          echo "deep recovery exit status: ${code}"
+          node -e '
+            const fs = require("node:fs");
+            const dir = "validation/deep-recovery-results/parts";
+            const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".json")) : [];
+            console.log("deep recovery parts: " + files.length);
+            for (const file of files.sort()) {
+              const p = JSON.parse(fs.readFileSync(dir + "/" + file, "utf8"));
+              console.log("DEEP_PART " + p.key + " " + p.status + " :: " + p.reason);
+            }
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inxanity-deep-recovery
+          path: validation/deep-recovery-results/
+          if-no-files-found: warn
+          retention-days: 30
