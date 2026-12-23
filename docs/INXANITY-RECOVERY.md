@@ -10,6 +10,7 @@
 - Still unresolved titles: **83** of 237 INXANITY non-playable titles {"PARTIALLY_PLAYABLE":145,"EXTERNAL_ONLY":74,"UNAVAILABLE":16,"BROKEN":2}
 - Canonical probes added to `validation/probes.json`: 48
 - Canonical limits kept at PARTIALLY_PLAYABLE: 3 (dispatch::0, hollow-knight::1, need-for-speed-underground-2::4)
+- Canonical Playwright re-verification: **54/54 passed** on 2026-12-23 (GitHub Actions run 51327932048); the three limited ports above are not in the canonical PLAYABLE probe set until their loading overlay or blank surface is resolved.
 
 Each title keeps its INXANITY verdict and reason and its measured recovery result. An HTTP answer alone is never playable: a port is recovered only when a real Chromium probe found a rendered game surface, real input changed it, the loading marker cleared and no page error was thrown. A game that only loads is not PLAYABLE.
 
