@@ -5,6 +5,7 @@ on:
     branches:
       - 'agent/inxanity-deep-recovery'
     paths:
+      - 'scripts/inxanity-deep-recovery-candidates.mjs'
       - 'validation/deep-recovery-candidates.json'
       - 'recovery/deep.spec.mjs'
       - 'playwright.deep.config.mjs'
@@ -35,13 +36,15 @@ jobs:
           set -euo pipefail
           node --check recovery/deep.spec.mjs
           node --check playwright.deep.config.mjs
-          node -e 'JSON.parse(require("node:fs").readFileSync("validation/deep-recovery-candidates.json", "utf8"))'
+          node --check scripts/inxanity-deep-recovery-candidates.mjs
+      - name: Build the deep recovery candidate list
+        run: node scripts/inxanity-deep-recovery-candidates.mjs
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - name: Probe the deep recovery candidates in real Chromium
         run: |
           set +e
-          npx playwright test --config playwright.deep.config.mjs
+          npx playwright test --config playwright.deep.config.mjs --workers=6
           code=$?
           set -e
           echo "deep recovery exit status: ${code}"
@@ -49,10 +52,28 @@ jobs:
             const fs = require("node:fs");
             const dir = "validation/deep-recovery-results/parts";
             const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".json")) : [];
-            console.log("deep recovery parts: " + files.length);
-            for (const file of files.sort()) {
-              const p = JSON.parse(fs.readFileSync(dir + "/" + file, "utf8"));
-              console.log("DEEP_PART " + p.key + " " + p.status + " :: " + p.reason);
+            const parts = files.map((file) => JSON.parse(fs.readFileSync(dir + "/" + file, "utf8")));
+            const counts = parts.reduce((all, part) => {
+              all[part.status] = (all[part.status] || 0) + 1;
+              return all;
+            }, {});
+            const summary = {
+              schema_version: "aigameria.archive-deep-recovery-results/1",
+              generated_at: new Date().toISOString(),
+              summary: {
+                candidates: parts.length,
+                counts,
+                recovered_titles: [...new Set(parts.filter((p) => p.status === "PLAYABLE" || p.status === "PARTIALLY_PLAYABLE").map((p) => p.game_id))].length
+              },
+              results: parts.sort((a, b) => a.key.localeCompare(b.key))
+            };
+            fs.writeFileSync("validation/deep-recovery-results/summary.json", JSON.stringify(summary, null, 2) + "\n");
+            console.log("DEEP_RECOVERY_COUNTS " + JSON.stringify(summary.summary));
+            for (const p of summary.results.filter((p) => p.status === "PLAYABLE" || p.status === "PARTIALLY_PLAYABLE")) {
+              console.log("DEEP_RECOVERED " + p.key + " " + p.status + " " + p.url + " :: " + p.reason);
+            }
+            for (const p of summary.results.filter((p) => p.status === "NOT_RECOVERED")) {
+              console.log("DEEP_FAILED " + p.key + " " + p.url + " :: " + p.reason);
             }
           '
       - uses: actions/upload-artifact@v4
@@ -62,3 +83,25 @@ jobs:
           path: validation/deep-recovery-results/
           if-no-files-found: warn
           retention-days: 30
+      - name: Commit the deep recovery evidence to this agent branch
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in validation/deep-recovery-candidates.json validation/deep-recovery-results/parts validation/deep-recovery-results/summary.json; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No deep recovery evidence to commit."
+            exit 0
+          fi
+          git commit -m "chore: record deep recovery probe results [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Could not push deep recovery evidence." >&2
+          exit 1
