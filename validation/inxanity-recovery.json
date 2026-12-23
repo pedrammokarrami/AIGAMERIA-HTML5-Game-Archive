@@ -1,12 +1,13 @@
 {
   "schema_version": "aigameria.archive-inxanity-recovery/2",
-  "generated_at": "2026-12-22T19:49:15.457Z",
-  "checked_at": "2026-12-22",
+  "generated_at": "2026-12-23T20:12:06.711Z",
+  "checked_at": "2026-12-23",
   "source": {
     "payload": "incoming/inxanity-payload.json",
     "candidates": "validation/recovery-candidates.json",
     "results": "validation/recovery-results/playwright-results.json",
     "parts": "validation/recovery-results/parts",
+    "alternatives": "validation/deep-recovery-alternatives.json",
     "archive_catalog": "catalog/games.json",
     "probes": "validation/probes.json",
     "note": "Every INXANITY title whose INXANITY verdict was not PLAYABLE is listed with its INXANITY verdict and reason, its measured direct-page Playwright recovery result, and its exact failure reason. An HTTP answer alone is never playable: only a real Chromium probe that found a rendered surface and an input effect marks a port recovered."
@@ -19,72 +20,64 @@
       "UNAVAILABLE": 16,
       "BROKEN": 2
     },
-    "candidates_probed": 318,
+    "candidates_probed": 347,
     "candidates_total": 318,
-    "recovered_playable": 47,
-    "recovered_partially_playable": 107,
-    "not_recovered": 67,
-    "no_candidate_url": 16,
-    "still_unresolved": 83,
-    "applied_ports": 166,
-    "added_canonical_probes": 48
+    "recovered_playable": 66,
+    "recovered_partially_playable": 116,
+    "not_recovered": 43,
+    "no_candidate_url": 12,
+    "still_unresolved": 55,
+    "applied_ports": 195,
+    "new_ports_added": 5,
+    "added_canonical_probes": 5,
+    "canonical_probes_total": 59
+  },
+  "deep_recovery": {
+    "candidates_probed": 107,
+    "status_counts": {
+      "PARTIALLY_PLAYABLE": 9,
+      "PLAYABLE": 20,
+      "NOT_RECOVERED": 78
+    },
+    "recovered_titles": 28,
+    "integrated_parts": 29,
+    "integrated_playable": 20,
+    "integrated_partial": 9,
+    "integrated_titles": 28
   },
   "unresolved_games": [
-    "a-bite-at-freddys",
-    "among-us",
     "arcade-classics",
-    "black-ops-2",
     "bo1-zombies",
     "cheese-cube",
     "city-chase",
-    "cluster-rush",
     "clustertruck",
     "conkers-bad-fur-day-multiplayer",
     "cyberpunk-2077",
     "darkwood",
-    "doom-ii",
     "doom-ii-multiplayer",
-    "dragon-ball-bt3",
     "fifa-11",
     "fifa-12",
     "flash-games",
-    "fnaf-2",
-    "fnaf-3",
-    "fnaf-4",
-    "fnaf-4-halloween",
-    "fnaf-frickbears-3",
-    "fnaf-pizza-simulator",
-    "fnaf-sister-location",
-    "fnaf-ultimate-custom-night",
     "fortnite-og",
     "grand-theft-auto-1997",
-    "granny-3",
-    "gta-2",
     "gta-paris-online",
     "gta-san-andreas-multiplayer",
-    "guitar-hero-3",
     "half-life-2",
-    "half-life-opposing-force",
     "halo-ce-mobile",
     "how-to-fish",
     "jak-and-daxter-the-lost-frontier",
-    "kino-der-toten",
     "lego-island",
     "lego-racers",
     "madden-nfl-08",
     "majesty-gold-hd",
     "mario-kart-8",
-    "message-from-deep-space",
-    "modern-warfare-2",
     "monster-hunter-freedom-unite",
     "moon-zombies",
     "mortal-kombat-9",
     "mortal-kombat-armageddon",
     "nazi-zombies-portable",
     "need-for-speed-hot-pursuit-2",
-    "need-for-speed-underground",
     "nfl-street",
-    "octodad-dadliest-catch",
     "park-baron",
     "peak",
     "pes-2013",
@@ -101,15 +94,10 @@
     "runescape-classic",
     "scp-containment-breach",
     "seedbed",
-    "stardew-valley",
     "team-fortress-2",
-    "terraria",
     "tony-hawks-underground-2",
     "total-overdose",
-    "trombone-champ",
-    "unreal",
     "unreal-championship-2",
-    "unreal-tournament",
     "virtua-tennis-2",
     "wangan-midnight-maximum-tune-3dx",
     "wolfenstein-enemy-territory"
@@ -123,18 +111,26 @@
       "inxanity_reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/a-bite-at-freddys",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PARTIALLY_PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/a-bite-at-freddys",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PARTIALLY_PLAYABLE",
+        "reason": "1 page error(s): Failed to get a ServiceWorkerRegistration: The origin of the provided documentURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://play.gamesportedtobrowser.com').",
         "http_status": 200,
         "final_url": "https://www.inxanitylabs.com/games/a-bite-at-freddys",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
-        "page_errors": [],
+        "surface": {
+          "selector": "canvas",
+          "width": 300,
+          "height": 150,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/a-bite-at-freddys?t=1798040267.AsBYV83wHsIJsE2x.WlRAvogypE77AngQsepyXQyMibnxHm43vAlk50lmbp0&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/a-bite-at-freddys"
+        },
+        "page_errors": [
+          "Failed to get a ServiceWorkerRegistration: The origin of the provided documentURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://play.gamesportedtobrowser.com')."
+        ],
         "mixed_content": false,
         "tls_error": null
       },
@@ -144,6 +140,12 @@
           "url": "https://play.gamesportedtobrowser.com/p/a-bite-at-freddys",
           "status": "NOT_RECOVERED",
           "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL"
+        },
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/a-bite-at-freddys",
+          "status": "PARTIALLY_PLAYABLE",
+          "reason": "1 page error(s): Failed to get a ServiceWorkerRegistration: The origin of the provided documentURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://play.gamesportedtobrowser.com')."
         }
       ]
     },
@@ -272,17 +274,23 @@
       "inxanity_reason": "it rendered a DOM page, not a canvas/video game surface.",
       "inxanity_url": "https://wasm.rip/files/amongus/index.html",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://wasm.rip/files/amongus/index.html",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
-        "final_url": "https://wasm.rip/files/amongus/index.html",
-        "redirect": false,
+        "final_url": "https://wasm.rip/files/amongus/legacy/",
+        "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 1280,
+          "height": 720,
+          "frame_url": "https://wasm.rip/files/amongus/legacy/",
+          "page_url": "https://wasm.rip/files/amongus/legacy/"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
@@ -293,6 +301,12 @@
           "url": "https://wasm.rip/files/amongus/index.html",
           "status": "NOT_RECOVERED",
           "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL"
+        },
+        {
+          "port_index": 0,
+          "url": "https://wasm.rip/files/amongus/index.html",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
         }
       ]
     },
@@ -533,9 +547,35 @@
       "inxanity_reason": "Vibe Slops II was taken down after a DMCA notice, so its site is offline.",
       "inxanity_url": null,
       "in_archive": true,
-      "outcome": "NO_CANDIDATE",
-      "recovered_port": null,
-      "candidates": []
+      "outcome": "PARTIALLY_PLAYABLE",
+      "recovered_port": {
+        "port_index": 1,
+        "url": "https://blackops2.gamingretro.online/",
+        "status": "PARTIALLY_PLAYABLE",
+        "reason": "a loading marker stayed visible",
+        "http_status": 200,
+        "final_url": "https://blackops2.gamingretro.online/",
+        "redirect": false,
+        "scheme": "https",
+        "surface": {
+          "selector": "canvas",
+          "width": 809,
+          "height": 454,
+          "frame_url": "https://blackops2.gamingretro.online/",
+          "page_url": "https://blackops2.gamingretro.online/"
+        },
+        "page_errors": [],
+        "mixed_content": false,
+        "tls_error": null
+      },
+      "candidates": [
+        {
+          "port_index": 1,
+          "url": "https://blackops2.gamingretro.online/",
+          "status": "PARTIALLY_PLAYABLE",
+          "reason": "a loading marker stayed visible"
+        }
+      ]
     },
     {
       "game_id": "bo1-zombies",
@@ -861,17 +901,23 @@
       "inxanity_reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/cluster-rush",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/cluster-rush",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://www.inxanitylabs.com/games/cluster-rush",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 838,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/cluster-rush?t=1798040323.FqdAoe5NPHS95A3z.gZXnRgx6eTmFcGHeVGKen4t2YCVnSitWcJrsvzMCzVA&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/cluster-rush"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
@@ -882,6 +928,12 @@
           "url": "https://play.gamesportedtobrowser.com/p/cluster-rush",
           "status": "NOT_RECOVERED",
           "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL"
+        },
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/cluster-rush",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
         }
       ]
     },
@@ -1595,7 +1647,7 @@
           "reason": "a loading marker stayed visible"
         },
         {
-          "port_index": 2,
+          "port_index": 1,
           "url": "https://play.gamesportedtobrowser.com/p/doom-classic",
           "status": "PARTIALLY_PLAYABLE",
           "reason": "the canvas game surface rendered, but real input did not change the picture or the page text in the probe"
@@ -1610,22 +1662,34 @@
       "inxanity_reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/doom-ii",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/doom-ii",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
-        "final_url": "https://www.inxanitylabs.com/games/doom",
+        "final_url": "https://www.inxanitylabs.com/games/doom-ii",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 685,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/doom-ii?t=1798040597.FCThNb2YeH8oCPnc.Zdx_e7WdKKYPHOeG1PEjVHGWASfd31FUi9aGGhPBINw&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/doom-ii"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/doom-ii",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/doom-ii",
@@ -1756,22 +1820,34 @@
       "inxanity_reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/dragon-ball-bt3",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PARTIALLY_PLAYABLE",
       "recovered_port": {
-        "port_index": 0,
-        "url": "https://play.gamesportedtobrowser.com/p/dragon-ball-bt3",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "port_index": 1,
+        "url": "https://dragonballbt3.online/",
+        "status": "PARTIALLY_PLAYABLE",
+        "reason": "a loading marker stayed visible",
         "http_status": 200,
-        "final_url": "https://www.inxanitylabs.com/games/dragon-ball-bt3",
-        "redirect": true,
+        "final_url": "https://dragonballbt3.online/",
+        "redirect": false,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 809,
+          "height": 454,
+          "frame_url": "https://dragonballbt3.online/runtime.html?hud=1&embedded=1&lang=en&env=BT3_SCALE%3D1%2CBT3_INTERP%3D0",
+          "page_url": "https://dragonballbt3.online/"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 1,
+          "url": "https://dragonballbt3.online/",
+          "status": "PARTIALLY_PLAYABLE",
+          "reason": "a loading marker stayed visible"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/dragon-ball-bt3",
@@ -2405,22 +2481,34 @@
       "inxanity_reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/fnaf-2",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/fnaf-2",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
-        "final_url": "https://www.inxanitylabs.com/games/fnaf-frickbears-3",
+        "final_url": "https://www.inxanitylabs.com/games/fnaf-2",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 761,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/fnaf-2?t=1798040935.44lhazVdhX77-1MK.QVFyfLWBVCq5U0TCGfg_jWnoBEoXjK79OHVt2yPEiNY&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/fnaf-2"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/fnaf-2",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/fnaf-2",
@@ -2437,22 +2525,34 @@
       "inxanity_reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/fnaf-3",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/fnaf-3",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
-        "final_url": "https://www.inxanitylabs.com/games/fnaf-frickbears-3",
+        "final_url": "https://www.inxanitylabs.com/games/fnaf-3",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 761,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/fnaf-3?t=1798040949.CGWHvPH7DKiOrJAM.cVIMWd6GBKBr-vz03kxasXrEIEb8Noqm_m5bG9qSvzI&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/fnaf-3"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/fnaf-3",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/fnaf-3",
@@ -2469,22 +2569,34 @@
       "inxanity_reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/fnaf-4",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/fnaf-4",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
-        "final_url": "https://www.inxanitylabs.com/games/fnaf-frickbears-3",
+        "final_url": "https://www.inxanitylabs.com/games/fnaf-4",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 761,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/fnaf-4?t=1798040964.YPfwf9tcOLMIe_tG.4yn34QAZOoZTuLKIOc4sYMG-MPiC5DeoBRIMjPb_ke0&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/fnaf-4"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/fnaf-4",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/fnaf-4",
@@ -2501,22 +2613,34 @@
       "inxanity_reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/fnaf-4-halloween",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/fnaf-4-halloween",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://www.inxanitylabs.com/games/fnaf-4-halloween",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 761,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/fnaf-4-halloween?t=1798040991.dszh5mca9XEqECb2.xxn-2BOsux7bHtOwhaE4XjXi3MONbsX-rcXQzU0xQ3k&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/fnaf-4-halloween"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/fnaf-4-halloween",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/fnaf-4-halloween",
@@ -2533,22 +2657,36 @@
       "inxanity_reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/fnaf-frickbears-3",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PARTIALLY_PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/fnaf-frickbears-3",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PARTIALLY_PLAYABLE",
+        "reason": "1 page error(s): Failed to execute 'exitFullscreen' on 'Document': Document not active",
         "http_status": 200,
         "final_url": "https://www.inxanitylabs.com/games/fnaf-frickbears-3",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
-        "page_errors": [],
+        "surface": {
+          "selector": "canvas",
+          "width": 761,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/fnaf-frickbears-3?t=1798040995.ASzLb6XV3ySDeuXq.NZRlygPn3wDnLTCrEYzgfA9c2WHYOejAsX17HzcsUDo&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/fnaf-frickbears-3"
+        },
+        "page_errors": [
+          "Failed to execute 'exitFullscreen' on 'Document': Document not active"
+        ],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/fnaf-frickbears-3",
+          "status": "PARTIALLY_PLAYABLE",
+          "reason": "1 page error(s): Failed to execute 'exitFullscreen' on 'Document': Document not active"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/fnaf-frickbears-3",
@@ -2565,22 +2703,34 @@
       "inxanity_reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://www.inxanitylabs.com/games/fnaf-pizza-simulator",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 761,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator?t=1798041013.wOYVXKYZzkK5xjgh.dpOWFtfzm0sxJWgEocnWAh4GvfgCqIGELCqt6QnGBiM&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/fnaf-pizza-simulator"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator",
@@ -2597,22 +2747,34 @@
       "inxanity_reason": "a loading overlay stayed visible; the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/fnaf-sister-location",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/fnaf-sister-location",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://www.inxanitylabs.com/games/fnaf-sister-location",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 761,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/fnaf-sister-location?t=1798041021.WfEQ8s988Pd9guC7.YsaTJrv0gpJkS39dpowC2Lao8naVmPtEYldTRzWwcmM&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/fnaf-sister-location"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/fnaf-sister-location",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/fnaf-sister-location",
@@ -2629,22 +2791,34 @@
       "inxanity_reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://www.inxanitylabs.com/games/fnaf-ultimate-custom-night",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 761,
+          "height": 428,
+          "frame_url": "https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night?t=1798041035.RZpvfhjaN63cTxt2.7nyroHtOIZdgaMttRa78LTDPVQwB03OP0aGI3OqxeBg&o=https%3A%2F%2Fwww.inxanitylabs.com",
+          "page_url": "https://www.inxanitylabs.com/games/fnaf-ultimate-custom-night"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night",
@@ -3043,12 +3217,12 @@
       "inxanity_reason": "the frame rendered a game surface but the picture looked blank in the probe.",
       "inxanity_url": "https://wasm.rip/files/granny/granny3.html",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://wasm.rip/files/granny/granny3.html",
-        "status": "NOT_RECOVERED",
-        "reason": "the canvas game surface rendered a blank or flat picture",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://wasm.rip/files/granny/granny3.html",
         "redirect": false,
@@ -3057,13 +3231,20 @@
           "selector": "canvas",
           "width": 1280,
           "height": 720,
-          "frame_url": "https://wasm.rip/files/granny/granny3.html"
+          "frame_url": "https://wasm.rip/files/granny/granny3.html",
+          "page_url": "https://wasm.rip/files/granny/granny3.html"
         },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://wasm.rip/files/granny/granny3.html",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://wasm.rip/files/granny/granny3.html",
@@ -3080,22 +3261,34 @@
       "inxanity_reason": "it rendered a DOM page, not a canvas/video game surface.",
       "inxanity_url": "https://m1stermo.github.io/gta2/",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://m1stermo.github.io/gta2/",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://m1stermo.github.io/gta2/",
         "redirect": false,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 1280,
+          "height": 720,
+          "frame_url": "https://m1stermo.github.io/gta2/",
+          "page_url": "https://m1stermo.github.io/gta2/"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://m1stermo.github.io/gta2/",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://m1stermo.github.io/gta2/",
@@ -3342,22 +3535,40 @@
       "inxanity_reason": "real input did not change the picture in the probe.",
       "inxanity_url": "https://gh3.thediaryofchris.net/index.html",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
-        "port_index": 0,
-        "url": "https://lasvegasherogame.com/gh3/",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "port_index": 1,
+        "url": "https://gh3.thediaryofchris.net/index.html",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
-        "final_url": "https://lasvegasherogame.com/gh3/",
+        "final_url": "https://gh3.thediaryofchris.net/index.html",
         "redirect": false,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 1280,
+          "height": 720,
+          "frame_url": "https://gh3.thediaryofchris.net/index.html",
+          "page_url": "https://gh3.thediaryofchris.net/index.html"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 1,
+          "url": "https://gh3.thediaryofchris.net/index.html",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
+        {
+          "port_index": 1,
+          "url": "https://gh3.thediaryofchris.net/index.html",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://lasvegasherogame.com/gh3/",
@@ -3412,22 +3623,34 @@
       "inxanity_reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/half-life-opposing-force",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PARTIALLY_PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://play.gamesportedtobrowser.com/p/half-life-opposing-force",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PARTIALLY_PLAYABLE",
+        "reason": "the iframe game surface rendered a non-blank picture, but real input did not change it in the probe",
         "http_status": 200,
         "final_url": "https://www.inxanitylabs.com/games/half-life-opposing-force",
         "redirect": true,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "iframe",
+          "width": 838,
+          "height": 428,
+          "frame_url": "https://www.inxanitylabs.com/games/half-life-opposing-force",
+          "page_url": "https://www.inxanitylabs.com/games/half-life-opposing-force"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://play.gamesportedtobrowser.com/p/half-life-opposing-force",
+          "status": "PARTIALLY_PLAYABLE",
+          "reason": "the iframe game surface rendered a non-blank picture, but real input did not change it in the probe"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/half-life-opposing-force",
@@ -4098,9 +4321,35 @@
       "inxanity_reason": "The site that hosted this remake was taken down after a DMCA notice, and its old address now sends visitors to an unrelated site, so we removed the link.",
       "inxanity_url": null,
       "in_archive": true,
-      "outcome": "NO_CANDIDATE",
-      "recovered_port": null,
-      "candidates": []
+      "outcome": "PLAYABLE",
+      "recovered_port": {
+        "port_index": 1,
+        "url": "https://zombies.concentric.live/play/kino-der-toten/",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
+        "http_status": 200,
+        "final_url": "https://zombies.concentric.live/?map=theater&ref=page-kino-der-toten",
+        "redirect": true,
+        "scheme": "https",
+        "surface": {
+          "selector": "canvas",
+          "width": 1280,
+          "height": 720,
+          "frame_url": "https://zombies.concentric.live/?map=theater&ref=page-kino-der-toten",
+          "page_url": "https://zombies.concentric.live/?map=theater&ref=page-kino-der-toten"
+        },
+        "page_errors": [],
+        "mixed_content": false,
+        "tls_error": null
+      },
+      "candidates": [
+        {
+          "port_index": 1,
+          "url": "https://zombies.concentric.live/play/kino-der-toten/",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        }
+      ]
     },
     {
       "game_id": "lego-island",
@@ -4612,12 +4861,12 @@
       "inxanity_reason": "a loading overlay stayed visible; real input did not change the picture in the probe.",
       "inxanity_url": "https://dashiellbenton.github.io/ports/tmfds/",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PARTIALLY_PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://dashiellbenton.github.io/ports/tmfds/",
-        "status": "NOT_RECOVERED",
-        "reason": "the canvas game surface rendered a blank or flat picture",
+        "status": "PARTIALLY_PLAYABLE",
+        "reason": "the canvas game surface rendered a non-blank picture, but real input did not change it in the probe",
         "http_status": 200,
         "final_url": "https://dashiellbenton.github.io/ports/tmfds/",
         "redirect": false,
@@ -4626,13 +4875,20 @@
           "selector": "canvas",
           "width": 960,
           "height": 600,
-          "frame_url": "https://dashiellbenton.github.io/ports/tmfds/"
+          "frame_url": "https://dashiellbenton.github.io/ports/tmfds/",
+          "page_url": "https://dashiellbenton.github.io/ports/tmfds/"
         },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://dashiellbenton.github.io/ports/tmfds/",
+          "status": "PARTIALLY_PLAYABLE",
+          "reason": "the canvas game surface rendered a non-blank picture, but real input did not change it in the probe"
+        },
         {
           "port_index": 0,
           "url": "https://dashiellbenton.github.io/ports/tmfds/",
@@ -5085,22 +5341,36 @@
       "inxanity_reason": "the game surface was visible but it disappeared or stopped changing after input.",
       "inxanity_url": "https://iw4browse.iw4b.workers.dev/",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PARTIALLY_PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://iw4browse.iw4b.workers.dev/",
-        "status": "NOT_RECOVERED",
-        "reason": "HTTP 429 from https://iw4browse.iw4b.workers.dev/",
-        "http_status": 429,
-        "final_url": "https://iw4browse.iw4b.workers.dev/",
+        "status": "PARTIALLY_PLAYABLE",
+        "reason": "the canvas game surface rendered a non-blank picture, but real input did not change it in the probe",
+        "http_status": 200,
+        "final_url": "https://iw4browse.iw4b.workers.dev/?play=1&map=mp_rust&args=map+mp_rust&IW4L_GAMETYPE=dm&cmds=wait+world%3B+force_match_start%3B+bot+add+3&IW4L_PLAYER_NAME=ArchiveProbe",
         "redirect": false,
         "scheme": "https",
-        "surface": null,
-        "page_errors": [],
+        "surface": {
+          "selector": "canvas",
+          "width": 1280,
+          "height": 720,
+          "frame_url": "https://iw4browse.iw4b.workers.dev/?play=1&map=mp_rust&args=map+mp_rust&IW4L_GAMETYPE=dm&cmds=wait+world%3B+force_match_start%3B+bot+add+3&IW4L_PLAYER_NAME=ArchiveProbe",
+          "page_url": "https://iw4browse.iw4b.workers.dev/?play=1&map=mp_rust&args=map+mp_rust&IW4L_GAMETYPE=dm&cmds=wait+world%3B+force_match_start%3B+bot+add+3&IW4L_PLAYER_NAME=ArchiveProbe"
+        },
+        "page_errors": [
+          "unreachable"
+        ],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://iw4browse.iw4b.workers.dev/",
+          "status": "PARTIALLY_PLAYABLE",
+          "reason": "the canvas game surface rendered a non-blank picture, but real input did not change it in the probe"
+        },
         {
           "port_index": 0,
           "url": "https://iw4browse.iw4b.workers.dev/",
@@ -5434,12 +5704,12 @@
       "inxanity_reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
       "inxanity_url": "https://nfsu.cc/",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://nfsu.cc/",
-        "status": "NOT_RECOVERED",
-        "reason": "the canvas game surface rendered a blank or flat picture",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://nfsu.cc/launcher.html",
         "redirect": true,
@@ -5448,13 +5718,20 @@
           "selector": "canvas",
           "width": 1280,
           "height": 720,
-          "frame_url": "https://nfsu.cc/launcher.html"
+          "frame_url": "https://nfsu.cc/launcher.html",
+          "page_url": "https://nfsu.cc/launcher.html"
         },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://nfsu.cc/",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://nfsu.cc/",
@@ -5613,12 +5890,12 @@
       "inxanity_reason": "a loading overlay stayed visible; real input did not change the picture in the probe; the page threw an uncaught error: WebAssembly.Suspending is not a constructor.",
       "inxanity_url": "https://octodad.zaddy.space/",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://octodad.zaddy.space/",
-        "status": "NOT_RECOVERED",
-        "reason": "the canvas game surface rendered a blank or flat picture",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://octodad.zaddy.space/",
         "redirect": false,
@@ -5627,13 +5904,20 @@
           "selector": "canvas",
           "width": 1280,
           "height": 720,
-          "frame_url": "https://octodad.zaddy.space/"
+          "frame_url": "https://octodad.zaddy.space/",
+          "page_url": "https://octodad.zaddy.space/"
         },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://octodad.zaddy.space/",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://octodad.zaddy.space/",
@@ -7303,22 +7587,36 @@
       "inxanity_reason": "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
       "inxanity_url": "https://play.gamesportedtobrowser.com/p/stardew-valley",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PARTIALLY_PLAYABLE",
       "recovered_port": {
-        "port_index": 0,
-        "url": "https://play.gamesportedtobrowser.com/p/stardew-valley",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "port_index": 2,
+        "url": "https://wasm.rip/files/stardewvalley/index.html",
+        "status": "PARTIALLY_PLAYABLE",
+        "reason": "1 page error(s): Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/gh/cirsius/stardew-wasm@master/_framework/dotnet.js",
         "http_status": 200,
-        "final_url": "https://www.inxanitylabs.com/games/stardew-valley",
-        "redirect": true,
+        "final_url": "https://wasm.rip/files/stardewvalley/index.html",
+        "redirect": false,
         "scheme": "https",
-        "surface": null,
-        "page_errors": [],
+        "surface": {
+          "selector": "canvas",
+          "width": 1280,
+          "height": 720,
+          "frame_url": "https://wasm.rip/files/stardewvalley/index.html",
+          "page_url": "https://wasm.rip/files/stardewvalley/index.html"
+        },
+        "page_errors": [
+          "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/gh/cirsius/stardew-wasm@master/_framework/dotnet.js"
+        ],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 2,
+          "url": "https://wasm.rip/files/stardewvalley/index.html",
+          "status": "PARTIALLY_PLAYABLE",
+          "reason": "1 page error(s): Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/gh/cirsius/stardew-wasm@master/_framework/dotnet.js"
+        },
         {
           "port_index": 0,
           "url": "https://play.gamesportedtobrowser.com/p/stardew-valley",
@@ -7763,9 +8061,35 @@
       "inxanity_reason": "The fan site that ran this port is offline, so Terraria can't be played here right now.",
       "inxanity_url": null,
       "in_archive": true,
-      "outcome": "NO_CANDIDATE",
-      "recovered_port": null,
-      "candidates": []
+      "outcome": "PLAYABLE",
+      "recovered_port": {
+        "port_index": 1,
+        "url": "https://webrraria.github.io/",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
+        "http_status": 200,
+        "final_url": "https://webrraria.github.io/",
+        "redirect": false,
+        "scheme": "https",
+        "surface": {
+          "selector": "canvas",
+          "width": 1280,
+          "height": 720,
+          "frame_url": "https://webrraria.github.io/",
+          "page_url": "https://webrraria.github.io/"
+        },
+        "page_errors": [],
+        "mixed_content": false,
+        "tls_error": null
+      },
+      "candidates": [
+        {
+          "port_index": 1,
+          "url": "https://webrraria.github.io/",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        }
+      ]
     },
     {
       "game_id": "the-baby-in-yellow",
@@ -8159,9 +8483,35 @@
       "inxanity_reason": "This port was removed from wasm.rip, so Trombone Champ can't be played here right now.",
       "inxanity_url": null,
       "in_archive": true,
-      "outcome": "NO_CANDIDATE",
-      "recovered_port": null,
-      "candidates": []
+      "outcome": "PARTIALLY_PLAYABLE",
+      "recovered_port": {
+        "port_index": 1,
+        "url": "https://brainworxedu.github.io/play/trombone-champ.html",
+        "status": "PARTIALLY_PLAYABLE",
+        "reason": "the iframe game surface rendered a non-blank picture, but real input did not change it in the probe",
+        "http_status": 200,
+        "final_url": "https://brainworxedu.github.io/play/trombone-champ.html",
+        "redirect": false,
+        "scheme": "https",
+        "surface": {
+          "selector": "iframe",
+          "width": 1214,
+          "height": 614,
+          "frame_url": "https://brainworxedu.github.io/play/trombone-champ.html",
+          "page_url": "https://brainworxedu.github.io/play/trombone-champ.html"
+        },
+        "page_errors": [],
+        "mixed_content": false,
+        "tls_error": null
+      },
+      "candidates": [
+        {
+          "port_index": 1,
+          "url": "https://brainworxedu.github.io/play/trombone-champ.html",
+          "status": "PARTIALLY_PLAYABLE",
+          "reason": "the iframe game surface rendered a non-blank picture, but real input did not change it in the probe"
+        }
+      ]
     },
     {
       "game_id": "true-crime-new-york-city",
@@ -8251,22 +8601,34 @@
       "inxanity_reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
       "inxanity_url": "https://unrealcollection.games/u1/",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://unrealcollection.games/u1/",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://unrealcollection.games/u1/",
         "redirect": false,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 1280,
+          "height": 720,
+          "frame_url": "https://unrealcollection.games/u1/",
+          "page_url": "https://unrealcollection.games/u1/"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://unrealcollection.games/u1/",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://unrealcollection.games/u1/",
@@ -8315,22 +8677,34 @@
       "inxanity_reason": "its site refuses framing (X-Frame-Options or CSP frame-ancestors); it plays on its own site.",
       "inxanity_url": "https://unrealcollection.games/ut99/",
       "in_archive": true,
-      "outcome": "NOT_RECOVERED",
+      "outcome": "PLAYABLE",
       "recovered_port": {
         "port_index": 0,
         "url": "https://unrealcollection.games/ut99/",
-        "status": "NOT_RECOVERED",
-        "reason": "no canvas, video or game iframe matched the minimum game-surface size at the recorded URL",
+        "status": "PLAYABLE",
+        "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown",
         "http_status": 200,
         "final_url": "https://unrealcollection.games/ut99/",
         "redirect": false,
         "scheme": "https",
-        "surface": null,
+        "surface": {
+          "selector": "canvas",
+          "width": 1280,
+          "height": 720,
+          "frame_url": "https://unrealcollection.games/ut99/",
+          "page_url": "https://unrealcollection.games/ut99/"
+        },
         "page_errors": [],
         "mixed_content": false,
         "tls_error": null
       },
       "candidates": [
+        {
+          "port_index": 0,
+          "url": "https://unrealcollection.games/ut99/",
+          "status": "PLAYABLE",
+          "reason": "the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown"
+        },
         {
           "port_index": 0,
           "url": "https://unrealcollection.games/ut99/",

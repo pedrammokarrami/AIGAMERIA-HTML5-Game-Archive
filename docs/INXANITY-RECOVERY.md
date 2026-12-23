@@ -1,16 +1,16 @@
 # INXANITY recovery — the non-playable titles
 
-- Checked at: 2026-12-22
+- Checked at: 2026-12-23
 - Report: `validation/inxanity-recovery.json`
-- Real Chromium recovery probes run: **318** of 318 candidates
-- Recovered PLAYABLE: **47**
-- Recovered PARTIALLY_PLAYABLE: **107**
-- Not recovered: **67**
-- No candidate URL: **16**
-- Still unresolved titles: **83** of 237 INXANITY non-playable titles {"PARTIALLY_PLAYABLE":145,"EXTERNAL_ONLY":74,"UNAVAILABLE":16,"BROKEN":2}
-- Canonical probes added to `validation/probes.json`: 48
+- Real Chromium recovery probes run: **347** of 318 candidates
+- Recovered PLAYABLE: **66**
+- Recovered PARTIALLY_PLAYABLE: **116**
+- Not recovered: **43**
+- No candidate URL: **12**
+- Still unresolved titles: **55** of 237 INXANITY non-playable titles {"PARTIALLY_PLAYABLE":145,"EXTERNAL_ONLY":74,"UNAVAILABLE":16,"BROKEN":2}
+- Canonical probes in `validation/probes.json`: 59 total (5 added in this pass)
+- New ports added in this pass: **5**
 - Canonical limits kept at PARTIALLY_PLAYABLE: 3 (dispatch::0, hollow-knight::1, need-for-speed-underground-2::4)
-- Canonical Playwright re-verification: **54/54 passed** on 2026-12-23 (GitHub Actions run 51327932048); the three limited ports above are not in the canonical PLAYABLE probe set until their loading overlay or blank surface is resolved.
 
 Each title keeps its INXANITY verdict and reason and its measured recovery result. An HTTP answer alone is never playable: a port is recovered only when a real Chromium probe found a rendered game surface, real input changed it, the loading marker cleared and no page error was thrown. A game that only loads is not PLAYABLE.
 
@@ -18,19 +18,32 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 
 - a-game-about-digging-a-hole (A Game About Digging A Hole) — INXANITY PARTIALLY_PLAYABLE; recovered at https://gameaboutdigging.pages.dev/
 - ages-of-conflict (Ages of Conflict) — INXANITY PARTIALLY_PLAYABLE; recovered at https://wasm.rip/files/aoc/index.html
+- among-us (Among Us) — INXANITY PARTIALLY_PLAYABLE; recovered at https://wasm.rip/files/amongus/index.html
 - assassins-creed-bloodlines (Assassin's Creed: Bloodlines) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/acbp/
 - baldis-birthday-bash (Baldi's Basics Birthday Bash) — INXANITY PARTIALLY_PLAYABLE; recovered at https://wasm.rip/files/birthdaybash/index.html
 - battlefield-1942 (Battlefield 1942) — INXANITY EXTERNAL_ONLY; recovered at https://bf1942.pieter.com/
 - boil-noodles-at-night (Boil Noodles at Night) — INXANITY PARTIALLY_PLAYABLE; recovered at https://wasm.rip/files/boilnoodles/index.html
 - cheese-rolling (Cheese Rolling) — INXANITY EXTERNAL_ONLY; recovered at https://wasm.rip/files/cheese-rolling/index.html
+- cluster-rush (Cluster Rush) — INXANITY PARTIALLY_PLAYABLE; recovered at https://play.gamesportedtobrowser.com/p/cluster-rush
 - crash-bash (Crash Bash Online) — INXANITY EXTERNAL_ONLY; recovered at https://crashbash.app/
+- doom-ii (Doom II) — INXANITY PARTIALLY_PLAYABLE; recovered at https://play.gamesportedtobrowser.com/p/doom-ii
 - dragon-ball-z-budokai (Dragon Ball Z Budokai) — INXANITY PARTIALLY_PLAYABLE; recovered at https://budokai1online.win/
 - dragon-ball-z-budokai-2 (Dragon Ball Z Budokai 2) — INXANITY PARTIALLY_PLAYABLE; recovered at https://budokai2onlline.cc/
 - f1-championship-edition (F1 Championship Edition) — INXANITY PARTIALLY_PLAYABLE; recovered at https://f1champs.cc/
 - flatout-2 (FlatOut 2) — INXANITY EXTERNAL_ONLY; recovered at https://justplayweb.com/play/flatout-2/
+- fnaf-2 (Five Nights at Freddy's 2) — INXANITY PARTIALLY_PLAYABLE; recovered at https://play.gamesportedtobrowser.com/p/fnaf-2
+- fnaf-3 (Five Nights at Freddy's 3) — INXANITY PARTIALLY_PLAYABLE; recovered at https://play.gamesportedtobrowser.com/p/fnaf-3
+- fnaf-4 (Five Nights at Freddy's 4) — INXANITY PARTIALLY_PLAYABLE; recovered at https://play.gamesportedtobrowser.com/p/fnaf-4
+- fnaf-4-halloween (Five Nights at Freddy's 4: Halloween Edition) — INXANITY PARTIALLY_PLAYABLE; recovered at https://play.gamesportedtobrowser.com/p/fnaf-4-halloween
+- fnaf-pizza-simulator (Freddy Fazbear's Pizzeria Simulator (Minigame)) — INXANITY PARTIALLY_PLAYABLE; recovered at https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator
+- fnaf-sister-location (Five Nights at Freddy's: Sister Location) — INXANITY PARTIALLY_PLAYABLE; recovered at https://play.gamesportedtobrowser.com/p/fnaf-sister-location
+- fnaf-ultimate-custom-night (Ultimate Custom Night) — INXANITY PARTIALLY_PLAYABLE; recovered at https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night
 - god-of-war-ghost-of-sparta (God of War: Ghost of Sparta) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/gowpsp2/
 - grand-theft-auto-iv (GTA IV) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/gtfor/
+- granny-3 (Granny 3) — INXANITY PARTIALLY_PLAYABLE; recovered at https://wasm.rip/files/granny/granny3.html
+- gta-2 (GTA 2) — INXANITY PARTIALLY_PLAYABLE; recovered at https://m1stermo.github.io/gta2/
 - gta-san-andreas-ps2-version (GTA San Andreas PS2 Version) — INXANITY PARTIALLY_PLAYABLE; recovered at https://pixr.dev/gta/gtasa/
+- guitar-hero-3 (Guitar Hero III) — INXANITY PARTIALLY_PLAYABLE; recovered at https://gh3.thediaryofchris.net/index.html
 - halo-combat-evolved (Halo: Combat Evolved) — INXANITY PARTIALLY_PLAYABLE; recovered at https://halo.exenu.co.uk/
 - helltaker (Helltaker) — INXANITY PARTIALLY_PLAYABLE; recovered at https://wasm.rip/files/Helltaker/helltaker.html
 - hill-climb-racing (Hill Climb Racing) — INXANITY PARTIALLY_PLAYABLE; recovered at https://wasm.rip/files/hcr/index.html
@@ -39,6 +52,7 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - jak-ii (Jak II) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/R_JAD/index.html?game=jak2
 - jak-iii (Jak III) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/R_JAD/index.html?game=jak3/
 - killzone (Killzone) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/kz/
+- kino-der-toten (Kino der Toten) — INXANITY UNAVAILABLE; recovered at https://zombies.concentric.live/play/kino-der-toten/
 - lord-of-the-rings-return-of-the-king (The Lord of the Rings: The Return of the King) — INXANITY EXTERNAL_ONLY; recovered at https://bigpicture.playtab.fun/game/the-lord-of-the-ring-trotk
 - max-payne (Max Payne) — INXANITY PARTIALLY_PLAYABLE; recovered at https://maxpayne.cc/
 - meat-boy (Meat Boy) — INXANITY PARTIALLY_PLAYABLE; recovered at https://justplayweb.com/play/flash/?game=meat-boy
@@ -46,6 +60,8 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - miside (MiSide) — INXANITY PARTIALLY_PLAYABLE; recovered at https://wasm.rip/files/miside/miside.html
 - morrowind (The Elder Scrolls III: Morrowind) — INXANITY EXTERNAL_ONLY; recovered at https://morrowind.app/
 - naruto-shippuden-ultimate-ninja-impact (Naruto Shippuden: Ultimate Ninja Impact) — INXANITY EXTERNAL_ONLY; recovered at https://narutoimpact.online/
+- need-for-speed-underground (Need for Speed: Underground) — INXANITY EXTERNAL_ONLY; recovered at https://nfsu.cc/
+- octodad-dadliest-catch (Octodad: Dadliest Catch) — INXANITY PARTIALLY_PLAYABLE; recovered at https://octodad.zaddy.space/
 - pokemon-red-to-black (Pokémon (18 games)) — INXANITY EXTERNAL_ONLY; recovered at https://pokeweb.morisoba.moe/
 - quakeworld (QuakeWorld) — INXANITY EXTERNAL_ONLY; recovered at https://q1.pieter.com/
 - resident-evil-code-veronica-x (Resident Evil Code: Veronica X) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/recv/
@@ -58,17 +74,22 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - super-mario-kart (Super Mario Kart (fan remake)) — INXANITY PARTIALLY_PLAYABLE; recovered at https://burnedpopcorn.github.io/SM-Kart-ZX-Web-Port/index.html
 - super-smash-bros-melee-online (Super Smash Bros. Melee Online) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/R_MELEE/
 - taipei-rush (Taipei Rush) — INXANITY EXTERNAL_ONLY; recovered at https://www.taipei-rush.app/
+- terraria (Terraria) — INXANITY UNAVAILABLE; recovered at https://webrraria.github.io/
 - the-binding-of-isaac-repentance-plus (The Binding of Isaac: Repentance+) — INXANITY PARTIALLY_PLAYABLE; recovered at https://tboi.online/
 - the-getaway-black-monday (The Getaway: Black Monday) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/gbm/
 - toasterball (Toasterball) — INXANITY PARTIALLY_PLAYABLE; recovered at https://wasm.rip/files/toasterball/index.html
 - true-crime-new-york-city (True Crime: New York City) — INXANITY PARTIALLY_PLAYABLE; recovered at https://ps2.playtab.fun/tcnyc/
+- unreal (Unreal) — INXANITY EXTERNAL_ONLY; recovered at https://unrealcollection.games/u1/
+- unreal-tournament (Unreal Tournament) — INXANITY EXTERNAL_ONLY; recovered at https://unrealcollection.games/ut99/
 - warcraft-ii (Warcraft II: Tides of Darkness) — INXANITY EXTERNAL_ONLY; recovered at https://dos.zone/warcraft-ii-tides-of-darkness/
 
 ## Recovered PARTIALLY_PLAYABLE
 
+- a-bite-at-freddys (A Bite at Freddy's) — 1 page error(s): Failed to get a ServiceWorkerRegistration: The origin of the provided documentURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://play.gamesportedtobrowser.com').
 - age-of-empires-2-hd-trial (Age of Empires II HD (Conquerors Trial)) — the canvas game surface rendered, but real input did not change the picture or the page text in the probe
 - battle-stadium-don (Battle Stadium D.O.N) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - black (BLACK) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
+- black-ops-2 (Black Ops II (Vibe Slops II)) — a loading marker stayed visible
 - bully-canis-canem-edit (Bully (Canis Canem Edit)) — a loading marker stayed visible
 - burnout-3 (Burnout 3: Takedown) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
 - cave-story (Cave Story) — the canvas game surface rendered, but real input did not change the picture or the page text in the probe
@@ -89,6 +110,7 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - doom (Doom) — a loading marker stayed visible
 - downhill-domination (Downhill Domination) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
 - dr-driving (Dr. Driving) — 1 page error(s): register_plugin is not defined
+- dragon-ball-bt3 (Dragon Ball Z: Budokai Tenkaichi 3) — a loading marker stayed visible
 - dragon-ball-z-budokai-3 (Dragon Ball Z Budokai 3) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - dragon-ball-z-budokai-tenkaichi-2 (Dragon Ball Z Budokai Tenkaichi 2) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - driv3r (DRIV3R) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
@@ -98,6 +120,7 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - fifa-14 (FIFA 14) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - fifa-street (FIFA Street) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
 - fifa-street-2 (FIFA Street 2) — a loading marker stayed visible
+- fnaf-frickbears-3 (Five Nights at Frickbear's 3) — 1 page error(s): Failed to execute 'exitFullscreen' on 'Document': Document not active
 - formula-one-06 (F1 06) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - forza-horizon-2 (Forza Horizon 2) — a loading marker stayed visible
 - god-of-war-chains-of-olympus (God of War: Chains of Olympus) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
@@ -107,6 +130,7 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - gta-chinatown-wars (GTA: Chinatown Wars) — a loading marker stayed visible
 - gta-san-andreas (GTA San Andreas) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - gta-vice-city-stories (GTA: Vice City Stories) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
+- half-life-opposing-force (Half-Life: Opposing Force) — the iframe game surface rendered a non-blank picture, but real input did not change it in the probe
 - haste (Haste) — a loading marker stayed visible
 - hello-neighbor (Hello Neighbor) — a loading marker stayed visible
 - hitman-blood-money (Hitman: Blood Money) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
@@ -119,6 +143,7 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - man-from-the-window-2 (The Man From The Window 2) — the canvas game surface rendered, but real input did not change the picture or the page text in the probe
 - marvel-vs-capcom-2 (Marvel vs. Capcom 2) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - medal-of-honor-heroes (Medal of Honor: Heroes) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
+- message-from-deep-space (The Message From Deep Space) — the canvas game surface rendered a non-blank picture, but real input did not change it in the probe
 - metal-gear-acid (Metal Gear Acid) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
 - metal-gear-solid-peace-walker (Metal Gear Solid: Peace Walker) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
 - metal-gear-solid-portable-ops (Metal Gear Solid: Portable Ops) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
@@ -127,6 +152,7 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - midnight-club-ii (Midnight Club II) — the .game game surface rendered, but real input did not change the picture or the page text in the probe
 - midnight-club-los-angeles (Midnight Club: Los Angeles) — a loading marker stayed visible
 - mk-shaolin-monks (Mortal Kombat: Shaolin Monks) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
+- modern-warfare-2 (Modern Warfare 2) — the canvas game surface rendered a non-blank picture, but real input did not change it in the probe
 - naruto-shippuden-ultimate-ninja-5 (Naruto Shippuden: Ultimate Ninja 5) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - nba-street-v3 (NBA Street V3) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - need-for-speed-porsche-unleashed (Need for Speed: Porsche Unleashed) — the canvas game surface rendered, but real input did not change the picture or the page text in the probe
@@ -151,6 +177,7 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - spyro-enter-the-dragonfly (Spyro: Enter the Dragonfly) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
 - ssx-3 (SSX 3) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - star-wars-battlefront-2 (Star Wars: Battlefront 2) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
+- stardew-valley (Stardew Valley) — 1 page error(s): Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/gh/cirsius/stardew-wasm@master/_framework/dotnet.js
 - street-fighter-anniversary-collection (Street Fighter Anniversary Collection) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - street-fighter-iii-3rd-strike (Street Fighter III: 3rd Strike) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - super-mario-bros (Super Mario Bros.) — 1 page error(s): gravity is not defined
@@ -163,6 +190,7 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - tomb-raider-legend (Tomb Raider: Legend) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
 - tony-hawks-american-wasteland (Tony Hawk's American Wasteland) — a loading marker stayed visible
 - tony-hawks-pro-skater-3 (Tony Hawk's Pro Skater 3) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
+- trombone-champ (Trombone Champ) — the iframe game surface rendered a non-blank picture, but real input did not change it in the probe
 - ufc-throwdown (UFC Throwdown) — the iframe game surface rendered, but real input did not change the picture or the page text in the probe
 - urban-terror (Urban Terror) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
 - vexx (Vexx) — a video game surface rendered, but keyboard and pointer input could not be distinguished from video playback in the probe
@@ -176,61 +204,38 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 
 ## Still unresolved (exact failure reason)
 
-- a-bite-at-freddys (A Bite at Freddy's) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/a-bite-at-freddys)
-- among-us (Among Us) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - arcade-classics (Arcade Classics (227)) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://wasmarcade.com/retro-games/system/arcade)
-- black-ops-2 (Black Ops II (Vibe Slops II)) — no candidate URL
 - bo1-zombies (Black Ops Zombies) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - cheese-cube (Cheese Cube (Zombies)) — no candidate URL
 - city-chase (City Chase: Escape Police) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
-- cluster-rush (Cluster Rush) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/cluster-rush)
 - clustertruck (Clustertruck) — no candidate URL
 - conkers-bad-fur-day-multiplayer (Conker's Bad Fur Day: Multiplayer) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - cyberpunk-2077 (Cyberpunk 2077) — no candidate URL
 - darkwood (Darkwood) — HTTP 404 from https://prismarinecomplexity.github.io/Darkwood-Port/ (HTTP 404)
-- doom-ii (Doom II) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/doom)
 - doom-ii-multiplayer (DOOM II Multiplayer) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://doom.pieter.com/play)
-- dragon-ball-bt3 (Dragon Ball Z: Budokai Tenkaichi 3) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/dragon-ball-bt3)
 - fifa-11 (FIFA 11) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/fifa-street-2)
 - fifa-12 (FIFA 12) — no candidate URL
 - flash-games (Flash Games (878)) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
-- fnaf-2 (Five Nights at Freddy's 2) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/fnaf-frickbears-3)
-- fnaf-3 (Five Nights at Freddy's 3) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/fnaf-frickbears-3)
-- fnaf-4 (Five Nights at Freddy's 4) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/fnaf-frickbears-3)
-- fnaf-4-halloween (Five Nights at Freddy's 4: Halloween Edition) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/fnaf-4-halloween)
-- fnaf-frickbears-3 (Five Nights at Frickbear's 3) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/fnaf-frickbears-3)
-- fnaf-pizza-simulator (Freddy Fazbear's Pizzeria Simulator (Minigame)) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/fnaf-pizza-simulator)
-- fnaf-sister-location (Five Nights at Freddy's: Sister Location) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/fnaf-sister-location)
-- fnaf-ultimate-custom-night (Ultimate Custom Night) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/fnaf-ultimate-custom-night)
 - fortnite-og (Fortnite OG) — no candidate URL
 - grand-theft-auto-1997 (Grand Theft Auto (1997)) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://lanparty.lnq.to/gta/party/hw8d4deq3a)
-- granny-3 (Granny 3) — the canvas game surface rendered a blank or flat picture (HTTP 200)
-- gta-2 (GTA 2) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - gta-paris-online (GTA Paris Online (beta)) — no candidate URL
 - gta-san-andreas-multiplayer (GTA San Andreas Multiplayer) — the canvas game surface rendered a blank or flat picture (HTTP 200)
-- guitar-hero-3 (Guitar Hero III) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - half-life-2 (Half-Life 2) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
-- half-life-opposing-force (Half-Life: Opposing Force) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/half-life-opposing-force)
 - halo-ce-mobile (Halo CE Mobile) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://hcemobile.com/)
 - how-to-fish (How to Fish) — no candidate URL
 - jak-and-daxter-the-lost-frontier (Jak and Daxter: The Lost Frontier) — HTTP 410 from https://jakdaxterlostfrontier.gamingretro.online/ (HTTP 410)
-- kino-der-toten (Kino der Toten) — no candidate URL
 - lego-island (LEGO Island) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - lego-racers (LEGO Racers (Step On It)) — the canvas game surface rendered a blank or flat picture (HTTP 200)
 - madden-nfl-08 (Madden NFL 08) — HTTP 410 from https://maddennfl08.gamingretro.online/ (HTTP 410)
 - majesty-gold-hd (Majesty Gold HD) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - mario-kart-8 (Mario Kart 8 Deluxe) — no candidate URL
-- message-from-deep-space (The Message From Deep Space) — the canvas game surface rendered a blank or flat picture (HTTP 200)
-- modern-warfare-2 (Modern Warfare 2) — HTTP 429 from https://iw4browse.iw4b.workers.dev/ (HTTP 429)
 - monster-hunter-freedom-unite (Monster Hunter Freedom Unite) — HTTP 410 from https://mhfu.gamingretro.online/ (HTTP 410)
 - moon-zombies (Moon (Zombies)) — no candidate URL
 - mortal-kombat-9 (Mortal Kombat 9 (Mortal Kombardo 9)) — no candidate URL
 - mortal-kombat-armageddon (Mortal Kombat: Armageddon (Mortal Kombardo)) — no candidate URL
 - nazi-zombies-portable (Nazi Zombies: Portable) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - need-for-speed-hot-pursuit-2 (Need for Speed: Hot Pursuit 2) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
-- need-for-speed-underground (Need for Speed: Underground) — the canvas game surface rendered a blank or flat picture (HTTP 200, redirect to https://nfsu.cc/launcher.html)
 - nfl-street (NFL Street) — HTTP 410 from https://nflstreet.gamingretro.online/ (HTTP 410)
-- octodad-dadliest-catch (Octodad: Dadliest Catch) — the canvas game surface rendered a blank or flat picture (HTTP 200)
 - park-baron (Park Baron) — the canvas game surface rendered a blank or flat picture (HTTP 200)
 - peak (PEAK) — the canvas game surface rendered a blank or flat picture (HTTP 200)
 - pes-2013 (PES 2013) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/pes-2013)
@@ -247,16 +252,48 @@ Each title keeps its INXANITY verdict and reason and its measured recovery resul
 - runescape-classic (RuneScape Classic) — HTTP 403 from https://rsc.vet/client/ (HTTP 403)
 - scp-containment-breach (SCP: Containment Breach) — the iframe game surface rendered a blank or flat picture (HTTP 200)
 - seedbed (Seedbed) — HTTP 403 from https://www.playseedbed.com/ (HTTP 403, redirect to https://playseedbed.com/?__cf_chl_rt_tk=Cq1w0ITOFuLeiLILpIIWrmw7JXeXP-jejAxONiUKJ9bBx2KNwG1TNIZmS4rGvAi-Ms0QPa9vQ8ismLkbbJWqArYFCUvS6g_XjI4PrE_B0hpTUwYoxoM7oq2cSyHJnTccl3HuHdeNs-_PG9HfNjedFQ26YZWnPu1ROcn1)
-- stardew-valley (Stardew Valley) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/stardew-valley)
 - team-fortress-2 (Team Fortress 2) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://www.inxanitylabs.com/games/team-fortress-2)
-- terraria (Terraria) — no candidate URL
 - tony-hawks-underground-2 (Tony Hawk's Underground 2) — HTTP 410 from https://tonyhawksunderground2.gamingretro.online/ (HTTP 410)
 - total-overdose (Total Overdose) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://ayushworks.cloudflareaccess.com/cdn-cgi/access/login/tod-game.pages.dev?kid=e274c55e4bddaeb30c789eac10ff1ec77300c9f400f0f5424bc6de17d44a6b63&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IjU4ODY5MTc5NzUzYmI4OTE0Mjc3YjBjZjE0M2QxOTc0YTAyYWNjMzZlNDA0ZmU1MDQ2MzViYmYyMjI1OTQyYjEifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6ImUyNzRjNTVlNGJkZGFlYjMwYzc4OWVhYzEwZmYxZWM3NzMwMGM5ZjQwMGYwZjU0MjRiYzZkZTE3ZDQ0YTZiNjMiLCJob3N0bmFtZSI6InRvZC1nYW1lLnBhZ2VzLmRldiIsInJlZGlyZWN0X3VybCI6Ii8iLCJzZXJ2aWNlX3Rva2VuX3N0YXR1cyI6ZmFsc2UsImlzX3dhcnAiOmZhbHNlLCJpc19nYXRld2F5IjpmYWxzZSwiZXhwIjoxNzk3OTY3NjI5LCJuYmYiOjE3OTc5NjczMjksImlhdCI6MTc5Nzk2NzMyOSwiYXV0aF9zdGF0dXMiOiJOT05FIiwibXRsc19hdXRoIjp7ImNlcnRfaXNzdWVyX2RuIjoiIiwiY2VydF9zZXJpYWwiOiIiLCJjZXJ0X2lzc3Vlcl9za2kiOiIiLCJjZXJ0X3ByZXNlbnRlZCI6ZmFsc2UsImNvbW1vbl9uYW1lIjoiIiwiYXV0aF9zdGF0dXMiOiJOT05FIn0sInJlYWxfY291bnRyeSI6IlVTIiwiYXBwX3Nlc3Npb25faGFzaCI6IjdkYjA3ZGFkODUwZWZjNDMyZjZiMTViYzNjMzA3OGY2MjBkNTNhNDBhY2E2NWI4ZTRjOWUyZWFjMzQ4OTRhZTAifQ.Ssu86nKQBvsd_ITPNROR993m8ZAGGM0CWjaJdo_jhQdGHv-UgoDIVRrztPnXuaWVkmwC3TPfgCmb_5uNJC4ceFtccJRogpZ34pm4KKqqxb6oXhmGXBeFNVLFzlaTiUg1qO3f563Ucz-ducdR6mHPi7360rZpdxKDvVpUll1FAJAWHm_Ta3in3w1wRvSDceimtenzQwBYnpTayp8dkJ-FlduWWVP9p_tvMX_M76GXvKZiPxPUCkhr6Ks4VoqWfGSmEzrbvzbTxb_8JS1BQ91FvpjKiGiM16SF73Zmfh3fmMB6vuNVIxpbxH4ZdLI9hdF5DSxzhcuE260W9yFc4HgvLQ&redirect_url=%2F)
-- trombone-champ (Trombone Champ) — no candidate URL
-- unreal (Unreal) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - unreal-championship-2 (Unreal Championship 2) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
-- unreal-tournament (Unreal Tournament) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200)
 - virtua-tennis-2 (Virtua Tennis 2) — HTTP 410 from https://virtuatennis2.gamingretro.online/ (HTTP 410)
 - wangan-midnight-maximum-tune-3dx (Wangan Midnight Maximum Tune 3DX) — no candidate URL
 - wolfenstein-enemy-territory (Wolfenstein: Enemy Territory) — no canvas, video or game iframe matched the minimum game-surface size at the recorded URL (HTTP 200, redirect to https://et.pieter.com/play?name=Player)
+
+## Deep recovery pass
+
+- Deep Chromium recovery candidates probed: **107**
+- Deep probe status counts: {"PARTIALLY_PLAYABLE":9,"PLAYABLE":20,"NOT_RECOVERED":78}
+- Integrated new recovered ports: **29** (20 PLAYABLE, 9 PARTIALLY_PLAYABLE)
+- Integrated recovered titles: **28**
+- Deep pass source: `validation/deep-recovery-pass.json`; every integrated port passed its own real Chromium probe. A failed deep candidate never downgrades an earlier port.
+- a-bite-at-freddys::0 — PARTIALLY_PLAYABLE at https://play.gamesportedtobrowser.com/p/a-bite-at-freddys — 1 page error(s): Failed to get a ServiceWorkerRegistration: The origin of the provided documentURL ('https://cdn.jsdelivr.net') does not match the current origin ('https://play.gamesportedtobrowser.com').
+- among-us::0 — PLAYABLE at https://wasm.rip/files/amongus/index.html — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- black-ops-2::0 — PARTIALLY_PLAYABLE at https://blackops2.gamingretro.online/ — a loading marker stayed visible
+- cluster-rush::0 — PLAYABLE at https://play.gamesportedtobrowser.com/p/cluster-rush — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- doom-ii::0 — PLAYABLE at https://play.gamesportedtobrowser.com/p/doom-ii — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- dragon-ball-bt3::1 — PARTIALLY_PLAYABLE at https://dragonballbt3.online/ — a loading marker stayed visible
+- fnaf-2::0 — PLAYABLE at https://play.gamesportedtobrowser.com/p/fnaf-2 — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- fnaf-3::0 — PLAYABLE at https://play.gamesportedtobrowser.com/p/fnaf-3 — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- fnaf-4-halloween::0 — PLAYABLE at https://play.gamesportedtobrowser.com/p/fnaf-4-halloween — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- fnaf-4::0 — PLAYABLE at https://play.gamesportedtobrowser.com/p/fnaf-4 — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- fnaf-frickbears-3::0 — PARTIALLY_PLAYABLE at https://play.gamesportedtobrowser.com/p/fnaf-frickbears-3 — 1 page error(s): Failed to execute 'exitFullscreen' on 'Document': Document not active
+- fnaf-pizza-simulator::0 — PLAYABLE at https://play.gamesportedtobrowser.com/p/fnaf-pizza-simulator — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- fnaf-sister-location::0 — PLAYABLE at https://play.gamesportedtobrowser.com/p/fnaf-sister-location — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- fnaf-ultimate-custom-night::0 — PLAYABLE at https://play.gamesportedtobrowser.com/p/fnaf-ultimate-custom-night — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- granny-3::0 — PLAYABLE at https://wasm.rip/files/granny/granny3.html — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- gta-2::0 — PLAYABLE at https://m1stermo.github.io/gta2/ — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- guitar-hero-3::0 — PLAYABLE at https://gh3.thediaryofchris.net/index.html — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- guitar-hero-3::1 — PLAYABLE at https://gh3.thediaryofchris.net/index.html — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- half-life-opposing-force::0 — PARTIALLY_PLAYABLE at https://play.gamesportedtobrowser.com/p/half-life-opposing-force — the iframe game surface rendered a non-blank picture, but real input did not change it in the probe
+- kino-der-toten::0 — PLAYABLE at https://zombies.concentric.live/play/kino-der-toten/ — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- message-from-deep-space::0 — PARTIALLY_PLAYABLE at https://dashiellbenton.github.io/ports/tmfds/ — the canvas game surface rendered a non-blank picture, but real input did not change it in the probe
+- modern-warfare-2::0 — PARTIALLY_PLAYABLE at https://iw4browse.iw4b.workers.dev/ — the canvas game surface rendered a non-blank picture, but real input did not change it in the probe
+- need-for-speed-underground::0 — PLAYABLE at https://nfsu.cc/ — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- octodad-dadliest-catch::0 — PLAYABLE at https://octodad.zaddy.space/ — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- stardew-valley::0 — PARTIALLY_PLAYABLE at https://wasm.rip/files/stardewvalley/index.html — 1 page error(s): Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/gh/cirsius/stardew-wasm@master/_framework/dotnet.js
+- terraria::0 — PLAYABLE at https://webrraria.github.io/ — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- trombone-champ::0 — PARTIALLY_PLAYABLE at https://brainworxedu.github.io/play/trombone-champ.html — the iframe game surface rendered a non-blank picture, but real input did not change it in the probe
+- unreal-tournament::0 — PLAYABLE at https://unrealcollection.games/ut99/ — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
+- unreal::0 — PLAYABLE at https://unrealcollection.games/u1/ — the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown
 

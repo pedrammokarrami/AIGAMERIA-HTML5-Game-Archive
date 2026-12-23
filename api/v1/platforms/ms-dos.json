@@ -21,20 +21,20 @@
       "browser_track": "browser_candidate",
       "game_count": 10,
       "web_port_count": 14,
-      "browser_playable_games": 2,
-      "browser_playable_web_ports": 3,
-      "browser_partial_games": 2,
-      "browser_partial_web_ports": 3
+      "browser_playable_games": 3,
+      "browser_playable_web_ports": 4,
+      "browser_partial_games": 1,
+      "browser_partial_web_ports": 2
     }
   },
   "count": 10,
   "browser_playable_games": [
+    "doom-ii",
     "quake",
     "warcraft-ii"
   ],
   "browser_partial_games": [
-    "doom",
-    "doom-ii"
+    "doom"
   ],
   "games": [
     {
@@ -195,10 +195,12 @@
             "DOOM.WAD (shareware or a legally owned copy)"
           ],
           "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-22",
+          "last_verified": "2026-12-23",
           "known_issues": [
             "No hosted launch URL was verified; the repository must be built or served with a legal WAD.",
-            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: a loading marker stayed visible.",
+            "Recovered by the direct-page Playwright probe on 2026-12-23: a loading marker stayed visible.",
+            "Recovered by the direct-page Playwright probe on 2026-12-23: the canvas game surface rendered, but real input did not change the picture or the page text in the probe."
           ],
           "test_report": "validation/recovery-results/playwright-results.json",
           "web_port_release_year": null,
@@ -302,13 +304,12 @@
           "license": "UNVERIFIED",
           "legal_status": "UNVERIFIED",
           "asset_requirements": [],
-          "verification_status": "PARTIALLY_PLAYABLE",
-          "last_verified": "2026-12-21",
+          "verification_status": "PLAYABLE",
+          "last_verified": "2026-12-23",
           "known_issues": [
-            "Probe note: the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy..",
-            "the page threw an uncaught error: Failed to execute 'getGamepads' on 'Navigator': Access to the feature \"gamepad\" is disallowed by permissions policy."
+            "Recovered by the direct-page Playwright probe on 2026-12-23: the real Chromium probe found a non-blank canvas or game iframe after the launcher/loading screens, real input changed it, the loading marker cleared and no page error was thrown."
           ],
-          "test_report": "https://github.com/pedrammokarrami/aigameria-v5.01/blob/main/apps/web/game-library/inxanity/evidence.json",
+          "test_report": "validation/deep-recovery-results/summary.json",
           "web_port_release_year": null,
           "notes": [
             "Imported from INXANITY Games (https://www.inxanitylabs.com/games/doom-ii)."
@@ -739,7 +740,8 @@
           "last_verified": "2026-12-23",
           "known_issues": [
             "Curated source lists it as playable in the browser with multiplayer; the archive did not copy game data.",
-            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+            "Recovered by the direct-page Playwright probe on 2026-12-23: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
@@ -772,7 +774,8 @@
           "verification_status": "PLAYABLE",
           "last_verified": "2026-12-23",
           "known_issues": [
-            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
+            "Recovered by the direct-page Playwright probe on 2026-12-22: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown.",
+            "Recovered by the direct-page Playwright probe on 2026-12-23: the real Chromium probe opened the recorded game URL, found a rendered canvas or game iframe, real pointer and keyboard input changed it, the loading marker cleared and no page error was thrown."
           ],
           "test_report": "validation/reports/playwright-results.json",
           "web_port_release_year": null,
