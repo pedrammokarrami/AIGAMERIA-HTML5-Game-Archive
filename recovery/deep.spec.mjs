@@ -170,6 +170,7 @@ async function findControl(pages, regex, minArea, maxLabelLength = 180) {
         } catch {
           label = '';
         }
+        if (!label || label.length > maxLabelLength) label = '';
         if (!label) {
           for (const attribute of ['aria-label', 'title', 'value']) {
             try {
@@ -177,10 +178,11 @@ async function findControl(pages, regex, minArea, maxLabelLength = 180) {
             } catch {
               label = '';
             }
-            if (label) break;
+            if (label && label.length <= maxLabelLength) break;
+            label = '';
           }
         }
-        if (!label || label.length > maxLabelLength) continue;
+        if (!label) continue;
         const area = box.width * box.height;
         const inView = box.y < viewport.height && box.y + box.height > 0 && box.x < viewport.width && box.x + box.width > 0;
         if (!best || (inView && !best.inView) || (inView === best.inView && area > best.area)) {
