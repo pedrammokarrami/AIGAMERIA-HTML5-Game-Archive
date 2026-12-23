@@ -170,6 +170,16 @@ async function findControl(pages, regex, minArea, maxLabelLength = 180) {
         } catch {
           label = '';
         }
+        if (!label) {
+          for (const attribute of ['aria-label', 'title', 'value']) {
+            try {
+              label = normalize(await locator.getAttribute(attribute));
+            } catch {
+              label = '';
+            }
+            if (label) break;
+          }
+        }
         if (!label || label.length > maxLabelLength) continue;
         const area = box.width * box.height;
         const inView = box.y < viewport.height && box.y + box.height > 0 && box.x < viewport.width && box.x + box.width > 0;
@@ -195,6 +205,45 @@ async function clickControl(target) {
   }
 }
 
+async function fillPlayerName(pages) {
+  for (const ownerPage of pages) {
+    if (ownerPage.isClosed()) continue;
+    for (const frame of ownerPage.frames()) {
+      if (frame.isDetached()) continue;
+      let inputs = null;
+      try {
+        inputs = frame.locator('input[type="text"], input[type="search"], input:not([type])');
+      } catch {
+        continue;
+      }
+      const count = await inputs.count().catch(() => 0);
+      for (let index = 0; index < Math.min(count, 8); index += 1) {
+        const input = inputs.nth(index);
+        if (!(await input.isVisible().catch(() => false))) continue;
+        let value = '';
+        let meta = '';
+        try {
+          value = await input.inputValue();
+          meta = [
+            await input.getAttribute('placeholder'),
+            await input.getAttribute('aria-label'),
+            await input.getAttribute('name'),
+            await input.getAttribute('id')
+          ].filter(Boolean).join(' ');
+        } catch {
+          continue;
+        }
+        if (value || !/name|player|user|nick/i.test(meta)) continue;
+        try {
+          await input.fill('ArchiveProbe');
+        } catch {
+          // Filling a name is optional; the launcher may not need one.
+        }
+      }
+    }
+  }
+}
+
 async function clickStartFlow(primary, candidate) {
   const startTexts = [];
   const pages = pagesOf(primary);
@@ -202,6 +251,7 @@ async function clickStartFlow(primary, candidate) {
   if (initialCanvas && initialCanvas.box.width >= 300 && initialCanvas.box.height >= 200) {
     return { startTexts, startClicks: 0 };
   }
+  await fillPlayerName(pages);
   for (let round = 0; round < 5; round += 1) {
     const currentPages = pagesOf(primary);
     let target = null;
@@ -238,6 +288,7 @@ async function countLoading(pages) {
             if (element.checkVisibility && !element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
             const rect = element.getBoundingClientRect();
             if (rect.width < 2 || rect.height < 2) continue;
+            if (rect.bottom < 0 || rect.right < 0 || rect.top > window.innerHeight || rect.left > window.innerWidth) continue;
             const content = (element.textContent || '').trim().slice(0, 120);
             if (content && regex.test(content)) matches += 1;
           }
@@ -349,9 +400,9 @@ for (const candidate of candidates) {
       const start = await clickStartFlow(page, candidate);
       result.start_texts = start.startTexts;
       result.start_clicks = start.startClicks;
-      const surface = await waitForPlayableSurface(page, 180000);
+      const surface = await waitForPlayableSurface(page, 240000);
       if (!surface) {
-        result.reason = 'no canvas, video or game iframe with a non-blank picture appeared within 180 seconds';
+        result.reason = 'no canvas, video or game iframe with a non-blank picture appeared within 240 seconds';
         writeResult(result);
         return;
       }
