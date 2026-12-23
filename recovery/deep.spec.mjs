@@ -25,7 +25,8 @@ const SURFACES = [
 ];
 const LOADING = 'loading|initializing|starting|downloading|unpacking|extracting|preparing|загрузка|chargement|cargando|caricamento|geladen|wird geladen|lädt|加载|読み込み|로드';
 const PRIMARY_START = /^\s*(play(\s|$)|start(\s|$)|launch(\s|$)|run(\s|$)|tap to play|click to play)/i;
-const FOLLOW_UP = /^\s*(play anyway|continue(?!\s+with\s+(google|email|apple|discord))|got it|ok|okay|accept|allow|agree|close|dismiss|no thanks|not now|maybe later|i understand)\b/i;
+const MODE_START = /^\s*(multijugador|multiplayer|zombies|solo|single player|jugar(\s|$)|spielen|jouer|gioca)\b/i;
+const FOLLOW_UP = /^\s*(play anyway|continue(?!\s+with\s+(google|email|apple|discord))|solo|single player|un jugador|got it|ok|okay|accept|allow|agree|close|dismiss|no thanks|not now|maybe later|i understand)\b/i;
 
 const text = (value) => (value === null || value === undefined ? '' : String(value));
 const normalize = (value) => text(value).replace(/\s+/g, ' ').trim();
@@ -250,7 +251,9 @@ async function clickStartFlow(primary, candidate) {
   const startTexts = [];
   const pages = pagesOf(primary);
   const initialCanvas = await scanSurface(pages, ['canvas']);
-  if (initialCanvas && initialCanvas.box.width >= 300 && initialCanvas.box.height >= 200) {
+  const initialBody = await primary.locator('body').innerText({ timeout: 3000 }).catch(() => '');
+  const needsLauncherClick = /loading the map|loading detail|loading\.\.\.|play as a guest|pick a name|press play/i.test(initialBody);
+  if (initialCanvas && initialCanvas.box.width >= 300 && initialCanvas.box.height >= 200 && !needsLauncherClick) {
     return { startTexts, startClicks: 0 };
   }
   await fillPlayerName(pages);
@@ -263,6 +266,7 @@ async function clickStartFlow(primary, candidate) {
       while (Date.now() < deadline) {
         if (pattern) target = await findControl(currentPages, pattern, 1200, 180);
         if (!target) target = await findControl(currentPages, PRIMARY_START, 1200, 80);
+        if (!target) target = await findControl(currentPages, MODE_START, 1200, 80);
         if (target) break;
         await primary.waitForTimeout(500);
       }
@@ -326,17 +330,31 @@ async function capture(surface) {
   return { shot, bodyText };
 }
 
+function measureShot(shot) {
+  if (!shot) return { pixel_stats: null, non_blank: false };
+  try {
+    const pixel = analyzePng(shot);
+    return { pixel_stats: pixel, non_blank: Boolean(pixel.non_blank) };
+  } catch {
+    return { pixel_stats: null, non_blank: false };
+  }
+}
+
 test.describe.configure({ mode: 'parallel' });
 
 for (const candidate of candidates) {
   test(`${candidate.key}`, async ({ page }) => {
-    test.setTimeout(480_000);
+    test.setTimeout(Math.max(480_000, Number(candidate.timeout_ms || 0) + 120_000));
     const result = {
       key: candidate.key,
       game_id: candidate.game_id,
+      title: candidate.title || null,
+      port_name: candidate.port_name || null,
+      recorded_url: candidate.recorded_url || null,
       port_index: candidate.port_index,
       url: candidate.url,
       url_source: candidate.url_source,
+      candidate_source: candidate.candidate_source || null,
       category: candidate.category,
       http_status: null,
       final_url: null,
@@ -407,9 +425,10 @@ for (const candidate of candidates) {
       const start = await clickStartFlow(page, candidate);
       result.start_texts = start.startTexts;
       result.start_clicks = start.startClicks;
-      const surface = await waitForPlayableSurface(page, 300000);
+      const surfaceTimeout = Number(candidate.timeout_ms) || 300_000;
+      const surface = await waitForPlayableSurface(page, surfaceTimeout);
       if (!surface) {
-        result.reason = 'no canvas, video or game iframe with a non-blank picture appeared within 300 seconds';
+        result.reason = `no canvas, video or game iframe with a non-blank picture appeared within ${Math.round(surfaceTimeout / 1000)} seconds`;
         writeResult(result);
         return;
       }
@@ -435,13 +454,40 @@ for (const candidate of candidates) {
         remaining = await countLoading(pagesOf(page));
       }
       result.loading_cleared = remaining === 0;
-      const before = await capture(surface);
-      if (before.shot) {
+      let before = await capture(surface);
+      let measured = measureShot(before.shot);
+      result.pixel_stats = measured.pixel_stats;
+      result.non_blank = measured.non_blank;
+      if (!result.non_blank) {
+        // Some games show a black canvas until the first pointer click enters
+        // the game or pointer lock. Give that one real click before judging.
         try {
-          result.pixel_stats = analyzePng(before.shot);
-          result.non_blank = Boolean(result.pixel_stats.non_blank);
+          await surface.locator.click({ force: true, timeout: 10000 });
+          await surface.page.waitForTimeout(2500);
+          before = await capture(surface);
+          measured = measureShot(before.shot);
+          result.pixel_stats = measured.pixel_stats;
+          result.non_blank = measured.non_blank;
+          result.wake_clicks = 1;
         } catch {
-          result.non_blank = false;
+          // A click that cannot be delivered is not a failure; measure again below.
+        }
+      }
+      if (!result.non_blank) {
+        // Some Unity/WebGL builds only start drawing after the first Space/Enter.
+        for (const key of ['Space', 'Enter']) {
+          try {
+            await surface.page.keyboard.press(key);
+            await surface.page.waitForTimeout(1800);
+            before = await capture(surface);
+            measured = measureShot(before.shot);
+            result.pixel_stats = measured.pixel_stats;
+            result.non_blank = measured.non_blank;
+            result.wake_key = key;
+            if (result.non_blank) break;
+          } catch {
+            // Continue with the next wake key.
+          }
         }
       }
       if (!result.non_blank) {
