@@ -48,7 +48,7 @@ function effectivePart(part) {
   return { ...part, status: limit.status, reason: limit.reason, canonical_limit: true };
 }
 
-// The 2026-12-23 deep integration pass showed these canonical probes time out
+// The latest deep-integration canonical pass showed these probes time out
 // inside the canonical test's 210s limit because the game pages download large
 // archives or require a launcher sequence. They stay PLAYABLE on their direct
 // Chromium recovery evidence and do not get a canonical probe until the
