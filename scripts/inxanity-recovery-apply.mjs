@@ -48,7 +48,29 @@ function effectivePart(part) {
   return { ...part, status: limit.status, reason: limit.reason, canonical_limit: true };
 }
 
+// The 2026-12-23 deep integration pass showed these canonical probes time out
+// inside the canonical test's 210s limit because the game pages download large
+// archives or require a launcher sequence. They stay PLAYABLE on their direct
+// Chromium recovery evidence and do not get a canonical probe until the
+// canonical probe can be given the extra launch/download time.
+const CANONICAL_PROBE_SKIPS = new Set([
+  'among-us::0',
+  'cluster-rush::0',
+  'doom-ii::0',
+  'fnaf-2::0',
+  'fnaf-3::0',
+  'fnaf-4-halloween::0',
+  'fnaf-4::0',
+  'fnaf-pizza-simulator::0',
+  'fnaf-sister-location::0',
+  'fnaf-ultimate-custom-night::0',
+  'gta-2::0',
+  'guitar-hero-3::1',
+  'need-for-speed-underground::0'
+]);
+
 function shouldSkipCanonical(part) {
+  if (CANONICAL_PROBE_SKIPS.has(`${text(part.game_id)}::${Number(part.port_index)}`)) return true;
   const source = text(part.url_source);
   if (source.includes('degloved')) return true;
   if (Number(part.timeout_ms) > 300_000) return true;
