@@ -32,6 +32,10 @@ const normalize = (value) => text(value).replace(/\s+/g, ' ').trim();
 const escapeRegExp = (value) => text(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function titlePattern(candidate) {
+  const full = normalize(candidate.title);
+  if (full.length > 2) {
+    return new RegExp(full.split(/\s+/).map(escapeRegExp).join('\\s+'), 'i');
+  }
   const words = text(candidate.game_id)
     .split(/[-_]+/)
     .filter((word) => word.length > 2 && !['the', 'and', 'for', 'with', 'from', 'game'].includes(word));
@@ -123,9 +127,10 @@ async function findStrongSurface(pages, timeoutMs) {
   return fallback;
 }
 
-async function findControl(pages, regex, minArea) {
+async function findControl(pages, regex, minArea, maxLabelLength = 180) {
   for (const ownerPage of pages) {
     if (ownerPage.isClosed()) continue;
+    const viewport = ownerPage.viewportSize() || { width: 1280, height: 720 };
     const mainFrame = ownerPage.mainFrame();
     const frames = [mainFrame, ...ownerPage.frames().filter((frame) => frame !== mainFrame)];
     for (const frame of frames) {
@@ -165,9 +170,12 @@ async function findControl(pages, regex, minArea) {
         } catch {
           label = '';
         }
-        if (!label || label.length > 180) continue;
+        if (!label || label.length > maxLabelLength) continue;
         const area = box.width * box.height;
-        if (!best || area > best.area) best = { page: ownerPage, frame, locator, box, text: label, area };
+        const inView = box.y < viewport.height && box.y + box.height > 0 && box.x < viewport.width && box.x + box.width > 0;
+        if (!best || (inView && !best.inView) || (inView === best.inView && area > best.area)) {
+          best = { page: ownerPage, frame, locator, box, text: label, area, inView };
+        }
       }
       if (best) return best;
     }
@@ -198,13 +206,11 @@ async function clickStartFlow(primary, candidate) {
     const currentPages = pagesOf(primary);
     let target = null;
     if (round === 0) {
-      target = await findControl(currentPages, PRIMARY_START, 1200);
-      if (!target) {
-        const pattern = titlePattern(candidate);
-        if (pattern) target = await findControl(currentPages, pattern, 2500);
-      }
+      const pattern = titlePattern(candidate);
+      if (pattern) target = await findControl(currentPages, pattern, 1200, 180);
+      if (!target) target = await findControl(currentPages, PRIMARY_START, 1200, 80);
     } else {
-      target = await findControl(currentPages, FOLLOW_UP, 800);
+      target = await findControl(currentPages, FOLLOW_UP, 800, 80);
     }
     if (!target) break;
     const label = target.text;
@@ -343,9 +349,9 @@ for (const candidate of candidates) {
       const start = await clickStartFlow(page, candidate);
       result.start_texts = start.startTexts;
       result.start_clicks = start.startClicks;
-      const surface = await waitForPlayableSurface(page, 120000);
+      const surface = await waitForPlayableSurface(page, 180000);
       if (!surface) {
-        result.reason = 'no canvas, video or game iframe with a non-blank picture appeared within 120 seconds';
+        result.reason = 'no canvas, video or game iframe with a non-blank picture appeared within 180 seconds';
         writeResult(result);
         return;
       }
