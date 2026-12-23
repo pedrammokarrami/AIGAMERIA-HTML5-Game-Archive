@@ -12,7 +12,7 @@
 - New ports added in this pass: **5**
 - Canonical limits kept at PARTIALLY_PLAYABLE: 3 (dispatch::0, hollow-knight::1, need-for-speed-underground-2::4)
 - Canonical Playwright re-verification: **59/59 passed** on 2026-12-23 (GitHub Actions run 51426643087). Thirteen slow or launcher-heavy deep-recovered ports (among-us::0, cluster-rush::0, doom-ii::0, fnaf-2::0, fnaf-3::0, fnaf-4::0, fnaf-4-halloween::0, fnaf-pizza-simulator::0, fnaf-sister-location::0, fnaf-ultimate-custom-night::0, gta-2::0, guitar-hero-3::1, need-for-speed-underground::0) stay on their direct deep Chromium evidence in `validation/deep-recovery-results/summary.json` and are not in the 210s canonical probe set.
-- New alternative URL ports added in this pass keep `license: UNVERIFIED` and `legal_status: UNVERIFIED`; only the Trombone Champ port repository (`degloved-net/trombone-champ`) is recorded as `license: MIT` for its code, while its game assets stay `legal_status: UNVERIFIED`.
+- The five new alternative URL ports added in this pass (black-ops-2::1, kino-der-toten::1, stardew-valley::2, terraria::1, trombone-champ::1) keep `license: UNVERIFIED` and `legal_status: UNVERIFIED`; the Trombone Champ degloved.net candidate repository (`degloved-net/trombone-champ`) states an MIT code licence, but that candidate did not recover, and the integrated BrainWorks port stays `UNVERIFIED`.
 
 Each title keeps its INXANITY verdict and reason and its measured recovery result. An HTTP answer alone is never playable: a port is recovered only when a real Chromium probe found a rendered game surface, real input changed it, the loading marker cleared and no page error was thrown. A game that only loads is not PLAYABLE.
 
